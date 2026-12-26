@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "78a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "09f9c4f7ee454bb8d33bed9e8bbed1cb5923fbb8307bbbaf0d94f9a838645962",
+      "proposedDraftSha256": "b2a54fbf694cc42fbac2be98e02538995dd01c7e2d87ce7ce344a050b8507b5f",
+      "textHash": "ac1b0784",
+      "reconstructedSourceSha256": "47c69bc1924728a401ea2d5c700783b8a43aca392f58c553f50a8b9ab72ee889",
+      "words": 182,
+      "rangeCount": 13,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: timing of property acquisitions, successive authorities, known assets, entitlement uncertainty, scope of question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "זכה באשה",
+          "proposedNote": "The historical wording concerns marital legal status and economic rights, not ownership of a person.",
+          "heSha256": "8768290fdd846d2725e4b915445dfc50e59212d717de77da09b2b629b876f81f",
+          "enSha256": "4c64d15b527f49109f6e29b40f562e4d352d513fcc9822c08a2682878556961e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בזכותו נפלו",
+          "proposedNote": "The first formulation is challenged and revised in the immediately following passage.",
+          "heSha256": "94389285448bd9fb6917e6ca80b0038c6fea25d447af26f42d8aaf87f87a2158",
+          "enSha256": "a33f06ca54e3c2bbc3dde6fe9868717dadf97d169ce3c874cb3315117903cc91",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אלכתחלה או אדיעבד",
+          "proposedNote": "The question concerns whether the challenge targets permission or validity of a completed transaction.",
+          "heSha256": "e6f718ca1ac9b455284b799a8f8f0d52bddc75c70e44e0dd569c2bdc3652dcd0",
+          "enSha256": "74f92ef58634fad1b4170bfa80663721365f3081b8611c21cd087ad7f6d6d4b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "78b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fb2679fbd67b74f3fbff895aa1630689b2af0c6fbd2bceeb9bdea790af581dba",
+      "proposedDraftSha256": "1f988037f065e4e771992f34d95ed42ddbd2b2763caf6a5684978d80d78c32bd",
+      "textHash": "88585d25",
+      "reconstructedSourceSha256": "8173fb6ebd04e5c7b9a2d3cb789e985e3555fe659a94a7288de72752f7d4ee8b",
+      "words": 317,
+      "rangeCount": 22,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: baraita resolution, alternate transmissions, later vote, usufruct versus principal, known assets and document case.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "textual-variant",
+          "heEvidence": "מכרה לה עד שלא נשאת",
+          "proposedNote": "The local reading is unusual; the surrounding question distinguishes the timing of acquisition from the later sale.",
+          "heSha256": "3fd19bb53a349f71d13d939a7ef2fcaca4b096c56b7e51ea7719286e9a227c4c",
+          "enSha256": "9be766b82a4500896fb24fe06ee22458bbea4fdeae05d579910d03492062aeed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ומתה",
+          "proposedNote": "Usha’s ordinance is specific to recovery after her death.",
+          "heSha256": "ec1ed89540f408fc00abeeae412a5e91b1d35957493dca8b897df50dbb752821",
+          "enSha256": "d4d75d5e5d069de780c34f02d1ecb4f68f1412f17d46d460b4f62bb1bc36c5cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "contrast",
+          "heEvidence": "אלו ואלו ידועין הן",
+          "proposedNote": "Rabbi Yohanan’s distinction depends on location and knowledge rather than whether the property is movable.",
+          "heSha256": "216857c119f250793dab3652a52bdeca2783f31f326c1fd704c549ee45d60a8b",
+          "enSha256": "062895837be5f5ccc4011e4af8b2418da128e39d0414193086ab516afbf556f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "79a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b5aca444e2d7607ee55f0bfbce12f30aeae7665caa00453f06fc6c8298dbe180",
+      "proposedDraftSha256": "5c409900b21982e58d4f14d04d8abac7fcff393a53948b5d86244a2b58dc446c",
+      "textHash": "f4676d90",
+      "reconstructedSourceSha256": "74b8cdf419b6423cab09ad4b748f42af71ffd035fbda12b2cd78a0f8af0936b1",
+      "words": 272,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: document cancellation, presumptive intent, competing baraita, asset classifications, investment priority and next attribution.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "נפשה עדיפא לה",
+          "proposedNote": "The reply is an inference about intention in this particular property case.",
+          "heSha256": "2d89971683c8093419ee428d1695bffe0de2461d420f27ffdd70f6616ab54831",
+          "enSha256": "2be1eba6ba452d9cf9ed1fc0a03aab64bdfc7aec69a14d06fdfd3bb32a24557e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "לוקח",
+          "proposedNote": "Here the term denotes the transferee, even where the instrument describes a gift.",
+          "heSha256": "bfafb9c14ebdf41a59a28aa3ef32b427dccefa5f6db2266611176444cd4c58f6",
+          "enSha256": "bcef1c5a04455bfa0ff89cbea76035ac4899f818293d2559575c88f94c660da3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "גזעו מחליף",
+          "proposedNote": "The distinction concerns preservation of principal in ancient property law, not general investment advice.",
+          "heSha256": "0ac43230bd2b334731bee5b22ae573e8bad8e485bd3c26d2de56e602288577ab",
+          "enSha256": "6293aa43e0f6764462bbe529d8c06b009c7a8db96cdc795be0746af94f459b1d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "79b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1389e079878c3272a0a0ff2f8a091c1fd2f86ed2a995f134af5fcd82a9fa74fe",
+      "proposedDraftSha256": "90453e5afbc49639c019fbba3d02ec7a6461bfc1dcf21b2fb59107262fad70ed",
+      "textHash": "34b0f138",
+      "reconstructedSourceSha256": "e8b0e6b98eba6d4902b086c79fe379e6c39c84d59b1f43d8ed495b4fe0e61095",
+      "words": 319,
+      "rangeCount": 26,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: second-order proceeds, differing principal assumptions, historical slavery provisions, finite assets, exit rights, revised field distinction and reimbursement.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "משלם תשלומי כפל לאשה",
+          "proposedNote": "The subject is the thief introduced on 79a; the offspring does not pay.",
+          "heSha256": "8733ae9cf7dbc880042bdd12e548fc19f67c76a8cc8e2f749782fda12bd7f309",
+          "enSha256": "25acddcff555a171b56f3871908c5614881c7bde5d957d1e91ef65fd76871c7d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נותנת דמים ונוטלתן",
+          "proposedNote": "This is an account of historical slavery law, not a valid claim to human ownership.",
+          "heSha256": "43986dff16c9bd749db4e1b3643d97235fbd31fe93665a81215b1bf110889640",
+          "enSha256": "48e65180f6d2a8edaa11fe7dbb784dad5993ae792f3b5cb47d8b793d2c542743",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "contrast",
+          "heEvidence": "מחוברין בשעת יציאה",
+          "proposedNote": "The disagreement concerns attached produce at the end of the marriage, not when it began.",
+          "heSha256": "c5f3ab29389242b5ef61431d6b83e6937f41a2de76c38b3a31685ce5fd788aed",
+          "enSha256": "d2f1e540e60938c42b534e5959f694204cb24e6afc69ff43068bd9e1bed017d2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "80a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f136190330bbc09b37e69d35ca1d233240ed56e6e2001e261578041a59788888",
+      "proposedDraftSha256": "1e99ba2561f31dd0576c6c34eeaa66d4297a76afa9889b8b77ef71b5b3b11fd5",
+      "textHash": "460c74fa",
+      "reconstructedSourceSha256": "15d3510ef21d6cda0a3139217570de53974bcc75b68d6d6be30f8c8e434d18b3",
+      "words": 286,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: consumption thresholds, possession analogy, historical minority rule, expenditure and principal, oath cap, sharecropper compensation, sale dilemma.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "אמרי בי רב",
+          "proposedNote": "The report completes the minimum-consumption inquiry begun on 79b.",
+          "heSha256": "be3408af5b452a9e2fc4f1b6b4844ca120e106f55640d631277875727207d399",
+          "enSha256": "fdc07065d277d1ad13c13cacbeb29539e2bb69ca33ee9df2a1bdd1048ab09be1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אשתו קטנה",
+          "proposedNote": "The passage concerns compensation in an ancient child-marriage institution; it does not authorize child marriage.",
+          "heSha256": "5fd0be3bc14c33b2f401a8e00621a3e1457b80e7c8ca65c83f67cef99f85ec24",
+          "enSha256": "c61ab0f09325a2f6a2804cd5970b1f4b899ee1af0630417b2d53f18d116248c9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אי בעל אריס הוא",
+          "proposedNote": "The distinction turns on whether the work would otherwise have been supplied by the husband.",
+          "heSha256": "91a9d16ea432646c56c50fed2967b0d684c04cf643c62994c66e68b942ae777e",
+          "enSha256": "4e98ad105e2b408b9bcd7eeea0cf5912fddebcbad3124918b0c0c2c0ba34845b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "80b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9770a02c40063046b3096372048149a22daff35c86009d0bdb3a6e6b38c47ae0",
+      "proposedDraftSha256": "cb0b50eab2895afc6944e03b1be695b6411891c5a26e65da08e0e28c432b5ac1",
+      "textHash": "14fe4fc7",
+      "reconstructedSourceSha256": "a477c4f0301af524e31d230890ddd3f498ac568c5ec200673a910275347eea4b",
+      "words": 315,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: contradictory reports, inference challenged, reasons for invalid sale, widow’s transfers and heirs, sources of settlement security, burial question.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "והא קא רווח",
+          "proposedNote": "The text explains the historical ruling about household benefit; it is not an endorsement of forced labor or disregard for the first wife.",
+          "heSha256": "f914c7135691bb820000d3f6a239bb64ca36b431ae6655c6f280d5fce4fbb70e",
+          "enSha256": "e6a81960fe2c86931ca06a9265f9522273ba0b2f3c53e7429f2bc9a0cbfad165",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "יחלקו יורשי הבעל עם יורשי האב",
+          "proposedNote": "The division is between heirs because the woman has died, not with the woman herself.",
+          "heSha256": "d6744fa726e559b4c9b9beabbae429ef82c351c3d4ba853543eaec4432dc9037",
+          "enSha256": "04b905ad680548eee1740ae23486ac7255515fe6ee968393b54b3b76b4e0d82a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "קדמה היא",
+          "proposedNote": "If she gains the detached produce first, it is used as security through land acquisition rather than simply consumed.",
+          "heSha256": "0e85a3f2f5b982ba8ad2019ccf3fccdc1a91dca1a16837d85fdcb4fb7ebaf414",
+          "enSha256": "ef7d6dcb2a2f447fbfd90f1033e467022f7eb748071a9f61d0299b1237525c03",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "81a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c449d7c84b74668250ed7cdf4c452954a10cedd309793a4d01837aa09c6329a9",
+      "proposedDraftSha256": "adf84f115797fb86311ac2560c194274dead9750b25889da4f9e39f24af7ca29",
+      "textHash": "7735da1b",
+      "reconstructedSourceSha256": "14a99797e151a3dc338b315629276f556035e1a93519f99f5188c86ec8037a43",
+      "words": 230,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: burial obligations, alternative claims, collectible documents, historical sotah proof, eligibility wording, sale issue.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "יתן כתובתה",
+          "before": "give her marriage contract to her",
+          "after": "pay the sum of her marriage contract to her heirs",
+          "heSha256": "56e716d8b01099f83bc4d33a310a5435db3aebacef2976f3dcd7adefc6f7963f",
+          "enSha256": "d61715e1766f311c99e662c5e9c062dd4aca2ce94e62b131af9392e0974bae1a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "והביא האיש את אשתו",
+          "proposedNote": "This is a historical ritual proof about a deceased husband; it does not endorse coercive ordeals.",
+          "heSha256": "e48140900d1d52e1b01fbcae2051d6ccc447d44efd92d32938e4a8f864529d16",
+          "enSha256": "4b51bfcdce0e7fc0616a20260cfc049cfeaaf1d892e55ac16795e08a12e159ae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כשתנשאי לאחר",
+          "proposedNote": "The issue is eligibility under the document’s wording rather than whether she has actually remarried.",
+          "heSha256": "eee5fe64c4300b3c8e24b6790f4dd269fca92afa2aa3e1828140387315eb91ca",
+          "enSha256": "af074fcaa2d7fcb15b5207509f649a2a5048855b46930248c62946dd9c610ef9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "81b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "da383adddb6a15e111eef423d7680374de79294386e137f2d26495d289a0970f",
+      "proposedDraftSha256": "c8b643a78f2c34a1b9b709507fa17a2a3ac430552d270c54abac3ab57bd7b619",
+      "textHash": "c03fcb13",
+      "reconstructedSourceSha256": "b11a2f68c74217be07ac6143266e0113f2bb328360eda2b8ba2aa9a4e155d806",
+      "words": 313,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: advice versus prohibition, animosity reasoning, brothers’ property dispute, competing verdicts, debt baraita and challenge to standing.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "unsupported-inference",
+          "heAnchor": "אנא בנכסי פליגנא לך",
+          "before": "Upon hearing this, the brother consented to him performing levirate marriage. However, when he married the woman, the husband refused to give his brother anything, and the case came before the court.",
+          "after": "The text next considers the legal effect of the promised division.",
+          "heSha256": "0592aa320b1d11cf83d6a2950e842bd1e2d5336e1a6f49e3048d0262c592e54a",
+          "enSha256": "a7d2d19accd0268954aa16143af5b69ccdc2dfcbacd070f8f740a312e8869573",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "כל נכסיו אחראין לכתובתה",
+          "before": "all of his property is mortgaged for her marriage contract",
+          "after": "the deceased brother’s entire estate secures her marriage settlement",
+          "heSha256": "6da7fb4e4e7d5e1be3a0ed4d8df4b31952c5636dd779489f6c4b4040464b0e2b",
+          "enSha256": "bf97b75524ba211103084d2bd1da4c81274104874eab9f6a1fdb643ffd1d5bb3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "זו אינה משנה",
+          "proposedNote": "The rejection is transmitted in Rav Nahman’s name concerning this particular baraita.",
+          "heSha256": "a6e2ac5afcc02070a4a8e9a07abac1ef4132223a20083ed7f6b740e3c4c7e4ca",
+          "enSha256": "4f01f7c3138358c7078deed19136909e21b171290acc571a4256070268f2cfd3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
