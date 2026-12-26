@@ -1,0 +1,406 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "2a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "18f57607acd4334185692842699990b3e6bf956351498a0022122f09b07599b6",
+      "proposedDraftSha256": "0088ab28c2bfa64adaa5e3b7fbe71535092dc9dc010f14e2b45b06296ad97d33",
+      "textHash": "1166174f",
+      "reconstructedSourceSha256": "7982dbe5e5c4b0784657208b8041b2b964d4883685481694f4855aaf8e4ad143",
+      "words": 145,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read both witnesses of the complete opening Mishnah, all categories and the distinction between intentional, inadvertent and uncertain liability; preserved ancient textual scope.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "karet-terminology",
+          "status": "draft-correction",
+          "heAnchor": "שלשים ושש כריתות בתורה",
+          "before": "excision from the World-to-Come [karet]",
+          "after": "karet (divinely imposed excision)",
+          "heSha256": "49b47c63408d778c2ac337ee9b3851e5bee78be0984d22a6069f36b56664b596",
+          "enSha256": "6788625086c9a35654a779c9a37e3cd3b5c8b8eb81f938701ab5e4566d10fa89",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "qualification-of-summary",
+          "status": "note-not-correction",
+          "heEvidence": "ועל שגגתו חטאת",
+          "proposedNote": "The summary is subject to the exceptions discussed below, including omission of affirmative duties. The listed impurity exception concerns provisional offering and sliding-scale definite offering.",
+          "heSha256": "3d35cde58e16151f4b43048c197d87c5cd51740ebce1c76af104c7c5b17f3f55",
+          "enSha256": "1cf0de3530e1fb17ba7b7e4f1f8851bd32542d6e6c5505d08d6a812f2dbd3684",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "2b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "64a60bfd20463b036b8b811e70c018724e511253a84ec2317956546b472720a8",
+      "proposedDraftSha256": "744bce7e42961bd7f4a99a1817d6f567184c1d21f29ffd0f9887792200bf80dc",
+      "textHash": "99bfcdc5",
+      "reconstructedSourceSha256": "5a9f00ceefa91ce86b2783b0ce3b2425bf7537683888515c6ffc4db992a99d00",
+      "words": 604,
+      "rangeCount": 69,
+      "oldRangeCount": 69,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 32,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed each enumerated tally and exclusion, nazirite renewal dates, damage counts, singled-out category principle and its proposed limitation, broader juxtaposition, alternate sister verse.",
+      "translationIssues": [
+        {
+          "index": 24,
+          "category": "scope-of-separate-liability",
+          "status": "draft-correction",
+          "heAnchor": "יצאה אשת איש",
+          "before": "for each instance of engaging in intercourse with a married woman",
+          "after": "as a distinct category alongside the other forbidden relations",
+          "heSha256": "a6d46d50b2db9193ed25d808071bf2564ba9d975724ad59a462b68ea65190135",
+          "enSha256": "fd3339438745fcc1ccf616982139442f356810aa264d852bc17d0687c82b6a36",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 25,
+          "category": "attribution-variant",
+          "status": "note-not-correction",
+          "heEvidence": "ואיתימא רב הונא בריה דרב יהושע",
+          "proposedNote": "The answer has two alternative transmitted attributions, not two successive speakers.",
+          "heSha256": "426cb077bc8b99a9a7706996ca77e26dbaafb9e220cc30e40b7d58a5e225b67f",
+          "enSha256": "4a4cab566de0d5e42c765cd62ae3cca52f5c91deeaf6808ec532d8b20b7cac51",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "offering-specific-atonement",
+          "status": "note-not-correction",
+          "heEvidence": "לא ניתן זדונה לכפרה",
+          "proposedNote": "The exclusion concerns the specified offering, not a blanket claim about repentance.",
+          "heSha256": "8555a9c0620e62be3b2da7e22c62f9154f8cf91b3072187f09616e6af889712b",
+          "enSha256": "3622b7b6c790d0bbba8e8495e9e7327643ecd8cd29ce4294fc55f1e40a97219e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4c451fe7052fa310fae33ba77d79460bda48d99aab0baaa8bffff3afbdbfb8b0",
+      "proposedDraftSha256": "253f85caccd73de2327489832414a46004af2646fb141a69b5c6455380554c6e",
+      "textHash": "6c9311a3",
+      "reconstructedSourceSha256": "5cad8ab18e6f2201465f61a828a6dd9ece6a7c0ca027c58b8effee21e83f953d",
+      "words": 579,
+      "rangeCount": 54,
+      "oldRangeCount": 54,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 32,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed two prohibitions/one karet doctrine, incense placement, tally and alternative count, omission of positive duties, Shabbat awareness categories, preliminary idol-worship scenarios.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "proposed-mishnah-reading",
+          "status": "note-not-correction",
+          "heEvidence": "ותני הכי",
+          "proposedNote": "This is Rabbi Yoḥanan’s proposed explanation of the tally, not a replacement of the preserved Mishnah witness. Rabbi Elazar offers a different reconciliation.",
+          "heSha256": "47616bff95a36911c9f20b32cc4e4e3be8f94a40617c208a0bdf24a815832380",
+          "enSha256": "3481f527a058938cd8491bb5afeee00b95de151e2b15e41b42496a02b920cf6f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "historical-terminology",
+          "status": "note-not-correction",
+          "heEvidence": "דכי כתיב קרא בגברי כתיב",
+          "proposedNote": "Use neutral terminology for the ancient text’s categories; the argument distinguishes the scope of a verse and does not classify modern personal identity.",
+          "heSha256": "15d59409f298aae2bee7f994627cb310f8ea7099960175810dc87c9e534d5327",
+          "enSha256": "9a93a85ca694961216b416cb75420c17b884b391032b17af67dedd0cc4d13389",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "tally-scope",
+          "status": "note-not-correction",
+          "heEvidence": "שלשים ושלש חטאות",
+          "proposedNote": "The thirty-three-plus-three tally is Rabbi Elazar’s alternative interpretation of the Mishnah rather than a claim that the last three categories are exempt from every obligation.",
+          "heSha256": "bc0ee9a4a6008979272625980891ba152fb0d262fad476364748594c81b15ce6",
+          "enSha256": "9d0c5c802475be85e4c3ef338e8f0c7b3ecded9a004f795dcfe55d2ec31da000",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "985ca6eca7398b5cfaf1a60afa35d768711fc44aa4adca9e40e4f44df68da499",
+      "proposedDraftSha256": "6919a4ca0f313422adc8c2509ff17750e8d47e9141e06c2133ed51ae2001aaf2",
+      "textHash": "5d542438",
+      "reconstructedSourceSha256": "d82f4e3d95a26ff0dc28083bedc25076ca4bd681fb6e4c0fb9726da30eafb4ac",
+      "words": 629,
+      "rangeCount": 61,
+      "oldRangeCount": 61,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 30,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed mistaken permission, incomplete knowledge, general-category explanations, distinct ritual count and separate prohibition questions, minor actions, competing physical-act interpretations, and the unfinished lip-action objection.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "inconsistent-expanded-gloss",
+          "status": "draft-correction",
+          "heAnchor": "דידע דאסירא",
+          "before": "and never taught about the Torah",
+          "after": "who received incomplete instruction about the prohibition",
+          "heSha256": "9da4224e7023156ab7a0cefd3f5924725a7f5bab85f65f7e0fdfd7ba530d86bc",
+          "enSha256": "96b742511f0a8f6425004230797af6e621b2926b6a16e22f9fdf608fc8635eb1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical-ritual-terminology",
+          "status": "note-not-correction",
+          "heEvidence": "אוב וידעוני",
+          "proposedNote": "These are specific biblical categories, not generic sorcery; descriptive ancient ritual claims are attributed to the text, not represented as empirically effective.",
+          "heSha256": "b7516f7ca7badc89e89d67c3fd30501d8636ae708c33ddc278f3b8bc3816ee52",
+          "enSha256": "3b84c88e7d0f34e948ed0323f25ebb42c8d8b2d7dbd28513a91d11755ad6c184",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "enumeration-not-karet-exemption",
+          "status": "draft-correction",
+          "heAnchor": "הואיל ואין בו מעשה",
+          "before": "is not included in the list of transgressions punishable by karet",
+          "after": "is omitted from this enumeration because of the action requirement for a sin offering",
+          "heSha256": "26b6bc1bdcd2a58d8d87888ea2ff311d4695e8827707b4717d3d904058810b03",
+          "enSha256": "b14870029918ff569c0c56b84c804c01451bb535657c441654da3718281e794a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9452f2e929174a4d9517d66eb9c2132e05c212bbe0f69d14a5f1de6d069c91be",
+      "proposedDraftSha256": "4b4a5f20a6919581b7ebad710f05f47236cee8d1bcd2fd07c9f24710377ae6b1",
+      "textHash": "bdb36968",
+      "reconstructedSourceSha256": "6493d93473847089b273cc2edb7315109099de19d0364f907450d2e1eb947ca5",
+      "words": 720,
+      "rangeCount": 50,
+      "oldRangeCount": 50,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 33,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Checked speech/intention and witness exceptions, repeated three-species arguments, context and cross-sanction analyses, tail exemption, and difference between sets of lashes and unwitting offerings.",
+      "translationIssues": [
+        {
+          "index": 26,
+          "category": "intentional-versus-unwitting-sanction",
+          "status": "draft-correction",
+          "heAnchor": "מודה רבי ישמעאל לענין קרבן",
+          "before": "one who unwittingly eats the fat of an ox, a sheep, and a goat is liable to receive a separate set of lashes for each one",
+          "after": "intentional violations involving the fat of an ox, sheep and goat can incur separate sets of lashes, subject to the ordinary judicial conditions",
+          "heSha256": "b9a6759daa4eff9aabff4fcd620273a151b9b51bcbee3b623aa6d1c73f7d3aee",
+          "enSha256": "94a8791392321158702defdd12d47d32d5f4168e8b2320223d0effbb345fd7b4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 31,
+          "category": "rejected-proposal",
+          "status": "note-not-correction",
+          "heEvidence": "אלא אמר רב ששת",
+          "proposedNote": "Rav Sheshet’s attempt to ground multiple sin offerings in Rabbi Yehuda’s lashes ruling is provisional and explicitly rejected on 4b.",
+          "heSha256": "57d6bfde0256c1bb2afbc2dda2161e4299de0cb236f23240f4b86c5911551acb",
+          "enSha256": "6456afc28f833fe407048ac2ad6b19c92617e0e02fc3cd0322214bf319a18539",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "testimony-not-actual-sight",
+          "status": "note-not-correction",
+          "heEvidence": "ישנן בראייה",
+          "proposedNote": "The argument classifies testimony by the event the witnesses purport to have seen; conspiring witnesses are not assumed actually to have witnessed it.",
+          "heSha256": "e85b9a61851a470d44748a7474904c9e5c586a023268cc0576e29c37e0267f6d",
+          "enSha256": "19f888b1615dfb1685e3ebe5b6b35ce9adffd3fb879619f80739aa7da42d4f00",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "77e365f217a8ab880823495a9e25df9b95019a7d003eaf7a6a3838e85342e8a0",
+      "proposedDraftSha256": "5654f554c6fb9491c915f0d0cf45aa2490cd9d6ec0b0b810dcfa3861c448eab7",
+      "textHash": "abd3341f",
+      "reconstructedSourceSha256": "eb9532f3b8b793dc58674477cd99ba39f04f1931627924a9658197322b47dbff",
+      "words": 609,
+      "rangeCount": 45,
+      "oldRangeCount": 45,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 31,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Checked separate food dishes, carcass and sacred fat, blood and fat analogy, aggregation for consumption versus impurity, revised karet and prohibition allocations, and separate tithe liabilities.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "interpretive-scope",
+          "status": "note-not-correction",
+          "heEvidence": "תמחויין מחלקין",
+          "proposedNote": "The cited view assigns division to separate dishes; do not import a universal rule or infer that every culinary difference creates independent liability.",
+          "heSha256": "5164fba8efe4f7dd7b2746c37c5e9044723a27b668315678d81da1e6d9415803",
+          "enSha256": "7e73bbfebb234e3673ca21189d89f17f531e8c84ca5b61e27cb0569fb9c37575",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "category": "initial-allocation",
+          "status": "note-not-correction",
+          "heEvidence": "דם התמצית",
+          "proposedNote": "The three-clause allocation is provisional and corrected later in this discussion.",
+          "heSha256": "1e486f43b54b3e9f0dfb4c82c51efe62c69c385deb9e212b0520b37920f06ae2",
+          "enSha256": "c49a65bfc7b402725d5b9fbe51331f583d55b8d23150476039c0b79e306c0c30",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5f0b212674eb0d28dd33ae86bbf0a44f357d069659f81b7535bd3994b6a3c820",
+      "proposedDraftSha256": "90718d237b0489d2e5916b18c0f231f70fe9c1dbf390eac35a129d022fc53ac4",
+      "textHash": "64e70df3",
+      "reconstructedSourceSha256": "5131fb220b056f4abf797e220cb5c35f8cc55a48dcb5a3e1f355866ede2d37ad",
+      "words": 694,
+      "rangeCount": 64,
+      "oldRangeCount": 64,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 30,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Checked second-tithe completion, new grain comparison, separate prohibitions, four verbal analogies, oil versus incense exemptions, measurement dispute and accurate speakers in preparation traditions.",
+      "translationIssues": [
+        {
+          "index": 18,
+          "category": "compounding-versus-application",
+          "status": "note-not-correction",
+          "heEvidence": "ואשר יתן ממנו על זר",
+          "proposedNote": "The two legal categories are distinct: compounding an imitation for private use and applying the original oil. The latter is the scope of the specific-oil clause.",
+          "heSha256": "e18ba485d3d9a1ac53de6eefc7f71914b0464e12335a851e049d5fdf45c5cd3e",
+          "enSha256": "56e9f47d87efb10354591c69c6e8ed6c87c2b251882ef08477f2e333c99339f1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 25,
+          "category": "measurement-terminology",
+          "status": "note-not-correction",
+          "heEvidence": "בהכרע או עין בעין",
+          "proposedNote": "This contrasts a slight surplus tipping the scale with exact balance, not weighing by eyesight alone.",
+          "heSha256": "b0097b168cf1d93e3a51bac240954caab99c0c270abf23eb53fe495bb781063a",
+          "enSha256": "cdac2495cdd56dff7e543bf4d17f8f4228a396fcb68851d37611d9797ca33ace",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "eccab5c7fe673c8145e95ede3d752556bfdf9c0ed9fbbdd3f40c4b6982baa428",
+      "proposedDraftSha256": "aae27c41cb412d2e06cce2ea3d23c0ff87dbde1b28815a1d2cb7583ee011d50d",
+      "textHash": "78fe9f07",
+      "reconstructedSourceSha256": "ea981a01ce6126a650f8afdeecf93abc661f53c6f1a4c29cae665a0ddbf171da",
+      "words": 891,
+      "rangeCount": 77,
+      "oldRangeCount": 77,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 30,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed attributed miracles, disputed royal succession, pure balsam vs original oil, named royal genealogies, Ark sequestering analogies, anointing-priority dispute, Aggadic reassurance of Moses and Aaron, and opening omens.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "installation-context",
+          "status": "note-not-correction",
+          "heEvidence": "הכהן המשיח",
+          "proposedNote": "The argument concerns inheritance and oil-based anointment, not a blanket denial of the vestments-based high-priest category recognized elsewhere.",
+          "heSha256": "f36187e162b357984bdf10407fe4dbc463ad6a7f2ba5cf044f50db84629c748c",
+          "enSha256": "4840cfdaaa19ee57bfd5753908f0e27826b675d49ab787c3488c1e78047e190c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "source-label",
+          "status": "draft-correction",
+          "heAnchor": "והא בדרי קחשיב",
+          "before": "But the Torah counts these individuals in a row",
+          "after": "But the biblical verse in Chronicles lists these individuals in a row",
+          "heSha256": "49a262964664a4016b521180719e1ab47c8de86d138ce47d94f7fe7d2b8ef769",
+          "enSha256": "5ba225fba557ccbf6ed9ecd4bf482e58bc418677d8dc60302ac1a1a70976c4e9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 27,
+          "category": "historical-omen",
+          "status": "note-not-correction",
+          "heEvidence": "אמר רב אמי",
+          "proposedNote": "Rav Ami’s ancient sign is an attributed aggadic practice, not a reliable prediction about survival.",
+          "heSha256": "e852163ca129eec1b2501d6e453d0522ae1195aa5f5430fd09b923c2583d8ddf",
+          "enSha256": "5f3600386415f69b59b4342efd1146a23c3054939d5c2f8ecb2c515d00fc9a35",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 28,
+          "category": "historical-omen",
+          "status": "note-not-correction",
+          "heEvidence": "מצלח עיסקיה",
+          "proposedNote": "Preserve attribution as a traditional omen rather than advice for assessing business success.",
+          "heSha256": "9a5896f763e97795a8d144e30942b813f254820b8822f731dd4ac4b8e1ef5a87",
+          "enSha256": "a9a037765b4cd35dd28cb6453224015f62a713aad89a23880a8d51f5735f95e7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 29,
+          "category": "cross-page-qualification",
+          "status": "note-not-correction",
+          "heEvidence": "אי הדר לביתיה",
+          "proposedNote": "This incomplete sign is explained and cautioned against on the following side; do not treat it as practical travel or safety advice.",
+          "heSha256": "4f5badd2e51b6cbe3ce7a2d4594140113f41681945c2ed242e6f54cf0d0bf9d4",
+          "enSha256": "25f847620316f2906434b618bac1aac0cad7e376c2131e984c7bad23cf5746bb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
