@@ -1,0 +1,415 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "58a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "355fd5b8e509aa9b7c6d374ad235b5d92925dcf2cef1e73c442ce050c2c5a888",
+      "proposedDraftSha256": "27846407d393f7829de8d8090ccc6a2adaa8453b5fbf7a9f5f3d45155761b9d8",
+      "textHash": "4aeef62d",
+      "reconstructedSourceSha256": "200e45556a2e14226a77c7186cf29aea7ed447bfde6a7af04ee95061986b2bd5",
+      "words": 338,
+      "rangeCount": 20,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: voluntary loaves excluded, two kinds of exceptions, associated offerings, name versus altar portion, and competing quantity measures.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "שאור הותר מכללו במקדש",
+          "before": "the four loaves of the thanks offering that were eaten by the priests, are leavened bread",
+          "after": "the leavened category among the accompanying thanksgiving loaves, including its priestly portion, is made with leaven",
+          "heSha256": "2c5229fa4196ba3537561638e7a5900a5838a3b8f3f36c25ecafb4fa0f829fb6",
+          "enSha256": "bd33c5f1413868151348493bcd376074d6578296ef29fcd3e60be39d43291ef6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא ליקרב עמהם",
+          "proposedNote": "Rav Amram rejects a voluntary-loaves inference; the association with the lambs is the exception.",
+          "heSha256": "03416108c7217b54f369752d4f9524a3333b9ceb056c314bd6c54b94b8d908da",
+          "enSha256": "a34fb2994a358422e002806ad4b8b8c3cce9ee271b7d3e496f3bd247a1d60cc1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל קרבנם",
+          "proposedNote": "Levi’s case meets the broader name-of-offering criterion even without a part burned on the altar.",
+          "heSha256": "92a4389118f94dd2553e7a9bd66c496ef4c985093a82a38b75c20f53b1405b2c",
+          "enSha256": "7e6b8a78bd82e15b5237c2158884c109a86363a594e246c441a972dfd430f1be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "58b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7853254b383f4f06e802415c051aa3bbcc6f80ee24c7b16a4b4a2070f29faa32",
+      "proposedDraftSha256": "776bf3c1f0505a372866b5f36813d6644e6631d24eea7fa1662ef62d0e6d4397",
+      "textHash": "ecb5955c",
+      "reconstructedSourceSha256": "df720049b4c51a84b99ae55f153bf1ad9b0eb85b1f4babed4875a4f582dff09a",
+      "words": 61,
+      "rangeCount": 6,
+      "oldRangeCount": 5,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: minimum measure, leaven-honey mixture, general prohibition and competing reports of Abaye.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "ויש הקטרה פחותה מכזית",
+          "proposedNote": "Completes Abaye’s argument from 58a; the smaller measure is not Rava’s position.",
+          "heSha256": "050525beaa451664b3dde45af668c0a06ce4a8f16ede039e1bde9925100b4936",
+          "enSha256": "a405188120d88783b196e66fa39b2382eb39e84f88f0a2f41abe9a66ea7e6971",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "חדא מיהא לקי",
+          "proposedNote": "The literal wording states at least one; the witness’s explanation assigns a separate liability to each named substance, rather than the mixtures.",
+          "heSha256": "0867f806a666721fb8571abb6984a54477c489158eeff94d7cc992852556659d",
+          "enSha256": "a66d777b6bf36bb392e0496686c34179825c8179086e486009709196a8431abe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ואיכא דאמרי חדא נמי לא לקי",
+          "proposedNote": "This alternate report denies even one set of lashes; retain both reports.",
+          "heSha256": "dcc97ab3faf405e3cd5bc7da29bf4fc99410a00cbdfa2e923f9e3a33b66b8130",
+          "enSha256": "42163865210010ca74bf1d01380176e0eeba03586eff6c3354d3c1817e757889",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "59a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d97437b952b06cbae40b74be372d6a8c6dc1733012af7761daed39c338736836",
+      "proposedDraftSha256": "953202f9afd28e0150f51c3cd1eaf9e0280ff5a659d68b612bcb0308ed48c195",
+      "textHash": "8aa64e71",
+      "reconstructedSourceSha256": "76ae53c0fdfc9d0d25b003bfd02d3732f92e0bf98973c4a98476333327cde48f",
+      "words": 321,
+      "rangeCount": 19,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 29,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "29 pairs checked: oil and frankincense categories, homogeneous sets, competing similarities, special inauguration inclusion and next-page comparison.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "כל היכא דתנן עשר תנן",
+          "before": "Anywhere that we learned in a mishna that one brings a meal offering, we learned that one must bring ten items of the same type",
+          "after": "Wherever the mishnah specifies ten, the ten are understood as a single type",
+          "heSha256": "c14391cc6c954bf402adab462d9ff4fe4385027f144e005cb2c4e0190f8bd5fb",
+          "enSha256": "1012a929d079cf289edf58ead1526cded6b5d8f8a768db6e103758a382848874",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "מסתברא נפש",
+          "proposedNote": "The individual-offering wording decides the comparison despite numerically equal lists of similarities.",
+          "heSha256": "9b6237b65d9f2667785fa69dfeefd93f90edfeb3b9ebd1cc23d21acff24890d9",
+          "enSha256": "5b1ec260fd37e1fb92fa59cbe0c6a0c06a8e3d5932a7ee20fd77df352945cef4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 25,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שעה מדורות לא ילפינן",
+          "proposedNote": "A special inauguration offering is not automatically inferred from enduring obligations; the explicit inclusion is necessary.",
+          "heSha256": "5841f59d15d8657eae15d83d1ccf4b0e4db7803f63c0295d658cd5210c2a30c5",
+          "enSha256": "2dcdbbd1acec83bcf71abe088b270f90fe8457acd3e3553055ccced6c15ff5bd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "59b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b45fc776258e46bc5b581f77db39ce013a420130b1b3bd7ad2bba05a0e6bc1bb",
+      "proposedDraftSha256": "effb6468d3187eee0f61988c9be3d580d6d8f56798fa46b49c0a292cdf7dcb24",
+      "textHash": "3c11cdae",
+      "reconstructedSourceSha256": "5b457e1b30a1f87e97073949f8d9910001eabc8e9f0d552cabcbccb14fcf5fa5",
+      "words": 349,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: eleven versus six similarities, oil and frankincense liability, removability, intent before and after restoration, rejection doctrine and amounts.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לבונה שחוקה",
+          "proposedNote": "The dilemma distinguishes removability from absorption, not simply the general admissibility of frankincense.",
+          "heSha256": "289640697df52806cde93c1cdd61c280cdee6f17a6c95bf54ba9448348343988",
+          "enSha256": "3b3aada9cd55fcd74e32052650ab2107ffb8a6080ac0fad5f562a54e982c90ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "draft-correction",
+          "category": "grammar-referent",
+          "heAnchor": "אפילו דם בכוס",
+          "before": "even if the blood of its counterpart that is sacrificed to God has already been slaughtered and its blood has been collected in the cup",
+          "after": "even if its counterpart has already been slaughtered and its blood collected in the cup",
+          "heSha256": "0e812f4213324c5feb3b4cfa93c86da6cc94c1a4e101d72eae6a132ceb00841d",
+          "enSha256": "81afde873fa79aad8c4f001bc2e451799c656174757e890fd74dfb4764175e46",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "עליה",
+          "proposedNote": "The argument about the amount of receiving material continues on 60a; distinguish it from the frankincense quantity itself.",
+          "heSha256": "e0f5cf3fa54ad81204df139611fa54ac7fd8129068f801d4696b0ce76a6ec307",
+          "enSha256": "4a58327845bc82da9d1237ea995d158cab95adba5730bb3dcd22d9dde90b6232",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "60a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2ed37fba7e781ce3edb135b5fff909c9ca7557513954f60b5a776248dcec4756",
+      "proposedDraftSha256": "fb9f073403e5d32c1bcee59668c0c45a8da8655ce5a42d0a6abc59bf8fec5b14",
+      "textHash": "0660104a",
+      "reconstructedSourceSha256": "64a84e86c8d4a1a1ee93db709bdb7d65babc7f02daa3c41e64e4dd2ef9a1df64",
+      "words": 206,
+      "rangeCount": 9,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: minimum quantities, separate liabilities versus persons, vessel distinction, bringing near/waving categories, ten-item principle, initial derivation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "ריבוי אחר ריבוי",
+          "proposedNote": "This is the conclusion of the preceding derivation about the amount receiving the frankincense, not a new independent ruling.",
+          "heSha256": "72383ae8bdb20fb66ac87e54eda67773e115f98429fa4b625f464647f9394969",
+          "enSha256": "2a24c7148beca70ae1390f7b0548d51a4a6baae814423c468917dd7b94532969",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ואיכא דאמרי",
+          "proposedNote": "This alternate report leaves the oil quantity undecided rather than giving Rabbi Yohanan’s earlier definitive ruling.",
+          "heSha256": "7c2330657b4ff19d1914fde9e2635955ba46d73fbda013f59e87c1766490d2aa",
+          "enSha256": "063e3939740b33599273dfbda3001ea6904199bab25b43245c5a5e5750fa9a6e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "כל היכא דתנן עשר תנן",
+          "before": "Anywhere that we learned in a mishna that one brings a meal offering, we learned that one must bring ten items of the same type",
+          "after": "Wherever the mishnah specifies ten, the ten are understood as a single type",
+          "heSha256": "5a77cd68fcf6213ee77da872d9f7a92a769c963581d8fe75e29f2825a15da5c9",
+          "enSha256": "26885977ed90b336852cf05bc504f542edebde2aecc1d7d7b6a317872367248c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "60b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "878fd9c20eae319808d3479c9a78f672ce99d8605ffc946a7ba21d29668d3eb6",
+      "proposedDraftSha256": "a08673ea5c3dcd13e61b06b4540cdddd260ec70a7d934fbd8e15aa75470d7c43",
+      "textHash": "324c1ab3",
+      "reconstructedSourceSha256": "4edfde0120dfcfc9ede0e4dec43df9cb976662bed595bae625359ea47ea7e11b",
+      "words": 470,
+      "rangeCount": 26,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: successive common-feature inferences, rival scriptural derivations, guaranteed versus possible frequency, voluntary barley proposal rejected, exclusion criteria.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "logic",
+          "heAnchor": "שלא הוכשרה לבא בעשיר כבעני",
+          "before": "which is not suitable to come either as the meal offering of a wealthy person or as the meal offering of a poor person",
+          "after": "which is not available to wealthy and poor people alike",
+          "heSha256": "e570fe42451e8897d765b803c4044e164ba1b5b77829b14021f623594ce78892",
+          "enSha256": "59f421dd624b215fc2dd9b9fef405cbabc99e28edb292ed84d62096524cb9c5e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שכן מצויין",
+          "proposedNote": "Rabbi Shimon means potential recurrence during the year; Rabbi Yehuda instead emphasizes guaranteed yearly occurrence.",
+          "heSha256": "7b013df848982fee0c7329f699334912b52ac660def24d0d04105edb4d4d9adb",
+          "enSha256": "142a5a980664e1235ff666f032a4dda76515078c47362402453bb448ba547abf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כולה לאישים",
+          "proposedNote": "Being fully burned does not alone establish the bringing-near requirement; the next textual exclusion is decisive.",
+          "heSha256": "f2058fb949f3677812fb824d28bebb4c073d3a8acc77f306c66296c58b3b0edc",
+          "enSha256": "9dd1a58160e030a14db91c4a3824cf215b8be78bc337f65fab4eb5524bcf67ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "61a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "07e26d6cb52d91e04ee781f2be97d6aa44b64aedd99155bf2ba86f3358862fc8",
+      "proposedDraftSha256": "84e046dc287004e3c805884a051ea7ec02da6717a9142dcf5a75e907ae5359a0",
+      "textHash": "77c340f0",
+      "reconstructedSourceSha256": "0141f9a63feee581e593201b94aafe9b84d3b84a96441d97ec7de7fad4e85702",
+      "words": 377,
+      "rangeCount": 22,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: three exclusion criteria, handful derivation, waving categories, order and zones, three offerings/two rites, first-fruit analogy.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "יש מהן לאישים ... יש מהן לכהנים",
+          "proposedNote": "All three shared features belong to Rabbi Shimon’s inclusion argument, not necessarily the first tanna’s rule.",
+          "heSha256": "e614f5c21e1ce92555aebd9149368cb645e709e6a5854628ae80b7cddde89586",
+          "enSha256": "df07f008d365eb59a162045207edccd62cce8461159cc009db18dab73151ed68",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ואין בהם סמיכה",
+          "proposedNote": "The bracketed communal peace-offering clause is present in the pinned witness and must be retained.",
+          "heSha256": "61aa6f1e4609b9514b4c3c5e932ff5c5367efa218a9e35b089878b354ac351a2",
+          "enSha256": "f9ec06158875d162a67f0920d03604143c4d9188e75f4bfb5611924d7a6c3ccf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תנופה ולא תנופות",
+          "proposedNote": "Separate waving is sufficient after the fact; the baraita does not require both joint and separate performance.",
+          "heSha256": "ef65a846c2d2315c8bbe41029ab45bbe89f6c79b621a57afb578e1988fe4a0d6",
+          "enSha256": "8e4a20a3ae25446ab5602025fcbc7b0b8beb55d4d01d4075c3e4beb00fb8db19",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "61b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6b9ca3aba4f3cc39bac49ba3c3595f8a4185dc94a15419286fe3214363dce344",
+      "proposedDraftSha256": "519efb651e519888d52e4a48059223db9e409d4aecd9c2fb0dc5e14a4a17f450",
+      "textHash": "ee851e94",
+      "reconstructedSourceSha256": "46fd691ed38abda1f1bb9826a609affe8b8b00a9e28b160fbf9eec2639dcf300",
+      "words": 211,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: two-way analogy, attribution preference, owner and priest roles, eligible offerings and explicit inclusion of converts and freed persons.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "רב גבריה",
+          "proposedNote": "The source describes Rabbi Eliezer ben Yaakov’s standing as the reason for cited attribution; the witness adds a broader legal maxim as explanation.",
+          "heSha256": "bef3efb02004094745dcbde672758d269ec079d73fb7f4f39412d3a43743f95b",
+          "enSha256": "527f77de28f3e565217af33b28f7524ad1167d50d805d94f1db47f8906413f00",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "קרבנן טעון תנופה",
+          "proposedNote": "The obligation attached to the offering differs from the owner’s personal participation in the rite.",
+          "heSha256": "25ce23fa00fe454fcecc73bfda3ed172e156dc9bb6f3e773d80429988f8045b8",
+          "enSha256": "320ba2ef51d876e0a422a9b6e5522044bd4c2fc5a9e91b8350b0f25626c685e7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "גרים ועבדים משוחררין",
+          "proposedNote": "The baraita explicitly includes converts and emancipated slaves in owner participation; do not conflate birth status with the previous exclusion.",
+          "heSha256": "33ed043ecf353faba27ce75b5f3646038bf09519188e0cefa31051f8b16f22be",
+          "enSha256": "14cf2695903d2b357b3594f92d5ccf4696ce757036ea7e3e24f717d349d8a67d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
