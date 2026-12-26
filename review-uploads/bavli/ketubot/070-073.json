@@ -1,6 +1,7 @@
 {
   "dapim": {
     "70a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
@@ -9,42 +10,49 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Hisda cites Mar Ukva: the court gives sons all they need, whether the father said give a shekel or not more than a shekel.",
           "end": "g25",
           "start": "g8"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "How can the father's words be disregarded, given Rabbi Meir's principle that the dead's wishes must be fulfilled?",
           "end": "g36",
           "start": "g26"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The court reads this specific limit as a way of encouraging thrift, not leaving the sons without adequate support.",
           "end": "g50",
           "start": "g37"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "A mishna in Gittin: children's acquisitions and sales are valid for movables but not for real estate.",
           "end": "g58",
           "start": "g51"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rafram limits this to cases without a guardian; where a guardian exists, even movable transactions are void.",
           "end": "g76",
           "start": "g59"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "From where does one know this, and perhaps the rule applies only where a third party is present?",
           "end": "g89",
           "start": "g77"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The general rule that a minor’s action is ineffective would be unnecessary if the mishna concerned only funds entrusted to another. It supports Rafram’s distinction.",
           "end": "g105",
@@ -52,29 +60,40 @@
         },
         {
           "cat": "statement",
-          "en": "Chapter-ending formula, followed by the next mishna on a husband's vow prohibiting his wife from benefit.",
-          "end": "g110",
+          "en": "Traditional chapter colophon for Metziat Ha’isha.",
+          "end": "g109",
           "start": "g106"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Mishna: a husband's vows against his wife's benefit require support by a trustee up to thirty days, otherwise divorce, with Rabbi Yehuda and Rabbi Yosei giving differing periods.",
+          "en": "Next Mishnah marker.",
+          "end": "g110",
+          "start": "g110"
+        },
+        {
+          "arg": "a3",
+          "cat": "statement",
+          "en": "The new Mishnah distinguishes prohibitions on benefit, particular produce and adornment, with additional conditions on duration and marital settlement.",
           "end": "g193",
           "start": "g111"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "If he is already obligated to support her under the marriage contract, how can he vow to remove that obligation?",
           "end": "g205",
           "start": "g194"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "A mishna on a wife's konam vow shows one cannot remove a prior obligation by vow, so the husband likewise cannot.",
           "end": "g234",
           "start": "g206"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rather, he can tell her to support herself from her own earnings, so the vow is effective within that framework.",
           "end": "g243",
@@ -84,161 +103,195 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "1494d7e6",
-      "version": 2
+      "version": 4
     },
     "70b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
-          "cat": "question",
-          "en": "If the wife can say she will neither be supported nor work, why does a konam vow not require nullification by him?",
-          "end": "g41",
+          "arg": "a1",
+          "cat": "statement",
+          "en": "Completes the prior assumption that the vow implies substitution of earnings for support.",
+          "end": "g5",
           "start": "g0"
         },
         {
-          "cat": "answer",
-          "en": "Rather, the mishna concerns a husband who explicitly tells her to spend her own earnings on her support.",
-          "end": "g60",
-          "start": "g42"
+          "arg": "a1",
+          "cat": "attack",
+          "en": "The counterexample asks why the wife’s vow cannot similarly imply a waiver of her support right.",
+          "end": "g47",
+          "start": "g6"
         },
         {
+          "arg": "a1",
+          "cat": "answer",
+          "en": "The Gemara requires an express instruction, rather than reading it automatically into the vow.",
+          "end": "g60",
+          "start": "g48"
+        },
+        {
+          "arg": "a2",
           "cat": "question",
           "en": "If he supports her by letting her use her earnings, why does she need a trustee at all?",
           "end": "g73",
           "start": "g61"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Ashi: her earnings cover major needs but not minor ones, so a trustee supplies the balance.",
           "end": "g82",
           "start": "g74"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "What are the minor needs, and if she is accustomed to them, why would she need a trustee?",
           "end": "g100",
           "start": "g83"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "She was used to such provisions at her father's house, accepted a lower standard, and now that he vowed she wants her old standard back.",
           "end": "g122",
           "start": "g101"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "What is different about the thirty-day period in the mishna?",
           "end": "g130",
           "start": "g123"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "One explanation is that indirect support becomes publicly demeaning after thirty days.",
           "end": "g145",
           "start": "g131"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Alternatively, the vow was made while she was betrothed and the marriage time had arrived, so she may eat from his property.",
           "end": "g168",
           "start": "g146"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "If so, what is the difference between thirty days and longer?",
           "end": "g176",
           "start": "g169"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Within thirty days the trustee acts effectively; longer, he neglects her until she can no longer bear it.",
           "end": "g184",
           "start": "g177"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Alternatively, she was betrothed when he vowed and later married him, after which she may still be entitled to ask for divorce.",
           "end": "g205",
           "start": "g185"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Is the rule for blemishes, where either party may demand divorce, applicable to sustenance too?",
           "end": "g216",
           "start": "g206"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Rather, the case is as first answered: he told her to support herself, or the vow was taken during betrothal.",
           "end": "g219",
           "start": "g217"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Mishna: if the vow lasts up to thirty days he must appoint a trustee to support his wife.",
           "end": "g224",
           "start": "g220"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Does a trustee not perform the husband's agency, so that the vow forbidding benefit would apply to the trustee's support?",
           "end": "g230",
           "start": "g225"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Rav Huna distinguishes a voluntary provider from an agent appointed through a direct instruction.",
           "end": "g237",
           "start": "g231"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "When a husband says this, is the one who responds not performing the husband's agency?",
           "end": "g243",
           "start": "g238"
         },
         {
+          "arg": "a8",
           "cat": "proof",
           "en": "A mishna on a man in a pit who asked that whoever hears his voice write a divorce shows those who hear act as his agents.",
           "end": "g260",
           "start": "g244"
         },
         {
-          "cat": "attack",
-          "en": "The comparison fails: there he commanded that a bill be written, here he merely said whoever supports her will not lose out.",
+          "arg": "a8",
+          "cat": "defense",
+          "en": "A command to write creates agency, whereas a general assurance to whoever supports her need not.",
           "end": "g271",
           "start": "g261"
         },
         {
+          "arg": "a8",
           "cat": "attack",
           "en": "Rabbi Ami: on Shabbat fire, one may say whoever extinguishes it will not lose out, which seems to contradict the distinction.",
           "end": "g290",
           "start": "g272"
         },
         {
+          "arg": "a8",
           "cat": "answer",
           "en": "The fire case serves only to exclude other Shabbat prohibitions, not to create an agency.",
           "end": "g295",
           "start": "g291"
         },
         {
+          "arg": "a8",
           "cat": "attack",
           "en": "Rabba cites a mishna: a man vowed off from benefit may use a storekeeper's hint, but not say whoever sustains him will not lose out, which would appoint an agent.",
           "end": "g336",
           "start": "g296"
         },
         {
+          "arg": "a8",
           "cat": "defense",
           "en": "The tanna speaks in the style of it is not necessary, and the storekeeper is not an agent, since no explicit command was given.",
           "end": "g364",
           "start": "g337"
         },
         {
+          "arg": "a9",
           "cat": "statement",
           "en": "The mishna's case restated: one under a benefit vow may use a storekeeper, a worker, or a gift or ownerless objects; Rabbi Yosei prohibits the last.",
           "end": "g466",
           "start": "g365"
         },
         {
+          "arg": "a9",
           "cat": "question",
           "en": "What is the reason for Rabbi Yosei's ruling, and is it a rabbinic decree?",
           "end": "g473",
@@ -248,197 +301,188 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "8090a40c",
-      "version": 2
+      "version": 4
     },
     "71a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The incident at Beit Choron is introduced as the case under discussion",
           "end": "g2",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Yehuda states his view on the period for an Israelite husband",
           "end": "g9",
           "start": "g3"
         },
         {
-          "cat": "answer",
-          "en": "Identifies Rabbi Yehuda's view as the anonymous tanna's view",
+          "arg": "a1",
+          "cat": "question",
+          "en": "Why add Rabbi Yehuda’s position if it appears identical to the first tanna?",
           "end": "g11",
           "start": "g10"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Abaye explains why the case of the priest's daughter is taught",
+          "en": "Abaye explains that the new element is the rule concerning a priest’s wife.",
           "end": "g16",
           "start": "g12"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rava states the rule about full and deficient months",
           "end": "g24",
           "start": "g17"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav limits the waiting interval to a specified term. If no term was specified he requires immediate divorce with settlement.",
           "end": "g36",
           "start": "g25"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Shmuel instead allows delay even without a stated term because a ground for dissolution may be found.",
           "end": "g46",
           "start": "g37"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Objection that the two authorities already disagreed on this once",
           "end": "g51",
           "start": "g47"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The mishnah on a husband's vow about intimacy, with the Houses' disputed periods",
           "end": "g65",
           "start": "g52"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Restatement of Rav's view on explicit versus ambiguous vows",
           "end": "g75",
           "start": "g66"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Restatement of Shmuel's view that even ambiguous vows give no grounds to divorce",
+          "en": "Shmuel allows the waiting period for an indefinite vow because it may be dissolved, rather than requiring immediate divorce.",
           "end": "g86",
           "start": "g76"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Explains why both rulings are needed, each applying to a different case",
           "end": "g121",
           "start": "g87"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "A mishnah on a husband's vow that his wife taste no fruit, requiring divorce and payment",
           "end": "g133",
           "start": "g122"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Objection: Rav's reading works, but Shmuel's reading of the mishnah is difficult",
           "end": "g142",
           "start": "g134"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks what case the mishnah is actually dealing with",
           "end": "g145",
           "start": "g143"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Explains the case where the wife vowed and the husband upheld it, per Rabbi Meir",
           "end": "g166",
           "start": "g146"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Objection from a baraita on a wife who vowed as a Nazirite",
           "end": "g175",
           "start": "g167"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Meir and Rabbi Yehuda hold that the wife gave the finger between her teeth",
           "end": "g186",
           "start": "g176"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Baraita ruling: the husband may annul, or else she is divorced without her ketubah",
           "end": "g200",
           "start": "g187"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Yosei and Rabbi Elazar's view on the husband's annulment and the ketubah",
           "end": "g225",
           "start": "g201"
         },
         {
-          "cat": "statement",
-          "en": "Reverses the attributions, assigning the opposite view to the named sages",
-          "end": "g239",
+          "arg": "a4",
+          "cat": "answer",
+          "en": "A provisional reversal aligns Rabbi Meir and Rabbi Yehuda with responsibility for ratification, but raises a problem regarding Rabbi Yosei.",
+          "end": "g244",
           "start": "g226"
         },
         {
-          "cat": "statement",
-          "en": "Rabbi Yosei is said to hold that the wife gave the finger",
-          "end": "g244",
-          "start": "g240"
-        },
-        {
-          "cat": "proof",
-          "en": "Mishnah: Rabbi Yosei says in poverty without a fixed amount",
-          "end": "g253",
+          "arg": "a5",
+          "cat": "attack",
+          "en": "The Mishnah challenges the reassignment of Rabbi Yosei; a further proposal then raises the same issue for Rabbi Yehuda.",
+          "end": "g272",
           "start": "g245"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Proposes emending the attribution to Rabbi Meir and Rabbi Yosei",
-          "end": "g260",
-          "start": "g254"
-        },
-        {
-          "cat": "statement",
-          "en": "Rabbi Yehuda and Rabbi Elazar hold that the wife gave the finger",
-          "end": "g272",
-          "start": "g261"
-        },
-        {
-          "cat": "proof",
-          "en": "Mishnah: Rabbi Yehuda says in Israel one day he must fulfill",
-          "end": "g280",
+          "en": "Another Mishnah prompts a three-to-one attribution proposal, followed by consideration of the paired format.",
+          "end": "g301",
           "start": "g273"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "Proposed emendation of the attributions to fit the mishnah's pattern",
-          "end": "g301",
-          "start": "g281"
-        },
-        {
-          "cat": "answer",
-          "en": "Alternative emendation: Rabbi Meir and Rabbi Elazar say she gave",
-          "end": "g309",
+          "en": "The alternative preserves pairs and acknowledges that the anonymous Mishnah need not follow Rabbi Meir.",
+          "end": "g321",
           "start": "g302"
         },
         {
-          "cat": "statement",
-          "en": "Rabbi Yehuda and Rabbi Yosei say the husband gives",
-          "end": "g316",
-          "start": "g310"
-        },
-        {
-          "cat": "attack",
-          "en": "Objection: the anonymous ruling does not follow Rabbi Meir",
-          "end": "g321",
-          "start": "g317"
-        },
-        {
+          "arg": "a7",
           "cat": "statement",
           "en": "Rabbi Yosei holds in poverty without a fixed amount, so the husband may annul",
           "end": "g332",
           "start": "g322"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "Contradiction from a baraita listing vows the husband may annul",
           "end": "g342",
@@ -454,17 +498,20 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "6b6e5dbb",
-      "version": 2
+      "version": 4
     },
     "71b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks what case the colored-garments example is actually dealing with",
           "end": "g4",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Explains that the vow concerns matters between the husband and wife",
           "end": "g7",
@@ -477,174 +524,203 @@
           "start": "g8"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Huna holds that the husband can annul such a vow",
           "end": "g31",
           "start": "g27"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Adda bar Ahava holds the husband cannot annul, using the fox-in-the-dirt analogy",
           "end": "g46",
           "start": "g32"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks what case is meant once the view that the husband cannot annul is set aside",
           "end": "g49",
           "start": "g47"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "She makes the restriction affecting intimacy conditional upon adorning herself; the vow thereby affects spouses directly.",
           "end": "g61",
           "start": "g50"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rav Kahana's rulings on intercourse vows and whether the husband may annul them",
+          "en": "Rav Kahana distinguishes two vow formulations by their relation to a prior obligation and permissible annulment. The historical coercive language is not permission to disregard consent.",
           "end": "g83",
           "start": "g62"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks why she does not simply avoid adorning herself to avoid the prohibition",
           "end": "g89",
           "start": "g84"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "She would be called repulsive, so she will eventually adorn herself",
           "end": "g94",
           "start": "g90"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks why immediate divorce is required when the Houses set one or two weeks",
           "end": "g103",
           "start": "g95"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The text distinguishes his own vow, for which he can cool off, from his leaving her vow in effect.",
           "end": "g127",
           "start": "g104"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Yosei says that in poverty, with no fixed amount, the husband may annul",
           "end": "g134",
           "start": "g128"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks what the fixed amount of time is",
           "end": "g136",
           "start": "g135"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav Yehuda, citing Shmuel, sets the fixed amount at twelve months",
           "end": "g143",
           "start": "g137"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rabbah bar bar Chana, citing Rabbi Yochanan, sets it at ten years",
           "end": "g152",
           "start": "g144"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav Chisda, citing Avimi, sets it by festivals, and thirty days when wealthy",
           "end": "g165",
           "start": "g153"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Asks why the wealthy period is thirty days",
           "end": "g169",
           "start": "g166"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Abaye explains that a respectable woman enjoys her adornments' scent for thirty days",
           "end": "g179",
           "start": "g170"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "Mishnah: a husband who forbids his wife to visit her father's house, depending on whether he is in town",
           "end": "g209",
           "start": "g180"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "Mishnah: a husband who forbids visits to a mourning or feasting house must divorce",
           "end": "g225",
           "start": "g210"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "Mishnah: a husband who alleges another reason may bind her by conditions, else divorce",
           "end": "g252",
           "start": "g226"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Objection: the mishnah seems inconsistent about one versus two or three festivals",
           "end": "g273",
           "start": "g253"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Abaye resolves the final clause as referring to the priest's daughter, per Rabbi Yehuda",
           "end": "g281",
           "start": "g274"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "Rabbah bar Ulla resolves the difficulty by distinguishing a pursued wife from one who is not",
+          "en": "Rabba bar Ulla distinguishes eagerness to visit her family from lack of that eagerness, resolving the differing intervals.",
           "end": "g292",
           "start": "g282"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "Verse from Song of Songs supports the image of a wife who found peace",
           "end": "g301",
           "start": "g293"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Rabbi Yochanan compares the wife to a bride found whole in her father-in-law's house",
           "end": "g315",
           "start": "g302"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "Verse from Hosea supports the pursued-wife image",
           "end": "g318",
           "start": "g316"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "Verse from Hosea on being called husband rather than master",
           "end": "g330",
           "start": "g319"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "Rabbi Yochanan concludes the bride is like one in her father-in-law's house, not her father's",
           "end": "g340",
           "start": "g331"
         },
         {
+          "arg": "a8",
           "cat": "proof",
           "en": "Mishnah on a husband who forbids his wife's visits is cited again",
           "end": "g344",
           "start": "g341"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "Begins an objection about whether the rule for banquet houses is understood as granted",
           "end": "g347",
@@ -654,269 +730,293 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "d207c41f",
-      "version": 2
+      "version": 4
     },
     "72a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks what locking before her means in the case of a house of mourning",
           "end": "g8",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Preventing attendance deprives her of reciprocal communal care; the two reports refer to eulogizing or accompanying her.",
           "end": "g23",
           "start": "g9"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "A baraita on Ecclesiastes supports going to a house of mourning over a feast",
           "end": "g69",
           "start": "g24"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Restates that a husband who has another reason may keep her in the house",
           "end": "g76",
           "start": "g70"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks what the other reason refers to",
           "end": "g79",
           "start": "g77"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Yehuda citing Shmuel: it means people who are licentious there, qualified by Rav Ashi",
           "end": "g103",
           "start": "g80"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Mishnah clause: a husband who makes a condition on her conduct",
           "end": "g108",
           "start": "g104"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Yehuda citing Shmuel explains the condition as matters of disgrace",
           "end": "g117",
           "start": "g109"
         },
         {
-          "cat": "proof",
-          "en": "Mishnah clause: she fills and empties a pit",
+          "arg": "a2",
+          "cat": "statement",
+          "en": "Returns to the Mishnah’s disputed condition about filling and emptying.",
           "end": "g122",
           "start": "g118"
         },
         {
-          "cat": "statement",
-          "en": "Rav Yehuda citing Shmuel: the clause is that she fills and spills",
+          "arg": "a3",
+          "cat": "answer",
+          "en": "Shmuel offers a euphemistic reading relating to reproductive coercion, without giving a reliable medical method.",
           "end": "g129",
           "start": "g123"
         },
         {
-          "cat": "proof",
-          "en": "Baraita specifies that she fills ten measures of water and pours them out",
+          "arg": "a3",
+          "cat": "statement",
+          "en": "A baraita reads the clause as a demand for pointless labor.",
           "end": "g137",
           "start": "g130"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Asks what difference the baraita makes if Shmuel's reading already gives the ruling",
-          "end": "g151",
+          "en": "The Gemara asks why pointless labor matters; Rabbi Yohanan’s response concerns the indignity of appearing irrational.",
+          "end": "g165",
           "start": "g138"
         },
         {
-          "cat": "answer",
-          "en": "Rabbah bar bar Chana citing Rabbi Yochanan: she is divorced because she seems foolish",
-          "end": "g165",
-          "start": "g152"
-        },
-        {
+          "arg": "a3",
           "cat": "proof",
           "en": "Mishnah ruling: a husband who forbids his wife to borrow or lend household tools must divorce",
           "end": "g183",
           "start": "g166"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Introduces a baraita that teaches the same ruling",
           "end": "g186",
           "start": "g184"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Baraita ruling on the same household-tool prohibitions, and on a wife who vows against them",
           "end": "g229",
           "start": "g187"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Mishnah: the list of women divorced without their ketubah, starting with one who transgresses Moses's law",
           "end": "g255",
           "start": "g230"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Mishnah on what counts as Jewish custom, including uncovered head and gossiping",
           "end": "g291",
           "start": "g256"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Asks how the case works when the husband does not know whether she is impure",
+          "en": "The question is how the husband learns that produce was not tithed, since if he knows he can abstain.",
           "end": "g302",
           "start": "g292"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "She says a named priest determined the produce was prepared; inquiry reveals her claim was false.",
+          "en": "A claimed preparation by a named priest proves false on inquiry.",
           "end": "g315",
           "start": "g303"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Mishnah clause: he has intercourse with her while she is a menstruant",
           "end": "g317",
           "start": "g316"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks how the case works when the husband knows or does not know her status",
           "end": "g327",
           "start": "g318"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Explains the ruling by citing Rav Chinena bar Kahana's teaching from Shmuel",
           "end": "g334",
           "start": "g328"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Shmuel's source: a menstruant counts the days for herself, from a verse in Leviticus",
           "end": "g349",
           "start": "g335"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Explains the case where a sage declared the blood clean, and offers an alternative reading",
           "end": "g364",
           "start": "g350"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rav Yehuda's ruling: a husband who has intercourse with a known menstruant is flogged",
           "end": "g377",
           "start": "g365"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Mishnah clause: she does not separate challah",
           "end": "g381",
           "start": "g378"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks how the case works when the husband knows or does not know her status with dough",
           "end": "g392",
           "start": "g382"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Explains the case where someone told her the dough was prepared and she was found lying",
           "end": "g405",
           "start": "g393"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Mishnah clause: she vows and does not keep it",
           "end": "g408",
           "start": "g406"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "A teaching that because of unkept vows, children die",
-          "end": "g415",
+          "en": "The cited homiletic warning associates broken vows with harm to children through an interpretive reading of Ecclesiastes. This is not a factual or medical causal claim.",
+          "end": "g436",
           "start": "g409"
         },
         {
+          "arg": "a6",
           "cat": "proof",
-          "en": "Verse from Ecclesiastes supports the warning against vows",
-          "end": "g426",
-          "start": "g416"
-        },
-        {
-          "cat": "answer",
-          "en": "Explains what the works of a man's hands are: his children and daughters",
-          "end": "g436",
-          "start": "g427"
-        },
-        {
-          "cat": "proof",
-          "en": "Rav Nachman derives the same point from a verse in Jeremiah",
+          "en": "Rav Nahman offers a second homiletic reading from Jeremiah.",
           "end": "g451",
           "start": "g437"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Baraita: Rabbi Meir says a man who knows his wife vows and does not keep them should re-vow",
           "end": "g464",
           "start": "g452"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Asks how he can fix it by re-vowing",
           "end": "g470",
           "start": "g465"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Proposes that he provoke her so she vows in front of him, then annuls the vow",
           "end": "g476",
           "start": "g471"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "Objection: a person does not dwell with a snake in a basket",
           "end": "g483",
           "start": "g477"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "Baraita: Rabbi Yehuda says if she does not separate challah, he should separate after her",
           "end": "g498",
           "start": "g484"
         },
         {
+          "arg": "a8",
           "cat": "attack",
           "en": "Same objection: a person does not dwell with a snake in a basket",
           "end": "g504",
           "start": "g499"
         },
         {
+          "arg": "a8",
           "cat": "answer",
           "en": "Resolves the two baraitot by distinguishing the cases of the two authorities",
           "end": "g521",
           "start": "g505"
         },
         {
+          "arg": "a8",
           "cat": "proof",
           "en": "Mishnah clause on going out with uncovered head as Jewish custom",
           "end": "g527",
           "start": "g522"
         },
         {
+          "arg": "a8",
           "cat": "answer",
           "en": "Explains that uncovered head is a Torah law",
           "end": "g531",
           "start": "g528"
         },
         {
+          "arg": "a8",
           "cat": "proof",
           "en": "Verse from Numbers on uncovering the woman's head",
           "end": "g539",
@@ -932,167 +1032,194 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "c7a880b3",
-      "version": 2
+      "version": 4
     },
     "72b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
-          "cat": "question",
-          "en": "Asks whether the head-covering rule applies to the fine winding of hair, and what Jewish custom requires",
+          "cat": "answer",
+          "en": "The discussion distinguishes minimal Torah covering from a more substantial covering required by customary standards.",
           "end": "g8",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Yoḥanan means a basket used as minimal head covering, not a particular method of winding hair.",
           "end": "g23",
           "start": "g9"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Rabbi Zeira asks where the act occurs, since in the market it is Jewish custom",
           "end": "g42",
           "start": "g24"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The intermediate case is passage through an alley from one courtyard to another.",
           "end": "g51",
           "start": "g43"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Mishnah clause: she spins in the market",
           "end": "g53",
           "start": "g52"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Yehuda citing Shmuel on showing her arms, and Rav Chisda citing Avimi on spinning facing her",
           "end": "g70",
           "start": "g54"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Mishnah clause: she speaks with every person",
           "end": "g74",
           "start": "g71"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Yehuda citing Shmuel: this applies to a woman who plays with young men",
           "end": "g83",
           "start": "g75"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rabbah bar bar Chana recounts an anecdote about Rav Akiva and a woman spinning facing him",
+          "en": "Rabba bar bar Hanna recounts an episode involving spinning and a request for a spindle in Rav Ukva’s presence.",
           "end": "g117",
           "start": "g84"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Asks what Rav Akiva made of this anecdote",
+          "en": "Which of the Mishnah’s categories did Rav Ukva invoke?",
           "end": "g123",
           "start": "g118"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Ravina and the sages explain the case as spinning in the market and speaking with everyone",
+          "en": "Ravina and the Rabbis give different identifications.",
           "end": "g139",
           "start": "g124"
         },
         {
-          "cat": "proof",
-          "en": "Mishnah clause: Abba Shaul says even one who curses her children before her",
+          "arg": "a3",
+          "cat": "statement",
+          "en": "Abba Shaul’s case concerns a curse against the husband’s parents.",
           "end": "g146",
           "start": "g140"
         },
         {
-          "cat": "statement",
-          "en": "Rav Yehuda citing Shmuel: this applies to one who curses her children in front of their father",
+          "arg": "a4",
+          "cat": "answer",
+          "en": "Shmuel’s interpretation extends the case to an insult against the grandparents in front of the husband’s children.",
           "end": "g155",
           "start": "g147"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "Verse from Genesis about Ephraim and Manasseh supports the sentiment",
+          "en": "The Genesis verse is offered as a mnemonic linking generations.",
           "end": "g165",
           "start": "g156"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbah tells of a woman who told her father-in-law to be eaten by a lion before her son",
           "end": "g174",
           "start": "g166"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Mishnah clause: Rabbi Tarfon says even one who is loud",
           "end": "g179",
           "start": "g175"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks what counts as being loud",
           "end": "g181",
           "start": "g180"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rav Yehuda citing Shmuel: loudness during intimate matters",
           "end": "g191",
           "start": "g182"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "A baraita reads the clause as speaking loudly in a courtyard so the neighbors hear",
+          "en": "The baraita proposes a different explanation involving a voice heard from another courtyard.",
           "end": "g200",
           "start": "g192"
         },
         {
+          "arg": "a6",
           "cat": "attack",
-          "en": "Objection: it would then belong among the blemishes in the mishnah",
+          "en": "The proposal would belong in the later section about physical conditions.",
           "end": "g204",
           "start": "g201"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "Concludes that the matter is clear, as taught at the start",
+          "en": "The initial explanation concerning quarrels is retained.",
           "end": "g208",
           "start": "g205"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "Mishnah on betrothal on condition of no vows or blemishes, and which blemishes disqualify",
           "end": "g254",
           "start": "g209"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Explains why the mishnah teaches the same rule in both betrothal and ketubah contexts",
           "end": "g277",
           "start": "g255"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Rabbi Yochanan citing Rabbi Shimon ben Yehotzadak: vows that forbid meat, wine and bright clothing",
           "end": "g296",
           "start": "g278"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "Baraita with the same vows described as causing affliction of the soul",
           "end": "g317",
           "start": "g297"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Rav Pappa asks whether the rule applies to the first clause or the last",
           "end": "g333",
           "start": "g318"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Rav Ashi explains the rule applies to the first clause, to matters that people care about",
           "end": "g354",
@@ -1108,61 +1235,64 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "4fd18712",
-      "version": 2
+      "version": 4
     },
     "73a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Rejects the proposed reading of Rav's reasoning",
-          "end": "g3",
+          "en": "Abaye rejects the theory that the later marriage wholly waives the monetary condition.",
+          "end": "g10",
           "start": "g0"
         },
         {
-          "cat": "attack",
-          "en": "The proposed waiver of a prior condition is rejected as an account of Rav; he relies instead on the presumed intent of the later act.",
-          "end": "g10",
-          "start": "g4"
-        },
-        {
-          "cat": "statement",
-          "en": "Rav's reason: a man does not make intercourse like intercourse of harlotry",
+          "arg": "a2",
+          "cat": "answer",
+          "en": "He instead distinguishes presumed intent to establish a valid marriage from waiver of the condition for payment.",
           "end": "g19",
           "start": "g11"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Recalls an earlier dispute about a minor who did not refuse and later married",
           "end": "g31",
           "start": "g20"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The separate Rav/Shmuel ruling is about whether a divorce is needed from the second man.",
           "end": "g42",
           "start": "g32"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Explains that each authority speaks of a different case, so both rulings are needed",
           "end": "g73",
           "start": "g43"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Mishnah: if he entered ordinarily and vows were found, she leaves without her ketubah",
           "end": "g83",
           "start": "g74"
         },
         {
-          "cat": "question",
-          "en": "Asks why the mishnah does not require a get in that case",
+          "arg": "a2",
+          "cat": "proof",
+          "en": "The Mishnah’s denial of settlement implies that a divorce instrument is still needed.",
           "end": "g90",
           "start": "g84"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Suggests the mishnah refutes Shmuel's view about betrothal on condition",
+          "en": "If this concerns conditional betrothal followed by ordinary marriage, it challenges Shmuel; the reply follows on 73b.",
           "end": "g98",
           "start": "g91"
         }
@@ -1170,143 +1300,166 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "a2484d0a",
-      "version": 2
+      "version": 4
     },
     "73b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
-          "en": "Clarifies the cases: ordinary betrothal and marriage versus conditional betrothal and ordinary marriage",
-          "end": "g15",
+          "en": "Shmuel’s position is defended by reading the Mishnah’s latter clause as ordinary betrothal followed by ordinary marriage.",
+          "end": "g4",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Asks why the mishnah did not simply teach the ordinary-marriage case with an a fortiori argument",
+          "en": "The Gemara asks why the earlier clause did not state the more informative conditional-betrothal and ordinary-marriage case.",
           "end": "g39",
-          "start": "g16"
+          "start": "g5"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Explains that the mishnah does teach that case, in the conditional-betrothal formulation",
           "end": "g58",
           "start": "g40"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Mishnah: betrothed ordinarily and married ordinarily, she leaves without her ketubah",
           "end": "g69",
           "start": "g59"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Asks why a ketubah is not required here while a get is",
-          "end": "g77",
+          "en": "Why distinguish financial payment from the required divorce instrument? The proposed financial rationale seems relevant to both.",
+          "end": "g85",
           "start": "g70"
         },
         {
-          "cat": "answer",
-          "en": "Explains by reference to the husband who does not want a vow-taking wife",
+          "arg": "a1",
+          "cat": "attack",
+          "en": "The Gemara explicitly presses the objection against requiring a divorce instrument.",
           "end": "g88",
-          "start": "g78"
+          "start": "g86"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbah and Rav Chisda hold that a get is required by rabbinic enactment",
           "end": "g100",
           "start": "g89"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rava states a principle: lenient for money matters, stringent for prohibitions",
           "end": "g112",
           "start": "g101"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbah: the dispute concerns error about two women, but an error about one woman needs no get",
           "end": "g128",
           "start": "g113"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Abaye objects that the mishnah on error about one woman refutes this",
           "end": "g140",
           "start": "g129"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Proposes that the statement should be formulated as it was originally said",
           "end": "g145",
           "start": "g141"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rabba limits the dispute to one woman in two circumstances analogous to the two-woman case.",
           "end": "g165",
           "start": "g146"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Abaye objects with a baraita on betrothal in error and a minor who betrothed",
           "end": "g183",
           "start": "g166"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Baraita continuation: whether the husband acquires, according to Rabbi Shimon ben Yehuda and Rabbi Yishmael",
           "end": "g201",
           "start": "g184"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Objection: here it is an error about one woman, and they disagree",
           "end": "g208",
           "start": "g202"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks whether the dispute concerns error about vows, since the baraita explicitly teaches less-than-a-perutah",
           "end": "g228",
           "start": "g209"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Explains the case: betrothal in error with less than a perutah, and what the authorities dispute",
           "end": "g240",
           "start": "g229"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Two views on whether a man knows betrothal is not effective with less than a perutah",
           "end": "g274",
           "start": "g241"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Objection: a baraita on a father's consent to a betrothal on condition",
           "end": "g301",
           "start": "g275"
         },
         {
-          "cat": "answer",
-          "en": "Reconciles the baraita: it is like error about one woman, where the disagreement lies elsewhere",
+          "arg": "a3",
+          "cat": "attack",
+          "en": "The cited baraita again appears to contradict the proposed limitation to the two-woman analogue.",
           "end": "g312",
           "start": "g302"
         },
         {
-          "cat": "answer",
-          "en": "The reported difference is whether the father’s assent means not objecting or explicitly affirming.",
+          "arg": "a3",
+          "cat": "defense",
+          "en": "The response makes the dispute about interpreting assent: silence versus affirmative approval.",
           "end": "g333",
           "start": "g313"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Objection: the sages concede to Rabbi Eliezer on a minor who was married off by her father",
           "end": "g338",
           "start": "g334"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Baraita on a minor divorced and remarried in the father's lifetime, and the levirate or release rules",
           "end": "g385",
@@ -1316,7 +1469,7 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "6215f0a7",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
