@@ -1,0 +1,306 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "10a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4a6897471fdc42533eb9a0c078eafd5a6db3e373e21c7f72dfbf651c7fc6122d",
+      "proposedDraftSha256": "45dd2f1ac263e8bfef5f5146719d78a610251c51224c81a8af56f6dcafb60a19",
+      "textHash": "f8690d60",
+      "reconstructedSourceSha256": "5931e94672c3b966fe1102155dd7111cf6ff83d8675f158af4a9300ba63c8d39",
+      "words": 264,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs read; distinguish initial omission argument, tentative exception, failed explanations of intent, and Rava's revision.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "historical terminology",
+          "status": "note-not-correction",
+          "proposedNote": "Tereifa is the passage's classical legal category; the survival-time explanatory phrase is not modern veterinary guidance.",
+          "heSha256": "7fc0097f7326537ee784aa45c2bf039c8a62814e8472abe814213fd06f3ccf0c",
+          "enSha256": "69df9ac32a4ec9e6a429aa7a9078ec285bdc2f52d660a2d7909648113613a489",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "10b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4a58eca29ee416f87eeafc76f1a8e9c4e66e83de1b5c2e07303dc32b46e1f140",
+      "proposedDraftSha256": "1aeac438393b891291414d74b7afb66c83257f5e70b3385d53f9648b08fcce0c",
+      "textHash": "03599aff",
+      "reconstructedSourceSha256": "c0ebdca6e79c04dddfa34287000e3ea50a50da1e5d3f0d2cffb6dca5609d52aa",
+      "words": 538,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 33,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 33 pairs checked. Ancient ritual cases are addressed only through legal categories. Separated several tentative proofs, dissenting amora and alternate betrothal report.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "typo",
+          "status": "draft-correction",
+          "proposedNote": "Correct the misspelling ‘suceptible’ to ‘susceptible’.",
+          "heSha256": "8caa0adebb6f3906d0519fd3e9ade1fe8b125ce2e1ee36ea74540a0946f633c8",
+          "enSha256": "3491f41d6d3664cccba7fd6e151e51f5963d6f9d252582ef2e06c680b74d4681",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "11a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e638377cdc90c8f13f312fa144ead4221a3abf9919c23d40921961022f96566e",
+      "proposedDraftSha256": "97b4911684b63b6615dfe501fefb126142b172795aae4c7ba16de2789202c4ed",
+      "textHash": "8e6067e0",
+      "reconstructedSourceSha256": "0ad6caf227396b5cf022ad4dd1b49a0d4a691471013d1427a1b859f52b5c5f0c",
+      "words": 470,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 26,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 26 pairs checked; distinguish advice from minimum validity, object of ownership from money, and two inherited-rights cases.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "qualification precision",
+          "status": "draft-correction",
+          "proposedNote": "The ragya is the advised amount for someone who consults; the immediate following passage preserves validity at a lower qualifying valuation.",
+          "heSha256": "1490db305f0c9b4d5db48f9bef27ad34db4fdaeb1410e63da0db9e4baad94471",
+          "enSha256": "988474f4394bc1752ea2aabac827b105180ebdf17c3a7e4079b1c25b78842086",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "cross-reference",
+          "status": "draft-correction",
+          "proposedNote": "The discussion of Rabbi Yehuda's requirement appears in 9b, not 9a.",
+          "heSha256": "c1830a48d6c10490fe85300cb71cafebb9086195ed705f42ed992a8b9b8e36a6",
+          "enSha256": "80761cb6dd119a490263a01a6fe99f83f656ebb378fc20e6f0db34108b204008",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "ownership precision",
+          "status": "draft-correction",
+          "proposedNote": "Restricted benefit before redemption is a premise of the unresolved ownership question, not an established loss of title.",
+          "heSha256": "2ec5c58af003fa7a326d66dda789692784741e3939f591d0b2c523d7d21a30ac",
+          "enSha256": "69d401910ba069e2c26aa7f3c6b928f48e3223d6de1296d9823dcdf262c98f8c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "11b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4b7bdaee2d1a638a4e789adfc85c4e60840bd65ec14b92b7dd19fc70e7b25223",
+      "proposedDraftSha256": "59788a920c0ca96ba85f0c5f78ea830b6284c9e4db9a42500e659a5da5e5f2e6",
+      "textHash": "f55abfab",
+      "reconstructedSourceSha256": "12a553d54b27a056cc775aec94aa2780177cfb18750439dec23948825d33d84e",
+      "words": 234,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 11 pairs reviewed, separation versus transfer and the two kinds of teruma distinguished, plus title upon designation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "scope precision",
+          "status": "note-not-correction",
+          "proposedNote": "The broad opening statement is subsequently analyzed through the distinct categories of teruma gedola and terumat maaser. Keep the later qualification visible.",
+          "heSha256": "e927534973b603b6e92943987c21b0e59cb307e7fd9682ee0325a60597cd7f7b",
+          "enSha256": "2de9089121896c9f2a09753b79ac9cda4be2ee1783bc3854a9923fc8244610b7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "attribution precision",
+          "status": "draft-correction",
+          "proposedNote": "Rabbi Elazar supplies the amoraic explanation of the mishna rather than a continuation of the original mishna's wording.",
+          "heSha256": "eb732314d4cb5e9382714755a5962653afb98b92dc8255ce127a9a8e9c949e74",
+          "enSha256": "e1eeb22a096c0dd17d6053750206bb010339a7ab7f486bcd9fbddf5e1db2efe6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "12a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "801c555230e1138aa8bdc2a7f6ee29acbdfbcae5f919964b9f23776dce7f2aed",
+      "proposedDraftSha256": "3abff54083ae7e5a0ea24ff4e0416c5d946bd6d2993b67dfb69dfe731cd6772a",
+      "textHash": "4b1b2ea9",
+      "reconstructedSourceSha256": "09cd65f66d8dcef039d872e4f35340a06ff56ca9c7fd95cfc5b3f52762e7c9e6",
+      "words": 442,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 25 pairs read; clarified rejected analogy applications, Rabbi Meir/Rabbis case, and independent exclusion applying to both views.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "category": "unresolved scope",
+          "status": "draft-correction",
+          "proposedNote": "The baraita says equivalent to a hybrid, but ‘unsuitable for redeeming’ is only the provisional suggested application. Its final application is animal tithe.",
+          "heSha256": "46303e71cc0fc915dcece414954f414c7bafe5d31057a54694bf27efa5afe6e5",
+          "enSha256": "df9571364615396e0da21e03ab275edf50e34c94211d355708bae0909a646abd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "12b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e92177230c6212a85ca01e17018d9a3f280df09c20be0a79d57b79153b74fac9",
+      "proposedDraftSha256": "1a78a8b0fe9003a6b9fb9463e1d466b198754ee3259ed39da056bd4a23923a24",
+      "textHash": "5f22c607",
+      "reconstructedSourceSha256": "baa4196b9e519f49660b8d9d34bb260628e73f2f7c1147448f2509c939e700b6",
+      "words": 414,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 27,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 27 pairs reviewed, independent Sabbatical legal classifications, final responsibility distinction, and contradictory timing traditions clearly marked.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "sentence punctuation",
+          "status": "draft-correction",
+          "proposedNote": "The sentence ends in a comma before the next segment begins a new explanatory sentence; close it as a sentence.",
+          "heSha256": "8301917938e60441db1dbacc413b0b159ae12e410d34ee9ac2af403802393ffc",
+          "enSha256": "140e8a808e5aeaa83ec18dcbec6cb7bbe5c26a5b14eb0029a9ecc741ac75fe5c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "category": "source-form precision",
+          "status": "note-not-correction",
+          "proposedNote": "The Hebrew citation begins תנן rather than תניא; avoid asserting ‘baraita’ solely from this introductory expression, without further source identification.",
+          "heSha256": "ae0cd1481165bd5a1b4ce711d64827b45fdfd7497a5aa899a54d44616dd51285",
+          "enSha256": "20eb13fe146503b4d861d3c75e05a5727587a00a2cd09aac8b847d98ecb8916e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "13a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3c761ea0d90f5dc26c9bb52a0a9c45a4c280bc004650fb913a07c9d524f4c5ce",
+      "proposedDraftSha256": "e2e4cb50894f2d1ba17a45ca5afb3787e74830716fc7e09f0c02e13d8289a7ed",
+      "textHash": "a684051d",
+      "reconstructedSourceSha256": "d0f9eafc5da6c8e4b645a9d82a3f67f996afb50dc1a6dd43e82f38fa2dc2d913",
+      "words": 501,
+      "rangeCount": 41,
+      "oldRangeCount": 41,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 25 aligned pairs and all 41 ranges; separately verified 26 raw Hebrew and English cells, one empty English at raw coordinate 24:7. Preserve exact classical legal categories and historical framing.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "firstborn scope error",
+          "status": "draft-correction",
+          "proposedNote": "The new chapter concerns cow firstborn sanctity, not redemption of a cow's offspring; render ‘exempt from the firstborn obligation’ here.",
+          "heSha256": "7c654feda701ae31eb25b92e8d03b6a7916e8917de11f2b60139307aa01af580",
+          "enSha256": "b5cbfa54f93a8e0cb9ce116bc75edc74c7df634247a47d3ee6936afd6807b00a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": [
+        {
+          "rawIndex": 7,
+          "category": "blank-comparative-English-chapter-closer",
+          "status": "separate-unpaired-source-note",
+          "proposedIndependentCorrection": "We shall return to you, One Who Purchases a Donkey Fetus.",
+          "evidence": "Raw Hebrew merged export index 24 segment 7 is the closing formula, comparative English is empty. The following cow mishna is filtered aligned index 7, not raw index 7.",
+          "hebrewRawSha256": "4cfa8d421a67bdc7e5b5b15aa51f5a6edbc0fdf0771474b96ac05ed467283d70",
+          "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "pairStatus": "unpaired"
+        }
+      ]
+    },
+    "13b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e581eacb760f0ef69e2b3cb9ebccaa3a5181b6a32dc89bee00b8749ada0b1d42",
+      "proposedDraftSha256": "973968f9f948a7b69e2bbb64fff33b39a078d5344eda2ca63edd7f0aea1c97f8",
+      "textHash": "1c7b8179",
+      "reconstructedSourceSha256": "611bf9f859c9d18f7567aadcd0795ccf31a2e8015b606d69d5ab00dd391551e4",
+      "words": 322,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 paired lines reviewed; distinction between payment and pulling, conditional attribution to Rabbi Yoḥanan/Reish Lakish, four interpretations of mistaken purchase, and historically bounded rationale.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "category": "historical legal context",
+          "status": "note-not-correction",
+          "proposedNote": "Make clear that the rationale about reliance is attributed to the tanna in a specific historical legal discussion; it is not a factual claim about present-day people or permission to mislead.",
+          "heSha256": "c880c5c93faa0af301989756e5c82213e82ae435da5e851a1292f08a13c47519",
+          "enSha256": "d0ca535d028df9aa25cc21d9dd275d1306aa0c71ac4f72153fc96a616d003cbe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "historical legal context",
+          "status": "note-not-correction",
+          "proposedNote": "Preserve the ancient hypothetical legal opinions as contrasting textual premises, not contemporary ethical or legal authorization.",
+          "heSha256": "0db3e8a92ca71c092cd82b203693f4baeacf0400240b46da4ab3cdf64a230344",
+          "enSha256": "a0bbe12dc5ace1d73593be2864eefbe7c5bcc23eebe456eca07801ceb0e226ba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
