@@ -1,0 +1,421 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "82a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "185bf8ad3fe84c2d9e810a89725608a2b6c3b0274daac6d74257b4fc1a186ecd",
+      "proposedDraftSha256": "f8087edf90caed246f3c2f343145b7a46370df8eda6a31e25a85a8050ce5e68e",
+      "textHash": "30a474b3",
+      "reconstructedSourceSha256": "6413a379f3bc60db67862c112402e14cda9cf5171adcf5d012f2b9d3d9b1a7cd",
+      "words": 282,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: signature limit and positioning, chapter closure, exception versus condition, lexical proof and conflicting baraita.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "חד חד",
+          "before": "Ben Azzai",
+          "after": "Ben Nannas",
+          "heSha256": "baa945693b4eb960a486ecfc0023ead0bfe08e55b12273db1328eaeb8e177cb9",
+          "enSha256": "b26c104f8129fe5653b4ec63c0bc92006f44aa1c7d66d78a9ddb5b071010d3d6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עבד מן השוק",
+          "proposedNote": "The historical discussion concerns eligibility to supply a signature, not an endorsement of slavery.",
+          "heSha256": "5b33a8d5d55aef3bf64d1fdce1132e61282ac080e82b557570595792d2196be8",
+          "enSha256": "bd3e0e70921af289496b8025d207c3661ec3f4d1304a7d0816a4e0ffef97ed4e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נגע צרעת בבית",
+          "proposedNote": "The passage concerns the ritual classification of house afflictions, not a modern infectious disease diagnosis.",
+          "heSha256": "9c9e376bce75bb43b9393a4483149c8a436d3f2eafc6bdde7cd482a7450eee0c",
+          "enSha256": "68e04ef554b18907299aca9a3e7a9b0485e8aebc84ae8ec557dd90dfdf3f3c5a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Gittin 82a g66–g68",
+        "source": "הדרן עלך הזורק",
+        "translationDraft": "We shall return to you, chapter HaZorek.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "7463ba9f88cca584915a80d14b5d06942a7298a71a76863d3f71a4f06d14b837"
+      }
+    },
+    "82b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ed1f3830b152b9db6269c1e28cfee42eccb84c485e6669c147ab09d3710b955f",
+      "proposedDraftSha256": "e29071efd206d825ce6c41dcae61b2519839e8705591a74e39e7b903594da5c8",
+      "textHash": "00e7385e",
+      "reconstructedSourceSha256": "bd92326e7adfc4bfc72784da7314eb67b6a24a0d87c710f683559978c60417d2",
+      "words": 262,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: competing verse derivations, partial betrothal, two dead husbands and cumulative versus substituted permissions.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל תנאי דעלמא",
+          "proposedNote": "This explanation pertains to the baraita’s express condition; the next passage separately explains the Mishnah’s direct exception.",
+          "heSha256": "464f9e1f1876df1348df1f2f617b0d18be5f8cb4d7ee2706e3bcba9da27ba606",
+          "enSha256": "da448c9d34da42924147137e5bd204066c0114b83a09f655783bc0c044919e5c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ורבנן (אמרי טעמא דר״א)",
+          "proposedNote": "The parenthetical text in the pinned source is preserved; the substantive reply reads the verse as referring to each eligible man.",
+          "heSha256": "70e4c19c737287fdc2dee8f6f77e9dcaa77ef776bdd7ae59a10bed70c2732e6d",
+          "enSha256": "982cefa46790aa07c2b24e2666b6ee8926f41d573d66d6365212ae2738307a2b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אם תמצא לומר איתא לדרבי אבא",
+          "proposedNote": "Abaye’s hypothetical levirate cases depend on accepting the disputed premise about partial betrothal; they are not general rulings about simultaneous marriage.",
+          "heSha256": "59a3976eedbc7b1e42afc8a6648c26183e44df8218c2d01111799ba442038fb1",
+          "enSha256": "35131ade4b05175aedb343de6be639348420e2de96a9a911ba2951f72444cc73",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "83a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "71bba7fc2bea7762e01dd6d0fba6db75f103aa8311db65d494d64405c57abab9",
+      "proposedDraftSha256": "16bc18c98f24f48ea71d032b8790db57b8555a961cb7eda80149222029493364",
+      "textHash": "513e1d83",
+      "reconstructedSourceSha256": "f67a100d931b22d161ccd4e27783cc5d124e74465d18bb5fdecab44e76c15d41",
+      "words": 529,
+      "rangeCount": 28,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 28,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "28 pairs checked: unresolved scope of names, four sages, two versions of Rabbi Akiva’s challenge, causal counterexamples and intervening marriage.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "רבי יוסי הגלילי",
+          "before": "Rabbi Yosei also responded",
+          "after": "Rabbi Yosei HaGelili responded",
+          "heSha256": "8808fc943ec6cc08041bf0233ec0d847ac784b53e42da90c9d166b3a24b8ce4f",
+          "enSha256": "d36116859096e5b00397ce81ac7e865730fb5643c1ec4ac06c94f4715843fa48",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "גורם",
+          "before": "He is causing of matter",
+          "after": "He is causing a matter",
+          "heSha256": "e9f4d74858c8c91e8dc71c48861ad568112a494009b6971e95681ab831728bfb",
+          "enSha256": "b296580cda20fbaf64963a5efc7076b7a3645ca3d59cd7350af430d0e5ff4a0a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לבר מדרבי אלעזר בן עזריה",
+          "proposedNote": "Rava regards the severance argument as the only one not vulnerable to the subsequent objections; do not treat every initial refutation as accepted.",
+          "heSha256": "a2799b4923ab703e032ce1eef803fef33049beaed4af4a2f47ddeafa777d50e5",
+          "enSha256": "3f90750bab1bfe3dd9649c9f360ea0935ca0734fdc4fa1380ef4260324be363c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "83b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f71466395c289cc8add44b93d031237ec314019cb8c6ff5d40d799da3d6dfdf3",
+      "proposedDraftSha256": "09d06e978e48d2402ce56066dbc592026c8c986024b599d3e226987446858ae6",
+      "textHash": "8d2298ca",
+      "reconstructedSourceSha256": "bbcce148f469524c4b4969e108a3dfd2c113296aae8b94b5e5809d6d842871fa",
+      "words": 397,
+      "rangeCount": 27,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: alternative refutations, Rabbi Yehoshua, vows, severance, lifespan conditions and one-day divorce.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "על דעת בעלה היא נודרת",
+          "proposedNote": "This is the historical law of annulment of particular vows, not a universal contemporary rule requiring spousal consent.",
+          "heSha256": "f38ad463670b38c722ef1a499cb2895c1d141306815db9d91ad9c7388dc0aa12",
+          "enSha256": "389b82411178e7d902ea9fe422aa6c88bb6d7fd3d317707a382b22fe24ec3452",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כל ימי חיי",
+          "proposedNote": "The initial version is explicitly corrected: the lifetime that necessarily prevents severance is her own, not the husband’s.",
+          "heSha256": "a93666483e40d37836bb2d991e52874d7d11156e45793e51e753cfb6e0d6190c",
+          "enSha256": "f5734d2806ad251d75263c640e64f73a09ddb99e31bf4176e7853c6cc47cb0f6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 23,
+          "status": "note-not-correction",
+          "category": "cross-side",
+          "heEvidence": "הדר פשטה",
+          "proposedNote": "Rava’s resolution is stated at the opening of 84a; the text does not end with an unresolved dilemma.",
+          "heSha256": "1e72ae880cab1c69f17511e5c752a675b25c5f6e518ff3cc24e0129d0202d7a1",
+          "enSha256": "b6d8a3878e4233beab234ac53d811ad838bc9bd5bb77e97dd000dbd046b7e55a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "84a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bda6d3e023e2da5ed642d04dc04fda52dccd5d2c773d725b7522ae36fe005022",
+      "proposedDraftSha256": "dfd9943d74b6ab379ce584a5ed2b9ad56e68bd8d9300a74d894e770a9f8bbb8f",
+      "textHash": "8219c52a",
+      "reconstructedSourceSha256": "cdff85131ead9f4e969ee4e01c07bf8a16cf7eac7a0a08d6819839d6afbe0e06",
+      "words": 406,
+      "rangeCount": 20,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: one-day separation, conditional remarriage, sleep vow comparison, impossible conditions, prohibited acts and historical feasibility distinction.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שמא יישן למחר",
+          "proposedNote": "The vow creates a retroactive prohibition on sleeping today if tomorrow’s specified action occurs; the discussion concerns that trigger.",
+          "heSha256": "d473240ac0aa9cddfb8806a88667f4879bb2b713c1d9e9e6a1e0f506bbf9b576",
+          "enSha256": "b66fcc220d515c3ae21bdd02ed5b8cf19ccb2781a54072f61aac35771045b054",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בדידיה קיימא",
+          "proposedNote": "The historical example distinguishes perceived personal control from dependence on another person, not recommended means of avoiding sleep or harming oneself.",
+          "heSha256": "1a9050f089bba4decf39a6f0b11b839e045619aa49e6e542db22c7a97dd622e5",
+          "enSha256": "84ea4098f51fc74ac0a2545e2efc8681ed5f3bf3d818ec832cb17ce689f429e9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בדידה קיימא",
+          "proposedNote": "The argument is about feasibility of a condition under ancient law. No inference should be made that pressure or inducement secures consent, particularly in abusive or incestuous circumstances.",
+          "heSha256": "e455bbfd8dcb3e288f6b811f266f9a4b6d86351cdb4b862d59f5ecd0edc26b87",
+          "enSha256": "f6c6c0d022887ab620a009cacaa941b7ca7564c7f5819da226496d1c775f7ac5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "84b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c22aefb9fb7351c2b8dc5da10197ad3acf546b23bebdd96f6329722086573eae",
+      "proposedDraftSha256": "0b0abfbd4b6595681866df4013e8744a35e4ce809832bce5aa04be93434d1a6d",
+      "textHash": "3719fb13",
+      "reconstructedSourceSha256": "b2e5d5a1aaf98db6dfd041f1132ca89a91db0618153ce660c3967fe8806538ce",
+      "words": 303,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: conflicting conditions, Torah obligations, redelivery after partial effect, oral/written exceptions and competing timing rules.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לא תיכול ולא תיגרש",
+          "proposedNote": "Ravina’s historical legal distinction concerns a directly canceled duty versus a conditional result; it does not justify coercive conditions in modern relationships.",
+          "heSha256": "b1e1b8ae0c87a1e68a010971289a4c009c8e5a55befea7d5d53a2732c17c95da",
+          "enSha256": "fe390fdff99e73a116a82f4c5a1b4c7cb58a1e31c87589df5ad39271a3d591cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שאני הכא הואיל וקנאתו",
+          "proposedNote": "The general Rabbi Yehuda HaNasi rule does not require redelivery, but Rabbi Yohanan’s specific partial-effect case does.",
+          "heSha256": "7522fbe0e6249d49fd2de1931e68d21996f212a8eea236f67c0fba2fdb4a5641",
+          "enSha256": "d084cf2c43dc5d4d21519e9fded65a62e9f76096172b0dc7a8cb14bb588599de",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "cross-side",
+          "heEvidence": "אבל לאחר התורף",
+          "proposedNote": "The continuation gives Rabbi Zeira’s after-text view; Rava separately reverses the location of the disagreement.",
+          "heSha256": "9b1a437e2ce85bfbb220123c241dc02f28998077667ecd16ddc7001c89253e16",
+          "enSha256": "3016b670ad0cb31f815c53a874e6673bfd785400fb69dc7a736f493731b335a2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "85a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ba14d158286985099403e0cebca48fcb5aa77a09e76efde4a9bcd52f759f78b0",
+      "proposedDraftSha256": "70c23f3da6f28b080a37e2f7163b4ff2cab92e9ef739873c8a9c4d782e62bdf8",
+      "textHash": "848fb940",
+      "reconstructedSourceSha256": "c67384d195666c5d0d5c5cc75f795d62490f59048a261885e18b84bc4a7f0e0f",
+      "words": 415,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 27,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "27 pairs checked: two timing interpretations, baraita correction, exceptions, future eligibility, unresolved severance categories and essential formula.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כשר בפסול מיחלף ליה",
+          "proposedNote": "The textual correction preserves the conspicuous phrase indicating unanimity and reverses the validity word; this is not a separate independent baraita.",
+          "heSha256": "e1a8ba6e83bff6dee7aa657457c083855cf0ebed1545f5e0df947fc87fd90b8f",
+          "enSha256": "d0bab67d3cde5ba24c5102cb7cfa3254ea5ad1c8992b5c43aa29fd736241228d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "קטנה מתגרשת בקידושי אביה",
+          "proposedNote": "The discussion concerns the ancient legal institution of a minor’s paternal betrothal and future eligibility; it is not contemporary permission for child marriage.",
+          "heSha256": "a1b5ff5658c576b97326a3d71791ff54735b5356a977864b057f21a701fc4d06",
+          "enSha256": "f8e992bedb67c069262187d59c6cee0c942d4c4f11f452fb750c1bf4c9eb7a34",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 25,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The series of later dilemmas remains unresolved; distinguish their proposed proofs from the earlier minor-boy inference.",
+          "heSha256": "a8643b39323d68d311e220c4c42559cf7304a809f09dbae9c2fe9e0d12c0cb30",
+          "enSha256": "923e373f4708507be5f4996b58c376fb7f141d54b80b2f855578b3c3db588b8b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "85b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9e8461019fe1a222303c2ace5e7ac26d0f87a06003a88c248dc72b631ccb3660",
+      "proposedDraftSha256": "deafe21c79458fddbc45a19753503af4b25f61f39c87fa9a98b2ebbc7f7f7116",
+      "textHash": "4222544c",
+      "reconstructedSourceSha256": "3d4b119ae53ed507448c059d87fb47b3a5a35fd1ffed9dc18193c2b51a4abab8",
+      "words": 349,
+      "rangeCount": 18,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: release formulas, historical manumission analogy, ambiguous wording, specific orthography, abbreviated formula and document date.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "הרי את בת חורין",
+          "proposedNote": "The pinned source retains the feminine wording; the comparative witness indicates a bracketed masculine alternative while translating the feminine form.",
+          "heSha256": "36a895a67c771a6d7d87899949d4467313731ba0b6a9459afc5b07d4221e60fa",
+          "enSha256": "6c2bc4c591eca1386ea6acf2ed01c74f07efd4f4b91eb4d67ca8fc403ab1d16a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אשה דלא קני גופה",
+          "proposedNote": "The argument expressly distinguishes a wife from the ancient property status of enslaved people and does not endorse ownership of persons.",
+          "heSha256": "abecab737377dac13a855116b9f67d2aab3ab41815e6377473613fb7324c927a",
+          "enSha256": "c85ae81132ab615817c49a81a396e422f44a654e5f084694eff4491cf2203165",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כולהו מי קאמר",
+          "proposedNote": "The abbreviated model text is not proof that the explicit clause can be omitted; the counterargument distinguishes omitted examples from unnecessary wording.",
+          "heSha256": "b4428ec1eca93ffec53d34776ff08ff6f0ef8b4d28dcf87a9fe82a43cc24ba9e",
+          "enSha256": "5bee45d8df6cd562ad52a20cf6b57f41597db85fca3108e8c95124d67db84224",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
