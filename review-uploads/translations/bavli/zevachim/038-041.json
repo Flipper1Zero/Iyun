@@ -1,0 +1,410 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "38a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a23664d13903d89fcb604e864657f15a7549075fc9be57970f7a0cbdf87517ff",
+      "proposedDraftSha256": "d6d908bb785a89a5fb4f1ebba8ef3ff44c7552023abd5f0f42d47377e6a45a80",
+      "textHash": "ee4a93d9",
+      "reconstructedSourceSha256": "26e6af4512fe3ecbd2f4fa629aba1b2e0ea6811ea40094d054bb06fda5646562",
+      "words": 272,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs: written/read challenge responses, competing analogy and three repetitions, challenges concerning omission versus misplacement, two apparent location counterexamples.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "וטמאה שבועים",
+          "proposedNote": "A textual reading hypothetical concerning the biblical ritual period after birth, not medical timing or contemporary advice.",
+          "heSha256": "42208da5bd5f608b7edf1cc72226a6ea84aa5d0f581fddaa2bc8bd8d981d6cf9",
+          "enSha256": "9d70119c2c3446a34219b93dd3478e0b82998c08dc924da338d0568d666b6f49",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "וכפר וכפר וכפר",
+          "proposedNote": "The three surplus repetitions are derived only after the competing analogies fail; their applicability to omitted versus relocated acts is then tested.",
+          "heSha256": "9e7c2a3c672ddfa3fd2cdaa26bc46561e98e2c06b1f705921100d89e47b86991",
+          "enSha256": "6a38122ac2d30148ccc79efbe6659a8eb88bf982da4e83501222e55db5fd8c48",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואי רחמנא אמר ליבטלון",
+          "proposedNote": "The Gemara rejects Rav Adda’s initial objection as insufficient; Rava then argues from the number of repetitions.",
+          "heSha256": "8046a929362bc73908ff66ace83a7664a2f613257462b02a532fe3939d66c868",
+          "enSha256": "227bc5d5f189bc49bdf04cb6ba1a3fec81e69b335f1d6e9a8865f6f2ad5eeb13",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "38b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "49640bb52c5da00618f87f46a2a39f0a4ac4880671d7c0107e226f39ebf1e092",
+      "proposedDraftSha256": "09bb42d527c39fa5cab8a88b81827fa52d30a36a514252de23a33a40e274c677",
+      "textHash": "02b96613",
+      "reconstructedSourceSha256": "44ceb424ca6518490f506c6fb286660ab553e95e87f90df780011feaa10f5ab0",
+      "words": 213,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs: rejected placement-location case, Beit Shammai/Hillel permission versus liability, last three placements hybrid status and laundering proof challenges.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "טהר טיהרא דיומא",
+          "proposedNote": "The colloquial comparison with midday is rejected in favor of the revealed/clear sense; no inference to the middle of the altar survives.",
+          "heSha256": "9d73690cb16ae2173d618ee909dc5de2a0b1f4c85c198322e929a64ac11e0751",
+          "enSha256": "808bc6b2952d7151b228406881163c0ac50e44c97a568416fb51bf2a886fb6a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "המעלה מהן בחוץ חייב",
+          "proposedNote": "Ancient ritual liability category for an outside offering, not modern legal advice or grounds for punishment.",
+          "heSha256": "28b4b74f64be9aef88e2f01b89fddda80823e489b3d25c62c8448444703a0074",
+          "enSha256": "76669c53e702e0713719b685f9c9d98241deba5ca888ac50d86d344c5eb3159f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אשר יזה פרט לזה שכבר הוזה",
+          "proposedNote": "The rejected inference to base-fit blood is tested again through the Rabbi Nehemiah attribution on 39a.",
+          "heSha256": "3241c8aa51f297e1e4d267c3101817881145c88eb8122fe5f858371955108a6c",
+          "enSha256": "507a125e61e9da44e87f18d5b6c116d4cb00f938ce8b5a7cbccecc913d39ccbb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4fc3bc4468a138bc325a8aba56b4bc316ea53516bd62659a2b715e4ab5b2ce61",
+      "proposedDraftSha256": "071ac5d3b76b096009520330b77683e83fce04983d8f072711fda1134bd261d7",
+      "textHash": "879efa3b",
+      "reconstructedSourceSha256": "a6d2b8a9bb1e0d5ca8f2afe99296fe5e5c18610b8c45c386a41a76ee60635968",
+      "words": 220,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs: Rabbi Nehemiah baraita, rejected assignment of last three placements, inner remainder and drain distinction, Ravina’s asymmetric reading, repeated inner service verse.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בשלש מתנות שבחטאת",
+          "proposedNote": "This assignment is immediately refuted and replaced by a reading concerning inner remainders.",
+          "heSha256": "39e90ac45884aede2e9617715bc76690f0152f2ef88037bec8ac501ed711a671",
+          "enSha256": "f0a277a4259b8539f9a41be2a86277407bf530e74b0d85a93d4a66ed2473a625",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ולא מתני ליה תלתא פטורי",
+          "proposedNote": "The contrast in the baraita works across three categories only for drain-bound blood; outer remainders would not make the same contrast.",
+          "heSha256": "1b421e8e27d9cccd497f36c37fe2b5c1bac654e03c4b383104fe1692db01b7da",
+          "enSha256": "7766d1370a2438312d2d07a70fb60317b7a6d8a5e9f90cf5d188b2b551775767",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לפר זה פר יום הכיפורים",
+          "proposedNote": "Historical Temple interpretive classification, not practical ritual instructions.",
+          "heSha256": "3fd9be6b6bbe304c1c7d79180f45a1d763a4fce919063ded31ce3f70a5ff4850",
+          "enSha256": "e35e6557b4bbee37562f7c9a0417f0801c29ad730053ee8010179d50f463349a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "889a40f5d512e9cac7413a2384a8e076c010e36c74be7ee8f2cefb642c18f9d5",
+      "proposedDraftSha256": "d627c0f3625311bfdc7f463915c299bcfa529d250f5d70bc4c67c0d9ecc71fdc",
+      "textHash": "729c69e4",
+      "reconstructedSourceSha256": "d3ab92facbc634c3483782a017bca801f6d8e8c87f359ca198c859a94376a7a1",
+      "words": 91,
+      "rangeCount": 5,
+      "oldRangeCount": 5,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs: verse inclusions and exclusions, separate omitted acts, uniform indispensability contrast.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "עבירת מצוה ידועה",
+          "proposedNote": "The particular atonement category is the reason in this derivation for inclusion and exclusion, not a general theological characterization of the festivals.",
+          "heSha256": "21b70f7d6de9b2e63bf13099e859a94c6465baa9bafaf76c03125d61df73715a",
+          "enSha256": "44d278a908b723172e5f41f2e26ff83150773a1b94a7c82e1e7f7376c328b204",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "וכפר אף על פי שלא סמך",
+          "proposedNote": "The verse addresses validity despite omitted acts in this baraita, not a statement that those acts are never required.",
+          "heSha256": "107c212f9fb12ad23027d4a4d328bf4c5ee021963f9d02889388e3210e0a046c",
+          "enSha256": "df16d30dec59f8e9e15e15554fd3668be1f72ff854cd1e749ec483c2b3883eeb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שאין מעכבות בכל מקום",
+          "proposedNote": "Hand-laying and remainder pouring lack uniform indispensability across the compared cases; the following discussion tests that comparison.",
+          "heSha256": "88705b871be3dc794032b7cf688e90474e32f451601388f9811b049c9d2f2186",
+          "enSha256": "b73ec42c549489ce59f86e68961f97155bab10806ccd7ff4122398294ec5716f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2d88d7c228e0d3fe38c7e2eab5bcdd69251ad69cefd0597e97dbe229bd6aebca",
+      "proposedDraftSha256": "68d6fdfd6ef480b63a652a819e3dc0940996b583995d66cd28eb3da12949bc09",
+      "textHash": "e97bcb07",
+      "reconstructedSourceSha256": "f1c2dc64be303813b8c8ba017aad22495c78a6355335015c827cd0677004a327",
+      "words": 284,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs: seven/four comparison, Rabbi Shimon and Rabbi Yehuda, alternative Yom Kippur purpose, rejected completion-verse proof and narrow inclusion.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "בפרה ובנגעים",
+          "proposedNote": "Nega’im designates ancient ritual impurity involving tzaraat, not a modern contagious disease diagnosis.",
+          "heSha256": "0c49a565576593a81882d496460a30768bd231f1317fa6de9ce67b6fceed19d2",
+          "enSha256": "d772d75d095142124a2d5b21318c27cae9dc2270fd9c3be8a21502f922a695b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "interpretation",
+          "heEvidence": "למעלה אומר קרן קרנות",
+          "proposedNote": "Rabbi Shimon’s plural counting and juxtaposition concern the two bull passages; Rabbi Yehuda offers an alternative source.",
+          "heSha256": "d37f7d670cd3ca030c7a675e7dcfedf4f12e6a9175b34ae853cfecc5f1f88cdc",
+          "enSha256": "8fef789b12c3da90d6bb985b0fedd2d139f39ee40ba396c0e2e43e2dbf8ccd12",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לאת דם ובטבילה",
+          "proposedNote": "Rav Pappa proposes a narrower role for the extra phrase, distinct from the earlier broad indispensability explanation.",
+          "heSha256": "262a2dea12fe41b5b30d4b3502559f6fa002d2ecd5139bc716d6f91d1be24e62",
+          "enSha256": "9236c5bf13be575198a5de045f487fe7a8d93f9105006a19a938fd4d37fd6000",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f5952934c5d0950a279f48d731c4fb2956fa5518c6bce5cb59e1c0cf6cfebd5a",
+      "proposedDraftSha256": "8ea23f6bb2978da5ae3235d817a8830bc297689af06b2ff1992f56b476bc4f07",
+      "textHash": "f639f6fd",
+      "reconstructedSourceSha256": "c6b3fb9ee6268fb9fb2fa2529a1ec32dde2dafd740ce452ff5a35aee36a9f6de",
+      "words": 193,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs: three phrase inclusions, prior-inauguration textual rule, Rabbi/Rabbi Yishmael divergence, two rejected comparison pairs and third pair.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "אמין שבאצבע",
+          "proposedNote": "Ancient term glossed as wart or blister; this is a ritual interposition judgment, not dermatological or medical advice.",
+          "heSha256": "723c6412f85f7af2808b2de42c7e634940355f4b64a24a61623962b209ad5b04",
+          "enSha256": "a7bed58664d4438e69d424ad114f98ea81934d7c589cbf64b84ae10aec77754a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא הושוה קרבן לקרבן",
+          "proposedNote": "The initial description of the unequal pair is clarified by successive rejected possibilities before the final comparison.",
+          "heSha256": "4546adeb4a603525a1fbda4525337417ac5a5effca4c3e9b7f82111d2aca6451",
+          "enSha256": "4392b86f6bb183e809d0df25106ef827b236248158f7a1d1fabc2e9f17efc5b8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "והכי קאמר",
+          "proposedNote": "The rephrased argument is continued on the following side together with a challenge to chained derivations.",
+          "heSha256": "9d04c530917ee49bd155d8736456e8a6bc5fd66f7e9cdd84040f6f0f5c1667d2",
+          "enSha256": "732ae2678dde1c403a0b2940187a119a8a5a6cacdb521a6b985e2f9ed7e6db43",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "65dc34ff26db9a9a70b5b9bd0a38260d57dd239d28b27f93d2d1d1db565adb4b",
+      "proposedDraftSha256": "2b965cf19ba0d3ba57178ccfa99b888afa24701e9eabe5178e769be4ede2d121",
+      "textHash": "8b0665a3",
+      "reconstructedSourceSha256": "03d94f21f3788cc81b2327b8db42659548d7c906a1944259cb934c2e7b999f96",
+      "words": 195,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs: completion of comparative proof, chaining juxtaposition and a fortiori, direct-source status and organ-category comparison, apparently redundant inclusion.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "יותרת ושתי כליות",
+          "proposedNote": "The anatomical term yoteret is interpreted variously; witness uses diaphragm, but the issue is its ancient ritual classification rather than precise modern anatomy.",
+          "heSha256": "9b1e6f32fcc7b5774ce0fa6c65343bcd07a5fff79002e041e6a745851b9cb37d",
+          "enSha256": "73eb18e9d46c2dca99d3689567a5105321bfd4ee72885423aba55dbdfbabf592",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כמאן דכתיב ביה בגופיה",
+          "proposedNote": "The extra phrase treats the derivation as if explicit; it does not mean the unaltered verse literally contains the missing terms.",
+          "heSha256": "c04f02b27847adac6155e12cb9f95e63f7acdea7891ffcb026c331599084bb4a",
+          "enSha256": "b92c97d916813a72d7c50ecba99301e5761c75db5d9eb1bd96b0d39900c28a36",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "החטאת לרבות שעירי עבודת כוכבים",
+          "proposedNote": "The earlier inclusion alone might cover only the expressly written acts; Rav Pappa explains why the other textual source is still needed.",
+          "heSha256": "14612f1d1044dbd8ee21a025cab550e804e85bc7ed56b12ca0f64bc2266a2b8b",
+          "enSha256": "23af82e57b6ae121e5d70c71e2e70c45a1fd1366fb9055a286994d4a3bdba02f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "343298835a2363ed57735ed5740e97b5527803da5d85497793d8c0029829af19",
+      "proposedDraftSha256": "59d9481e8bdd091531251c83f486014bfc842c457cd368fc2611bcae1381fb38",
+      "textHash": "9ea31928",
+      "reconstructedSourceSha256": "aff9c242b0ac0830c7c8fe285d6b8fd1f4ad333bcb7e7c8acad70522210dcd18",
+      "words": 312,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs: alternative schools on inclusion, two parables of textual omission, Rabbi Meir half-factor dispute, Reish Lakish proposed reading and Rabbis alternative, continuation challenge.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מיעט בסרחונו מפני חיבתו",
+          "proposedNote": "This is a rabbinic parable explaining relative brevity of Scriptural wording, not an empirical statement about wrongdoing and relationships.",
+          "heSha256": "291ac7d9837809a41c2baed44c536570d16e15ac149810810fd573a85ec9d60f",
+          "enSha256": "7d30f347ac051d774f0ce246fdd641a9ce9c50c771f20473457e4311daa95630",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כל העושה על דעת ראשונה",
+          "proposedNote": "Reish Lakish’s proposed explanation of Rabbi Meir is challenged, not yet established by the mishna.",
+          "heSha256": "addcc5d41a162da38c64e454c2998fb088872a67ef40f905906e91788c12f273",
+          "enSha256": "f8a0e2fa41216d3cb7c94d1f614c54bf69310265efd71dfea303ed3a1806c8ca",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איידי דתנא רישא",
+          "proposedNote": "Parallel wording blocks the inference that silence in the final act produces piggul on the Rabbis’ reading.",
+          "heSha256": "550eeee6463eba9f038a67a8104d41435b213c4bb87b9550e47c571237cc84e9",
+          "enSha256": "81117b7142c123c7ff10248e3e0ff4514aa66c30cdc24d21a7dc223e81194f96",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
