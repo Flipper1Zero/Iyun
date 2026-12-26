@@ -1,0 +1,269 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "2a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "92ced9bcafbd4506877edf90a375f45a47bdb0193d7cde1e193cd3a72fecd002",
+      "proposedDraftSha256": "fb383f6e3833b4f75e7bd1cc50e9dee68c7de305c7fa59602dd381a1b37ffe9a",
+      "textHash": "309674d6",
+      "reconstructedSourceSha256": "7abe576f8f085baa92920716bd09851923fb95921f4910d67997485f999fa3d9",
+      "words": 205,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read every aligned pair and 14 main ranges; retained the question of silence, separated parallel giving case, and treated cited ritual law in its historical context.",
+      "translationIssues": []
+    },
+    "2b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7420e2b3355101ef9c335fa8d3ae698fe32ba379d2fdbeb1da349b0ba48365f7",
+      "proposedDraftSha256": "d1d11ae9b38ec574a6b75987c71a15bd6492c1713435b1ea298fd3738daa6407",
+      "textHash": "fba9aa2e",
+      "reconstructedSourceSha256": "0cf533334a54da4a2bbeb65c3adec550c225255b9c6749293073386bd49ffc8a",
+      "words": 416,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 22 paired lines, retained both reports of the dispute, distinguish Rabbi Yehuda's baraita from Rabbis' actual differing rule, and corrected rejected proofs and scope.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "category": "grammar",
+          "status": "draft-correction",
+          "heEvidence": "The rhetorical question introduces the Rabbis’ objections.",
+          "proposedNote": "Correct malformed question wording (‘why do you hold that is it permitted’); the intended question is why Rabbi Yehuda permits the sale.",
+          "heSha256": "a1737abfa748b2952eac0a910876eb5832ebc62d1353aa176b7c1bbe244b78d8",
+          "enSha256": "fb57d66eadd119621b6acec559fe2db5f1feb4138449ea761a263f4fd43055c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ff0725773b781f1c955ab06b60b82ad2575167594172ecfb2b449a055ca2b2cc",
+      "proposedDraftSha256": "da5d59b3f6837f4ccea25974982cf38280ab0178aab09a7f6b1f306934d3e2f8",
+      "textHash": "f7122514",
+      "reconstructedSourceSha256": "edfa7b33dc94fceb5afccfadb3b8b4cd82f01ef4cfcded9cb1c060e3d68be551",
+      "words": 373,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 paired lines and 33 ranges checked. Both numerical transmissions and unresolved exactness distinguished; classical animal classifications and historical servitude discussed as textual categories only.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "legal-role precision",
+          "status": "note-not-correction",
+          "heEvidence": "The challenge says only ‘let him say to him’; English supplies the priest as speaker.",
+          "proposedNote": "Keep the explanatory attribution provisional rather than treating it as explicit wording.",
+          "heSha256": "4b39d8d8d576799db37cbfba7345e69a7034ac0d6fd536061d80c7488ef42116",
+          "enSha256": "f2934b39c8f7353e804bc5d481f28950972539fbc0ef051003726d2e375251e8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "219474e0185003b643ac18e168b77993f38055a4cd09fc0dc22f7f85b9c49e85",
+      "proposedDraftSha256": "b005a4454dd43d470c5470624778af9995ee699d931a44ec9655bed3adeb1ad1",
+      "textHash": "1b4ff96c",
+      "reconstructedSourceSha256": "797fc5f140ff4617cd6372f2315218da81f6c657f1a51ea00641aa19679188fc",
+      "words": 379,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs, 26 ranges reviewed; distinguished failed proofs and answer, textual ritual law from modern veterinary guidance, and narrative attribution from causal assertion.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "cross-reference",
+          "status": "draft-correction",
+          "heEvidence": "Rav Huna’s earlier statement occurs on 3a, not 2b.",
+          "proposedNote": "Change the reference to 3a.",
+          "heSha256": "a0a9a17b50164afe1816e4835d67406ade25c5902f7eb932fc9198674b53806d",
+          "enSha256": "3ae9ac657409b184e02c0d6b8de97b26dc176007d19d0bd71ef6603161ef11b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "typo",
+          "status": "draft-correction",
+          "heEvidence": "The English phrase ‘knew that is was necessary’ is malformed.",
+          "proposedNote": "Fix the pronoun to ‘it’.",
+          "heSha256": "a80f9fc3149d1c89c51dedce0e36ec1bcfc4a0dd24127c4c0e9383f2fd7ae6ff",
+          "enSha256": "2d2130e616813312ba80d3dd6f7aac2a25b4808f14b74ac5a0cf6b8d789cb43b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "86852fc4221d8b74cdbe61ef07f4c65375574c2e4fb100ad1679084d135e7be9",
+      "proposedDraftSha256": "fd0c753274bf7fb7058913ecdab5e89eb3e51828a45d72c484fdf2172e6c53c7",
+      "textHash": "12799ae5",
+      "reconstructedSourceSha256": "1dbb7c38f7c1b36effe13a5dd6574b1a03edba9dead052032369304edb9d25b5",
+      "words": 259,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs, 15 ranges reviewed; identify Abaye's rejected inference, Rava's personal source and separate textual analogy, collective Levite rule.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "scope-precision",
+          "status": "draft-correction",
+          "heEvidence": "כל שישנו בבכור אדם concerns the applicability of redemption statutes to the person, not that anything that applies to a woman's firstborn son applies to non-kosher animals.",
+          "proposedNote": "One subject to human firstborn redemption is subject to the corresponding donkey-redemption obligation, and one exempt from the former is exempt from the latter.",
+          "heSha256": "34c4a563ec072963e37d3cedecfeb3d769e9820a65e6fadecfd7c94aa113a6fd",
+          "enSha256": "0a4a37f0ac6c571b9ab71c41778aed48bda268c540563fbab9ea925313e601e8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1252bba79245ad0f0beb607d578267f3434f87c409b1847705e8ad97679c3380",
+      "proposedDraftSha256": "2e5c4f090a8e374bb31201a8a44f1672537c3bc23bc86932a12ae8fa0c5d94cc",
+      "textHash": "44904f1b",
+      "reconstructedSourceSha256": "abea1ce4f62a802817be428580971bf8457773509f1bce81120b5e34a7c8f7b3",
+      "words": 522,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 24 pairs and 34 main ranges; differentiate source alternatives, revised dispute and both offering reports. Not modern practice guidance.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "scope-precision",
+          "status": "draft-correction",
+          "heEvidence": "ולדורות מנלן continues the specific firstborn redemption exemption from 4a, where kosher firstborn obligations are expressly distinguished.",
+          "proposedNote": "Ask how the Levites’ exemption from firstborn son and donkey redemption extends to future generations, not all offspring firstborn status.",
+          "heSha256": "79a222a537390d8e36d7b75ac8aae8e9d5a02b519189b65ea8879465288a613b",
+          "enSha256": "525919a350a9c309f33c8f60b4ae001eca68d8b5bd656bc3e3ccf40fa4d61474",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "timing precision",
+          "status": "draft-correction",
+          "heEvidence": "The cited service occurred before the Tabernacle's establishment, not during its first years.",
+          "proposedNote": "Why did Rabbi Yoḥanan raise the mishna of service before the Tabernacle, when only Egypt-born firstborns were old enough?",
+          "heSha256": "6618726462b60526617cee511b32f166d28db871962c3236b4ec1ec6dcee5862",
+          "enSha256": "b7382bc30a097553be4efc8f83e103f9610bf4c65cc979980d3edf5b0c69c28e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "203cbd415b2a614584e21e219d85512c5186731cd0ae59f339924dd979eaa691",
+      "proposedDraftSha256": "aaab9b07e7d22baa633ffb6562e195fd2ecb2b3d6c4ef12d42755d81f70fcc2b",
+      "textHash": "53412af3",
+      "reconstructedSourceSha256": "c96014dc55d9c07529ae0ca1dce767994df6a4cb277c52ffced92167fb9af90f",
+      "words": 380,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 20 pairs, 28 ranges read; distinguish true continuity from reversed surface wording, both unsuccessful weight proofs and Ezekiel's actual calculation.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "grammar",
+          "status": "draft-correction",
+          "heEvidence": "The English renders ‘privileged’ with a missing letter.",
+          "proposedNote": "Correct spelling of privileged.",
+          "heSha256": "defbc53ffc0e5fd199b5679ca31c735ff6e51eac299b33ad89d10b6a1d4fb71e",
+          "enSha256": "28b996fe75043acbbd9f505d1da18078059ad28240301c015ea0493e17b6aa20",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1a8eb99b09a260497a8e4a7b3fc0b092dc56369eab85570f831b90df4ad3048d",
+      "proposedDraftSha256": "63968420fb2510c53fdd8aa0e4e8995923c5fbc03c91afb6a916145aa90c26b9",
+      "textHash": "040321f3",
+      "reconstructedSourceSha256": "570c7bf0725ea2186d663d112eff97a68c9d465bcd71b1b11bd239995f8d0005",
+      "words": 531,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 29,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 29 pairs and 34 ranges reviewed; addressed wrong monetary denomination, mother/offspring confusion, unsupported gezera shava label, correct three comparison pairings. Historical ritual and aggadic framing preserved.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "unit error",
+          "status": "draft-correction",
+          "heEvidence": "Ezekiel's measure is sixty shekels, not sixty dinars (240 dinars), and preceding measure is fifty shekels (200 dinars).",
+          "proposedNote": "Ezekiel's new measure is sixty shekels rather than fifty; the ten-shekel increment is one sixth of the final measure.",
+          "heSha256": "1b00eef20160cb4eccd491677289869b87dfaca00d8933a1975b93b69dc9ac78",
+          "enSha256": "52ea984d01f9baf48fac79e79aff9e0c4ba6a65fdde9c51044e8798a19c07269",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "actor-precision",
+          "status": "draft-correction",
+          "heEvidence": "The Hebrew שיהא הוא שור ובכורו שור compares the mother animal and its firstborn; the English describes ‘the offspring ... and its firstborn’.",
+          "proposedNote": "The qualifying birth mother and her firstborn must be of the same designated kind, subject to the partial-characteristics qualification.",
+          "heSha256": "058ed5b14d9b7dfcf78880031f78b87998df59727b6ccb20913c9913a15c110c",
+          "enSha256": "aa15c9bb81135bd16e6527d153daba26074fa785f43f13d975392b79f331c821",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
