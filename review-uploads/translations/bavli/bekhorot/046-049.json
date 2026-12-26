@@ -1,0 +1,396 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "46a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "06347e3df2f73b327924e15184e3358effe1b7afb00dfea76ff58d12db26764b",
+      "proposedDraftSha256": "b368275d4661da899ff1db747f576b0314ce7526f0e6244a9a45774c5f8536ff",
+      "textHash": "4ad33daa",
+      "reconstructedSourceSha256": "7d01e964d980c03bd255d3f66f853fd6bf5fa625fc33d2501056e9871f3ae711",
+      "words": 226,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 10 aligned pairs and 12 ranges; verified blank raw comparator at segment3 and chapter transition, distinctions of vow and redemption.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "legal-condition",
+          "status": "draft-correction",
+          "proposedNote": "Distinguish a vow made in public from one conditioned on public agreement; the latter still admits annulment for a mitzva. The teacher's specific misconduct is not detailed in the Hebrew.",
+          "heSha256": "244227f9fb825f4c8ab5f2a0461a664eb22123c8073cf8402e322e264b25b80d",
+          "enSha256": "9f72d1240a645080e83b810e9a0a3341362bf12bb747cb5c90db5a2706718c8a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "citation-metadata",
+          "status": "note-not-correction",
+          "proposedNote": "Pinned source tags Exodus 13:12; comparator cites Exodus 13:2. Preserve the discrepant citation without silently rewriting.",
+          "heSha256": "5866e676aa026a47f098c2e02767558b4788b6a55ee2ba312bee1e57376ac0f6",
+          "enSha256": "a631bd0d56e9f4fa695e86cfeb50a352d716f31b15fd4612eaf885e45e6bc3ed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "continuation",
+          "status": "note-not-correction",
+          "proposedNote": "The inheritance clause in the uncertain father case is reinterpreted on 47b as referring to the subsequent son; do not treat this initial plain reading as the final result.",
+          "heSha256": "41d61ef6116e2b343b97855626628a962d940fadcdf439615aa3176ab05f763c",
+          "enSha256": "b4b647d557b9c11ce0c24762fbb2732a9887be3ba9ac39afe20343562c96cd6b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": [
+        {
+          "rawIndex": 3,
+          "category": "blank-comparative-English-chapter-closer",
+          "status": "separate-unpaired-source-note",
+          "proposedIndependentCorrection": "We shall return to you, Mumin Ellu (These Blemishes).",
+          "evidence": "Raw page index90 segment3 Hebrew <strong><big>הֲדַרַן עֲלָךְ מוּמִין אֵלּוּ.</big></strong>, English empty, 11 H and 11 E raw, 10 aligned. Source range g63–g66 separately retained.",
+          "hebrewRawSha256": "02ecc9be37315258584ead5f7c12c29ae223c2d7e074a7a2cb78a96561af17f6",
+          "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "pairStatus": "unpaired"
+        }
+      ]
+    },
+    "46b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "efb3c1b301fb6ab0e27e8b335bf5c50bc7da2980ab5d7febdc027fe5b1c8b253",
+      "proposedDraftSha256": "5870d10460daad370b3fb578f7da6d5211f3b20c309cbf71babd7dbac64ce277",
+      "textHash": "7ecb549b",
+      "reconstructedSourceSha256": "74906a3da9d4e2f099b5841be9f921fe02bb130f84f5cf16d5d49636e7d5dd11",
+      "words": 280,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 14 aligned pairs and 21 ranges; Shmuel's rejected rule, forehead/inheritance dispute, distinct levels of testimony and continuation.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "provisional-gloss",
+          "status": "draft-correction",
+          "proposedNote": "The head-plus-most-of-body interpretation is provisional and is rejected by the end of the first argument.",
+          "heSha256": "924b2c82c1c94123980a747f6e232a58b7b9f364e166c9ba0f70364dba45b612",
+          "enSha256": "0ac3ac1162aa43e987491266be1b9b49877ca99745f0d95daaa0241c66e1d794",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "proof-result",
+          "status": "draft-correction",
+          "proposedNote": "Conclusive refutation of Shmuel's initial distinction; do not leave it as the accepted rule.",
+          "heSha256": "d37dc4c89ae77e893ee10b11c28ea8a1b23aac887a4ce988d86a98d41c693208",
+          "enSha256": "bf6105a1cba3143e2940a2c27dc488839fb20b1fd5f65bb39b9bf0292ab2b2a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "recognition-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The stringent identification threshold in remarriage testimony is distinguished from the recognition rule for inheritance, not uniformly imposed.",
+          "heSha256": "7f65cfa433f2f216deb7841cd26b726dba206ff5039ed73b9433326b194bd8dd",
+          "enSha256": "12b70da4c1f736b5bd648a74aabdaa20dcc55eb35290d3a2de1d77909e20f2a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "47a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "256be30340104ba333fbab5293f4752dea73a2a17082f55fc08505123ae61b12",
+      "proposedDraftSha256": "9b23d36d403078ec5bd6d5b28658d49b0a4764e34537da7448f37fc5d51e7648",
+      "textHash": "7bc2ce2f",
+      "reconstructedSourceSha256": "20eec61a285c31012543289f9943b5e5664bb14a1c260fef02324d13a77d2c41",
+      "words": 505,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 23 pairs and 32 ranges; verified conversion and inheritance debate, rejected proof, Rav Pappa vs Mar bar Rav Yosef, and precise kohenet distinction.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "case-confusion",
+          "status": "draft-correction",
+          "proposedNote": "The proposed separate case concerns a convert father with earlier children; the initial case should retain the mishna's explicit father with no sons.",
+          "heSha256": "f6548374fd91464e788896ab9227695b94b13a6fb0af6f0ee158a4ca02da887e",
+          "enSha256": "a25a57f5f06357b9a02793659f513cb2bc090532ff1230a590b7d33ea6321987",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "citation-metadata",
+          "status": "note-not-correction",
+          "proposedNote": "Pinned source tags Exodus 13:12 and comparator gives 13:2; relevant phrase is opening the womb among Israel.",
+          "heSha256": "831723aba1f7a121e429df1ff15729b54139e800a194aa2681c71edd82dfc8c8",
+          "enSha256": "0f22de29ebd0fa1765d9b3156d0e4736cb4ea318b817f860517f41dcb7e40ca4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "lineage-versus-redemption",
+          "status": "draft-correction",
+          "proposedNote": "Mar bar Rav Yosef treats redemption as dependent on the womb even where general lineage follows the Israelite father; do not claim the son has ordinary Levite lineage.",
+          "heSha256": "fb09b0dc9edf539b74032f62833c3ecebf943d4260a93ee8446fcce52de24d26",
+          "enSha256": "996745d06988b4b1a554c67c5bf9ade6503ac53e17650d45c049cd5661223f66",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "47b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "47e228c0b2b6edf1b71fae6759653beb855928a34078a9ed55be603efe890ccb",
+      "proposedDraftSha256": "0ae08d535913ab39acec1be605850c968e7fe34d73c3f81edca0272d6eb3a76a",
+      "textHash": "19cdef03",
+      "reconstructedSourceSha256": "aef2a4c96eac41d98b39b3b34724ec120c151a953200bc49132caabd89fcda69",
+      "words": 331,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 16 pairs and 25 ranges; traced thirty-day boundary, disputed paternal claim, alternative inheritance referent and two caesarean opinions.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "lineage-scope",
+          "status": "draft-correction",
+          "proposedNote": "The historical claim is about recognized paternal lineage for this redemption argument, not a general denial of biological or personal parenthood.",
+          "heSha256": "4d6d996f2d8fcc4dd40fcdb8fd59d468d747daac253209709255d58bf3dcd722",
+          "enSha256": "498d4fa4b75d31876a55c7eea01b8e766e2e952788efcce0e88841cb9c97dea9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "birth-terminology",
+          "status": "note-not-correction",
+          "proposedNote": "Translate the specific legal distinction between caesarean birth and opening of the womb, not a modern medical judgment that delivery is not birth.",
+          "heSha256": "a48eca11e9e41b507253f2ef392dd7403234935e959c682eee1af63356e9f23f",
+          "enSha256": "1cbd75712bae4b6c51f52f8c172192f8bfbb82158dbcbf4faba57dd260526670",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "opinion-scope",
+          "status": "draft-correction",
+          "proposedNote": "The first tanna excludes a caesarean birth under the inheritance wording; Rabbi Shimon's independent derivation includes it. Avoid stating the first view as true of both.",
+          "heSha256": "1cd10aa4703b546f97432900844e2e3e3e25c9c53ed0a4e7eda769b2ff273907",
+          "enSha256": "4eb8d67b3b12afb068facc639e5b44f536afce5634a9c40566c8eb56e8cc847a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "48a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4c28b71ae9aea67d236cd9555d167ca8be09562ecb7902f7f64f77328ea5283e",
+      "proposedDraftSha256": "063911479399b61217cbcad5c29c6e9108db3a76067ca3ccfea5ad7d2b87ca96",
+      "textHash": "1e347cba",
+      "reconstructedSourceSha256": "5914c0387c8a859501353d8cce95eeb459509ff13c498f4ee54519658122fdb3",
+      "words": 208,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 8 pairs and 15 ranges, including mishna prefix; verified the rejected creditor inference and exact-five estate analysis.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "unsupported-specific-amount",
+          "status": "draft-correction",
+          "proposedNote": "The source refers to the liable partner's share without specifying 100 dinars; omit the illustrative amount and mark the argument as subsequently rejected.",
+          "heSha256": "06c3ec5a4e366ad6a51cb07b74af85645bfe3fa4f4d80417cae1bb75d27caafb",
+          "enSha256": "52803cedc88b145923079cc82fface74f3df6e87ec89301ddf2b4e1182e19dda",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "provisional-premise",
+          "status": "note-not-correction",
+          "proposedNote": "Agreement with Rav Asi and the oral-debt approach is provisional; 48b locates the dispute in those principles.",
+          "heSha256": "7d56188dbf1e2cdaf44d6e69a1231c2b5ee226ccfea393f9c5b74503cae349be",
+          "enSha256": "e7c7765c1e6a1116bf788d64e5d6e75029df16f7d1551950b649f05fdfd17a61",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "48b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0b059604c622e3022530e69d23819ba3150c3932880021572829db04c17f3118",
+      "proposedDraftSha256": "adc4861029be1f3853b2a7477223f7d1c3ddafd40778661aa3a60ba809dae98f",
+      "textHash": "cb3a739b",
+      "reconstructedSourceSha256": "dd35c3db1636036e1f6cf9cda657ac85d4657a7db18c501c0cebc55668c43e45",
+      "words": 427,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 19 pairs and 27 ranges; corrected the rejected partial-payment theory, alternate transmission and birth-combination classification.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "final-versus-provisional",
+          "status": "draft-correction",
+          "proposedNote": "Both tannaim require a full five sela; the difference is recoverable property after partition, not partial redemption.",
+          "heSha256": "1d9cc356e8958a1ce383069b9942fbd23ce035613ac6fb46f7ecb94a9a2f9c82",
+          "enSha256": "753a27d6d26188292242b1791795b4e9b8aa1a9690a040832f7fc9b5dbfc912e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "unsupported-specific-amount",
+          "status": "draft-correction",
+          "proposedNote": "The field-claim illustration does not state a 100-dinar amount in the source. Rava's objection then defeats the proposed inference.",
+          "heSha256": "562aef3c8c33f46d0eb229e907c01b437e7e26a03030109d3394029afded0752",
+          "enSha256": "4cb29aae05ce861268b6387f12fa4be56efe1fa94b41c051eb4441013d8586b7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "certain-obligation",
+          "status": "draft-correction",
+          "proposedNote": "For one husband and two wives each giving birth to one child, the male is necessarily a maternal firstborn, regardless of the order of different mothers' births. The comparative rationale about which sex preceded the other is misleading.",
+          "heSha256": "60e2c2429a1bd8dafc5bbdeab632d7d9a70c193f5c04db8ddabffef3bf60d751",
+          "enSha256": "88c7c16fd4b2c243eb0315191e39484adfd53fc2c78f2d615a4b52b1db3b9299",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "49a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "481d6289ffdedd6df02b4f485bc3b536c33958307e41efd71ce195d6ca1e80a6",
+      "proposedDraftSha256": "b83fb4c327608bd3bc935626947b7c49c275fdbe860cd45294e4bcf08afe9f30",
+      "textHash": "88e8035c",
+      "reconstructedSourceSha256": "ec97c0596c6e2e22fb1b63a65e51d1394c8754afc7add30677229c47db30803a",
+      "words": 250,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 13 pairs and 22 ranges; traced authorization, separate fathers, day thirty and deferred payment conditions.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "mishna-cross-reference",
+          "status": "note-not-correction",
+          "proposedNote": "The quotation is abbreviated; Rav Huna's addition is about two different fathers, not the one-father case where at least one maternal firstborn is certain.",
+          "heSha256": "ddfa611439177a1a24df9c1a95a61f4416ea08519a62fa8aae6c85e222ab2fa0",
+          "enSha256": "2a2c969f8eefa3e7f69c083500e90b8a685b7c5652a4e8784a1aef2f3710d0db",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "uncertainty-consequence",
+          "status": "draft-correction",
+          "proposedNote": "Rabbi Akiva's uncertainty follows possession: do not reclaim money already given or compel payment not made.",
+          "heSha256": "c6ff166fb16833766d21dd448aa8470c79719f52168ded11a68f8e1576dcc5d2",
+          "enSha256": "c64cee762b97198442c1bfc11596d6c676932ac51ae324dd2cadc32f5c69231d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "effective-date",
+          "status": "draft-correction",
+          "proposedNote": "Both Amoraim agree advance payment works if deferred to the appropriate time and the money is still held; the disagreement is limited to spent money.",
+          "heSha256": "6924f729ebacd7748cd35c1418af76423b750cf3040c01df105b2deeb4ed0dbb",
+          "enSha256": "ebde8f9a0fb2970a965eb2283ae12e77f0f7683b3bad3f10a784cd3da3dd5c1c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "49b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0a00aeb07313b095984feed5f0fd6c6202ad9fe2cfb8fcf4e0d2211b8d6ea076",
+      "proposedDraftSha256": "b7486ae1d55fe65ea0f8d7764801369fba22e216184b9ee4819e5d67ae5ee973",
+      "textHash": "84723aa2",
+      "reconstructedSourceSha256": "1193e9fca68e33bdb62aab128cb96f874132d3a1fc2e63dbf9a75168cc2d9146",
+      "words": 251,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 12 paired segments and 20 ranges; precise Shmuel qualification, both proof responses, self-redemption priority and ancient coinage.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "overbroad-ruling",
+          "status": "draft-correction",
+          "proposedNote": "Shmuel's ruling concerns advance payment intended for the later obligation but no longer extant at that time, not all advance payments.",
+          "heSha256": "37c2298759919c443ef13fefa6b9fd868df49be845c4a5dc5cde31712eff06f6",
+          "enSha256": "13a058c258560b8bfb58f5cc45629e50353321ddee3c9cd7ca61a15f2730959c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "priority-scope",
+          "status": "draft-correction",
+          "proposedNote": "The two authorities disagree only where five sela of previously liened property and five sela of free property are available; with just five, self-redemption comes first.",
+          "heSha256": "a16d0defed2967cadb4dff04a7f66868d4f0bde9b2ecb69e1d6619557be45d85",
+          "enSha256": "4e566e49f534878febbc342e72694f4e86f30e2dd6bcbdcc0f0a9b0b84384947",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical-currency",
+          "status": "note-not-correction",
+          "proposedNote": "These are ancient coin equivalencies, not current monetary values; the source distinguishes Tyrian, Arabian and Syrian measures.",
+          "heSha256": "18f6b3a4a8ab9c77b2b740d853dba2523b1e321aec8e8260c42d9cac67b91203",
+          "enSha256": "e0d9cec0564ac69047896f703fabf79403ca83ef401a0471db314c4ff0d47a4a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
