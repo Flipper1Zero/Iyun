@@ -1,0 +1,421 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "87eeb07c822641e7a4001cca8aae862505b17c4903f27ef523c3e2161bb22900",
+      "proposedDraftSha256": "ac6f2663a5dfa09399885d7ddc67cbb47fdb2ac3ad375497b81556cb5f12ffe2",
+      "textHash": "d20dbd05",
+      "reconstructedSourceSha256": "8febb90db1cdff1f92cc89b3fd200dddbc3b885c09f788a3c9c858940a67f942",
+      "words": 213,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: alternatives for counted term, Rav Hamnuna objection, oath stringency, Rava’s two inferences, rejected parallel.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ותיובתא דרב הונא",
+          "proposedNote": "The proposed refutation is answered immediately through two alternative readings.",
+          "heSha256": "574eeb4ada6fab0f88448adaf8baf1ebcad5b658fba0c9972d5e58cdb8955acb",
+          "enSha256": "52de125ca21a01cafa43262b314cabcb0fc7af80b8402341d204f61af41a61a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חיובא הוא דליכא הא שבועה איכא",
+          "proposedNote": "The second oath can take effect after the first is dissolved, not necessarily while the first is still in force.",
+          "heSha256": "7f5a5d280bc18d1136da873a5df89d733bbff716c84fd0b3a5dcc1aaed54a6c2",
+          "enSha256": "a5533ad54d5830477d58087e3fa430f29926552356828f1f15e34cec5696cf36",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "ונשאל עליה",
+          "before": "for the first oath",
+          "after": "for the first nazirite vow",
+          "heSha256": "93dc889d68d1a7c52f3e81bcf4eb5ce199d86c78b984cbd508a34a1c4e09cea4",
+          "enSha256": "ea40a5b0f6b62f8d95936d80f31de1c4e65cb4e34d2f50e186e301de6906f1bd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bcd5ea8ae97d78981ab10e8d2489c1fbbe0a0d5809d3d560a477265882f718a2",
+      "proposedDraftSha256": "18fa42074b07b17c7ffdd8efe4c33edbca6987bded6820657cf1dec123e36eef",
+      "textHash": "9157d16f",
+      "reconstructedSourceSha256": "d75ee331a57b7cd865a8cd5d758ff66afff62fae105839babcebe60dff8f392e",
+      "words": 149,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: four ambiguous comparisons, geographical distinctions, doubtful naziriteship and koy analogy.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כחרם של כהנים מותר",
+          "proposedNote": "The rule concerns whether this priestly gift provides a valid reference for a vow; not a universal statement about every stage of dedicated property.",
+          "heSha256": "8454c2a2d150fa6b13458b4dcdc36b13533128c6471291d1a928e6a5733fccc0",
+          "enSha256": "d9a3a3175fbb8c0a0fbf7f8de3b2110e4f33e71095bf58d17ef2833b5aad1cfd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שאין אנשי גליל מכירין",
+          "proposedNote": "The regional examples hinge on familiarity with particular terms, not intrinsic regional differences in sanctity.",
+          "heSha256": "4152b9972b1680c84373f6d8106b8b035f0040e8b6b4e5671e9cbbfb39eebf38",
+          "enSha256": "56382fe41896b1f0b2ddac4339d2ac3c2ab8396d588125b3600c1b1a1c56bef9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הא רבי אליעזר הא רבנן",
+          "proposedNote": "Rabbi Zeira’s attribution is provisional and questioned on the next side.",
+          "heSha256": "f641526c3d16da4ecd058e2bbafb33538d8d39ab1232f4afd27a7193efae18f6",
+          "enSha256": "b14e10acf6a2b16af9e300d8f6188af7017627eb44032ce482eff0ced04661b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fea2ea3e1c9bf74757109932f461bee036d29e702cfea349643f820929b2bfbb",
+      "proposedDraftSha256": "3d88daa9a9ce56fc8f4d7a4b6716062160c675c9656e20f5ac472c66bda0afbf",
+      "textHash": "3729facc",
+      "reconstructedSourceSha256": "b51aa4443e7cf2cd93609c47155338850c698af7334fcf39c63f639d3adfaa5a",
+      "words": 185,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: natural sanctity, liquid uncertainty, Rav/Shmuel testimony, revised attribution, grain-heap uncertainty.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "רבי אלעזר",
+          "proposedNote": "The pinned Mishnah quotation spells Elazar. The witness also spells Elazar in that clause but Eliezer in the subsequent question and baraita; retain the received spellings.",
+          "heSha256": "5ca715fe34084db4bcb03c59c5c5e36b1b8953c5c652377158981d5d7fa1cee4",
+          "enSha256": "fc8106aeb2637d3663d636fd6cbcb2531330ea36b110c474572c1e8d212f9fb5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דכן מלטמא אחרים",
+          "proposedNote": "Shmuel interprets the testimony as exemption from transmitting impurity, not absence of susceptibility itself.",
+          "heSha256": "2db0031a5975231eb272a71261d0f8ec6a1fcbc1ba7be31477d27b74dd0fc91a",
+          "enSha256": "93a729fd589ed39c04221c901718ab0c257a437004c94f9a1175d3740db9553f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ורמי דרבי יהודה אדרבי יהודה",
+          "proposedNote": "The grain-heap ruling and regional teruma ruling are compared only to pose a contradiction; the resolution follows.",
+          "heSha256": "29b055cd60647903e16782547cc65652e22e2092769c74cf49b45f8b9ec8e890",
+          "enSha256": "ced0670adefc545c576443c43bfb70796a913c73477fc56620815f83b83bb336",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e59c568b04323797ee14b9f3e1e7b22579210a5b9cefa998ccc0c0b3157d3769",
+      "proposedDraftSha256": "6593ce2ac76006b1225e6777256a3ed154d67b72b0c8f2c38f029f753ffca487",
+      "textHash": "16fc2f14",
+      "reconstructedSourceSha256": "53e655e4ec421a6dec34fddf1fe3d89b11c72c78ed452ccbcb3af7ac9d1d7765",
+      "words": 196,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: restrictive uncertainty, permanent and Samson-style nazirite cases, Rabbi Tarfon alternative, lost heap and divided authorship.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אי תניא תניא",
+          "proposedNote": "Rava retracts the denial of the report, rather than directly setting out a new comprehensive ruling on Samson-style vows.",
+          "heSha256": "345f53e824c8db1cbc3e6b253ef658dec10b2304f113a11ec0d0b959c01818a4",
+          "enSha256": "7dc013d0c95d44c76d10689e458eb404ef75bd397d6732597d67dc8cfbb05a23",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא ניתנה נזירות אלא להפלאה",
+          "proposedNote": "The requirement is definite articulation under Rabbi Tarfon’s view; the surrounding disputants are not all said to reject conditional declarations.",
+          "heSha256": "037b6d48ce8c9e0f81f7a63b161ee6bc8751399e632cb50aa98dc40035827ff5",
+          "enSha256": "705bfc37bf0cb360f28cee1a6b8ddc75905fa5fbc82526c189d89e4b33b62bc9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "סיפא רבי אלעזר ברבי צדוק היא",
+          "proposedNote": "Abaye divides attribution of the apparently unified Mishnah; the later dedication clause is assigned to Rabbi Elazar son of Rabbi Tzadok.",
+          "heSha256": "cac61381e51b6eed2b29ac4b58863a8d0c92fed7e12dea1321c38a52f4db6c28",
+          "enSha256": "afcb29f0607af1f403b51a8ec92661fa800ed7998c400f80f4cd36df167c6c61",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c4efe198dd2c948f1f1bf88b39d309408468d4976c29b4449df4b9d9eeaa2064",
+      "proposedDraftSha256": "505b91300f758bf5b3af547ae8fe501ee85c7f346a82f6e7d5b4c7529ef2bba4",
+      "textHash": "6221c9c7",
+      "reconstructedSourceSha256": "08826d04e225c2f5bfc70f4bbfbde5d47c8275a35fbc01ac2f47fa6b8a0557d8",
+      "words": 352,
+      "rangeCount": 32,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: alternative vow meanings, penalty and regret, ethical admonitions, historical disability attributions, transition to counterexample.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בנזירות מועטת ... בנזירות מרובה",
+          "proposedNote": "Rabbi Yosei limits the waiting requirement for prolonged terms to thirty days, not a blanket thirty-day rule.",
+          "heSha256": "90f5986ddc401901605c6cff0f57e35a8b5eefda53620b8b448bc432b1b4aac8",
+          "enSha256": "914d0601d41a56e7a2aad97026f0def8e633e3542ef2b5e14684fc0a445f8287",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בנים שאינן מהוגנין",
+          "proposedNote": "The historical statement about offspring is not a claim about hereditary medical or moral causation.",
+          "heSha256": "600f1eabb1a13252f9a5ff1b0919dabed47918352df097953630d33c2d5fdc75",
+          "enSha256": "374e87e5975ad3fe2833802abe4069886e17dc0825edf8c6ad74959f03521f6e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ארבעה דברים סחו לי מלאכי השרת",
+          "proposedNote": "These ancient disability attributions are not medical facts. The following side explicitly rejects Ben Dehavai’s restrictive legal conclusion.",
+          "heSha256": "12974028e5f7d553d4b77c5bd919ef2cf33f64b349ff227015878089af307203",
+          "enSha256": "0fbc219e051bc2ed358a90c1f8517683325e5e19d10762cd297c25fa03f8aad1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "34bc41396f3c9e5e9944afd54e0b0d9dae04f7071e48181dadc27e45834bad49",
+      "proposedDraftSha256": "d175c4a0383a2fd6a95f7db534df78c500834ea3cc7f1bf9e7c8f972052bdff3",
+      "textHash": "ea7011fd",
+      "reconstructedSourceSha256": "0498e93b1bb6b581d89e5d87f75cf7be14ac842af9e5bada464f038d6fe2bce8",
+      "words": 317,
+      "rangeCount": 31,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: Imma Shalom account, rejected restrictive view, angel honorific, historical marriage narratives, mnemonic discrepancy and new chapter; missing English colophon.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין הלכה כיוחנן בן דהבאי",
+          "proposedNote": "The historical rejection concerns Ben Dehavai’s restrictions, not consent. Nothing here is presented as advice endorsing coercion.",
+          "heSha256": "b8183ff9f9b6bfa29459e5d60f9d3360892b53095995409bbc433d02393626bb",
+          "enSha256": "29942ddfe074eafe3ba4decc4dbd4c99b27d0d6eccca0829954528955e5ddf38",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "historical-context",
+          "heAnchor": "אלו בני תשע מדות",
+          "before": "who are defective from their conception and from whom rebels and transgressors emerge",
+          "after": "whom Rabbi Levi associates with the verse in an aggadic interpretation, not a medical or moral determination about children",
+          "heSha256": "7a3d2581bcafa699ed4ef516ecf446b64673ac18d12fcb8b75a2c9bbc3ccc02e",
+          "enSha256": "77104035dfdda1e291469a6dfad6eb5d10589677344a290fb8eda9c456aa33f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "count",
+          "heEvidence": "בני אימה ... בני חצופה",
+          "proposedNote": "Count ten separately enumerated phrases despite nine in the heading and mnemonic. Preserve the text without silently removing or merging entries.",
+          "heSha256": "14b496020a51735b5fd50179a7f872ec9e3fe6aaf346c3a2f66e5f195c40ae54",
+          "enSha256": "61b294eba2337279d87cd95a773f655cdd2f3c460fc51cc304fc782067a55dd9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nedarim 20b g279–g282",
+        "source": "הדרן עלך ואלו מותרין",
+        "translationDraft": "We shall return to you, chapter And These Are Permitted.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "832cfcea784b96453e715e5a3a48c0b2f4baafe4e41aeed95873dd5313bc59af"
+      }
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4cb502a1a40141ca03853a9e6c67594c3981fa183dcd21286d68b7ce0fb4f5e9",
+      "proposedDraftSha256": "f2dec60d275e212c2080a2c6d352697abeee78447da2b58eade06853a8908a32",
+      "textHash": "1e57c997",
+      "reconstructedSourceSha256": "54596ceb30fe5c2eaf77761b7ef217de5aef0733dedc394abdea031e0bf50dca",
+      "words": 122,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: bargaining compromise, two tanna attributions, extreme bargaining dilemma, guest analogy and response transition.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שניהם רוצין בשלושה דינרין",
+          "proposedNote": "The agreed intermediate three-dinar price is the evidence that the stated extremes served negotiation.",
+          "heSha256": "e79e03ea779042f3a0998ced348f7d92971ee1db43acd080900357b9a2c30ffa",
+          "enSha256": "25cc98e36389ccdf31401154c0f98db9eb18c3106e63f300a6ce34b103e09f69",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבי יהודה משום רבי טרפון",
+          "proposedNote": "This attribution is a proposed basis for the four vows rather than the only possible author; Rava offers the Rabbis too.",
+          "heSha256": "0e1ea0f0c886f4164b75a330189da9791e0f37fe007bba97ecbc7e07886a03c2",
+          "enSha256": "9d072d6ad7a323aa0505111958a4c55c1d282ca9806f190eaa07a8d4ea708172",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "טיפת צונן שאני טועם",
+          "proposedNote": "This is an attempted analogy concerning conventional exaggeration; Ravina distinguishes the host example next.",
+          "heSha256": "aa78732f39cb93182c85a162e62e074a4acb992a5d8685e6cf84c049a99710a9",
+          "enSha256": "982502cf3fe3d1e9e2376c6893b27836d2e168df00be6da5c25268b9551f1420",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "09770bd3dd770e96954820c6280f7644e1c7d663018a3c65a13ef805de158b6d",
+      "proposedDraftSha256": "e0356bb90cbafcfe2b1a0d6b9c15420bfdd48aa68990e911a95155bfce83eb27",
+      "textHash": "35e21fd9",
+      "reconstructedSourceSha256": "90d123953a8286bc5b2944a5f457d75347cfa9283a09948f0e24dc33abe7a4e5",
+      "words": 216,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: guest distinction, unresolved bargaining, alternate Rav Asi teaching, regret versus grounds, cases, mnemonic and cross-side narrative.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "פחות מסלע ויותר על שקל",
+          "before": "the buyer says he will not pay more than a shekel",
+          "after": "the buyer says he will pay less than a shekel",
+          "heSha256": "8b07099507b9075ba3e393caf85bb71d4dc2066bc2ad169b08f28d88c1a640eb",
+          "enSha256": "eff2ba5657cffa09645037bf5f06ffda093cab230996de787ff357f9d51649c7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אין חכם רשאי להתיר אלא כעין ארבעה",
+          "proposedNote": "This alternate transmission concerns grounds for dissolution, not whether the four Mishnah cases themselves invariably need an inquiry.",
+          "heSha256": "97bfecb44d4b4cf228738144ad538d5215c009455eb2fdd40e0f32c41a6c5b74",
+          "enSha256": "a8b4d8af29d5c40599810caa59dcc29e38257141e2807f381020b8ad08ad3ef8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כדו תהית ... לא",
+          "proposedNote": "The rhetorical negative requires interpretive context; the direct Hebrew reply remains negative, and the narrative records dissolution.",
+          "heSha256": "2531f55dba5cdfbd8c88e1f4b51fa450ee588050b57fd20c6eeac97cff31bce2",
+          "enSha256": "68bfb4ba5690176ef7f3a087159950aaf8492784d0674a2ecdcc436c9c91cb32",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
