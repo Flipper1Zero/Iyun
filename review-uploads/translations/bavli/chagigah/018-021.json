@@ -1,0 +1,423 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "66f3d4a9ff2f83192a6a2796dae38d652c522427eee058ff4c3430af4443db69",
+      "proposedDraftSha256": "404bfaa7804e4a82777566573c95a6376bb56a29188b6b55e94b62e0dcf2ab05",
+      "textHash": "1aa6cb3d",
+      "reconstructedSourceSha256": "cc23967ecd4e9beab424d094e702302de1a29e9ee60f5967cec03683089dd978",
+      "words": 393,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs: seven-day makeup, Reish Lakish harvest proof rejected, work restrictions and four derivations, Rabbi Tarfon eulogy and Sunday distinction.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "אסור בעשיית מלאכה",
+          "before": "is prohibited by the Torah.",
+          "after": "is subject to a work restriction.",
+          "heSha256": "245e0941a14aaa9b18a970614431c875eee7a80a444a75500571417742689aa5",
+          "enSha256": "6230e845a4089250c3e3c2598423ab561ba2f7a52bdeb02a1136ef868bf9074b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "day-count",
+          "status": "draft-correction",
+          "heAnchor": "ששת ימים",
+          "before": "the six intermediate Festival days",
+          "after": "the six preceding days",
+          "heSha256": "2402c6509c44af3eaa414ac214b997fdd737623b96b16e88030782bbc1fb6e3a",
+          "enSha256": "2deddd13470c496a28f1d476791ae161d8ea78d4d776d29b6e9c92c1e9941ed6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "day-count",
+          "status": "draft-correction",
+          "heAnchor": "ששת ימים עצורין בכל מלאכה",
+          "before": "the six intermediate days",
+          "after": "the six preceding days",
+          "heSha256": "2402c6509c44af3eaa414ac214b997fdd737623b96b16e88030782bbc1fb6e3a",
+          "enSha256": "2deddd13470c496a28f1d476791ae161d8ea78d4d776d29b6e9c92c1e9941ed6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "citation-witness",
+          "status": "note-not-correction",
+          "heEvidence": "כל מלאכת עבודה לא תעשו",
+          "proposedNote": "Pinned reader cites Leviticus 23:7 while aligned English cites parallel 23:35. The Sabbath-rest reference for the seventh day should not be conflated with the eighth day of Sukkot.",
+          "heSha256": "6bb0313dc82864b80e54ce924e630bc846cedff15747c58b5925421e702bf64c",
+          "enSha256": "5cec044c69b75667c1602e829241efebd6a770146bb3150dff52fd5b35c0f940",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "942f7f33fdbea3ddf2baa8a3603ead9215e07230322f14a59ae8e8e4ee669cc7",
+      "proposedDraftSha256": "a6119c004c05677ac4f645a7a5f735bb7a2b46b97af9015ebbaa223f4db1eb04",
+      "textHash": "81703b02",
+      "reconstructedSourceSha256": "2649621e06f427e31b0e1d696332801a068f85a956cb2fcc760dc2ea382cf0a1",
+      "words": 257,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs: purity levels and clothing presumptions, tithes vs ordinary food, Bikkurim contradiction, bread vs fruit and intent dispute.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "legal-penalty",
+          "status": "draft-correction",
+          "heAnchor": "חייבין עליהן מיתה וחומש",
+          "before": "liable to the death penalty",
+          "after": "liable to death at the hands of Heaven",
+          "heSha256": "aa9437c8af8f73db5be70ded41bbafce5590d32c2a57538218b1ab0a1e5112ff",
+          "enSha256": "3ec2ef062627bb4689f6ec7534176d71a29eaf089a1dc09776cfc4f9349a0054",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "ratio",
+          "status": "draft-correction",
+          "heAnchor": "ועולין באחד ומאה",
+          "before": "one hundred and one times their amount",
+          "after": "one hundred parts of ordinary produce to one part of terumah or first fruits",
+          "heSha256": "aa9437c8af8f73db5be70ded41bbafce5590d32c2a57538218b1ab0a1e5112ff",
+          "enSha256": "3ec2ef062627bb4689f6ec7534176d71a29eaf089a1dc09776cfc4f9349a0054",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "ומותר לחולין ולמעשר",
+          "before": "meaning that it does not render these items impure",
+          "after": "meaning that the person may partake of these foods under Rabbi Meir’s rule",
+          "heSha256": "5364eb6f296f88d5e2985db2a552f3404b89cb041f8f9c5e9f8ad9728206d48f",
+          "enSha256": "7e7b1768d859151cdf6ac625ed5d57767184d3c0d0af8fa1e5b49db08861e0d1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "וחכמים אוסרים במעשר",
+          "before": "meaning that they are invalidated",
+          "after": "specifically restricting eating tithe, as Rav Shimi explains below",
+          "heSha256": "5364eb6f296f88d5e2985db2a552f3404b89cb041f8f9c5e9f8ad9728206d48f",
+          "enSha256": "7e7b1768d859151cdf6ac625ed5d57767184d3c0d0af8fa1e5b49db08861e0d1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "context",
+          "status": "note-not-correction",
+          "heEvidence": "כל הנוטל ידיו לפירות",
+          "proposedNote": "This concerns ritual hand washing for fruit; it does not discourage ordinary hygiene.",
+          "heSha256": "d2b3aad6dbfc503ec4a31e8cb1971df50e9258ffbe3cddfc9abfb65520b2c1e6",
+          "enSha256": "b271fa7f94e257d7520572a2a132714457527b107d6cae272ebf14c29d96feec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "df40fcedf95c6e7532bb6f83c098b7c501594ba45b56c77e105fe175353bb111",
+      "proposedDraftSha256": "b213c65815d595a2ccf69956c61139abef7c6a3256acd45d6267955796be74a2",
+      "textHash": "cc610fc8",
+      "reconstructedSourceSha256": "792da90b0d06b83ebc1e873435bba49baf0f087acac17e094520ff966fb0118a",
+      "words": 375,
+      "rangeCount": 24,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs: wave analogy questioned, fruit channel proof, no-intent immersion and Rabbi Elazar designation, exact mikveh and two reports, Ulla’s partition question.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "physical-description",
+          "status": "draft-correction",
+          "heAnchor": "לפי שאין מטבילין באויר",
+          "before": "The area under the arc of a wave is considered mere air, despite the fact that the individual is surrounded by water on all sides.",
+          "after": "The ruling concerns the airborne portion of the wave: immersion cannot take place in water suspended in air.",
+          "heSha256": "b036586d64e6ab8d5ae1233a510dfeb3e24f6186be5f2dff09f6afcc019dd273",
+          "enSha256": "251400d297aa2dbab0a58e724232a693a3fff1d3fa48fd091a3ecbbfb810a3cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "מחטין וצינוריות",
+          "before": "needles and knitting needles",
+          "after": "needles and small hooks",
+          "heSha256": "4dddc916fe5982555a75db0d138de64de8f567f1e5221a501ab95c166e77e172",
+          "enSha256": "4b0b7d43d95d3efc41dcb5f2e0b4b709525f622ef096e4bbe7e8aaabc958493d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "argument-scope",
+          "status": "note-not-correction",
+          "heEvidence": "רבי יהודה אומר מאיר היה אומר",
+          "proposedNote": "Rabbi Yohanan’s acceptance inference is provisional and explicitly overturned on 19b.",
+          "heSha256": "f8e64a751dccf84bb8a52498a4c6021de567eb2f209e2739b798a1bd408f3a64",
+          "enSha256": "52c282bc298a1e6e4b237470467aa81e31c98d8e8df36565fd2b50f3a4a43154",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "55f0685b718f8dfb1f61a3c07eb8314be4844a1ecae2ffc3e55196f7e18e293c",
+      "proposedDraftSha256": "232f4556004927b7aa85f0ffcf351ada23c647138e413294656eec1b402d771e",
+      "textHash": "282aff28",
+      "reconstructedSourceSha256": "22202348513f869d42098dd1dd5cb198a9c4589becfd6b08b3c0d652caeec987",
+      "words": 85,
+      "rangeCount": 12,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs: Rabbi Yehuda rejects raising connection, two Mishnah attributions or alternate five-level version, Rav Mari’s initial inference.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "דשני להו בין חולין למעשר",
+          "before": "if he comes into contact with tithes they are rendered ritually impure",
+          "after": "he is restricted from eating tithe, as the preceding discussion specifies",
+          "heSha256": "9cceafb6e1b47df531251730fe4710ce90b84579259f2d434b105250f8d63181",
+          "enSha256": "c1b1a6ea4b0ef7c21e751a8ab3af790dc89f4f138a9dc6c62fc97bde2cb1b96d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "textual-variant",
+          "status": "note-not-correction",
+          "heEvidence": "מתני לה בסיפא חמש מעלות",
+          "proposedNote": "Rav Aha bar Adda’s alternative teaching supplies a five-level version; preserve distinction from the four explicit thresholds in the reader’s Mishnah.",
+          "heSha256": "c92910230b8ddb4ee9715ccb1bedfb4b77f140d0e7409630e664e1cbc578ace3",
+          "enSha256": "7098bdcf2b983ea94b6cdabdebf03c5e61478a2c6b1cca2bb5d914157896d58e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c7f4e478f29beff9aa3dcd562583443ed3315018f6a65caa79a8728d572a8fff",
+      "proposedDraftSha256": "c82cd48fbb17ac8819325b621a41c467cf5e425ca7dd852840cf1645fcf38447",
+      "textHash": "5f6d15b1",
+      "reconstructedSourceSha256": "0c70670cd6797c40ae895f0e400f570945b024de9edfbb1c50a6881cb86b1be7",
+      "words": 379,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: proof from Yohanan’s cloth, identity versus vigilance, barrel and basket guarded against degrees, two weaving cases, presumption about what others hold.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "source-witness",
+          "status": "note-not-correction",
+          "heEvidence": "דתנן חולין שנעשו",
+          "proposedNote": "The reader parenthetically uses the Mishnah citation formula; English calls the teaching a baraita. Preserve witness wording and do not invent an identification.",
+          "heSha256": "1f9d83d9ab7686efc80edc62ecaaff9430133afa9b39895ce7e60bac18b07623",
+          "enSha256": "0f1f4a2381fc219a5ba54942642c87b133aceae5c886ca98db5eca2623bb5c57",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "logical-reversal",
+          "status": "draft-correction",
+          "heAnchor": "בלבו לשומרו טהור",
+          "before": "unlike the baraita that explicitly taught",
+          "after": "consistent with the baraita that explicitly taught",
+          "heSha256": "3e5e2b69cb9371f83b53953e92b698e3bb994939408befa7a085d96ebdebf74f",
+          "enSha256": "4c6212167ecbbbcfecfc4ede7e046e35b8a6491ab5d62ef1982e66213f99ecaa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "חזקה אין אדם משמר",
+          "before": "he will inevitably be distracted from guarding it",
+          "after": "the legal presumption is that his guarding has lapsed",
+          "heSha256": "13bac663d4fd83c4dc48de3d5f7624ee85294c554fe11d5f7eb0e48ecd2eff4e",
+          "enSha256": "29287bee21d69ea7b58e1052a0a819e6bf010570e0aa6962cf184494abc35710",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "context",
+          "status": "note-not-correction",
+          "heEvidence": "נדה משכה עמי בחבל",
+          "proposedNote": "These are ancient ritual status and transfer laws; ritual impurity is not an assertion of dirtiness, wrongdoing or contagion.",
+          "heSha256": "4e5da87749eeafbb941edaacb0e2c574742503a428fafd315de0aa5bb92a0283",
+          "enSha256": "e604d29e62b241b6fc42feecc58190bc809b38bf1a25fc6f63bc39fc5ef3a10f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0692ba6336a39ad507ae4519aef4b29bfff4b947362415b97b427970ad383236",
+      "proposedDraftSha256": "1681cb3704eee9115946e44ce56f2df32f506cf78f545cf6f20b2ae667ea2204",
+      "textHash": "dfdd8c68",
+      "reconstructedSourceSha256": "52a8f08fedff017845d8dc6c55ebb4b8154ad694f12afa99e91014ebf8138ad8",
+      "words": 176,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 paired segments and traditional colophon on reader: workers and watchfulness distinction, new Mishnah’s nested vessels, compartment and carrying rules, knots, vessel completion, joining content, impurity degrees and hands.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "הנושא את המדרס",
+          "before": "a man suffering from gonorrhea",
+          "after": "a person in the ancient ritual category of zav",
+          "heSha256": "aff71dad374bdb9d609c7f08e4271f14272e82da2ed6b2c6731b73b4a6ce79c4",
+          "enSha256": "09e33806067de5037480ff44cb2334a3575960daef45021d58e918fb1db5e61a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "scope",
+          "status": "note-not-correction",
+          "heEvidence": "אחוריים ותוך ובית הצביטה",
+          "proposedNote": "The separate compartments concern particular impurity pathways, not an absolute rule that any impurity in any section cannot transfer; later Gemara explains details.",
+          "heSha256": "b1e4746b6da2c2197b638406e2381eced4de8e3fe4ccab4b5af495a70ea421cb",
+          "enSha256": "2026fe5d6a41e09b387d4a3c165a0927df2ff35b6336e94f6635f29be5563370",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "context",
+          "status": "note-not-correction",
+          "heEvidence": "בבא להם דרך עקלתון",
+          "proposedNote": "The scenario is a presumption in ancient food-purity law. Do not generalize about workers’ character or honesty.",
+          "heSha256": "04c2b50ee1bd6a7d695a0042ba6e42d96b8f859b0cb1fe96e967df14e23c2b87",
+          "enSha256": "5045b569dff81bd2cb5229f2a02fd9b59877964fcb88848b12d705171d0fb554",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7a510a6b751321cd928a81ab798b3d31513b6a00514eee84a9461ed5d933e62e",
+      "proposedDraftSha256": "3c57fe156acb59c49427473372cf1885564d9a3272e9d5cf5132b2818f72f8d8",
+      "textHash": "ddbfb184",
+      "reconstructedSourceSha256": "1e9d8168dd6853b3121bd466eaa27d75a44db7c8e096e3b39ac47efa653ca85e",
+      "words": 87,
+      "rangeCount": 6,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 4,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "4 pairs: acute mourning/atonement immersion, Rabbi Ila’s interposition rationale, latter clause objection and reciprocal necessity.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "scope",
+          "status": "note-not-correction",
+          "heEvidence": "האונן ומחוסר כפורים",
+          "proposedNote": "This is the additional immersion for sacrificial food after the earlier disqualification ends, not a claim that these individuals may partake while still disqualified.",
+          "heSha256": "b7192222cfc808c6a196fa74fe411c661660d4d569d0c70485ff9c527543d0fd",
+          "enSha256": "3bcc779f680c4e90ca438c5a15aae7631360931c02847077acba607af16e8181",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "84739cdde83aba4c9ece73952edeef80a49697350034cd99c73612b9af51f0e1",
+      "proposedDraftSha256": "636bd8b4079a63470654c4e636440018b0221bced8efe65d2a224d26180c84a8",
+      "textHash": "76f0de46",
+      "reconstructedSourceSha256": "6fce6fafe6f07e04eaf402b1c29ac3fe7dfb6aa02269a923325c1ea3e0706f5b",
+      "words": 115,
+      "rangeCount": 6,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 4,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "4 pairs: reciprocal interposition argument, Rabbi Ila counts ten, two groups of five, Rava’s separate decree and opening measurement continued.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "argument-scope",
+          "status": "note-not-correction",
+          "heEvidence": "הוה אמינא ... דמיא אקפויי",
+          "proposedNote": "Floating vessels and tightening knots are counterfactual explanatory possibilities within the argument, not universal claims about every material.",
+          "heSha256": "57ed238ec4b483b3758cf8089d704d1be8a8527391ff9ab74e14259cb733897c",
+          "enSha256": "79cef4408ca27be8dcc591d6a52f77982275b9672762a60933629ea92088a700",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "cross-page",
+          "status": "note-not-correction",
+          "heEvidence": "עירוב מקוואות כשפופרת הנוד כעוביה",
+          "proposedNote": "The minimum connection size is not complete at this side’s end; retain the continuation on 22a rather than interpreting the unfinished phrase alone.",
+          "heSha256": "a57e8fee286d115c10815eaa1973e55a8fc74df8e26a79904c04d4dacda51592",
+          "enSha256": "5c7dc2ec610ef9c664036cb28596a338e04f503b87205dc2613acbd2da6a27c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
