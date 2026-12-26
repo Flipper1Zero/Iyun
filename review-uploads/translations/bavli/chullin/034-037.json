@@ -1,0 +1,394 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "34a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a965c24ae7436734abbf9c1df8148bf60a2e8b281c08c23c81f949c710aa10bb",
+      "proposedDraftSha256": "b21e360419452e0887d891287c05bef6643c1ff8b83bae82a82d072aa15e3679",
+      "textHash": "14ef9e57",
+      "reconstructedSourceSha256": "5a7e52e54cd6a0c138d783658df430060dc809be2c0123215fd3932f16a5e966",
+      "words": 207,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 12 aligned pairs and 11 ranges; comparison of ritual impurity degrees, exceptional case, two-step liquid analogy and competing transmissions.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "context-distinction",
+          "status": "note-not-correction",
+          "proposedNote": "The objection concerns ordinary meat prepared to a teruma standard, not a claim about actual teruma meat.",
+          "heSha256": "fd6df3f7f51d944b94f46b418e1f59aa4ca0201d4b0772dc897179daf7819be0",
+          "enSha256": "8cc582d6c1dac67d046e4b2b111f4d5dc441c902544a72446cd1cc646ac80f0c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "measure-clarity",
+          "status": "draft-correction",
+          "proposedNote": "The food measure is an egg-bulk; the eater's measure is half a peras, distinguishing their requirements.",
+          "heSha256": "499bb599783bb09ad2b996733f9818b0aec33b4d4535fed26c6701c297d3215c",
+          "enSha256": "2d5e4149cd5aa7050a10f1b7a95305c611ab5c7c7eaa66539d10811ba57b2476",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "cross-side-continuation",
+          "status": "note-not-correction",
+          "proposedNote": "The final relative clause continues on the next side and cannot be read as a completed assertion.",
+          "heSha256": "2fc35cb12f69c63ef93770bce18ce934cd1627eefc3b6e746640561d05f80525",
+          "enSha256": "5ed5929d5fef7a1c427628670ce24a17a3548f5844a3f341586e9226e2efd1b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "34b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "74076d962a148dd001684c3c908a484322b845b1cddb475352319bfbd9429526",
+      "proposedDraftSha256": "60a8424cdac005422b77ee557a5af112b09745b54ddd261df8f2f69eb3ee5036",
+      "textHash": "236e0bd0",
+      "reconstructedSourceSha256": "abd128153af5592ad32d1aff01e13cd6585f4502796899a55167b5e7c8e0b52a",
+      "words": 155,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 10 pairs and 9 ranges; cross-side completion, rival transmissions and eating restriction versus touch.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "overstatement",
+          "status": "draft-correction",
+          "proposedNote": "The inference concerns the third-degree ruling for sacred-purity ordinary food, not a denial of every possible form of impurity.",
+          "heSha256": "10d73fb1412daec6455c59ecfff4542c663225fa1dd0167b121d00718b453642",
+          "enSha256": "d036f5bbc10c63e4d35b10fd1b35bc734bf3040b6364e08da401ef33b3cabfcb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "eating-versus-contact",
+          "status": "draft-correction",
+          "proposedNote": "Ulla expressly establishes disqualification from eating teruma; the wording does not alone establish transmissible impurity by touch.",
+          "heSha256": "6004ff80d5568a7c78698bfb2569506cc90b89dce0daca530d4c9b435af6e0d6",
+          "enSha256": "42080be82edea3fe6abef330cf69a319f6a438f8a8035cee4dad85bee6c94238",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "35a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bc5a3732a1e212ea022a801d344ba62c7fa109313cb3083b83b7ab18fd053cc5",
+      "proposedDraftSha256": "5450c7e2172327d80b8b09391d639d702d5ebf8fdc89ef55a96923804304d942",
+      "textHash": "0537e6b6",
+      "reconstructedSourceSha256": "e1f74dc23225085bb9eec277733047855e64c781620984354fe6c558299be48a",
+      "words": 141,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 8 pairs and 8 ranges: two independent rulings, distinction between food and eater, attempted garment proof and Rava's rejection.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "referent",
+          "status": "draft-correction",
+          "proposedNote": "The rejected inference is that an eater of ordinary food prepared at the teruma standard may still eat teruma, not merely that the ordinary food itself may be eaten.",
+          "heSha256": "a23b99addea835665929dfc570ebf4c4abf19322ddb35ab270cd4bff20cbf4b1",
+          "enSha256": "467a4d70f1f4636bcae5e3a5c4d9d93b1673ecaeea233d1590e9aac5b4761bcd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "subject-error",
+          "status": "draft-correction",
+          "proposedNote": "It is the eater, not the food item, who acquires second-degree status with respect to sacred food in the objection.",
+          "heSha256": "b1124d1beb1fec83157f04d31941d2e76d5fb5cc3f2826839f7ee56d4da6803c",
+          "enSha256": "c8c0f4976904eb16368718b3a1864afd409aa60aaff8422737ee57da59dcf37a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "35b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "15ebca11de480c6dae7c1f63a5764b37b643121a1ea64a17e057c9ee571b6556",
+      "proposedDraftSha256": "4a491902aabe39bd3881ce6d99c3bc2040a2c7cb4f202a70876f4e526d3eee01",
+      "textHash": "57fe96dc",
+      "reconstructedSourceSha256": "68657fae9fe276d233d062cfe506c7ca955efa0241934e81549aa1f6ae46d0d6",
+      "words": 275,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 15 pairs and 16 ranges; joined-liquid credibility, tannaitic alternatives, source tests against Rav Asi, biblical distinctions.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "The first tannaitic position denies third degree for ordinary food, whereas the second allows third degree but denies fourth; neither proves the rival baraita.",
+          "heSha256": "9ce6f003e7da3dd7a4c5e1d61454c1eef8d6d1b7a639360b252ba6f969955bcb",
+          "enSha256": "2e7f1fed2c43c206b33d0d9f13bbc237199cb2d9e23d8ac697c15180b92bee11",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "provisional-inference",
+          "status": "note-not-correction",
+          "proposedNote": "This is a rejected inference concerning susceptibility from different blood categories, not a practical instruction.",
+          "heSha256": "0ab33e5c219d1589d2d7077796d69c2d01ba9e513c7668436aefc36e8b49af93",
+          "enSha256": "4b7341ea8833e5b1c6275b8b39baf800a7f1442348e8effed8bcd9c6a6208d4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical-legal-context",
+          "status": "note-not-correction",
+          "proposedNote": "The source distinguishes ritual impurity categories for blood associated with injury and death, without offering care or handling advice.",
+          "heSha256": "c6fe77a2ee88e11f9df3769ea528aaccd2c2d49c6b4b1eb8c9a0711f4dc63b04",
+          "enSha256": "ed210615f4955a970a67271f5b1ccff51891e8b0b9a43f3ef79ab435ec3a3371",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "36a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "03ee2b32bd64d7d76705607603ec3f891facf72daf146adfb17603c296e7d673",
+      "proposedDraftSha256": "b43b445f16f4257998d6032e0cda36544cc29cfd351c85b301d709c54a072072",
+      "textHash": "0ef8b325",
+      "reconstructedSourceSha256": "a8216687077a87b225cf549afe41ca3aac09fd929e8f705afec74ce32c0256af",
+      "words": 332,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 15 pairs and 13 ranges; Rav Pappa and Rav Ashi alternatives, limited majority, and the key reversal in comparator question.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "unexpressed-attribution",
+          "status": "draft-correction",
+          "proposedNote": "The explicit disagreement here is Rabbi versus Rabbi Hiyya. The inserted association with Rabbi Yohanan and Reish Lakish is explanatory background, not a named attribution in this segment.",
+          "heSha256": "16ba8100bfdc0b2d010003273a4ef654f4bd36e507a4b3375a4dc973427efe76",
+          "enSha256": "9a532b270bae5575fbe22ee1a6a19be2de4c00a37fdfdafd8fcb6044a1b9361b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "reason-distinction",
+          "status": "draft-correction",
+          "proposedNote": "The agreement is in a limited gourd case: Rabbi Hiyya's legal timing and Rabbi Shimon's separate blood rule yield the same outcome, not identical doctrines.",
+          "heSha256": "eaa6eb1d38d1cf7b71657f1e37ff3d29b906504ab15b4641c28815ed8a9d6967",
+          "enSha256": "8a77d3bd03bc09cd30c957f43684c45198d39f1453187ab181525101ac3d4fda",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "polarity-error",
+          "status": "draft-correction",
+          "proposedNote": "Reish Lakish asks whether sanctity-based susceptibility works like water-based susceptibility, which would permit counting successive degrees, or is limited to the sacred item's own disqualification.",
+          "heSha256": "bcea36d603bfb105c2fd30016b545cb4cf81236933e161219f2a0d9863d1a62d",
+          "enSha256": "083c29b7ee70291048eb948d7f0be49100569a7c6921c6999bfe8bc2eb08a054",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "36b": {
+      "baselineVersion": 5,
+      "proposalVersion": 6,
+      "baselineDraftSha256": "f8770c7bb385364d9cbc13f1c82cb829cbd94c9260d45b77ba3b625ba6217d74",
+      "proposedDraftSha256": "6c97cbb6ed72358bf40b77c5c48e2c108c6f7ceb95b921e80fa0b3ba287e3557",
+      "textHash": "471edd79",
+      "reconstructedSourceSha256": "76ac8f1dfe4c51c2b1af15b4ce87133c1093413708c707f220c6db2d08f7c78e",
+      "words": 284,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 13 pairs and 19 ranges; alternative verse usage, rabbinic versus Torah-level status, rejected first proof and positive evidence from wood and frankincense.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "referent-error",
+          "status": "draft-correction",
+          "proposedNote": "The dilemma is about the affected sacred material in the dry consecrated flour discussion, not the gourd from the earlier sugya.",
+          "heSha256": "e967983aafd4fdcd9be52c9396a965f88e9529bd1e7a38d990d9070f063bcb25",
+          "enSha256": "b8d11b06cbb43a2046012ac8fbf4eaa77a81f9ff10769f7441307466e3d7fe06",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "source-distinction",
+          "status": "note-not-correction",
+          "proposedNote": "The source distinguishes blood of sacred offerings from ordinary blood; it is a cited legal derivation, not handling guidance.",
+          "heSha256": "194f182ffbfbbfbf16305a9c90951bedd32500cc65f3441d7eb6c0d6d2e7d38b",
+          "enSha256": "2f1a07d4342baa2b27b3d07dce77450353ce1e0fa104fc8d1906d3777dd41786",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "The proof establishes sanctity-based susceptibility; the question about counting successive degrees is still open.",
+          "heSha256": "cb6ed842a2cc54c97376be68d9a8bf33fc929435cf8ce918c1e31db75dcfb6f9",
+          "enSha256": "e8f7a5fa1d21eaaee3c1462a91317c9e676dc09ba53698ee171cb7392226c79b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "37a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bf9dd781b029406e8cb439e10effe5461caea32de68c6408d1db83726238f85e",
+      "proposedDraftSha256": "f7559a0c1d16fc5c17c50576e03946b832b020929ef87ddc250add80d70d0793",
+      "textHash": "b931bcf8",
+      "reconstructedSourceSha256": "a9c73f7a6198c1673870b99cdcc7d025c31ec116c4aeef8b4d36d6c844810252",
+      "words": 279,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 11 pairs and 11 ranges; unresolved impurity issue, historical evidence categories without procedural animal-handling guidance, successive rejected deductions.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "unresolved-distinction",
+          "status": "note-not-correction",
+          "proposedNote": "The uncertainty concerns transmitting degrees, not whether sanctity can disqualify its own item.",
+          "heSha256": "874fcf12cdc10ccca6179315ebf1f9c5941c0cbb0edda32406cccd3b20412652",
+          "enSha256": "acd17b2c48eae1daf5a26e2fa739d21a2a765a63396b609e5bdadaa268264ce7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "act-versus-consumption",
+          "status": "draft-correction",
+          "proposedNote": "The hypothetical positive-versus-negative prohibition concerns eating within the respective legal categories; do not present it as a standalone prohibition on the act of slaughter.",
+          "heSha256": "cb85bf0abd9a998cc33acf9ef69e1e46b516bbafdc7d82cc5e8787f33b470314",
+          "enSha256": "1e320d405602a4451bd03cd8569524c9f1a495c2dc81bcba5ed717dea85be996",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "historical-legal-classification",
+          "status": "note-not-correction",
+          "proposedNote": "Tereifa here is a technical ritual-law category rather than a modern veterinary prognosis or simple absence of limbs.",
+          "heSha256": "3db82b41b1f1abfb2b25158f14981a9f115ecd823adcaa07084b12e9ec71f239",
+          "enSha256": "2d3a87dbfa6338d60ac63f2c94143bf1e840c86b339c81598dc74b92e527758d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "act-versus-consumption",
+          "status": "draft-correction",
+          "proposedNote": "The hypothetical overlap would impose distinct food prohibitions on consumption, not necessarily on slaughter itself.",
+          "heSha256": "7333aa8f65eb2e231fcb445adcedc93cfa86bef219fa1952f01646633375d1b4",
+          "enSha256": "0f134c84dcc5abf2e4399a418a5822fd77b91d3de725c28dfcf73069cd034262",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "37b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dd74df3a5debc239d6ad3b4f1622378ca44557b0599811ec2e8cfa6f792f6fbb",
+      "proposedDraftSha256": "63595acf822736e44abe1526561a0107ff0a370e322f85d42f1b07ce55727959",
+      "textHash": "bb33aaaf",
+      "reconstructedSourceSha256": "97b02c5379493636188828e282a5adf40307616a1674aed5fd25313a2cbda071",
+      "words": 264,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 10 pairs and 27 ranges; rejected immediate-death objection, alternative derivations from repeated terms and Ezekiel, Sura/Pumbedita variant, cross-side report.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "historical-legal-context",
+          "status": "note-not-correction",
+          "proposedNote": "The text rejects a candidate immediate-death legal distinction; it does not need procedural details in a discourse summary.",
+          "heSha256": "a95b73b7f9c52c15c7c6da9b16f53292c294e02923b90efba725da94371dea00",
+          "enSha256": "625c02e3477d6c9dca70376a67a9a4c1229c2db85d6245cae7b8ab2a0c989ae2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "exegesis-not-literal",
+          "status": "note-not-correction",
+          "proposedNote": "The reading of Ezekiel consists of rabbinic interpretations of three clauses, including the alternate priestly-gift reading.",
+          "heSha256": "f769d4396bfba14dda080c94247f543028bd42b3badc11d26873cd27f7611326",
+          "enSha256": "618677a425a41a1d7a9114db5fe7adafabb561c00b61d30fd43b081be9cc73d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "historical-legal-not-clinical",
+          "status": "note-not-correction",
+          "proposedNote": "These criteria describe the historical mesukenet category and are not veterinary advice.",
+          "heSha256": "908897fbf0b04768b941274044b7b67d39f3a0fcd80ddc6c725a0b1965b97088",
+          "enSha256": "2543a7b83da019a74481ac55bd7ead2b6100f5d54689fbc7bb9329fa63824a7e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "cross-side-continuation",
+          "status": "note-not-correction",
+          "proposedNote": "The students' actual report begins on the following side.",
+          "heSha256": "9197c4643de0dd22b8d21c31ba0d3bd938d08f9a593404f2e750b905181c55d1",
+          "enSha256": "0dd706528f50a0b5ba52bd0b410bd3cc8007a41a6732715adce37fe17d74736b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
