@@ -1,0 +1,420 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "90a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5c5616a7c02d7efd4d675ad468605b39412d3e972996ef35176c6b261324ceae",
+      "proposedDraftSha256": "4962769433af5450a5ebbd31f65b723ba417953135f77ad0eb70c51f94e3250c",
+      "textHash": "778c6424",
+      "reconstructedSourceSha256": "170d399adc61d8a6783221b2945a6ec7c718716d0b60e54cf43a6b6043531243",
+      "words": 354,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs: liability dispute from preceding page, two loaves distinction, priority dilemmas, differing reasons and scriptural ordering.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "זריקה מועלת ליוצא",
+          "proposedNote": "The immediate issue is whether the service establishes the listed liabilities for portions outside, not blanket permission to consume them.",
+          "heSha256": "c780294910180bd6c24ef1814bf521ae0cef0ed559da7fce5e21c481b9a78558",
+          "enSha256": "b0aee9422b863e24eddd03d9cefa25f7f977f379b2cf813aaaf1fccd96c3bbb1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מנחת סוטה",
+          "proposedNote": "An ancient ritual proceeding involving an allegation; do not treat the allegation as established wrongdoing or the ritual as a current investigative method.",
+          "heSha256": "70430fc353cc38bfeb9f941e4b9fea1206b989365fe5d465246f3fee0f92c0a2",
+          "enSha256": "3608f71a9aac16ed944e2cd28be5e8f84350e4a7023fad5cc2b45a9addc76687",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "למקראה הקדימה הכתוב",
+          "proposedNote": "Rava distinguishes scriptural order of mention from order of service.",
+          "heSha256": "6f0c78260386f3965ca22e0db9b0fd517b55aabaab4f2f45a2ef7b4691b1ee0f",
+          "enSha256": "ec97348d1acbe3a3c7c58302754e4a8af560c2a45a669c11d0bebb2d9829cd12",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "90b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4434f4e676022d066c6c1c2b9043a4dcb50e29e4ac55a2919f9296f4a4e58c5b",
+      "proposedDraftSha256": "572d060640a5f57d6b37ed079b36aaf8ba11b6a6e520767a47bc94f45916dee5",
+      "textHash": "a7259982",
+      "reconstructedSourceSha256": "874ba862e9582a803d9e6543248650ab1ed4795e1151f968cea8dfdc9bef60d2",
+      "words": 281,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs: animal order and textual exceptions, circular priority conflict and two solutions, Mishnah on guilt offerings and timing.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "השתא דאתית להכי",
+          "proposedNote": "Ravina’s scriptural-order explanation permits a second reading of the earlier festival case, alongside the voluntary-offering reading.",
+          "heSha256": "ee947bad8cb3c2efc734752caecd8c799f42193a0f97200ea8e33c8ed46d3d87",
+          "enSha256": "9188a0821192126db8b516fd3067a965865cf063f0bb7597f982dcdfcdd24f09",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "הכא תרגימו במערבא אמרי",
+          "proposedNote": "Two different solutions to the circular ordering problem are reported; neither should be silently suppressed.",
+          "heSha256": "d70ea87b4383640d4e5acfdd55d7977c177a45621e8d5c782b36dab41df24ac9",
+          "enSha256": "267abb7b4b3c2c4795941ad78d5f1e952ccca02a2514667f4711ae10dcafa1e0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "אשם מצורע",
+          "before": "guilt offering of a leper",
+          "after": "guilt offering of a person completing purification from tzara’at",
+          "heSha256": "1fe5a23bc24651b7cf371f7a5f3ecf7ec56faa7a7399763faf8e876b0a4d597c",
+          "enSha256": "980103515f7e10ace15fe29cfddf9ec05803780d96322adc7ad16a0c762213ab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "91a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dd1237074855abbe18f0013fec5cad5b25efb90eba05bbcfe5d82e1f69e13017",
+      "proposedDraftSha256": "97bf16f289018d26ebdd218eac17106bbc66d063f33fa1f0dacbf6162d77f840",
+      "textHash": "0c30f224",
+      "reconstructedSourceSha256": "191323a5b0781cb9a5599da701b4f589b1fb152c3694d0af1e49ffec4903a1fa",
+      "words": 412,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs: unsuccessful priority proofs, distinction between common and recurrent, new dilemma and rejected evidence, priestly consumption and oil Mishnah.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מצוי קאמרת תדיר קמיבעיא לן",
+          "proposedNote": "Commonness in practice is distinguished from regular obligatory recurrence.",
+          "heSha256": "7681b8a0eb2f2b29a7079e08c5b0c10ecfee583fdde8cc88b7ae52850fd2ba9d",
+          "enSha256": "018baf5a71d7af32dd27d5b08430c3a04c1da67b93e39b7e1c96b874df7840b4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "דאתיין",
+          "proposedNote": "The comparative witness supplies a more explicit alternate reading about arrival of the wine; preserve the pinned wording.",
+          "heSha256": "136e1ff971ca060d3e7d9560b8c1b6e02fb24c469237023edb7d4cdfc94bf81f",
+          "enSha256": "ff1d4eaff39073e68ac671347045540fd9d4ab6dad4424092a687726df21c94f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ולא קתני עד שישחוט ויזרק",
+          "proposedNote": "The wording supports the restricted case in which both offerings were already commenced; it does not resolve the broader dilemma.",
+          "heSha256": "13df77acf92f097438f3a9de88602a7fc793fd840aabaa30b0590862573d2b41",
+          "enSha256": "592b538066d60b3f3492e313db30b626d09790f5a655733de94a858f1f0a3d3f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "91b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2fca680df7dab4bff8185de0541aa39149ecd627503d70333654c4f72cec2f7c",
+      "proposedDraftSha256": "9047286e8366a2b089ab52d35c840e8e39612a997b970b4c10b507250204ee4b",
+      "textHash": "95698529",
+      "reconstructedSourceSha256": "ec58bc52d2e879df652b386f72e9a22f47a85d56052d0594e7407fec3a128c4b",
+      "words": 418,
+      "rangeCount": 37,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs: oil contribution inference, competing readings of Mishnah, analogy dispute and concession, wine offering debate and opening challenge on Shabbat.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דון מינה ומינה דון מינה ואוקי באתרה",
+          "proposedNote": "These are two distinct principles about how much of a source case carries over by analogy.",
+          "heSha256": "33b05e8688f9934f78487c602e3b0e4cfb1673353d8ccb772431d3f1435408f0",
+          "enSha256": "0af07536222582aa69478c7c0bdcb8d3cf9c12d3afdd7b975fd77c1e7e215bfb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אי תניא תניא",
+          "proposedNote": "Rav Pappa concedes the baraita, rather than maintaining his proposed alternative derivation.",
+          "heSha256": "6365a357f6998e77bfe8d6f2e5959cecb43abbf871abcba3e63f5c60a82dee16",
+          "enSha256": "52a8300c3b471a18cf79e499040f32f8280c8558d50f812e0d8689e4daa9d51c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אפשר דיתיב ונטר",
+          "proposedNote": "This historical Temple-law distinction concerns whether an alternative exists; it is not general fire-handling guidance.",
+          "heSha256": "b94a1db8b07548351eaa95550a35940ec06ac97eee53aa6a59840352a8f9e63c",
+          "enSha256": "f93ed59f53af7c2e37e4143a04e539b4d9411ca64a1811967b12e058110976fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "92a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "174fd54d2ef7d2c9028e2d2a41056c817d3b0523a3e973695f8e52810b58b986",
+      "proposedDraftSha256": "97a5ce14ebb80b3f844e2fc750abf546598a0c3997d06a19ac2bdd4fe1090190",
+      "textHash": "564d9f49",
+      "reconstructedSourceSha256": "f8a2b4c5de73faa8d031f7ad63eac259d902b2fa177a1a3840d59432a73d683e",
+      "words": 242,
+      "rangeCount": 18,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs plus colophon: Shmuel’s distinctions, impure offerings, new chapter, scope of laundering and exclusion of bird offerings.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בדבר שאין מתכוין במלאכה שאינה צריכה לגופה",
+          "proposedNote": "The two types of action are not interchangeable, and Shmuel follows different authorities for each.",
+          "heSha256": "e1f588fe1bb6c042690d5e98d92ab45870485d41f566941fb96f0ed6f66f1385",
+          "enSha256": "4ae24e695696e4bc84ea820787abd0ab9006a076748389b6216618f8d6a13710",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "(שמתה)",
+          "proposedNote": "The pinned opening quotation has a parenthetical alternate wording; the comparative English follows the sprayed-blood reading.",
+          "heSha256": "fe0ad92117af6d8613d0cccdf6f952dfa23ab0e9b7809e3dd9cc28a119a8eabd",
+          "enSha256": "1192a8bade5324c928c45d74213c863e43fea226a9147b62e56bf67c44c5d2f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "שחיטת צפון וקבלת כלי",
+          "proposedNote": "The comparison list continues on 92b.",
+          "heSha256": "98139246d4808302f20cb26fec6f865176e979507ba9c28654e04a7c24ccb080",
+          "enSha256": "5dfbd564accda1a26ae7084a1f459da42b982816c37292f55384abd85430e917",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Zevachim 92a g81–g84",
+        "source": "הדרן עלך כל התדיר",
+        "translationDraft": "We shall return to you, chapter Kol Hatadir.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "941f5236fa735dac8f960d18245000d52306eed6ff92314c05740fec0415d967"
+      }
+    },
+    "92b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "104f83df836d873e676f3ae79609a05b3967ebb2dd69a2352e764edde80c8654",
+      "proposedDraftSha256": "1ac8c6e322c86db3032ed63994ca69ae90d893e2245331fbb0ccb318fffec764",
+      "textHash": "bce67f19",
+      "reconstructedSourceSha256": "daf388d60800437082c62a85d8e2ca8659055c1b3e7ccaba151b240573f2cbf8",
+      "words": 297,
+      "rangeCount": 25,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs: alternatives for exclusions, competing similarities, two Rabbi Avin dilemmas and rejected inferences, Levi question answered under Rabbi Akiva.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-form",
+          "heEvidence": "והתניא",
+          "proposedNote": "The Hebrew introductory formula cites a taught source; the English calls it the Mishnah since the quoted line also appears there.",
+          "heSha256": "ae88b82122b2bf6d19220f849f77b009a5c1beb77c7a4622bc5c2de59c24158b",
+          "enSha256": "6b1490dd217ea93996e7a8da3d65dab7dd0de1e10f0be4d76d221fdfed1a7624",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הא הכניסה פסולה",
+          "proposedNote": "A proposed inference distinguishing self-entry from being brought inside is subsequently rejected, not a settled outcome.",
+          "heSha256": "5fe5b08550624bb3fbebd05f5fc3d1bb55558087338c3aee50d8adfc10d6646a",
+          "enSha256": "4709ab28bbf42003db33093bb2c9ed82531215eeb942befa2ab5021cdbe32318",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "במדביק כלי בצוארה",
+          "proposedNote": "The counterexample defeats an attempted proof; neither of Rabbi Avin’s dilemmas is settled here.",
+          "heSha256": "6aa05094433592fc95f6da80b7eb721d255be2efccc143daf8f799de5af5b0f9",
+          "enSha256": "39afe7b54549999722a1997b090f7359701b746d4689db3f447d7c69aa5024ef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "93a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c3018bc55e71c83782ce1ce064e52ee7bdf43410391ef78576daec2a98a990e2",
+      "proposedDraftSha256": "453e076fab79d70aa533043c8bbbac84182e9fb7ff970413f669e218a50414ce",
+      "textHash": "f6c8e70c",
+      "reconstructedSourceSha256": "57cfc1aa130167950f29a7b562e8ed22631a335b5fa8ec33aa297a31dc2caabe",
+      "words": 356,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: concurrent versus earlier impurity, competing explanations of Rabbi Akiva and Elazar, restrictions on disqualified blood and before/after service.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מי חטאת",
+          "proposedNote": "Here this phrase refers to ritual purification water, not sacrificial blood; ritual impurity is not a medical diagnosis.",
+          "heSha256": "a717a4e34bf240e0b5e3f39363387ead192c52aacf3f52095f64077924416359",
+          "enSha256": "17538a2c69204faeab2872d867c59a9f154dcbb70ab335bbb8c1def9282f7282",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "אבן המנוגעת",
+          "before": "a stone marked with leprosy",
+          "after": "a stone bearing the ritual mark of tzara’at",
+          "heSha256": "ee5c426651fac802fb0d045a1fc22fc227fe524aa6ad292baeb3fec85d3d57b7",
+          "enSha256": "b3bf259a71e295685359ba4623ad64ce092f49c9f7e04ab610aeccad1c78e7b9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הזאה צריכה שיעור ומצטרפין להזאות",
+          "proposedNote": "The explanation concerns the ritual minimum measure and whether applications combine; this is Rava’s alternative analysis.",
+          "heSha256": "dd0ad50269d69f29f874fe8e8917f7ce4d8dc6616296f6c2217adee7c85b5afc",
+          "enSha256": "38f49348ffa87faec173219928cfccc9384432d9e621aa295fc4b9d9c3e3d18e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "93b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cb9438b38b104d6ec69526f372930d631c9403c630f818857b12d9dbdeabe7ba",
+      "proposedDraftSha256": "0dce1d904c9e99641e6858e0b9b04628e1d2cc2645913b94d01042c7c82117e3",
+      "textHash": "575f0f83",
+      "reconstructedSourceSha256": "db50562531def174c7b1c688f2e039a052ae8ac20593f97bbd9c0c1c6d6b024c",
+      "words": 384,
+      "rangeCount": 18,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs: required minimum measure, scriptural reasoning, residue debate, new Mishnah’s material categories and initial derivations.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "קידש פחות מכדי הזייה",
+          "proposedNote": "This named precedent concerns purification water; the Gemara then separately asks about blood.",
+          "heSha256": "7ac7870727c6ce76bb79da828c061a7999e68925884dbd4241ac0338f4542ed7",
+          "enSha256": "a3e78fdf9850d02cda8158e20f49402ae770926b4d276d4451cb680b93f8cba9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "עד שלא גמר מלהזות עד שלא יצתה הזאה מידו",
+          "proposedNote": "The rejected interpretation concerns the full series, whereas the reply concerns a single application.",
+          "heSha256": "bcb6265b4939acecdf46a9ec71a36fa62a41d7b0de8b604b1dce566b74faf297",
+          "enSha256": "998609e94b996f1356e9c131e9b83e29a6c4745fe2dda07707b185bffb047e8d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "מנין לרבות שק",
+          "proposedNote": "Rabbi Elazar’s alternative derivation continues on 94a.",
+          "heSha256": "dc3bb0e8bfcb5a326368e695acef8247773be9aea278a0944c5a60e8dcafa730",
+          "enSha256": "79ac395169c748ab5b1f0467519b2e59c1dc9fcd6f707244ef1ec5787bb3ac0d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
