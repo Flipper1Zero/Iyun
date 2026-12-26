@@ -1,0 +1,421 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "74a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7e228e557056766be018aa1a9738adbee81406c9e629a25b340d8b453779289b",
+      "proposedDraftSha256": "723a83ffa51d46e3638d2a56bd34a81a1663fd725a8f11d20a9626a4299d673d",
+      "textHash": "c61ffa06",
+      "reconstructedSourceSha256": "8948be9d1eeb289e78314bf16063ed036eb30c15f317d750dcbd5403e814dff3",
+      "words": 313,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: conditional-marriage and mistake discussions, intentional release, invalid condition versus waiver, modes analogy, competing transmissions and exception.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין קידושי קטנה כלום",
+          "proposedNote": "The question concerns historical status after adulthood, not permission for marriage or sexual activity involving children.",
+          "heSha256": "3b83b9e51ffe46e44aea83e49e05ddf7a2e26c7fbcb90ac62df6c3c28af6eec0",
+          "enSha256": "46032b39d90cf5ef4ed7e8c476f68c01762014ae0ea504958176b3f73f6c9ca1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אחולי אחליה לתנאיה",
+          "proposedNote": "The waiver inference is raised as an objection and rejected; the response instead treats the condition as invalid.",
+          "heSha256": "2e0ec563c94765560c533c3980786e97b3d19a4a47628e21bc0fe32b4a10b953",
+          "enSha256": "b89bf5882bfe9c7563a9f319d7896631d9eeac3865b0103c44edbe900ad52cf9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "unsupported-inference",
+          "heAnchor": "לא היה כח בחכמים להוציאה בלא גט",
+          "before": "Therefore, they forced him to give her a bill of divorce.",
+          "after": "The report does not specify how a bill of divorce was eventually obtained.",
+          "heSha256": "2de00514ee1e3899dd892387d680fe4bb1b3d6f7f9c0a7a2a3f88c66b485236f",
+          "enSha256": "5cd09fb21d9a04c550abb53232e4a3846d303d469ec3c1b661d76d53a8cd6f4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "74b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "32a898e0effe02480da34d54fb5683620446cfa0ae09cfc17300bafa894f7306",
+      "proposedDraftSha256": "013fdb3b1d928e78dad4f349534cf142f7c81283c7d1336ecd7a8da8c30d5c71",
+      "textHash": "95ff1880",
+      "reconstructedSourceSha256": "1b5f0833b25b5b6cacfb18132432f35c7046d99431d5e21d81862728532b3f6e",
+      "words": 139,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: cross-page dissent, temporal effect of vow dissolution and cure, contrasting baraitot, Gittin remarriage positions and next proof.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "contrast",
+          "heEvidence": "עוקר את הנדר מעיקרו",
+          "proposedNote": "The contrast is between a legal change treated retroactively and a physical change treated prospectively, not a medical claim.",
+          "heSha256": "cfa00bcd30e021b7ec6746f6376bcebeb5405b160eb312ae7a4c6af702df979f",
+          "enSha256": "33b2174e2d8163b860982d26d869749201d7cde566c6e7255bbafcc1bed40ae2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "meaning",
+          "heEvidence": "אדם רוצה שתתבזה",
+          "proposedNote": "The dispute concerns assumed willingness to accept a court appearance, not positive intent to shame a spouse.",
+          "heSha256": "51d5036657a702be0e0358ad79f059e7e78f07661106361ae8415a618e5d1625",
+          "enSha256": "4773c0a3c8c0a918f1d905a51fde3a1f967ff1e56efea4c68f8d35e70e194f93",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מפני שאינו צריך",
+          "proposedNote": "The prohibition concerning a vow that requires investigation is derivative of the case that does not.",
+          "heSha256": "deb33425e19609bca706efa51a493a8315d0e178d13937db675d08157d5ffe98",
+          "enSha256": "566d7f35c439b2ec94a3ce47fc5c08011ebe139eea7e765464727246638ff9d1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "75a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "224ae2ad58fdaa94370c26fed63bb0c76bd258a133c87024af2b04f3f37ed7ca",
+      "proposedDraftSha256": "ebaaea3bb9c1405f68c9803b3a7167712c5070b460f2325d21464ae53235d49a",
+      "textHash": "6a7b029a",
+      "reconstructedSourceSha256": "6f6f14072d8548b55c7e63fccfcca9cea58f122c1bf2891e0d4303415a06efd7",
+      "words": 526,
+      "rangeCount": 35,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: numerical public-vow thresholds, differing court assumptions, prominent-family case, historical gender sayings and body classifications, visibility, scholar narratives and proof burdens.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "דאיתסר בקרובותיה",
+          "proposedNote": "The male speaker’s concern is about restrictions involving her relatives, not restrictions she would acquire.",
+          "heSha256": "f8cc991d37ea5c7519e892752f6ed8a70ac41dd8ce68eb4d5d85ba8746d82231",
+          "enSha256": "ab19f89ce0eb06f145956675165102e12071ca8ac5f7325f8969f6cc6e81404e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "וכולן מזנות",
+          "proposedNote": "The concluding generalization reflects ancient gender prejudice, not a reliable description of women.",
+          "heSha256": "73b7872edb56803db8f2cd32d6743e242b09fc7ebff380488d1c1b6c46476147",
+          "enSha256": "c777388ed8843edeca350c0acc4717aa7cd6f846fb4d6f337aff6e7b76d214b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הרי זה מום",
+          "proposedNote": "The text discusses historical contractual assumptions about bodies; it is not a clinical standard or statement of worth.",
+          "heSha256": "be76bc62f1ba0f3d439ee7761cc7417af701faa24f8750f4b878f3d17a9ce2e3",
+          "enSha256": "6a403cd0aff97b16f0d4b952788443552af3164f88d0f1bf5585506129c46965",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "75b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b77562d683c825ec2677c2ca3bb5d4188fca09230fbcf1bb5655b6a5a3214055",
+      "proposedDraftSha256": "f4645bdcf2570318d655ae407bfac4e8b70e4e947a75392e54a2db97f28c1110",
+      "textHash": "255d048e",
+      "reconstructedSourceSha256": "41c145ba789fdad8b2e375720d13bade57b2b2d1f9b91d4685ddae61483e19dd",
+      "words": 245,
+      "rangeCount": 18,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: visible and hidden cases, competing authorities, bodily and monetary presumptions, ritual-purity analogy, location presumption and Abaye’s challenge, balancing of assumptions.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בודקה בקרובותיו",
+          "proposedNote": "The passage concerns ancient evidentiary assumptions, not a recommendation for invasive examination or privacy violations.",
+          "heSha256": "70c005c6665ea853e35e7287d58a88db764b73e1ec2e513858d4b5f781463ff5",
+          "enSha256": "7700d9f6a5b6c021123904a641ec7b4d8f45779fa8f7a34e695c504aabd99e30",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "היכא דליכא חזקה דממונא",
+          "before": "when there is no possession of money, as in the mishna",
+          "after": "when there is no competing monetary presumption, as in the following ritual-purity example",
+          "heSha256": "e311e597c40edb611bbabb65b30590955a619c75dfd3895050d2ae52cc804a73",
+          "enSha256": "648ff2de63c7229d416b8f0b53bc934825e078d591810858803a3ed1560bfba0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חזקה",
+          "proposedNote": "These are rebuttable legal presumptions, not proof that examination or acceptance actually occurred.",
+          "heSha256": "cfa4a0227f39c81073f00c6d41b1cff079653986343b723817de411ca1adf8bc",
+          "enSha256": "7a525e351ebece840482cda52315247958b5d5efa1bca1f4622bde4b1049ecd7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "76a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "af871232eec9793eda9ef279d861090ddccdea1a21dbafd175d7529fad4fe3b6",
+      "proposedDraftSha256": "c0a7c70902104e76112fea2b888f936a1a6e968c7149addd9329bcf1ba9aaa91",
+      "textHash": "bb76eaa2",
+      "reconstructedSourceSha256": "41c04d8b695aa66fb8543421d7580a4f333312768f3c96fbfc0086f3ade08cdc",
+      "words": 130,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: prior and current evidence, two monetary claimants, congenital counterexample and response, initial exchange transmission and bride analogy.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "עד שלא תתארס",
+          "before": "proof that that she was",
+          "after": "proof that she was",
+          "heSha256": "5113439830666a5f30aff97c4aab53abd2a780e852a056cf1b6c4c699f727802",
+          "enSha256": "b1a8381985bde764303f43b0316483f32797ac7cb9ffafb705828e9a7a3b9781",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "מנה לאבא ... מנה לי",
+          "proposedNote": "The distinction concerns the claimant’s entitlement, not just which household she occupies.",
+          "heSha256": "0e6842cbd142194b4c70debc28164fe06de145641b8b8a1f71f717048579ba15",
+          "enSha256": "44f59d97895fb191c4844fb20809851308a5f81887684cb14bf33187f572fc39",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ראיה דראה וניפייס",
+          "proposedNote": "The evidence sought is earlier acceptance; the congenital example is not a claim about medical diagnosis or later development.",
+          "heSha256": "ef3e3ad2899faec6b466dcd79f62d44783f4f25667751d58461daa1391ea5b13",
+          "enSha256": "5d2f5d07fb962d1054a1649f5587b3b509e8b98475e14d9db85849652483b150",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "76b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8359e523f6d393db1da87d8255c073631e43423f23a199e2d955dc3c1f39db89",
+      "proposedDraftSha256": "4373f9e2d5a9b805efa76a8396bf9c445fbe905ac57f33eac74c7aeb9c50b73c",
+      "textHash": "5cbb2665",
+      "reconstructedSourceSha256": "323651664e920e3be3a38099fa7298f0833cb9e84a4b05c7b61b04c156c2281a",
+      "words": 217,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: bride analogies, payment distinction, animal-sale uncertainty, rejected earlier attribution, new rule and renewed challenge, later Mishnah qualification.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "קידושי ודאי ... קידושי טעות",
+          "proposedNote": "The proposed analogy concerns retention of the original betrothal payment, not the marriage-contract settlement.",
+          "heSha256": "5b3e26ee51da117b9cdc3494027e575cb6006cf7c83e0f3104d71f356b313e7f",
+          "enSha256": "178ca9f9b72b4c74f1ae2568b86d8c8dd20b917c3111cfb6692b927b619e395d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "הוגלד פי המכה",
+          "proposedNote": "The injury-timing discussion is an ancient ritual and sale-law illustration, not a scientifically reliable food-safety or injury-dating test.",
+          "heSha256": "1eaa779001f3493b9d3d7e7c2d4a7defe0708eb18525611a6869e30ab6955d39",
+          "enSha256": "920e5b8285a45e0faa5a36041f8bce5eb4968f14c9f637b9f1b3457cba909d9f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "לא תצייתינהו",
+          "proposedNote": "The latter transmission expressly replaces the earlier formulation attributed to Shmuel.",
+          "heSha256": "75cf98376c7b6f06bd33aad44c4b819562b3fa6c1057a39eeacebf92bdf16340",
+          "enSha256": "6ffe0652927b92195d21a868b5e6cf84129a8ac600055c3b603c6fe6efced616",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "77a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "86b87b3cf49fa27f8d0dec9e92fd151e02766c811f24125c8f2fea85b5ee62dd",
+      "proposedDraftSha256": "5f7a0d3f4041255d8dc5a28c65ebd8b11486817d79cc48d63f17eff3c19aed24",
+      "textHash": "acd309da",
+      "reconstructedSourceSha256": "fe4c06d27ce03b48a6565d69c846ad57a49bc196a9353a706edf371acbb127ff",
+      "words": 515,
+      "rangeCount": 36,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: disclosure and timing, textual variants, acceptance arguments, conflicting transmissions, historical conditions and occupation terms, maintenance versus divorce, compulsory-divorce case distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ונכפה",
+          "proposedNote": "This ancient classification of epilepsy concerns disclosure assumptions in a legal dispute, not medical diagnosis or stigma.",
+          "heSha256": "9bc508227f055c005cd1d1662ea24e5ac1ab28ccdad59ee95fba191ba2667cf3",
+          "enSha256": "b12da47fa2cdd01a9b6ee2156716254ab5b754a23fed5661f22d9f0b366d4ddf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אמוראי נינהו",
+          "proposedNote": "The answer preserves competing transmissions rather than declaring both general and individual rules equally established.",
+          "heSha256": "720965510cb227dcd1662ce339dcae38b4768214b08c90798dbfd742e6df3953",
+          "enSha256": "474d57a95a92042a4a013d5a38702ff3bb0fd8ce89800c3abb3d4e3ebef9ace1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "מפני שממקתו",
+          "proposedNote": "The historical assertion about disease is not clinical guidance or justification for discrimination or compelled marital activity.",
+          "heSha256": "7b512db4e236ba1da312efc0edf987250adf05b57dba55e0cf0af64793e0bd33",
+          "enSha256": "b6c218457d47dab55e623dd77180ab664220d2ce6245ae82f399ba09609cfeee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "77b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c8af6c339493ef5abb87109624ae68fe6b7a4fba4e587191177a72e0c3940a43",
+      "proposedDraftSha256": "5796616da0d39e7a563151c7e19ce11b24bf8b70759d407b75ef2c115c4c0a08",
+      "textHash": "1824e0ce",
+      "reconstructedSourceSha256": "3ab73a196f9138acacc31f6b21dc84b5df0dff8a1c36ed798b72936d18103582",
+      "words": 574,
+      "rangeCount": 25,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 aligned pairs plus separately preserved raw final Hebrew colophon absent from English (H14 E13): distinctions in forced divorce claims, historical medical causation and dangerous remedy explicitly non-operational, contact beliefs, distinct aggadic stories, vow and humility themes, roof-barrier correction, regional claims, closing formula.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "בעלי ראתן",
+          "proposedNote": "The asserted causes and classifications are historical beliefs, not established medical facts. No self-treatment should be inferred.",
+          "heSha256": "33b2220ab5258ef3de50df8c047d53a8cea50ff809f6fc0c137b8a00b4aa3828",
+          "enSha256": "20748a9ce84d83a5961146f32ccda05656a8f694491aaaee41e603e411ba9752",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "מאי אסותיה",
+          "proposedNote": "The cited invasive historical procedure is unsafe and not a valid treatment; suspected illness requires professional medical assessment. Do not attempt it.",
+          "heSha256": "8154bac065a6a74ab49aa3ca82472f3b0621122d44f0ca4fa36234f7a7c70ea2",
+          "enSha256": "f8a66214d24fbcf6e0de94051111902639a5771326bc02da9d0a9a51892e1a55",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "מפני שאוכלין תרדין",
+          "proposedNote": "The regional claims are historical observations or beliefs and do not establish that foods, drinks or bathing prevent disease.",
+          "heSha256": "a5fb356aef30783240d682295085effc4db511340ec0a753984d051cd09406dd",
+          "enSha256": "6b5e148a3de9c6edf06d3c2c72a1ca82424487d2ff711f54d0b5a6ecf2968827",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Ketubot 77b g569–g573",
+        "source": "הדרן עלך המדיר את אשתו",
+        "translationDraft": "We shall return to you, chapter HaMadir et Ishto.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "a40a6cab82652059bd0a902800ea02a4b81726a890371cedf6f2d045733d3e37"
+      }
+    }
+  }
+}
