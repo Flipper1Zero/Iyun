@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "22a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fe8e2a1b06411817e986bb46067b27aa056747614ac29705fae7bf43bbe2c1f7",
+      "proposedDraftSha256": "0db5156c2ad48b4aac4aa57d0fdff60586e2f435d41d78b7f4091d55bba5245c",
+      "textHash": "547564c7",
+      "reconstructedSourceSha256": "c5764169ae53c45575d180d075c2629a9e9537cffd841626c3f6589544696aa8",
+      "words": 295,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs: capacity and vessel source, rejected base analogy, inclusion/exclusion by wording, ritual water measure candidates, spring water question.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "יבחושין אדומין",
+          "proposedNote": "The exact ancient organism designation is uncertain; witness uses red gnats, not a biological identification to be relied upon.",
+          "heSha256": "7e9beed1d254634560faf2eea18b5805ee8546c8ded16556c2e1eba8d4b78b6e",
+          "enSha256": "77b26f21391ebd5ef273347d8629b710c5dc137a51d98a7c0ccdc9477a79574c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נתן סאה ונטל סאה",
+          "proposedNote": "Ancient ritual measure discussion, not drinking-water treatment or sanitation guidance.",
+          "heSha256": "ccaf21e79becddaadc735e8457bd31a8347976e68c3bd66c166525a5e92577d2",
+          "enSha256": "44919cfc58b1e32f3aa7522b6b7bdd0df0b315b81babfae212dbf6312e2f7f25",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שם לווי",
+          "proposedNote": "The argument about water designated by a modifier leads to competing tanna’im on 22b.",
+          "heSha256": "0d763e575728211fdef79f1215e05764d42e6ae023933a14a5cd1398d14d650e",
+          "enSha256": "0c5a0e65d4f86081ff5dcb926041f108c9edfa2d94050eccda3127953db38447",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "22b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a0a10e69278b0721c1fd3e368c9b02bc7fb22ea4147d62ef0492f1e48c01de46",
+      "proposedDraftSha256": "c8519afdc1095f379adb16dd50e2af572ffc516d10d3ab9fdf206a1a403cded5",
+      "textHash": "af1f1e98",
+      "reconstructedSourceSha256": "9d59e85d4f7d67c805040e9e9bedc65b35e8c809ae3a68980c1cbbb79bb3fb17",
+      "words": 323,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs: spring-water tannaitic dispute, Ezekiel and baraita categories, Elders of South’s impurity exception and Reish Lakish beneficiary/ministry argument.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בן נכר ערל לב",
+          "proposedNote": "The baraita interprets this ancient priestly-service category as alienated conduct, not ethnic identity or a modern civic restriction.",
+          "heSha256": "d2a76a23646d2fb422ec05a77d7e412ca567d1393db4bf4bd456ba6076aa1111",
+          "enSha256": "79f2036ed0f8c6cde5b14384566bfc25652d5e53b1ef1ac6674dc69a4ecc952e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דמאיס",
+          "proposedNote": "Ancient polemical reason in a ritual eligibility discussion; not an endorsement of stigmatization.",
+          "heSha256": "c3ec544ea5093b3f8c0e72d24565d1a9f938af02678375350ea0fb80af3478e3",
+          "enSha256": "3eb68d5d20ce928e9cde4745f27c80d89e5d826829f70638a17a5db752f70e12",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מכפרין כמתכפרין",
+          "proposedNote": "The Elders’ proposed analogy is challenged by Reish Lakish, not a settled general equivalence.",
+          "heSha256": "37e25a3277b9144a14f6903ef827ffb4f1edac20fd44395a7ede70b5f27522be",
+          "enSha256": "2175687f93f6cb584169d3ee869ad8bd5b7e4da298494b578f1de0adac69a70f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f3a189f50f256577e31d10efac3f89ee0e35fafbd1a6ae3f09be49ff500b4556",
+      "proposedDraftSha256": "a6061c7846fc0f68609b6366fb95af1c688ae62139bf2db74863a456f0845ce5",
+      "textHash": "75e3a905",
+      "reconstructedSourceSha256": "d21167f1b992f13c802a172fc0d6c9883b2eca24d876a7d82e0ad407ef1f2848",
+      "words": 210,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs: eater and registrant juxtaposition, after-the-fact impurity, frontplate and hidden impurity, Rami bar Hama premise, beginning baraita.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "טומאת התהום דזיבה",
+          "before": "a gonorrhea-like discharge [ziva]",
+          "after": "the biblical ritual category of discharge [ziva]",
+          "heSha256": "595deab0a67e6373d2fd649106e15c9047dcf70eb2bba228606936a8086b968e",
+          "enSha256": "e594f7a4ee6164801948c49cec5a373f50bb3e064b1d19f3c2790ced89e9a91a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא מקשי",
+          "proposedNote": "Not interpreting this juxtaposition is a specific view ascribed to the Elders; it does not settle all registration conditions.",
+          "heSha256": "1dba546b43977fee74c840b5843ed1385dc8bea0b05155f5d10a105a486132bf",
+          "enSha256": "4d4e36075ed5f6798896b869ac10662f4cc622d27c78143e49626e1afa11fe9a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דרמי בר חמא ודאי פליגי",
+          "proposedNote": "Rami bar Hama’s dilemma presupposes a different interpretation, so it cannot settle the issue using the Elders’ premise.",
+          "heSha256": "54f49e345c51966d8449650f23e5ec1468fe8c0d3346f8abce30e4343c37bcb3",
+          "enSha256": "776dd4c90213c96ae16b6323b65617398a2868bb09626c6007ec61391f72184d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "172ef16a5edb2b985b4ff3d1bd5ca420022e1128578c61757a6054767570e696",
+      "proposedDraftSha256": "0754175fd4dec3caef386c73130493b5c5ecc45d282b2f319bc1fefadb4c4e96",
+      "textHash": "47096596",
+      "reconstructedSourceSha256": "0dc24a0f8706c8bc68a007b012bf6591f3870389e425519742f413318a6c5fee",
+      "words": 182,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs: frontplate category and rejected impurity inferences, alternate derivation, seated priest’s scriptural warning and heavenly liability distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "עון פיגול עון נותר",
+          "proposedNote": "The terms in this exposition refer to the inappropriate intent categories as explained in the wider argument, not a definitive mapping from the literal word notar.",
+          "heSha256": "33e08d4e076b088084011d6607ca972342169e18d2819b00b3188d640331d4aa",
+          "enSha256": "de78ab71d14809d8688847b2814ad50fd1bf797a33d6950eeeae7691d3c37e81",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "עון הקדשים אין עון מקדישין לא",
+          "proposedNote": "This is an alternate inference opposed to the Elders, distinguished from the earlier proposal.",
+          "heSha256": "a717033b4b0b06b41c1e1eb09b2da2f516fa0a62b663d0a195f3368ba0da8754",
+          "enSha256": "32c6c3457a74eaf12f3e96bf30db5a350379d9f4bc48efe5ad384c0f50ffa2ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אינן במיתה אלא באזהרה",
+          "proposedNote": "Ancient ritual liability distinctions, not authority to punish today.",
+          "heSha256": "ca77b89f6f8d818d98b83a6091c16845449c15bdaf8a8c5797f1bf15bb87063b",
+          "enSha256": "242801b6b6df08f57473696da2868b0998de6f929046f8b26028165560d82c14",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "922d87101fe260561d72c9b38343f0c22de8db94b54b437e6407ae690a515859",
+      "proposedDraftSha256": "bc5bda47302c970b85677e3a85b637e3cbd82d648edb7c66ff38c5dc03b6f23a",
+      "textHash": "394acd55",
+      "reconstructedSourceSha256": "8ab8a78cfe1c23bcd61f68a16f6ee5ac33c026fb5b8f610732340c717f7e6f3a",
+      "words": 388,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: multiple express liability sources, interposed support and tile dilemmas, left-hand collection dispute, proposed analogies challenged.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שני כתובים הבאין כאחד",
+          "proposedNote": "This shared-feature restriction concerns extending a liability through the duplicated sources, not treating every repeated verse identically.",
+          "heSha256": "084fd45fd7cbb0bb091c05495905dfb3dcca8461877905a3bba3c3e7ec7fc951",
+          "enSha256": "98885183f7494af5892e09352b8dd667fcba6ca310c366ac16634c600e3c826d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דרך שירות בכך תיקו",
+          "proposedNote": "The alternate form of the dilemma remains unresolved.",
+          "heSha256": "83a7dccbcd883b3e7bca847e1a3e6a7856775a5062e4701028c06c112e484b9d",
+          "enSha256": "346ff1b031edbe1dd0a3a08bc7b03c9f8802f1f1f28ae979e24c82572bb56f19",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אי אפשר לקבלה באצבע",
+          "proposedNote": "Rava’s suggested distinction is challenged by the subsequent rim-of-vessel case; Abaye’s syntactic explanation follows.",
+          "heSha256": "3d094acdb7cfeee32bfaf2750926a49ca23bbabc9b5e787ef1a5491acd2e88e8",
+          "enSha256": "d856516a0409aba1b222bcf198f4d198528236ffa45e64a3e47ad8792d203051",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4e42b247aefd2ad21b75260b9d9ba6b8204802519fece4014682514fc0fff640",
+      "proposedDraftSha256": "e2a33a47b8c274df626309d8314d0bc1a3be2290a502af01c0d2ccbec0d885fa",
+      "textHash": "76b22b95",
+      "reconstructedSourceSha256": "e87ccc342bfa92d1de0679e6947fc488e36afd245a5ff27206f250c57c1c4154",
+      "words": 275,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: clause adjacency, Rabbi Yohanan rule refined, dispensability, Rabbi Shimon finger versus priesthood and baraita dissent, two derivations.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "כהן למה לי",
+          "before": "disqualify the right hand",
+          "after": "disqualify the left hand",
+          "heSha256": "940dba44d957e2c4b2a445b58c6dd8a97b5b4747a6b5b8e01f5817a775979a41",
+          "enSha256": "78a8c256a0f1042c671279be61020d66d82fad7eb17526e4b4598c7f42318a29",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תרתי בעי",
+          "proposedNote": "The provisional assertion requiring both is immediately qualified: finger alone suffices.",
+          "heSha256": "bed5fc3512cf87fac74fc157f70ecfc2ec5095bd46540bbcbea482be7952f00b",
+          "enSha256": "177bf7a022698d1821375bda94182ed1ca2ce0af580901931a36cec4a4476851",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "פליג בברייתא",
+          "proposedNote": "Abaye finds the dissent explicitly in the baraita, even though the mishna does not list the dissent in the sprinkling case.",
+          "heSha256": "d00ab04a606d64bc5684d1fcb469c69031d43714c0c82974c616a6c874437a72",
+          "enSha256": "0f0e0ceef90c1efb6366f742a3c4f0060c522e8dec891c77e77a2ee4d2babde4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "107e0c05a01234d7996c3bed46d9165bfcac859d00856820bf50a103a3092452",
+      "proposedDraftSha256": "5fe9abc2bd73bd8ba92bfef77569053a4b8edb04931a5be827968d4da3562480",
+      "textHash": "eb85699d",
+      "reconstructedSourceSha256": "2f0af7b50b3ddcb42001cf48498c508538209c2be184e0cd97d09878c25a049f",
+      "words": 236,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs: special sinner meal offering analogy, mishna on invalid initial receipt, textual rearrangement, all-blood derivation and historical object distinction.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לקומץ מנחת חוטא",
+          "proposedNote": "This is a special reason for retaining the analogy in Rabbi Shimon’s framework, not a general claim that all offerings have identical requirements.",
+          "heSha256": "a180a6c4e079fa1e282eebb6ddbe6eabce5633cc7477114b8fa8fc1bc4418a28",
+          "enSha256": "f00d437b0fb5dd2fa29f79a4d8de3e2bc3a9aa237bcf482dc9205289a7f70340",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אם אינו ענין לשיריים",
+          "proposedNote": "The verse’s wording concerns the remainder, then is reassigned by the stated hermeneutic device to collection.",
+          "heSha256": "35aa3eda7824f7c7d59d3444209aa78bd1b4790d930df726954bea77a49745ad",
+          "enSha256": "592c22300207224aef9e83c9f2829bc50b7c82e30a5f356b462309d056420716",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ולא מדם הפר ודבר אחר",
+          "proposedNote": "Historical Temple ritual classification and textual reasoning, not slaughter instructions.",
+          "heSha256": "b49eab36a1c2658397efb430ada62c189b31dcddbcc54779a39b8056d23fe02a",
+          "enSha256": "8fb55206c507ec4dfd9ddab22676d4d7bf061bf8efdc4d0daa3cf2b5add90b6c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ea967f40331c755b563079ceb873459cc065e60ea8bb6297e069b558fd99447e",
+      "proposedDraftSha256": "35005f057bc9925a0936d066c63b832d1304007495f12c1370d458b0887df7bf",
+      "textHash": "f91cce2c",
+      "reconstructedSourceSha256": "ba6f80cffcbf70b6d67c45b79d0b5c0070a639c635af641bca45409fe5a3f539",
+      "words": 362,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs: competing airspace transmissions, water purity analogy, receiving vessel interpretation, continuity age/condition distinction, boundary hypothetical.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תרתי קא בעי מיניה",
+          "proposedNote": "Distinguish the two airspace dilemmas, with and without eventual resting; the reported evidence does not resolve both in the same way.",
+          "heSha256": "59c0f6c7a89917333ba3eb1f7a091c21640180039227b65442d765d46e342b0b",
+          "enSha256": "6ec368fafa7298e42161a17cec00428669b5900074d7f0bab591be3cc14dfefb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הצורם אזן הפר",
+          "proposedNote": "Historical animal eligibility hypothetical, not advice to inflict injury.",
+          "heSha256": "cbf7b1b5339f675c837db8f5bf0eb453e1bd1c9bfd8a167c174c1dc10445ce8a",
+          "enSha256": "9aa47e640fc704e5a01f5a518cd5161409ee15b7361574c3f2f6e193518665bd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "היא בפנים ורגליה בחוץ",
+          "proposedNote": "Ancient boundary/ritual-status dilemma continuing next page, no contemporary animal-handling recommendation.",
+          "heSha256": "44f86ccad0642e73851f1a0217751b2f78b08b7bc499a9d63ba51b15a3ddf308",
+          "enSha256": "5fc5b5af89dfaf25a1806db51bb8b137edb8b568a65d4a222fc5aa145cb64955",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
