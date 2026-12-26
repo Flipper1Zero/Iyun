@@ -1,0 +1,405 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "50a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e03986c8877cb06e62c25a4755678a6a5ea92ecf1ad7ee11a053dc8a5a5de6e0",
+      "proposedDraftSha256": "534cee0a65d79835b2a124127862da6c4f1bd492d162d974fd7713811517d81c",
+      "textHash": "94b70384",
+      "reconstructedSourceSha256": "127ad1fe28913228d7e5cff8528d4cbda32581637157d2da38ee7d3bcf9bf16a",
+      "words": 248,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 10 aligned pairs and 19 ranges; verified exact arithmetic, coin valuation, original vs increased standard, and rejected universal coin restriction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "arithmetic",
+          "status": "draft-correction",
+          "proposedNote": "The two rejected operations yield 20 5/6 and 19 5/6; deduct one first, then four, to obtain exactly twenty.",
+          "heSha256": "e22270c1fe2df0e024ebd59cf199a33390a0754ae45c224b342cdb1c94aa8bcb",
+          "enSha256": "eece0bcf911529a3da0ea6cd12aeeefc059c52e6846920a2ab0e415784fa1163",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "field-redemption-amount",
+          "status": "draft-correction",
+          "proposedNote": "The fifty-sela valuation applies to the full Jubilee interval, not fifty sela for each individual year; the yearly figure and extra exchange pundeyon derive from dividing that total.",
+          "heSha256": "b552f02acf8b2cecf2f7a85138519cf3425c96821d9ddaace18f51b874c7ee18",
+          "enSha256": "faa62c50aaa10d563559888eb7ca8f9907fbf95025948c1ee12380d9273fe542",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "fraction-base",
+          "status": "draft-correction",
+          "proposedNote": "The added four ma'a raise the original twenty to twenty-four, a fifth of the old or a sixth of the new amount.",
+          "heSha256": "39ea8bfd41254770a22964324549470dc1a3314e34350db90001c6bc809bd441",
+          "enSha256": "dd51b7239b6e18919cde4bcf2f871ccdc74b6e9f47481f7d84618e0600f90269",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "scripture-category",
+          "status": "note-not-correction",
+          "proposedNote": "The quoted passage is Ezekiel 7:22; 'Torah' in this phrasing is used broadly for Scripture, not an attribution to the Pentateuch.",
+          "heSha256": "c24ce5160a837fd22a5aef1915f73ab095d865c000040a5840dd4c182e8bffd4",
+          "enSha256": "b889916b51a2c6264de9ae270e4933a776529810777b385785a2f146aa38ffdb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "50b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "13889d3255808f9c2bdfa80f97845cdbcb98a8b805528b195f09537144ac43df",
+      "proposedDraftSha256": "5ccd73c3a37e43f1e381b0f5448257684bd72f4331ff895384a3c8913cafadd6",
+      "textHash": "a2a92a27",
+      "reconstructedSourceSha256": "1e410e92b8f3484806a8f218b50cf68425fa888aae16150b087faafd8b63856e",
+      "words": 203,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all 11 paired segments and 11 ranges; initial generalization, deposit, tithe, sacred property, betrothal challenges and corrected coin principle.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "after-the-fact-scope",
+          "status": "draft-correction",
+          "proposedNote": "Shmuel describes the validity of a redemption already performed for a peruta, not a general instruction to redeem valued sacred property for less than its worth.",
+          "heSha256": "d7c9dab01565f41c0bb7e0f2e8d41dc43c1e36d8ade9bfe12c05c894e7724179",
+          "enSha256": "1d7ffdbcadf7d248a45dc0a43deabd443bc45b3df9d5cb9bfe61e5ac7ec07c3b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "final-formulation",
+          "status": "draft-correction",
+          "proposedNote": "The corrected rule applies only to explicitly fixed Torah sums, rather than every occurrence of money.",
+          "heSha256": "6b76ecb91be8931b04e775a092b6b534fb684c9193846fe8e61deb770bf6d370",
+          "enSha256": "0c0168a52a9e022a1d510588d44cfaf9564c0c6d04a8a512d9bdb1acffd336d3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "51a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "64c8d5229ab0bab0cba05790283660f26ddb8a9ff78625bd747d0007549c68e3",
+      "proposedDraftSha256": "e391faf9ffc2d875c0f96e51e954413279a2ce08264417e264b0597a9a90c5ec",
+      "textHash": "780cfd86",
+      "reconstructedSourceSha256": "1fce3ce00b87d0230d8976955056a810b9c367d49c8b5377ae5fdca9eee40719",
+      "words": 357,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 20 paired segments and 22 ranges, checked fixed-money and coin-only distinctions, Rabbi versus Rabbis' different hermeneutics, and consecrated-property cross-daf correction.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "citation-metadata",
+          "status": "note-not-correction",
+          "proposedNote": "The local tag is Numbers 18:9, the comparative reference 18:15; the Gemara on 51b explicitly tags 18:15. Keep source and note discrepancy.",
+          "heSha256": "fb45927ccb52ca3306d0584920df0569706f38aee771ad349f854065f6a136d9",
+          "enSha256": "8c414589ffe73850a42fd98afb9f00c9df09f040bd44df8b5b06ad2c412b54ca",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "historical-status",
+          "status": "note-not-correction",
+          "proposedNote": "The rule about enslaved persons is a historical legal classification, not an endorsement or contemporary property claim.",
+          "heSha256": "58fcb4dd4558d6f858713dc4972f60c5911890bcedd6521d8971564dc14b3af3",
+          "enSha256": "ef93939645da3c64ba919dd1b19f670342718e340dab83389ad614918422971b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "cross-daf",
+          "status": "draft-correction",
+          "proposedNote": "The concluding challenge is resolved at 51b: the prohibition is also on redeeming consecrated property with the three excluded kinds, not merely on using consecrated objects for a son.",
+          "heSha256": "b1298927e85991034af49ae3c5c3b430fb804a19205b73d60a78b336fb42356a",
+          "enSha256": "15db6b3bff71cc55e93668675d9b6557dc4756fe0b01400c54ec03762e225601",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "51b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7af3c9ef2f9e6745d25067b3245daed854e8f41b55cd530ee6b7e803b2ce9593",
+      "proposedDraftSha256": "c67eae43d1a1dcea4c1e24fd3d51bfe283e2d7257d2cec79489f4f912504126f",
+      "textHash": "3e9a454d",
+      "reconstructedSourceSha256": "0fccce558dfda5289ac25c97b066d9016cba6f1e086cfc978648e2cb95e17b95",
+      "words": 272,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 12 pairs and 30 ranges, corrected legal transaction scope, alternative attribution, proof relocation, and inheritance transition.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "alternative-rabbinic-rule",
+          "status": "draft-correction",
+          "proposedNote": "Ulla says actual payment after a note would suffice by Torah law; a rabbinic decree prevents this specific transaction from effecting redemption. Do not imply redemption by note alone.",
+          "heSha256": "f890267f4ecc4d56cdf94d87a2d9ea346f0c0876bbe3e69d3110cbc87421e2df",
+          "enSha256": "9fbf16e733090d16d088dbd3de82a3a6a606c8d8f2ea81ccadbf8164856cecb6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "genuine-gift",
+          "status": "draft-correction",
+          "proposedNote": "The money may be genuinely transferred and independently returned as a gift. A promised or expected return that negates genuine transfer is distinguished in the subsequent report.",
+          "heSha256": "5507ea1345604773f21ac339a3985bc5b839fbff8afcbf39cf4d5986701589a7",
+          "enSha256": "b33a2119597507c63f90e6d4fbaa4e29538e6ced732867fa55247f90c464b571",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "relocated-derivation",
+          "status": "note-not-correction",
+          "proposedNote": "The valuation analogy is initially attached to lost funds, but later relocated to the obligation after the child's death.",
+          "heSha256": "f5e97961c5bb368f5da0f01c974bdd04a37ff00c3c417b995cf547cf2c6cd0c9",
+          "enSha256": "7cfe284666c9eee188470e9a76d7eed9c1355453f699b30a6addda36d885924c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "52a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d2d80a4e9cd0120d9d3aee9fd0abd702746b9ce9b23ec418320182e5f716c4ab",
+      "proposedDraftSha256": "89b501af368e45c3b70f18b2a3c5d3335471cc844f3c88ff00c78d7d86f8fc3f",
+      "textHash": "15985987",
+      "reconstructedSourceSha256": "571d3aa5429bce28e03a48e17c301a35512e7a346ca73574836bc3661a87f4a2",
+      "words": 139,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 8 aligned pairs and 18 ranges, distinguished ordinary creditor vs marriage contract and Abaye/Rava enhancement window.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "share-scope",
+          "status": "draft-correction",
+          "proposedNote": "The exclusion concerns enhancement and property merely owed, not all property or the basic entitlement of the wife, daughters or yavam.",
+          "heSha256": "06bb2f9608c5a5dbe1e5d8d5fe73dfd684bf1ca055adc8bf60d270ee90befe64",
+          "enSha256": "9bdabf3d81ad0273d5276c119dc7fb7b84dcc4c205f14f83a4992601a6067acd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "overbroad-entitlement",
+          "status": "draft-correction",
+          "proposedNote": "Rava denies the special claim to enhancement before distribution; this should not be phrased as the yavam having no inheritance right whatsoever.",
+          "heSha256": "1fa6cc519918df187fcda04f0367d246f8d8779a89c2067ef12b4c359168ae93",
+          "enSha256": "928cd97944a6fcdfd09bfae80822708b985d1c970c2b8fe1bffefa4ef5560db0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "52b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0db646684c2e0a18cb5a22a750a790306c3d8ebe05f0ee15ff445b5f02de9d86",
+      "proposedDraftSha256": "a8e802bc615251db5e54de29f2ec25082068d1a6217a1b98c67c6e5bdee15d98",
+      "textHash": "4d009ba0",
+      "reconstructedSourceSha256": "25ad9258b42bd13c5fd3c5d1119a774bf94f8fb5e8a56ae23985230c3d5b6233",
+      "words": 339,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all 17 aligned segments and 30 ranges; inspected raw coordinates all 18 Hebrew and 17 English entries, terminal missing source colophon only; no guessed pairing.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "double-share-scope",
+          "status": "draft-correction",
+          "proposedNote": "The grandfather's estate was due to the deceased father, not received by him. The firstborn's special doubled portion is excluded; his ordinary inheritance entitlement is not necessarily excluded.",
+          "heSha256": "d19df4a322f07ffacbfa730bfc47cf719986d0cbe612841df239548eed56a205",
+          "enSha256": "cc280aa91c9e793948547c85a5dba7044c72f7f205a39a85f8eb784c0386d46b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "compensation-scope",
+          "status": "draft-correction",
+          "proposedNote": "The final discussion narrows the land to a family burial ground and the deduction to the wife's burial plot cost, not the entire value.",
+          "heSha256": "9a3985d28afef2f0721fd261e5290e13a500bfaa61d7a8dede1837500f9ca83e",
+          "enSha256": "943b399b5b68fd1323a632e30dbd6c14392ce4951898496ca5e3b22dc0f2923b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "return-versus-forfeiture",
+          "status": "draft-correction",
+          "proposedNote": "The two views disagree whether the original additional portion is retained upon redistribution, or lost without restoration.",
+          "heSha256": "4ab1b7664f2a5be4da0ad31593d2f663236548fba060870915440600fb984421",
+          "enSha256": "38cfa1ee6feb5da4daeb912df08d886ac3d61dfd8e12662a4ad76d640e10f2ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": [
+        {
+          "rawIndex": 17,
+          "category": "missing-comparative-English-chapter-closer",
+          "status": "separate-unpaired-source-note",
+          "proposedIndependentCorrection": "We shall return to you, Yesh Bekhor (There Is a Firstborn).",
+          "evidence": "Raw page index103: 18 Hebrew segments, 17 English segments. Raw indices 0–16 individually correspond, while raw17 is <strong><big>הֲדַרַן עֲלָךְ יֵשׁ בְּכוֹר.</big></strong> with undefined English, not an empty placeholder. Source g335–g338 separately retained; aligned indices 0–16 remain unchanged.",
+          "hebrewRawSha256": "33f02b0cfe1451a2d37efc94aa363788b8cdc4d5c7859079036be5e0a508a6e5",
+          "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "pairStatus": "unpaired"
+        }
+      ]
+    },
+    "53a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a6513dd363614bee26910f18d0a2e27d45e88b2d4e878dfee1e7f822ca850344",
+      "proposedDraftSha256": "5171c542667383e899648149b3d154cd18758f516de0ae905af3626d74597ef7",
+      "textHash": "0efa9ad5",
+      "reconstructedSourceSha256": "1f0c7ea446f03d7e281dc4428d52f188b3b430e956565a6b1a4444c742cb161d",
+      "words": 251,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 11 aligned pairs and 16 ranges including mishna prefix; separated consecration from sacrificial eligibility and rejected orphan explanation; animal injury details nonprocedural.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "legal-versus-biological-category",
+          "status": "draft-correction",
+          "proposedNote": "The word flock joins sheep and goats for this ritual law despite their being separate kinds for other rules; it does not assert they are biologically one species.",
+          "heSha256": "e2f768b71fe22390e6aef0bc5ba09659c7b69f856505d2b44637262cee03ba30",
+          "enSha256": "8e1e2108e833ab6c2a88ac8cf7b641ca742812f428f43e8c0578dc63823f2566",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "rejected-explanation",
+          "status": "note-not-correction",
+          "proposedNote": "The orphan-animal concern is a proposed explanation; Rabba replaces it with concern over mishap after the announcement counterexample.",
+          "heSha256": "5ee477244ab602ba9899fff8aaad64b096ad8a8efa8741ecb20c3358e6758449",
+          "enSha256": "6e7ebedbd3b96f1e3f2811219a5b5638e52701706aaed57e9ce241e825a05f28",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-animal-welfare",
+          "status": "note-not-correction",
+          "proposedNote": "Preserve the historical legal withdrawal-from-use distinction without reproducing physical methods of harm; not current animal care advice.",
+          "heSha256": "e95b848655945578fad4ece16deef4e4d802f4954e5f5745c2e87e46838943ec",
+          "enSha256": "88ea7a2e4652dc063f3d730b2850a06d3055be397e9bf3c8cf8ee07ff28df0da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "53b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7d9d318574b7b02a86635fd13667938c74fc2645430333c6cad7bf003900c0ee",
+      "proposedDraftSha256": "e270546717ca99f36d47160ad4d5ba735ff1fd987543783af4ffb1b11b68c37f",
+      "textHash": "7498236b",
+      "reconstructedSourceSha256": "05163657b2cead3b04e8bd730748824f5603b38092dcf2135cb990e5433ae636",
+      "words": 412,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 17 aligned pairs and 28 ranges, preserving historical nonprocedural classification, sanctity distinction and limits of year juxtaposition.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical-animal-injury",
+          "status": "note-not-correction",
+          "proposedNote": "Explain the legal distinction before sanctity, without operational method or recommendation to damage an animal.",
+          "heSha256": "ea09ba02a8ce7ad3724db8ba5bf767d23f81ac9aef227cab78370b73920ed913",
+          "enSha256": "51d87c05441b926492d0423557d34a656579a187e7dd12c718f6a4158f8f3017",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "citation-metadata",
+          "status": "note-not-correction",
+          "proposedNote": "The pinned tag is Lev 27:7, comparator cites Lev 5:21 for the quoted trespass phrase. Preserve both.",
+          "heSha256": "a8c14d7d820d95683dcf0bea3f32f0bd8a595b49139132bba8754d0a24480a96",
+          "enSha256": "023bca119e49ad06dbfd4a4fac4f735ef42caf78b57953efe6e9fa1c9d63b30e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "citation-metadata",
+          "status": "note-not-correction",
+          "proposedNote": "Pinned tag Lev 27:9 differs from witness Lev 27:32 for the tenth-animal phrase; preserve source.",
+          "heSha256": "a1698fe01b5cd4df2de4e88a3324d68e2bb426585d1210417c883e4b90aaf9fe",
+          "enSha256": "7e5429799786a8de072c7ad0206302d278c09ac9e0fe97c24eaa309b1870aeed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "analogy-scope",
+          "status": "draft-correction",
+          "proposedNote": "The juxtaposition links animal and grain tithe only for the year criterion; the inclusion of sheep and goats in flock is unaffected.",
+          "heSha256": "7575d05e6621e4319255af545a369c6548dbd857b4e99ed4ad4ab856b7676a81",
+          "enSha256": "597540cf6be146052a6c7c5e5f984db4e8c49013e2424c4d84c213c7a12385a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
