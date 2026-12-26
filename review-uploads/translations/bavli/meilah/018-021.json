@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Meilah",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceProvenance": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/meilah/build-review-source.mjs, not live reader readback. Loop i=2..41, cwd adaptation, stdout-only map SHA256 b869518425cc462e88c125b4f9415ba3ed33987c790de55136776daedec44715. Input SHA256 Hebrew 19676a143e57405bd2b099952515d0171a1f3e88f3455df4306fcef4ff2eaa6a; Davidson English 1678e79ab85120f3a472cfdb7ab376988570a4e6ec646b7134cdba6a24773727; merged Hebrew 924c9b38e36f62a3f1821e2865a1b991de08be835929d19860521d28b78fec03. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
+  "witnessSha256": "b869518425cc462e88c125b4f9415ba3ed33987c790de55136776daedec44715",
+  "reviewed": [
+    {
+      "daf": "18a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "18b",
+      "segments": 12,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "19a",
+      "segments": 11,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "19b",
+      "segments": 12,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "20a",
+      "segments": 12,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "20b",
+      "segments": 11,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "21a",
+      "segments": 16,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "21b",
+      "segments": 13,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "18a",
+      "kind": "comparator gap",
+      "proposedIndependentCorrectionOrNote": "Raw English index6 empty, raw H הדרן עלך קדשי מזבח. Explicit gap, 13 nonempty EN segments.",
+      "status": "draft",
+      "rawSourceIndex": 6,
+      "hebrewRawSha256": "ef8b417dd2cd04b3dcdd4f331d985c9de4b07f59ea92699a0f2bd0311a7cdb92",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "We shall return to you, Altar Consecrations."
+    },
+    {
+      "daf": "18b",
+      "kind": "wrong quantitative measure",
+      "proposedIndependentCorrectionOrNote": "Meilah measure is שוה פרוטה in 18a, not half of an olive-bulk; this baraita discusses aggregating monetary benefit across days.",
+      "status": "draft",
+      "translationIndex": 9,
+      "hebrewWitnessSha256": "afd1f7659027c3323d9b776223867d0cd7739f9ea0b3cdf508fe663a7bcb0d09",
+      "englishWitnessSha256": "c182c14e9c51ce4e516f1b7b41b4da56f13eb2afa80fb231072ce83c13ae978f",
+      "independentCorrection": "One might limit separate misuse actions by the teruma analogy. The inclusive language establishes that partial acts today, tomorrow or after a longer interval combine toward a peruta."
+    },
+    {
+      "daf": "19b",
+      "kind": "wrong legal criterion",
+      "proposedIndependentCorrectionOrNote": "Rabbi's rule כל דבר שאין לו פדיון hinges on inability to redeem, not lack of susceptibility to damage.",
+      "status": "draft",
+      "translationIndex": 5,
+      "hebrewWitnessSha256": "a46fb076144a22a830b127a51cd9689c28602cae218ab6a9c86a587f4525c96c",
+      "englishWitnessSha256": "cb18907e7b0d67d0ff38347638a46dad4003f01a198ad38104e2d0af4b3d2ad8",
+      "independentCorrection": "Rabbi treats vowed wood as an offering that is not subject to redemption; hence it remains subject to further misuse. The other opinion treats it as ordinary maintenance property."
+    },
+    {
+      "daf": "20a",
+      "kind": "comparator gap",
+      "proposedIndependentCorrectionOrNote": "Raw EN 10 empty, H הדרן עלך הנהנה מן ההקדש; 12 nonempty English segments counted.",
+      "status": "draft",
+      "rawSourceIndex": 10,
+      "hebrewRawSha256": "5eb1de0495b0bb7f3c5920fc3b15a19ef3d872c3d1601f10a15e71dbb177593e",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "We shall return to you, One Who Benefits from Consecrated Property."
+    },
+    {
+      "daf": "20b",
+      "kind": "historical medical assumption",
+      "proposedIndependentCorrectionOrNote": "ביומא דכייבין ליה עיניה ... דלא אכיל דגים reports an assumed period practice, not medical evidence that fish is harmful to eyes.",
+      "status": "draft",
+      "translationIndex": 8,
+      "hebrewWitnessSha256": "e6c456d032552c8781d0293bfabd6ccae4108a88246f13ec37dfe8484ca31dbe",
+      "englishWitnessSha256": "530661dc381cccae13879cd622848834e16a51ae543e3f61d0efe40918c82ad0",
+      "independentCorrection": "Rav Pappa places the case on a day of eye pain, when fish was avoided according to the custom assumed in this discussion."
+    },
+    {
+      "daf": "21a",
+      "kind": "wrong repeated actor",
+      "proposedIndependentCorrectionOrNote": "כשנזכרו שניהם, preceding baraita distinguishes בעה״ב and שליח; comparator repeats 'both the agent and the agent'.",
+      "status": "draft",
+      "translationIndex": 11,
+      "hebrewWitnessSha256": "cad23f39ad084c4130e943577ba76132a259939ff1ae07b70808d10285fb8356",
+      "englishWitnessSha256": "a2d206d182634a22860fe4b2f78642a4d0b0b96ea6518c9411c1f4dc8808e89f",
+      "independentCorrection": "Rav Sheshet explains that both the homeowner and the agent remembered the money was sacred; the unwitting shopkeeper therefore bears liability when spending it."
+    }
+  ],
+  "untouchedGaps": [
+    {
+      "daf": "18a",
+      "kind": "comparator gap",
+      "proposedIndependentCorrectionOrNote": "Raw English index6 empty, raw H הדרן עלך קדשי מזבח. Explicit gap, 13 nonempty EN segments.",
+      "status": "draft",
+      "rawSourceIndex": 6,
+      "hebrewRawSha256": "ef8b417dd2cd04b3dcdd4f331d985c9de4b07f59ea92699a0f2bd0311a7cdb92",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "We shall return to you, Altar Consecrations."
+    },
+    {
+      "daf": "20a",
+      "kind": "comparator gap",
+      "proposedIndependentCorrectionOrNote": "Raw EN 10 empty, H הדרן עלך הנהנה מן ההקדש; 12 nonempty English segments counted.",
+      "status": "draft",
+      "rawSourceIndex": 10,
+      "hebrewRawSha256": "5eb1de0495b0bb7f3c5920fc3b15a19ef3d872c3d1601f10a15e71dbb177593e",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "We shall return to you, One Who Benefits from Consecrated Property."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reconstituted exact Hebrew source and compared the licensed English export, independent corrections only; live shard unavailable."
+}
