@@ -1,0 +1,420 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "106a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d1a46449f75726d956b3165029dbb54c978f8fa1f0077591c701405ff0319b32",
+      "proposedDraftSha256": "bdd3dc55fbf79d306514dce64d55bc0af2587dd2fc51d68c338201a836b15bfc",
+      "textHash": "5434e950",
+      "reconstructedSourceSha256": "5359603e7711b241c800fc7d553306cd9141bcbea623b260c778007e3016b1cf",
+      "words": 341,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs plus colophon: competing ritual classifications, new chapter’s liability distinctions, textual warning derivations and continuing objection.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דילמא במקומו משופך פליגי",
+          "proposedNote": "Abaye challenges the attributed dispute; the alternative is not ruled out.",
+          "heSha256": "d2459b9a6a096e64548e7ef5c4d09e3312d74b3976fcbcc3eb16d2aaa3969a4e",
+          "enSha256": "b217fb4bc3184de801cdb814800fb160fefb515261361ecdd63df752b3c2acb6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "source-reference",
+          "heEvidence": "ואל פתח אהל מועד לא הביאו",
+          "proposedNote": "The English witness correctly distinguishes the passage concerning offering up in Leviticus 17:8–9 from the earlier slaughter passage in 17:3–4; pinned inline reference here points to the similar wording in verse 4.",
+          "heSha256": "2ef802d30cfaa5b6166b495b8f532380015122fe4dec69c1051cfdaf7c957408",
+          "enSha256": "4fea1248bab20600140907e6ff464b4cfa90f0816f665ae2e5f39799957fac81",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "עד כאן הוא מדבר",
+          "proposedNote": "The baraita describing the two historical regimes of private altars continues on 106b.",
+          "heSha256": "2c47f0cb33462a91a672360856f05f867426554257399b9c3ae5f866ffe95e68",
+          "enSha256": "326fb5a80b950d662d05777a8f889190015eb68ab50be43715cc1ae7738cfd18",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Zevachim 106a g126–g129",
+        "source": "הדרן עלך טבול יום",
+        "translationDraft": "We shall return to you, chapter Tevul Yom.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "613f07a615be84f8c504a21b1fb077a69b7ee8651cef036fc7ec611962b94932"
+      }
+    },
+    "106b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5ccd72fbe8cdc6de51c68e4f6aa079178f4d0a6d15af409a2228e6076eb63bc4",
+      "proposedDraftSha256": "f9fb6368ea7235f207d3693ffec328a9765d784f62a332612f90c72d4d16d986",
+      "textHash": "23c0e898",
+      "reconstructedSourceSha256": "6d83a9bd69d482e3124fe6cef943e4bd40ddb81d01bc17ad6d2285417908b9e7",
+      "words": 281,
+      "rangeCount": 15,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs: regime distinction, failed inference and comparisons, explicit rule against inferring warnings, verbal analogy.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "זאת להם ולא אחרת להם",
+          "proposedNote": "The exclusion of excision liability is limited to offerings consecrated under the prior permissive regime.",
+          "heSha256": "b39a9b9e9b104109a42dfc0900aea0e91c9d53483ee21e020396915a178fdeef",
+          "enSha256": "a172e44fdc980dc1bc72ec65e1b6a6b0b16921dd5c6e937b5f3394f34edce7ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "wording",
+          "heEvidence": "שביעית שכן תופסת דמיה",
+          "proposedNote": "The comparison concerns the transfer of Sabbatical-year produce sanctity to purchase money, not a general prohibition on consumption of all such produce.",
+          "heSha256": "b618383f890873423f79369d48b501d8bbf4c6eeacb9a4cdaf88f4acbbd8992f",
+          "enSha256": "45e322a7e752660a55f94a2bd12bed16c573455cf7b34f29384d1c50a780d88e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אין מזהירין מן הדין",
+          "proposedNote": "This defeats the proposed a fortiori derivation. The subsequent verbal analogy is the alternative.",
+          "heSha256": "4f1d6043b89b0e095d4c1929e96e29a463b862a40c6823da0b25972e0f17f69a",
+          "enSha256": "b0339108b4ba6e95b07ce57e8a654879eba400abeb7fc7fc48f2ca24628ab325",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "107a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6c602f71e05b8c26f8c378d416aa2a745ea22ed60e82e1132b5c40d321532a13",
+      "proposedDraftSha256": "58ab3782c49267da851156205511d3390eecea3ab14c8279dbbbd2ad2d7127de",
+      "textHash": "d33a4212",
+      "reconstructedSourceSha256": "50aa9aff2206486bd4d48aaedddbb276aee1a3140a7f338f6fb681c811a9afe5",
+      "words": 330,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs: alternate analogies, unresolved numerical objection, differing scriptural allocations, exemptions for particular service categories.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דאיכא המעלה והמעלה",
+          "proposedNote": "The challenge counts two categories of outside offering-up, not the already distinct slaughter and offering-up prohibitions.",
+          "heSha256": "5d62f57f4ee3e581fa5f97810bf3f2cea8d2f021999c91e08d1a1da011d7a2eb",
+          "enSha256": "6277cf1ccae32c028fa2b4486b481809316deb2c7a72c2f62e0d768a174c286c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "והעלו והעלן",
+          "proposedNote": "The parenthesized and bracketed verbal forms are textual variants in the comparative witness.",
+          "heSha256": "0f37fe2f0b8d9d72fc7e5165649a3657ebe3c77674f187ebc7e7db3c4b14175a",
+          "enSha256": "824fcbd96a67d722e29af4dc61d5fcf8c0fce042ca3668401bdea8e50edcb59e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הקומץ והמקבל דמים בחוץ פטור",
+          "proposedNote": "The question is why these intermediate rites do not independently incur the specified outside-service liability.",
+          "heSha256": "16326e2b95898a001546ad123e7b9704715fdc106fd68b73e0a2a0bca038e9ea",
+          "enSha256": "096d8449a37889a062e328715d0c11ccd8cb4eedf89a5d3c3ed4d3635c13bbd8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "107b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "441fadd2b82c45f30d2b5763f7db5b05b1395d88ef660fc70f2b0d62fc35a4be",
+      "proposedDraftSha256": "386598f9e3bdfcdfbfcd0ba2d9391664e7534526a7b37862f1b0f74091bf2bab",
+      "textHash": "f610d78a",
+      "reconstructedSourceSha256": "29a72bdde2747435068500611602860199fb21e67c3c2c261d90ed2fdf88dbaf",
+      "words": 409,
+      "rangeCount": 28,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 26,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "26 pairs: rejected common-element inference, grouped liabilities, boundary categories, competing sanctity traditions and attached-parts dispute.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שם תעלה ושם תעשה",
+          "proposedNote": "Abaye’s analysis treats offering-up as a distinct category from both of the other services.",
+          "heSha256": "55dac7da6af743420c64882f62b83466c1e5b5b9f2b4d4dc1e7a755f62bd7f15",
+          "enSha256": "11dbfaf364607124eb62233f6f77539eff69a6233507ed0f1e38ee43e06f899b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "קדושה ראשונה",
+          "proposedNote": "The reported disagreement concerns classical Temple sanctity and liability; do not read it as authorization for modern action at the site.",
+          "heSha256": "92881276d74268e66b62f598f1ab139d3e264b5966a17de4246906b78d0a214e",
+          "enSha256": "eca5d2a029764545c859a9e25e2fef344a46adc826b450252cb32275a8b89fcf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "לאו מכלל",
+          "before": "The Gemara concludes:",
+          "after": "The Gemara proposes:",
+          "heSha256": "8be7d68bdc853e94772d8858227bc4829e4695d6a0561f7a1ff538ce0e5efa89",
+          "enSha256": "550f406bfea8341ea5ceed638f0d7d01c6438fb2b4e02a94038ea0ea021f9482",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "108a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "23856cdec9cc3a7ba310ffdd7eb845fee5bc11058a00e45b391b29e18a85a7b3",
+      "proposedDraftSha256": "5b2103ac8554ef33ce020d8e5c21ccffcac8220bae806c7fadaaa9915a8b3226",
+      "textHash": "8588e0cd",
+      "reconstructedSourceSha256": "3479cb81e600671bebb054ac6ea54e260cbfdcbff75a148dbcd79ed2dc64c8a3",
+      "words": 341,
+      "rangeCount": 23,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs: unresolved quantitative analogy, distinct defenses, sequence of prohibitions, Mishnah’s contrasting liabilities, opening verse debate.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The salt aggregation dilemma remains open under both cited amoraic positions.",
+          "heSha256": "ed109688501fa1f5431fdacd727672090179c21f525febc421b97f9c92c799f3",
+          "enSha256": "fd68c0d4e203ef9ffa526000c950785f02db83e609a478d13442d038576b3e1a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "שחיטת לילה איכא בינייהו",
+          "proposedNote": "The two earlier defenses of Rabbi Yosei HaGelili are not identical, as Ze’eiri’s example illustrates.",
+          "heSha256": "26bf5516cc099ccf16b1608aa69160eec4d499da6b40ac2c5beba9fea7ef8a6a",
+          "enSha256": "ae66ef1438ea8c6c0e365846204c7a5f0129c29cc2e74d354ea863fdee877305",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ממאי דטומאת הגוף חמורה",
+          "proposedNote": "Rav Ashi rejects a simple hierarchy of the two prohibitions using different legal characteristics; ritual impurity is not sanitary contamination.",
+          "heSha256": "c7b78f7b05d309c6efda0eabbd8f2fc9d82d4bf4dd3f8c8d20d5617fcdaacee4",
+          "enSha256": "b24d446c6608e442569b5d6364e8f38547dabacca0104447adebc9fedbb5b871",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "108b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f3bf9beafe82626fe4f86282ab5c56f1275097b4f5cbded6abb3f0181e7a2221",
+      "proposedDraftSha256": "c20b5dd4654e2b3d9f31c7d3417859a18872da5670641a94ce8a807eb3961502",
+      "textHash": "411d5a34",
+      "reconstructedSourceSha256": "f658c48f210204a4905fafcc981b8f2dfc2a0fa83904ea27c3bd468aa4711f90",
+      "words": 402,
+      "rangeCount": 27,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs: competing doubled-phrase readings, successive liabilities, alternate Ulla traditions and historical location categories.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-reference",
+          "heEvidence": "איש איש",
+          "proposedNote": "The pinned inline citation points to verse 17:3; the relevant parallel expression for offering-up is Leviticus 17:8, as cited by the English witness.",
+          "heSha256": "841a3b5772c964a03cebafd36e2a0fcd5e20e6778e5246d0c43540ffff404e5e",
+          "enSha256": "29c59a8902550c9616513ff5e254e128d62828294a6feab6b871ef8bf1898f2c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "למעוטי שוגג אנוס מוטעה",
+          "proposedNote": "The exclusion concerns the specific intentional-act sanction, not a denial of every legal consequence for unwitting conduct.",
+          "heSha256": "c682d5fabacc23bb8d96d566ac3fb77c6149a3ea50fdf03c44270c9ed734722b",
+          "enSha256": "8a718a94791bb6d49f167c782513c612b3a1605ab7890c96e3de753edf20ef56",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "איכא דאמרי",
+          "proposedNote": "The second version of Ulla has the opposite boundary between unanimous and disputed cases; retain both.",
+          "heSha256": "9be2391710b08f4969d75565b1870ed9d208de9b58425e1c44f99ef0b23c2a22",
+          "enSha256": "7a9545006c85dc6600103e375de14ddb60a9c265bc5cedf675dedb106cd4e915",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "109a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e1cbdb1c1ad9da57996527233866c37a185c9fa0a79292e3721631596d7cd0ec",
+      "proposedDraftSha256": "691d9d7cf076dd404ec4566bf8861d653f3bd4bc0c452c9f6903c7f2fb78441e",
+      "textHash": "7a3a485a",
+      "reconstructedSourceSha256": "89f143a0302e30212fbb13dae92bac79100f64a8d655f7f5d1e3939a1ad2a597",
+      "words": 226,
+      "rangeCount": 20,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs: expanded service categories, acceptance versus fitness, combining items and distinction between already established and newly created status.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל המתקבל בפתח אהל מועד",
+          "proposedNote": "Acceptance after placement differs from initial eligibility; the derivation concerns the specified liability.",
+          "heSha256": "2ccfd62dfee4b4922a5267de1de7d3d7e73b911ceb9f1a392bcd221a16d6296b",
+          "enSha256": "3b4b5e011e0bb63a42638b7f9c01f3fb8f3a7941c5d90c96cc1fb36d37b8225b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כאן בפיגול כאן במחשבת פיגול",
+          "proposedNote": "The two cases concern different legal stages: combining already disqualified portions and producing the original disqualification.",
+          "heSha256": "25752ceff403b3fb9c919a25dc097f84feec7e0b785bb416a60d8806f64814b8",
+          "enSha256": "51ee0f34fd3f3727c49692ea1a7faa8c3b49ecfe0ad5c9a7bf976c4397ca736c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בשניתותרו עד שלא נזרק הדם",
+          "proposedNote": "The case here concerns retained material before the blood service, unlike the earlier category of notar already established.",
+          "heSha256": "b77371305ab1c771b0f4daf99cc0295b5f44f33b1474af58c7cd067fffa1b0d2",
+          "enSha256": "2e6b8127ebeeb1a1fc3da2d1e9ac753da1005d06222011a4a80e7919be91f08e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "109b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "55a0fbe05d618737ebea9bdd68b169357d807a1fcbf113e766ebb9f40554e463",
+      "proposedDraftSha256": "b863799c2c3551d6b1b192a853437f12b887b1bf81c8e7973a696c8f2b43cea9",
+      "textHash": "1f037a7d",
+      "reconstructedSourceSha256": "8494c40d947aab5cd761baee18d5810c6d601f8c1856e037b34cb37282e3174a",
+      "words": 265,
+      "rangeCount": 25,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs: distinct combinations, meal offering context, ritual measures and competing explanations, Rava’s unfinished reconciliation.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "המקריב קדשים ואימורים",
+          "proposedNote": "The liability concerns the altar-designated portions, not the edible flesh as such.",
+          "heSha256": "c376086d8178e6fc55752d7baf019e11d408a0efd57edb04a4603d3933114701",
+          "enSha256": "95fe13211e20b2cee9a0a14a54f2fb4874adf8dc691e4725dcd71aeb82a2b1e9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "wording",
+          "heAnchor": "מלא חפניו",
+          "before": "his handful",
+          "after": "the full measure of both hands",
+          "heSha256": "d674a87fea21c90f4aa1ee28d7a74dcbe8b35f72333ffafb17a273c967f829d7",
+          "enSha256": "b77c621eaff60ba992785b230ff6ab1747b44c9252aba4be30f116c7be481326",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "כגון דקבעינהו שני חצאי פרס",
+          "proposedNote": "Rava’s proposed reconciliation depends on separately designated portions and continues on 110a.",
+          "heSha256": "e2e4156b66f15833f993aaf7366db513b5279984db08f93509b73da342890b31",
+          "enSha256": "0b6ab8564dd7ebaf801436e2756511f119ef8c9ad2657372294741d8b18e97d5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
