@@ -1,0 +1,415 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "94a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fa701d9c52d6a83c106dc9b3e0ae9c74579085a38d0fe4eeb94be6a7f4f70aff",
+      "proposedDraftSha256": "2212ffd0da3cd920236c573809624f45b49ebce1e80aff62f6067ff46803aaa4",
+      "textHash": "161af042",
+      "reconstructedSourceSha256": "4eb59bab28ccc1fdcd9546437c73fd78896cac44df411cbc029cbe9c6d91d721",
+      "words": 336,
+      "rangeCount": 18,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs: disputed status of unfinished objects, local laundering, material categories, competing answers and Rava’s retraction.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "השתא מיהא לאו בת קבולי טומאה",
+          "proposedNote": "Rava’s example is currently not susceptible under the actual-status view, despite the potential to cancel the intended design.",
+          "heSha256": "4c308783d7d01fecf0de3b655102763a4b86314aa91b2076678cce9e17dc5ba6",
+          "enSha256": "38bc9bf68a12c8b126bf20d96dd11d87962f97859ccc583f28f839663a8cd50e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "והתניא רבי שמעון בן מנסיא",
+          "proposedNote": "The baraita corroborates the proposed unfinished-hide example, rather than contradicting it.",
+          "heSha256": "dfe10f42d012aa752872932f7c353d22e31c1a8564c5ced825fc5894e6a6c615",
+          "enSha256": "65221b8bf95924ada800c4972a05581bcfec092912be9f6ff99fae07deb54e75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "צרעת",
+          "before": "leprosy sprouts from within the garment itself",
+          "after": "the ritual mark of tzara’at develops within the garment itself",
+          "heSha256": "3ccae2477f31d6bf16347dca4094142a440e8b0399dd940864c3b16a39d5dc81",
+          "enSha256": "6dfd3d26cca0297471c0be0782b902258a4d6067d4f1395b6bad7d2d446a34a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "94b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "568c3307899b8f16b9cc53214838088fba86d24e20f75a4f80f931f83924a0fe",
+      "proposedDraftSha256": "bb8a32395fae16c1e42495f40104c258cbe774635bf6b9e9bd3a21e085b8c691",
+      "textHash": "9f3f6400",
+      "reconstructedSourceSha256": "585f71d5e535ee1b42ea807e10a9a6a0bdda20136ef01e3e1e867ebc70db7620",
+      "words": 341,
+      "rangeCount": 19,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs: revised leather distinction, flax analogy, Rava’s public correction, Temple location requirements, competing stringencies and vessel dilemma.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "התם קעביד לישה",
+          "proposedNote": "The proposed planting rationale is rejected; the final comparison concerns the classical category of kneading.",
+          "heSha256": "2efc7717a8f07b9ed3e34c336eb7121d4391002b645bbcda091a930ffd20aa0a",
+          "enSha256": "d13f0da7158e52a944b32fd0aeaf5f8d0c656a0e1f1b9129d63465d46fab5849",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "טעות הם בידי",
+          "proposedNote": "Rava publicly retracts his initial pronouncement; retain the correction rather than presenting the initial statement as final.",
+          "heSha256": "5f2ec03468e876dc06011467e55ba648c290b8bff4bbf527370638c1270f677f",
+          "enSha256": "640054c24867fb7efa7784a0fdf4472314590f1093bd28d4f2fb5de63de332f2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חד מתרי תלתא חומרי נקט",
+          "proposedNote": "The Mishnah cites some distinctive stringencies without claiming its list is exhaustive.",
+          "heSha256": "16bb39d8f8bf826b10c94923c591d6134cbef71ab41265ce8a8f9314a2786572",
+          "enSha256": "bb2d9d268781539d2487d1936355c64b7b04c8986754a21fa9f783a09ca7fbd5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "95a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4e41b91c8b0afb61bc6ef977661b5188d8af6b15e75f323000d0f66e06a10da2",
+      "proposedDraftSha256": "a8c961e2b1797f4ca84645107f9d3ec97b32ccda7836636418950302bb67c2eb",
+      "textHash": "baafcffd",
+      "reconstructedSourceSha256": "8850fe7a7cba959c0ad276f7bb116c89067568221521596e4dd7e550de8acf61",
+      "words": 85,
+      "rangeCount": 11,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs: vessel status versus impurity status, garment exception, textile-size challenge, unresolved cleansing objection.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מדרבנן הוא",
+          "proposedNote": "The reply distinguishes rabbinic impurity from the Torah-level classification.",
+          "heSha256": "74c090cfea0c9e341f9b0aa4e82feb195d3a00c8e6f262ab8f7ef4536273a40d",
+          "enSha256": "8ef5d75cec3fd25e082ad89bd9db413ae211bc33a12057369f4acf4999044895",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "דרציף מרציף (הוא)",
+          "proposedNote": "The comparative witness supplies a bracketed pronoun and interprets the phrase as refashioning; the pinned wording is preserved.",
+          "heSha256": "3a8bdcb5b9c1b41853d108bd56121c6c09b71149e3bc9f8857b81f77714f3b14",
+          "enSha256": "6b34cc726d33ee3826df498a3629c4265c41e42e4cfac29cd0b722a1d758b12f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "שאין מכניסין מי רגלים למקדש",
+          "proposedNote": "This is an objection, not the resolution; the next side examines the historical ritual conflict. It is not hygiene advice.",
+          "heSha256": "d7ed43e9e89e74cae98c401ef6bd8858e25721975f79842ea3bb8204933bd7d7",
+          "enSha256": "bf8f6e60017fc96f7c00a873c019f84e6cecde0d309fdd26ebe696e834e942ac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "95b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0f67a28f26ec1d1eff54f12aee387dee23091629f77288a93305fee02bbc7d51",
+      "proposedDraftSha256": "18495d359e28b3463c700d0fcdd777728dd7eb6cb06c487cf96fc9e9326d9252",
+      "textHash": "1b6d93b3",
+      "reconstructedSourceSha256": "964f0a5f963b68f629a56248c7cd7a49fca881af127e6bef3fdc37ce1658e06f",
+      "words": 283,
+      "rangeCount": 13,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs: ritual conflict resolved, cooking versus absorption distinction, rejected inferences, Rabba bar Ahilai’s refuted position and alternative legal explanations.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "רוק תפל",
+          "proposedNote": "Ancient ritual procedure only, not modern hygiene or medical guidance; the subject is the ingredient referenced on the prior page, not a taste.",
+          "heSha256": "fbe6b71bfa7d16a6d002a505c5c59b77389ff2d65a97593f964c4636dd662d79",
+          "enSha256": "547ee3ae8eac29c1517219fca26709599dbe2327a851ff8ef6d957134b1cbc1c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "תיובתא דרבה בר אהיליי",
+          "before": "Rava bar Ahilai",
+          "after": "Rabba bar Ahilai",
+          "heSha256": "618266acb1df7821e3e7cc7ab1fe6f89979306a4c9928c17b20dd5ccb68818c8",
+          "enSha256": "2bd3b0aa060969b798f8855b65928be060a72218f3baf476f16d595405c42e45",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "דאיתותב רבה בר אהיליי",
+          "before": "Rava bar Ahilai",
+          "after": "Rabba bar Ahilai",
+          "heSha256": "d5afaec7967d8e248c2589aff8953f8efaf1c45b4a361bba44a5e3f75ac7c4eb",
+          "enSha256": "83425786535518d9a6eca98c774247bc1baf6c66dbc1520336be994ea0c35f9a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "96a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8ff02b3552cb6157a5828e4cfa5677ef760cc9f28cc58eca84d575f3a3de47b2",
+      "proposedDraftSha256": "bcb78cd753d9fedb2a14c79f0fd84ced3b34da72922fedde265e7fab0e5d2fa3",
+      "textHash": "cb94e5fd",
+      "reconstructedSourceSha256": "2af07d13982f13d3c57fac616b8a58cb94410a048af4e69a1b42c4bbefcc9666",
+      "words": 72,
+      "rangeCount": 6,
+      "oldRangeCount": 4,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 4,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "4 pairs: kiln question, response to pottery disposal objection, metal-oven question and independent service-vessel reason.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שאין עושין כבשונות בירושלים",
+          "proposedNote": "A historical Jerusalem rule is cited as the legal reason, not a recommendation about reheating vessels.",
+          "heSha256": "98a6e9451f489aef9b52560ac649bfd8c74deedf2a36c593ffea6262e311757d",
+          "enSha256": "a21fe08e0f1f05d6a49d5c03fdebfd2a1d0ccb1ce6953ef0432d965d59b11be7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נבלעין במקומן",
+          "proposedNote": "Shemaya’s teaching describes miraculous absorption of pottery fragments, not an ordinary physical process.",
+          "heSha256": "3e7f97476b26dae5e7d1a31038b66802205973b6a7a30620d408c0554c0eca43",
+          "enSha256": "e2a446e96d110eef42d9f84d7de4de138a257f5b68802e1ff15bbc05462036e4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כלי שרת דחרס לא עבדינן",
+          "proposedNote": "The limitation concerns vessels for sanctifying service, not all vessels in the Temple.",
+          "heSha256": "5b6f81faea312407917a642b45e9785334d323c9f0a3401aefa127cd676becd0",
+          "enSha256": "85fee13fbca03eda44c0642de366d89694769d45af68cd69d1a626af6b62de27",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "96b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f3549f885f155a34e3d0c76bd6708b0b16bd4ec526e9bb9c7b5cf010414bf4b5",
+      "proposedDraftSha256": "d68b295eaa820a02607edd489fe098901a2cfed968eb8baa69e83997c3134528",
+      "textHash": "3e10605c",
+      "reconstructedSourceSha256": "04d343ffe65fea6c2e4922512e1b5267023073fb14408c82a62ad54b1122e615",
+      "words": 403,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: teacher/student exchange, initially mistaken analogy, baraita and verse, opposing scopes for lesser sanctity and teruma, festival Mishnah.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "בעי מיני מילתא",
+          "proposedNote": "Rav Yitzhak poses the question to his former teacher Rami bar Hama, not to Rav Sheshet.",
+          "heSha256": "d53176fa66a155a24c1e90a51fd1db001120c6490ed0e3d337eeb9e1b204e861",
+          "enSha256": "3629d42eda9ebc7dcbb2249d7d2ddbea05bd88fbecfdb10a30d25a4607b5e243",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אי תניא תניא",
+          "proposedNote": "The cited baraita displaces the initial analogy; Rami bar Hama accepts it.",
+          "heSha256": "9df4f36def3a922d8c48c9c31302306244350e60d9acd1434b4543a47ba7c65a",
+          "enSha256": "f12649e5da3d9cc75fc7286a1b603e3231c879b050da9bbd40028135496c0da6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שטיפה יתירתא",
+          "proposedNote": "The final answer distinguishes an additional ritual rinse from the underlying purging category; not present-day food-safety instructions.",
+          "heSha256": "a8b086333e223da57798765b326f8c705dfb75dab9012a16c9dbac34d34c1420",
+          "enSha256": "5d4fb88f947dba9e2d10c578de41f20f1768da02d5dfb60fe3dc1a4859f564b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "97a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "aeb1f846f076a0c0c680c648614a1cebb13eb4c2f2a8deeb5ae7bd4b8f07d9ba",
+      "proposedDraftSha256": "f466d16b2f7b048a9002ddfa6b132a14f095d38e17ef5bb0ee2d3de3514a8900",
+      "textHash": "d4715d64",
+      "reconstructedSourceSha256": "0e966462bd5dd36fa937e0f37d5334509b70965d11dec68d9e6f90fcc4f5a27b",
+      "words": 375,
+      "rangeCount": 22,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs: rejected festival analogy and alternate account, timing interpretation, contrasting readings of scouring, corrected Mishnah and alternative scopes.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "timing",
+          "heAnchor": "ממתין לה עד זמן אכילה והדר עביד לה",
+          "before": "before the end of the period during which partaking of the particular cooked offering is permitted",
+          "after": "once the allotted period for eating the offering has ended",
+          "heSha256": "7a8835b601274a2929a4f31f039fb510947f556360a5c47c1f500ba5cee65c53",
+          "enSha256": "de6fb23fbfbe0d19acebc634020807767e795ec5678a3325d2effd894d2fbf1e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "למריקה ושטיפה דבתר הגעלה",
+          "proposedNote": "Rabbi Yehuda HaNasi distinguishes the separate ritual acts from the initial purging category.",
+          "heSha256": "3ece815fc7ac0e972a1c48fe5c8e65c7fe4af4fee037c86a17df3e47f725eab2",
+          "enSha256": "5e52342d7b2e11f2a7ae5a91c35ee28ed0c390aabb54f8b9306d96a6953898a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אם יש בהן בנותן טעם",
+          "proposedNote": "The Gemara reworks the apparent Mishnah wording by distinguishing both cases; do not present the surface wording as the conclusion.",
+          "heSha256": "9db61180539c314b15727b8314b22b2e9ac8cc77375509c214c131d2cedf4c1e",
+          "enSha256": "88bc7b73dbc3cbdac3618a6a06e2206fe0ea020409ae4499a823b81776aae9fe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "97b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a33853c3617ad5561ddb4841cce0732982e9582e88aba8403afe05cd3eb02f26",
+      "proposedDraftSha256": "06bf23ead400341e4713d8588e35b0f61666afdcf19f0239bb4a3be69e57245c",
+      "textHash": "598a76e9",
+      "reconstructedSourceSha256": "cb57a438b5223073a6afe9e62a15c06a1a3bb049a9054aea37ab5125cc9a1976",
+      "words": 245,
+      "rangeCount": 18,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs: absorption limits, competing override principles, legal analogy among offerings, question about scope and unfinished tannaitic dispute.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "יקדש להיות כמוה",
+          "proposedNote": "The discussion addresses absorbed material, not mere contact without absorption; preserve the previous qualification.",
+          "heSha256": "ff2137ea763ce825fb274d164c45d726e644d99f2b96bbdc042c5428fd8563da",
+          "enSha256": "0350b0fd850bba3ce47d160e792d32069fae83e129ceab48c289db8f7e97c7b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "אמר רבא",
+          "before": "Rav’s opinion",
+          "after": "Rava’s opinion",
+          "heSha256": "d6b92d2b23e164bad07f9b1335c0195d95c80c07945e7f45ad25a74a6887803d",
+          "enSha256": "1a2fb55582e8a268715122ce38314ec20645b0dd19c2c102734a0c588654a58a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "תנאי היא",
+          "proposedNote": "The response introduces a tannaitic dispute whose details appear on the next side; do not infer a blanket rule for all offerings from this page.",
+          "heSha256": "e897353519fcc68d796ff8b734e0509c9b61a6eb78b6596b62436ced260be16f",
+          "enSha256": "7be9fda50d32d9da0aee46d450be2d5d461795031ed67e9a807f1f71dd36476b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
