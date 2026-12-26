@@ -1,0 +1,420 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "38a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "644e8289da9fae6d127cc071ca5a411970bb31ee63bba147678b43fa41863c71",
+      "proposedDraftSha256": "09f3d35c70ed3a5a956c4a74b1fd7db3ecb074ca389eee0575233e2a6c904d82",
+      "textHash": "4f33fe5f",
+      "reconstructedSourceSha256": "6ae6ff06d4789364f4f35b895e83c921e79abdf33a109272e4d5aef38fba0cf7",
+      "words": 364,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: rabbinic basis, two food criteria, small fish, intentional versus incidental cooking, accelerating cooking, prior cooking threshold.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דגים קטנים וארדי ודייסא",
+          "proposedNote": "These differ under the two reported criteria, rather than being a universal classification under both.",
+          "heSha256": "1a242d29ac455031e14ecf02bab47f3b2dffb461758873aaf060b8cd592f64e1",
+          "enSha256": "c4e61a293cb69f786131afaae3f6007ac4bf8ac296a6c60d231ba572e6bd64e2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ומעשה שהיה בעובד כוכבים היה",
+          "proposedNote": "The conclusion returns to uncertainty about species; identity of the person lighting the fire is not the decisive concern.",
+          "heSha256": "c2c3934016571dbb2e071f9d4dea75b16782216ed90815a010da2ea6b8ee7be0",
+          "enSha256": "40444c0b185c6977ebf00c5c19f21f3c681b0c691c7a19e2db126dc03af53d79",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "אמר רב יהודה אמר שמואל",
+          "before": "Ravina teaches us otherwise",
+          "after": "this teaching establishes otherwise",
+          "heSha256": "33ec4eebc8307bcb6d6cf13681476ba9f835d5c8d2446170b49f0f5d0573493a",
+          "enSha256": "edf46460a7f9836658e61092eb5c518e074fc871c2259d1334d6749e117ae0d6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "38b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a6831e6f58be886ed4eb9fbcb611c7874309b6ba6004ae29b72f5951298a1435",
+      "proposedDraftSha256": "744f33a9261dbaef1fb9e8352323caaafb40345a4f00798b4809aca62481b9bb",
+      "textHash": "2d7c9756",
+      "reconstructedSourceSha256": "504c86970c8fc3c880a4145dd4d08ac7fec7867d320ecdbf4f607a8da197a6b0",
+      "words": 562,
+      "rangeCount": 34,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: shared cooking, bread participation, fish and egg, contested ruling, shiata variant, pots, oil, dates, porridge and pickles.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ונח נפשיה",
+          "proposedNote": "The account reports Rav Zevid’s death after giving his ruling; it is not a practical description of causing harm.",
+          "heSha256": "03374677ced742586fc54e57a96f365f0169b94b7ee1f3664d3069435e1197b9",
+          "enSha256": "f5d86f844b2ca39474028c77c385db0cde11ef0c01f2a620d66d220dbe1a376e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "מילין ואמרי לה במילין",
+          "proposedNote": "The two versions differ: dismissal as empty words versus an attribution to words of a special kind. Neither is empirical evidence.",
+          "heSha256": "5a2572485bb15b5e7c9a87d8bd317e081dca95b71af3ae765be628637e645345",
+          "enSha256": "766b376ad5ade7e2579a986fbbd6a983f637e9d7f28126534e61f0087037a687",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "איכא דאמרי",
+          "proposedNote": "The alternate report locates the disagreement at wheat and barley, not water-based lentils.",
+          "heSha256": "0b260400e649c2b54a726c8f3f4cf201f4cc865475623f9a064553c78b3edfbf",
+          "enSha256": "f13e3eca5bcfa35c638ab96c0f82e13520504a63dcb7bf7dd49b14fac630749c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "12da14717a6c3b22a07e1de785a9bd3a26bfcce1905b848b0c47ad58b1386de1",
+      "proposedDraftSha256": "edcba1e86fece49caf300aadc9910402c63a7f83804b4ee53d1fef1228402219",
+      "textHash": "79e7cd83",
+      "reconstructedSourceSha256": "d181a71ff767943e6f971e80e08e88809927121740fcc90e3646ae96d1d6ba84",
+      "words": 546,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: fish species, scales, rivers, fish identification, hiltit, household status, tekhelet and seals.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "והא קא חזינן דקאי",
+          "proposedNote": "The ancient anatomical premise is challenged by observation; it is not contemporary zoology.",
+          "heSha256": "d5e91806d8f5052115ac867987c363787442a199489a3969438f5a19ea307762",
+          "enSha256": "ba2ad46aa0d8705170853451a5d473b7adf93975638035b866d405944bc1c07c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "תכלת",
+          "proposedNote": "Tekhelet is the dye designation used in this ritual context; it should not be relabeled generic purple dye.",
+          "heSha256": "f005f57904ecdbb86a528c3194d633c7eff763c6d51dd024849839b053b38d97",
+          "enSha256": "84a6dc6637582877cefca2d2de321f1411d312c55aa5eadc1b79292227714cdd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עבדו של עם הארץ",
+          "proposedNote": "The passage describes ancient household status, including enslavement; it does not endorse slavery or ownership of people.",
+          "heSha256": "e3b9ca24b25d0cf40eb2c5884a14aea6287144a1c46c65bd9d35d371d2da0e77",
+          "enSha256": "a85b82906b05078d6bf1044a60507e65692d1cefab682a1dea7fd0eb66cbe4f8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "031d2feabafae166c6ff20514d9b4593170701e3121d82109c25db5b5d87b2c9",
+      "proposedDraftSha256": "0d2a69e9529622a752a896ab7bdd9eba9002d66d8c60dbcaee2c2676b4d9bdf3",
+      "textHash": "4be02f43",
+      "reconstructedSourceSha256": "ccb8283c866963604d1a01269e296a69ac4cbf4d2905addf1e9e4886d8d2af1f",
+      "words": 487,
+      "rangeCount": 30,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: seal lists, Syria purchases, host gifts, salt colors, excluded foods, new mishnah, milking, honey, grapes and fish signs.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אפיק חלב ועייל חתיכת דג",
+          "proposedNote": "The corrected list replaces milk, rather than adding fish as a fifth item.",
+          "heSha256": "f5b412a3d95ab32e6b04446bbf3a502daeec1a9edcf9ba09694df0096ca0be56",
+          "enSha256": "a5485bf6d7671994b187b99938273985e9da01bfaa66117583e2b7b073b1c1af",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "וסתמא כרבי מאיר",
+          "proposedNote": "The anonymous attribution to Rabbi Meir is specifically the implication of Rabbi Yohanan’s explanation.",
+          "heSha256": "ff7e8c74a890b9be93e6d33fe2219f4014de4e1f4c1b5336d05b545df75de4ae",
+          "enSha256": "89f9dbb97994e67e60011b976d2655d277a1d43f87893b11615fcee75123e5c4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הכא לא קא בעי ליה למשקה",
+          "proposedNote": "The distinction concerns whether grape juice is desired as liquid, not whether the fruits are physically wet.",
+          "heSha256": "4fd7551bb2bd234de250768313b678eb1d20227264f7a1e77712e90aa0aef21f",
+          "enSha256": "2119cd3e58ca8f0daebdfb901059b1bbeae8ff8b0c0780ec1325711f2d5aa1b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d810d727b9076162b8a744a4af4ead352c66f6df9ca02873a7dccb0f43662468",
+      "proposedDraftSha256": "7aec7cf6475183fa55987ac1ae47c6d640cd66bc5e9c9ed2f76742b5f0249208",
+      "textHash": "dfd31ee2",
+      "reconstructedSourceSha256": "186d68d285ca95679e02e83ae06e123288dea660679616765c08073bf1b736f2",
+      "words": 447,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: kilbit and seals, recognizable fish, matching parts, competing boat rulings, roe and entrails, egg signs.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "של כל אחת ואחת",
+          "proposedNote": "Rav Pappa requires each fish to be recognizable; the subsequent matching pieces case is a distinct qualification.",
+          "heSha256": "acef878c96d24231b3d7e7f96e423656ecb551489703834615b1f5e538eb507e",
+          "enSha256": "4430a297045f8c515d12a836bac313c0bf46fc0dbec6358b06000106f17bed7b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "מחלוקת לטבל בצירן",
+          "before": "the dispute between Rava and Rav Huna bar Ḥinnana",
+          "after": "the earlier dispute between Rav Huna and Rav Naḥman",
+          "heSha256": "738e0ef73f43fff4802aefb71ad1ce4c37a9ca402aebf5d58a5b5ec15056c8f1",
+          "enSha256": "9c529bbe673bd650bfe84db67714d73b28075167a189cc8975cbcfdfd7406e2b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "תרוייהו מטילי ביצים נינהו",
+          "proposedNote": "The distinctions here express an ancient biological explanation offered in argument, not an exhaustive statement of modern fish reproduction.",
+          "heSha256": "154bf34acd86bbb2ca374b957cb30a77883d22522f589cc003f4e3dbb5d33f3f",
+          "enSha256": "c7e9ec5199c345180d45b6514e255c72c0ae6f49e88d07bb8a3596b441a5d3d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "abf1de34f46e6f0c23c917cb36d3f9ef8cd869d043cb577f38ffa4c098d63f65",
+      "proposedDraftSha256": "175c96682dd4c37b44c83afb8b9a6c7cbbab14bf23072b48c1f1a2a31241e2e9",
+      "textHash": "bb7bd913",
+      "reconstructedSourceSha256": "16f7b4eadbfa0e6b7896e110ec27a4c2f1f7136c12109267b5ba22f8c0223df1",
+      "words": 380,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: entrails, seller declarations, leaves and olive cakes, trade, apple wine, teruma, chapter closure and statues.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אלו דגים ואלו קרביהן",
+          "proposedNote": "This line speaks explicitly of fish and their entrails; the wider discussion includes roe under the disputed reading.",
+          "heSha256": "2c30156d60c297562b3794372479aadf603539fcd432c10b011e771a5a7ce8ae",
+          "enSha256": "f701fe4a1895525456fa534a968dbb0f61075c4bf7b5b60c5f4a97656870c523",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ושתא ונתרפא",
+          "proposedNote": "The recovery is a historical narrative, not medical evidence or advice to consume alcohol as treatment.",
+          "heSha256": "01d5b40a47800979d5c5da0886284f4b86cef270314820d8c309deda2109efdc",
+          "enSha256": "d507097ae671fb98489297f10d678638530431945bba7d6008fc35b5614982e6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כל שיש בידו כל דבר",
+          "proposedNote": "Rabban Shimon ben Gamliel extends the Rabbis’ enumerated symbolic objects to any object held by the statue.",
+          "heSha256": "d6c0f393791562086add1443eb9ad5302a4a925ece78cee845c3a810c483862a",
+          "enSha256": "117d3adef8f4d42f33ac08838588c2e43e70f192ad6eb084cdbbbaf99649347e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Avodah Zarah 40b g274–g277",
+        "source": "הדרן עלך אין מעמידין",
+        "translationDraft": "We shall return to you, One May Not Place.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "ee107910442c2121ce99db94236bf5eb63877baa4db013e9a3289262a41207be"
+      }
+    },
+    "41a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d17082162a8fff78f3a570fcb43d38afda11391cc343bc2b01d4f03d3c8f0871",
+      "proposedDraftSha256": "373663ab0eeec37b477d5dfaa2e925485f11bf3d53fde755522b4017b28109ca",
+      "textHash": "9419e754",
+      "reconstructedSourceSha256": "c5f48aada311148ba132d6c4f832769b469fecba278535e9738f23684674e86b",
+      "words": 218,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: city/village reversal, symbols, variants, unresolved symbol, found fragments and independent figures.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מחלוקת בשל כרכים",
+          "proposedNote": "This is the corrected version, reversing the opening village/city distinction.",
+          "heSha256": "b9681810f13fec22ce41fc69a58c625683d64335cbd0b4332c7ed82dd98d4d3a",
+          "enSha256": "ec9b5ee734986ae026802f8758a3b0fb5b1a4e207cab84ae0b5609472b4fc94b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "כעטרה למלך",
+          "proposedNote": "The source map reads king, while the vocalized comparison Hebrew reads kelev; retain the discrepancy and the contextual royal-symbol interpretation rather than harmonizing the witnesses.",
+          "heSha256": "3dc5390b9087b0a06130f0a6fdaec77c43f357ef47c012961fc5aeec68d84bc3",
+          "enSha256": "555c12f7989b04ef8eaac1ff09d054a869942ee830052f83d8a55f449ba526a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The question about the ambiguous symbol is explicitly left unresolved.",
+          "heSha256": "0def5849c0452d8053cc9c1f30b99d6e6cca26cd74843c3b81a94cb93cb4e73f",
+          "enSha256": "5846e56b6b5074e67a8329943a927e2fce704621be5992b648165d5813a2a440",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c8ca18b8b51c7530f059171875227fa9d24a1ab527e24fb14bb9006a9c614ec5",
+      "proposedDraftSha256": "c8f54b9a817790efd04af22c20100ac9086fbc38961b440c5def661a33c46624",
+      "textHash": "3cc3f28c",
+      "reconstructedSourceSha256": "445cc52f370cc752793b117c9703ce5509ac4c6c3ed9259fe91faf4130e0847a",
+      "words": 263,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: figures on pedestals, self-broken idols, Dagon, ordinary versus known idols, certainty and doubt, two tithe responses.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "שבקיה איסריה לדגון",
+          "proposedNote": "This is Resh Lakish’s interpretation of the Dagon narrative, not an independent historical assertion.",
+          "heSha256": "095685637095c8a9c4f93c37737db6def56fc0889b4e9dabb7f5a469068ea5b5",
+          "enSha256": "773aba95e6333fa2c31b0a077484e74434d30ad267bc19a3e90e122f10d47cb6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ודאי עשרינהו",
+          "proposedNote": "The first response treats the presumption of a haver’s behavior as legally certain for this comparison.",
+          "heSha256": "5a609228da7fcc6735d338c4c4490629f0102e9de08ecacafb07a210b48c2ed1",
+          "enSha256": "7f582fe4ee506fac855801df12f894a618d0156aa93101416a4a45f762edb046",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ספק וספק הוא",
+          "proposedNote": "The alternate answer questions whether the initial tithe obligation ever arose; it differs from the first certainty-based answer.",
+          "heSha256": "b95f57a5619d64fe0538c82bb2c4056458e9eea005076e08c87b963e1a21c0fa",
+          "enSha256": "93a4d2441126a20ad2ab93119e56fc9d14b9f21248b3f96d7d4d78165779601b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
