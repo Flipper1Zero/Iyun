@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "74a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c90e9319c2c6743c790a907d761b23ee2b16373883c2bca29fd83c754262d062",
+      "proposedDraftSha256": "8a1b255aae543be2b15bbe2650c96fc042071176ccab9bd576deafe31298cc23",
+      "textHash": "591ca8b3",
+      "reconstructedSourceSha256": "0035ca51f5f23ec79fbaeb76c1546b41f7f592edd3cbfe724828ff605935055d",
+      "words": 317,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: seller and judge, firstborn testimony, beduki and parental credibility, definite versus doubtful status.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "שודא דדייני",
+          "proposedNote": "Judicial discretion is the specific class of decision discussed, not permission for arbitrary verdicts in every case.",
+          "heSha256": "ad71df47bdd748b04fe1306c4d97cec6e7a0858ac741280dc7b44ce30cd4f893",
+          "enSha256": "1aa9db02cf562493a1754260a318aa77fcb7e87f08caeaef03a22c847dd7a8bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דרוב פסולין אצלה",
+          "proposedNote": "The novelty extends credibility even beyond cases where most possible partners would satisfy the specified lineage condition.",
+          "heSha256": "3047db8cd6ccedf2cacb38b3d28cf35f1cd1167d560b47e1e7831f519efc50ca",
+          "enSha256": "99d460fdc54a68fc6d22b5af5b30e22faff08ce130bd2074d7f82e47e78df9f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שתוקי אסופי וכותי",
+          "proposedNote": "The classifications are ancient disputed legal statuses, not moral judgments of people or present-day determinations.",
+          "heSha256": "ff262e42677663f5f225130aa963d60fd32335b81d8b702926ee365ecce3c966",
+          "enSha256": "ef9222563086a434ad14fc519df8ec8a0d72800bf48ad2772e66f23d105d1188",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "74b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6d050f994b941a4e85dda4967833cc11a473758c3aff743652f47f9cfda5158a",
+      "proposedDraftSha256": "12110f923aed2cf312f4d8bab29124f9897dad567443710a82c1f74accbd9477",
+      "textHash": "26a87137",
+      "reconstructedSourceSha256": "3e8ad0b4c90ecaf0497e3b6c5fa4c4ace9015a91e6cd27f58a37ae14500501b9",
+      "words": 364,
+      "rangeCount": 23,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: proposed priesthood definitions, rejected counterexamples, earlier mamzer dispute, Rava’s reading and baraita.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פחותה מבת שלש שנים",
+          "proposedNote": "The age refers to the timing of conversion in an ancient eligibility argument, not an age at which marriage or sexual activity is permitted.",
+          "heSha256": "69ee5d0afa883c7b9e4f7cefc5dcf5dfb831f8c7ca15f9d3e7baf120a9c71b05",
+          "enSha256": "17b57114a2687ccf64aa6fba40419a9f9090747e798c1f4cb340e825cf60a1f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כל שחייבין עליו כרת",
+          "proposedNote": "The three positions are brought to show the suggested interpretation duplicates an earlier dispute and is rejected here.",
+          "heSha256": "44c0f1283939771ce17c31ef6a376dfb157f9b4a4b7d926fa940ce573245c689",
+          "enSha256": "1eb31b7a00b6df9689a7223f5ced38b53848ea3a428cd0b49a497ea07f102926",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בן תשע שנים ויום אחד",
+          "proposedNote": "The reference is an ancient legal status category involving minors; it does not permit sexual contact with a child.",
+          "heSha256": "e6ffe0baf0a0d997f14514c1d906bb8f8d330575fe5632a9681b6804f6ba98f7",
+          "enSha256": "c2a88ebaa100c7aa7b3a9695cbd61eb4ea94853cca86fcae5ca8877391142b23",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "75a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d3efb2eb1f944d3fae1b6265240a1e74de9a3cfc28f4d43588ab819d6ba10ec1",
+      "proposedDraftSha256": "9ed39cde0d15cda56786299c0dee4898c66fecfa32824ad1813c338785eb09a0",
+      "textHash": "c6a41f7f",
+      "reconstructedSourceSha256": "bffc8ddf88c9ecc83e98209285681ceaf57e56ffc2246ce9e28bb4b9cafd74cb",
+      "words": 559,
+      "rangeCount": 50,
+      "oldRangeCount": 49,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: priesthood disqualification criteria, widow uncertainty, Rav and Shmuel contradiction, alternate shetuki meanings, Samaritan comparison.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל שאתה נושא בתו",
+          "proposedNote": "The test concerns the specific eligibility to marry into the priesthood, not general marriage permission.",
+          "heSha256": "9030d1751d35c6a14010c42552d41c18865de8c7d52a8180c13ed5681fc3a0fb",
+          "enSha256": "3884e694e43f51ad8d14f32688eaceaf60ce3f03b28725418426007b8d3b83ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "איפוך",
+          "proposedNote": "The reversal of Rav and Shmuel is one proposed resolution; the next passage gives alternatives that do not reverse the reports.",
+          "heSha256": "7ffb22690059eae6331c654fd07f9723b081d276e7b3baa374aeb3d434eb90b3",
+          "enSha256": "d40314e9da0020f91c8c6fe707688462420c6dbad52392c945fa06d69096fa0e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דתפס",
+          "proposedNote": "The inheritance example concerns possession without established paternity, not a general modern property-dispute rule.",
+          "heSha256": "7a3c88b9cca5ab59ee5219c5b6f087c574c6ba7a5587d7d4912a82a92b18ae60",
+          "enSha256": "38f97e43f63487e8ed2e10678d181a4638ee0435fc94e4df6f2d564556d30b5e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "75b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0694b4d45d0bfed35e9164df09ea6e9d26b0cef861c0a975ea058746c6dc0c75",
+      "proposedDraftSha256": "13666fee07c89c34a3496224833af1a4841dc2d84c0e8c19cc76942ee3d5d98d",
+      "textHash": "2a8bc69d",
+      "reconstructedSourceSha256": "a9e56d712c471f0bd727ec0381ce8235fcc41fd598d2a3c6861cc8055f957d88",
+      "words": 258,
+      "rangeCount": 15,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: attribution challenges, alternative approach, three divergent historical traditions and continuation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ורבי ישמעאל סבר לה כר רבי עקיבא",
+          "proposedNote": "This is the first proposed chain of attribution, challenged immediately rather than the conclusion.",
+          "heSha256": "65a8d9e4c26aa245d904b0ba31f25af7df12cf86892b4acea8fc51860c09c9bd",
+          "enSha256": "cfdbe44abe8945aa3d6c6b7bc3e1267e84a95163b0e510704ac03c57b2244cfa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שאין לו אלמנות וגרושין",
+          "proposedNote": "The terms refer to the particular institution of kiddushin and get, not denial of actual marriage, bereavement or divorce outside that institution.",
+          "heSha256": "91e0ff43f6e036d125102f9a0d7e00f0d446b7e3fbecb56972cec5774dd892c6",
+          "enSha256": "8d9c57848ff81edaf86b8ec434d3e659b17663149fba756ad31c47f150efa5cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "גירי אמת הן",
+          "proposedNote": "The passage preserves materially different ancient rabbinic accounts of Samaritan conversion and practice, not a judgment on present-day individuals.",
+          "heSha256": "0017409e4bb72d5f894681f9990c19d964771daadc4aed0335344015d75464d6",
+          "enSha256": "50fa88789eda3e2bc459e27c1fa78ebe93ce21065cdefa4e498d6333178f9d03",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "76a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cb18a8dc0255665decb180a1de43e7747c4dcd5cda9d08454cb8917d4e8f22ac",
+      "proposedDraftSha256": "beee3229a9f14912791a83e1a79d31ad7719549c3cecdbd17efa02c376fc9a67",
+      "textHash": "9fb30fd5",
+      "reconstructedSourceSha256": "53f6d78202ec28319bab3596b060ce6e0671e451824b49a5c23914c9f34c9489",
+      "words": 308,
+      "rangeCount": 21,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: levirate interpretation, competing accounts, genealogy categories and checks, prior office, variant counts.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "כל מצוה שהחזיקו בה כותים",
+          "proposedNote": "Rabban Shimon ben Gamliel explicitly praises scrupulous observance of accepted commandments, contrary to the preceding view.",
+          "heSha256": "02d8dc7522b16509090253f874318cc2622c1d804ee368ac764993eb0aefa97a",
+          "enSha256": "82d5206d36b3dd0bde300d22b4e54b95d3b0e8fc4f1c3ec633c4961da4d7148c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מן המזבח ולמעלה",
+          "proposedNote": "The prior service serves as a procedural stopping point in this historical investigation, not an assertion that every present office proves ancestry.",
+          "heSha256": "4bb06d39836719f96a344b145456b492f61591f4ab552bcf12628f3a0786a434",
+          "enSha256": "361a469d48609f172520260d13cf4b11d6ba7348910157f090e61388901fdc71",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נשי דכי מינצו",
+          "proposedNote": "The contrast is the text’s ancient social stereotype, not an empirical fact about women or men.",
+          "heSha256": "166221b09061e6e5b8f81d8ec21fb4d33f615ec60c5b8460678c512ccf901edc",
+          "enSha256": "e1be70a3e8833001c7a537d1eb3141b8e1cac01f7e6929d994654febb0d69d81",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "76b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0bbe318d4f12311bb5ffb056c291036f450b237e8b348d2c6caf91ba5d260ed6",
+      "proposedDraftSha256": "bc565b228729190a5e81081a511f19281f6da131f45d268590b5b82b5359fe8b",
+      "textHash": "34dfcbda",
+      "reconstructedSourceSha256": "3db076c60fbfd7ed80dc0de6b491429accff60a66e161b1e9559add1d703eb46",
+      "words": 510,
+      "rangeCount": 41,
+      "oldRangeCount": 46,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: disputed investigation presumptions, judicial service, appointments, public posts, Davidic register and counterexamples.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עוד אחת זוג אחת",
+          "proposedNote": "The numerical reconciliation interprets the additional unit as a pair in the family-tree branches, preserving the twelve and sixteen versions.",
+          "heSha256": "70bdbd877445702403b69da04304c80b62d55048c60dce516057b6df73bfe547",
+          "enSha256": "44da5b4aef33182ceee553b58c70cc433d4b529ff8a437d03d05a906dfda68b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מטפל בהו",
+          "proposedNote": "The passage explicitly records different communal practices about public appointments; it does not prescribe modern discrimination against converts.",
+          "heSha256": "fccc276d8eec92dca3b20d93e8f5c0ab2a38cd5aaf7401995b9a617b57ff6e57",
+          "enSha256": "a1b35c4ca5a38a428bb5ab3aee85ad1826b34212e1179f373f941e94bdb76899",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "בני יפת תואר",
+          "before": "who were therefore gentiles",
+          "after": "Sons of women designated by the biblical captive-woman category. The source does not establish that every son was a non-Jew; the argument concerns the ancestry qualification.",
+          "heSha256": "087500661b205b3af417b33405dfb1c04b524ac4bf42b1fda14891965b32cd14",
+          "enSha256": "f54875de02776cc7a85e65d5c8514c3a43078cb6d931ee79bb4b439145d9aadc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "77a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f165390ee34c1e25c323dd00f75e5c44064e8aae5c09029a6270581444f4535d",
+      "proposedDraftSha256": "349c1326f42b4e8d2549a2762ad7bfc54defbc570ca1410c251797d5ac5ec520",
+      "textHash": "e2f640c1",
+      "reconstructedSourceSha256": "59c919e584ad15ac02cf335fa80010790dd94a3da600345accc4fc9fe1acbc36",
+      "words": 505,
+      "rangeCount": 34,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: male-line rule, converts, Rabbi Dostai, mother’s acquired status, definition of halala, cumulative labels.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ר יוסי אומר אף גר",
+          "proposedNote": "Rabbi Yosei rejects the preceding restriction on a daughter born to two converts; this dissent must remain distinct.",
+          "heSha256": "b93ef4a2b1d91bf767c925feb08c1cb1d49713e1eabefa379cba09c15b32f99c",
+          "enSha256": "a8601f79cf25a6014661d90dbab1b4484db368ba9c8899f228e2edd614325fb0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "זכרים ולא נקבות",
+          "proposedNote": "The subsequent discussion limits the analogy to transmission through descendants: it does not exclude immediate daughters of the disallowed union.",
+          "heSha256": "6622c1ee8adb2c73e1208acac5fd167f1e49077bd4ccb5c387d7d15c4f291c19",
+          "enSha256": "4e15f6a9886d19b4671999cdcce17d061aedfc6f1510e3ade56332c75b15f411",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "איזו היא חללה",
+          "before": "born from people of flawed lineage",
+          "after": "Born of parents involved in a union classified as disqualifying in this context; the Gemara narrows the statement specifically to priesthood-related prohibitions.",
+          "heSha256": "65dad15ae2d38287b405cf934e3dd38b98f8749e4f5347374b5ca5a3b6b763e0",
+          "enSha256": "e2f0e1618be561617abf7f8e398138dc8846e453d7261ef30cd8330779cebbce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "77b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2087e73aa08ac5808b22b1222480a22e90df3cbbbc5edd6302b439882ec4fbe6",
+      "proposedDraftSha256": "3b502f2b3474a5ecfa311f11cb7e9464b950501801b95b5c7bccc81cdce321b0",
+      "textHash": "e1b1b98f",
+      "reconstructedSourceSha256": "06a4edb1c06bc2ed7c17bd25a34e60d1c4aec0c24cf742a8616f0af1ff8778b8",
+      "words": 471,
+      "rangeCount": 36,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: separate acts and statuses, additional prohibitions, competing attributions, specific priesthood rule and next-side issue.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "איסור מוסיף",
+          "proposedNote": "An expanded prohibition extends legal applicability to additional persons or use, rather than merely assigning another name to one forbidden act.",
+          "heSha256": "7ca39c3ca3bb347537bf78f1030cf5b3afb3cfc72634da5094b8307c74e6cb24",
+          "enSha256": "3e4184bb3002c16a4498e2cdc88be01df042db896d63b6e6d762f0c2484c871c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין חללה אלא מאיסור כהונה",
+          "proposedNote": "The distinction is between the legal classifications zona and halala; it is not a claim that incest is less serious or permissible.",
+          "heSha256": "1d4b5ff504f8fec52d389575c57ba4f207341c39f298ffc4a1c3e0d4412718d2",
+          "enSha256": "fe72e899c1a717ec5ea48f517e8173477a2737c59ea98a239d8fb8a8d1d53631",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הילכך כהן הבא על אחותו",
+          "proposedNote": "This sentence is incomplete at the boundary. Do not attribute the resulting halala status to the priest himself; the continuation determines the ruling.",
+          "heSha256": "cfade66dd0bd5da6f53a14c26d0320da12691b22406b4272f96f4c19671df33a",
+          "enSha256": "9c91b67f43ee857ee4d1de1831dcf8f78a7e9d1ea3ea356dc28c4a0b4e56181c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
