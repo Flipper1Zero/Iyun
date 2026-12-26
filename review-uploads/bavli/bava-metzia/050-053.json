@@ -1,866 +1,1004 @@
 {
   "dapim": {
     "50a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "For an item worth six sold for five, the seller is the exploited party. In this baraita he may ask to undo the sale or keep it and receive the difference.",
+          "en": "The seller exploited in the baraita’s six-for-five example has the choice of undoing the sale or reclaiming the difference.",
           "end": "g20",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Raises a dilemma: is a disparity under one-sixth waived immediately, or only after the time to show a merchant?",
+          "en": "Is a discrepancy below one sixth waived at once or after the usual appraisal interval, and if delayed how would it differ from one sixth?",
           "end": "g48",
           "start": "g21"
         },
         {
-          "cat": "defense",
-          "en": "This is only the consequence if an under-sixth difference is not immediately waived: a valid sale with a refund differs from the baraita’s option to undo a one-sixth case.",
+          "arg": "a1",
+          "cat": "answer",
+          "en": "On the delayed-waiver hypothesis only the exact-sixth case offers withdrawal; a smaller difference would merely be refunded during the interval.",
           "end": "g66",
           "start": "g49"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Brings the Lod mishna on Rabbi Tarfon's whole-day rule to resolve the dilemma, reasoning from the merchants' reversion.",
+          "en": "The Lod merchants’ return to the earlier rule is proposed as evidence by comparing the two appraisal periods under an assumed equivalence of thresholds.",
           "end": "g108",
           "start": "g67"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "74e36eca",
-      "version": 2
+      "version": 4
     },
     "50b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "If Rabbi Tarfon also waives the disparity immediately, why did the Lod merchants revert to the Rabbis' ruling?",
+          "en": "If both below-threshold disparities are immediately waived, why would the merchants abandon the more favorable rule?",
           "end": "g22",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Rejects that: Rabbi Tarfon's disparity between one-sixth and one-third is the Rabbis' one-sixth case, so the merchants gained nothing.",
+          "en": "The presumed equivalence of thresholds is rejected: the range from a sixth to a third may remain ordinary exploitation under Rabbi Tarfon; why then did they initially rejoice?",
           "end": "g47",
           "start": "g23"
         },
         {
-          "cat": "answer",
-          "en": "Resolves the earlier dilemma: nullification by the Rabbis may always be claimed, and the merchants' reaction is then explained.",
+          "arg": "a1",
+          "cat": "proof",
+          "en": "A proposed inference gives nullification an unlimited period under the Rabbis, but the rejoicing can instead concern exactly one sixth, waived by Rabbi Tarfon.",
           "end": "g88",
           "start": "g48"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Restates the dilemma: may one always renege under the Rabbis' view, or only within the time to show a merchant?",
+          "en": "The distinct dilemma asks whether nullification has an unlimited period or the usual appraisal interval.",
           "end": "g113",
           "start": "g89"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Explains the difference: at one-sixth only the exploited party may renege, while above one-sixth both may.",
+          "en": "If both share the same time limit, at one sixth only the exploited party can withdraw, whereas above it both can.",
           "end": "g128",
           "start": "g114"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Brings the Lod mishna to resolve the dilemma, asking why the merchants reverted if reneging is always allowed.",
+          "en": "The merchants’ reversion is again proposed as evidence regarding the nullification deadline.",
           "end": "g175",
           "start": "g129"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Replies that nullification is uncommon, so the merchants did not weigh it in their calculation.",
+          "en": "Nullification is uncommon and was not necessarily part of the merchants’ calculation.",
           "end": "g179",
           "start": "g176"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rava rules: below one sixth the sale stands without adjustment, above one sixth it can be nullified, and at one sixth it stands with a refund of the difference. The relevant claims have the stated appraisal period.",
+          "en": "Rava rules immediate waiver below a sixth, nullification above, and a binding sale with repayment at exactly a sixth; the latter two have the appraisal interval.",
           "end": "g202",
           "start": "g180"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "A baraita following Rava, and Rabbi Natan's view, supports the ruling.",
+          "en": "Rabbi Natan’s baraita supports the threefold ruling.",
           "end": "g220",
           "start": "g203"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Rabbi Yehuda HaNasi rules the seller may renege, and the mishna's time limit is then quoted, with Rav Nachman's reading.",
+          "en": "Rabbi Yehuda HaNasi grants an exploited seller the option of withdrawal or refund; Rav Nachman limits the mishna’s appraisal deadline to buyers.",
           "end": "g264",
           "start": "g221"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "Suggests the mishna supports Rav Nachman, since the merchants reverted, if the seller may always renege.",
+          "en": "The merchants’ reversion is now proposed as supporting Rav Nachman’s seller exception.",
           "end": "g276",
           "start": "g265"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "363e28ed",
-      "version": 2
+      "version": 4
     },
     "51a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "If sellers are also time-limited like buyers, what difference would Rabbi Tarfon's extension make to the merchants?",
+          "en": "If both parties had the same deadline, why would the longer Tarfon interval be unfavorable to merchants?",
           "end": "g27",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Merchants rarely err, so they preferred to limit the buyer's time rather than extend their own.",
+          "en": "Merchants rarely misvalue stock and prefer a shorter period for buyers’ claims.",
           "end": "g32",
           "start": "g28"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The landlord of Rami bar Chama sold a donkey and erred; Rav Nachman rules a seller may always renege.",
+          "en": "The donkey sale illustrates Rav Nachman’s lack of a fixed buyer-style deadline for the seller.",
           "end": "g77",
           "start": "g33"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Asks the reason for this ruling.",
+          "en": "Why does the timing differ?",
           "end": "g79",
           "start": "g78"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "A buyer can show the goods to experts at any time, while a seller can only learn the price when a similar item comes.",
+          "en": "The buyer already has the property to appraise, but a seller must await a comparable item.",
           "end": "g110",
           "start": "g80"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Two cases, silk strips and jewelry, where a buyer of a merchant's goods has a claim but a buyer from a homeowner does not, per Rava and Rav Chisda.",
+          "en": "Two historical personal-goods transactions illustrate rulings that distinguish a merchant’s stock from a householder’s belongings.",
           "end": "g216",
           "start": "g111"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rav Dimi and Rabbi Elazar agree that the ruling is correct.",
+          "en": "Rav Dimi and Rabbi Elazar endorse the ruling.",
           "end": "g225",
           "start": "g217"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Asks why the mishna's layman, a homeowner, would not then be exempt from exploitation.",
+          "en": "Does the subsequent mishna not include ordinary persons as well as merchants?",
           "end": "g236",
           "start": "g226"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Rav Chisda explains the mishna refers to linen made for sale, while personal items are sold only at a premium.",
+          "en": "Rav Chisda distinguishes goods expressly made for sale from valued personal possessions.",
           "end": "g255",
           "start": "g237"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Mishna: both buyer and seller can claim exploitation, but Rabbi Yehuda says a merchant cannot.",
+          "en": "The mishna includes both transaction parties and records Rabbi Yehuda’s distinctive rule for merchants; the exploited party has an option.",
           "end": "g292",
           "start": "g256"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Asks from where the rule that both buyer and seller are subject to exploitation is derived.",
+          "en": "How is the rule for both transaction parties derived?",
           "end": "g295",
           "start": "g293"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "Derives it from the Leviticus verse, which mentions the buyer and the seller separately.",
+          "en": "Leviticus addresses selling and acquiring separately.",
           "end": "g321",
           "start": "g296"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Explains why the verse must address both parties: each side could otherwise be argued out of the prohibition.",
+          "en": "Both directions must be explicit because an argument from the distinctive position of either party might otherwise create an exemption.",
           "end": "g374",
           "start": "g322"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "Surprised that a merchant would be exempt from exploitation, since anyone can misjudge value.",
+          "en": "Why should the mere fact of being a merchant eliminate exploitation claims?",
           "end": "g386",
           "start": "g375"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Rav Nachman, citing Rav, explains a merchant knows his goods' worth and waives the difference to clear stock.",
+          "en": "Rav’s explanation is that an expert trader knowingly accepts a reduced price when needing funds for other goods.",
           "end": "g412",
           "start": "g387"
         },
         {
+          "arg": "a6",
           "cat": "question",
-          "en": "Asks: if he retracts, he did not waive the disparity after all.",
+          "en": "Does not the attempted withdrawal show that he did not waive the difference?",
           "end": "g417",
           "start": "g413"
         },
         {
+          "arg": "a6",
           "cat": "defense",
-          "en": "Rav Ashi takes Rabbi Yehuda’s wording to mean that a merchant can retract even below the ordinary price-disparity threshold, not that the merchant loses protection.",
+          "en": "Rav Ashi reads the statement as exemption from the usual lower threshold: even a small discrepancy matters to a trader’s livelihood.",
           "end": "g432",
           "start": "g418"
         },
         {
+          "arg": "a7",
           "cat": "statement",
-          "en": "A baraita agrees with Rav Nachman, and the mishna's wording is taken as the one exploited having the advantage.",
+          "en": "A baraita supports Rav Nachman’s explanation; discussion returns to the exploited party’s option in the mishna.",
           "end": "g453",
           "start": "g433"
         },
         {
+          "arg": "a7",
           "cat": "question",
-          "en": "Asks whose opinion the mishna states, since it is neither Rabbi Natan's nor Rabbi Yehuda HaNasi's.",
+          "en": "Can the mishna’s option be assigned to either Rabbi Natan or Rabbi Yehuda HaNasi given their formulations?",
           "end": "g462",
           "start": "g454"
         },
         {
+          "arg": "a7",
           "cat": "answer",
-          "en": "Shows the mishna fits Rabbi Natan or Rabbi Yehuda HaNasi, with the baraita supplying the omitted case.",
+          "en": "The precise mismatch is Rabbi Natan’s lack of an option and Rabbi Yehuda HaNasi’s express seller rather than buyer formulation.",
           "end": "g482",
           "start": "g463"
         },
         {
+          "arg": "a8",
           "cat": "statement",
-          "en": "Gives a mnemonic naming Rabbi Elazar, Rabba, Rava and Rav Ashi for the sages in the dispute.",
+          "en": "The mnemonic identifies four sages whose solutions follow.",
           "end": "g485",
           "start": "g483"
         },
         {
+          "arg": "a8",
           "cat": "statement",
-          "en": "Rabbi Elazar, Rabba, Rava and Rav Ashi each explain whose view the mishna states, ending in Rav Ashi's reading.",
+          "en": "Rabbi Elazar leaves attribution uncertain; Rabba emends Rabbi Natan; Rava reads the sources as complementary for Rabbi Yehuda HaNasi, supported by Rav Ashi.",
           "end": "g537",
           "start": "g486"
         },
         {
+          "arg": "a8",
           "cat": "statement",
-          "en": "An amoraic dispute: whether a party who waives exploitation claims can later claim it, with Rav and Shmuel disagreeing.",
+          "en": "Rav and Shmuel dispute whether an unspecified contractual waiver bars an exploitation claim.",
           "end": "g558",
           "start": "g538"
         },
         {
+          "arg": "a8",
           "cat": "proof",
-          "en": "Suggests Rav follows Rabbi Meir and Shmuel follows Rabbi Yehuda, citing a baraita on conditional betrothal.",
+          "en": "The proposed parallel invokes Rabbi Meir’s void condition and Rabbi Yehuda’s valid monetary condition in a marriage case.",
           "end": "g596",
           "start": "g559"
         },
         {
+          "arg": "a8",
           "cat": "defense",
-          "en": "Rav replies that Rabbi Yehuda speaks only where the other party knew and waived, so there is no conflict.",
+          "en": "Rav distinguishes a woman who knowingly waives a definite monetary entitlement from the uncertain sale situation.",
           "end": "g615",
           "start": "g597"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "93c9c207",
-      "version": 2
+      "version": 4
     },
     "51b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "question",
-          "en": "Asks whether the other party in a sale knows that exploitation will occur, so that waiving it is conscious.",
+          "en": "Does the other party actually know the sale involves a disparity so as to waive it intentionally?",
           "end": "g4",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Shmuel distinguishes a sale where a conflict with Torah law may never arise from the definite override in betrothal. Rav Anan distinguishes waiving a claim from representing that there was no price exploitation.",
+          "en": "Shmuel distinguishes possible from definite abrogation; Rav Anan separates a personal waiver from a condition excluding applicability of Torah law.",
           "end": "g56",
           "start": "g5"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Objects from a baraita on business conducted on faith, which seems to contradict Rav's view.",
+          "en": "The good-faith pricing baraita and waiver clause appear to challenge Rav’s reconciliation with Rabbi Yehuda.",
           "end": "g80",
           "start": "g57"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Abaye infers from the baraita that Rav follows Rabbi Meir and Shmuel follows Rabbi Yehuda.",
+          "en": "Abaye assigns Rav to Rabbi Meir and Shmuel to Rabbi Yehuda.",
           "end": "g90",
           "start": "g81"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Rava says the cases differ: an ordinary sale versus one where the exploitation is explicit.",
+          "en": "Rava instead distinguishes an unspecified disparity from a fully disclosed one.",
           "end": "g98",
           "start": "g91"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "A baraita spelling out the explicit case, where both parties know the price is not market value.",
+          "en": "The supporting baraita gives disclosed price/value differences for both seller and buyer; their knowing waiver is effective.",
           "end": "g155",
           "start": "g99"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "A baraita on business conducted on faith: the seller may not mix pricing, and expenses but not his own wages may be recovered.",
+          "en": "Cost-based sales must use one consistent pricing basis; actual expenses are recoverable, but the already compensated seller’s labor is not charged again.",
           "end": "g195",
           "start": "g156"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Asks where the seller's wages are paid from, if the original seller already paid them.",
+          "en": "How was the intermediary fully compensated by the upstream vendor?",
           "end": "g201",
           "start": "g196"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rav Pappa: this refers to sellers of cheap garments, who receive four units extra per hundred as their wage.",
+          "en": "Rav Pappa identifies the ordinary in-kind compensation arrangement in the inexpensive-garment trade.",
           "end": "g208",
           "start": "g202"
         },
         {
           "cat": "statement",
-          "en": "Mishna: the accepted depreciation of a sela, as set by Rabbi Meir, Rabbi Yehuda and Rabbi Shimon.",
+          "en": "The next mishna sets competing depreciation thresholds for the sela; Rabbi Shimon’s figure continues on the next side.",
           "end": "g232",
           "start": "g209"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "506f9606",
-      "version": 2
+      "version": 4
     },
     "52a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Mishna: the accepted depreciation of a coin, the time limit to return it, and its permitted use for Second Tithe.",
+          "en": "Rabbi Shimon completes the depreciation threshold; the mishna specifies urban and village return periods, later voluntary acceptance, and redemption with a circulating worn coin.",
           "end": "g41",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Objects that a baraita lists the same depreciation measures but asks the reverse question, contradicting the mishna.",
+          "en": "The corresponding baraita describes the same numerical thresholds from the opposite direction.",
           "end": "g50",
           "start": "g42"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Rav Pappa: no contradiction, since one tanna counts from low to high and the other from high to low.",
+          "en": "Rav Pappa reconciles the inclusive high-to-low and exclusive low-to-high formulations.",
           "end": "g67",
           "start": "g51"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Asks why the tanna'im disagree about a sela's depreciation but not about a garment's.",
+          "en": "Why do the tannaim disagree on coin depreciation but not garment pricing?",
           "end": "g76",
           "start": "g68"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rava says the baraita is Rabbi Shimon's; Abaye says people waive small disparities on garments but not on a non-circulating sela.",
+          "en": "Rava assigns the garment rule to Rabbi Shimon; Abaye distinguishes willingness to accept a garment premium from a coin that may fail to circulate.",
           "end": "g103",
           "start": "g77"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rabbi Meir, Rabbi Yehuda and Rabbi Shimon give their depreciation measures, and a baraita on how far a coin may erode.",
+          "en": "The baraita repeats the three thresholds and distinguishes a worn coin’s current metal value from its denomination, followed by retention rules for severely worn coins.",
           "end": "g185",
           "start": "g104"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Asks why a sela is measured by a shekel and a dinar by a quarter.",
+          "en": "Why use a shekel threshold for a sela but a quarter for a dinar?",
           "end": "g195",
           "start": "g186"
         },
         {
+          "arg": "a3",
           "cat": "defense",
-          "en": "The named denomination rova is a quarter-shekel, equivalent to half a dinar, not one fourth of a dinar.",
+          "en": "Abaye identifies rova as a named half-dinar coin; Rava confirms this by the form rova rather than revia.",
           "end": "g213",
           "start": "g196"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Asks why the disqualifying erosion of a dinar is stated relative to a shekel rather than as half a dinar.",
+          "en": "Why express the dinar limit with a term derived from a shekel?",
           "end": "g220",
           "start": "g214"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "The tanna teaches in passing that a dinar can originate from a shekel.",
+          "en": "It incidentally indicates that a worn shekel can be treated as a dinar in a suitable case.",
           "end": "g227",
           "start": "g221"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "Supports this with Rabbi Ami's rule on whether a dinar from a shekel or a sela may be used.",
+          "en": "Rabbi Ami differentiates a dinar originating from a shekel from one originating from a larger sela, whose appearance could mislead.",
           "end": "g243",
           "start": "g228"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "The baraita's rule: once a sela erodes by an issar less, it may not be spent.",
+          "en": "The baraita’s puzzling issar-less clause is quoted.",
           "end": "g248",
           "start": "g244"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "Asks what the tanna means by that statement.",
+          "en": "What is its intended threshold?",
           "end": "g250",
           "start": "g249"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Abaye reads it as exploitation-level erosion; Rava reads it as an issar per dinar, following Rabbi Meir.",
+          "en": "Abaye’s reading is challenged because any excess would suffice; Rava instead assigns the per-dinar issar threshold to Rabbi Meir.",
           "end": "g278",
           "start": "g251"
         },
         {
+          "arg": "a5",
           "cat": "proof",
-          "en": "Cites a Kelim mishna on a sela invalidated for use as a coin, and how far it may erode.",
+          "en": "Kelim distinguishes the ritual status of a designated coin-weight and the half-value retention threshold.",
           "end": "g301",
           "start": "g279"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "Asks the halakha if it eroded but is still worth more than a shekel.",
+          "en": "What of a worn coin still worth more than a shekel?",
           "end": "g306",
           "start": "g302"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "Rav Huna and Rabbi Ami give opposite rulings on cutting such a coin into pieces.",
+          "en": "Both reject retention after less-than-half loss; Rav Huna also rejects retention after more, while Rabbi Ami permits the sufficiently conspicuous case.",
           "end": "g325",
           "start": "g307"
         },
         {
+          "arg": "a6",
           "cat": "attack",
-          "en": "Raises an objection from a baraita.",
+          "en": "An objection from the baraita begins.",
           "end": "g326",
           "start": "g326"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "ffea614c",
-      "version": 2
+      "version": 4
     },
     "52b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Quotes the mishna ruling that an eroded coin may be sold at its current value.",
+          "en": "The baraita permits sale of the worn coin at its value rather than its denomination.",
           "end": "g4",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Asks whether the mishna's case means the coin eroded beyond the exploitation measure.",
+          "en": "Does greater refer to erosion already beyond the exploitation threshold?",
           "end": "g10",
           "start": "g5"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Explains that the word greater means the coin has not yet eroded to the exploitation measure.",
+          "en": "The answer instead reads it as value still above that threshold.",
           "end": "g19",
           "start": "g11"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "A baraita is cited as an objection, suggesting a coin may be kept down to half its value.",
+          "en": "The retention rule up to a shekel is brought as a second objection.",
           "end": "g29",
           "start": "g20"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Asks whether the baraita refers to coins that lost value gradually.",
+          "en": "Does that refer to gradual erosion?",
           "end": "g34",
           "start": "g30"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rejects that reading: the baraita concerns a coin that fell into fire and eroded all at once.",
+          "en": "The answer distinguishes an obvious sudden change in the coin’s appearance.",
           "end": "g40",
           "start": "g35"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The Master's baraita says a badly eroded coin may be perforated and hung on a child's neck.",
+          "en": "The baraita permits use of a conspicuously invalidated coin as an ornament.",
           "end": "g49",
           "start": "g41"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "A contrary baraita forbids perforating or hanging such a coin and lists permitted ways to destroy it.",
+          "en": "Another baraita prohibits such retention because an invalidated coin could be mistaken for a valid one.",
           "end": "g77",
           "start": "g50"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "Rabbi Elazar reconciles the baraitot: perforated in the middle versus perforated from the side.",
+          "en": "Rabbi Elazar distinguishes cases of unmistakable invalidation from cases in which confusion remains possible.",
           "end": "g94",
           "start": "g78"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Quotes the mishna on how long an eroded coin may be returned in cities versus villages.",
+          "en": "The mishna’s urban and village inspection periods are quoted.",
           "end": "g106",
           "start": "g95"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Asks why the sela is distinguished between cities and villages but a garment is not.",
+          "en": "Why are those periods geographically distinct for coins but not for garments?",
           "end": "g115",
           "start": "g107"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Abaye says the garment ruling also applies only to returns made in cities.",
+          "en": "Abaye reads the short garment period likewise as an urban rule.",
           "end": "g124",
           "start": "g116"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Rava explains that a garment's value is known to all but a sela's only to money changers.",
+          "en": "Rava distinguishes widely recognizable garment prices from the need for expert coin appraisal.",
           "end": "g157",
           "start": "g125"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Quotes the mishna that a coin recognized by its giver must be taken back even after twelve months.",
+          "en": "The mishna encourages acceptance of a recognized coin even after a long interval.",
           "end": "g166",
           "start": "g158"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Asks which of the two time limits applies in cities and which in villages.",
+          "en": "How does this fit either the urban or the village limit?",
           "end": "g181",
           "start": "g167"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Rav Hisda says the mishna teaches an attribute of piety, which allows acceptance after long delay.",
+          "en": "Rav Chisda treats acceptance after the deadline as an act of piety.",
           "end": "g188",
           "start": "g182"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "Objects that the mishna's last clause would then have no sense, since the pious person would not complain.",
+          "en": "Whose grievance could remain if the recipient actually accepts the coin voluntarily?",
           "end": "g218",
           "start": "g189"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Explains that the clause concerns a non-pious person who refuses to accept the returned coin.",
+          "en": "The grievance clause instead concerns the person refused late return by one not exercising that piety.",
           "end": "g230",
           "start": "g219"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Quotes the mishna permitting a slightly eroded coin for desacralizing second tithe.",
+          "en": "The mishna permits use of a slightly worn coin for second-tithe redemption.",
           "end": "g239",
           "start": "g231"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rav Pappa infers that one who rejects flawed coins is a miserly soul, if those coins still circulate.",
+          "en": "Rav Pappa criticizes excessive insistence on unblemished coins only when worn examples still circulate.",
           "end": "g255",
           "start": "g240"
         },
         {
+          "arg": "a5",
           "cat": "proof",
-          "en": "Brings Hizkiyya's ruling in support of Rav Pappa's inference about how flawed coins are valued.",
+          "en": "Chizkiyya distinguishes exchange valuation from the worn coin’s eligibility for redemption.",
           "end": "g268",
           "start": "g256"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "Asks what Hizkiyya is saying, or whether he is merely repeating the mishna.",
+          "en": "What is added beyond the mishna?",
           "end": "g270",
           "start": "g269"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Explains that Hizkiyya's point is that second tithe is desacralized with the coin as if unflawed.",
+          "en": "The answer initially describes redemption as with a sound coin despite valuation at its worn exchange price.",
           "end": "g281",
           "start": "g271"
         },
         {
+          "arg": "a6",
           "cat": "question",
-          "en": "Asks whether Hizkiyya holds that second tithe may be redeemed with contemptuously low-value coins.",
+          "en": "Would that entail disrespect through redemption below actual value?",
           "end": "g287",
           "start": "g282"
         },
         {
+          "arg": "a6",
           "cat": "attack",
-          "en": "Cites another Hizkiyya ruling showing second tithe is not redeemed by coins worth less than a peruta.",
+          "en": "Chizkiyya’s other rule about tiny amounts and previously used coins challenges that inference.",
           "end": "g309",
           "start": "g288"
         },
         {
+          "arg": "a6",
           "cat": "question",
-          "en": "Asks what the word beyafa means in this context.",
+          "en": "What does beyafa mean in this argument?",
           "end": "g311",
           "start": "g310"
         },
         {
+          "arg": "a6",
           "cat": "defense",
-          "en": "Treat the eroded coin as fit for redemption like a sound coin, but use its actual value. Do not combine worn condition with inflated valuation.",
+          "en": "It describes fitness rather than inflated value: valuation remains actual and the coin’s worn status alone does not disqualify it.",
           "end": "g318",
           "start": "g312"
         },
         {
+          "arg": "a7",
           "cat": "statement",
-          "en": "Restates Hizkiyya's own ruling: a fifth is added on the original coins, since one cannot make exact change.",
+          "en": "Chizkiyya’s separate rule concerns a sub-peruta amount with its fifth and unused value on prior coins.",
           "end": "g341",
           "start": "g319"
         },
         {
+          "arg": "a7",
           "cat": "attack",
-          "en": "A baraita on teruma and first fruits, which carry death and a fifth penalty, is raised as an objection.",
+          "en": "A mishna on teruma and first fruits begins the next objection.",
           "end": "g348",
           "start": "g342"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "54f35e55",
-      "version": 2
+      "version": 4
     },
     "53a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Mishna teaches teruma and first-fruit rules that do not extend to second tithe.",
+          "en": "Teruma and first fruits have distinctive ritual, ownership and mixture rules, contrasted with second tithe.",
           "end": "g20",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Gemara asks whether the mishna's contrast implies second tithe is negated by a majority.",
+          "en": "Does the contrast imply ordinary majority nullification for second tithe?",
           "end": "g30",
           "start": "g21"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "If Hizkiyya's view holds, an item with permitting factors should not be negated even in a thousandfold mixture.",
+          "en": "If Chizkiyya allows redemption, the possible-release principle would preclude nullification.",
           "end": "g48",
           "start": "g31"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Alternative reading: the contrast may mean second tithe is never negated, undermining the inference.",
+          "en": "Perhaps the negative contrast means there is no nullification at all.",
           "end": "g63",
           "start": "g49"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "The tanna teaches teruma's stringencies, not all its leniencies, so the inference stands.",
+          "en": "The proposed contrary reading is rejected on the assumption that the list selects stricter teruma rules.",
           "end": "g72",
           "start": "g64"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Objection: the mishna does state a teruma leniency, so the tanna does teach leniencies.",
+          "en": "The ownership clause is a leniency, challenging that assumption.",
           "end": "g81",
           "start": "g73"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "A baraita explicitly states that second tithe is negated in a simple majority.",
+          "en": "An explicit baraita establishes majority nullification and removes the uncertainty.",
           "end": "g87",
           "start": "g82"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The baraita mentions second tithe below a peruta and tithe that entered and left Jerusalem. The ensuing discussion tests whether those describe one case or two.",
+          "en": "It describes sub-peruta second tithe and entry into and exit from Jerusalem; the relationship is examined subsequently.",
           "end": "g99",
           "start": "g88"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Objects to Hizkiyya's ruling: he should have redeemed the tithe on the earlier coins instead.",
+          "en": "The proposed application of Chizkiyya’s rule is blocked because the case has no prior redemption coins.",
           "end": "g116",
           "start": "g100"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Reply: Torah-law and rabbinic-law second tithe cannot be joined together.",
+          "en": "A new half-peruta of Torah-level tithe cannot combine with the mixture’s rabbinic remnant.",
           "end": "g121",
           "start": "g117"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Asks why one cannot bring demai produce, since it might turn out to be certain second tithe.",
+          "en": "The alternative rabbinic demai share is rejected because of confusion with definite untithed produce.",
           "end": "g127",
           "start": "g122"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Suggests bringing two peruta of second tithe and desacralizing the mixture with a peruta and a half.",
+          "en": "The proposed hypothetical uses two perutot and a one-and-a-half-peruta redemption.",
           "end": "g138",
           "start": "g128"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Asks what the speaker actually means by the extra coin amount.",
+          "en": "Would one-and-a-half perutot of produce really transfer sanctity onto two perutot?",
           "end": "g142",
           "start": "g139"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Gives examples of which coin amounts can or cannot take hold of the mixed sanctity.",
+          "en": "Only a whole peruta of the produce takes effect on its corresponding coin; the fractional portion remains.",
           "end": "g155",
           "start": "g143"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Reply: the Torah and rabbinic portions would not join, so an issar would be needed instead.",
+          "en": "The Torah/rabbinic distinction again prevents combination; a larger denomination is suggested instead.",
           "end": "g166",
           "start": "g156"
         },
         {
-          "cat": "attack",
-          "en": "Suggests he may bring more coins later, since further amounts might come along.",
+          "arg": "a2",
+          "cat": "answer",
+          "en": "The larger denomination is disallowed initially because of confusion with the ineffective separate perutot case.",
           "end": "g170",
           "start": "g167"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Asks why he did not return and redeem the tithe after it entered and exited Jerusalem.",
+          "en": "Why cannot the produce that left Jerusalem be returned for consumption?",
           "end": "g175",
           "start": "g171"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Suggests bringing the tithe in when it became impure, and then redeeming it.",
+          "en": "It is provisionally explained as having become impure; why not redeem it instead?",
           "end": "g178",
           "start": "g176"
         },
         {
           "cat": "statement",
-          "en": "Attributes to Rabbi Elazar the ruling that impure second tithe is redeemed.",
+          "en": "Rabbi Elazar’s derivation permits redemption of impure second tithe and continues on the next side.",
           "end": "g187",
           "start": "g179"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "c380ae7d",
-      "version": 2
+      "version": 4
     },
     "53b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Cites verses showing that se'et means eating, supporting the baraita's ruling about desacralizing pure produce.",
+          "en": "Rabbi Elazar derives permission to redeem impure second tithe even in Jerusalem through the eating sense of se’et.",
           "end": "g21",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rather, the baraita concerns food bought with second-tithe money, which cannot be desacralized.",
+          "en": "The proposed case is instead food acquired using second-tithe money.",
           "end": "g30",
           "start": "g22"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Asks why such food should not be redeemed, citing a mishna that impure food must be redeemed.",
+          "en": "Why not redeem that food when it becomes impure, as a mishna permits?",
           "end": "g38",
           "start": "g31"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Answers that the baraita follows Rabbi Yehuda, who holds such impure food must be buried.",
+          "en": "Rabbi Yehuda’s opposing view requires burial rather than redemption.",
           "end": "g42",
           "start": "g39"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Asks why the baraita specifies exiting Jerusalem; perhaps it means the walls fell.",
+          "en": "Why then specify exit from Jerusalem? Another explanation involves pure produce and fallen city walls.",
           "end": "g59",
           "start": "g43"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Challenges the baraita with Rava's rule on partitions gathering produce, and whether decrees apply to missing walls.",
+          "en": "Rava’s distinction between Torah-level eating boundaries and rabbinic gathering is challenged; the reply makes the gathering decree apply even after walls fall.",
           "end": "g88",
           "start": "g60"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Rav Sheshet teaches one halakha: second tithe under a peruta that entered and exited Jerusalem.",
+          "en": "Rav Huna bar Yehuda reports Rav Sheshet’s alternative one-case reading, sub-peruta produce that entered and exited.",
           "end": "g106",
           "start": "g89"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Asks why it cannot be redeemed or returned to eat, since the partitions would gather it.",
+          "en": "Why not return it for consumption? The walls have fallen.",
           "end": "g112",
           "start": "g107"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Asks why the tithe is not redeemed, applying Rava's rule that partitions gather produce by rabbinic law.",
+          "en": "Why not redeem it after the walls fall? The same answer applies: the rabbinic gathering decree does not distinguish those circumstances.",
           "end": "g136",
           "start": "g113"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "If so, why specify produce below one peruta, since the same would hold for more?",
+          "en": "Why mention a sub-peruta value if the decree would also apply above it?",
           "end": "g150",
           "start": "g137"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Answers that the tanna uses a style of stating what need not be said, to teach partitions gather even below a peruta.",
+          "en": "The less-obvious case establishes that even this small amount is gathered by the partitions.",
           "end": "g169",
           "start": "g151"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "Baraita cites Leviticus on redeeming part of one's tithe, excluding second tithe worth less than a peruta.",
+          "en": "Leviticus’ partial-expression derivation excludes second tithe below a peruta.",
           "end": "g189",
           "start": "g170"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rav Ami and Rabbi Yochanan measure the minimum in the tithe’s principal. Rav Asi and Reish Lakish measure it in the additional fifth.",
+          "en": "Rav Ami and Rabbi Yochanan refer to the principal’s value; Rav Asi and Reish Lakish refer to the fifth’s value.",
           "end": "g212",
           "start": "g190"
         },
         {
+          "arg": "a5",
           "cat": "attack",
-          "en": "Objection from a baraita: the owner can add a fifth and redeem it on the earlier coins.",
+          "en": "A baraita about prior coins and an additional fifth is invoked as an objection.",
           "end": "g227",
           "start": "g213"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "For those holding the fifth is not in it, the baraita works; for others the word sufficient is problematic.",
+          "en": "Its language of sufficiency suits the fifth-based minimum but remains difficult for the principal-based view.",
           "end": "g250",
           "start": "g228"
         },
         {
+          "arg": "a6",
           "cat": "question",
-          "en": "Asks whether the fifth is counted from inside the produce or from outside.",
+          "en": "Is the fifth measured from the principal alone or from the combined payment?",
           "end": "g257",
           "start": "g251"
         },
         {
+          "arg": "a6",
           "cat": "proof",
-          "en": "Ravina cites a baraita: owners may bid, and owners have priority since they add the fifth.",
+          "en": "Ravina adduces the priority of the owner’s bid owing to the addition of the fifth; the comparison continues.",
           "end": "g278",
           "start": "g258"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "af6b48ab",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
