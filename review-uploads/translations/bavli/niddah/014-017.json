@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "14a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7d813c5aaf48ddce4d058e02d46c4fd658dcc00883c9ed9290d25762523465ac",
+      "proposedDraftSha256": "737d247cd3c1f3678fb4cfcee41611fea530c49f78964aefdce58ba7e1f6911b",
+      "textHash": "f189cc3f",
+      "reconstructedSourceSha256": "65bc45697c5312d5f4a157bfa66b48829b218c0fc7afce57957403531de2e5e9",
+      "words": 308,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: occupational comparison, Shema posture, offering liabilities, stains and two versions, checked/unchecked cloth, Hiyya dilemma.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "רוכבי גמלים כולם רשעים",
+          "proposedNote": "The attributed occupational stereotype belongs to an ancient moral discussion, not an assessment of contemporary riders or a medical claim.",
+          "heSha256": "acec6dadc28b31680b4d671773feda56730303f5d1f5da4c745cd513e727dc50",
+          "enSha256": "ffb20d2f55095249d5b8243d0b620ca8fe768f19442e0d5de1bb9d1ec31684f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ואינה מטמאה את בועלה",
+          "proposedNote": "The comparison concerns seven-day status rather than absence of all possible ritual impurity.",
+          "heSha256": "0868e4a107953c60f2ce1fbef127a261b944c5543a945d6c7dc7e9bbf6b92b99",
+          "enSha256": "a64f192ca315053fc99d2806afbc478c9ac7e35682045e0002befac9ce8aedfe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "טיהר משום נדה וטימא משום כתם",
+          "proposedNote": "The passage asks whether the reported later leniency is partial or complete; the two alternatives remain distinct.",
+          "heSha256": "1502e60bd7dc8849e31e85336dbb6eb53b9d1e7f438e9a0301848e9057dbb986",
+          "enSha256": "f6b351547b6e1028335b991c351ca567c54126651197fd499a6abcecc3d46dc6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "14b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "552019a32093362e65fb4bd237e406517ad1318844d818235a8281e7e562e0e0",
+      "proposedDraftSha256": "440f723669fb24eeb9b968b8ea1dcbc9ace16afe671361016172c0e150b1b04d",
+      "textHash": "9a71e7e2",
+      "reconstructedSourceSha256": "6a03ee15b2e272a1349093d82148c0542a51501db63b9d76fe4811b5d22e91ca",
+      "words": 398,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: stain criterion, Rabbi Hiyya inference, authority anecdote, comparison with Rabbi Meir, offering uncertainty, competing interval definitions and challenge.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "מאי רבי ומאי רבי יוסי",
+          "proposedNote": "Rabbi Yishmael’s father is Rabbi Yosei, distinct from the later Rabbi Yosei son of Rabbi Hanina.",
+          "heSha256": "97abd913a2131343cd6405b96cce12a5302b1566ed94d34835c5a7cda06101d1",
+          "enSha256": "6289a343ffa8c4618146ec6f23a7cd4cd2c118b662dc34256ece89ae7ab2d987",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אם עומדת טמאה אם יושבת טהורה",
+          "proposedNote": "The ritual distinction does not establish a medical diagnosis of the source of blood.",
+          "heSha256": "6d32f62fdef4577f18bb5e0a7f7a3b85a6e07cc120523c509a72b1afcc251657",
+          "enSha256": "d1dca472b3b67331b0ca8eab5c335df175d03b1cedeb269264f9e7a119d80773",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 23,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "רבי אלעזר ברבי צדוק",
+          "proposedNote": "Retain Elazar in this transmitted name rather than normalizing to Eliezer earlier on this side.",
+          "heSha256": "90b447049fb565839ed88d5538bcc7e9ef66d9efb7f027185efa06f518d01647",
+          "enSha256": "810db8de75070ea8adb8bc32219f9172a826f78da0dd816b14333b0010f0cf03",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b1a1022eb2805ddcd843e47f80d2e46fe1e4e06bcdbb08f13ae75b9ac0416831",
+      "proposedDraftSha256": "f275c0f16163d3c1af80dcb8fb28b20774966fc0c943f2ab317b504ba1a81585",
+      "textHash": "ba09accd",
+      "reconstructedSourceSha256": "fe43c0c9fe2d37c97cea95f41073d6298f79dbf5287b3b01066f2208e09e0e0f",
+      "words": 346,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: Usha and Yavne, three intervals, unresolved Rav Ashi objection, priest and Shammai, stain and actual evidence, travelers, disputed projected-time status.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "אמרו לו לא שמענו",
+          "before": "Rabbi Eliezer, son of Rabbi Tzadok",
+          "after": "Rabbi Elazar, son of Rabbi Tzadok (as named in the preceding Hebrew)",
+          "heSha256": "db2dafe6698b502253658fd0848ffa474b121403b9c8eb347c34748d12a9ab1b",
+          "enSha256": "843b518ad15e795e20f0f71e581e3b0c0f955dfcca846542c086a0df17b1eef6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קשיא",
+          "proposedNote": "The objection to Rav Ashi remains an explicit difficulty, not an established refutation in every possible case.",
+          "heSha256": "0a6632fa620642f8266cfcb7153cfc725a8e1b483c5b8d13412963f25a9d0a54",
+          "enSha256": "e1e4c50e23da82477bf0256837ba082944deff1ce1c1f2156f28bce7b7be978f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בחזקת טהרה לבעליהן",
+          "proposedNote": "The historical legal presumption concerns ritual status, not consent or an obligation to engage in intimacy.",
+          "heSha256": "130c41f60272b15c3e48f812d03b318dd11a375b89776c23b0473173aa0f23e0",
+          "enSha256": "d4751a811f2e83545a684460f56a727b164819edb9d83302bb40b22e1b4f3082",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dc6532e04fe4b2428333ef0ebcf8cb93aef204d71389896d5804a4f1c49728a8",
+      "proposedDraftSha256": "878330db91e4c57126ee875c72f46bb38fb8b541fe8ae3bd7c590ed57ceb76b0",
+      "textHash": "f2934b46",
+      "reconstructedSourceSha256": "b5ef317823d449343908798f3ed69ae3b90a32f2bd716a44a918b0e76d9d9220",
+      "words": 247,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: alternative Rav Huna, double uncertainty, certainty principle, storehouse, two rebuttals, priest narrative, incomplete revision.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ילדה דבזיזא למטבל",
+          "proposedNote": "The text considers a historical ritual presumption, not an authorization for intimate conduct involving minors or without consent.",
+          "heSha256": "7f7bd0cb388718305d2ad565e0d512fd60878476096de2b067a53d73be90bf11",
+          "enSha256": "29c33369c6185bde78f59856e83a07e522566cdf23f76197d339bf0e2e92bd26",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין ספק מוציא מידי ודאי",
+          "proposedNote": "The statement compares one certainty to one uncertainty; subsequent examples test whether the facts are truly of that type.",
+          "heSha256": "7ceea6401b48761738e527c49713777f873cb58f64084b956687868799012102",
+          "enSha256": "2c41b5f68f5e8cd25e992c4c2c3bdfc043ce3fab396aa3ef745725e0240b487d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שפחתו של מסיק",
+          "proposedNote": "The narrative reflects historical servitude and pregnancy-loss circumstances; it is not medical advice or endorsement of coercion.",
+          "heSha256": "60fc270206e07ff851b1771fe6592ffc2c1804f68fbaccb34c30841fbc9f8bfb",
+          "enSha256": "03255ba3d0a53ada0d65b64aa476afab2d799d7464f744b64a948eabd81777d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0949c81179f60bc977c0abeb6480f67c568c57d4fa6b5b7238291efc0ac8ef5b",
+      "proposedDraftSha256": "63b34104072d3f3e92b9a9c62ed1a4fd52ec6b0c2d24674c57ab900759ea0a0a",
+      "textHash": "000fa035",
+      "reconstructedSourceSha256": "a77dadd227ea5ea7050ed7d1efba137ed7c7cdcafaa729039dfe28a436cfc523",
+      "words": 311,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: two resolutions of priest narrative, Rav Nahman’s opposite reports, Rav and Shmuel, Zeira versus Nahman, related tannaitic disputes, Ravina distinct theory, Mishnah.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ודאי גררוהו",
+          "proposedNote": "This claim belongs to the alternate legal characterization of certainty, not a factual zoological guarantee.",
+          "heSha256": "6b28ab811b557d6eb29d1556098840d47fd7caf0675751eba9b7b4129c45e9f0",
+          "enSha256": "05ad9d10b756a3ed0fc73cf889bc887c4fb5729d308896ff563f43b2523a2636",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "בוסתות קמיפלגי",
+          "before": "pro-jected time",
+          "after": "projected time",
+          "heSha256": "3e8fffa5ac4822483bd448b76993f7cdbe74958ba783a0a6bef78fc90eb9a50b",
+          "enSha256": "bb3bd0c6249b96742ae6c80bdf4036ce24c149980b817b302fe7175f08c110dd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "במקור מקומו טמא",
+          "proposedNote": "The two views concern historical ritual classifications of the source and blood, not medical anatomy or guidance about abnormal bleeding.",
+          "heSha256": "631851cb67b0bb2035e5fb57e2a4f97fa55d6027f946eaa1165da257f984e5c4",
+          "enSha256": "db9b4419977d773d9e24bad5854426da508b45307b1dc06eda8eb5e31933fa43",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "85cd7d68ff7f269563ac039371c8d12c6409a8b733d51cec5a5490e10784c494",
+      "proposedDraftSha256": "d6c1a1d6729e5668e61bbe976d9acf839f5ccc4bc542a9efb91dcb02424b160f",
+      "textHash": "b65296ff",
+      "reconstructedSourceSha256": "2b1f5cfa63384a8f3b8bbcfb8d249e5d45e1fa18910472e9e468e9570a96a0ad",
+      "words": 385,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: Beit Shammai/Hillel, evidentiary disagreements, Rava and pious practice, lost proof, Job and free choice, Ben Sira variants, privacy list.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לטהרות",
+          "proposedNote": "The baraita limits the stricter examination rule to the historical practice of handling ritually pure objects.",
+          "heSha256": "f88652d523d0ba0afd815e4d4031159567af24481a13ef203e140e42ae8ae1a4",
+          "enSha256": "339b8d776a02509c8613acff478ba27966be46d247c29f2480344ec7046235b8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לילה ניתן להריון",
+          "proposedNote": "The interpretation concerns attributed religious reasoning, not a biological claim about when conception can occur.",
+          "heSha256": "a57a49a685095e174f66cf0c2b56d8b9f20c197f2bd2e6234e0abf2a99da6a71",
+          "enSha256": "1f86c2001069e28e5d5ec9383a64d75a75eda1004698a8a30772ed5da15f8af1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "שר הנרגל",
+          "proposedNote": "Retain the three transmitted readings of the minister’s description rather than assuming a single original term.",
+          "heSha256": "dfa2774fe2ed068db4c78c99bde7b3ba396209eab854fd3fab471a0383456eee",
+          "enSha256": "718ba9c3b59e0099b31c4498e456bd137c58f3b61ba76efd5bbee1789a2962ec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "01e33de9ca5eb22cf96adf8d59d7a8fc209dd5d162e1eb669a1df65e00d53e5e",
+      "proposedDraftSha256": "62fddbf1e832f79c42c4769aec547210b261211d84bebe06fe1f8c3ab5552a2d",
+      "textHash": "4cee0311",
+      "reconstructedSourceSha256": "ab1dc08916b75c2d170f05a94ca556a1562e5ac7b266b25a1f38ca6d9102bf87",
+      "words": 533,
+      "rangeCount": 38,
+      "oldRangeCount": 45,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: privacy, condemned justification, historic danger beliefs, disputed day/lamplight practice, Munbaz, examination materials, snow and oven.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עם הדומה לחמור",
+          "proposedNote": "This dehumanizing analogy is attributed to a household defending its conduct; the passage is not an endorsement of slavery, prejudice, or exposing others to intimate activity.",
+          "heSha256": "c183b3d0e2ad42d242d84d636af6377c1bcacc02bcf1a86e6251a299c476c4bb",
+          "enSha256": "e2da758990989472eb021d415328fd261e83c31bd78702b39378726a1baab51b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "רוח רעה שורה עליהן",
+          "proposedNote": "The passage records a historical spiritual belief about food, not modern food-storage or safety guidance.",
+          "heSha256": "15d0f45d6b752f4928812f34a444f5666af16296cd9c1af9c44824319bb7eec7",
+          "enSha256": "950b545f1998a1525210266021581061484e1a2372ce9d3eefc8e1904ea49df7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "המקיז דם",
+          "proposedNote": "The claims about bloodletting and offspring are historical beliefs, not evidence or instructions for any health practice.",
+          "heSha256": "10d9f2332909ca764b3f9b7a083546af8a1e3ff793ab0c4fc398d2e7f3ce663c",
+          "enSha256": "978d3da2052c23710f04d7a0a54dcc49d97a1e64360f051a3c407b1eb3316864",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "20ea60a13c59d342565dd7c0e254fd1e5e9c87b6dcec55e0903f789d972ec5a3",
+      "proposedDraftSha256": "5109efb7833110ed19e2fb8b727844d9aec7624328765df10c1ba8141ab3bf93",
+      "textHash": "6bdcc461",
+      "reconstructedSourceSha256": "fa2fbc3ce2e119d792dd6c07951c4bd2759643e3ce92256a83fa313e0fa8b371",
+      "words": 199,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: oven principle, house parable, students’ report and correction, Abaye’s consistency objection, Rabbi Hiyya versus Ketina.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "משל משלו חכמים",
+          "proposedNote": "The inner chamber, corridor and upper story are ancient legal imagery; the comparative edition’s anatomical identifications are interpretive, not modern medical guidance.",
+          "heSha256": "b3c23bb8bdaf25ea9c5f59602761514f4797b65ce60df9afd88dab20adeb74e4",
+          "enSha256": "203aba4423409215288868866c0885c9d6563f215941a533e1b0cc25682472cc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "certainty",
+          "heAnchor": "ספקו טמא",
+          "before": "its state of uncertainty renders it definitely impure",
+          "after": "it is classified as impure because of doubt",
+          "heSha256": "1cf97feffc35663349b5ba4fb30caf260d4046d0aa587fe5247866c43f8bcc81",
+          "enSha256": "1f2152ab0495ecc0901398af787ce9ac255f2cad46c58429ac6a6952053466ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "חייבין עליו על ביאת מקדש",
+          "before": "if she engages in intercourse, both she and her partner would be liable as a result of this blood to receive karet for entering the Temple intentionally",
+          "after": "the definite status entails liability for entering the Temple intentionally",
+          "heSha256": "d9ae340798f0a24170014b6e60e9512b036154236682097fb26dad3a6a9fea0c",
+          "enSha256": "40143aad0ffa252a4edcac7184882b17c7016404741742bc4af94ffcbb399adb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
