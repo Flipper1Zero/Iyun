@@ -1,0 +1,423 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "30a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0cdf934f4c825c4024015e1922f8924228f58a983c841ba48906b8fb497066e7",
+      "proposedDraftSha256": "d8df40d85fa54b87c51dab190abb3d58837c5c0b896c5fd16e9e79945098cd2e",
+      "textHash": "6cc6f66a",
+      "reconstructedSourceSha256": "c0a29ebeb5a646d57abe2fbc1a35f9bfcbe59049824597aae875f11c80f78f3a",
+      "words": 300,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 aligned units and 24 ranges reviewed; penalty scope, second-tithe comparisons and alternative attributions preserved.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "conjunctive source wording",
+          "status": "note-not-correction",
+          "proposedNote": "The pinned phrase says suspicion concerning this and that (זה ועל זה); the witness interprets it as either. Preserve the source wording and mark the interpretive scope for specialist confirmation.",
+          "heSha256": "6d1f7b7db952130fc18f9af4825eb105b682d6e585eb825617fc3e7a5076dae1",
+          "enSha256": "775b0385b5f930cdda582d26bc5b4f3b3d8e25290a2b0f015be662232adba4f8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "conjunctive source wording",
+          "status": "note-not-correction",
+          "proposedNote": "The same conjunctive phrase appears in the discussion; avoid silently resolving its scope as either one or both.",
+          "heSha256": "e5a9aacdb681ff93d8437ff980a4800c2bdad65ddc226cb28752a1df4026f271",
+          "enSha256": "0e84d4d27a2d2d257a2ecc798e51ffe8f9bcb0a56f7e8a8423eacbfb5ae33a01",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "case attribution",
+          "status": "draft-correction",
+          "proposedNote": "Rabbi Yannai's prior acceptance and relapse explanation addresses the baraita's broader suspicion, not the Mishnah's narrower case.",
+          "heSha256": "725a5e826605068db3f965e6de09b6c94e58b5cc9d854a4ca5360486568f8aa9",
+          "enSha256": "37554178a011846c15358869e6f9178f62d60ec53650ef66a4b579a20521e37e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "30b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a0995b5f8006a314967a93f39d801080b32f8d18251e23b59ea1e1a820418dfe",
+      "proposedDraftSha256": "4d6e7af1668ec83c956717fc516cece54325dea19c7e10f7483e32b07b03bcd6",
+      "textHash": "58cdc6c2",
+      "reconstructedSourceSha256": "cacdc4ac5837f88aeeb9104f3a418c334c618645e4a722282f56bdf329f29a61",
+      "words": 554,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 aligned units and 30 ranges reviewed; admission rules, explicit textual correction, fellowship narratives, and ancient household/servitude categories treated as contextual legal material.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "historical status precision",
+          "status": "note-not-correction",
+          "proposedNote": "The legal point is that the convert's betrothal remains effective despite the baraita's trust classification; do not transform this into a broad present-day characterization of converts.",
+          "heSha256": "0d2ad450855cccfcfc07e080003198418b91649e128f03c629ba266ec05cb296",
+          "enSha256": "c8f4452b69c7f4c04e1741776f0bdb250f02bc296a124c880e93605205bb4785",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "initial text versus correction",
+          "status": "note-not-correction",
+          "proposedNote": "The twelve-month ruling for Beit Hillel is the initial transmission; the next unit expressly corrects it to thirty days.",
+          "heSha256": "a3db32c6c93df24febfdb4c5692835e78f86e04d4f05c0e9710e76dd215f7805",
+          "enSha256": "45c34791fd7b0eac10dd19f1cd6fa1135666b4010270d0f8e99011e7bc783202",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "anecdote wording",
+          "status": "draft-correction",
+          "proposedNote": "The source names the second husband as an am ha'aretz and refers to tax-collector ties or seals; the first action is associated with attaching tefillin, without saying she manufactured or sewed them.",
+          "heSha256": "7d644098e88ecba9ecd65bd3f7f534abf632d19c163e101688b1bdee96a92a6d",
+          "enSha256": "a6e14b0dc7217e7f148523b9dbe27a5da9408503713e752e0a5b503da34476b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "31a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "941babe33381f3bfeddcec7bdb6ed5004a9190750dbe036f59300f77fe687265",
+      "proposedDraftSha256": "5b84f7d5e2b34e07f9ee2cc3ef12678f3ee0afb0ac74a0d9d8b0c404560ad422",
+      "textHash": "7ef8f6aa",
+      "reconstructedSourceSha256": "dbb77e811e2bad55b11531769fc15750d2bf0f8280d92e331586307a797047fa",
+      "words": 264,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 aligned units and 15 ranges reviewed and raw gap verified; two retraction cases, tax collector narrative, single expert and market Mishnah.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "source citation disagreement",
+          "status": "note-not-correction",
+          "proposedNote": "The exact pinned citation is Jeremiah 3:14, while the witness invokes the similar phrase in Jeremiah 3:22. Preserve the pinned citation and document the parallel rather than silently changing it.",
+          "heSha256": "0dd0ee5f40c101a4454508df05f3d1091b8dbd7124fb11a82c67b9aa0cae0696",
+          "enSha256": "2cadcd3af09a617b8816d88fb9fc94a0b460eb147899d97d1ff2ab5b54d19342",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "historical argument context",
+          "status": "note-not-correction",
+          "proposedNote": "The hypothetical concerning herd status is a textual argument about incentives, not practical guidance for harming animals.",
+          "heSha256": "7a6c8381b64a9451ab08331c51407d9b047e2c7a64321a1c7ff6d86d3020e108",
+          "enSha256": "390e9658ad69da845bce822e1c34251a357b90ad1766ccbc814b99316d39862e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "treasury benefit timing",
+          "status": "draft-correction",
+          "proposedNote": "The next side clarifies that the treasury's benefit comes through a higher initial redemption valuation, not the later owner's actual resale proceeds.",
+          "heSha256": "c8ca6914013292fbb392d62c94461dd3e20768585578b1a10bc6712b93cde7d4",
+          "enSha256": "f212eff0454ac01f9abf6f38d800bd38f8456542d2d60f0601d3eedf5d7b8468",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": [
+        {
+          "rawIndex": 12,
+          "category": "blank-comparative-English-chapter-closer",
+          "status": "separate-unpaired-source-note",
+          "proposedIndependentCorrection": "We shall return to you, Until when are Israelites obligated.",
+          "evidence": "Raw daf array index 60 contains 16 merged Hebrew and 16 English entries; raw segment 12 holds Hebrew הדרן עלך עד כמה ישראל חייבין and English is empty. 15 filtered aligned entries; pinned g231–g236 consists of colophon.",
+          "hebrewRawSha256": "cecb0f1268c04d62d54bdebe6c28858d915a2a84751c544bece504fceb11d32a",
+          "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "pairStatus": "unpaired"
+        }
+      ]
+    },
+    "31b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ac8ab9640f4b8287695b2cc12ba5c02e4caaf057fa9889434948a59b659d7d0b",
+      "proposedDraftSha256": "fe460760f5151282742720d8803d9621d7d83abcbe33adf96d8286a4acc8b7c7",
+      "textHash": "9591911d",
+      "reconstructedSourceSha256": "2737eb2f4d0ab4f3fce48042cb4c17611a8ff508b9c9f0aa6cc905bd8081b3bd",
+      "words": 407,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 20 pairs and 29 ranges checked; treasury valuation, orphan exception, attribution narrative and alternative readings of the two clauses.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "sequence of events",
+          "status": "draft-correction",
+          "proposedNote": "Rav Sheshet encountered the problem at night and resolved it by morning, not repeated the same difficulty at dawn.",
+          "heSha256": "dd48f0de22c10d9fc3632ff5dbb4f41c54352d4232e5d337b4f03ca566e23758",
+          "enSha256": "2302e96959301468d26d200f27449e22bf14c99c13aba3daff5d10d4e33bce29",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "wording",
+          "status": "draft-correction",
+          "proposedNote": "Replace the witness's odd 'negligent parts' with subsidiary or less valuable parts.",
+          "heSha256": "5825a180f840eb32793c95b9e882a463ce5388da9e0dffbb174bd9e3e91b583b",
+          "enSha256": "eefd5aa50107c973365ddf9f28da2bb1d07507749e86377308a62a1f68a8befb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "citation type",
+          "status": "note-not-correction",
+          "proposedNote": "The pinned phrase detanya introduces the precedent, while the witness identifies a Mishnah in Sukkah. Preserve both as a reported discrepancy without altering the source.",
+          "heSha256": "0f865cc1f7512957c3648935b7b270652dd4d77d2534812dc516432a081f0010",
+          "enSha256": "3522967c6213410a28d96124c7ff76166b98a28e527bcc68c1d57a133eadf49f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "two occurrences",
+          "status": "draft-correction",
+          "proposedNote": "Rava's question concerns the repeated words 'animal tithe' in the baraita, not a claim that a single animal is sold twice.",
+          "heSha256": "767644ab0ee3b9915b5908427b73cb53808834514c60b4f16530e3f69a461d76",
+          "enSha256": "57ac47cab74997085d4343b384d02b0dc5168ea313466d5eb9baa37b4042ae6f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "32a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "941ece0f683c995e1a853a8fcc9f84005324d52a65cb4d93b33952d9e650df89",
+      "proposedDraftSha256": "a17c8f03f5d9cdca79300e852ffd4d9c969708e84c22b2bc99de03c94c52686e",
+      "textHash": "74d854a0",
+      "reconstructedSourceSha256": "6a779d28deef06de6f2d8d7c08eeb566f9aee1c074b85acc1ad22adacb436811",
+      "words": 428,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 25 aligned units and 22 ranges reviewed: subordinate-value rule, bone customs, sequence of failed textual analogies, and Rava's alternative.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "technical sanctity nuance",
+          "status": "draft-correction",
+          "proposedNote": "The ninth and eleventh animals can obtain particular sanctity by erroneous designation under the tithe laws; the phrase should not equate every such status without qualification to the tenth animal.",
+          "heSha256": "13da5d13d572eea61deb12a0a26c1476b8a557607f940e76d2c77faaa6628b05",
+          "enSha256": "188d45d4ac719322a1aa32d8ec1a367fabddad7796cb488afb77a095a1466dd4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "derivational sequence",
+          "status": "note-not-correction",
+          "proposedNote": "The extra passing expression answers the objection only after the previous two suggested derivations are rejected; preserve these as successive attempts.",
+          "heSha256": "c6a46f0cb32c94159993ede3fad135e7cadbce198d34dd61d401da5c3684231e",
+          "enSha256": "c35167077bcba5fff3354aab1e888612fc12114bc7f1fe9f12ff2b6c6b01a01f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "category": "reversed exclusion wording",
+          "status": "draft-correction",
+          "proposedNote": "The exclusionary 'it' removes the firstborn from the sale prohibition, rather than limiting the prohibition to the firstborn; animal tithe is included through the matching redemption wording.",
+          "heSha256": "22ce8a649ba3f0438491dbc9236983beb4a97e190a4091798a145be3fa1d4100",
+          "enSha256": "c77e71c75ef82e56cb265ccdc1b0ef67c922301f07400b73e7a648beb9310440",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "32b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "98ce11540fe998f4e21a828d4a3a0152c409bc1f780d27806d1947bc8806dc1b",
+      "proposedDraftSha256": "629fa63f85ee6e2db13ed71a53dc6bc6bbe764d31195d71051b276dbda068d2e",
+      "textHash": "7f315285",
+      "reconstructedSourceSha256": "2b5a8e0149785386607b0ae4dba7b7e7dc67e56bbb0fcf6f91caf1e109779dc1",
+      "words": 236,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 11 pairs and 13 ranges checked, preserving independent derivation, objections and historical firstborn consumption dispute.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "qualification",
+          "status": "note-not-correction",
+          "proposedNote": "Permission after slaughter is the Torah-level conclusion in this argument, distinguished from the separate rabbinic sale restriction discussed earlier.",
+          "heSha256": "9d9a6ef61065b621f5bc0d82f8b0d027767a3ff3672c9ba94be296907a645c7b",
+          "enSha256": "89550521d99903411c0416e841e7c78e095e08c6c46ccac965627601a32e8297",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "dual derivation",
+          "status": "draft-correction",
+          "proposedNote": "The completed reasoning includes both prohibitions: sale and redemption, despite the provisional reading of redemption wording as referring to sale.",
+          "heSha256": "fa471a09584750939840c8d7bd58a0b5f64edb51b3f1d085733a57881fb62eab",
+          "enSha256": "2febca41d84550cad0ec6fe4b9732c8fb3678e9bfde80749b16988e5ccf33426",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "33a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3a3941fd49dbffc9e3c836a85954c9a756a51f119446c44485c64e10b38ace00",
+      "proposedDraftSha256": "3d3b0b0f9f78a4e0c029f09d32557f59c413dfae9073876aa5384f73aa5800de",
+      "textHash": "3ed39c90",
+      "reconstructedSourceSha256": "822b7e11a69247421f26e923f8c8173570508847d4b5c4cbbd2e19e19009ffba",
+      "words": 318,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 aligned pairs and 22 ranges reviewed, historical ritual categories and cited distinctions preserved without instructions for animal treatment.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "citation mismatch",
+          "status": "draft-correction",
+          "proposedNote": "The pinned citation is Deuteronomy 15:22, specifically relating to the blemished firstborn; the witness initially cites 12:22 and then gives the relevant parallel.",
+          "heSha256": "40363771bb6bdb6b0b3554ae4f5f94cceff38ad2aed9cc3b34dae6b68f21b62c",
+          "enSha256": "efc77c6798cdc32d55444a0bd92d8cc15a1dec05cef5b8487a6fe55a5020efaa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "counting derivations",
+          "status": "draft-correction",
+          "proposedNote": "The Hebrew enumerates one passage each for Rabbi Yitzhak, Rabbi Oshaya, and Rabbi Elazar HaKappar, not one shared by the first two.",
+          "heSha256": "79c203d31bb50a9957cabf178cefb082a3625543a04ca485632b190864e7c18f",
+          "enSha256": "11257e4811f1b5cc6c87f73b26236be61bed9462a6b2404e92ae102f03bc0c71",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical ritual terminology",
+          "status": "draft-correction",
+          "proposedNote": "Use the technical biblical category metzora or ritual tzara'at status, not an identification with modern leprosy.",
+          "heSha256": "7bacad94b8c2a9519a8561f49b8276821402260638626a13a9fc20eb9c321777",
+          "enSha256": "fb47981418e510846ae985940b615b36be9996505249c6abb75da44455e7faf5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "citation label",
+          "status": "note-not-correction",
+          "proposedNote": "The pinned source introduces the two-sin-offering teaching with detnan, whereas the witness calls it a baraita; preserve the citation wording.",
+          "heSha256": "aa7cac2a189146e1c66f7748ae7857cb3ac97226275e6a0e128dbc3314db9301",
+          "enSha256": "32360c7407444e8a0111433488f79af9b7f964a47e9298dd0457d99310a5565d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "33b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "12bc7672971f82987d7a81706c19197f2505ce020fbfa8dd3f937e6bacb99aaf",
+      "proposedDraftSha256": "567b79bcfbc9ce21833e8e2b0344cca0e2321a9f4aabd5e0941d09381b97e0a3",
+      "textHash": "d0a4ee4e",
+      "reconstructedSourceSha256": "4fdf8903fdb3f3d124142651946622bb06c720c4c0acf53437f7741026163649",
+      "words": 470,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 aligned units and 21 ranges reviewed; competing historical ritual positions, alternative comparisons rejected, successive verses and incomplete continuation retained.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "case precision",
+          "status": "draft-correction",
+          "proposedNote": "The objection concerns disqualified consecrated animals generally and the temple treasury's benefit, not specifically a firstborn hide.",
+          "heSha256": "6735f82e500cb9444e565f79156d5f0be227fcda20fbf4914934fe41d825c9f4",
+          "enSha256": "150979e17d9a08eea9e0aa0b3a26421f8c3ded1bec2b023ed00b93b7df9053b7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "historical treatment",
+          "status": "note-not-correction",
+          "proposedNote": "The ancient animal-treatment dispute should be conveyed as a sacrificial-law discussion, not modern medical or veterinary guidance.",
+          "heSha256": "c1edb3d8928a51a1d4afaac64a36541ad6b7155a252b6877fe1fd559f309344e",
+          "enSha256": "5808f36590bf83b182728e22e2499ff0cdb699838103099fc538f66af23fba0c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "counterhypothesis",
+          "status": "draft-correction",
+          "proposedNote": "The possible alignment with Rabbi Yehoshua is a counterexample to the proposed equivalence, not a settled account of Rabbi Meir's position.",
+          "heSha256": "ec58aacd440385cf82f6ce7fef1f32e87e64b7ec0846db2655a05240f6d480a5",
+          "enSha256": "65bd076a71215f11ce9ea130f9edac06002200fe276dd2d4105bfe733d74ea6b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "historical ritual/legal scope",
+          "status": "note-not-correction",
+          "proposedNote": "The textual analogy is liability for an additional prohibited act even after a prior act; retain the historical legal proposition without operational details.",
+          "heSha256": "107a1a7a83b3991a0496bf7e7541a9988905de6e2e2dd7dfb3663f961cd1ce74",
+          "enSha256": "cd2bf86b29ed640899e916be7aa27a9f027d043ac256d1d316d1316c4075a3dd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
