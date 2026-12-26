@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Pesachim",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/b/pesachim-3e3d6e.json",
+  "witnessSha256": "432101ee6d5d739eea76970dff7c5638c5f3b262db21896b10e863d1d75e2e20",
+  "readerURL": "https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json",
+  "readerSha256": "866121ad52266c3926a206a6c9710e9a4703b88267adc5076471c34dbed5c86e",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi (and Rashbam where Rashi ends), Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "humanSignoff": false,
+  "reviewed": [
+    {
+      "daf": "90a",
+      "segments": 22,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "90b",
+      "segments": 27,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "91a",
+      "segments": 16,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "91b",
+      "segments": 17,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "92a",
+      "segments": 17,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "92b",
+      "segments": 10,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "93a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "93b",
+      "segments": 17,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "ref": "90a:4",
+      "kind": "reversed implication",
+      "proposedIndependentCorrectionOrNote": "Witness says no reservation in the consecrated animal, yet concludes retained monetary rights. Abaye's hypothetical is the reverse: no rights in the animal; rights only in money. See Rashi ורבי היא and דלא משייר איניש. Independent proposal separately.",
+      "referencedSegments": [
+        {
+          "daf": "90a",
+          "segment": 4,
+          "hebrewSha256": "48101a8e777fc6a463f87d6d0a29a1a7a7aee3bc39dae44576010d5d365aede9",
+          "englishSha256": "efbb29fdf1e9a0c9ba79151ad54af1c1cbc8354b45d3e1623300df3e7da4d83b"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "90a:10",
+      "kind": "reversed polarity",
+      "proposedIndependentCorrectionOrNote": "Witness says consecrated animals are disqualified because Torah writes נדר, but the cited baraita expressly excludes already vowed animals from the payment disqualification. Without the verse the hypothetical ban would apply. Independent proposal separately.",
+      "referencedSegments": [
+        {
+          "daf": "90a",
+          "segment": 10,
+          "hebrewSha256": "0e0a6081e74c90bdb1b72eeedf455d52cab3d06e638d4dd51e4be0071a112e69",
+          "englishSha256": "f414874ded2abd4c647ccb8346a141480b381cad630894dfef44c66097f9d9c5"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "90a:16",
+      "kind": "wrong source citation",
+      "proposedIndependentCorrectionOrNote": "Vilna display tags על מצות ומרורים יאכלוהו as Exodus 12:8; actual wording is Numbers 9:11; Exodus differs. Aligned witness citation correct. Separate source editorial repair.",
+      "referencedSegments": [
+        {
+          "daf": "90a",
+          "segment": 16,
+          "hebrewSha256": "a832387bc589d176ca4f718728191553ae94141206e6638b53a2f6905985187c",
+          "englishSha256": "7a2b449db52fce9017faa92de42125b18caec704bcafa31a0b8b830712a638d7"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "90a:19;90b:11",
+      "kind": "historical medical terminology",
+      "proposedIndependentCorrectionOrNote": "Witness identifies zav exclusively as gonorrheal discharge, a modern diagnostic description not established by Talmudic category. Independent annotation retains ancient terms and avoids medical equation.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "90b:8",
+      "kind": "purification precision",
+      "proposedIndependentCorrectionOrNote": "Witness's supplemental gloss says sprinkling immediately renders pure, but this context treats remaining immersion and sunset as necessary. Verse concerns seventh day where evening eligibility would be possible, not immediately completed purity.",
+      "referencedSegments": [
+        {
+          "daf": "90b",
+          "segment": 8,
+          "hebrewSha256": "318579aec5696619d6a2c6fffdc679708a00524d3fcfd6995b8849f1267a4c79",
+          "englishSha256": "dc229280f225832029791c53e1ce7d3370ae35ba41903ea403c5071a53688b62"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "91a:8–10",
+      "kind": "commentarial precision",
+      "proposedIndependentCorrectionOrNote": "Rashi explains the hundred-person statement as Rabbi Yosei's illustration of collective inability to consume even an olive-volume, while Tosafot notes Rabbi Yehuda concurs in excluding such a group.",
+      "referencedSegments": [
+        {
+          "daf": "91a",
+          "segment": 8,
+          "hebrewSha256": "e20d1fb3b5ad10c65597ddf6a6f0567b17cbfa901508e9977d03f05e2445da52",
+          "englishSha256": "6736455be264975b28a4917e232230d7749d59b4f275949123590d5c0952ff2f"
+        },
+        {
+          "daf": "91a",
+          "segment": 9,
+          "hebrewSha256": "2a2bb2c56da6be6ac9b65cab009e68c9697f808f8cbf1f7f2d881ad44a109510",
+          "englishSha256": "a3a249d1c4e70021fbaf0b828699bc1ed9da520099b871470fe2e1f2133dfd8b"
+        },
+        {
+          "daf": "91a",
+          "segment": 10,
+          "hebrewSha256": "4b7de0be13beb6beeda42927066191784fbc4c686eea4cbaed3f267d6c737189",
+          "englishSha256": "ac13d387e487dbc1889f87837081c09169b4019d3f6d309e2d9f5995e2d15c8c"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "91b:1",
+      "kind": "historical commentary",
+      "proposedIndependentCorrectionOrNote": "Witness glosses פריצותא as homosexuality, following Rashi's sexual misconduct interpretation. Distinguish misconduct concern in ancient text from any claim about orientation or modern populations.",
+      "referencedSegments": [
+        {
+          "daf": "91b",
+          "segment": 1,
+          "hebrewSha256": "75ec4c4568d0961c56de10b741474df87758293800570ba0ace77ef9d10542e8",
+          "englishSha256": "f65a450ee92efaa913fee68c7a7cce6e12b857c6336686f9df1b8b951d7dd1dc"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "91b:10",
+      "kind": "wrong referent",
+      "proposedIndependentCorrectionOrNote": "Witness says Rabbi Yosei's derivation here concerns improvised altars; according to preceding objection and Rashi לפי אכלו, the singular eating verse is his individual-offering derivation. Independent proposal separately.",
+      "referencedSegments": [
+        {
+          "daf": "91b",
+          "segment": 10,
+          "hebrewSha256": "60a6eb5d519132db188706ca0bf618055e93e2aac3abe9edfab9a4b712627ad0",
+          "englishSha256": "6e7314c12ab262cfd96c15640d582b7459f272ffd5919abbf214f04628ea3447"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "91b:17",
+      "kind": "premature interpretation",
+      "proposedIndependentCorrectionOrNote": "Witness introduces a more-than-thirty-day restriction for hearing a death report that does not appear in current mishna fragment; Rashi states day of notification is rabbinic mourning. Preserve text and check next page before interpreting.",
+      "referencedSegments": [
+        {
+          "daf": "91b",
+          "segment": 17,
+          "hebrewSha256": "e691c5ce45c78a842c9828548177b2a0340858484bc34cfda6ea0fea3934bff2",
+          "englishSha256": "01ccb0ec6d3b3f54006e82415ee4b8dd4d8931167ace5e075c16bb650140374d"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "92a:1,4",
+      "kind": "provisional reading",
+      "proposedIndependentCorrectionOrNote": "Mishna literally says gather bones, corrected by Gemara to others gathered them; do not infer no purification required after personally touching bones.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "92a:4",
+      "kind": "interpretive addition",
+      "proposedIndependentCorrectionOrNote": "As on 91b:17, witness limits notification to more than thirty days later, not present in local Hebrew or Rashi's gloss. Record as interpretive rather than source literal.",
+      "referencedSegments": [
+        {
+          "daf": "92a",
+          "segment": 4,
+          "hebrewSha256": "71ce03016d24d9a238238657e60f3f20680b60c8d85301a95e878f60bb7adc9c",
+          "englishSha256": "a7fa29d6df9f256c3d3bde2ee0e77c72993d10b2af22ce30b3aa9e2be9f724c2"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "92a:14,16;93a:3",
+      "kind": "terminology",
+      "proposedIndependentCorrectionOrNote": "Use tzara'at and ancient ritual categories, not modern disease equivalences. 92a:16 witness broad Levite camp gloss follows Rashi; Tosafot restricts prohibition to Women's Courtyard inward.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "92b:4,9–10",
+      "kind": "liability ambiguity",
+      "proposedIndependentCorrectionOrNote": "Mishna's terse liable/exempt plural is discussed further; witness must not be understood as imputing karet to accidental or compelled absence by itself. Rav Ashi explicitly rejects this, Rav Naḥman interprets singular deliberate omission.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "93a:1",
+      "kind": "textual variant",
+      "proposedIndependentCorrectionOrNote": "Pinned Vilna and vocalized witness read שספק בידו; Tosafot cites reading שאין ספק בידו in other editions and Sifrei. Preserve pinned source and make variant explicit.",
+      "referencedSegments": [
+        {
+          "daf": "93a",
+          "segment": 1,
+          "hebrewSha256": "fc5786396894a1c098e21cd64db4181c025a054d4ca04c992ca4ec56ff5f3437",
+          "englishSha256": "e6fc8fce9b0ff651511a132502d0338fe55f5a7e7a4dfa42bb281b5031fdf9e4"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "93b:8",
+      "kind": "legal reasoning precision",
+      "proposedIndependentCorrectionOrNote": "Witness explains Rabbi and Rabbi Natan liability as first intentional omission not rectified by second; Rashi states both reject second as remedy, even if actually performed. Record separate independent explanation.",
+      "referencedSegments": [
+        {
+          "daf": "93b",
+          "segment": 8,
+          "hebrewSha256": "880418717ebeb89f52c6bb4d7fd6ea5eeb00b9154d98c0d29d45378f0f7b4282",
+          "englishSha256": "78569cee2e11e0cc45c30a2cc5f69556a7d3900d5aea8d120e97d7d84618e96c"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "93b:12,14–15",
+      "kind": "time-window mistranslation",
+      "proposedIndependentCorrectionOrNote": "Witness repeatedly renders בשעת שחיטה as earliest slaughter time and says morning starting distance. Rashi expressly defines inability to arrive during the entire six-hour slaughter window from noon to sunset, matching Ulla's 15-mile calculation. Separate source-grounded proposal.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "93b:17",
+      "kind": "reversed outcome",
+      "proposedIndependentCorrectionOrNote": "Witness concludes Ulla immediately defers a still-impure person who will be fit by evening, directly contradicting Ulla's express permissive ruling at 93b:15 and 90b:1. Rashi explains impurity depends on eating eligibility and only extended impurity prevents participation. Separate independent proposal.",
+      "referencedSegments": [
+        {
+          "daf": "93b",
+          "segment": 17,
+          "hebrewSha256": "0f9dce97a055b03ca478e649cb93bbb61f73ae872dd4d9083f7d919e3551d54f",
+          "englishSha256": "0da26385cc0b3515373a53cf6c93eb541a3e23b92c3b6eecf41310f50d9a38c6"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "92b:3",
+      "kind": "Hebrew-only colophon",
+      "proposedIndependentCorrectionOrNote": "Chapter colophon Hebrew-only; English leaf exists but empty. Separate original proposal.",
+      "referencedSegments": [
+        {
+          "daf": "92b",
+          "segment": 3,
+          "hebrewSha256": "507fdd84154918805c9c467dca9da9355632869f63118dc2bffbc7ee86a588e5",
+          "englishSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "independentHebrewOnlyDraft": "We shall return to you, Ha-Ishah (The Woman).",
+      "status": "fresh-draft-missing-witness"
+    }
+  ],
+  "method": "Source-reviewed every aligned segment; independent notes, original attributed witness unchanged."
+}
