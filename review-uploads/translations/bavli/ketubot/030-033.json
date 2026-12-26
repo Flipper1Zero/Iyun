@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "30a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "16feb3b7c2129f3ea7178b96d6c5b0c75ad0cb72a8fdec705f784cf4730cbe62",
+      "proposedDraftSha256": "25d14019c2db976efa575a59d24f94b4b8e189d1db4545adce399714d5f80ddd",
+      "textHash": "4b5b4cce",
+      "reconstructedSourceSha256": "7bc146cc49144e4a9dd689c2c8dfaea4eb1e4971424e55d66ae56b2c578a5c6a",
+      "words": 231,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: positive-command restrictions, priest-specific obligation, karet/payment, source analogy, danger categories and Temple-era transition.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "penalty-distinction",
+          "heAnchor": "יום הכפורים מתחייב בנפשו",
+          "before": "one who intentionally desecrates Yom Kippur is liable to receive the death penalty",
+          "after": "deliberate Yom Kippur desecration incurs karet, not court execution",
+          "heSha256": "20e44547e8d0152caf01f566d7898c19d2a0aaaeaad6d5e7b77b631a53825ecd",
+          "enSha256": "e1321ef99ad9172779ab272903297bade9b7cb1665317bac5a583477b31c9aba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אי טעמא דנפשיה",
+          "proposedNote": "These are alternate readings of Rabbi Yeshevav’s report about Rabbi Akiva, not independent universal rulings.",
+          "heSha256": "8e7361442792388db67a621396a927b8c1e82a5df275df41a996c4434be48e60",
+          "enSha256": "982aca7fa7ffaad51954ef291af82416130a32c0f128b0a7e3da35f53de40b66",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ארבע מיתות לא בטלו",
+          "proposedNote": "The text distinguishes the abolition of actual court penalties from an attributed theological analogy, not evidence that accidents prove guilt.",
+          "heSha256": "8d438a54bfd85028b20803410416d4a0113b0d40915af8114379ffbb8fdccd5b",
+          "enSha256": "07f2d07af8a62ed6564809e42785802478f23ae20090b084968d380310d126a0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "30b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a093817b057aa9b6465a18b270b836d3f0e5d0d80edb61852bcd831da3b8db1a",
+      "proposedDraftSha256": "73cde610d60e5b94c8de0f7db85ff4b78da77d9dd483e4c0df0f427292a57791",
+      "textHash": "9ef1e237",
+      "reconstructedSourceSha256": "8ff22b501214de972d079d77cdb5d35ec3325e5065c3cbdf6efd2d23fa1bad91",
+      "words": 229,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: theological examples, Rava’s competing source, teruma test case and differing timing of liabilities, alternative cases.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דין ארבע מיתות",
+          "proposedNote": "These attributed analogies are not an empirical diagnosis of misfortune or evidence of moral wrongdoing.",
+          "heSha256": "29e7f93160e820331082a828718373cb2c1cb95f8ee1f9dfb2ce2a03a928c378",
+          "enSha256": "94c71b2cb2a34c7fdee929d3cef85562ebdd4eb4f257648c3a485ad3b363ab05",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לאביי פטור ולרבא חייב",
+          "proposedNote": "The difference concerns the specific concurrent monetary liability and heavenly death versus karet, not a disagreement about whether teruma consumption is prohibited.",
+          "heSha256": "2ed71f5a85d043710b278aa85c0853019c388b72f76c3c50d49c39718ec0687f",
+          "enSha256": "2afb7bba5a63d9d35fb85c029b2434216a008a02a48daf37679351f51679ad60",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "typo",
+          "heAnchor": "אי דמצי לאהדורה",
+          "before": "liability or payment precedes liability",
+          "after": "liability for payment precedes liability",
+          "heSha256": "5e0e0841fadb9a06015ffafe647024424471b1156335768cda887bda7f6e70da",
+          "enSha256": "4b8c4777fb074171a7790f35e925bee73dbd350b9902fdbeaf772fc9c0bcc2ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "067c09e8d9fe3ec1ad852deccc2e5faaac4eb32b43ed579d7fa01af1e7704ae6",
+      "proposedDraftSha256": "09aabe371fb8109a2e01d65105703788636328357585c2581edf05b63f618ec3",
+      "textHash": "03839668",
+      "reconstructedSourceSha256": "71d3b4fbc0156dba27513e0320616eaa3258c8adc2a1a4568331a222bda225cc",
+      "words": 245,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs reviewed: independent damage, required acts, reversibility distinction, theft and Shabbat objection, change of intention and interruption.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אי נמי",
+          "proposedNote": "Necessity of the first act and impossibility of reversing it are two alternate explanations; the next case tests their distinction.",
+          "heSha256": "ef25e74cfab30c5d6b32f20bd139e42838bc63b47844d04e7e0d28cd56e96d1d",
+          "enSha256": "c6df2a4d7b25dbe5b3083ed488ae5c2be774b328bcbc29cd6b76bd7bfee0e40e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "קרע שיראין בהליכתו",
+          "proposedNote": "The case is a legal hypothetical of concurrent Sabbath and property liability, not guidance on inflicting damage.",
+          "heSha256": "664fb3632fd18108e47978584bf81a0eaec9319d14d2f1db0f8de64b43e722bb",
+          "enSha256": "ae15048e9ce0529e734fcf827773821422346ecba0330ced7663d22e9d1789ad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כשעמד",
+          "proposedNote": "The revised answer requires interruption, not merely initial intent to carry; the next lines qualify which pause counts.",
+          "heSha256": "d4084b38374972ba2664e1167d3b4b8f3e30c228f57015a499347c74c0ff6797",
+          "enSha256": "eef86593305b01d5fbeddcdeb55dea3c2bb8f5d4eaaf199c8f4cce07834435c9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "291f684b2f08854ff41dbca42962cf613dfd473e3f662c5da750b970445ffddf",
+      "proposedDraftSha256": "77685d2033bc1e56d366c0a30b791253f969e7672aef508147f33984611426ea",
+      "textHash": "8fe1fb2a",
+      "reconstructedSourceSha256": "65494bd376bf59df4ea67e463ed991abceb10ff4432da0f6264f7cbd05913288",
+      "words": 310,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: Ben Azzai, dragging, domains, competing interpretations of theft acquisition, distinct legal texts; next liability conflict.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לצידי רשות הרבים",
+          "proposedNote": "The answer turns on distinct legal classifications for acquisition and Sabbath carrying, not a rule that taking property is permissible.",
+          "heSha256": "29889df1107f50f7e2b49427894db99870521424ebcdf00b14c03d768c2b6f19",
+          "enSha256": "49564d5e9a4a8ff8e6199436759c6f13981bbfe63bb1e5c6a7fd9e89b25ddbd7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "רבינא דייק מרישא",
+          "proposedNote": "Ravina draws an inference from the first clause, while Rav Aha reads the later clause; each explains the apparently contrary wording.",
+          "heSha256": "6a918bfb7ae886c798d91f144de17410636840cb92be00cd6ca1fc4e7f46a3d3",
+          "enSha256": "882904051df655bf986ced933cf4d0970437dc0c7bacc08923f7c5982e49d269",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אלו הן הלוקין",
+          "proposedNote": "The conflict concerns ancient monetary and corporal penalties, not the seriousness of sexual abuse.",
+          "heSha256": "6d89d23d75d7e0253d05b4c7dfa6ea6e71965e040a7f1178da62d40dc980c14e",
+          "enSha256": "e5f9ca78507f1d560df66fca5267aa63635d3700c66b47198d163b3261240c45",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "32a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0315d819fed95e4caeacab643c80dfee03328ce8bd46bb4835030e93b13b76fe",
+      "proposedDraftSha256": "e6c4c09605401d2e5accb04a04ffb648ba9ed7f9983d86cb89a53261d99edd6a",
+      "textHash": "18674370",
+      "reconstructedSourceSha256": "1f0d1f0d7e4a9808c87b4b83e0ff3c8d82db4bd680a40f292dccd0db14f68339",
+      "words": 178,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs reviewed: Ulla’s distinctions, monetary and lashes priority, injury and witness analogies, common denominator objections.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "historical-context",
+          "heAnchor": "בשוטה",
+          "before": "an imbecile, with regard to whom there is no humiliation or degradation beyond her status as an imbecile",
+          "after": "a woman classified under the historical legal category of shota, for whom this proposed argument excludes those particular statutory payments",
+          "heSha256": "07529fd3653ca61c0366b06d09da62176168a7df6f856d9a31a966cd80913cd5",
+          "enSha256": "2a84b873c102f5f13c5775fc26e1dd26bf04c11cb440f1cf26e4df958647ad81",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ביתומה ומפותה",
+          "proposedNote": "The historical payment-waiver analysis does not establish valid consent to incest or child sexual abuse and does not deny resulting harm.",
+          "heSha256": "52977f94e1931d085eaaa9376986eb16914b02a63d6952530fc0486e063c9592",
+          "enSha256": "9c71c71a1240f7a6c3666181ee7e105dea40c39c0e4c7cfee428c93c365d4e4f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "צד חמור",
+          "proposedNote": "Neither the individual analogies nor their common feature has yet established Ulla’s general principle; the next side supplies a textual analogy.",
+          "heSha256": "fc2f712406eb8517abccd09379b78e145ba3370ad29dd5c5909f12f8d8e54736",
+          "enSha256": "37e69d6e3fa266567b22aace274d9c34c92a6a5ebbfdd5b99e562f504cc4cdef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "32b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "930f1bf68bd234b551f30f7725a3e2c779a1a18c4d3da7f6e5011a515604ccc7",
+      "proposedDraftSha256": "dc384239c88de2de3747139b7b3b0acdceabf5fa63dd024a5847b42ea7fc0617",
+      "textHash": "2353265f",
+      "reconstructedSourceSha256": "b4a1a2c5127baba02870bed3debc85f822eb21e8abbb7d9ed9b05246174c945d",
+      "words": 295,
+      "rangeCount": 27,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs reviewed: Ulla’s verbal analogy, Rabbi Yohanan’s warning distinction, injury exception, witness payment derivation and pending counterargument.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כאן שהתרו בו",
+          "proposedNote": "Rabbi Yohanan distinguishes formal warning for ancient corporal punishment from cases where that punishment is unavailable.",
+          "heSha256": "ef2108d5fad183979de0aee4c8f7c2551203b7688664dbbfed2f6de530a71312",
+          "enSha256": "23359d6bfb86d1e06a0bebd5813ea156bc22ccaaf88377e7ca5fa6fe8e1d3512",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "דברי ר״מ וחכמים אומרים",
+          "proposedNote": "Both punishment types are Rabbi Meir’s position; the Rabbis explicitly dissent.",
+          "heSha256": "e208e00a67945351535f42f2edbae71315563e60d170929eddcca8b16ddaef1b",
+          "enSha256": "d91792e3df34cd03cc417dd7fbe4a008825cadce835a15146c98617b6c93d419",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אם כן בטלת",
+          "proposedNote": "The objection alleges practical loss of a lashes application, not abolition of the underlying prohibition.",
+          "heSha256": "9a9575dbfb69b48057eee72879a35f9f4f1630684c4a8f0049042c401bc09ee3",
+          "enSha256": "91e1f2b6e992459a14a5d4532c80e3cc3ef1fca124510090cf6e3b9399606ce3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "33a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "506bbb5d288cd336ffff2c00467cd1f27f4ff7731dc67a5e75a75bd836b5b77e",
+      "proposedDraftSha256": "9522e25c31101e0eb3dc393fd1d1ad96bc001dcf38a65dd62f7320e72b75d03d",
+      "textHash": "e2c7dd2b",
+      "reconstructedSourceSha256": "b31cacdbfd9162e624508d4f86e32d752b91d36f2b014a8358b907395538b746",
+      "words": 332,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs reviewed: limits of Ulla objection, separate compensations, forewarning and false witnesses, parallel law, pregnancy verse and Rav Ashi challenge.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "denomination",
+          "heAnchor": "תחת אשר עינה",
+          "before": "fifty dinar",
+          "after": "fifty silver shekels",
+          "heSha256": "5ed1324e67a9b1ffd5580e6cd992ca76dd2d97ed0eb3c9654d498bf888bea4c9",
+          "enSha256": "8f39f5b59af00a1e54498392aeca629dddbea697d8333df3c0a62eb22c1e567c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דלאו בני התראה",
+          "proposedNote": "The argument about absent warning is tested immediately; practical feasibility is not the final justification.",
+          "heSha256": "4b41af509bc71af2a5e0ab5184d21eaa65c8e19db548bb576d101499d73820d6",
+          "enSha256": "3cdf4c6a52fa9385c0375a98d24d4f56f72012b3f0774eac0aa386b1396f9963",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ממאי דמיתה חמורה",
+          "proposedNote": "Two premises are challenged separately: whether a warning transfers and how the penalties rank.",
+          "heSha256": "6b509e97dba0734c1236eba930d73ddebaed7d60f43769ce86fd5cf1884129b8",
+          "enSha256": "e3a242bf0b42cd369a64e5604cf1b3c4955ec2d164c6374e4832fc251fe040cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "33b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0ad7679d490a74d7708b1f33540a698b1f70bf4a4541d320f1e9e9968d541025",
+      "proposedDraftSha256": "36119aa1112f6f784f932cc1a3cf6630b32c4e87431f9c0a01b7821a7d097f7d",
+      "textHash": "8d8a999e",
+      "reconstructedSourceSha256": "88b11593d5dd991ce4931d402e78b8b14bbbfe1983e45553a77bf51f4b6c4778",
+      "words": 363,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: severity analogy and limits, two verse proofs and objections, Rabbi Meir and capital penalty, agency exception, outstanding Rabbis question.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הכאה שיש לה קצבה",
+          "proposedNote": "Rav Samma distinguishes a limited legal penalty from unlimited coercion; the historical illustration is not approval of punitive violence.",
+          "heSha256": "5cced2fcf880361bed6622484dbbde5b4b890d35505ad5f554713f94eeda20a2",
+          "enSha256": "b5f9b43056b658ebb07c386de159eb255b160ae588ac2c2b36249b49faafe672",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קשיא",
+          "proposedNote": "The objection leaves this particular derivation unresolved, rather than rejecting every source for monetary compensation.",
+          "heSha256": "90f8ea2c12e6c047e788e81ce8af59ed1debbbee2d9440dd2403906dc8f86dec",
+          "enSha256": "a0af07869759f1a8d453c8d196d941fb7d85606ad2aa45c7616f4d67b7adc8e7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "קם ליה בדרבה מיניה",
+          "proposedNote": "The contrast is between liability arising and one penalty taking precedence over another in this ancient theft-related hypothetical, not permission to harm animals.",
+          "heSha256": "59de3119580067129a655436c2f1384c173e72cd7643c8a3be93a88991fabcc3",
+          "enSha256": "895b23dfbcce9f7f53a12c452d0f23ae8a46d944a938f32570ccb293b42f96e5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
