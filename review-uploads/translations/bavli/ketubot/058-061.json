@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "58a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "32eb2552682a6f16d554581dab7c2234f143eaff240efaf4c4b52b234e9509cb",
+      "proposedDraftSha256": "8a2344e791c601e37349a7daaea32b708bb4d4faf7879b3586c4f0fb260cc5e3",
+      "textHash": "8742822a",
+      "reconstructedSourceSha256": "5c997fffac465ef187ad3b0a2c01756a716c27516aac46ce484a7fb6b23e282f",
+      "words": 214,
+      "rangeCount": 22,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: preceding historical ownership analogy, competing decree rationale, teruma support fractions and effort, yavam, ordering of Mishnah and two enactments.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הגיעו",
+          "proposedNote": "The historical property-law discussion treats enslaved people as property; this is not an endorsement of slavery.",
+          "heSha256": "2e0db4060eaf80bf96564ea0c3e4e540b7b5783b3d6b3c57c0fdcccfd734c694",
+          "enSha256": "e182641ca5bcd3229bc18d86440d77020c3dfbd9e90c2890fcc58f7ef34e2665",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "contrast",
+          "heEvidence": "קבל מסר והלך",
+          "proposedNote": "Acceptance resolves the cancellation concern, whereas leaving the family household addresses sharing teruma.",
+          "heSha256": "b829fabcee5cccb6eae1742a6e18b6922520e769d7d6614947c353dce7df521a",
+          "enSha256": "d918e589e56b50fe084cbfd6c7bece6c3f816d53523966a1235ebc5a023a82c2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "קנין דאחיו",
+          "before": "his brother’s acquisition and not his",
+          "after": "associated with his deceased brother’s legal marital bond, rather than a completed bond with the yavam",
+          "heSha256": "d123f97d1f9993d16cf894e771da64e836aa470b8045f94a5d55ffdf008cdfb9",
+          "enSha256": "2d91c489459bc0ffc58c27f05ac4748d8b2f453abce6498e5d792d14eaa2fb2e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "58b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "502729c3914d0ddc2f46ca95d3df440d9cd9deacff6fe7f7c0de919927fdb09a",
+      "proposedDraftSha256": "c94bb349dc6c3ad8e4d3524eef9a222c1e4669976c26dd30aa35161d5013f362",
+      "textHash": "a46495a8",
+      "reconstructedSourceSha256": "57c38c4ee882b404201bf1bb87fb0d0a5a3a4803e63bef79245a7061f943e5ab",
+      "words": 333,
+      "rangeCount": 21,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: earlier/later enactments, competing maintenance/earnings priorities, proposed proof, coercion argument, existing versus future property, surplus timing hypotheses.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "argument-role",
+          "heAnchor": "לימא מסייע ליה",
+          "before": "The Gemara raises an objection: Let us say",
+          "after": "The Gemara proposes support: Let us say",
+          "heSha256": "23acc254eee723d9ee17e95d9cf907c793a708e53dd63a30b6f73d52f8194fb3",
+          "enSha256": "6e334ed534c5b4af7365c409bd5a4b13d4f2ac348b939a8c4a42052bd26e68f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עבד כנעני ... עבד עברי",
+          "proposedNote": "The passage compares historical legal classes of servitude; it is not an endorsement of forced labor.",
+          "heSha256": "859d88c9d3f9da85a032a1f918f98105ae122f25c1a1edc638cdb9bd3c956a0b",
+          "enSha256": "fcd0d6d3069d1307b78dbd5f28bbb0ce0bb66a453cda61111ca890b7f4efbc2f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מההיא אין מהא ליכא",
+          "proposedNote": "Reish Lakish rejects this particular proof, not Rabbi Meir’s independently attested position.",
+          "heSha256": "1a60d46712c61d263fe58f21bf44fa264da377906a55a041f1fab59bd3b36494",
+          "enSha256": "8bf6daa6ed7d0237269ef10b8fa87308e813a81d72493f63649885ef56fc2bd2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "59a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "34ad9a0eeb72b021eb04b9b069be609b5858c2c7a19f9226513110bbbf20f225",
+      "proposedDraftSha256": "5c56757196750d05345d08238267f41da9ccf0bb5102fb5a2a803f035e4d3639",
+      "textHash": "a8265086",
+      "reconstructedSourceSha256": "2fe1066e1b64b9a258825c81b93568e8ed8d4b9bf9c375b3c617af33a12c5e1e",
+      "words": 341,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: competing exchange rules, quota interpretation, Shmuel’s two rulings, rejected surplus and konam explanations, existing hands and field analogies.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "contrast",
+          "heEvidence": "מעה כסף תחת מותר",
+          "proposedNote": "The debate concerns which payment corresponds to the surplus or the fixed earnings quota; the allocation is reversed between the two positions.",
+          "heSha256": "6ec6a7b6b5c12777a3776712fd8dc44018efe6abbd0adcb1ad5f42bdb6d36e61",
+          "enSha256": "d2bd6dcfe5e4270b5787e0c415a83643958106ebf1430b6cb798773e19d208be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ולימא",
+          "proposedNote": "These alternatives challenge the proposed surplus-only explanation and lead to a different reconciliation.",
+          "heSha256": "fceac49d05c8801ed03ecb4fd9016ff4077e38b06929a27b5659fa21212d49e7",
+          "enSha256": "e8f4cef8c141e5ac6307b0d1163fd3bf5ae1944972322182df2d31fe4addb131",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הא משעבדא ליה",
+          "proposedNote": "The objection concerns the ancient legal lien over earnings, not ownership of the person.",
+          "heSha256": "29307dd802858a701f56bffd258dbe668a369eccc2fdef1761985a9535054c74",
+          "enSha256": "0854e7d6a130de7893d1998c3057c1beac0f248fe0fa1981ba284a13b700b292",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "59b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "19dcd4bfb94508cef3c877192703f18ce6568d86b522379b446aee91ad9735cc",
+      "proposedDraftSha256": "f07102252c60e05b0d6b1a3e88e1fd99d96f5e35f695e56522f16456acb33491",
+      "textHash": "ea581805",
+      "reconstructedSourceSha256": "cf3c44f726d45b5f97d908f7f55b22227c88cf0fd504f2005462fb1d1f810d45",
+      "words": 295,
+      "rangeCount": 19,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: alternative lien analogies, final konam reconciliation, household duties, competing activity views, grinding, historical dietary ideas, nursing and rejected vow-ratification explanation.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הכניסה לו שפחה",
+          "proposedNote": "The Mishnah describes ancient household labor and enslavement arrangements, not appropriate modern employment or family norms.",
+          "heSha256": "e477fa95ca0abd935d30a8ecf3ad4a0ec2af59ab8960e561e0b7c370bef06377",
+          "enSha256": "4681d8b77c486c9e21f4cda8795f6e861f953be025074e1fc78dee13a25a8b47",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין אשה אלא ליופי",
+          "proposedNote": "These are attributed gender and appearance assumptions, not a statement of a woman’s inherent worth or medical advice.",
+          "heSha256": "78e960c7545654bdc51ce6a39049e943ae57ae05b403cf9666e0dc42ba6f0325",
+          "enSha256": "d1fdb346545be60147368a889c7d24557ad0127702a039531c036585c2b2af57",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מפני הסכנה",
+          "proposedNote": "The historical argument concerns infant nourishment; it is not a recommendation to compel nursing. Modern feeding decisions require appropriate clinical support and respect for bodily autonomy.",
+          "heSha256": "49f5b7df3898deeab84c804c74215d5637331ec9c3f677fe054bf2c749900a54",
+          "enSha256": "35fcd78deae51657405beb56b3ff55d1c6e18b98a12f383f526f6129374a5002",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "60a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5bd5441c32af1134e2e9b6465295c40591943c44405fed79c18765854b65e68c",
+      "proposedDraftSha256": "eaeba4e199b420e0d45b8021a26106a0f5fcbaf741430c520f106199dd6e6e84",
+      "textHash": "2aa974fc",
+      "reconstructedSourceSha256": "2dae201404fe6ebde658d610b7e7c67ff944873567965bcf1da0d6c35cc75322",
+      "words": 385,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: recognition ages, alternative Shmuel transmission, case report, historical nursing limits, milk/blood categories, unusual labor and suffering/loss, weaning transmission and remarriage baraita.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "כל חד וחד כי חורפיה",
+          "proposedNote": "These are historical assessments of infant recognition, not modern developmental milestones or a clinical test.",
+          "heSha256": "bf33e9b574c2503dcf52290c897531387238ccb9c464a9390757acfedafbb814",
+          "enSha256": "b6cef9d41c34b57d9f04a93e6693fc52de00261f226c25181dd6293cd6d505b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ואין דם מהלכי שתים טמא",
+          "proposedNote": "The passage distinguishes biblical dietary classification from rabbinic restriction in the following discussion. It is not food-safety guidance.",
+          "heSha256": "e8933c105b4a348526cddfb96770deadcdbbb5e76a81da0ef21611955eb3fe84",
+          "enSha256": "8fa690b0139e95bc7428064da323cbf4e5a8127b0f9d0b3925bf08534be0d9a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "ובמקום צערא",
+          "proposedNote": "The issue is historical Shabbat labor classification. The cited remedy is not an appropriate treatment recommendation; illness warrants evidence-based care.",
+          "heSha256": "7c77485ecf4d0ad3ce8a46962b9edde9b16dca63f59db38ca71e0e61611ce026",
+          "enSha256": "5f169a18b8b61a9192fb2d316e328ba5a9835e5b50f7776cc0f871d05fb7bf07",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "60b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f7eef6022267e63f09573ebb5671f27fc543ee6269d55530a9cd0e0e3c2a802f",
+      "proposedDraftSha256": "39fc0c58069fb2c5f9f4fb6e0512e40a4e1704dc24c99ce281b723ed2e135601",
+      "textHash": "b74f9084",
+      "reconstructedSourceSha256": "19dd8712c6fb898256aff70f2f50613dbde50dcb99477e12b47e10dbb3dc98d9",
+      "words": 539,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: waiting-period views and corrected decision, teacher-presence lesson, exceptions and rejected presumption, nursing contract, historical diet and prenatal claims.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "אין החלב נעכר",
+          "proposedNote": "The stated timing reflects ancient assumptions, not reliable guidance on breastfeeding during pregnancy.",
+          "heSha256": "f0cd291f1e758da97bc90a9d90fa61676917eccfeb7ec79c339cd8eadbf76b89",
+          "enSha256": "253d7d842f88223aeed1e7232833d1c26a8af3e9cdd2a6e6f8dc2cf004c62642",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ולא היא",
+          "proposedNote": "The final text rejects the generalization drawn from a tragic isolated case. Mental illness does not imply violent behavior.",
+          "heSha256": "d7c9ba1932bba5f9a90423b76c9b257897d2852a846e4d6cb9e4fac80261c5d5",
+          "enSha256": "caac19fca331dcb72de9a4a62bc5293a3a434497ee7db734f7df681b69c8e583",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "הוו לה בני",
+          "proposedNote": "The asserted links to epilepsy, physical traits and skin color are unsupported ancient beliefs. They are not reliable genetics, prenatal advice, or an endorsement of prejudice.",
+          "heSha256": "113df26c03978952399ac1a27ff8f2390d332f61bdb3e31115405dd0bab90c30",
+          "enSha256": "67f4ba994aee707c13cd9f686bf3708d57be485677fb70f88bff9328c53781b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "61a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6d9a94a22505a4f896dac149acb860e7fd31d5cf8ed16476ade83bc86d931393",
+      "proposedDraftSha256": "6d83a64e02a144c2a1423b3682f805e0c7cb008e2f2265ea19a76fb04904506a",
+      "textHash": "2e56eebe",
+      "reconstructedSourceSha256": "922bf08e89812ecab91bb66ecf0f338fe55bc369812fcaafb9767c79d5033634",
+      "words": 495,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: ancient prenatal beliefs, contested nursing and scriptural principle, historical household duties, personal gestures, ritual separation, sharing with attendants and narrative transition.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "דאכלה אתרוגא",
+          "proposedNote": "These anecdotes and claims do not establish that prenatal diet determines appearance or fragrance.",
+          "heSha256": "7cfeaa8d53a45cdeeda0dfad332ad0d13a1f199457d7406a74861ea1e5b77902",
+          "enSha256": "715f1ceba3497c8396d011ba90e4dbaa85d0802c8239d1e37bc7b9d2c2271278",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עולה עמו ואינה יורדת עמו",
+          "proposedNote": "The passage resolves a dispute about historically defined household standards, not permission to force nursing.",
+          "heSha256": "8e9726dbc9408f4ba5e0613fe7bc7a70df1198269b8e76eec33e5c884172274c",
+          "enSha256": "7241a9244dc920d20c08ca8a5159e269b9e4e95b1c314ff6a36fd1e646bbbe19",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "הכל משהין בפני השמש",
+          "proposedNote": "The surrounding narratives highlight consideration for attendants, not a reliable medical assertion about cravings or food smells.",
+          "heSha256": "9992b4ce5241935af44e9ddf3d4ede017a4af968856c5c2f9f15266834435002",
+          "enSha256": "e38bafcbd8b2eb92496840c2373061d1dfdfa5136daa598d7fe8e0ed4c3b9a45",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "61b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8a33989d62b1f37170a96cfb320517782e272fff4cac36ccaf199b868d996487",
+      "proposedDraftSha256": "4d334b66a23ad55b546f1999d746636e538d184c3ad823eed5adcf27bfecedb5",
+      "textHash": "3bdca63c",
+      "reconstructedSourceSha256": "eb61b35abeaeaa4393534752e690546fc8bcea98f5677b29ab62a9dd83542ec0",
+      "words": 440,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: completed royal anecdote, coercive narrative, household-duty limits, competing attribution mnemonics, idleness distinction, vow intervals and sources, Rav/Shmuel and duplicate dispute reasoning.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "רוח צרעת",
+          "proposedNote": "The supernatural explanation belongs to the narrative, not a reliable method of diagnosing contaminated food or illness.",
+          "heSha256": "6da3422c2590e6333029426d65f8f82e752f60fc4bdc3638d38b66487a9aae58",
+          "enSha256": "84baa330da1a27619074ee4ac356c0cf5d247b09440e1e3c95ef5c58dd35d27b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אמרה ליה לא",
+          "proposedNote": "The account depicts coercive manipulation following rejection. The woman’s pressured agreement is not freely given consent; the story is not treatment or relationship advice.",
+          "heSha256": "7a7d3ae2678a156b309db3909bc03441adde0bd79f3dde28738b7f75ad4070db",
+          "enSha256": "d3ea1bdccfa5671a47a36b84e41a77a7cf2bd2d7eaf93bf93d835e17c58c187e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "speaker",
+          "heAnchor": "התלמידים יוצאין",
+          "before": "the Gemara mentions other aspects",
+          "after": "the Mishnah continues with related aspects",
+          "heSha256": "10c0a2fce5584952937d180f02d98c3e745c6b9b760587c5d7ef8405b4c32829",
+          "enSha256": "d1d0999c0eb2189932c08d179b8b13c2ab8af444efbebab0eeaac9180ce9ba26",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
