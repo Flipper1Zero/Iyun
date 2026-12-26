@@ -1,0 +1,410 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "85ed1e44415aaf0f28bdacda562e07c661a241c8a470a91dbff3118a95707c00",
+      "proposedDraftSha256": "0f76b342880a32302efb6f9b4116b4fbe2dd9a8fe96ceddca403763e35a8a5ca",
+      "textHash": "d2274e99",
+      "reconstructedSourceSha256": "da50e7b7a8e3b7fd2299b383355454e85170b0e12b5fd57f26ca021a47f7e849",
+      "words": 204,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs: shared statute derivation, independent distinguishing rule, wrong clothing sources and beginning garment-status baraita.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-citation-variant",
+          "heEvidence": "חוקה חוקה",
+          "proposedNote": "The pinned inline vestment citation is Exodus 29:9, whose phrase is a perpetual statute of priesthood; the witness cites 28:43, also containing statute language. Record the differing reference, not a silent text substitution.",
+          "heSha256": "f20bfc7e9829fe6adacbeb088beaa03f9ad174254d4b61fd2b6afa9a8d6cd5af",
+          "enSha256": "fb569f31e06848d0bb3d120b3130123b1a862b3c315d39b8d10f9765b6b263a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "משום שכרות",
+          "proposedNote": "Historical account of Rav avoiding a public ruling after a festival due to intoxication concern.",
+          "heSha256": "cf02c7360ea4084a8877eea413ac810148ff6b3a60802ec2d17b7a84a6c3d1a6",
+          "enSha256": "d351408ef2541a3fcf0048310a6ec65499c9feb2af3c692034fc34074c1f12c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מרושלין מסולקין",
+          "proposedNote": "The apparent plain reading of the baraita is challenged and reinterpreted on 18b.",
+          "heSha256": "6548c930fd8e97902c51e85660ca75c63bc858657149f128052ddd87ee145f10",
+          "enSha256": "6991c0a3d4746d930912a18693b8e49bcf299993bb05f62cf341de10321c07ad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d33ac63adfc6169c9446e955413d68f034d476f29b4cc5bfbb09c54d7becc1ed",
+      "proposedDraftSha256": "a6c13d08b7bbff4a0700faafaab68f6e29f7cc9f4c3a75d2764664b8ac87b5d7",
+      "textHash": "07602432",
+      "reconstructedSourceSha256": "b4af09313b613e6b0e1b9c84bff91b8a7a10593213c0d38240c66a4887e04bc7",
+      "words": 493,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs: clothing fit, two versions of Rav, garment corners analogy rejected, blind garment inclusion, flax and linen properties, belt wording.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כסות סומא",
+          "proposedNote": "This legal derivation includes blind people’s garments because others can see them; avoid presenting the ancient night-garment category as a general accessibility exemption.",
+          "heSha256": "601c2af8ff997831e00a8342478d5e2517fc5811d15ddb5e28a4e31ed65f79ad",
+          "enSha256": "73236dac02a1397068446c1edb0f64cdadcb7347e88287e44c6424a2a147ca02",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "יש מהן למצוה יש מהן לעכב",
+          "proposedNote": "The list mixes ideal and indispensable qualities; do not imply every characteristic invalidates the service if absent.",
+          "heSha256": "252001c8321c716c0e14b7c532945d69162d9425761d4b5630bd29f834fc9a1c",
+          "enSha256": "d47822e374129bf4f39fe3da80718c8eac36c408fa9641ec3e5f49da3a45e51c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "גמרא גמירי לה",
+          "proposedNote": "Ezekiel supports a previously received tradition rather than originating the rule.",
+          "heSha256": "310d9ac70bb0e677909de3eb60a9633777b0ffd657a90b7e86ed06080037e8a8",
+          "enSha256": "261f72afb3ae117f62715585d23842cf3e90d7c67d86a9c94186e0e0656c543c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5e69e29a9eee03529883f67310e270482a63957d14eb8e35803c37ae56111283",
+      "proposedDraftSha256": "92c3ce944b5e48e2ca97092aaa9ac457b818aa82f4302bde8ba2a8d16736e735",
+      "textHash": "dd827533",
+      "reconstructedSourceSha256": "229de14569b1c5162ce1fffe1c735bf1896099da60d1702a8a5034957edd0e77",
+      "words": 458,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 26,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "26 pairs: belt anecdote, two sash formulations, ancient healing claim, garment interposition dilemmas, hand versus head tefillin.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דגמי מסי",
+          "proposedNote": "Ancient claim about a reed and a wound; not evidence of clinical efficacy or a practical wound-care instruction.",
+          "heSha256": "7b49d09c2e547bc9e4d3dacbb7b89d70427312170e741f5a8efc17e390fffb2c",
+          "enSha256": "c9f399d6f1f328fe8d3f5eabb6b30b85b571c4d26b577590c23198b63e3f581d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לישנא אחרינא",
+          "proposedNote": "This second version explicitly concerns interposition; the first concerns additional garments, and the relationship to Rava differs.",
+          "heSha256": "32f8638f70ce867c1141cb7be506cab86d9c85278e3c5053127f0cb5eb8e650b",
+          "enSha256": "2f4b6fe72b313bb9d02c9b8c895ec0821ef875bff1ff61cb7dc481bea94d758b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לילה זמן תפילין",
+          "proposedNote": "The night-time tefillin opinions are background to the Temple interposition question, not a comprehensive current tefillin ruling.",
+          "heSha256": "e1271e7e30c2939971b3467765cce8557b9d98e7a28547441c1335551c9f26a8",
+          "enSha256": "29194b961ac8d94a4197de82335057574b4e9dc4538f0e973b1a428fc75e88ba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e1b9fdf22b47eb4e24d61807e42d681fcb673f4f30caeae382855e62f8f5654a",
+      "proposedDraftSha256": "40b899ff74c97365b42ab327be367dee8865b09dbc43f25536a41d0f3bdeecfd",
+      "textHash": "73ae6dd5",
+      "reconstructedSourceSha256": "54afe0626d12f8619cccc85aae1529cf80702c8bdf7a33571fab2387bb4761d1",
+      "words": 488,
+      "rangeCount": 30,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs: concluding tefillin distinction, two separate mishna clauses, rejected initial verse derivation, alternative proofs, two overnight sanctification baraitot.",
+      "translationIssues": [
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ושירות מעומד הוא",
+          "proposedNote": "Ancient priestly ritual stance classification; no general judgment of disability or eligibility.",
+          "heSha256": "44d00cb3d1f0acf13b0b7eca307d0dc3f0fb8697be64e3115a12fe6cedbb6537",
+          "enSha256": "080b7f86b3f6fadbf4771595ef92cd61576a75a0ca7c3860e3c1475f9aba7ec9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לינה מועלת",
+          "proposedNote": "The dispute concerns lapse of ritual sanctification across overnight intervals, with separately discussed continuity of service.",
+          "heSha256": "2a32aa18729e025cc54beb9495c960dba767a0c474b0602a43eddd599d3e0fff",
+          "enSha256": "382a41974d8322e5d7578ab0386dd4c8d919b9494596300649f59d04bd21021b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מי שאינו מחוסר אלא גישה",
+          "proposedNote": "The verse is assigned to the particular second-washing question; it is not a general dress or washing instruction.",
+          "heSha256": "a545641bc0091daa2122dd4eb626f711cd145f4706ddfb43bece5a661a7e0cf6",
+          "enSha256": "fbd954965b3207a83ac04439eb63617c1727095cc0f3163905d25c0f83657196",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "baf5fc6c50d4f5ad1f654dc5371a8ac3e7535c911729bc8104eab23d9891e73b",
+      "proposedDraftSha256": "45f715c110bd2f0e6c96103c0661d30ce1be5f08ddfed82bd59e4cf227cda1fa",
+      "textHash": "68712703",
+      "reconstructedSourceSha256": "6a523bdb1d9d751266978c6abc68880b7ba9727fe2b68534dc33094e294e7068",
+      "words": 396,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: Ilfa competing reports, need vs fitness, rejected proof from Ben Katin mishna attribution, alternative readings of pre-dawn sanctification.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא צריך לקדוש או דלמא איפסלו בלינה",
+          "proposedNote": "The contrast is between lack of need and invalidity of water; the disputed report does not unambiguously settle it.",
+          "heSha256": "ca5c9f4c3ad9450ab6ef0f71818b95f6a9b9a7143f19678b6c7cbb9bbe698607",
+          "enSha256": "73b9c3c9b71b87ec6e6cf20e76c8b4bd80682113e98d6a1604aac948c3fee17a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "איזהו צפון",
+          "proposedNote": "Historical sacred-space categories and author identification, not current construction or ritual directions.",
+          "heSha256": "a552966b0cd71be64643b41a972b714aca27c316bb896fde58451331501ffa7b",
+          "enSha256": "ff909e26e07f09bc026aaa1a5f485d0794c0f67f5599d57d11a08188768320a5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בתחילת עבודה ולא בסוף עבודה",
+          "proposedNote": "Rava attributes only qualified agreement with Rabbi Elazar son of Rabbi Shimon to Rabbi Yohanan.",
+          "heSha256": "8c0bca67bbf220a6e2558f9b578e2c2875bf7f20cbe1b77d12eeec7d947442ab",
+          "enSha256": "c11da3d04cb7ad5cd2890fbff29b91c7899e3f0c6a949936da39432f84af4f70",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "13865db271ae1e9e04145915086c11c8d4b980af291e3d9ce45d33d1d3eeafc4",
+      "proposedDraftSha256": "43992b89430ce0323931e8581573446c8e71d1fe1236d1cda49b72885deaf3b0",
+      "textHash": "46530aaa",
+      "reconstructedSourceSha256": "efa32a612a12e449ee32cc2beb46a22ea908ccfe19242ccde899c4726ea01502",
+      "words": 370,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: mishna reconciled with new priests, whole-person departure distinction, bodily-relief and red-heifer challenges, whole-person impurity dilemma.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אם תימצי לומר לינה לא פסלה",
+          "proposedNote": "Leaving and impurity follow a conditional chain of dilemmas rather than a settled sequence of practical rulings.",
+          "heSha256": "4a8693a76c9527a15b92b85193c19b86f49260701ab3c2c0a3c2cb70d232cd78",
+          "enSha256": "71639c74712414ea405f8937f5dc670d75a068fe7e8b0948e4fefdf587efe0c7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כל מעשיה בחוץ",
+          "proposedNote": "The red-heifer comparison concerns ancient separate ritual categories and does not establish a universal rule.",
+          "heSha256": "5bf635422408f99129b59320d26c84cc319fb1c9ab466b851b6dd1df5d12c1a6",
+          "enSha256": "2f1d242d086e86c055eb259e93fb349167faca5fa67d9d4d6af7588871f93c8a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "סמוך לשקיעת החמה",
+          "proposedNote": "The narrowly framed hypothetical avoids a separate lapse of attention caused by extended ineligibility.",
+          "heSha256": "b4417628e48eb2ae375d1380220be80b9b79710eb3a79f97c2c95d0c064e43ac",
+          "enSha256": "31e4e76106feea63ea3c1a75ddb1e40845daa5269069b73273fe204c8ed3ff11",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7a84c7640f68d8ce51500cff4f8f57ca14a0de916a507c8e0c9eed97bfdee62b",
+      "proposedDraftSha256": "da79ec7f24819a4fd2b4cf43bd240e7a3be2169f156276413f43113c1e34e63c",
+      "textHash": "47571572",
+      "reconstructedSourceSha256": "1b8152c0f56e1d7ff5b89aea04fce9a192809a6383024916794711876e3dfa79",
+      "words": 179,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs: exception to whole-body impurity argument, unresolved Basin immersion comparison, competing water expiry and night/day distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מטמאין היו הכהן",
+          "proposedNote": "Ancient sectarian dispute over biblical ritual impurity categories, not a procedure or instruction to contaminate a person.",
+          "heSha256": "e60a97ae78b4d9ed04e3a2bbea0afdf0f7736fe1d2c9a8d72746f344d5ddc6ed",
+          "enSha256": "ed127a4ccf02982a878de94bea9182376e2ea2c77a88df2caac6b952d3098156",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מי מערה איצטריכא",
+          "proposedNote": "The immersion analogy is rejected as decisive, so neither direction of the original Basin-dipping dilemma is settled by this proof.",
+          "heSha256": "5d70af5a8c5c9b0b2478141203b92cf8f3a6a41ba4745e48e3039214fdf6f403",
+          "enSha256": "c339695720bed512ce00a9632b94df0e949af4ea08a7d895c4097160aa2b7a3e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "למימרא דלעבודת לילה",
+          "proposedNote": "Separate overnight fitness of water from its use in the night and the safeguard about raising the Basin.",
+          "heSha256": "6e9ad28d447afeb985714613a3c4bc9042c9db2c10a74d19180a4d81726674fc",
+          "enSha256": "8bf68d2565979ef815256cb8d52da88d53e8099faf4a5399aee37feec3b56244",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5180cf0df3226a52d0ecde38f13081e9761b89d831ceb7b838b3b18b6e920377",
+      "proposedDraftSha256": "063a993dd0eade7f19103ee0a26a384ceaf011b626e40e245bebb6de7f21fbc9",
+      "textHash": "db539a34",
+      "reconstructedSourceSha256": "1752584989442807f28df15c226a9e3611898022dfacbc854b94eeeef0cdad66",
+      "words": 183,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs: safeguard versus actual fitness, Abaye/Rava reconciliation, no need vs prohibition, two audible signals and minimum-capacity challenge.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "גזירת שיקוע",
+          "proposedNote": "A safeguard about submersion is distinct from the rule of actual disqualification.",
+          "heSha256": "a72c06c9c964d6e6e28e4f729c20ae6815c2e94a3cff7183d9cd2494f52d01a0",
+          "enSha256": "c28d4e4694ede1a3f6ff8eab94149504fb955d16ffc997204fd81ff878327b3a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אין צריך לקדש",
+          "proposedNote": "No requirement to repeat the sanctification is different from the water being unusable.",
+          "heSha256": "ee63a4e232f7613944430403332128cf041c6557b9e8a05f12fba3ce44390f2c",
+          "enSha256": "7c20ff016756932fa5427b319c9e44e0aa1a302b800a9335261ac1bc1f0d9b4e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ארבעה כהנים",
+          "proposedNote": "Ancient Basin legal threshold; not present-day water safety guidance.",
+          "heSha256": "21b7d318c19a9376fac3b907a8eedb3e00285f81b61c3681f46d37e62810609a",
+          "enSha256": "0c38731c546530c4436e6048fc852553f582d4deec3f83ed2b5683e8dc026444",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
