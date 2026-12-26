@@ -1,0 +1,430 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "50a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "964e4c9f3affbc21212fe3f2bb59f3da85fc7d60c81aa3d418db55f474d78a6a",
+      "proposedDraftSha256": "5fa016c219c21ba6415e7a314eac62d113ee6ad8df2f571bd55cad616e2fe0d1",
+      "textHash": "5566dff5",
+      "reconstructedSourceSha256": "c6405c417f82cfcf935079fb2053aee9fa0b2f15a905aef490f03b727be0d7f9",
+      "words": 315,
+      "rangeCount": 26,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: Rabbi Meir’s analogy and its limit, competing anonymous mishnayot, tithes, pe’a criteria and case of endives.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-law",
+          "heEvidence": "שלא בסומא",
+          "proposedNote": "This is Rabbi Meir’s disputed inference concerning ancient adjudication, not a universal exclusion of people with impaired vision.",
+          "heSha256": "03924022c95a1f29b08ff46775b4904ed3fb3a716e326b272db14a43ec96b27a",
+          "enSha256": "1f04f2cf00e2fa1888011057f514bc33a0f3b1698bbb834e5f58055ab3950f34",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "גידולו מן הארץ",
+          "proposedNote": "The exclusion of fungi is the relevant ritual-law classification, not a botanical claim about nutrient uptake.",
+          "heSha256": "f83d7724d6e3b3ba5b37bae31f13a76748157057834c006fc61d4890c54db67d",
+          "enSha256": "7c396f5e741bfc363a46105ab5d7509fe75b0ea9ded59ba4e45ec4c9f9951f3b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "שומים ובצלין",
+          "proposedNote": "The garlic and onions are subject to pe’a despite the exemption of surrounding vegetables; the cited dispute concerns separate beds.",
+          "heSha256": "de60bbc810cce61f0055d05a4f080c200473959cfaed43dabef31dcf4567b4ea",
+          "enSha256": "abee6f9d94f166eec76dcfa8d6ba31f6984ebec21b1195b23490e71bc7adc46b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "50b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e74438175ecfe31cfe4056702c53aa420bf0619732c1431353642fd293452461",
+      "proposedDraftSha256": "86830f860b5d66007411e55c467fcf3474a995e0d583bf078f610611b9da02f3",
+      "textHash": "d18aed55",
+      "reconstructedSourceSha256": "11089f3304cbc046be9a425676d80de2945cefd7bae3ba9521616e70c833614a",
+      "words": 298,
+      "rangeCount": 25,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: post-detachment designation, Yavne bird alternatives, baraita winepress setting and severe/light impurity argument.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "דאיבראי ממרה",
+          "proposedNote": "The key wordplay links the wild bird to an escaped domestic hen; the detailed chick narrative is an explanatory interpretation.",
+          "heSha256": "bf3a6a9871696be1405036a050effd545d3be764358922479becded2a70c4265",
+          "enSha256": "1beb85f97f8231471a1668a841b79f2693950e470ce74325e48e14eb59cd7ddf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "mnemonic",
+          "heEvidence": "וסימניך",
+          "proposedNote": "The Ammonite passage is only a mnemonic for the names in Rav Pappa’s distinction; it does not establish the bird’s legal status.",
+          "heSha256": "91ab07eb461cca669a68c5c2832954efbed8a971de7f06cb85260667d5629666",
+          "enSha256": "0ceed1efef2146c79f16b266eb3d5ff755552b1789e9b185c74af1adfc3edac2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "species",
+          "heAnchor": "נבלת עוף טהור בכפרים",
+          "before": "a carcass of a non-kosher bird",
+          "after": "a carcass of a kosher bird in a village",
+          "heSha256": "4f336c33587d39c8d12d1aa537fedf7ee59fa920ab4a29cf91981a161f316895",
+          "enSha256": "64981ddab40fd9331ccbea33d8c0598a1dbf5915d3c2771b5df042babb1aaea3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "326e3ea564c078d29b55a5c2c74719f61ef931c102adc803b73e348ed96b183b",
+      "proposedDraftSha256": "eae1d66a9bb9e05473938523c72bce5c153c04f56dd5aae7d14afae996969858",
+      "textHash": "d284f6f0",
+      "reconstructedSourceSha256": "0bb3b5940eac43fb32a4534336e16806cdeb295752e4f6bd43ac1844961f192c",
+      "words": 355,
+      "rangeCount": 22,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: alternative refutations, preparation distinction, Rabbi Yishmael school, tithe intention, rejected supporting proof and ownerless vineyard.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "ritual-intent",
+          "heAnchor": "שלא במחשבה",
+          "before": "without one knowing what is in his throat",
+          "after": "without designation for human consumption",
+          "heSha256": "5d37f3be7f834ea8aaffc86bd0849f9f735803633a5b74a0b82f1847493b763d",
+          "enSha256": "ca3a7ca5a6cdb6d1da3639ea72a0345251d6a7964bd918ed99a3c71439f29656",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "source-form",
+          "heAnchor": "והתנן",
+          "before": "didn’t we learn in a baraita",
+          "after": "did we not learn in a mishna",
+          "heSha256": "5bc675be12038e0717d9462a195411f01a16f156fe577c7a0e96c97f15338894",
+          "enSha256": "493cacccafc421dd07caab0f530fb7750a8f69bbd2112e8498420325fe38ebba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "source-form",
+          "heAnchor": "דתנן",
+          "before": "as we learned in a baraita",
+          "after": "as we learned in a mishna",
+          "heSha256": "a554a500de0a9d8b01dcf6afba64cdc88324b478545b297d76682c466d8698c3",
+          "enSha256": "d2a4997d77a03e0117160477e6030e5d5aebc507d69fa15945bdc43876533e48",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "50d70b9dadb94afe31e34471a676110bdd324e246d0e194be72cdebe6d19ac15",
+      "proposedDraftSha256": "493198f7d71112f62091a069d9dcd0a704c56682d95b3eb70b598eb835f51973",
+      "textHash": "8b95124f",
+      "reconstructedSourceSha256": "18baf3b758db7e7da88e799833c7caee1ce47cf8aec8d57cb339d005531bbc92",
+      "words": 399,
+      "rangeCount": 28,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: spices and direct food use, first shearing, Sabbatical sanctity/biur, signs and lexical proof, before/after blessings.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "source-attribution",
+          "heEvidence": "דתנן השבת",
+          "proposedNote": "Rav Ashi reports the teaching before Rav Kahana, whose comment develops the default designation; the subsequent mishna is cited as evidence.",
+          "heSha256": "6d167e076c75545a1a37b216fbff06c17853d1393d9c78a97b8bd7d9e80e85b2",
+          "enSha256": "329d47634dabe2313282fd28a16e6586791849cc770a450ac3fef923931814bd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל שיש לו קשקשת",
+          "proposedNote": "The mishna presents legal identification criteria; the horn/hoof implication is not a complete independent checklist for kosher land animals.",
+          "heSha256": "66a261ae8efdc29c5be47be70e972108ffc0a237c319078dfda219383c31579e",
+          "enSha256": "ce5548de57285fe397c5692d1620963c4e34d0ec56b972e9a7f9b1ddc23b5731",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "punctuation",
+          "heAnchor": "יגדיל תורה ויאדיר",
+          "before": "(Isaiah 42:21).In",
+          "after": "(Isaiah 42:21). In",
+          "heSha256": "0ebd634b35806350f404be572e0c8f994e51f960f9d5fa7704781db9763c0b21",
+          "enSha256": "2a0c95c2d31828b74bdf49d8d9a14202e7e2e7eae8d89de64a03375e87f6e27b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c425f2a1467efddab3e60afaafe852dec34528185c76ca5c8c14fbc80fb38701",
+      "proposedDraftSha256": "b92a86853006ad6ce755bb9268499b7d2c2df2888ca655de52dd6f5d1d625997",
+      "textHash": "056547b1",
+      "reconstructedSourceSha256": "0e430ee2124d5b550e6482a2c0860707e04477c395c9db0eb258db9178fce7cb",
+      "words": 474,
+      "rangeCount": 28,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "25 pairs checked: fragrances, redundant mishna clauses, refusal dispute and case reports, signs, attribution mnemonic and Job exposition.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-law",
+          "heEvidence": "בן סורר ומורה",
+          "proposedNote": "This is the age-bound category in a historical legal text, not an authorization to harm a child; its explanatory fertility assumption is not modern medicine.",
+          "heSha256": "5f1079a0d1cf20d94b258677ef5fb8dc8a390b2b411f7c35e40608f63b247aad",
+          "enSha256": "b1fe9408a5ecc9fe34f5a483be65915c17f3e8b87130023c358d2ca4231390c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ובכתה בכייה גדולה",
+          "proposedNote": "The base text and vocalized witness preserve different readings of the weeping; do not infer a specific legal reason or harmonize the variant silently.",
+          "heSha256": "bca624095e6946906e3412169aed8662609817438ec242dcaf59dd02c9534e17",
+          "enSha256": "94e5dbd66ddb5ac2a8737418dca7426541287b2254887e205801ddc9eb7c12e2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "גומות אף על פי שאין שערות",
+          "before": "two follicles next to each other",
+          "after": "the requisite follicles",
+          "heSha256": "bed9333bca66ae24911780f533a87603e2b5d16d5a771d6ccf144e9bec1aa027",
+          "enSha256": "3edadbf730cbc00fe71b9c15150c5f246bddd3084b90cc9c5c553be813f04323",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7fc5cfabbb5df376ad93f0b4ad5953285eeacfbf8aec27b50a446ef55116893b",
+      "proposedDraftSha256": "792383947a9d8e84a06d6111f6ab79b33fea01d07eaa224fc624dbb6e899b669",
+      "textHash": "17b06f46",
+      "reconstructedSourceSha256": "5cdc33522b2f2d48b3bf433143bfc7b25e8e082d5bee2fa42eec555e1e470418",
+      "words": 471,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: homily versus legal rule, alternate refusal thresholds, measures, uncertain stains, garment distinction, exact gris-plus threshold and twilight.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "מכחיש מאור עיניו",
+          "proposedNote": "This is part of Rava’s Job homily and is not a medical relationship between hair follicles and vision.",
+          "heSha256": "2bf08573117566bef312844c96ae8e2d9a218015f87cfb718bebbd837b0a0d48",
+          "enSha256": "30bf08b90b8dcc5bf433be7a76bb2fd0ac24e5c9d79e56425ec1a7a29d620a96",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "בגריס ועוד לכל יומא",
+          "before": "at least one split bean for each of the three days",
+          "after": "more than one gris measure for each of the three days",
+          "heSha256": "d9073a23c80168061a21df4fa24a298f09717cd88e89680199a8b88adee39593",
+          "enSha256": "73956203b5431cc959234fda45c251d3e66fe7b3b67377ed21987e9f6cdef1df",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "בגריס ועוד לכל יומא",
+          "before": "at least one split bean for each of the three days",
+          "after": "more than one gris measure for each of the three days",
+          "heSha256": "d9073a23c80168061a21df4fa24a298f09717cd88e89680199a8b88adee39593",
+          "enSha256": "73956203b5431cc959234fda45c251d3e66fe7b3b67377ed21987e9f6cdef1df",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "שהן כגריס ועוד",
+          "before": "an area the size of at least a split bean",
+          "after": "an area larger than one gris measure",
+          "heSha256": "bef8f4aa2822afdcc21f5925b669fb3db170d002b4ef6e236e8f3408bf4305f1",
+          "enSha256": "5cb48ca29c486d965821b5816b78f371cb63a7fdb74d6fcc7d0dd339046b0cb5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "53a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "642eb7f48e9bf8196d78c67264acd226e9d7aed2ceaf80dcf2ce6564f2e82c02",
+      "proposedDraftSha256": "593f35219bc49cb553eb21dc3d2ecdb354187248f3ac95516eeb6328df73bc6e",
+      "textHash": "d3bcd057",
+      "reconstructedSourceSha256": "17e02e53e4e3c6ad5e9db1dd0ae2e1d394016daab3fa24928df925c92587edaa",
+      "words": 415,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: twilight intervals, competing inferences from Rabbi, second baraita and two-transmitter reconciliation.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-law",
+          "heEvidence": "כל בין השמשות",
+          "proposedNote": "The hypothetical concerns the evidentiary coverage of a time interval; it is not practical bodily-examination or medical guidance.",
+          "heSha256": "34046ddc019d16782ed8b4e4ca610bdbceac8b5b4e65cdfd6b5b3f04e45261c0",
+          "enSha256": "e18a60bf853ffcdca22cfefcd9e232a44cace07c37c05fda3f4006d07ecf643e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אני שמעתי ממנו",
+          "proposedNote": "Rabbi reports hearing the teaching from him in the continuation of a report concerning Rabbi Yehuda ben Agra in Rabbi Yosei’s name. Preserve the transmission ambiguity.",
+          "heSha256": "ac5020062b6fc3af4c69f36204833f6b9d6f826d6119a7baa2d100bd96f2c8af",
+          "enSha256": "7d5af110af6084740e3f497e591842f8001044cd57bf4e03168379a6aa143b97",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תרי תנאי",
+          "proposedNote": "The two explanations differ specifically on the relation between the two twilight intervals, not two independent rulings by Ben Agra.",
+          "heSha256": "a7c57d7d6f0d66b6e4b6713bea3cfa64913e59b91c4d74901f4446bada6ed70c",
+          "enSha256": "af908e79643c03ae5f0d7071901cb9010f834b976388ff337fc845730dd4a961",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "53b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8304aa7e657d289dbc371ed8b67bbb8e2c10dc93b56c4f7a445d3ce93357bca8",
+      "proposedDraftSha256": "39943e4fafc2654f6c17633340d29cb01674e78fe8287dcd85f988df5a3b4084",
+      "textHash": "038ee96d",
+      "reconstructedSourceSha256": "62d553d2439024f28129c992bdfd2e1e850db535efdefb1fdc432004574ebc2b",
+      "words": 256,
+      "rangeCount": 23,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: two twilight versions, corrected retroactivity baraita, day versus 24-hour attribution, examination requirement and corrected mishna parsing.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "תולה כתמה בראייתה",
+          "before": "as it assumed",
+          "after": "as it is assumed",
+          "heSha256": "16d4de8a5bf2c29951f392b22acd3be5fc4b5b692c8dc2671f9266d34a6b1b27",
+          "enSha256": "cd1acbb4229b8c81c67136408791ff1c7972b6810530898bda57b385ed7eea35",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "והוא שבדקה",
+          "proposedNote": "This line states the examination condition without explicitly naming a seventh or eighth day; those details are explanatory context.",
+          "heSha256": "facf21864ce3d6d7a25734a35e76b9a13bc9dbb91dacc19770fac1613992a07a",
+          "enSha256": "9e183c5dd71ad0595321985525cf6c2177a2f8c101bc1ae310e5b9d6283f7431",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תחלת נדה וסוף נדה",
+          "proposedNote": "The Gemara challenges the literal combination and then assigns the pairs to two distinct temporal boundary cases; do not present this initial wording as a resolved rule.",
+          "heSha256": "6b9c8e1d5d3a5763ec464e463bbc0ddc3cfee9c10e3c4fc9dc13c6d26ee9a429",
+          "enSha256": "e41cbbf1036389f48a260e7c405238e667c76fc150fac281cd51970d2cdd50d1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
