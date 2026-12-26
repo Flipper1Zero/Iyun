@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Meilah",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceProvenance": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/meilah/build-review-source.mjs, not live reader readback. Loop i=2..41, cwd adaptation, stdout-only map SHA256 b869518425cc462e88c125b4f9415ba3ed33987c790de55136776daedec44715. Input SHA256 Hebrew 19676a143e57405bd2b099952515d0171a1f3e88f3455df4306fcef4ff2eaa6a; Davidson English 1678e79ab85120f3a472cfdb7ab376988570a4e6ec646b7134cdba6a24773727; merged Hebrew 924c9b38e36f62a3f1821e2865a1b991de08be835929d19860521d28b78fec03. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
+  "witnessSha256": "b869518425cc462e88c125b4f9415ba3ed33987c790de55136776daedec44715",
+  "reviewed": [
+    {
+      "daf": "14a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "14b",
+      "segments": 9,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "15a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "15b",
+      "segments": 15,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "16a",
+      "segments": 7,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "16b",
+      "segments": 8,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "17a",
+      "segments": 15,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "17b",
+      "segments": 13,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "14b",
+      "kind": "absent comparator segment",
+      "proposedIndependentCorrectionOrNote": "Raw English has only indices 0–8, while Hebrew and merged comparator have index9 הדרן עלך ולד חטאת. No fabricated pair; count 9 actual nonempty segments.",
+      "status": "draft",
+      "rawSourceIndex": 9,
+      "hebrewRawSha256": "4511304dc1b94768bf2642afdcae99da78ad20b833c961e71dac676c6b4630e6",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "We shall return to you, Offspring of a Sin Offering."
+    },
+    {
+      "daf": "15a",
+      "kind": "cited source",
+      "proposedIndependentCorrectionOrNote": "The preceding citation is explicitly והתניא, Rabbi Yehuda HaNasi's baraita, not a mishna.",
+      "status": "draft",
+      "translationIndex": 9,
+      "hebrewWitnessSha256": "1e8d3fd6d3959b02f3ab667ad0043cd2460063fc262a824aaff2f4f2a03e6b6c",
+      "englishWitnessSha256": "eb436ba4a6ac8434561266e875583ebe8d38be5d82e889e157c23398d0dfdd00",
+      "independentCorrection": "The Gemara provisionally answers that the cited baraita's liability is rabbinic, despite its scriptural support."
+    },
+    {
+      "daf": "15b",
+      "kind": "source versus commentary",
+      "proposedIndependentCorrectionOrNote": "Exact mishna reads only כל הנבילות מצטרפין זו עם זו וכל השקצים מצטרפין זה עם זה. Specific lentil-bulk and lashes discussion follows, not explicitly stated here.",
+      "status": "draft",
+      "translationIndex": 13,
+      "hebrewWitnessSha256": "d62d3d845b872ba6d7520c935c8e91de37c1d0c93e580dbf88d68a8a191d6707",
+      "englishWitnessSha256": "e9925e4bad610054eddb47565bf274e2d7a5d2a85c3deb76406cd043c85d35da",
+      "independentCorrection": "All carcasses of the neveilah category combine with one another, and all sheratzim combine with one another. The Gemara proceeds to examine the applicable measures."
+    },
+    {
+      "daf": "16b",
+      "kind": "qualification",
+      "proposedIndependentCorrectionOrNote": "Earlier resolution כאן במיתתן כאן בחייהן; Rava limits species, not elimination of live/dead distinction.",
+      "status": "draft",
+      "translationIndex": 6,
+      "hebrewWitnessSha256": "5cf6492544640080ab9a623ad0d71059a605f007e50af736b2760727b87cd71b",
+      "englishWitnessSha256": "d0acc7d48b0f3b32bb90f5d1960570b8231b3a9e85ee458ac26d6d443ba88014",
+      "independentCorrection": "For dead members of the eight impurity-bearing species, the exceptional lentil-bulk threshold applies; the earlier discussion distinguishes living creatures, and other species fall under the ordinary olive-bulk standard."
+    },
+    {
+      "daf": "17b",
+      "kind": "provisional scope",
+      "proposedIndependentCorrectionOrNote": "Shmuel in next segment construes non-combination specifically for rabbinic hand impurity and combines for general eating prohibition.",
+      "status": "draft",
+      "translationIndex": 7,
+      "hebrewWitnessSha256": "7f2371e5ca06f8f013d8ec2a7ad7a999e64e547f9ba9334cec561a607ff8d332",
+      "englishWitnessSha256": "e96c6bb3d1b6fc2ae6b7eda8d162f74080fe8c030590a5b7f6f1a48f7ec3b4f7",
+      "independentCorrection": "The mishnah separates piggul and notar as distinct categories. Shmuel qualifies the statement: no combination for hand impurity, but combination for their shared prohibition of eating disqualified sacred food."
+    }
+  ],
+  "untouchedGaps": [
+    {
+      "daf": "14b",
+      "kind": "absent comparator segment",
+      "proposedIndependentCorrectionOrNote": "Raw English has only indices 0–8, while Hebrew and merged comparator have index9 הדרן עלך ולד חטאת. No fabricated pair; count 9 actual nonempty segments.",
+      "status": "draft",
+      "rawSourceIndex": 9,
+      "hebrewRawSha256": "4511304dc1b94768bf2642afdcae99da78ad20b833c961e71dac676c6b4630e6",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "We shall return to you, Offspring of a Sin Offering."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reconstituted exact Hebrew source and compared the licensed English export, independent corrections only; live shard unavailable."
+}
