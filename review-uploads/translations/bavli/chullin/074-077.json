@@ -1,0 +1,394 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "74a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ab9bc6d6ff8de7c439fc39e7bb0ebb1e123db57ddd6663fcc9081933f04b0ce6",
+      "proposedDraftSha256": "53175d8eb021ddb77f628180b60cf4b14e854f38f9b4ea4b1af61f0ac2d2f969",
+      "textHash": "01d9c9d0",
+      "reconstructedSourceSha256": "4652fef7e69ec2a740425366b3f8ade3ca79aaba7674b5731389c5a2ab192cab",
+      "words": 368,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 17 pairs and 20 ranges; distinguish liability, historical categories and rejected proof.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "proposedNote": "Absence of Torah-level lashes does not imply permission to consume; the opening explicitly states rabbinic abstention.",
+          "heSha256": "baf67d2265591311e9f8b8f63f5727dac3a5b77cca3148bf57a2ce6f561abacd",
+          "enSha256": "90129979f6c9b478e5d5c7369551bb9b97113ef392fd42146d310fdfe2098049",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "historical-gestational-context",
+          "status": "note-not-correction",
+          "proposedNote": "The eight-month classification is a traditional legal category, not a medical prognosis.",
+          "heSha256": "5dda2d2afd391d99066c0c7a5587931aec7526069b66e5ccb78553273f4e70df",
+          "enSha256": "94a5ecaa5dc5b36a1b0289fb1ccd308ba1ac9e2b15fbb6e1ac851fece7cf2004",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "provisional-proof",
+          "status": "note-not-correction",
+          "proposedNote": "Rav Ḥananya's attempted proof is rejected in the subsequent response.",
+          "heSha256": "7acb09752a3bd9ad21bf66647a99efa84a81732306034895518de9408f6c2116",
+          "enSha256": "75ece6702dcd31ae27799118853d0d8eed26389aa0d9ce509972bdd0bced1ebe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "74b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d816b9ad556ca9e9d8cc393eca6959f66f0f3af3a8ce9edef44cf7871a5e809d",
+      "proposedDraftSha256": "dbb2e7e1c04db3e0eb555bf7bb17e714b807d847b9ccb344b290997ff26b591e",
+      "textHash": "912cf7ca",
+      "reconstructedSourceSha256": "9de719c6115c11bfe5dce28103c61c7a8aec4fe39d33e90763c42a672e1ee771",
+      "words": 415,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 23 pairs and 27 ranges; distinguish corrected scope, karet, redemption and susceptibility.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "provisional-legal-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The apparent permit is qualified by Rabbi Zeira as a statement about karet; ordinary prohibition remains.",
+          "heSha256": "289ca2a6a8bbac9f9a6ff945b2de34c02b3fade1b12fdb754c81c9e80e0b87e1",
+          "enSha256": "c48ab32a98ebd2b57ffb9793b4a3df4018c9a75585831bb7c58dc9495ea71751",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "source-explicitness",
+          "status": "draft-correction",
+          "proposedNote": "The exact words state only absence of karet; they do not explicitly limit the ruling to blood lost as the fetus died.",
+          "heSha256": "4d215ffeb3a5d5905dca2bce2781b67de9ef1857081ae64f6014b8cc6a1ad0fa",
+          "enSha256": "8c0c01b7c157512b2d85fd7532e9a34d882ba7fb3bcac6fdcf7f80650d2dffe7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "ritual-status-precision",
+          "status": "draft-correction",
+          "proposedNote": "The question is what renders the fetus susceptible, not whether impurity transfers at all.",
+          "heSha256": "9628f2eef9d6822ce0ec4ce8752f73d8f97e22999fd389a52dc37496fc2e0f6b",
+          "enSha256": "3b25d823939daa69009da0bebc62889546112c6b744e524fd1202bae3dc59763",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "75a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "461ed027754c12f8ad050057ad0faa46d0c2e7e5f7b5f7aacf5d17864f914340",
+      "proposedDraftSha256": "749782333aac646f83c717de837cf5b80b0f235d110d499a8c4f9ff7ea17ac6f",
+      "textHash": "3630eb6e",
+      "reconstructedSourceSha256": "ef11e026d40ebbcb8ff7c7e1c86bdf8bdfc1bf55ca768b6b0db6ac7c781ad156",
+      "words": 342,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 17 pairs and 17 ranges; distinguish two gestational transmissions and reverse objections.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "historical-veterinary-context",
+          "status": "note-not-correction",
+          "proposedNote": "The hypothetical tereifa signs are traditional legal classifications, not an assertion of certain modern prognosis.",
+          "heSha256": "c0321a72a1b923105e2adcd69e5068aa2d7e794c6313a4eeaea1ec250334cc0a",
+          "enSha256": "79817d541e844447339e74636610c7f8e4fdda30026d4a19c0abcf7465a19a6c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-ritual-context",
+          "status": "note-not-correction",
+          "proposedNote": "The hypothetical concerns legal status of ḥelev, not an animal-care procedure.",
+          "heSha256": "0d7d251ede4ed100eab3290e47484385e6cd8c2afc5770f0afe84ffce8a4bf2f",
+          "enSha256": "de85343d02e5f383e2904434f24386dbcfaaafc9ffe9a642eb30c31e1e357291",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "legal-time-category",
+          "status": "note-not-correction",
+          "proposedNote": "The analogy concerns an offering before its eligible time, not permission to consume forbidden fats.",
+          "heSha256": "6486ff71c237ff3e95b93c2fd47462d399ef1af0ebafc17495267c01d5c3a09d",
+          "enSha256": "77c1e13c374c1bb6340cde0b68f91392b308bff2c24e3fd75c8fe082869e3754",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "75b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "079ec8266413c02aec0ca26f76e304b12aaadbfa9073781f0b2dc63486a4f64d",
+      "proposedDraftSha256": "ebfb1f6b154a14df2d3942b0c0593920e7b947069901586bad18f2c398fc04d6",
+      "textHash": "583a3946",
+      "reconstructedSourceSha256": "38462301964c8dc60f1920b9d1d3ada8cfa90594cd8766df23b26979ffaa10a1",
+      "words": 365,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 17 pairs and 17 ranges; distinguish reports and silence, rabbinic extension and emergency precedents.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "speaker-attribution",
+          "status": "draft-correction",
+          "proposedNote": "The Hebrew says Rabbi Zeira found Rav Asi reciting the teaching; the contextual witness reverses who encountered whom. Subsequent pronouns are less explicit.",
+          "heSha256": "60d5f2a9c62cc43c9e12df955551cfd76408e39e4af8a6e72704fabfedb344fb",
+          "enSha256": "d30a4deb8274ffd464e8dace689b1584cc4fefd6bfdc6c410aa22abd2c008637",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-legal-category",
+          "status": "note-not-correction",
+          "proposedNote": "The unusual-hoof descriptions are evidence rules in this animal-law context, not any general judgment about deformity.",
+          "heSha256": "8915cde43357770c5511356e721ed42a77ef563998cb7f39ced1729f391a2011",
+          "enSha256": "7d7b69bce194abb37d4da81e00dcb9f07943efd030477b0c87fab4e30a88f0a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical-ritual-context",
+          "status": "note-not-correction",
+          "proposedNote": "The narrative concerns dietary classification after injury, not advice on managing injured animals.",
+          "heSha256": "d906db5ff4c6acea670fc057db0b0084bf675c7210daa3513613ab5fbfee6fcb",
+          "enSha256": "1cb875ec6b36f67064a68d1e1b142626528016715dd9c561f4fcf063f621017a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "historical-legal-context",
+          "status": "note-not-correction",
+          "proposedNote": "The emergency divorce example relates to historical document authorization, not a general modern rule.",
+          "heSha256": "1ab967c4be1bda72225587fa3f0c0c119d0029b831a70eed673cebe154ffffb1",
+          "enSha256": "3db083df118b659697f9400140bf2900a18100cd5cacf6154e018e8bd8ea6766",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "76a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c2c241b90d4272a1a801aab42b17f88db39634c59874d8ec2d7368560891bbe2",
+      "proposedDraftSha256": "33f5374c3ccbdd9c71952caf4511d49b95100236d9da3fc9ff9123c0318af556",
+      "textHash": "533b7495",
+      "reconstructedSourceSha256": "0cb716ecb385d6df9119be2a8edbcbdda881fd826a88a92d3abb5066df6662bb",
+      "words": 349,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 16 pairs and 17 ranges; retain competing joint and anatomical categories without operational directions.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "ritual-status",
+          "status": "note-not-correction",
+          "proposedNote": "The word 'purifies' is applied here in the ensuing dietary and ritual debate; the witness supplies dietary permission context.",
+          "heSha256": "e0dd86bcd2b0faefb730530ca1f84bfaa8d5200f9cd18ad003c74933ae4530f9",
+          "enSha256": "5d74a8b52cc813cf7d28d4712b14e889205d20ef16d029dd64b3deb132f8f546",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-veterinary-context",
+          "status": "note-not-correction",
+          "proposedNote": "The debate is about historical injury classifications, not methods of injury or veterinary prognosis.",
+          "heSha256": "f1ecaa3998458ac15ebb58a530dde3dc556718914e1807888d3dcab91d6d88ad",
+          "enSha256": "7fe7dd08e650deb28a3702bdd9cd2d4d18d5fd28e9a77677578c7050ee57d5b8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "76b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "31b6db6ecce3c6c6b4a730fc1c2ce45a4a995f47d1466f637858818619fd3b4c",
+      "proposedDraftSha256": "85e50f8a8a5b965cfb9686203f338e610320c9eb2afae54d24055824cedbb9f1",
+      "textHash": "7dcf3b2d",
+      "reconstructedSourceSha256": "b3e9ba150edd4154fb8b56a5e71f19dbedcd63b3ac9549a846de91951c4df82d",
+      "words": 489,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 21 pairs and 18 ranges; preserve majority traditions, Western messages and challenged supplementary rule.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "historical-veterinary-context",
+          "status": "note-not-correction",
+          "proposedNote": "Disputed historical legal classifications are not modern veterinary diagnosis or guidance on injuring animals.",
+          "heSha256": "3809f4b57457f938b20dec1d114fb447c32552f82f8942ca43d1b3c912305e06",
+          "enSha256": "465ec86c30da2154fd54d160e103cc3d8a8c686518594cb18fac66327014f93b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "legal-status-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The final Western message adds a carrying-impurity ruling immediately challenged; distinguish from dietary status.",
+          "heSha256": "ff45f6cd97c850656119b56fc2196d327bf32a401d51ad6ff3eb9d073c0f5af8",
+          "enSha256": "1fcd8cb89d798538c27b5ba4cf8e264e1f2ef04c30bc0f54adef4f5b567143ac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "historical-veterinary-context",
+          "status": "note-not-correction",
+          "proposedNote": "The ritual coverage criterion is not a safe injury-management decision.",
+          "heSha256": "d84bbd684eee54b955aae2b4bc1ab0dc6e7c37dfdb937a8832234c8f34c13b8d",
+          "enSha256": "78d54a5a1ba9d43ac791744adbda4007b298ef1aeddd1470f186faf15ec0042e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "77a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fb1833615979535284426b0e55bab832555fb831f1bd6e87b4c1643adca74b84",
+      "proposedDraftSha256": "10c613ccf8e6782baef9f813def72298f7f5a47a5bd25cac2475fa9c91c12664",
+      "textHash": "0b01aa61",
+      "reconstructedSourceSha256": "4bbbab53664679077f9e3c54508b2e007d455e3f99ea602b5d028b6a8daa38ba",
+      "words": 293,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 16 pairs and 19 ranges; retain retraction, rejected proof, historical context and scriptural support distinction.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "category": "historical-medical-context",
+          "status": "note-not-correction",
+          "proposedNote": "The ancient physicians' report is the rationale for a textual classification, not medical or veterinary treatment advice.",
+          "heSha256": "10d50dfd3554b5e7f4b7302076680dc66a4409dab6ad094aa471b9a5b80381aa",
+          "enSha256": "13861c3d9623bf5fea5b2ff4c4ffe82ebc8a05777af35ad3cd61a5c56212ff0d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "historical-food-safety",
+          "status": "note-not-correction",
+          "proposedNote": "The ritual treatment of food status is not contemporary advice to eat placenta.",
+          "heSha256": "21162f1e2700d3c54c352e798eb662eb8a296406ffe8588840bf7f9cdf9b2c89",
+          "enSha256": "c37dfff0d08cde831b8675c9ef68baeb76dac6f9dc932b80b52270fff1107e4c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "source-variant",
+          "status": "note-not-correction",
+          "proposedNote": "The merged wording has a bracketed correction from behema to babehema; retain the textual variant.",
+          "heSha256": "ae2670fd1aed129430b72a3ee9a74cb30412cbab07e7ccd4cabef532424388ad",
+          "enSha256": "e7c8b82736e223e829b076ba7d1ce4d98fe908f95cfdfc14a8dcb3d92279fe37",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "77b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "427a08aecb33ce741cb345abc783af72dcf2c3ba0f08e2e05d1f6d9d050ba325",
+      "proposedDraftSha256": "7bd32169dbf3c61b2978f2cc94170a831feae42df5b60a8967d7b7a7c3b51294",
+      "textHash": "87f2a80f",
+      "reconstructedSourceSha256": "7adff450ea800ef3509cd45f8ca827fa8c69b4bd709e959397de09b27723d625",
+      "words": 276,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 16 pairs and 12 ranges; distinguish food and carcass impurity, corrected attribution and firstborn probability.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "unresolved-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The reply identifies the actual donkey-hide question, not a definite ruling permitting it.",
+          "heSha256": "2de7fd0913bab66397d33a722a6138dd57a2910e85feab8b7242f69917a811e1",
+          "enSha256": "0e86e26fc0165cb92d638cbe4440da412e7f33fb0744047272ec034c6a2188f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-ritual-context",
+          "status": "note-not-correction",
+          "proposedNote": "The fetal-form discussion is a specific historical ritual category, not medical guidance or a general claim about personhood.",
+          "heSha256": "d52686e2afb5609daca526477acff5d3fb4f169e6e06000ad777d5e813a727f1",
+          "enSha256": "e4ccdcd5ef4a56b48ee60fd060cbfe67db7f479c0a1b0984fc47445c686ce0dd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "historical-medical-context",
+          "status": "note-not-correction",
+          "proposedNote": "This distinction concerns the ancient category of prohibited customs, not modern proof of a remedy's effectiveness.",
+          "heSha256": "787b2df7df15816698464e81042dbaad779e67ba3f175d1405d7d6aea89ce979",
+          "enSha256": "1a4ad4e135deddd06c3e4a1b2589d1199881bccc01028bce91f672e3f77a04f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
