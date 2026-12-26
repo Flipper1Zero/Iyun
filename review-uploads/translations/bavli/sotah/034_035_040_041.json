@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "34a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6a99311fccdea63d5cda6b46c33676d2fbb0c57a1e9a9d201896b0cc68e5778f",
+      "proposedDraftSha256": "8bc4fbc504319c99aa1dd6d554455b816e0a3894b6195d672c4ce51141e37e94",
+      "textHash": "f8e72127",
+      "reconstructedSourceSha256": "f8a37429537d3ce5e55d3e405b076553f8eb8f4d6f216bc83dd51262ffde4f3b",
+      "words": 383,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: Jordan crossing, competing heights, memorial stones, attributed measurements and spies’ loads.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "יתר משלש מאות מיל",
+          "proposedNote": "The height comparison belongs to the attributed miraculous account and is not an independently measured geographic fact.",
+          "heSha256": "c5dfbfc0814f1440c7d2b6078ed7e412e170338f3d51a8f3e44d86515ce99cad",
+          "enSha256": "76112074222ef471dd19d8dade08aa60000a28714d0da032d1ae229eeb2021e9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "units",
+          "heEvidence": "כארבעים סאה",
+          "proposedNote": "Seah is ordinarily a volume measure; the text expresses its load estimate using that measure, not a precise modern mass conversion.",
+          "heSha256": "bd40ead92d04a54678b348c10e1a1fe429ba2c5adc3e55bdf5d6aa51b92ccad3",
+          "enSha256": "2dd0eac6fba7a8d664b588dd9f77fb7b27ca03e990ed8cdd4ec2baf07cb2f0f1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "inference",
+          "heEvidence": "בשני מוטות",
+          "proposedNote": "The initial four-carrier inference and implied estimate are modified by Rabbi Yitzḥak’s eight-carrier account that immediately follows.",
+          "heSha256": "6dd4930432681d999e87aac5c248d9df410fac2b7deaee2611c4c233f14f8e73",
+          "enSha256": "400c4db357bc8b01cbe528f5801abe202bfeb24caea1f91b11440f6409216ea7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "34b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b6cc5661168a15b50459bbcfa50d6c4d2b6a59de1646e7728652421c8df26dc0",
+      "proposedDraftSha256": "e80b6bc1d87f8b8ac39f2cd25553a20053c83cf5741c60e44707b12bfbb23175",
+      "textHash": "2e6c5df6",
+      "reconstructedSourceSha256": "e0dd78c8e9d63c4a5ccdce0bbbc8f4cb206ae1247bc6688fc50f4c0ef9c806d0",
+      "words": 399,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: alternative formations, agency and names of spies, Caleb and Joshua, Anak traditions and Hebron’s qualities.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "וחד אמר",
+          "proposedNote": "The two reconstructions are transmitted without assigning which of Rabbi Ami and Rabbi Yitzḥak Nappaḥa gave each view.",
+          "heSha256": "0f5ad7e6932d8ac088f69c8962f3c133f696881f6ac18d360b3991e7fcdce769",
+          "enSha256": "526e2ab5cf8019cd413e0f549792daaf48d3de5cafd44b583f6fd4cfee089f16",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "מרגלים לא נתכוונו",
+          "before": "When the Jewish people asked to send spies, their intention",
+          "after": "The spies’ intention",
+          "heSha256": "a362dfdb005b944965891fea550066e2045c16ab42293288da442c7b3d4ab126",
+          "enSha256": "aa49f47ff41e0b9e86322079ed5e9f4bb859950716eae7bac95ca59e0234c240",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "interpretation",
+          "heEvidence": "שעשה עצמו מך",
+          "proposedNote": "The literal reflexive formulation is ambiguous in this homily; the comparison witness supplies an interpretation referring to God rather than silently changing the Hebrew.",
+          "heSha256": "a2bc9989e99e3f76895da9441dfb30d2caa1fbb1a6e4909ee4789741baf2e02b",
+          "enSha256": "2e5f6ec2f3b8d7e5e64af23df180fc5b60db08cc99c1447c38bf7042e9a70265",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "93253327b1379de95b4cedad9b1e857ec29736a2d62f5232f9af6f5411e98385",
+      "proposedDraftSha256": "423db7035d0c2abdadc1d5bfb688c0102b3d0528bad6724817e0e8773b38de31",
+      "textHash": "afaf4363",
+      "reconstructedSourceSha256": "ee9b82f85fd725c522fe05b8ee10d3e52efab7895cc0e2988b691f920a8c68ab",
+      "words": 645,
+      "rangeCount": 37,
+      "oldRangeCount": 39,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: spies’ counsel and reports, lament, distinct punishment traditions, Ark and Uzzah, David and Beit Shemesh.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "ethical-context",
+          "heEvidence": "כל לשון הרע שאין בו דבר אמת",
+          "proposedNote": "The statement explains the biblical spies’ persuasive narrative and condemns the slander; it is not guidance for deceiving others.",
+          "heSha256": "5852cff8a30cd7b302e8d33c99526ca6cb85d41565d5fc9bf7ac987a1e0e752b",
+          "enSha256": "999d1eeacf9399b16e1db7eb6aff082fbd5c76af97a3e1e1a5ed2a17a422801b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "באסכרה מתו",
+          "proposedNote": "The two attributed explanations are distinct and should not be presented as medical diagnoses or factual descriptions of disease causation.",
+          "heSha256": "2515aa37a2b9ed1e7baceb365d268bdcc8002a3819a9672b76db65d6103ae25c",
+          "enSha256": "bc2e803581d76bd7d4a0ffff5f86d93e77f936e58e198b16732c6ba803a83d9c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "ועל דבר זה נענש עוזא",
+          "before": "for not taking proper care of the Ark",
+          "after": "for assuming that the Ark needed his support",
+          "heSha256": "d441ec2256055503c13e8db6c2769bb508db2c1fb0f457038bda5009a42b8469",
+          "enSha256": "366e9795b5f1f6f7537859bcccaa0b8c9516c7cb601b4b3ca985884313b9aa29",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bc9dcaafa6901c9f5e6cc9eab54ec0f1b9ad9aa2ae6be43a05bf8e1993937d81",
+      "proposedDraftSha256": "849bf0adea9440c5c0eb57d718d071642a762dec02e9119b7d9b13bc0ca488be",
+      "textHash": "41d77714",
+      "reconstructedSourceSha256": "1b2b5eab27445eb137160ba5ccce561f9fbf5cee5fe81b58bf13664ea812882f",
+      "words": 371,
+      "rangeCount": 19,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: Beit Shemesh number interpretations, Ark sacrifices and name, three stone sets, writing and repentance positions.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "חד אמר שבעים איש",
+          "proposedNote": "The two readings are anonymously attributed to the pair of rabbis, and the rhetorical comparisons differ from literal totals.",
+          "heSha256": "2310b069bb2c3c41973214697503fb132edd103872f39f082b292dca64fe2188",
+          "enSha256": "4b8704c8f4595e9633ccee9c04ca784b89a63297ddb0642a7fe4f56a9a37f2e2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "citation",
+          "heEvidence": "וכתבת עליהן",
+          "proposedNote": "The local source cites Deuteronomy 27:3 for this expression while the witness cites 27:8 for the associated elucidation phrase; distinguish the two references.",
+          "heSha256": "650bf8373b2641dcc4de48359fe61c7c7a5e4271008c0cc72bf8d69267cd8690",
+          "enSha256": "2ffb104bb0e90f1926bee8aadc236e1fbef15b1b58210cc70277eb84f4f375ed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אותם הכותים",
+          "proposedNote": "The pinned Hebrew and comparison witness differ in the designation of the collective; retain the variant and attribute the ancient polemical homily without generalizing to contemporary groups.",
+          "heSha256": "76e2acaf57251abcb3c28c693ff806c98f08bfb118a99936449915a91c8f08ea",
+          "enSha256": "85d83424dd6220b9508e57b0e41e59dda82b9da879be975c1d3359c1f5ba97d2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5532e81ba2ed448b02627b0a4e9a59d48ce22558791f019c84ec5f3d68eb2e28",
+      "proposedDraftSha256": "4327927c66dc0692ecc2717464fad3e5b5104cbae4ab6c915eba4a045d48cab5",
+      "textHash": "6a35d482",
+      "reconstructedSourceSha256": "b9da215b3e6cb88d2433859a4028b08d498e16602b5e3681c97deb3e8fa2cae5",
+      "words": 520,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: blessings, competing response views, Abbahu narratives, Modim components and respect for congregation.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "חד אמר פסוקא לקבל פסוקא",
+          "proposedNote": "The two recitation patterns are not individually attributed by name in this transmission.",
+          "heSha256": "3a54967ad69fd9d7f1b3a36305a0a955dec0fdec8be35a1f44a3d414caf8d5ad",
+          "enSha256": "57cd0367b03221076b36f3458ec937d6527a244ff4c712eaced15969d7df2738",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "translation",
+          "heAnchor": "על שאנו מודים לך",
+          "before": "God of all living flesh, for the merit of giving thanks to You",
+          "after": "God of all flesh, for the fact that we thank You",
+          "heSha256": "e733485ded70af3c48d983922233e37ece11d58671815b4f2dcc9f138364cdad",
+          "enSha256": "4897e85d72da56eaacfd5c6a8fce2002678fe738b2fe102b82b360b4a3a74c71",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא התם שמא נפסקה",
+          "proposedNote": "Rav Ashi rejects the proposed reason for the sandal ordinance, not the independent principle of respect for the congregation.",
+          "heSha256": "ef0fafb093cd16da201aa4194bb5a41848bbc01a34044b345499ea19ce22cded",
+          "enSha256": "bc02b4e4577492b2a49d7d757c2f53404232f0f518ffa71af06cf845b236e28f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a425cf2d4e2914b4401d174a8505c05a8191113640eb1e7c81d8926bf3c0019f",
+      "proposedDraftSha256": "d29a1aac7ac79a38eccdfaef6d29adbe2638890464b83dee13c7fe00da911a7f",
+      "textHash": "c5426cae",
+      "reconstructedSourceSha256": "b5d5719afb478c45fbc96ef9e8cf20b200eea275f53435f504542ed7d7b1c4a3",
+      "words": 203,
+      "rangeCount": 13,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: Temple response, High Priest reading and blessings, honor and courtyard objections.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "על כל ברכה וברכה תן לו תהלה",
+          "proposedNote": "Temple responses are praise instead of amen; the passage does not claim that there is no responsive speech.",
+          "heSha256": "c50395726968b1909a40871ab6b2b5ac47deffcabd62986dcc40cc8885dd9355",
+          "enSha256": "fc005fa683ac6ab860e9943df7bdb47c006177291d4787dce3082024a68a439c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "count",
+          "heEvidence": "שמנה ברכות",
+          "proposedNote": "The source enumerates eight named blessings and then adds the remaining prayer; keep this distinction rather than counting nine named blessings.",
+          "heSha256": "e3a5d08830330b23e1449d5d0aa9438795bd560df2f88fba2cbf826c7f338aea",
+          "enSha256": "c906e39a0723a350e8280586a73c5bdc406c8c048264fac102fd5f49749eb03e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בעזרת נשים",
+          "proposedNote": "The distinction is the specific courtyard’s ritual classification, not an exemption throughout the entire Temple area.",
+          "heSha256": "b02acf43c89d18745d0f3daa50cfcdb33b68548a6445b4653e97c724440d4477",
+          "enSha256": "db1454394366d4823e74ecfc91fa9c90022f4bf9e6d65bbd985b9083342cb99b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ad275c7d30a35acf20f920c5793db05dba8f893c6d8f6d0bc90a87188afb8827",
+      "proposedDraftSha256": "57211f58f5963826067556ec815e06dea8fb769592bba2ccf30773841dc0c7b7",
+      "textHash": "563d7127",
+      "reconstructedSourceSha256": "7a9c0a324c4caf486b702798547be1f6ea2ef5d47212af03c9e4fffb891c13d9",
+      "words": 453,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "25 pairs checked: reading locations, skipping rules, additional scroll, eight blessings, Hakhel and timing.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אמר רב הונא בר יהודה אמר רב ששת",
+          "proposedNote": "The ruling is transmitted by Rav Huna bar Yehuda in Rav Sheshet’s name; preserve both names.",
+          "heSha256": "da75cd2ab4221a025a1a188beb67c8b6c7fe3d2ad0c1f89f519a4ab3dc9f97a6",
+          "enSha256": "6585b44c9da3bca40836654a2ee3bd1707121117fc91de166df8541d51de8dfe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "textual-variant",
+          "heEvidence": "בשמיני במוצאי שביעית",
+          "proposedNote": "The Gemara explicitly amends the reading to bashminit, the eighth year, not the eighth day of Sukkot.",
+          "heSha256": "205ff11f3b8c1edcdf2a76eb9d78799d870116d9bd0f74bbb04c8883a89d0ea7",
+          "enSha256": "61059ef06a7b0da23ce5a514e005943e2d75345256ab08a5227cbb7138107b28",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "source-scope",
+          "heAnchor": "זלגו עיניו דמעות",
+          "before": "because he was a descendant of the house of Herod and was not of Jewish origin",
+          "after": "in response to the verse concerning royal eligibility",
+          "heSha256": "282643a45f635cffe257a4bad2d78ddee5cecff4226ed4a835302084b72f8264",
+          "enSha256": "edc964cd607b23691da1edfbbc3d02ddda1b436ed63564ca38e4a18a208a12a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b95c916ea3fc19a93c9b7556e20b5c99d29cb39c5750719586b785677ab47e44",
+      "proposedDraftSha256": "c186a80e601e367571c91a1f7d6808c1ed5eefedb3daafabdca82c386953dfa5",
+      "textHash": "8c495b2d",
+      "reconstructedSourceSha256": "fd32e88530bb13097e65018ae4c269af9c3a7ee81918143bb7967cd5af0e2cdf",
+      "words": 391,
+      "rangeCount": 28,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: Hakhel timing, royal honor, Agrippa, flattery positions and moral homilies.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שונאי ישראל",
+          "proposedNote": "Here the baraita uses enemies of Israel as a euphemism; the narrative condemnation is attributed to Rabbi Natan.",
+          "heSha256": "a8ce4048c9a878158c4c05e8acea4c6f35c017f1d0ac1b7c504869e9b9329e56",
+          "enSha256": "dbef1d72d2cb677680652e362266bd88d33513b5823c4854a51cabd0a66a9fcf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ואיתימא רבי שמעון בן פזי",
+          "proposedNote": "The source preserves alternative attribution for this view. The surrounding discussion includes condemnation and a different interpretation of Jacob’s words.",
+          "heSha256": "dda8bc87d6d77934cfd6020491cbf4dcbae7bcead3f2fe297aef60e5f00c57c2",
+          "enSha256": "0a7ac889c893ff357531c8ae1dc8b027b0a5ff7a39294c39921a0c740684eb44",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "עוברין שבמעי אמן",
+          "proposedNote": "Rabbi Elazar’s imagery is an attributed moral homily, not a literal physiological claim.",
+          "heSha256": "113e791bef0e62120b3a3148aa73a8bcc38dd8b887afae109a96305db291bb1c",
+          "enSha256": "fd9a8587e4f6ea80fa42f17d98d63565776c481a1a1c21713356cbc94ec506f1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
