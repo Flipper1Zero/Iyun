@@ -1,1142 +1,1331 @@
 {
   "dapim": {
     "26a": {
+      "argSource": "Exact baseline annotations/tamid-ee34a5.json SHA256 7c0c711aebc1e919120a1f3b5c39304ad553b9b65c53295085048275dc3d4bcf; retain argument associations unless corrected source boundaries.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "He follows the circuitous passage beneath the Temple with lamps on both sides to the Chamber of Immersion, where a fire burns.",
           "end": "g16",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "A bathroom of honor exists; a closed door tells the next user that someone is inside.",
           "end": "g29",
           "start": "g17"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "An open door signals that no one is inside, so one may enter.",
           "end": "g34",
           "start": "g30"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The priest descends to immerse, then comes up and dries himself.",
+          "en": "The priest immerses, ascends, dries himself and warms up, with the fire mentioned in the next range.",
           "end": "g39",
           "start": "g35"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "He warms himself opposite the fire, then returns to sit with his fellow priests.",
+          "en": "He warms himself by the fire and returns to sit with his fellow priests.",
           "end": "g46",
           "start": "g40"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "He waits in the Hearth chamber until dawn, when the gates open, then leaves.",
           "end": "g54",
           "start": "g47"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Whoever wants to remove the ashes from the altar rises early and immerses before the appointed priest arrives.",
           "end": "g66",
           "start": "g55"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "At what time does the appointed priest arrive?",
           "end": "g71",
           "start": "g67"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "His arrival times vary; he may come at the rooster's call or shortly before or after it.",
           "end": "g86",
           "start": "g72"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The appointed priest arrives, knocks, and the priests inside open the gate for him.",
           "end": "g93",
           "start": "g87"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "He announces that whoever has immersed may come forward to take part in the lottery.",
           "end": "g98",
           "start": "g94"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "They conduct the lottery, and whoever wins the lot gains the right to the task.",
           "end": "g104",
           "start": "g99"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "What is the source for the priests keeping watch in three places?",
           "end": "g106",
           "start": "g105"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Abaye says it is derived from a verse.",
           "end": "g110",
           "start": "g107"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Numbers 3:38 is quoted, describing Moses, Aaron and his sons keeping the Sanctuary watch.",
           "end": "g130",
           "start": "g111"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The verse shows that a watch in general is required of priests and Levites.",
           "end": "g139",
           "start": "g131"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "The Mishna teaches separate watch places for priests and Levites, but the verse writes them together.",
+          "en": "The objection distinguishes three priestly watch posts and twenty-one Levite posts, whereas the verse lists Moses, Aaron and his sons together.",
           "end": "g159",
           "start": "g140"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "Read Moses as the Levite watch separately from Aaron and his sons, then count one priestly watch for Aaron and two for his sons.",
           "end": "g183",
           "start": "g160"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Why distinguish the Levites and priests? The wording sets Moses with those encamped and Aaron and his sons with those keeping watch.",
+          "en": "The separate wording for those encamped and those keeping watch establishes the distinction between Levite and priestly duties.",
           "end": "g192",
           "start": "g184"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Perhaps the priests together stand one watch apart from the Levites. The Gemara rejects that by comparing each priest to Moses, who stands his watch separately.",
           "end": "g210",
           "start": "g193"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rav Ashi says the halakha is derived from the end of the verse.",
           "end": "g215",
           "start": "g211"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Numbers 3:38 is quoted again, using three forms of the root for watch, indicating three separate watches.",
           "end": "g221",
           "start": "g216"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Reconstituted exact Wikisource Talmud Bavli Vilna Hebrew/Aramaic CC-BY-SA from authorized local official Sefaria-Export using existing iyun-audit-reconcile/tamid/build-review-source.mjs (read-only adaptation to indices 50–65). Live shard unavailable (404); not a deployed readback. Exact Hebrew hash and full range token coverage validated using main reader API, all 16 sides. Hebrew_export SHA256 d37fab6314d84a21da855c5b5d8b91f8bfc594b336817e13393e383ffdcd453d; merged Hebrew SHA256 aa87b76f0ea8927cd6a2415fa3639471059121e7f2a2dad16ee91ec6443be0db (William Davidson vocalized Aramaic); English SHA256 07eaf3f1aed111c00701de248da5ff5a893810906a53e388154c6a2bae9c474b (William Davidson English CC-BY-NC; comparison only). Reconstructed 16-side source-map SHA256 6acbffb643da339e93be18cc1d398d33f99cbd8b0f98d4ab7769f95e53f00adc. Independent machine-assisted semantic QA only; no reproduction or human editorial certification.",
       "status": "draft",
       "textHash": "c83f8eef",
-      "version": 2
+      "version": 4
     },
     "26b": {
+      "argSource": "Exact baseline annotations/tamid-ee34a5.json SHA256 7c0c711aebc1e919120a1f3b5c39304ad553b9b65c53295085048275dc3d4bcf; retain argument associations unless corrected source boundaries.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The mishna names the Chamber of Avtinas and the Chamber of the Spark.",
           "end": "g3",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Were these chambers actual upper stories, or merely tall halls built on pillars that resembled upper stories?",
           "end": "g14",
           "start": "g4"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Middot directly identifies the Spark as an actual upper story: the priests watched there above and the Levites watched below.",
+          "en": "Middot describes an actual upper floor at the Gate of the Spark, with priestly watch above and Levite watch below, and an entrance toward a nonsacred area.",
           "end": "g36",
           "start": "g15"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "From where is it derived that priests and Levites kept watch on different stories?",
           "end": "g41",
           "start": "g37"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The baraita reads Numbers 18:2 as the Levites accompanying Aaron and the priests in their watch.",
           "end": "g50",
           "start": "g42"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Does the verse refer to the priests' watch or to the Levites' own service of bearing vessels?",
           "end": "g59",
           "start": "g51"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Numbers 18:4 is cited, saying the Levites keep watch over the vessels and the service.",
+          "en": "Numbers 18:4 begins the proof that the Levites' own service is addressed elsewhere.",
           "end": "g66",
           "start": "g60"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The watch-keeping in Numbers 18:4 already covers their own service, so the earlier verse must refer to the priests' watch.",
           "end": "g74",
           "start": "g67"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "If the Levites’ own duty is already taught, how do they accompany the priests in the watch of Numbers 18:2?",
           "end": "g86",
           "start": "g75"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Priests keep watch from above and Levites accompany them from below.",
           "end": "g91",
           "start": "g87"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The Chamber of the Hearth had a cupola-shaped ceiling and was a large hall.",
           "end": "g97",
           "start": "g92"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Was there only one watchman stationed in the Chamber of the Hearth?",
           "end": "g103",
           "start": "g98"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "A mishna says the Chamber of the Hearth had two gates, one opening to the rampart and one to the courtyard, implying two watchmen.",
           "end": "g115",
           "start": "g104"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Yehuda says the courtyard gate had a wicket through which the priests entered to inspect the courtyard. The two gates still pose the watch-count problem, answered by Abaye next.",
           "end": "g128",
           "start": "g116"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Abaye says the two gates stood opposite each other, so one watchman could oversee both.",
+          "en": "Abaye says the gates were located relative to one another so a single guard could observe both.",
           "end": "g143",
           "start": "g129"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The Chamber of the Hearth was surrounded by rows of stone serving as benches.",
           "end": "g148",
           "start": "g144"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "What exactly were these rows of stone?",
           "end": "g150",
           "start": "g149"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "They were chiseled stones forming steps by which priests climbed to another row to lie down.",
+          "en": "The raised rows formed stepped stone ledges by which priests could reach a higher sleeping ledge.",
           "end": "g155",
           "start": "g151"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Would the stones have been split during construction, given the prohibition on iron tools in building the Temple?",
           "end": "g160",
           "start": "g156"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "1 Kings 6:7 is cited, stating no iron tool was heard while the Temple was built.",
           "end": "g169",
           "start": "g161"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "Abaye says the stones were cut outside the Temple area and brought in from the start, small and large.",
+          "en": "Abaye says the appropriately sized stones were prepared beforehand and brought in, resolving the objection to cutting during Temple construction.",
           "end": "g178",
           "start": "g170"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "1 Kings 7:10 is cited, describing stones of ten and eight cubits used in the foundation.",
           "end": "g185",
           "start": "g179"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "The elders of the patrilineal family serving the next day would sleep there on the rows of stone.",
           "end": "g190",
           "start": "g186"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Why did they sleep on the stones instead of bringing beds into the chamber?",
           "end": "g193",
           "start": "g191"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Abaye says bringing beds into the Temple is not proper conduct.",
           "end": "g202",
           "start": "g194"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "The young priests each slept with his garment on the ground.",
           "end": "g207",
           "start": "g203"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "Why does the mishna call the younger priests here by one term and call them rovim in the earlier passage?",
           "end": "g215",
           "start": "g208"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Reconstituted exact Wikisource Talmud Bavli Vilna Hebrew/Aramaic CC-BY-SA from authorized local official Sefaria-Export using existing iyun-audit-reconcile/tamid/build-review-source.mjs (read-only adaptation to indices 50–65). Live shard unavailable (404); not a deployed readback. Exact Hebrew hash and full range token coverage validated using main reader API, all 16 sides. Hebrew_export SHA256 d37fab6314d84a21da855c5b5d8b91f8bfc594b336817e13393e383ffdcd453d; merged Hebrew SHA256 aa87b76f0ea8927cd6a2415fa3639471059121e7f2a2dad16ee91ec6443be0db (William Davidson vocalized Aramaic); English SHA256 07eaf3f1aed111c00701de248da5ff5a893810906a53e388154c6a2bae9c474b (William Davidson English CC-BY-NC; comparison only). Reconstructed 16-side source-map SHA256 6acbffb643da339e93be18cc1d398d33f99cbd8b0f98d4ab7769f95e53f00adc. Independent machine-assisted semantic QA only; no reproduction or human editorial certification.",
       "status": "draft",
       "textHash": "f0147349",
-      "version": 2
+      "version": 4
     },
     "27a": {
+      "argSource": "Exact baseline annotations/tamid-ee34a5.json SHA256 7c0c711aebc1e919120a1f3b5c39304ad553b9b65c53295085048275dc3d4bcf; retain argument associations unless corrected source boundaries.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Restates the question of why the young priests are called pirhei kehuna here but rovim there.",
           "end": "g1",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Priests not yet eligible for service are called rovim; those ready to serve in the Hearth chamber are called pirhei kehuna.",
           "end": "g19",
           "start": "g2"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Middot 1:1 is cited: priests keep watch in three places, Avtinas, the Spark and the Hearth.",
           "end": "g33",
           "start": "g20"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Middot counts twenty-one total Levite posts: eighteen at gates and corners, plus the offering chamber, the curtain chamber, and the area behind the Holy of Holies.",
+          "en": "The twenty-one Levite posts are five Mount gates, four inner Mount corners, five courtyard gates, four outer courtyard corners, and three further locations at the Offering Chamber, Curtain Chamber and behind the Holy of Holies.",
           "end": "g67",
           "start": "g34"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "From where are these Levite watch places derived?",
           "end": "g68",
           "start": "g68"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Yehuda of Sura, or a baraita, teaches the derivation from Chronicles.",
           "end": "g76",
           "start": "g69"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "1 Chronicles 26:17-18 is cited, listing the Levite gatekeepers and their watch posts.",
           "end": "g100",
           "start": "g77"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The Sages object that the listed watches total twenty-four, not twenty-one, so this cannot be the source.",
           "end": "g104",
           "start": "g101"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Abaye says the verse repeats two for the Asuppim, which always have only two watchmen.",
           "end": "g110",
           "start": "g105"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "There would still be twenty-two; the response is that only one Levite guarded the Parbar and the other merely kept him company.",
+          "en": "The objection counts twenty-two after Abaye's adjustment; the response counts the Parbar's second Levite as a companion rather than another watch post.",
           "end": "g127",
           "start": "g111"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "What is the meaning of the term laParbar in the verse?",
           "end": "g129",
           "start": "g128"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rabba bar Rav Sheila says it contracts two Aramaic words meaning toward the outside.",
           "end": "g137",
           "start": "g130"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Alternatively, there are twenty-four watches in all: three of the priests and twenty-one of the Levites.",
+          "en": "Alternatively, the full twenty-four in Chronicles include three priestly and twenty-one Levite watches.",
           "end": "g147",
           "start": "g138"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "But the verse writes that all twenty-four watches are kept by Levites.",
           "end": "g152",
           "start": "g148"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "This follows Rabbi Yehoshua ben Levi, who holds that priests are sometimes called Levites in the Bible.",
           "end": "g158",
           "start": "g153"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Yehoshua ben Levi says twenty-four places in Scripture call priests Levites, and this verse is one.",
           "end": "g165",
           "start": "g159"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Ezekiel 44:15 is cited, calling the sons of Zadok the priests the Levites.",
           "end": "g173",
           "start": "g166"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Mishna: five watches at the Temple Mount gates, four at its corners within the wall; five at courtyard gates, four outside its wall.",
           "end": "g194",
           "start": "g174"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "What distinguishes the Temple Mount watches kept inside the wall from the courtyard watches kept outside it?",
           "end": "g205",
           "start": "g195"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Sitting is allowed inside the Temple Mount grounds but not in the courtyard except for Davidic kings; the courtyard corner guards therefore sit outside.",
           "end": "g235",
           "start": "g206"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "But was it only five gates that were built into the courtyard walls?",
           "end": "g247",
           "start": "g236"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "A mishna says there were seven courtyard gates: three north, three south, and one east.",
           "end": "g258",
           "start": "g248"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "Abaye says two of the gates, leading to the Spark and Hearth chambers, needed no Levite watch since priests kept watch there.",
+          "en": "Abaye distinguishes the number of gates from the number requiring watch: two need no separate guard.",
           "end": "g265",
           "start": "g259"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "Rava says the number of gates is a dispute among tanna'im, as a baraita teaches.",
+          "en": "Rava instead treats the number of gates as a tannaitic disagreement, using the baraita on treasurers.",
           "end": "g270",
           "start": "g266"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "The baraita: no fewer than thirteen treasurers and seven trustees; Rabbi Natan says thirteen treasurers for thirteen gates.",
           "end": "g286",
           "start": "g271"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Removing the five Mount gates leaves eight courtyard gates, so tanna'im disagree on whether there were eight, seven or five.",
           "end": "g309",
           "start": "g287"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "The mishna teaches that priests did not sleep dressed in sacred vestments.",
           "end": "g315",
           "start": "g310"
         },
         {
+          "arg": "a8",
           "cat": "statement",
-          "en": "The Gemara infers that only sleeping is forbidden in the vestments, so walking in them is permitted and they may be used.",
+          "en": "An initial inference takes the prohibition of sleeping in vestments to imply walking in them is permitted; that inference is rejected in the next range.",
           "end": "g328",
           "start": "g316"
         },
         {
+          "arg": "a8",
           "cat": "attack",
-          "en": "The Sages reject that inference: walking in the vestments is also not permitted.",
+          "en": "The Sages reject the inference: the Mishnah's wording does not by itself establish permission to walk in them.",
           "end": "g335",
           "start": "g329"
         },
         {
+          "arg": "a8",
           "cat": "answer",
           "en": "The wording about sleeping leads into the description of how they slept, not a license to walk in the vestments.",
           "end": "g357",
           "start": "g336"
         },
         {
+          "arg": "a8",
           "cat": "attack",
           "en": "The mishna's words about placing vestments under the head would then suggest benefit from them, so the Gemara reads it as beside the head.",
           "end": "g374",
           "start": "g358"
         },
         {
+          "arg": "a8",
           "cat": "proof",
-          "en": "Rav Pappa infers from this reading that phylacteries may be placed beside the head during sleep.",
+          "en": "Rav Pappa derives from the beside-the-head reading an allowance to keep tefillin beside one's head without concern for rolling onto them.",
           "end": "g389",
           "start": "g375"
         },
         {
+          "arg": "a8",
           "cat": "defense",
           "en": "The mixed-fabric rule is a reason to favor “beside” over “beneath”; the next side tests the premise and offers alternatives.",
           "end": "g406",
           "start": "g390"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Reconstituted exact Wikisource Talmud Bavli Vilna Hebrew/Aramaic CC-BY-SA from authorized local official Sefaria-Export using existing iyun-audit-reconcile/tamid/build-review-source.mjs (read-only adaptation to indices 50–65). Live shard unavailable (404); not a deployed readback. Exact Hebrew hash and full range token coverage validated using main reader API, all 16 sides. Hebrew_export SHA256 d37fab6314d84a21da855c5b5d8b91f8bfc594b336817e13393e383ffdcd453d; merged Hebrew SHA256 aa87b76f0ea8927cd6a2415fa3639471059121e7f2a2dad16ee91ec6443be0db (William Davidson vocalized Aramaic); English SHA256 07eaf3f1aed111c00701de248da5ff5a893810906a53e388154c6a2bae9c474b (William Davidson English CC-BY-NC; comparison only). Reconstructed 16-side source-map SHA256 6acbffb643da339e93be18cc1d398d33f99cbd8b0f98d4ab7769f95e53f00adc. Independent machine-assisted semantic QA only; no reproduction or human editorial certification.",
       "status": "draft",
       "textHash": "04b64b89",
-      "version": 2
+      "version": 4
     },
     "27b": {
+      "argSource": "Exact baseline annotations/tamid-ee34a5.json SHA256 7c0c711aebc1e919120a1f3b5c39304ad553b9b65c53295085048275dc3d4bcf; retain argument associations unless corrected source boundaries.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "On one view the High Priest's belt differs from an ordinary priest's belt, which is all linen.",
           "end": "g10",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "On the other view the ordinary priest's belt is the same as the High Priest's, so it contains mixed kinds.",
           "end": "g20",
           "start": "g11"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "If so, what can be said to resolve the difficulty?",
           "end": "g23",
           "start": "g21"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Perhaps mixed kinds are prohibited only when worn or placed on oneself, but spreading them beneath is permitted.",
           "end": "g35",
           "start": "g24"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "A baraita forbids spreading mixed kinds beneath oneself, lest a fiber wrap around the flesh.",
+          "en": "The baraita allows spreading mixed fabrics beneath oneself at the Torah level but records a rabbinic prohibition lest a thread wrap around the body.",
           "end": "g58",
           "start": "g36"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Even with a separating layer it is forbidden, as shown by a baraita about ten mattresses over a mixed garment.",
           "end": "g86",
           "start": "g59"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The mattress precedent defeats the intervening layer proposal: on that approach the vestments go beside their heads.",
+          "en": "The proposed separating layer is inadequate, so this approach reads 'beneath' as beside the head. Alternative literal readings follow.",
           "end": "g92",
           "start": "g87"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Alternatively “under” is literal, but refers only to vestments without a wool-linen mixture.",
           "end": "g99",
           "start": "g93"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Ashi says priestly vestments, especially the belt, are stiff, so lying on them is permitted.",
           "end": "g106",
           "start": "g100"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Rav Huna, son of Rav Yehoshua, is cited: stiff felt from Neresh is permitted because it gives no warmth and is not a garment.",
+          "en": "Rav Huna son of Rav Yehoshua's ruling permitting the stiff felt of Neresh supports Rav Ashi's stiffness distinction.",
           "end": "g117",
           "start": "g107"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "A baraita permits wearing sacred vestments within the Temple even outside service time, proving benefit is permitted there; taking them outside is ordinarily forbidden.",
+          "en": "The baraita explicitly permits wearing priestly garments inside the Temple during and outside service; this resolves the earlier benefit question, while ordinarily prohibiting going outside in them.",
           "end": "g140",
           "start": "g118"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Is it not permitted to wear the vestments in the rest of the country outside the Temple?",
           "end": "g142",
           "start": "g141"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "A baraita about Gerizim and Shimon HaTzaddik shows him wearing priestly vestments outside the Temple.",
           "end": "g158",
           "start": "g143"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Either Shimon HaTzaddik wore matching, unconsecrated garments or he wore the actual vestments under an extraordinary exception.",
           "end": "g168",
           "start": "g159"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Psalms 119:126 is cited to justify violating the halakha for the sake of Heaven in times of great need.",
+          "en": "The citation of Psalms 119:126 offers an exceptional justification within the Shimon HaTzaddik narrative; it is not a general permission to disregard law.",
           "end": "g176",
           "start": "g169"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Mishna: a priest with a seminal emission leaves the Chamber of the Hearth and goes through the passage beneath the Temple.",
           "end": "g181",
           "start": "g177"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "This mishna supports Rabbi Yohanan, who holds the tunnels were not sanctified and an impure man is sent outside two camps.",
+          "en": "The subterranean passage supports Rabbi Yohanan's view that tunnels were not consecrated; a priest after seminal emission is sent outside both relevant camps.",
           "end": "g195",
           "start": "g182"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Mishna: lamps burn on both sides of the passage, and there is a bathroom of honor in the Chamber of Immersion.",
           "end": "g200",
           "start": "g196"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rav Safra sits in the bathroom when Rabbi Abba arrives and coughs; Rav Safra tells him to enter.",
           "end": "g214",
           "start": "g201"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "Rabbi Abba rebukes Rav Safra for behaving like a man of Seir, the land of the Edomites, by letting him enter.",
+          "en": "Rabbi Abba criticizes Rav Safra's invitation using Seir as an ancient rhetorical comparison, then invokes the Mishnah's privacy rule.",
           "end": "g228",
           "start": "g215"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "The mishna teaches that a closed door means someone is inside, so one must wait for him to leave.",
           "end": "g235",
           "start": "g229"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Does this mean one should not have entered at all?",
           "end": "g240",
           "start": "g236"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Rav Safra was concerned that delay might endanger Rabbi Abba; the baraita cited gives the rationale for that concern.",
+          "en": "Rav Safra feared that delay might harm Rabbi Abba. The cited baraita presents an ancient health explanation; it is not established evidence of the specific conditions named.",
           "end": "g263",
           "start": "g241"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rav and Rav Huna each instruct their sons on relieving themselves in the dark or before dawn.",
           "end": "g273",
           "start": "g264"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Relieve yourself when the streets are empty, and behave modestly: sit before uncovering and cover before standing.",
           "end": "g287",
           "start": "g274"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Their instruction distinguishes rinsing a wine cup before and after use from pouring off some water before sharing that cup with a student.",
           "end": "g299",
           "start": "g288"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "A baraita forbids giving the remainder of one's water to a student without first pouring some out; a student died of thirst after refusing it.",
           "end": "g331",
           "start": "g300"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "The Sages rule that one must not give water to a student without first pouring some out.",
           "end": "g341",
           "start": "g332"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav Ashi says a student who pours out in his teacher's presence is not guilty of disrespect.",
           "end": "g354",
           "start": "g342"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "Rules on spitting in a teacher's presence: do not do so, except when eating gourd or porridge, which is dangerous to hold back.",
+          "en": "The teaching treats spitting in one's teacher's presence as disrespectful except for certain foods, using an ancient metaphor of danger, not a modern medical claim.",
           "end": "g367",
           "start": "g355"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Mishna: the Temple Mount officer goes around each watch post with torches to ensure the watchmen are awake.",
           "end": "g389",
           "start": "g368"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Reconstituted exact Wikisource Talmud Bavli Vilna Hebrew/Aramaic CC-BY-SA from authorized local official Sefaria-Export using existing iyun-audit-reconcile/tamid/build-review-source.mjs (read-only adaptation to indices 50–65). Live shard unavailable (404); not a deployed readback. Exact Hebrew hash and full range token coverage validated using main reader API, all 16 sides. Hebrew_export SHA256 d37fab6314d84a21da855c5b5d8b91f8bfc594b336817e13393e383ffdcd453d; merged Hebrew SHA256 aa87b76f0ea8927cd6a2415fa3639471059121e7f2a2dad16ee91ec6443be0db (William Davidson vocalized Aramaic); English SHA256 07eaf3f1aed111c00701de248da5ff5a893810906a53e388154c6a2bae9c474b (William Davidson English CC-BY-NC; comparison only). Reconstructed 16-side source-map SHA256 6acbffb643da339e93be18cc1d398d33f99cbd8b0f98d4ab7769f95e53f00adc. Independent machine-assisted semantic QA only; no reproduction or human editorial certification.",
       "status": "draft",
       "textHash": "d7aff7f1",
-      "version": 2
+      "version": 4
     },
     "28a": {
+      "argSource": "Exact baseline annotations/tamid-ee34a5.json SHA256 7c0c711aebc1e919120a1f3b5c39304ad553b9b65c53295085048275dc3d4bcf; retain argument associations unless corrected source boundaries.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Mishna: the watchman is greeted; silence shows he is asleep, and the Temple Mount officer may strike him and burn his garment.",
+          "en": "The Mishnah describes historical Temple watch discipline: a silent watchman is taken to be sleeping, and the officer's authority includes punishment.",
           "end": "g12",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Bystanders hear the noise and explain that a Levite is being beaten and his clothing burned for sleeping on watch.",
           "end": "g27",
           "start": "g13"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Eliezer ben Yaakov reports that his maternal uncle was found sleeping on watch and his garment was burned.",
           "end": "g42",
           "start": "g28"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rabbi Hiyya bar Abba reports Rabbi Yohanan’s praise of the earlier generations’ willingness to judge even an instance of unavoidable sleep.",
+          "en": "Rabbi Hiyya bar Abba quotes Rabbi Yohanan's historical praise of strict accountability even for unavoidable sleep; the ensuing passage speaks of constructive rebuke.",
           "end": "g70",
           "start": "g43"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "A baraita of Rabbi Yehuda HaNasi: love admonition, because where the wise rebuke, blessing and goodness enter the world.",
           "end": "g99",
           "start": "g71"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Proverbs 24:25 is cited: to those who admonish there shall be delight and a good blessing.",
           "end": "g109",
           "start": "g100"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Another view holds that one should hold fast to exceptional faithfulness in dealings.",
           "end": "g114",
           "start": "g110"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Psalms 101:6 is cited: my eyes are upon the faithful of the land.",
           "end": "g124",
           "start": "g115"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Shmuel bar Nahmani, citing Rabbi Yonatan, says one who rebukes for Heaven's sake merits a portion with God.",
           "end": "g145",
           "start": "g125"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "The first phrase in Proverbs 28:23 is read as placing a person who reproves his fellow for Heaven’s sake in God’s company.",
           "end": "g151",
           "start": "g146"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Such a rebuker is also drawn under a cord of divine kindness.",
           "end": "g160",
           "start": "g152"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Proverbs 28:23 is cited again: he who rebukes finds more favor than one who flatters with the tongue.",
           "end": "g167",
           "start": "g161"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Mishna quoted: one who finds the bathroom door closed waits, and whoever wants to remove the ashes rises early to immerse.",
           "end": "g178",
           "start": "g168"
         },
         {
+          "arg": "a5",
           "cat": "attack",
-          "en": "The mishna seems to contradict itself: it implies the ash removal is decided by readiness, yet later by a lottery.",
+          "en": "The Mishnah appears to give readiness as the criterion for ash removal and then requires a lottery. The Gemara offers two reconciliations.",
           "end": "g207",
           "start": "g179"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Abaye: the first clause describes the procedure before the lottery ordinance, the second clause after it.",
+          "en": "Abaye assigns the first statement to the earlier procedure and the second to the later lottery ordinance.",
           "end": "g217",
           "start": "g208"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "An earlier mishna is cited: originally whoever wished removed the ashes, with a race to the altar ramp and a finger lottery for ties.",
           "end": "g247",
           "start": "g218"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "Explanation of the finger lottery: one or two fingers may be shown, but never the thumb, which could enable manipulation.",
+          "en": "The earlier lottery used one or two fingers; the Mishnah excludes the thumb.",
           "end": "g257",
           "start": "g248"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Two priests raced and one shoved the other, breaking his leg; the court then instituted that ash removal be done only by lottery.",
           "end": "g286",
           "start": "g258"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "Rava instead reads both halves as post-ordinance; the next phrase states his corrected reading about immersion before the lottery.",
+          "en": "Rava instead places both statements after the ordinance, explaining that early immersion qualifies a priest to enter the lottery.",
           "end": "g294",
           "start": "g287"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Rava reads the early immersion requirement as preparation for entering the lottery, not as a way of winning the task without it.",
           "end": "g305",
           "start": "g295"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Mishna: the appointed priest opens the wicket from the Chamber of the Hearth, and the priests enter with two torches.",
           "end": "g324",
           "start": "g306"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "The priests split into two groups, walking the portico from east and from west, inspecting the vessels.",
           "end": "g337",
           "start": "g325"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "They inspect each vessel until they reach the chamber of the preparer of the griddle-cake offering.",
           "end": "g345",
           "start": "g338"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Both groups declare that all is well and the vessels are in place, and they set the preparer to his task.",
           "end": "g357",
           "start": "g346"
         },
         {
+          "arg": "a7",
           "cat": "statement",
-          "en": "The priest who won the lottery removes the ashes, while the others remind him of the requirements.",
+          "en": "The priest selected by the lottery removes the ashes; the others remind him to perform the preparatory sanctification.",
           "end": "g366",
           "start": "g358"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Reminder not to touch any vessel until hands and feet are sanctified from the Basin.",
           "end": "g377",
           "start": "g367"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "The coal pan is placed in the corner between the ramp and the altar, on the western side of the ramp.",
           "end": "g387",
           "start": "g378"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "No one enters with the ash-removing priest, and he walks by the light of the altar's fire unseen by others.",
           "end": "g402",
           "start": "g388"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Reconstituted exact Wikisource Talmud Bavli Vilna Hebrew/Aramaic CC-BY-SA from authorized local official Sefaria-Export using existing iyun-audit-reconcile/tamid/build-review-source.mjs (read-only adaptation to indices 50–65). Live shard unavailable (404); not a deployed readback. Exact Hebrew hash and full range token coverage validated using main reader API, all 16 sides. Hebrew_export SHA256 d37fab6314d84a21da855c5b5d8b91f8bfc594b336817e13393e383ffdcd453d; merged Hebrew SHA256 aa87b76f0ea8927cd6a2415fa3639471059121e7f2a2dad16ee91ec6443be0db (William Davidson vocalized Aramaic); English SHA256 07eaf3f1aed111c00701de248da5ff5a893810906a53e388154c6a2bae9c474b (William Davidson English CC-BY-NC; comparison only). Reconstructed 16-side source-map SHA256 6acbffb643da339e93be18cc1d398d33f99cbd8b0f98d4ab7769f95e53f00adc. Independent machine-assisted semantic QA only; no reproduction or human editorial certification.",
       "status": "draft",
       "textHash": "bc8f07bb",
-      "version": 2
+      "version": 4
     },
     "28b": {
+      "argSource": "Exact baseline annotations/tamid-ee34a5.json SHA256 7c0c711aebc1e919120a1f3b5c39304ad553b9b65c53295085048275dc3d4bcf; retain argument associations unless corrected source boundaries.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "They recognize the moment for sanctifying hands and feet from the sound of Ben Katin’s mechanism raising the Basin.",
+          "en": "Neither the priest nor his progress was heard until Ben Katin's wooden mechanism sounded. The others knew that the time for sanctification had arrived, and he sanctified his hands and feet from the Basin.",
           "end": "g23",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The priest takes the silver pan up the altar, pushes aside the outer coals and scoops up the consumed inner coals before descending.",
+          "en": "He takes the silver pan up the altar, clears aside the coals and scoops up the fully consumed inner coals, then descends.",
           "end": "g39",
           "start": "g24"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "He walks about ten cubits on the ramp’s east side and piles the coals three handbreadths from the ramp where other specified remains are deposited.",
+          "en": "On reaching the floor he turns north, walks on the eastern side of the ramp about ten cubits, and deposits the coals three handbreadths from it, where the bird crop and refuse from the inner altar and menorah are deposited.",
           "end": "g69",
           "start": "g40"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Were there porticoes in the Temple courtyard at all?",
           "end": "g73",
           "start": "g70"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "A baraita is brought against the view that porticoes existed, naming R. Eliezer ben Yaakov as its source.",
           "end": "g80",
           "start": "g74"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The baraita cites a verse forbidding a tree beside the altar as its proof.",
           "end": "g99",
           "start": "g81"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The verse is explained as forbidding both idolatrous trees and any wood placed beside the altar.",
           "end": "g115",
           "start": "g100"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rav Hisda upholds the mishna by limiting the prohibition to wooden porticoes, while stone ones are allowed.",
           "end": "g120",
           "start": "g116"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna states that the inspectors kept checking the vessels until reaching the griddle-cake preparer's chamber.",
           "end": "g124",
           "start": "g121"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Does this mean the griddle-cake offering was brought before the other rites of the service?",
+          "en": "The Gemara asks whether the griddle cakes preceded the morning daily offering in sacrifice.",
           "end": "g128",
           "start": "g125"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "A baraita teaches that nothing may be offered on the altar before the morning daily offering.",
           "end": "g136",
           "start": "g129"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "The baraita supports this with a verse about the burnt offering placed in order before the peace offerings.",
-          "end": "g142",
+          "en": "The baraita cites the morning burnt offering verse as its proof.",
+          "end": "g143",
           "start": "g137"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Rabba reads “the burnt offering” as the first offering: the morning tamid must precede the griddle cakes.",
+          "en": "Rabba interprets 'the burnt offering' as the first burnt offering of the day.",
           "end": "g148",
-          "start": "g143"
+          "start": "g144"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Rav Yehuda explains that the preparer starts heating water for the griddle cakes, not offering the cakes before the morning tamid.",
           "end": "g153",
           "start": "g149"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "The Gemara closes the chapter, marking the end of the section on the three places.",
+          "en": "Chapter closing formula: we shall return to the chapter Three Places.",
           "end": "g157",
           "start": "g154"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "When the other priests see the ash-remover descend, they sanctify hands and feet from the Basin and carry shovels and forks up the altar.",
           "end": "g178",
           "start": "g158"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Unconsumed limbs and fats from the night are cleared to the altar sides, or stacked on the ramp.",
+          "en": "Unconsumed limbs and fats of the prior evening are removed to the altar sides; if there is insufficient room, they are arranged on the ramp opposite the surrounding ledge.",
           "end": "g197",
           "start": "g179"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Ashes go onto the central round heap, sometimes said to reach three hundred kor. On Festivals they leave the heap as an adornment to the altar.",
+          "en": "The ashes accumulate in the central circular heap, described as sometimes reaching three hundred kor. On festivals it is retained as an adornment. The last phrase continues on 29a.",
           "end": "g223",
           "start": "g198"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Reconstituted exact Wikisource Talmud Bavli Vilna Hebrew/Aramaic CC-BY-SA from authorized local official Sefaria-Export using existing iyun-audit-reconcile/tamid/build-review-source.mjs (read-only adaptation to indices 50–65). Live shard unavailable (404); not a deployed readback. Exact Hebrew hash and full range token coverage validated using main reader API, all 16 sides. Hebrew_export SHA256 d37fab6314d84a21da855c5b5d8b91f8bfc594b336817e13393e383ffdcd453d; merged Hebrew SHA256 aa87b76f0ea8927cd6a2415fa3639471059121e7f2a2dad16ee91ec6443be0db (William Davidson vocalized Aramaic); English SHA256 07eaf3f1aed111c00701de248da5ff5a893810906a53e388154c6a2bae9c474b (William Davidson English CC-BY-NC; comparison only). Reconstructed 16-side source-map SHA256 6acbffb643da339e93be18cc1d398d33f99cbd8b0f98d4ab7769f95e53f00adc. Independent machine-assisted semantic QA only; no reproduction or human editorial certification.",
       "status": "draft",
       "textHash": "048b340e",
-      "version": 2
+      "version": 4
     },
     "29a": {
+      "argSource": "Exact baseline annotations/tamid-ee34a5.json SHA256 7c0c711aebc1e919120a1f3b5c39304ad553b9b65c53295085048275dc3d4bcf; retain argument associations unless corrected source boundaries.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The priest who removed the ashes was never lazy about clearing them from the altar.",
           "end": "g5",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Priests began raising logs onto the altar to build the wood arrangement for the offerings.",
           "end": "g11",
           "start": "g6"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Are all types of wood fit for the arrangement?",
           "end": "g16",
           "start": "g12"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Yes, all wood is fit except the vine and the olive tree.",
-          "end": "g23",
+          "en": "All types of timber are fit except the vine and olive.",
+          "end": "g26",
           "start": "g17"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "In practice they used branches of fig, nut and pine wood for the arrangement.",
+          "en": "The customary timber was young branches of fig, nut, and oil wood.",
           "end": "g38",
-          "start": "g24"
+          "start": "g27"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The large wood arrangement and its opening face east. Inner log ends touch the ash heap, and spaces between logs admit the kindling.",
+          "en": "The large arrangement is placed eastward with its opening facing east; the inside tips reach the ash heap, with gaps for kindling.",
           "end": "g60",
           "start": "g39"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "From the available logs they selected fine fig wood, then built the second arrangement for incense.",
           "end": "g69",
           "start": "g61"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The incense arrangement was placed near the southwest corner, four cubits north of it.",
           "end": "g80",
           "start": "g70"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The incense arrangement yields five seah of coals, or eight on Shabbat for the two bowls of frankincense. Unconsumed limbs and fats return to the large arrangement; both fires are lit and the priests go to the Chamber of Hewn Stone.",
+          "en": "The incense arrangement is estimated to yield five seah of coals, eight on Shabbat for the frankincense bowls. The night’s unconsumed limbs and fats return to the arrangement; both are kindled before the priests go to the Chamber of Hewn Stone.",
           "end": "g116",
           "start": "g81"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rava holds that the mishna's ash-heap and gold-cup descriptions are exaggerations, not literal facts.",
           "end": "g128",
           "start": "g117"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "R. Ami says the Torah, the prophets and the Sages all sometimes used exaggerated language.",
+          "en": "Rabbi Ami notes that Torah, Prophets and Sages sometimes use hyperbolic language; examples follow.",
           "end": "g147",
           "start": "g129"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "He cites the verse describing cities fortified up to heaven as an example of exaggeration in the Torah.",
           "end": "g156",
           "start": "g148"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Objection: the cities cannot literally have been fortified up to heaven.",
           "end": "g157",
           "start": "g157"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Heaven-reaching fortifications are figurative, and the Gemara turns to the Sages’ own examples.",
           "end": "g163",
           "start": "g158"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Recalls the earlier examples of the ash heap and the gold cup as Sages' exaggerations.",
           "end": "g172",
           "start": "g164"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The prophets too used exaggerated language, as the Sages stated.",
           "end": "g177",
           "start": "g173"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Cites Solomon's coronation verse, where the earth splitting from the pipe sound is an exaggeration.",
           "end": "g190",
           "start": "g178"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Shmuel says the Sages used exaggeration in three cases: the ash heap, the vine, and the Curtain.",
           "end": "g208",
           "start": "g191"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "Shmuel's teaching excludes Rava's view, citing the mishna that the lamb was given water in a gold cup.",
+          "en": "Shmuel's enumeration is presented as excluding Rava's claim that the gold cup is another exaggeration.",
           "end": "g217",
           "start": "g209"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rava says the gold cup description is an exaggeration.",
           "end": "g220",
           "start": "g218"
         },
         {
+          "arg": "a5",
           "cat": "defense",
           "en": "Shmuel’s three cases exclude the golden cup: he treats it literally, reasoning that Temple service is not conducted with signs of poverty.",
           "end": "g231",
           "start": "g221"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "The ash heap is the first of the three cases that Shmuel lists as exaggerations.",
           "end": "g234",
           "start": "g232"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "A cited teaching about the golden vine at the Sanctuary entrance begins the second example; the exaggerated number itself follows on 29b.",
           "end": "g243",
@@ -1149,126 +1338,145 @@
           "start": "g244"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Reconstituted exact Wikisource Talmud Bavli Vilna Hebrew/Aramaic CC-BY-SA from authorized local official Sefaria-Export using existing iyun-audit-reconcile/tamid/build-review-source.mjs (read-only adaptation to indices 50–65). Live shard unavailable (404); not a deployed readback. Exact Hebrew hash and full range token coverage validated using main reader API, all 16 sides. Hebrew_export SHA256 d37fab6314d84a21da855c5b5d8b91f8bfc594b336817e13393e383ffdcd453d; merged Hebrew SHA256 aa87b76f0ea8927cd6a2415fa3639471059121e7f2a2dad16ee91ec6443be0db (William Davidson vocalized Aramaic); English SHA256 07eaf3f1aed111c00701de248da5ff5a893810906a53e388154c6a2bae9c474b (William Davidson English CC-BY-NC; comparison only). Reconstructed 16-side source-map SHA256 6acbffb643da339e93be18cc1d398d33f99cbd8b0f98d4ab7769f95e53f00adc. Independent machine-assisted semantic QA only; no reproduction or human editorial certification.",
       "status": "draft",
       "textHash": "650a3d9c",
-      "version": 2
+      "version": 4
     },
     "29b": {
+      "argSource": "Exact baseline annotations/tamid-ee34a5.json SHA256 7c0c711aebc1e919120a1f3b5c39304ad553b9b65c53295085048275dc3d4bcf; retain argument associations unless corrected source boundaries.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Donors could add an ornamental grape or cluster; Rabbi Elazar bar Tzadok reports three hundred priests were enlisted to move the vine, the number being the exaggeration.",
+          "en": "Donors also add golden grapes or clusters. Rabbi Elazar son of Rabbi Tzadok reports three hundred priests needed to move the golden vine; under Shmuel's interpretation the number is hyperbolic.",
           "end": "g19",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The third example comes from Rabban Shimon ben Gamliel in the name of Rabbi Shimon the deputy High Priest, on the Curtain.",
           "end": "g29",
           "start": "g20"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The Curtain’s thickness, construction and dimensions are stated, two were made yearly, and the claim of three hundred priests immersing it illustrates the exaggeration.",
+          "en": "The Curtain is one handbreadth thick, woven of seventy-two strands each of twenty-four threads, forty cubits long and twenty wide; the text gives eighty-two myriads without specifying a unit here, two curtains per year, and a hyperbolic three hundred priests immersing one.",
           "end": "g65",
           "start": "g30"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna teaches that wood from olive and vine trees is excluded from the arrangement of wood.",
           "end": "g78",
           "start": "g66"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "What is the reason that olive and vine wood is unfit?",
           "end": "g80",
           "start": "g79"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rav Pappa says the knots in these branches make the wood burn poorly and smoke excessively.",
-          "end": "g88",
+          "en": "Rav Pappa attributes the exclusion of vine and olive wood to knots.",
+          "end": "g85",
           "start": "g81"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rav Aha bar Yaakov gives the preservation of the Land of Israel’s fruit trees as a consideration.",
+          "en": "Rav Aha bar Yaakov gives a different explanation, preservation of productive land in Eretz Yisrael.",
           "end": "g94",
-          "start": "g89"
+          "start": "g86"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "An objection is raised from a baraita on the Leviticus verse about wood for the altar fire.",
           "end": "g98",
           "start": "g95"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The verse requires wood that burns completely, meaning smooth branches without internal knots.",
           "end": "g116",
           "start": "g99"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Are all trees' wood fit for the arrangement?",
+          "en": "The cited baraita asks whether all timber types qualify.",
           "end": "g118",
           "start": "g117"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Yes, all wood is fit except olive and vine; priests used fig, nut and pine branches.",
+          "en": "The initial answer permits all except olive and vine wood.",
           "end": "g129",
           "start": "g119"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "The priests customarily used young branches of fig, nut, and pine wood for the arrangement.",
+          "en": "The customary choice is branches of figs, nuts, and oil wood.",
           "end": "g141",
           "start": "g130"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "R. Eliezer adds that hackberry, oak, palm, carob and sycamore wood are also unfit.",
           "end": "g155",
           "start": "g142"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "On Rav Pappa’s explanation, Rabbi Eliezer rejects exterior knots, while the first tanna only rejects internal ones.",
           "end": "g185",
           "start": "g156"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "If olive and vine are excluded for the land's sake, the palm should be excluded too, since it is praised.",
+          "en": "The objection to Rav Aha's explanation asks why the first tanna does not exclude palms, which are also significant to the land.",
           "end": "g200",
           "start": "g186"
         },
         {
+          "arg": "a3",
           "cat": "defense",
-          "en": "Rav Aha can point to the fig: if fruit-bearing fig trees should be protected, the mishnah must mean fruitless figs; the first tanna can mean fruitless palms as well.",
+          "en": "The response notes that the Mishnah even prefers fig wood. If productive trees must be protected, fruitless specimens account for both fig and palm.",
           "end": "g224",
           "start": "g201"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Is there really a fig tree that does not bear fruit?",
           "end": "g230",
           "start": "g225"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Yes: the answer introduces Rahava’s cultivation example with white fig saplings; his procedure continues on 30a.",
           "end": "g237",
           "start": "g231"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Reconstituted exact Wikisource Talmud Bavli Vilna Hebrew/Aramaic CC-BY-SA from authorized local official Sefaria-Export using existing iyun-audit-reconcile/tamid/build-review-source.mjs (read-only adaptation to indices 50–65). Live shard unavailable (404); not a deployed readback. Exact Hebrew hash and full range token coverage validated using main reader API, all 16 sides. Hebrew_export SHA256 d37fab6314d84a21da855c5b5d8b91f8bfc594b336817e13393e383ffdcd453d; merged Hebrew SHA256 aa87b76f0ea8927cd6a2415fa3639471059121e7f2a2dad16ee91ec6443be0db (William Davidson vocalized Aramaic); English SHA256 07eaf3f1aed111c00701de248da5ff5a893810906a53e388154c6a2bae9c474b (William Davidson English CC-BY-NC; comparison only). Reconstructed 16-side source-map SHA256 6acbffb643da339e93be18cc1d398d33f99cbd8b0f98d4ab7769f95e53f00adc. Independent machine-assisted semantic QA only; no reproduction or human editorial certification.",
       "status": "draft",
       "textHash": "0ee253c8",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
