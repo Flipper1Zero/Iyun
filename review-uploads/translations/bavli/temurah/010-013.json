@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Temurah",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceProvenance": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/temurah/build-review-source.mjs, not live reader readback. Loop i=2..65, cwd adaptation, stdout-only map SHA256 540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90. Input SHA256 Hebrew 5e3336dff6155a38eb0f82473821bd06657651a70f902ea152c0092ecbcd0405; Davidson English 674d8050b3e655a67fe65731cda1388adc8cb30e38cde525f5ec03921ff08013; merged Hebrew eee11a114fb1fa73fe38721db2753888020c0b959cd9f6da12a2f5d407497718. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
+  "witnessSha256": "540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90",
+  "reviewed": [
+    {
+      "daf": "10a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "10b",
+      "segments": 17,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "11a",
+      "segments": 15,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "11b",
+      "segments": 19,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "12a",
+      "segments": 14,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "12b",
+      "segments": 13,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "13a",
+      "segments": 17,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "13b",
+      "segments": 16,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "10a",
+      "kind": "source/comparator polarity and identity",
+      "proposedIndependentCorrectionOrNote": "Pinned גוף אחד/מוסיף חומש and same-body conditional affirm an added fifth at several positions, while comparator uses 'another body' and opposite negative wording. Exact source is not to be silently harmonized.",
+      "status": "draft",
+      "translationIndex": 1,
+      "hebrewWitnessSha256": "03dc0409a6ef2e39edbc0969a2b41ec6e8228b44644d76fe2829b18e1c2e782e",
+      "englishWitnessSha256": "2c2b7c6ecec29fdc62ba32a230fc02dc3adeb01546d0568fea5f5f1598017075",
+      "independentCorrection": "The conditional dilemma tests replacement with the same sanctity, then a changed sanctity in the same body; preserve the pinned wording and competing comparator interpretation and conclude only that it is unresolved."
+    },
+    {
+      "daf": "11a",
+      "kind": "historical legal classification",
+      "proposedIndependentCorrectionOrNote": "בדבר העושה אותה טרפה is the ritual legal standard; explanation that every such animal dies within twelve months is not a modern biological fact, and 11b explicitly disputes survival.",
+      "status": "draft",
+      "translationIndex": 3,
+      "hebrewWitnessSha256": "acddc5b4dc1348cbd8284f8662d8511317d8488d734eed0861744f98c0e913ff",
+      "englishWitnessSha256": "a2393d421b9aef8b5a18edd2725a16d4bfdaf11e606679cf44a6f7a8c23f49ed",
+      "independentCorrection": "Rabbi Zeira limits the case to a limb whose removal would render the animal a tereifa under the ritual classification; the following side debates its survival implications."
+    },
+    {
+      "daf": "11a",
+      "kind": "source versus gloss",
+      "proposedIndependentCorrectionOrNote": "Pinned בן ארבע חי means live four-month offspring; comparator specifies female, which is an interpretive expansion not explicitly in the displayed words.",
+      "status": "draft",
+      "translationIndex": 4,
+      "hebrewWitnessSha256": "6482ee39f2849ea97008dca47bc0e123b087cafaf8b30a7e56dadd11de1932cf",
+      "englishWitnessSha256": "185550384c3a6e24d7ff7c5b346d103165d094297f6c0b6ca36698eea0cfd6f3",
+      "independentCorrection": "A four-month fetus found alive in a slaughtered sin offering is the subject of the two baraitot, which disagree about its sanctity and consumption restrictions."
+    },
+    {
+      "daf": "11b",
+      "kind": "historical legal distinction",
+      "proposedIndependentCorrectionOrNote": "טרפה חיה versus אינה חיה is explicitly an ancient disagreement about legal consequence; avoid presenting universal medical conclusions.",
+      "status": "draft",
+      "translationIndex": 5,
+      "hebrewWitnessSha256": "8c41404c9b7577a58ac301b8f18485bdfb67c67f9b58069f1d5e35958bd28b24",
+      "englishWitnessSha256": "802f45f847a92766748d1c9e9378fd84d61506ebc4abc07780023879f85332d5",
+      "independentCorrection": "The legal dispute turns on whether a tereifa can survive: Rav Hisda follows the view denying survival; Rava follows the view permitting it."
+    },
+    {
+      "daf": "10a",
+      "kind": "pinned Hebrew polarity / punctuation",
+      "proposedIndependentCorrectionOrNote": "Pinned g160-162 לא לענין תמורה, whereas comparator says not substitution but atonement; next source discusses atonement as gift. The text has a compressed or variant reversal.",
+      "status": "draft",
+      "translationIndex": 6,
+      "hebrewWitnessSha256": "1f8b54372b7a65ada4cacef8645cca71699df43d8c5b8339a2419b1e4680a83d",
+      "englishWitnessSha256": "ec6d4b62dcb5ca3f6c7cc7ca129012caeef694bc26bc98550db28b1f461d710b",
+      "independentCorrection": "The Gemara rejects the proposed substitution proof and explains that the verse's purpose is validating a nazirite's atonement with a gift from others; preserve the exact compressed Hebrew wording."
+    },
+    {
+      "daf": "12a",
+      "kind": "scope of beit haperas",
+      "proposedIndependentCorrectionOrNote": "13a says שלש שדות ושתי מענות with distinct adjacent furrows; 'one hundred cubits surrounding grave' flattens the directional plowing measure.",
+      "status": "draft",
+      "translationIndex": 6,
+      "hebrewWitnessSha256": "0cb121d93ecb56a11c92afa5741ea97691a9477573fa0d29f6f813eabd5ab2b9",
+      "englishWitnessSha256": "a4761e01158e13d606be051511b127628bd9dfacfe06b3a8b5c6be5414aae1f4",
+      "independentCorrection": "The mishna bars one beit haperas from creating another. The detailed geographic extent of the original plowing-induced impurity is specified on 13a."
+    },
+    {
+      "daf": "12b",
+      "kind": "quantity/interpretive addition",
+      "proposedIndependentCorrectionOrNote": "שלשת לוגין ... בשנים ושלשה כלים ... בארבעה וחמשה specifies aggregate quantity and vessel count; it does not explicitly add a per-vessel minimum.",
+      "status": "draft",
+      "translationIndex": 3,
+      "hebrewWitnessSha256": "689e844a076d0f09158dcf676e894f2d512d345862a55563a95febbd3226a652",
+      "englishWitnessSha256": "19e4d31eb858fb6d3ffdae9d00927235418163c8efada83116fd1b3101b38042",
+      "independentCorrection": "The two views agree on disqualification when three log of drawn water come from two or three vessels; the first extends this to four or five, whereas Yosef ben Honi does not."
+    },
+    {
+      "daf": "13b",
+      "kind": "absent comparator gap",
+      "proposedIndependentCorrectionOrNote": "English raw indices 0–15 only; merged/primary Hebrew index16 הדרן עלך הכל ממירין. No fabricated pair; actual nonempty English count 16.",
+      "status": "draft",
+      "rawSourceIndex": 16,
+      "hebrewRawSha256": "f46691fbc76a459cbb55b8ebdf0489f5cc2d696444cf561a1b99efcc7507c68b",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "We shall return to you, Everyone Effects Substitution (chapter title)."
+    }
+  ],
+  "untouchedGaps": [
+    {
+      "daf": "13b",
+      "kind": "absent comparator gap",
+      "proposedIndependentCorrectionOrNote": "English raw indices 0–15 only; merged/primary Hebrew index16 הדרן עלך הכל ממירין. No fabricated pair; actual nonempty English count 16.",
+      "status": "draft",
+      "rawSourceIndex": 16,
+      "hebrewRawSha256": "f46691fbc76a459cbb55b8ebdf0489f5cc2d696444cf561a1b99efcc7507c68b",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "We shall return to you, Everyone Effects Substitution (chapter title)."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reconstituted exact Hebrew source and compared the licensed English export, independent corrections only; live shard unavailable."
+}
