@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Pesachim",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/b/pesachim-3e3d6e.json",
+  "witnessSha256": "432101ee6d5d739eea76970dff7c5638c5f3b262db21896b10e863d1d75e2e20",
+  "readerURL": "https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json",
+  "readerSha256": "866121ad52266c3926a206a6c9710e9a4703b88267adc5076471c34dbed5c86e",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi (and Rashbam where Rashi ends), Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "humanSignoff": false,
+  "reviewed": [
+    {
+      "daf": "102a",
+      "segments": 8,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "102b",
+      "segments": 8,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "103a",
+      "segments": 10,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "103b",
+      "segments": 8,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "104a",
+      "segments": 12,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "104b",
+      "segments": 5,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "105a",
+      "segments": 11,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "105b",
+      "segments": 6,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "ref": "102a:8",
+      "kind": "textual variant",
+      "proposedIndependentCorrectionOrNote": "Vilna and aligned witness have kiddush first for Rabbi Yehuda, confirmed by Rashbam; Tosafot adopts reverse order as variant. Main explanation now contextualizes source without conflating variants.",
+      "referencedSegments": [
+        {
+          "daf": "102a",
+          "segment": 8,
+          "hebrewSha256": "8d9e1baa9ded8e00c1c5837d0535a73229735a6b50d91227715ad87737a3188c",
+          "englishSha256": "8463d005cecc3ff91b61740b3309b28378414f60cfeb8076c263fdc5e0af55f9"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "102b:5",
+      "kind": "scope",
+      "proposedIndependentCorrectionOrNote": "Witness calls seventh Pesach the only festival day without time blessing; text states seventh day, not an exhaustive calendrical rule. Annotation remains specific.",
+      "referencedSegments": [
+        {
+          "daf": "102b",
+          "segment": 5,
+          "hebrewSha256": "b002eb01c4a3d83cb5d3d95d3af532acc0b7006bd7c89979e53eb4244699fe66",
+          "englishSha256": "ee57f723d8e6b50c5e390e31c05058023f7411c7af6affbac3cced3aaf73b4c7"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "103b:3–5",
+      "kind": "speaker boundary",
+      "proposedIndependentCorrectionOrNote": "Tokens 87 and 103 previously assigned to wrong speakers/roles. Corrected range boundaries to keep Rav Ashi and Gemara’s ולא היא response intact.",
+      "referencedSegments": [
+        {
+          "daf": "103b",
+          "segment": 3,
+          "hebrewSha256": "e338397b6ade4e9973748d8bbcb5fd43e359cfc791070391c4f59f78bbc538b9",
+          "englishSha256": "a88c0bb28959a544361c93e58e3c070f74b3f8b960e96ac08869f024cb88e41e"
+        },
+        {
+          "daf": "103b",
+          "segment": 4,
+          "hebrewSha256": "47f6ed17af31519bad9f5970c453f7a7e844a2a156f9ee171f769cab9477567d",
+          "englishSha256": "0a18c2b4943359a009d2435469d9986617fc96bafe38c42b6dc5be26a6d26b8c"
+        },
+        {
+          "daf": "103b",
+          "segment": 5,
+          "hebrewSha256": "b7429a87eb9c6b37036ae42d7f02ff8eca250fcb9b2d5633b4482a79ede5e270",
+          "englishSha256": "1daacc9d480051d5d1d4cf467f682e36d6a08a61ca57e0052d1cdb0792cba71b"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "104a:6",
+      "kind": "reasoning segmentation",
+      "proposedIndependentCorrectionOrNote": "Split name question/answer and title question/answer rather than treating all as a statement; Rav Shmuel bar Idi reports brother Hananya.",
+      "referencedSegments": [
+        {
+          "daf": "104a",
+          "segment": 6,
+          "hebrewSha256": "ae3dfdcd41ace6b14decc317cb5cfcd792b22af04abab727bce897d2b65a19a7",
+          "englishSha256": "124cf7a83d21fe92acfac7d3819528aabe663087c7f58964a6bf58092a6e8579"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "104a:7–10",
+      "kind": "reasoning scope",
+      "proposedIndependentCorrectionOrNote": "The distinct alternate closure formulas are statements, not challenges; counting excludes sea/dry land and seventh-day reminder and then splits priest/Levite/Israelite to restore seven.",
+      "referencedSegments": [
+        {
+          "daf": "104a",
+          "segment": 7,
+          "hebrewSha256": "4747fe065eba0267f1a2baff531c802cb893b06928331b6c8263a40e27779f56",
+          "englishSha256": "bb24bc17c39fc7e63d6236813d8bd9bcf591bcd405815c3c4d52537965b4e332"
+        },
+        {
+          "daf": "104a",
+          "segment": 8,
+          "hebrewSha256": "1830ff1328fff1e98fea5d432356f0205d9b5ce8fb9bd2d8c6ce69103f577a83",
+          "englishSha256": "a767fe42d4affc6242c24794e90095471dd1e12b5036c84bd52bbe007b6341fc"
+        },
+        {
+          "daf": "104a",
+          "segment": 9,
+          "hebrewSha256": "d56b3f11683260b9187b85940c047757ea8714864fc16b0865b933aa279f3f30",
+          "englishSha256": "280f7684df288b3355cb7d335c8f9a5c3af6dec428253ea6063c6370050c3179"
+        },
+        {
+          "daf": "104a",
+          "segment": 10,
+          "hebrewSha256": "1e076b795275803fb8cf783b72d4a5cbd3358e0552029e4ec16436a6375722a7",
+          "englishSha256": "96a02017b1d70e963df22b5e101939a1131ecafed2124f937f0998c3e11ec0b3"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "104b:2 and 105a:1",
+      "kind": "interpretive variant",
+      "proposedIndependentCorrectionOrNote": "Rashbam reads Ulla only saying one distinction; Tosafot takes the report as omission of closing but possibly including other distinctions. Annotation stays aligned to reported concise formula.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "105a:7",
+      "kind": "historical context",
+      "proposedIndependentCorrectionOrNote": "Ancient askara warning is attributed to Rabbi Akiva by Rav Huna; Rav Ashi's school did not observe water restriction. No medical claim inferred.",
+      "referencedSegments": [
+        {
+          "daf": "105a",
+          "segment": 7,
+          "hebrewSha256": "cb6fcb953f5b229d73d04ccae054deb7140560056f8a56c6346ccd3d01006ee0",
+          "englishSha256": "e3256dc9322d9b7a47b2fd26f16b858f1a2d03174ae584cbeca04ad33b078ec4"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "105a:8",
+      "kind": "scope",
+      "proposedIndependentCorrectionOrNote": "Whole-week wording in source is clarified later (106a); do not present literal seven-day extension as finalized ruling.",
+      "referencedSegments": [
+        {
+          "daf": "105a",
+          "segment": 8,
+          "hebrewSha256": "123316845d328205ed84b9a6be080b8a39aff43d0a472447f5874336f45a459b",
+          "englishSha256": "3ba3785ad26f3df38fe0001a2c60224a84c1c9e18ec79915b297d676790f6a30"
+        }
+      ],
+      "status": "draft"
+    }
+  ],
+  "method": "Source-reviewed every aligned segment; independent notes, original attributed witness unchanged."
+}
