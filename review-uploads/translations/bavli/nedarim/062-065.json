@@ -1,0 +1,434 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "62a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "47bf499c7b248f3f205a013192860ac0355b5f71e14bb198c2ee89fc64ef1969",
+      "proposedDraftSha256": "3d89d3813da071d3ebe4ac1b7ffb4cb04e9ca9c1429f37b77841852781f329bc",
+      "textHash": "155f3430",
+      "reconstructedSourceSha256": "9db14e636244d675e67cb84d06c160970c51e57fad2ec54e810af7f1085cf6d1",
+      "words": 481,
+      "rangeCount": 37,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: harvest relinquishment, three narratives, misuse of Torah standing and scriptural analogy, learning from love, authority and precedence.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אוי לי שנשתמשתי בכתרה של תורה",
+          "proposedNote": "Rabbi Tarfon’s lament concerns the use of status for benefit in the narrative; it does not establish that disclosure of identity to avoid danger is generally prohibited.",
+          "heSha256": "802b0c4b1f3c6e19364772a138f6451f78df241abe975b4522aae3dba3864588",
+          "enSha256": "367a82eb8355c454c4a1a8acffe4d000867cf3b25242a2c2c7e31741bfd85345",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "reference",
+          "heAnchor": "עץ חיים היא למחזיקים בה",
+          "before": "happy is everyone who holds it fast” (Proverbs 3:17)",
+          "after": "those who hold to it are fortunate (Proverbs 3:18)",
+          "heSha256": "00312d8afba9b4ba817d21a5b702c4433af6d05161280d2ab36e31b5158064af",
+          "enSha256": "69b5bd0aec6f16fa530ab6e329e3a2c03d64d62fba3c27210b822543ab3c9932",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אל תעשם קורדום להיות עודר בו",
+          "proposedNote": "This exhortation opposes exploitation of Torah; the passage subsequently distinguishes revealing identity in a place where one is not known.",
+          "heSha256": "a27f9da4ca207a7aa19f1f6d1dd6d65f3023876551b315e7b01355bd682ee94d",
+          "enSha256": "d510584333dfb89d7c9f5f8e1527be15d0b11da67293da914268dfc93b0a018b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "62b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ddbd7ae3817f85f02d2b76895647089645016ab788923b2ca058ad58e8b20c58",
+      "proposedDraftSha256": "129d652ebf63a04fd04cec9814f9e24eda705338784ea0c082410d9b78240c21",
+      "textHash": "18e6cf56",
+      "reconstructedSourceSha256": "7d7a297a2007cdec533098bfeca3135747a455b6ecacfeb6aa85ddca549456b6",
+      "words": 187,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: precedence, historical tax terminology and ambiguous phrase, wood sale rationale, harvest geography, rain timing and singular/plural distinction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לא יהיבנא אכרגא",
+          "proposedNote": "This is a historical tax discussion under the political institutions described in the passage, not modern legal or tax advice.",
+          "heSha256": "dbc21307a6760167acc603f25214939b9160c1ecbf3cb939ae44cfd3f032a536",
+          "enSha256": "9e8a4e873952d59f915c17b631ad8ea1fb1c20efbb4a50163ca1d893f6e061fe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "literal-phrase",
+          "heAnchor": "עבדא דנורא אנא",
+          "before": "I am a servant of the priests of fire worship",
+          "after": "I am a servant of the fire",
+          "heSha256": "c040df0fbfdbdb42b249e18a7da45eb5b96c3176c3982662e68f0a4070c7eb05",
+          "enSha256": "4aee35ce7c9df40137a9e165802be5e98d7999ff1dc61b3283eee04f328f6a13",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עד שיגיע זמנה של רביעה",
+          "proposedNote": "Rabban Shimon ben Gamliel uses the expected date rather than requiring actual rainfall; Rabbi Zeira later distinguishes the singular formulation.",
+          "heSha256": "31e7429aa555eb4cb4f58670e8c2326c386f758c1c45500fa34c3e10496ca2ed",
+          "enSha256": "dfb00406b91dcafd953b76324c84a8fca8db3dcc205398b9d1fda4fc4ab1f36d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "054b9529f78f8adb6caff737cb6b10c1dd5990eeecd96793a4410209461ca087",
+      "proposedDraftSha256": "0334ca87dda76688b4a016088c197c8a8cebd971482764bd5159ed032a74b857",
+      "textHash": "3f68784a",
+      "reconstructedSourceSha256": "15e02209ceadbb5117c57635650ae1f6103882d61cade76ed4e531deb5c7ee62",
+      "words": 159,
+      "rangeCount": 15,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: three calendrical opinions, uses of first/second/third rain, actual rainfall objection and distinction, leap-year vow, first/second Adar in documentation and knowledge distinction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין היחידים מתענין",
+          "proposedNote": "The quoted threshold concerns individuals identified in this traditional drought-fast discussion, not a general requirement to fast.",
+          "heSha256": "a9855f25cbcb958002c3eddbae4ac2b49cacdfbc93f622bf36fae19afbd988b4",
+          "enSha256": "f65d33f2aba987e41bf24abd0ef95ff1d66c5c8ac0602a99b88eaa19ab27f359",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "count",
+          "heEvidence": "שבעה ימים זה אחר זה",
+          "proposedNote": "The seven-day count is inclusive of the seventeenth through twenty-third of Marḥeshvan in Rabbi Yosei’s scheme.",
+          "heSha256": "c324d40624a6fa78831510e1c8169a8e8662e562dac1b51bdfd6c740c38bde46",
+          "enSha256": "b45883ea2a17f0735a87e7b101958ae5fb3bb667d1f61e60c4255ad0c27994dd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "הא דידע דמעברא שתא",
+          "before": "the individual who took the vow knew that the year was extended",
+          "after": "the relevant person knew that the year was intercalated",
+          "heSha256": "cc25c1afd7e621cff24179b79d639d927b155761d52949b0359d474578e59385",
+          "enSha256": "8b7c6d18e8747a7a6660800ced730b6a71ca2689ae52869f0cd34614d062cce1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "de9920032646b15d5b80de43e7de50ffa9e3d247109407059c336030775ccd88",
+      "proposedDraftSha256": "9ec486143dab17d9e923643e1265bbd31243eafc5efbce6906245c9cf394b562",
+      "textHash": "630271a2",
+      "reconstructedSourceSha256": "929943b397bc52c7493f573e999b67f4d64c376a8c36a284527b55f99498f0b8",
+      "words": 253,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 aligned pairs and unpaired chapter colophon checked: Adar knowledge, customary festival meals, reciprocal gift conditions, marriage context and hospitality.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הא דפשיטא ליה דמעברא שתא הא דלא ידע",
+          "proposedNote": "The apparent contradiction depends on whether intercalation was known, not on a regular year containing two Adars.",
+          "heSha256": "75229ec29ffab7d8a691ad5829354d18233109e9f5881c7f82e3e27d2f89af33",
+          "enSha256": "728e4c2322687e07b5e2fe7a6137868052849c710effab6c90f812e1682d5417",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "ונוטל לבניך",
+          "before": "take for your son one kor",
+          "after": "take for your children one kor",
+          "heSha256": "fb41c94bbc6b1ce7dd8807573ed09d1ea98616118f21c4879e35444fc4bcf935",
+          "enSha256": "a3a09766e939db9a9d74540e15fd3e461079ea9e32d4d67c655d6289a3884dbc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לשום אישות",
+          "proposedNote": "The marital circumstances narrow the benefit formula to the marriage-related bond rather than all forms of benefit.",
+          "heSha256": "e9e8f363e675e58d051689cc58bae660079c4b556271637234f5a2336ebab917",
+          "enSha256": "f5e532e27c0873da7079c9ba844970042b4f0ad70f0ad4287afbd9e115dd1ad9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nedarim 63b g249–g252",
+        "source": "הדרן עלך קונם יין",
+        "translationDraft": "We shall return to you, chapter Konam Yayin.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "0c03855f2ad74e2d38e3d701052e9b42c147e838c08e1129d575585ed15ae4a9"
+      }
+    },
+    "64a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "22ed3c058506c18a2a5e089af7b7678252b4d8164fe25486faebaa2542dea3d7",
+      "proposedDraftSha256": "b77e3527c7caa891780b1b9bd0e7f066401d699eb47fabfc6a592b273aa2aa1f",
+      "textHash": "83de60e1",
+      "reconstructedSourceSha256": "eb24fd5cd8c36a4fb1fb97a13a217de1b6bd8be34db1a672349bf5d806cc5145",
+      "words": 113,
+      "rangeCount": 6,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: parental honor opening, Rabbi Tzadok’s challenge, specific parent concession, newly arising circumstance examples and Abaye explanation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "פותחין לאדם",
+          "proposedNote": "An opening is a basis for inquiry into the vow’s original intent; it is not automatic nullification.",
+          "heSha256": "7f3eb187cf8125c17c497e3eb15fb570af93df67ff35062ba33a8a12450ff1ab",
+          "enSha256": "42b2b176dfca3a21a413965442b175a09172a7771f117dccda72a82096a56294",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אם כן אין נדרים",
+          "proposedNote": "The meaning of this objection is disputed by Abaye and Rava over the side break.",
+          "heSha256": "bb9a3d6a3d14af5491468a5bef25d990d6367283f4ee54afae410d16fb5a1026",
+          "enSha256": "bd27b3e2e7037504a53b9679e7c9309ddb2885fa23b63c7b80598522cf4494a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "direction",
+          "heAnchor": "או שהיה משיא את בנו",
+          "before": "the one forbidden by the vow was marrying off his son",
+          "after": "the person from whom benefit was barred was marrying off his son",
+          "heSha256": "c8d25b0033e459b6ff9ce6d817ea09b867473bbd60e256483dbbb56e1aeef207",
+          "enSha256": "9c02521ad4148e72e284572908205a481df74e6a4552d1049015a5a0a0bae9ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "64b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e1af96bf2b12105b79963915e159d0207e648b1496d4b36da336a832a59aede0",
+      "proposedDraftSha256": "3164c8aa343fd372bb1736efeb1e4658c7dc7a96e6bccf79ad604809cc6fc104",
+      "textHash": "7cc23001",
+      "reconstructedSourceSha256": "763f231a05cfb4882edc1df4a68ccd32afb88ecab8b5f2ef0c567bf002402196",
+      "words": 186,
+      "rangeCount": 11,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: Rava versus Abaye, parental exception, Moses’s commitment and new circumstances, Dathan and Abiram, figurative death categories.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דאיחצף ליה",
+          "proposedNote": "The explanation addresses the evidentiary concern that regret could be feigned, rather than endorsing impudence.",
+          "heSha256": "104c93c984d85409c19772f943c395742e62c544e19432ac56d8a4400567633e",
+          "enSha256": "f9e4ccfdbf9ecbe2c1d836f3c665789b28bf5d804ff8bd61ec2501518d785d1f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שירדו מנכסיהן",
+          "proposedNote": "Reish Lakish reads the reported death figuratively as impoverishment, unlike the literal death used in Rabbi Eliezer’s argument.",
+          "heSha256": "e9f061eeeec8e87db5ed7f42ed41f4c6b3b37b97bcf287ae2ad51391091248e1",
+          "enSha256": "33558bcde19c4d8057f85f489557d82d1a7770d5a78cc81fc56ff0fa2f2ac9d3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ארבעה חשובין כמת",
+          "proposedNote": "These are figurative ancient textual comparisons, not claims about the worth, medical status or dignity of people living with poverty, disability, illness or childlessness.",
+          "heSha256": "228d3261f6a5d58ee368720ea2c10e6a8a13f58d8156a27592d04e209017a74c",
+          "enSha256": "30a38a20774b7f27440df2954761dc925622df26c64344dd7fda7f46423d45d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0ec6e5c5bf8c56d745d8eb425671ca40aa240ec3d55e398a9bf9bbd32339ef94",
+      "proposedDraftSha256": "60c33cae87416f02923612a3334fd7863a6dfbaa3266e74c4ba9adf17f33c7bc",
+      "textHash": "0d1ab786",
+      "reconstructedSourceSha256": "e41f122f9bd8fe8a9d3bce3e34bf4663e934d6834ad3aca1cc128c163578211d",
+      "words": 248,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: presence of affected party, Moses and oath verses, Zedekiah narrative, court exchange, Rabbi Meir new-situation examples and two interpretations.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין מתירין לו אלא בפניו",
+          "proposedNote": "The baraita addresses dissolution in relation to the affected person, not all private vows.",
+          "heSha256": "a5c13a4b96c04529f58154f9f4cf7931bb910ee317a25ec7feb8b7ea27df9aed",
+          "enSha256": "52cc951b339014e71e4a6e15003b02ced427400eec95236f10f7a54580235c93",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "[א״ל מתשלין אשבועתא]",
+          "proposedNote": "The bracketed exchange in this transmission supplies the question to which the court answers yes.",
+          "heSha256": "d846b23a1d6fa60bc40a70e7b34349463634cfd28666f0b4089a226b2f2edfb0",
+          "enSha256": "02c912b14606b2a68e5b77bebd1c19ef3076eb82cf569427338f1d77cf02c966",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כבר מת וכבר עשה תשובה",
+          "proposedNote": "Rabbi Yoḥanan’s account involves an initial factual error, whereas Rav Huna treats the stated reason as a continuing condition.",
+          "heSha256": "245753d4b578e0b2b875c45257d1ddf1b8106804e8d948c5438dcb1c9adcada9",
+          "enSha256": "1a731d88fdbaf1136b70577a7691a4e4c9f8fff330b5f53a273cff5b8ce75945",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b8821e29934502eb8232a9baf6fc03d6e7a00aab8ce1d8d092635c92fefc746b",
+      "proposedDraftSha256": "e33651a2fb1a587284f04715514d8ec730fb6d46fda13d88d7f47374cb8c32d5",
+      "textHash": "4eb5a6c7",
+      "reconstructedSourceSha256": "5962177a172397c3801fb51c778907ecab27c442eb00aed0c4989859b0ba6346",
+      "words": 265,
+      "rangeCount": 21,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: mistaken vow challenge, scriptural obligations, direct versus communal support, ketubah case and collateral question, basic debtor support unresolved pending next side.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "למה לי למתני תרי זימני נדר טעות",
+          "proposedNote": "The redundancy challenge to Rabbi Yoḥanan remains difficult at this point, not a conclusive refutation.",
+          "heSha256": "e0a166b08a478a092382b07f3cf7374d2e9acf35327da85d786969bf80f2e97a",
+          "enSha256": "536b80beee8c1594c58105510883aa58cd6497313f201a479808b44b8150afc4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אינו נופל לידי גבאי תחלה",
+          "proposedNote": "The response concerns charitable support before resort to the communal collector, rather than denying communal responsibility.",
+          "heSha256": "3412afffd80c414571ddd0e3f9af066c55522551c0c676378535555b2ae18827",
+          "enSha256": "2d58e40b7ffe85b41ba283b81d6cd4a358186dfc24d45d43507d0641cbd309ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "שנדר מאשתו הנאה",
+          "proposedNote": "This terse source formula receives the contextual English interpretation of a restriction on the wife’s benefit from the husband; retain source and interpretation distinctly.",
+          "heSha256": "6382fa487a7c6aa9c08400fa4fc40bacdf68e9076d10379ddef49fa38d0e6af9",
+          "enSha256": "916d7e769623c12053d30dd631ee3a2f4e76ed40fc68baad6aa9a40216a4b33c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "direction",
+          "heAnchor": "אין מסדרין לבעל חוב",
+          "before": "arrangements are not made with a creditor",
+          "after": "no provision for basic support is made for the debtor",
+          "heSha256": "16802a19cead606ddbc6561cc3c0050d42f1f96242986f17af1bd6cf17bffd05",
+          "enSha256": "9535a13a765c5aab4ed68616c802c9dfb7f95ed5427cbf2190773ae280ee337d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
