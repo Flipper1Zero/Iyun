@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Bava Kamma",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/b/bava-kamma-f0f11e.json",
+  "witnessSha256": "4a062ea9aab999b7125f4d53014b1b81e76654437f7ef13e6a8a97b902e6d1c4",
+  "readerURL": "https://orbitdodge.com/texts/daf/bava-kamma-f0f11e.json",
+  "readerSha256": "15d4f793aae80af0c395a65966193794734ae07a4d4b9fb055e56498316ed608",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi, Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "humanSignoff": false,
+  "reviewed": [
+    {
+      "daf": "38a",
+      "segments": 16,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "38b",
+      "segments": 16,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "39a",
+      "segments": 14,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "39b",
+      "segments": 18,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "40a",
+      "segments": 28,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "40b",
+      "segments": 25,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "41a",
+      "segments": 24,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "41b",
+      "segments": 16,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "ref": "38a:16",
+      "kind": "source-citation",
+      "proposedIndependentCorrectionOrNote": "Daf witness printed citation Deut 2:2 is incorrect for the quoted prohibition; Deut 2:9 is the intended text, as aligned witness correctly indicates. Preserve exact source hash; separate citation repair.",
+      "referencedSegments": [
+        {
+          "daf": "38a",
+          "segment": 16,
+          "hebrewSha256": "cdad7a1eff0c1f214ae5d9a0a51809bae7ae449d0c5783a492b9bd1daa3b127c",
+          "englishSha256": "48f628a75fb4d3e3d3cd1f750c13f05887518cbab400826c80c6ff29b7a4b9fe"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "38a Rashi והגלה אותם",
+      "kind": "source-citation",
+      "proposedIndependentCorrectionOrNote": "Printed source parenthetical Deut 2:13 for Caphtorim should be 2:23 (already correct in Rashi English). Preserve source hash.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "38b:7",
+      "kind": "citation-variant",
+      "proposedIndependentCorrectionOrNote": "Printed source I Kings 14:21 versus English I Kings 14:31; identical cited phrase is present in both, so no substantive contradiction.",
+      "referencedSegments": [
+        {
+          "daf": "38b",
+          "segment": 7,
+          "hebrewSha256": "284322e69170e7afd7139a3b462908d74288cccaba19264ad9b291e595dc5259",
+          "englishSha256": "c0b7ad58734ba58117c246ca99effe48021e37c51dc78b7ed0e4ecea8fc7ba7d"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "38b:12",
+      "kind": "commentary-context",
+      "proposedIndependentCorrectionOrNote": "The aligned English follows surface Mishnah wording; Rashi cites Niddah 56b's distinction between stains in private locations and discarded clothing, and Jews versus Samaritans. Context note recommended rather than overwriting licensed witness.",
+      "referencedSegments": [
+        {
+          "daf": "38b",
+          "segment": 12,
+          "hebrewSha256": "0b2a8a10f3a9ddd6ed8e7e441fad4e0f85e18953c04ca44088c8cffff1998b3e",
+          "englishSha256": "b7182f5b9beb6b4cbbe724d0d72b53f35c07c4d245d404f57d2e02890af65b57"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "39a:6",
+      "kind": "scope",
+      "proposedIndependentCorrectionOrNote": "The last English sentence broadens the Mishnah's explicit exemption from death for the ox into owner exemption from liability. Source says אינו חייב מיתה about the animal, not generally all monetary liability; preserve witness but avoid this broad claim.",
+      "referencedSegments": [
+        {
+          "daf": "39a",
+          "segment": 6,
+          "hebrewSha256": "fb1f00b77cfb80a926aa77e638cd1f23210c17507e518d3b8cbc885f107b1b3e",
+          "englishSha256": "7dcb92ff4818f8fe42873091e53dff2d99fad0e28bfa01c962a508133cf1603b"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "39b:6",
+      "kind": "reasoning",
+      "proposedIndependentCorrectionOrNote": "The aligned English properly distinguishes completeness of value from absence of forewarning. Main annotation incorrectly says ox remains unwarned; independently corrected.",
+      "referencedSegments": [
+        {
+          "daf": "39b",
+          "segment": 6,
+          "hebrewSha256": "85b063053291e44cc45890b56a1ae7a8040d0aa486f11efd04ab3ca11f7bd519",
+          "englishSha256": "198ba40a53df062ff991ebce33cf65acc37a0343b1b321cc85f2542db420b2cb"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "39b:14",
+      "kind": "source-segmentation",
+      "proposedIndependentCorrectionOrNote": "Printed single token עולאמה combines Ulla's name and next word; aligned witness separates them. Preserve hash and record separately.",
+      "referencedSegments": [
+        {
+          "daf": "39b",
+          "segment": 14,
+          "hebrewSha256": "dc50fa0adc69862569423dd08ffeecdabf7683ea9ef84f51144629e2af297c3f",
+          "englishSha256": "8dd160e29d504bfce74fa2accfc49227aff8a14af8faf193d714383ecf752954"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "41a:5",
+      "kind": "numeric-translation",
+      "proposedIndependentCorrectionOrNote": "The aligned English parenthetical equates one hundred maneh with one hundred silver dinars. One maneh equals one hundred dinars, so מאה מנה equals ten thousand silver dinars; independently proposed correction to the erroneous conversion only: 'one hundred maneh (ten thousand silver dinars).' Do not copy the full translation.",
+      "referencedSegments": [
+        {
+          "daf": "41a",
+          "segment": 5,
+          "hebrewSha256": "ae5e64b9faaa341c981394edd929d8fcfba28f5d953ac95351d6fa4e6aee24a7",
+          "englishSha256": "4b8922841393d87c23a6afd5dba3a4b2a765f401bf915d8f04a369846efd22c4"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "40a:6",
+      "kind": "scope",
+      "proposedIndependentCorrectionOrNote": "Orphans in this baraita are minors outside the atonement obligation in the historical legal discussion, not all orphans regardless of age.",
+      "referencedSegments": [
+        {
+          "daf": "40a",
+          "segment": 6,
+          "hebrewSha256": "a014cad03479986e584d455ccc431bc5d9b9992f64400d91063ae05bed484830",
+          "englishSha256": "8bb159ac8998e71110288f055460c82aa0f0869ab7f261e420cffad9d910b657"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "41a:11",
+      "kind": "scholarly-context",
+      "proposedIndependentCorrectionOrNote": "Tereifa is a historical halakhic category rather than a modern medical prognosis; the annotation names the category without extending it.",
+      "referencedSegments": [
+        {
+          "daf": "41a",
+          "segment": 11,
+          "hebrewSha256": "26e1752eed25bacec95192e6ce4c89d0b1a84be17d952cea1d7fb6335a2bd89a",
+          "englishSha256": "5a13c319264d51a07369eb811ab66cb9d2ff45aa7f86f319b6dfc56e2d4e546f"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "40b:25–41a:1",
+      "kind": "source-interpretation",
+      "proposedIndependentCorrectionOrNote": "The aligned witness describes the woman's judicial consequence and Abaye's rejection of indirect causation. Main annotation incorrectly assigned the consequence solely to the animal; revised summary focuses on causation without repeating graphic material.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "41b:13",
+      "kind": "speaker",
+      "proposedIndependentCorrectionOrNote": "Rabbi Eliezer is the referent of קסבר, not Rabbi Akiva as claimed by current main; corrected annotation.",
+      "referencedSegments": [
+        {
+          "daf": "41b",
+          "segment": 13,
+          "hebrewSha256": "adf8aecf4d90e7f6d18da9500812eda65c915121ff3c1f6faf220df5cfc02265",
+          "englishSha256": "f0618e80d782c8819e84e29c216119dfb0b49b9cc864fa3741875c1928079af6"
+        }
+      ],
+      "status": "draft"
+    }
+  ],
+  "method": "Source-reviewed every aligned segment; independent notes, original attributed witness unchanged."
+}
