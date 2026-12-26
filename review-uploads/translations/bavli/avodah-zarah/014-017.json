@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "14a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bc5cbf9a4968dd64629d18eeabe1c5f5984fde306bf0505af37d043e02727bc2",
+      "proposedDraftSha256": "98f3f1de5917d6e522a631d70a4cb9a9be404db92642060cca1943507c4c3bfe",
+      "textHash": "f28e8d77",
+      "reconstructedSourceSha256": "b5d5dfd02e0fb87e5a4689ecc0815bb92b509384e98afa84ac3e41a2785bd177",
+      "words": 291,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: plant identifications, bulk threshold and indirect provision, generic and specified rooster requests, two feast cases, unspecified items.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "פירי דארזא",
+          "proposedNote": "The final identification replaces torenita. Preserve the ancient plant names and do not assume modern botanical species are established.",
+          "heSha256": "b129c79638ce5699d2fac61cf4823a5478d1b869fac72af19aa139913855ebdc",
+          "enSha256": "3af128e739bb2b287d176acd97b4706a3013cd35f45e1ed1fcd7851f1384ecb6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "amount",
+          "heEvidence": "משלשה מנין",
+          "proposedNote": "The source gives three maneh; the contextual witness converts that to three hundred dinars in weight.",
+          "heSha256": "b1df8eba0dcfb7235be7ec1d13b982f4a22b42fb6b3e8ff6481885fad36b93be",
+          "enSha256": "64f4c5cd403e10fdf0d008363011dfdcb043722ae847b1f25490703a159f02f1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בטווזיג",
+          "proposedNote": "The contextual meaning is a social meal distinguished from the wedding celebration; the transliteration reflects an uncertain ancient loanword.",
+          "heSha256": "27e9d6978fc3e0729f8bb24bef2af4566692129bc228fa184bd64041daa5be05",
+          "enSha256": "80e774e35e7e23e8ef9d364a4f2e2aadda92ba5f1dbdf20b41b2d88ed9f8cbd7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "14b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "994d6ec8b441a0125ea98677d2ebed29aab366ee99443f425ab83eb22b657228",
+      "proposedDraftSha256": "e5853698f48a8c8260321e7c93a1e6e016931566b06a0ab97192552119ac34b6",
+      "textHash": "bb84aac4",
+      "reconstructedSourceSha256": "e2054bfb3cf89027d12e682e4eb1c1a9a9d592cf69c7653b6b9992e8f758acc2",
+      "words": 324,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: specified intent, two unresolved dilemmas, palm fruit and loanwords, livestock mishnah and locally linked custody.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "typo",
+          "heAnchor": "ויהבו ליה אדום",
+          "before": "or in a case where they bought him a red one",
+          "after": "or in a case where they brought him a red one",
+          "heSha256": "37b854b1ead9264744a772dacc0f586b17e13fc9f288adff765c3ac770379e30",
+          "enSha256": "e6bf6ac3d19b6af95c3731e7d79617d5ec3b4b36b51e70d67fe1db771db137b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "נקלס",
+          "proposedNote": "The merged witness records naklaves as a variant. The dialogue itself leaves the identification unresolved for its Babylonian audience.",
+          "heSha256": "9bf05a76ae6a46bcd64384923ffdb57b01dcdf60c6efeb8af87f15b498b53569",
+          "enSha256": "40c110a2ca28134e235abf955424fa8137ca2723758ad8a41c532d7f2acec1c2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מפני שחשודין",
+          "proposedNote": "This animal-custody passage reflects a discriminatory ancient suspicion, not an empirical claim about contemporary people.",
+          "heSha256": "b4008e45367f9cb372a42be22f30d82ed4f9ea97a5c5bbb8ef42d96615011344",
+          "enSha256": "5d361a10425566ed5f87211a5d608db4b590b5d532296fcc9f12335dcff4c4a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1f78b4f0cc05c89b4f6a95f9c9afe791d9cb6beee10f89bef5ab3e77491f4a24",
+      "proposedDraftSha256": "5ab894842c6b84cfea6590e3c918ae808bb1ed09ced12826b96cbcdc3a88bb90",
+      "textHash": "f69bd529",
+      "reconstructedSourceSha256": "40d046dd6be952d7b662eac0f582ebb075d940d2faacab09383babc71fcf5424",
+      "words": 269,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: sale versus custody, ownership objection, testing, rental proof, intermediary exception, proposed slaughter use.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "חס על בהמתו שלא תעקר",
+          "proposedNote": "The ancient custody distinction relies on an asserted biological consequence and a group stereotype; neither constitutes modern animal-welfare guidance.",
+          "heSha256": "3c28946448c9df8fed72073425adbca9b42781ea174c8746ad8ecd86a961daeb",
+          "enSha256": "7914fa4f4e0cc724720d8d4439b975e6239500cf56bf9b8c6926791e2f722c38",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אף על פי שמזונותיה עליו",
+          "proposedNote": "The case distinguishes the obligation to feed an animal from its ownership, a fact central to the refutation of acquisition through rental.",
+          "heSha256": "ceb1fa70b9a7e03e332c69ffd82b3e59c1d697419dcbb1ec630837629fbedca1",
+          "enSha256": "886e054d6cf37e359ca1911d5ed9f39b9cce7967278041a6086af1a9fee78dad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אידא דספסירא",
+          "proposedNote": "Rav Adda’s historical intermediary case addresses all three previously identified reasons rather than announcing a blanket permission.",
+          "heSha256": "6e73b52dc79d5b7a12daeca25cf42c09031232d541a0217896cfef17ca7babc0",
+          "enSha256": "9e1a742879ccac5514967ae6786dd0e832ca31c2d91cbf78711b976660bf3be8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7c65144330696f54a5378527634c2dcd224f3b1f4636bc814670aafb0d9c085b",
+      "proposedDraftSha256": "d7323ef84e54c83d544bfd3d6b9011fb8df05c65f0e0ba4292bfcb7e6cf5770e",
+      "textHash": "b4bc6632",
+      "reconstructedSourceSha256": "9a67354aa6d7ed4c27cb396198d68f9ad232a5610321c5896ae9e8d19a5b48b4",
+      "words": 395,
+      "rangeCount": 29,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: agricultural comparisons, alternate resale use, historical custody distinctions, restriction on dangerous goods, failed reversal and two shield views.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כל היכא דאיכא למיתלא",
+          "proposedNote": "Rav Ashi rejects the rest-command distinction as the decisive criterion; plausible permitted use matters in the specific comparisons.",
+          "heSha256": "8a830c47b4717ce431a88cf4fdfbf3def335e5aa6d465fcf9269c14162d034f0",
+          "enSha256": "d60fc9e6cf4138d32718dce5960f91c7195ca4f6454120ad755000b084d24177",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אלמא לא חשידי",
+          "proposedNote": "The custody baraita supplies a negative inference regarding the suspected conduct; the resale explanation is developed subsequently, not explicit in this line.",
+          "heSha256": "d88455ddafe32979638fb408f5e4b171160f97b4b8504de8044c6625f960c38f",
+          "enSha256": "14a7d382ed06c0524825e95ed0582d5f360c5f5f7e37b13e6d5d5aad00bac276",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ללסטים ישראל",
+          "proposedNote": "The extension specifically concerns foreseeable harmful misuse by a particular recipient; the surrounding group categories are historical, not a modern characterization.",
+          "heSha256": "ca735b7f275b74f4b5f17ce26776c6147228e666ab0886ad32a0693b999295d5",
+          "enSha256": "28bd4028710b0cb5df5eef576afc967f86118a2c5beae10eacebb0d0d3fd2ba6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cea4c5005c65a6ad41ccaf1c1101d43d95f800f75c090e5fcb596a121ded6446",
+      "proposedDraftSha256": "53dba7fd8c25e12f0d432947a105a78bb24581ef722183c140647ed5bfb1a2a2",
+      "textHash": "df5e3ed5",
+      "reconstructedSourceSha256": "08aaa921c917d3938f7705e68ea21ed0678139db3baf7e14a55d7323ae9a2b3c",
+      "words": 403,
+      "rangeCount": 33,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: historical dangerous-goods debate, damaged animal and horse dispute, fattened ox unresolved comparison, gradual abolition narrative and wild-beast distinction.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לפרסאי דמגנו עילוון",
+          "proposedNote": "This is a historical account of community protection and a specific sale restriction, not guidance about sourcing or making weapons.",
+          "heSha256": "6534e3ec88c3df35434963385973d318b6ba78e6ce27314b9118190922276cfa",
+          "enSha256": "645652296ef94e8db5ec95c1c2043ddc5d5c591a2b021d7156b10c900d88857a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אלמא לא מקבלת זכר",
+          "proposedNote": "The ancient animal-health premise is contested within the argument, not a reliable modern veterinary assertion.",
+          "heSha256": "0a44f4c3f39e1fb689b4dc2fb78630994e1fd29861353caea9bdbc62e3c7b7a9",
+          "enSha256": "d1869d021080d19819595589a58dd8a29476efd3825d255f17eba391742bfdd8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "typo",
+          "heAnchor": "אבל לא למכירה",
+          "before": "its meat is kosher But its status",
+          "after": "its meat is kosher. But its status",
+          "heSha256": "1f82d226bae8a14eb3c98a74f352b44ce853df6d326a94da4ab6a3276e3c740f",
+          "enSha256": "ac3938724dd51ed30e8a6b1b2c4cae514d09bfdd099d16daebc2d95055c36ed3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0eac32db87ed85afee1361990c9632e79762c90f48fa130cdfa60aaf3728b545",
+      "proposedDraftSha256": "96ab900a55f336e6ca808d6c367ae2c56ceec6192de57a621f522bdcc8be46f2",
+      "textHash": "1b1dd922",
+      "reconstructedSourceSha256": "e755584833cdbefb6bd53546af94798fc4d736e173e2f153a96929d23d70542a",
+      "words": 459,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: wild-beast refutation, variant readings, transmission chain, basilica exceptions, Rabbi Eliezer’s trial and Akiva’s question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיובתא דרב חנן בר רבא",
+          "proposedNote": "The source explicitly states conclusive refutation of the broad sale analogy; retain this outcome through the alternative reports.",
+          "heSha256": "daef534b09eb2a6052d9033fc7f8bc0738122575f712e06f3cc42dabb9d5688e",
+          "enSha256": "fbba9813150543db3f8aff114049d4af57f124697b0c2d4d731b19ad14076a77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "מינאי ומינך תסתיים שמעתא",
+          "proposedNote": "The two reported transmitters are reconciled into a chain, not competing rulings; the independent Shmuel attribution also remains attested.",
+          "heSha256": "7d528e00916b27a459eb5d1847ef7e057e6e541e2ce6c62d796d6e444a1d92dc",
+          "enSha256": "4cdc4dd10d0f71cb6e0ceb26ba40608eacff72dd56405474a69dbf0f37227aea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "של גרדום ושל איצטדייא ושל בימה",
+          "proposedNote": "The all-permitted version refers to the three classes of basilica just listed, not every building used for adjudication or execution.",
+          "heSha256": "bdf0b86ea599e58e1a7da97b227302b15100f51f132bdd094b9b97b23c73e100",
+          "enSha256": "59dfc79540f04c6aa3b0ed104c3f83ecc9e1afabe54945bab19452875af8f668",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "41eea9816da774e376e7fdf2a55abb190f8d3bfbe83336fe499ca8772475ddeb",
+      "proposedDraftSha256": "fb5e0e73c7683e1c3034a3e8bdecdda830bdfe130c7d89c9e9d84e8bd8a78eda",
+      "textHash": "5125e46c",
+      "reconstructedSourceSha256": "29353c5a784a0a5c2204390bb44dfcad3d9ca6b450df3b142c3c1dff744437d1",
+      "words": 605,
+      "rangeCount": 38,
+      "oldRangeCount": 40,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: remembered encounter, competing exegeses, preventive distance, Gehenna wordplay, variant confession accounts, Durdayya narrative and accepted penitence.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "כך לימדני ישו הנוצרי",
+          "proposedNote": "This is an attribution within Yaakov’s speech as recalled by Rabbi Eliezer, not an endorsed ruling or an independently verified historical statement.",
+          "heSha256": "3c0dfabdbabae432900ed18e65c857bde3cc5d0f385c2298eb3b93aca2735845",
+          "enSha256": "806c1e3464c58acdd085a18f6cedaa263f365c60ebd84be75663bb92da95a3ee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ואם ישובו לא ישיגו אורחות חיים",
+          "proposedNote": "The subsequent aggadic examples explore a figurative claim about regret. Repentance does not require death, self-injury or suffering.",
+          "heSha256": "9e5531bb77cfe6246a301afbd8970e3b15e672aa450bc122ef4d07a6e5356a9b",
+          "enSha256": "b9a31eceadd67fa40f371f0e1d6fa1746ea31c558dd95f8682f4aba2f75d2706",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "אין הדבר תלוי אלא בי",
+          "proposedNote": "The narrative emphasizes personal accountability and divine acceptance; the death is not a prescribed act or condition for acceptance.",
+          "heSha256": "d9f15e15736710abed94dc69fe3eb2149ab2f26bd9feba69c167759ec4c25d1a",
+          "enSha256": "05f6608744e9515cee15afae4944db6337aec9ecdac1badaf83b276f8046911a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0367e67d1b3c7d895bcc3d09e7c8fc87daffd720e04cd44be584191d0efb03ac",
+      "proposedDraftSha256": "08e80e4c607ca67ccbff7747e7a6d51b03d127236b22bcc1d4b9e0528088a230",
+      "textHash": "7712c7a1",
+      "reconstructedSourceSha256": "e2319bb90abe0f83e557cd6dedfb67f2b068754d16e9470aa6d59065532d7618",
+      "words": 409,
+      "rangeCount": 35,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: mezimma interpretation, Torah and kindness, two charity counterexamples, trial narratives, contrasting outcomes and continuing sentence explanation.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ואני לא עסקתי אלא בתורה",
+          "proposedNote": "This is Rabbi Hanina’s own explanation in an aggadic persecution account, not a basis for blaming victims of violence.",
+          "heSha256": "6baf82ac1d28cddea40225ef9cf699eaf9e4ef73dc5686ab78ccaf99cb86030e",
+          "enSha256": "aa68352811ab05a380c0cbc8ccc747aa26882ad9c59dd3b5c35aed159a2f330e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מיעבד עבד כדבעי ליה לא עבד",
+          "proposedNote": "The final response explicitly affirms personal charity, reversing the provisional claim, and instead questions its extent.",
+          "heSha256": "1cd769f53d401861aef3dda3f0095ecf14dc634c49ecf7e6541088add77c0644",
+          "enSha256": "cef68a98835ef05efeddd2766aad384381dff1d78fa9b17cacf65bf4545a5276",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "typo",
+          "heAnchor": "כחד מחשובי דמלכותא",
+          "before": "one of the of the Roman noblemen",
+          "after": "one of the Roman noblemen",
+          "heSha256": "14e3be7fbaff2e8bcb44bc079204035928502bfad190cf9d5b7208f946a65f97",
+          "enSha256": "03f6ede12f9c04a527c4efe52e3404b03758d4c6afa3973262182d8041c73b93",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
