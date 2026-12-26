@@ -1,74 +1,87 @@
 {
   "dapim": {
     "102a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The answer distinguishes a recorded marriage stipulation from the simple debt acknowledgment disputed by Rabbi Yohanan and Reish Lakish.",
           "end": "g4",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rav Giddel cites Rav: parents' stated marriage gifts become binding through words alone at betrothal, so the document records a real obligation.",
           "end": "g29",
           "start": "g5"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Objection to Reish Lakish: a baraita on a firstborn redemption contract seems to support Rabbi Yoḥanan, since the written obligation is enforced.",
+          "en": "The firstborn redemption obligation is offered as a challenge to Reish Lakish.",
           "end": "g46",
           "start": "g30"
         },
         {
-          "cat": "answer",
-          "en": "The written note identifies a particular priest for an existing Torah redemption obligation rather than creating a debt from nothing.",
+          "arg": "a1",
+          "cat": "defense",
+          "en": "The existing Torah obligation and selection of a priest distinguish the written note.",
           "end": "g59",
           "start": "g47"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "If so, why is the son not redeemed once the money is paid?",
+          "en": "Why does the Mishnah deny redemption?",
           "end": "g65",
           "start": "g60"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Ulla distinguishes actual payment, which redeems under Torah law, from the rabbinic restriction designed to prevent reliance on a written note alone.",
+          "en": "Ulla distinguishes the biblical effect of actual payment from a rabbinic restriction against reliance on a document.",
           "end": "g82",
           "start": "g66"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rava compares the written-debt dispute with collection from a guarantor who signs after the document was witnessed.",
           "end": "g94",
           "start": "g83"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Yishmael holds the creditor collects from unsold property, while Ben Nannas holds the late guarantee has no legal standing at all.",
           "end": "g117",
           "start": "g95"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Why does Ben Nannas hold that a late guarantee has no standing, as Rabbi Yishmael asks?",
           "end": "g120",
           "start": "g118"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Ben Nannas gives an analogy of a third party promising payment after the loan; the lender did not extend credit in reliance on that person.",
           "end": "g142",
           "start": "g121"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Let us say Rabbi Yoḥanan follows Rabbi Yishmael that a self-accepted obligation binds, and Reish Lakish follows Ben Nannas?",
           "end": "g153",
           "start": "g143"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The Gemara says both accept Ben Nannas’s result. Their disagreement is whether Rabbi Yishmael’s position extends to a plain acknowledgment.",
           "end": "g159",
@@ -78,143 +91,167 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "041bc205",
-      "version": 2
+      "version": 4
     },
     "102b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Yohanan extends Rabbi Yishmael’s rule; Reish Lakish confines it to a recognized category of suretyship underlying the guarantor’s case.",
           "end": "g29",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Giddel's ruling is restated: parents' agreed gifts for children's betrothal are acquired by words alone.",
           "end": "g54",
           "start": "g30"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rava first distinguishes a daughter still in her father’s legal domain from an adult. He then affirms that Rav includes adults because both families benefit from the match and therefore commit.",
-          "end": "g95",
+          "en": "Rava initially proposes excluding an adult daughter because her father receives no direct monetary benefit.",
+          "end": "g71",
           "start": "g55"
         },
         {
+          "arg": "a1",
+          "cat": "answer",
+          "en": "He reports that Rav’s ruling includes an adult, and identifies the mutual benefit of the family agreement.",
+          "end": "g95",
+          "start": "g72"
+        },
+        {
+          "arg": "a1",
           "cat": "question",
           "en": "Are verbal agreements about a coming marriage allowed to be written down into a proper contract afterward?",
           "end": "g107",
           "start": "g96"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Ashi says the bare verbal commitments are not authorized for written documentation of the kind under discussion.",
           "end": "g111",
           "start": "g108"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Ravina objects from the mishna on the perspicacious, which speaks of writing a stipulation, implying such agreements may be documented.",
           "end": "g126",
           "start": "g112"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Ashi: writing in that mishna means saying.",
           "end": "g134",
           "start": "g127"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Ravina asks whether saying counts as writing, and Rav Ashi cites a mishna on writing to one's wife, explained as saying, as proof.",
           "end": "g147",
           "start": "g135"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Objection: a mishna allows writing betrothal and marriage documents with both parties' consent, which might mean stipulation documents.",
           "end": "g164",
           "start": "g148"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "No, these are actual betrothal documents, which need both parties' consent, as Rav Pappa and Rav Sherevya hold against Rabba and Ravina.",
           "end": "g188",
           "start": "g165"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Another proof is raised: the mishna on daughters sustained from liened property shows a creditor's right, implying a written agreement.",
           "end": "g204",
           "start": "g189"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Here the mother acquired the sustenance right from each husband by an act of acquisition, not just words, so the agreement may be documented.",
           "end": "g209",
           "start": "g205"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "The question is why the obligors’ own daughters cannot also collect from encumbered property. The first reply proposes that only the wife’s daughter had a formal acquisition.",
+          "en": "Why do the obligors’ own daughters not receive the same recovery rights?",
           "end": "g218",
           "start": "g210"
         },
         {
-          "cat": "question",
-          "en": "What is the distinction between the wife's daughter and the husbands' daughters regarding acquisition?",
-          "end": "g224",
+          "arg": "a2",
+          "cat": "answer",
+          "en": "One proposal distinguishes who existed when the acquisition occurred.",
+          "end": "g236",
           "start": "g219"
         },
         {
-          "cat": "answer",
-          "en": "An initial explanation grounds the difference in the beneficiaries’ existence at the time of the marriage arrangement; a remarriage case challenges it.",
-          "end": "g236",
-          "start": "g225"
-        },
-        {
-          "cat": "question",
-          "en": "Were the husbands' daughters present too, and what circumstances would make that possible?",
+          "arg": "a3",
+          "cat": "attack",
+          "en": "The remarriage scenario challenges that distinction.",
           "end": "g247",
           "start": "g237"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "A second proposed distinction invokes the court-imposed support condition; the Gemara asks why that stronger status would disadvantage them.",
+          "en": "Another proposal distinguishes an already existing court-imposed support right.",
           "end": "g263",
           "start": "g248"
         },
         {
-          "cat": "question",
-          "en": "Being included in the court's stipulation makes them worse off, rather than more powerful?",
+          "arg": "a4",
+          "cat": "attack",
+          "en": "Why should the existing obligation weaken their claim?",
           "end": "g267",
           "start": "g264"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Rather, the reason is that fathers' support obligations lead to a concern they gave their daughters money in advance, so they cannot repossess liened property.",
+          "en": "The revised rationale is the concern that payment had already been provided.",
           "end": "g276",
           "start": "g268"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Mishna: the first husband must bring the wife's daughter her sustenance where her mother lives; Rav Ḥisda: this shows a daughter lives with her mother after divorce.",
           "end": "g287",
           "start": "g277"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "How do we know this concerns an adult woman and a general rule, and not a minor daughter kept with her mother for safety reasons?",
           "end": "g296",
           "start": "g288"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "A baraita gives a safety rationale for keeping a minor son with his mother rather than with those who stand to inherit from him.",
           "end": "g329",
           "start": "g297"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "If so, the mishna should say the husband must bring sustenance to the place where the daughter is located, not where her mother lives.",
           "end": "g334",
@@ -224,131 +261,153 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "42275553",
-      "version": 2
+      "version": 4
     },
     "103a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "What is the purpose of stating that the daughter goes to the place where her mother lives?",
           "end": "g2",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The specific reference to the mother’s location supports applying this inference whether the daughter is an adult or a minor.",
           "end": "g13",
           "start": "g3"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna: two men obligated to support the girl may not jointly say they will be partners in her support; each fulfills his own obligation.",
           "end": "g17",
           "start": "g14"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "A millstone owner rents it out in exchange for grinding services, then no longer needs those services after acquiring another millstone.",
           "end": "g29",
           "start": "g18"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The owner asks for money now, since he no longer needs the service; the renter says he agreed only to grind, not to pay money.",
           "end": "g44",
           "start": "g30"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Ravina analogizes to the mishna on support: when circumstances change, one party pays money instead of food, so the renter should pay money too.",
           "end": "g65",
           "start": "g45"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rav Avira distinguishes two food obligations that cannot both be consumed from grinding services that can still be used for sale or storage.",
           "end": "g86",
           "start": "g66"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Where the renter could use the mill for paying work without loss, the Gemara requires cash payment under its rule against withholding a benefit at no cost.",
           "end": "g105",
           "start": "g87"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Mishna: a widow who wants to stay in her husband's house cannot be forced to move to her father's house; the heirs must maintain her there.",
           "end": "g132",
           "start": "g106"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Mishna: if she wants to live in her father's house, the heirs may condition support on her living with them, unless she is young and they are too.",
+          "en": "The Mishnah discusses living in her father’s house and expressly allows an exception for the young widow’s concern about the household arrangement.",
           "end": "g168",
           "start": "g133"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "A baraita: a widow who stays in her husband's house uses the property as she did in his lifetime, as stated in the marriage contract.",
           "end": "g210",
           "start": "g169"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rav Yosef reads ‘in my house’ as excluding a hut; the specification limits the lodging provision, not every support entitlement.",
           "end": "g216",
           "start": "g211"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rav Naḥman: orphans who sell a widow's living quarters have accomplished nothing, so the sale is invalid.",
           "end": "g227",
           "start": "g217"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "How is this different from Rabbi Asi's report that Rabbi Yoḥanan upheld orphans' preemptive sales of their father's property?",
           "end": "g245",
           "start": "g228"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The widow’s claim on her quarters attaches during her husband’s life; the daughters’ claim to the small estate does not attach in the same way before death.",
           "end": "g254",
           "start": "g246"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Abaye: by tradition, if a widow's quarters collapsed, the heirs need not rebuild them, since they must maintain her only in the mortgaged residence.",
           "end": "g264",
           "start": "g255"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "A baraita: heirs need not rebuild a collapsed widow's quarters, and they may refuse even if she offers to rebuild at her own cost.",
           "end": "g286",
           "start": "g265"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Abaye’s question concerns the effect of the widow repairing the quarters before collapse; the question is left open.",
           "end": "g291",
           "start": "g287"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Mishna: if she says she does not want to move from her father's house and wants support brought there, the heirs need not support her.",
           "end": "g294",
           "start": "g292"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Why, if she lived there, should they not support her as they would in her husband's house?",
           "end": "g299",
           "start": "g295"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "This supports Rav Huna, who held that a house's blessing lies in the number of residents, so sharing a home lowers each person's cost.",
           "end": "g309",
@@ -361,90 +420,105 @@
           "start": "g310"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "The reply grants support adjusted for the household economy, then begins Rav Huna’s three examples of what the wording of sages teaches.",
           "end": "g330",
           "start": "g315"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Wealth: a mishna on sellers of produce shows acquisition by pulling or measuring, and that a buyer may rent the place to secure ownership.",
           "end": "g350",
           "start": "g331"
         },
         {
+          "arg": "a7",
           "cat": "statement",
-          "en": "The cited Passover mishna is Rav Huna’s historical illustration of therapeutic language; it is not a treatment recommendation.",
+          "en": "Rav Huna cites a Passover rule as an illustration of historical healing beliefs; it is not a safe treatment recommendation.",
           "end": "g363",
           "start": "g351"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "At the death of Rabbi Yehuda HaNasi, he asked his sons to honor their mother, keep his lamp and table ready, and mentioned his two servants.",
           "end": "g402",
           "start": "g364"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Rabbi Yehuda HaNasi's instruction to his sons: be careful with the honor of your mother.",
           "end": "g405",
           "start": "g403"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Why would he need to say this, since honoring one's parents is required by Torah law?",
           "end": "g416",
           "start": "g406"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "She was their father's wife, not their mother, so he had to warn them to honor her as their stepmother.",
           "end": "g419",
           "start": "g417"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "A baraita: the extra et in honor your father and mother includes the father's wife and the mother's husband, and the extra vav includes the older brother.",
           "end": "g446",
           "start": "g420"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "That obligation to honor a stepmother applies only during the father's lifetime, not after his death, which is why Rabbi Yehuda HaNasi warned them.",
           "end": "g453",
           "start": "g447"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "Rabbi Yehuda HaNasi repeats: keep his lamp lit, his table set and his bed arranged in their usual places.",
           "end": "g465",
           "start": "g454"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "What is the reason for these requests?",
           "end": "g467",
           "start": "g466"
         },
         {
+          "arg": "a8",
           "cat": "answer",
           "en": "Every Shabbat eve, Rabbi Yehuda HaNasi would come to his house as before, so he wanted everything set up as usual.",
           "end": "g473",
           "start": "g468"
         },
         {
+          "arg": "a9",
           "cat": "statement",
           "en": "On one Shabbat eve a neighbor knocked; the maidservant said Rabbi was sitting, and he never came again, so as not to cast aspersions on earlier righteous people.",
           "end": "g497",
           "start": "g474"
         },
         {
+          "arg": "a9",
           "cat": "statement",
           "en": "Rabbi repeats that Yosef Ḥeifani and Shimon Efrati served him in life and will serve him in death.",
           "end": "g507",
           "start": "g498"
         },
         {
+          "arg": "a9",
           "cat": "answer",
           "en": "When the attendants died before Rabbi, the group understood his statement as referring to the World-to-Come and as preempting a mistaken explanation of their deaths.",
           "end": "g541",
@@ -460,203 +534,237 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "9ea1879a",
-      "version": 2
+      "version": 4
     },
     "103b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi specifies the resumption of study, Shimon’s scholarly role, Gamliel’s appointment as Nasi, and Hanina bar Hama as head of study; the eulogy instruction is resumed from the prior side.",
           "end": "g18",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The listeners first infer concern about travel, but the turnout in the cities leads them to interpret the instruction as seeking a gathering worthy of him.",
           "end": "g38",
           "start": "g19"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi's reason for the thirty-day study resumption: he is no greater than Moses.",
           "end": "g47",
           "start": "g39"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The verse on the thirty days of weeping for Moses is cited, and practice then shows mourning alternating with study for a year.",
           "end": "g81",
           "start": "g48"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "The narrative reports a heavenly voice concerning the mourners and extends its statement to a launderer who had missed the funeral and died.",
+          "en": "The aggadic narrative reports a heavenly voice concerning mourners, and a grieving launderer who died after missing the funeral. It is not a recommendation to harm oneself or a claim that self-harm secures a spiritual reward.",
           "end": "g128",
           "start": "g82"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Yehuda HaNasi said: my son Shimon is a Sage, and my son Gamliel should be the Nasi.",
           "end": "g131",
           "start": "g129"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "What did he mean by these remarks?",
           "end": "g133",
           "start": "g132"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "He meant that although Shimon is the greater Sage, Gamliel should be the Nasi.",
           "end": "g142",
           "start": "g134"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Levi asks why Gamliel’s appointment needs stating, and Rabbi Shimon replies sharply. The verse about Jehoram then explains Levi’s premise.",
           "end": "g158",
           "start": "g143"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "The verse: the kingdom went to Jehoram because he was the firstborn, showing the firstborn inherits the father's appointment.",
           "end": "g172",
           "start": "g159"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The distinction is that Jehoram met the inherited-role standard, while Gamliel did not match his predecessors in the same respect; the next exchange specifies which respect.",
           "end": "g184",
           "start": "g173"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "If Gamliel was unfit, why did Rabbi Yehuda HaNasi choose him?",
           "end": "g189",
           "start": "g185"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Gamliel lacked his father's Torah wisdom but matched him in fear of sin, which made him fit to be Nasi.",
           "end": "g201",
           "start": "g190"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Ḥanina bar Ḥama declined to preside because Rabbi Afes was older, so Afes presided, Ḥanina sat outside, and Levi studied with him outside.",
           "end": "g230",
           "start": "g202"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "When Rabbi Afes died, Ḥanina presided and Levi had no one to study with, so he went to Babylonia, as Rav was told.",
           "end": "g277",
           "start": "g231"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "How did Rav know it was Afes who died rather than Ḥanina, since Levi could have left either way?",
           "end": "g295",
           "start": "g278"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Levi was subordinate to Afes and sat outside only out of deference to Ḥanina; alternatively, Rabbi's appointment of Ḥanina proves it was Afes who died.",
           "end": "g329",
           "start": "g296"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "But was Rabbi Ḥiyya present, and why did Rabbi Yehuda HaNasi not appoint him as head of the yeshiva?",
           "end": "g335",
           "start": "g330"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Objection: Rabbi Ḥiyya said he saw Rabbi's grave and wept, which seems to show Ḥiyya was not dead before Rabbi.",
           "end": "g346",
           "start": "g336"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Reverse the names: it was Rabbi who saw Rabbi Ḥiyya's grave.",
           "end": "g347",
           "start": "g347"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Objection: Rabbi Ḥiyya said that on the day Rabbi died sanctity ceased, which conflicts with the reversal.",
           "end": "g356",
           "start": "g348"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Reverse the names: Rabbi made that statement about Rabbi Ḥiyya.",
           "end": "g357",
           "start": "g357"
         },
         {
+          "arg": "a6",
           "cat": "attack",
-          "en": "A third objection cites the illness visit and Hiyya’s question about Rabbi’s tears. The cited baraita describes traditional signs, not medical prognosis.",
+          "en": "Hiyya’s visit challenges the proposed chronology. The baraita’s traditional death omens are not medical or moral assessments.",
           "end": "g451",
           "start": "g358"
         },
         {
+          "arg": "a6",
           "cat": "proof",
-          "en": "Rabbi says he grieves for the Torah and mitzvot he will no longer be able to practice, sustaining the objection to the earlier chronology.",
+          "en": "Rabbi says his grief is for the learning and commandments he will no longer perform.",
           "end": "g457",
           "start": "g452"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "Either reverse the names so Rabbi visited Ḥiyya, or Ḥiyya was busy with mitzvot, so Rabbi did not hold him back by appointing him.",
+          "en": "One response reverses the names; another retains them and explains that Hiyya was engaged in important work.",
           "end": "g474",
           "start": "g458"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Ḥanina and Ḥiyya argued, and Ḥanina said he could rediscover the Torah through analysis if it were ever forgotten.",
           "end": "g499",
           "start": "g475"
         },
         {
+          "arg": "a7",
           "cat": "statement",
-          "en": "Ḥiyya replies he preserves the Torah by making flax nets, trapping deer for scrolls, and teaching children the Five Books and the six orders of the Mishna.",
+          "en": "Rabbi Hiyya describes a program to provide scrolls, support orphans, educate children in separate parts of Torah and Mishnah, and have the students teach one another.",
           "end": "g546",
           "start": "g500"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Rabbi praises Hiyya’s work, accepts Shimon’s comparison with Rabbi himself, but rejects the comparison with Rabbi Yosei.",
           "end": "g574",
           "start": "g547"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Rabbi transmitted wisdom to his younger son Shimon and the procedures of the Nasi's office to Gamliel, urging Gamliel to rule firmly.",
           "end": "g611",
           "start": "g575"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Is it proper to rule firmly, when the verse honors those who fear the Lord and Jehoshaphat showed affection to scholars?",
           "end": "g642",
           "start": "g612"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "The Gemara distinguishes affection in private from a more formal public exercise of authority.",
           "end": "g648",
           "start": "g643"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "A baraita says Rabbi lay ill in Tzippori with a burial place in Beit She'arim, while another suggests he resided in Beit She'arim.",
           "end": "g669",
           "start": "g649"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Rabbi resided in Beit She'arim, but when he fell ill they moved him to Tzippori.",
           "end": "g678",
@@ -666,65 +774,83 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "acf63a88",
-      "version": 2
+      "version": 4
     },
     "104a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The opening words finish the explanation of the move to Tzippori. The narrative then reports the Sages fasting and praying when Rabbi Yehuda HaNasi was dying.",
-          "end": "g24",
+          "en": "The opening completes the geographical explanation for the move to Tzippori.",
+          "end": "g4",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rabbi’s attendant initially prays that he remain, then changes her prayer after seeing his suffering. The narrative describes a pause in the Sages’ prayers and Rabbi’s death.",
+          "en": "The narrative reports the Sages’ urgent prayers and a threat against announcing Rabbi’s death.",
+          "end": "g24",
+          "start": "g5"
+        },
+        {
+          "arg": "a1",
+          "cat": "statement",
+          "en": "The attendant’s prayer changes after witnessing Rabbi’s suffering; the aggadic account reports his death during a pause in prayer.",
           "end": "g75",
           "start": "g25"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Bar Kappara describes the death through an image of the sacred Ark; the listeners themselves state what he has reported indirectly.",
           "end": "g116",
           "start": "g76"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "At his death Rabbi raised his ten fingers in prayer for peace in his repose, and a Divine Voice quoted the verse on resting in beds.",
-          "end": "g158",
+          "en": "Rabbi’s final prayer is answered in the narrative with a verse about peaceful rest.",
+          "end": "g156",
           "start": "g117"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "The Gemara asks why Isaiah uses the plural ‘their resting places’ rather than the singular form suggested by this account.",
+          "en": "Why is the expression in the plural rather than the singular?",
           "end": "g160",
-          "start": "g159"
+          "start": "g157"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "This supports Rabbi Ḥiyya bar Gamda: Rabbi Yosei ben Shaul taught that angels greet a righteous person who departs, and the righteous receive him in peace.",
+          "en": "The plural supports the transmitted teaching about the righteous welcoming another righteous person.",
           "end": "g203",
           "start": "g161"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Elazar taught that three groups of angels greet a righteous person's departure, while three groups of destroying angels greet the wicked.",
           "end": "g275",
           "start": "g204"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Meir reports one rule in Rabban Shimon ben Gamliel’s name: no limit in her father’s home and twenty-five years in her husband’s home. The Rabbis reverse the residences.",
           "end": "g336",
           "start": "g276"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Abaye asks how the same period could apply to both the poorest widow and the very wealthy Marta bat Baitos, given their different contract amounts.",
           "end": "g354",
           "start": "g337"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Yosef: according to the camel is the load, so a wealthy woman with a larger contract spends more in the same time.",
           "end": "g359",
@@ -737,48 +863,56 @@
           "start": "g360"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The Rabbis say: while in her husband's house she always collects, and while in her father's house only within the twenty-five years.",
           "end": "g370",
           "start": "g367"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Abaye asked: if she came before sunset at the end of the period, she collects, but if after, she does not; does a brief moment waive her right?",
           "end": "g388",
           "start": "g371"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rav Yosef: the Sages' measures are fixed, so exceeding a limit has no effect; a bath of forty se'a works, and one missing a kortov fails.",
           "end": "g408",
           "start": "g389"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rav Yehuda said Rav: Rabbi Yishmael testified in his father Rabbi Yosei's name that if she holds the contract, she collects forever, while Rabbi Elazar limits her to twenty-five years.",
           "end": "g457",
           "start": "g409"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Rav Sheshet’s objection infers waiver for a widow from the baraita’s contrasting treatment of a creditor, if both hold documents.",
           "end": "g487",
           "start": "g458"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rav Sheshet resolves it: in the Tosefta the creditor lacks the document, but the debtor admits the debt, so it proves nothing about widows.",
           "end": "g499",
           "start": "g488"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Objection: Rabbi Ela's baraita says a divorcée is like a creditor and collects after a long time, which would show the rule for holders of contracts.",
           "end": "g529",
           "start": "g500"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Here too the case is one where the debtor, the husband, admits the debt, even though she lacks the contract.",
           "end": "g533",
@@ -794,77 +928,104 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "9c8a1fcb",
-      "version": 2
+      "version": 4
     },
     "104b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "A demand resets her position to the start of the period. The baraita adds a separate rule: holding the document allows collection without the time limit.",
           "end": "g12",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Rav Naḥman bar Rav Ḥisda asks Rav Naḥman bar Ya'akov whether Rabbi Meir's dispute applies when she holds the contract, and whose view is followed.",
           "end": "g41",
           "start": "g13"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Naḥman bar Ya'akov: the dispute applies only when she lacks the contract; with the contract in hand all agree she collects forever, and the Rabbis' view governs disputes.",
           "end": "g62",
           "start": "g42"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Dimi reports: Rabbi Shimon ben Pazi, citing Rabbi Yehoshua ben Levi and bar Kappara, limits the waiver to the principal, not the additional sum.",
           "end": "g86",
           "start": "g63"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Abbahu cites Rabbi Yoḥanan, who extends the waiver to the additional sum, since stipulated additions count like the principal; Rav's view limits the waiver to the principal.",
           "end": "g122",
           "start": "g87"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Abba questions Rav Huna about the report from Rav. The exchange contrasts satisfaction with an attempt to silence the statement; Rabbi Abba indicates disagreement.",
           "end": "g142",
           "start": "g123"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Ḥiyya Arikha sustained his brother's widow in her father's house for twenty-five years, then she sued, and Rabba bar Sheila was asked to decide.",
           "end": "g211",
           "start": "g143"
         },
         {
-          "cat": "statement",
-          "en": "Rabba bar Sheila finds no waiver because the widow was reluctant to demand while receiving support. Rava upholds that judgment, but finds a separate defect in the seizure authorization.",
-          "end": "g292",
+          "arg": "a2",
+          "cat": "answer",
+          "en": "Rabba bar Sheila concludes the continued respectful support explains her delay.",
+          "end": "g238",
           "start": "g212"
         },
         {
+          "arg": "a2",
+          "cat": "statement",
+          "en": "The judgment is enforced by authorization; Rava approves the underlying ruling.",
+          "end": "g260",
+          "start": "g239"
+        },
+        {
+          "arg": "a2",
+          "cat": "statement",
+          "en": "A separate claim for produce reveals an omission in the authorization.",
+          "end": "g292",
+          "start": "g261"
+        },
+        {
+          "arg": "a2",
           "cat": "attack",
           "en": "The widow argues that even if the authorization yields no earlier produce, she should collect from the announcement period until now.",
           "end": "g304",
           "start": "g293"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rava: that applies only where no error was written; where the authorization contains an error, she has no right to the produce at all.",
           "end": "g320",
           "start": "g305"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "She objects: Rava himself said omitting a guarantee clause is a scribal error treated as if written, so the same should hold here.",
           "end": "g330",
           "start": "g321"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rava distinguishes an omitted term the court mistakenly thought unnecessary from an ordinary scribal omission; the document had to distinguish the deceased husband’s property.",
           "end": "g378",
@@ -872,145 +1033,194 @@
         },
         {
           "cat": "statement",
-          "en": "The next chapter introduces the two judges named by the mishna and opens Hanan’s case of a wife claiming support while her husband is abroad.",
-          "end": "g407",
+          "en": "Traditional closing formula for chapter HaNose.",
+          "end": "g381",
           "start": "g379"
+        },
+        {
+          "cat": "statement",
+          "en": "Opening marker of the next Mishnah.",
+          "end": "g382",
+          "start": "g382"
+        },
+        {
+          "cat": "statement",
+          "en": "The new chapter names Admon and Hanan and introduces Hanan’s first support dispute.",
+          "end": "g407",
+          "start": "g383"
         }
       ],
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "7f8822f7",
-      "version": 2
+      "version": 4
     },
     "105a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The claimant is a wife whose husband is abroad. Hanan requires an oath only at the end; the sons of High Priests and Rabbi Dosa require both, while Rabban Yohanan ben Zakkai agrees with Hanan.",
           "end": "g31",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Objection from a baraita: three judges in Jerusalem adjudicated theft cases, which conflicts with the mishna's two judges who issued decrees.",
           "end": "g51",
           "start": "g32"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The count is no difficulty: the tanna mentions only judges relevant to the topic, not all of them.",
           "end": "g64",
           "start": "g52"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "But the difference between decrees and theft cases remains difficult.",
           "end": "g68",
           "start": "g65"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Naḥman bar Yitzḥak: the decrees concerned theft, as a baraita on a beast damaging a young plant shows, with set payments for plants of different ages.",
           "end": "g98",
           "start": "g69"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Objection: another baraita lists three judges, Admon, Ḥanan, and Naḥum, which conflicts with the earlier baraita that omitted Naḥum.",
           "end": "g107",
           "start": "g99"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Pappa: the tanna is Rabbi Natan, who says Naḥum HaMadi also issued decrees, though the Sages did not agree with him.",
           "end": "g130",
           "start": "g108"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Rabbi Pinhas reports Rabbi Oshaya’s count of Jerusalem’s courts, alongside the same number of synagogues, study halls, and schools for children.",
           "end": "g156",
           "start": "g131"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "There were many judges, but the small number refers only to those who issued decrees.",
           "end": "g163",
           "start": "g157"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rav Yehuda said Rav Asi: those who issued decrees were paid ninety-nine maneh from the Temple chamber's collection.",
           "end": "g180",
           "start": "g164"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "What does 'if they did not wish' mean; does it imply the wicked took higher wages?",
           "end": "g188",
           "start": "g181"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The salaries were supplemented if inadequate, even if the officials did not wish to request more.",
           "end": "g197",
           "start": "g189"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The Sage Karna took an istera from each party before judging them.",
           "end": "g207",
           "start": "g198"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "How could he do so, since Exodus forbids a judge to take a bribe?",
           "end": "g217",
           "start": "g208"
         },
         {
+          "arg": "a5",
           "cat": "attack",
-          "en": "The baraita rejects limiting bribery to intentional distortion: the prohibition applies even if a judge would give the legally correct decision.",
+          "en": "The baraita establishes that even a payment intended to produce a correct judgment is impermissible as a bribe.",
           "end": "g280",
           "start": "g218"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Karna’s payment is explained as compensation for lost work time, distinguished from either a bribe or a fee charged for judging itself.",
-          "end": "g309",
+          "en": "Karna’s payment is distinguished as compensation rather than bribery.",
+          "end": "g291",
           "start": "g281"
         },
         {
+          "arg": "a5",
+          "cat": "attack",
+          "en": "Payment to judge also invalidates judgments; the response finally distinguishes actual lost work.",
+          "end": "g309",
+          "start": "g292"
+        },
+        {
+          "arg": "a6",
           "cat": "question",
           "en": "Is it permitted to take money for unemployment? A baraita calls a salary-taking judge ugly but says his rulings are valid; this seems to conflict with the mishna.",
           "end": "g340",
           "start": "g310"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "The ugliness applies when lost work is not evident; Karna's losses were evident, since he examined wine stores and was paid one dinar for leaving his work.",
           "end": "g357",
           "start": "g341"
         },
         {
-          "cat": "statement",
-          "en": "Rav Huna’s request illustrates a substitute for his lost work. Rabbi Abbahu then begins a separate teaching about bribery impairing judgment.",
-          "end": "g413",
+          "arg": "a7",
+          "cat": "proof",
+          "en": "Rav Huna’s request for substitute labor illustrates demonstrable lost work.",
+          "end": "g378",
           "start": "g358"
         },
         {
+          "arg": "a7",
+          "cat": "statement",
+          "en": "Rabbi Abbahu uses a medical comparison to describe corruption of judgment figuratively.",
+          "end": "g413",
+          "start": "g379"
+        },
+        {
+          "arg": "a7",
           "cat": "proof",
           "en": "A baraita reasons a fortiori from the verse on bribes blinding the wise and perverting the righteous.",
           "end": "g424",
           "start": "g414"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Are fools and the wicked fit to serve as judges, if a bribe blinds the wise and perverts the righteous?",
           "end": "g438",
           "start": "g425"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Rather, even a very wise judge who takes a bribe will eventually lose his heart's clarity and turn foolish, and will pervert the words of the righteous.",
           "end": "g461",
@@ -1020,119 +1230,153 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "c77657d9",
-      "version": 2
+      "version": 4
     },
     "105b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The teaching continues: even an otherwise righteous judge who accepts a bribe risks losing sound judgment.",
           "end": "g11",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rav Naḥman bar Kohen reads Proverbs 29:4 homiletically: a judge who needs nothing establishes the land, while one who collects gifts like a priest overthrows it.",
           "end": "g49",
           "start": "g12"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabba bar Rav Sheila disqualifies a judge dependent on one-sided borrowing; having items to lend in return removes that concern.",
           "end": "g74",
           "start": "g50"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "But Rava borrowed from the house of bar Maryon even though they did not borrow from him, so is the rule not absolute?",
           "end": "g80",
           "start": "g75"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rava did so to raise their standing in the community, since he was wealthy and had no need to borrow.",
           "end": "g90",
           "start": "g81"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rava: a bribe draws the judge's thoughts toward the giver, and the word shoḥad reads as one mind; Rav Pappa says not to judge those one loves or hates.",
-          "end": "g140",
+          "en": "Rava describes bribery as a conflict that creates identification with one party.",
+          "end": "g116",
           "start": "g91"
         },
         {
+          "arg": "a3",
+          "cat": "statement",
+          "en": "Rav Pappa extends the concern to personal affection and hostility.",
+          "end": "g140",
+          "start": "g117"
+        },
+        {
+          "arg": "a3",
           "cat": "statement",
           "en": "Abaye: a Torah scholar is beloved in his town not for superiority but because he does not rebuke them in matters of heaven.",
           "end": "g160",
           "start": "g141"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rava: he once thought Meḥoza's residents loved him, but after judging he saw their feelings followed the outcome, so they must all love or all hate him.",
           "end": "g201",
           "start": "g161"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "The baraita extends bribery beyond money to nonmonetary favors, as illustrated in the stories that follow.",
           "end": "g224",
           "start": "g202"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "What are the circumstances of bribery by words?",
           "end": "g228",
           "start": "g225"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Shmuel, helped across a river by a litigant, disqualified himself from hearing his case, since the favor created a bond.",
           "end": "g253",
           "start": "g229"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Similar incidents: Ameimar disqualified himself after a litigant removed a feather from his head, and Mar Ukva after one covered spittle before him.",
-          "end": "g299",
+          "en": "Ameimar recuses himself after a small personal favor from a litigant.",
+          "end": "g277",
           "start": "g254"
         },
         {
+          "arg": "a4",
+          "cat": "statement",
+          "en": "Mar Ukva likewise recuses himself after a different personal favor.",
+          "end": "g299",
+          "start": "g278"
+        },
+        {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Yishmael son of Rabbi Yosei refused his sharecropper's Thursday basket of fruit and disqualified himself from the case.",
           "end": "g341",
           "start": "g300"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Although Rabbi Yishmael refused the produce and recused himself, he noticed himself thinking of arguments that could help his sharecropper.",
           "end": "g379",
           "start": "g342"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Yishmael bar Elisha, a priest, refused a first shearing offered by a litigant and disqualified himself.",
           "end": "g420",
           "start": "g380"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Even after refusing the priestly gift and recusing himself, Rabbi Yishmael bar Elisha recognizes that he is imagining arguments for the donor.",
           "end": "g459",
           "start": "g421"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rav Anan refused a basket of small fish from a litigant and disqualified himself due to the man's actions.",
           "end": "g485",
           "start": "g460"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The man replied he did not need a judgment, but asked Rav Anan to accept the gift so he could fulfill the mitzva of first fruits.",
           "end": "g497",
           "start": "g486"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "The visitor cites a homiletic comparison between a gift to a scholar and first fruits; this is the reason he offers to justify the gift.",
           "end": "g532",
@@ -1148,7 +1392,7 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "d971aa9b",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
