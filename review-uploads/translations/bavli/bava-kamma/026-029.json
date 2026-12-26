@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Bava Kamma",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/b/bava-kamma-f0f11e.json",
+  "witnessSha256": "4a062ea9aab999b7125f4d53014b1b81e76654437f7ef13e6a8a97b902e6d1c4",
+  "readerURL": "https://orbitdodge.com/texts/daf/bava-kamma-f0f11e.json",
+  "readerSha256": "15d4f793aae80af0c395a65966193794734ae07a4d4b9fb055e56498316ed608",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi, Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "humanSignoff": false,
+  "reviewed": [
+    {
+      "daf": "26a",
+      "segments": 23,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "26b",
+      "segments": 11,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "27a",
+      "segments": 18,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "27b",
+      "segments": 17,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "28a",
+      "segments": 31,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "28b",
+      "segments": 19,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "29a",
+      "segments": 16,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "29b",
+      "segments": 22,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "ref": "26a:8",
+      "kind": "subject ambiguity",
+      "proposedIndependentCorrectionOrNote": "English gloss describes owner who kills; independent clarification: ransom applies to the owner of an ox that killed a person, not to a human who himself caused death.",
+      "referencedSegments": [
+        {
+          "daf": "26a",
+          "segment": 8,
+          "hebrewSha256": "830c4bd68689304f1cb87b4d670ade5f89bd9abea4cdb82c9300361934b64aec",
+          "englishSha256": "62f7469b243e02d3216018a232d3873af0595b011043e8bd98865ce320cac116"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "26b:7–8",
+      "kind": "classical variant",
+      "proposedIndependentCorrectionOrNote": "English follows Rashi's first reading of liability for exile (excluded from capital punishment). Rashi records an alternative reading of exemption from exile. Keep variant attributed and do not imply that passage's bare wording is unambiguous.",
+      "referencedSegments": [
+        {
+          "daf": "26b",
+          "segment": 7,
+          "hebrewSha256": "a0bfb3b31012161ea5ff1d0a4f48a95659a7671bb9ee7474d42394a71c061069",
+          "englishSha256": "19e51b5500ee2c99a8185f35151eea6199b4c4ed79f18438c9076fb931ed1fb6"
+        },
+        {
+          "daf": "26b",
+          "segment": 8,
+          "hebrewSha256": "4360e9503ece908552a0162a56a4caa88d78dccbfd619d262096ceb18c39a3e4",
+          "englishSha256": "52a152aaed989a566b3363fb280e163d56897ccd941e957a6c92c21c2cf4b125"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "27a:4–6",
+      "kind": "scope of intent",
+      "proposedIndependentCorrectionOrNote": "English 27a:4 specifies intent to humiliate, whereas the following baraita establishes intent to harm is sufficient even without intent to humiliate. Independent clarification: intent relevant to the injury is sufficient; do not assert specific intent to cause humiliation is always necessary.",
+      "referencedSegments": [
+        {
+          "daf": "27a",
+          "segment": 4,
+          "hebrewSha256": "1bb77d9bd22679bc2256686c6d4a9ea22bce0c68f3ce0149d59d65ebfd0f9529",
+          "englishSha256": "c8d8e18ca1188d572dd47bc6e19a78f2d94cd202ed306207f812813fcd1233ae"
+        },
+        {
+          "daf": "27a",
+          "segment": 5,
+          "hebrewSha256": "4dc44d04dad4c98ac22502b3d98e03ea578d35f22c060e25e597795ee55ce676",
+          "englishSha256": "00f95d7100a1f7d1f07d4f2a8829065f9dc76f635b4cf9f02cadbdde4c5c21a8"
+        },
+        {
+          "daf": "27a",
+          "segment": 6,
+          "hebrewSha256": "8e79c63832dc830250221522553abfa7f2117ce5f64301ae591d24e8580ae4cd",
+          "englishSha256": "9a80d1f99e662daa052769987c951934f2951b318cfa87cab4191dab55fe929e"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "27a:12",
+      "kind": "Hebrew-only gap",
+      "proposedIndependentCorrectionOrNote": "Hadran is a separate untranslated colophon in the paired witness, absent from reader's filtered list; preserve original native coordinate and translate separately.",
+      "referencedSegments": [
+        {
+          "daf": "27a",
+          "segment": 12,
+          "hebrewSha256": "8bcc7f10d67dd393b5224a0c7b1425e89bfb897173c24a15884d382823614b3a",
+          "englishSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "27b:13–16",
+      "kind": "historical legal framing",
+      "proposedIndependentCorrectionOrNote": "Ancient self-help debate is a contextual legal discussion, not modern advice or authorization for physical harm; retain neutral historical reasoning without encouraging violence.",
+      "referencedSegments": [
+        {
+          "daf": "27b",
+          "segment": 13,
+          "hebrewSha256": "5b9b710da5ce4d6bff2bcb1048c3402f65b5040d31db5261fd97e09f1c728f24",
+          "englishSha256": "3205b03069cfdb71f0dd07740347eef2c2e39eb3922b07d2d17fd98c4eff6b70"
+        },
+        {
+          "daf": "27b",
+          "segment": 14,
+          "hebrewSha256": "6e74762307d8c3e00b56049dd544956d0a68e02c1cd58b3a0f9f203532028468",
+          "englishSha256": "b84ce76376b732024e770b43aa1024dbe84ea1ae2365c039795bdead54cf964e"
+        },
+        {
+          "daf": "27b",
+          "segment": 15,
+          "hebrewSha256": "44756b646a1e07e489ffc7b02b239dbc739af202816b803b8c53b1a7b9ac5493",
+          "englishSha256": "1dd98880bbbfcbd20d04999df1c2e087f9e70b1cd5ff6b61266da361f7599308"
+        },
+        {
+          "daf": "27b",
+          "segment": 16,
+          "hebrewSha256": "5d1f1fc8923664266897219523a67f2db45fade5136a69864d4e3a541364ed9b",
+          "englishSha256": "48b102d33cfc8cf06495736ec975da4004a99e347ad428404f9e80fea924da80"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "27a:12",
+      "kind": "Hebrew-only colophon",
+      "proposedIndependentCorrectionOrNote": "Ancient Hadran present in Hebrew; aligned English witness empty and reader filters this leaf.",
+      "referencedSegments": [
+        {
+          "daf": "27a",
+          "segment": 12,
+          "hebrewSha256": "8bcc7f10d67dd393b5224a0c7b1425e89bfb897173c24a15884d382823614b3a",
+          "englishSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "independentHebrewOnlyDraft": "We shall return to you, How Does Trampling Cause Damage?",
+      "status": "fresh-draft-missing-witness"
+    },
+    {
+      "ref": "28a:3",
+      "kind": "attribution",
+      "proposedIndependentCorrectionOrNote": "English calls the rejected interpretation Rav Yehuda's version; Rabbi Yannai explicitly proposed the judgment-based reading in the immediately preceding unit. Independent clarification: the objection concerns Rabbi Yannai's reading of Ben Bag Bag in terms of litigation.",
+      "referencedSegments": [
+        {
+          "daf": "28a",
+          "segment": 3,
+          "hebrewSha256": "8187ce9486def4726a1cb4c16883fcd410b735064061998e683fccd7cd017826",
+          "englishSha256": "78b7c807773e3d5c344d58b1281bad5accfb3f3f7984412766710d351bc14d65"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "28a:12–14",
+      "kind": "historical context",
+      "proposedIndependentCorrectionOrNote": "The passage concerns former servitude after the specified term ended; the hypothetical loss and ancient legal prohibition are alternative explanations, not generalized assertions regarding former servants.",
+      "referencedSegments": [
+        {
+          "daf": "28a",
+          "segment": 12,
+          "hebrewSha256": "cdf2670c49bfc0cb2b5b341e5de22af6eb1414f087e2d1fc9b9a96daa8335ca0",
+          "englishSha256": "e829aa08134eef4f1988ee60d1672a8ae140a500e5c2b183e2b86c29b9d08186"
+        },
+        {
+          "daf": "28a",
+          "segment": 13,
+          "hebrewSha256": "d7b618fa77b2999ee1c91be54e1507dd301a9bdcc9752cab7fb270decc01288f",
+          "englishSha256": "8b9e8d79c6db8a1a9904bbdaa02fe474991fd6c362b98c9744d2ffc5811ab5c2"
+        },
+        {
+          "daf": "28a",
+          "segment": 14,
+          "hebrewSha256": "664f8442a58ea56cea66dcb9756b8fa2c8a4dd043b3ddd45393cf15583b0a9c7",
+          "englishSha256": "1eabc03e63cabafc8a96eac981dcea7ec82e457beff53f0b7a59a8088c4813c6"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "29a:5",
+      "kind": "scope",
+      "proposedIndependentCorrectionOrNote": "The initial English explanation gives loss of ownership as the reason for Rabbi Yehuda's exemption. Later Rabbi Yohanan distinguishes abandonment after an accident from ordinary deliberate abandonment. Keep early inference tentative and preserve the later distinction.",
+      "referencedSegments": [
+        {
+          "daf": "29a",
+          "segment": 5,
+          "hebrewSha256": "175f3d38ed99836a7dc0b249c8c7bb60559639013f50f69fe3f0b3009094fd62",
+          "englishSha256": "3d541b2abdd21933808d11d1f6c976dbb9228480dab52aad2f1e3579c994823b"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "29b:1–4",
+      "kind": "scope clarification",
+      "proposedIndependentCorrectionOrNote": "Post-fall disagreement does not mean unanimity at the time of falling. The reasoning explicitly rejects that exclusivity and limits the Rabbis' exemption after falling to an accidentally created hazard.",
+      "referencedSegments": [
+        {
+          "daf": "29b",
+          "segment": 1,
+          "hebrewSha256": "1e2c41d0e2ce15c47e5398de6b5ea7885c64e6da6eb444c4843a412a8d5246ea",
+          "englishSha256": "7c1e66a516b2bcd16c90cd297d0113272254c08a91343dc813f0f8b4d50a568e"
+        },
+        {
+          "daf": "29b",
+          "segment": 2,
+          "hebrewSha256": "3ab2e38e8eb55632799d9dbb97f6c88eefb1ebc1e24188e58ecbf14074aee50e",
+          "englishSha256": "0f9ab93497eaef46e5a7e406263c56911022f1eab5c9e4421d607a2be32a4ade"
+        },
+        {
+          "daf": "29b",
+          "segment": 3,
+          "hebrewSha256": "c78ef87d7c2c9446834da20e780dbb2fb2ab3d68550edc3b4dd8db66c6f70047",
+          "englishSha256": "d1db2013484afad88fbb821fc30327806635fc2f7a63e037d6d99d41ecd18679"
+        },
+        {
+          "daf": "29b",
+          "segment": 4,
+          "hebrewSha256": "dc6b08cf40706540da08101aceb6828ba5e4192cfdf762a7dd4d82e4e87802ff",
+          "englishSha256": "6f05c7a482f298865ba396af8e1876cff462484e56159f5a502defeb3387170e"
+        }
+      ],
+      "status": "draft"
+    }
+  ],
+  "method": "Source-reviewed every aligned segment; independent notes, original attributed witness unchanged."
+}
