@@ -1,0 +1,418 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "106a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "81887d6b5300e7779d1f1fdcec4f4aa6c437633a1fc0ff07b5e23d065d822792",
+      "proposedDraftSha256": "a6bc5fa6a5f715d302a72b63b05531dc41a0b11426e34a67bab96eea98a7f707",
+      "textHash": "0fd0ce2f",
+      "reconstructedSourceSha256": "732bc7e76e2213d0f7e1634631d786d5eba8c5d290890fdfa3165b4d7abdec79",
+      "words": 353,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: mixed handfuls, surplus oil, five remembered criteria, 1830 and 9150 calculations, competing dispute rationales, uncertain burning order.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבי שמעון בן יהודה אומר משום רבי שמעון",
+          "proposedNote": "The surplus oil resolution is a particular transmitted position in Shimon’s name, not the only report of his view.",
+          "heSha256": "beefc7949b1d6619dec64aee3b3499e83eccc77027236ed1a1245de3cc780574",
+          "enSha256": "d873be3f223c2a72fa08dbafbd7610f21c1627110dfdea1609d09ca9929a5d53",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "באה בלוג ... בשלשה לוגין",
+          "proposedNote": "One log contrasts with at least three in the specified libation-offering category; keep separate from the subsequent oil-per-tenth dispute.",
+          "heSha256": "0986d6f7804d344cd69ae4202ba07e24506bbfdceae5b29176168618e04cb349",
+          "enSha256": "ac923d55859963914d8ddf43062dd6ce93f56c3570c315f7b5ccb01e193e4624",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "תשעה אלפים ומאה וחמשים",
+          "proposedNote": "The two totals are 5×60=300 and 5×(1+…+60)=9150 tenths, with different numbers of vessels, not 9150 offerings.",
+          "heSha256": "64dff2679b5416b5ba711ee44130d4d44e1cd56211ea27903902c4a564c33022",
+          "enSha256": "c7cd81259c00d2bebc4e3bbf8e5913d9223d1d7282764a50a679d9d216876dcf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "106b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c171f3321196699b9033c7fa80fcf28e71156b98125ff8d6949d3013c159877e",
+      "proposedDraftSha256": "43ddaf22c9f77aa2682fd6c3b1e9753fdb98f8f4f38ae4aa8c144d42dafdc9aa",
+      "textHash": "3a86a758",
+      "reconstructedSourceSha256": "66aea11830cba16c4caf78b477e635517a326ec886eb68454ed5f9141b2d5ac2",
+      "words": 448,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: prohibition on burning remainder, conditional fuel proposal, vessel alternatives, oil quantity, larger offering, wood and frankincense pledges.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "דמסיק להו לשום עצים",
+          "before": "The priest does not burn the oil as an offering",
+          "after": "The disputed handful is not presented as a sacrificial offering",
+          "heSha256": "ef89985e5c5ce48e878b172976348147a321175e09e6452ab23b04c37d2ef6c7",
+          "enSha256": "baf1b0ec824a6b50a3491e328c91964c4b5ab10c3ff2c142251ca5e108249023",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "חמשה קמצים הם",
+          "proposedNote": "The tally is five handfuls across four clauses, because the final clause concerns two bowls; there are not five independent listed rules.",
+          "heSha256": "40b3f45c3cf644a412fb8980d178ddeb0ed38cef02b668fb681e523c624a4486",
+          "enSha256": "2b37b2bb053befd414c4c96030a7deeb54175ddb1b88f41834297c89bf6ba03d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבא אמר דכולי עלמא מותר לערב",
+          "proposedNote": "This is Rava’s alternative proposal, distinct from his earlier explanation that the parties disagree about mixing obligatory and voluntary portions.",
+          "heSha256": "0f72472eff9402517257e77bdcea04eb5f0e2066daed31c65b29420cc5f51578",
+          "enSha256": "c8133ededa9883d14c7259f00dd17b7cdc0cf8dfded0f714a8e1c8b9817cccb3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "107a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1214e8dc22dd3c166c26f4bf57e1a0c391862fbbeb79a61397f694879f228172",
+      "proposedDraftSha256": "0c1b2d80b15169a5c9cf94c4eea79a9720622970cf1d4fc116ce8640f13d90e4",
+      "textHash": "0afa6859",
+      "reconstructedSourceSha256": "40af3f0882ea9d400ccf93cbb369c8d65f42fb86d655fb71f772ba0ce03c0a68",
+      "words": 357,
+      "rangeCount": 36,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: offerings wholly on altar, coin distinctions, metal minima, wine/oil comparisons, peak day quantities, animal vow categories.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "אמר רב ששת באתרא",
+          "before": "Rav Pappa said:",
+          "after": "Rav Sheshet said, in the pinned text:",
+          "heSha256": "037ac171fd1f95f65a5cfd9089ca09528acad68912649f1d1d67a7f0a2a62303",
+          "enSha256": "60805a0b226da6be1da1e15e5a35626ef74abf249d0ab1fef81696fc7b71651e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "תור או בן יונה",
+          "before": "either a dove or a pigeon",
+          "after": "either a turtledove or a young pigeon",
+          "heSha256": "d43a7c08173608a420f731c429597c367a993c8bf278ce188910c6b58141943e",
+          "enSha256": "8b97c6e6ec60407ddf0050d9f16a42363b5785d8d598dd9b91b8ae902e328ca1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "כיום טוב הראשון של חג שחל להיות בשבת",
+          "proposedNote": "The witness supplies the 140-log computation: thirteen bulls, two rams and eighteen lambs, with oil measures of six, four and three respectively. The Hebrew states only the day.",
+          "heSha256": "667fa57950869c2533f22aa88935fff89b0a2c5ab463e4000b3853fba172cd55",
+          "enSha256": "de96c32ac84ece3a00c70aab0aad58cc9bb1d7488469a2c3d19862e8096084b7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "107b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "191f9776f937e38a24300cc9741aaafeb4906c1f1f8232e899bf790002c2b750",
+      "proposedDraftSha256": "e915b996a7dcee7924e32523125e7be7174a0305eae9cff47e92914944a89216",
+      "textHash": "49b36d9d",
+      "reconstructedSourceSha256": "6cdc94fa3446c38a3fc69bf38d83995d24fbb646f9cfd570aef1ce952f486ae9",
+      "words": 306,
+      "rangeCount": 19,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: male/female category distinction, standard versus stated prices, substitutions, local terminology and multiple collection horn accounts.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "הרי עלי תודה ושלמים ... מן הבהמה",
+          "before": "I vowed to bring a burnt offering and specified that it would be from the animals",
+          "after": "I vowed a peace offering and specified that it would be from the animals",
+          "heSha256": "30a01e4fc4bc568748421a1197f81d591402c74cd54fa653371675ec4fdb0693",
+          "enSha256": "b6814cf21a9bf8f65f3eb9cf6fd650f4bfd7ca1d7c30a83babc991621f31bdf6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "פירשתי מן הבקר ... פר ועגל",
+          "before": "I vowed to bring a peace offering, and I specified that it would be from the herd",
+          "after": "I vowed a burnt offering, and specified an animal from the herd",
+          "heSha256": "e1b6c2d801ded3a8a61a69567f2a466f4219c30f6a9bc6b6f6c7c89a6d3e1f3d",
+          "enSha256": "42f06e8d88e58839f01a05951eb8ff5a625e63ee906dd33dc207e9e0eb5d37e4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "סימן קמ״ף ש״ע",
+          "proposedNote": "The aligned source also brackets a different mnemonic reading; retain the mnemonic as transmitted, not as a separate doctrinal argument.",
+          "heSha256": "ec457d0e8949d5b366783c32d2940537a71992dd586547e573ac0612673ea658",
+          "enSha256": "796fdbdfdf8666e0ab12079446111f54e6da25fbc31d807a2d7de80d945c1da2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "108a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "67591d46eeb733e4e3fb79b7637587d93f9c06c829d09fc8cf35c72405e51ebb",
+      "proposedDraftSha256": "fb549265a0f06a0ef84cf433bd81ac0de38a11dd41030143dfe940dae226c2ab",
+      "textHash": "1bbc176d",
+      "reconstructedSourceSha256": "3acebe829c9912416c26a7de86e91341be1e575e2f7d56ff8bcb88e3161d024e",
+      "words": 328,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: competing horn allocations, shekel premium, bird-pair distinction, two readings of incomplete surplus statement, blemished replacements.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "source-variant",
+          "heAnchor": "מותר מנחת נדבה מותר מנחה ירקב",
+          "before": "The surplus coins left over after purchasing the meal offering of are used for the purchase of a communal gift offering",
+          "after": "The first unspecified meal-offering surplus goes toward a gift offering",
+          "heSha256": "852c8f910a4de080e7fa1e20582ae2a20040518f78bd5ddb4fdfe660078053a6",
+          "enSha256": "6a34c062b63e7c307f8ac5946fa7037fd1b6fd3eb0f95133dd9f5cc3d0ec0a08",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבי אליעזר אומר לנדבה",
+          "proposedNote": "The destination of the premium remains a dispute: Meir assigns it to the shekel fund, Eliezer to voluntary offerings.",
+          "heSha256": "c1503ccdbba40c39b4222b003295b3ab8b4e929ca9cb3d477d732892fd69b0f8",
+          "enSha256": "2b112fd191213c19241e6b990fdf3408f538245b64ef2951478f201614396594",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "רבי יוחנן אמר נדבה רבי אלעזר אמר ירקב",
+          "proposedNote": "Retain both opinions and both interpretations of the opaque baraita; the high-priest surplus dispute is not resolved by translation.",
+          "heSha256": "96345d09d009fda9f8ac4ac3c6acdd4c5931309a22f96c43a01252ef00bbf964",
+          "enSha256": "0e3f1315b230298b91ef9b2416ce85fa95670dbca08ee2ab0d4ebf155b5b06d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "108b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fe2f413c0fca2e56992f91e50001bd0a70e67d4c4f64cc0d1477b361cf741938",
+      "proposedDraftSha256": "0a10039dbe2e496e0e02a692dc3889231b7c5463104041e36bf6bfb79c9ea488",
+      "textHash": "6346051a",
+      "reconstructedSourceSha256": "c949731eb5ec1bb69214208e04a85e0a9b779717be732b33d44d335819433042",
+      "words": 404,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 27,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "27 pairs checked: one versus two replacements, dual tannaitic traditions, fixed responsibility wording, largest/middle uncertainty, loft pun and sale document.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "משום דהוה ליה גדול והביא קטן",
+          "before": "does not permit bringing two bulls instead of one ab initio",
+          "after": "does not permit bringing one bull in place of two ab initio",
+          "heSha256": "d6a20e455426368cdefbcce8b6e42d7f524e517bb4a002b900a5875c038b1551",
+          "enSha256": "3ac8d60b05a20891fa7d5f3dca1fed3d26b5ec1eb86368a23b7c4794bac0d9bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חוששין אף לבינוני",
+          "proposedNote": "Shmuel treats both large and middle animals as potentially consecrated; the statement does not make both definitively sacred.",
+          "heSha256": "c7c3e9673f718ee4884c8d574ea87e9b413c6c54df718651d9f45e89c161ecb1",
+          "enSha256": "f1afa7c34f66bd66a33af59d9f22c8c08b31151c9a742e0e8941d2fe3c133fb3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 25,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תרגומא אגדול",
+          "proposedNote": "The word similarly relates to the largest animal in both cases, not the sale requirement for all the other animals.",
+          "heSha256": "6fddd03d34f0dd8c35e2c2384497548741359311bed26079d994e2c12822a28e",
+          "enSha256": "1f54152d592e5b7235b94e254f3d5a7f18cf9a39889dc6fd76a16e0fd2ad948e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "109a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e53a60abb6d315efb7d7d007f290aeb96b6b60535446c480acbea7854d9e3803",
+      "proposedDraftSha256": "e6aa82f8196eb3e5e06d86e47d516fb0b5157432ee68af4fd7b2920b3c2fd06e",
+      "textHash": "186c2a82",
+      "reconstructedSourceSha256": "fbb5652356cf9d4d91fe2d3c42186c2760a46dc0fd64119eb57b342b5643bdac",
+      "words": 453,
+      "rangeCount": 24,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: document interpretation, limited Onias commitments, nazir conditions, priest service disqualification, inadvertent versus deliberate conduct.",
+      "translationIssues": [
+        {
+          "index": 15,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "שחיטה לאו שירות הוא",
+          "before": "the slaughter of an offering is not considered service, as it is not considered a sacrificial rite in the Temple",
+          "after": "slaughter is not a priest-exclusive service, even though it is part of the Temple offering ritual",
+          "heSha256": "18b98f6c14a34485aac6423f8bb78bcdf7135d4f4519c14fd19558c276a8940f",
+          "enSha256": "f704e19bbeacef40ab12c4bdfa64cc5dae38d85e9df2625a4daaea9daff401dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "יצא וענוש כרת",
+          "proposedNote": "The release from replacing an offering is not authorization for outside sacrifice; the text explicitly retains a penalty.",
+          "heSha256": "7d9fd9ca63661e5a82659befd2ff865544aa48d5b988a6bcb4c0514659cb60a7",
+          "enSha256": "10d96c10b4dc0c01fcb7ee92df5020a26e6d4c14164c1570a275477fb6930aeb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "יד בעל השטר על התחתונה",
+          "proposedNote": "This is an ancient interpretive rule of sale documents, not contemporary legal advice or endorsement of historical slaveholding.",
+          "heSha256": "b5e49a3911427ef37f509fec79af7c0d96ab6e9a49ef5bd9321133d31b9949f9",
+          "enSha256": "ede48b93470a79845625be249114461f9aa922c829d1dba0e78f3f8626bcfa61",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "109b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "92edd3f35c79dd2e9c5a15530dcaa34fe032b793a3b0c5a5d5c451ce473f5d90",
+      "proposedDraftSha256": "e0f88a82142e0a918c6073e0bbe68bccb0f1252b3107b9585cf10c76a072fbb3",
+      "textHash": "e5614a33",
+      "reconstructedSourceSha256": "8b8e89b7d1b5031b0fc50bd43b354dab98e7620362d05b561439687cf10275ab",
+      "words": 557,
+      "rangeCount": 19,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: differing service disqualifications, four cases, alternative Onias origin stories, office and jealousy homilies, Hezekiah narrative.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "תניא כמאן דאמר",
+          "proposedNote": "The baraita records two conflicting accounts; the supporting interpretation is Rabbi Yehuda’s, not Rabbi Meir’s.",
+          "heSha256": "65825c378800e369b940b21e355a5b5118cff6a2d996f3cc4ce6b32c24f86227",
+          "enSha256": "d9c64e2e1449fb9286a8a6aa7e9d65cef489088bfaf9bd511016c83898914b4c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בתחלה ... עתה",
+          "proposedNote": "The violent imagery functions as a rhetorical self-critique of attachment to office, not practical guidance or a normative response.",
+          "heSha256": "ce654ada512b107c8824b161be786709b1ae4cee720895da01c6a876d4f7f000",
+          "enSha256": "e137d113a60dfbdfcb6118d38e71c273b1b51a972d971bcac1e1fdc0170ced16",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "interpretation",
+          "heEvidence": "בני מלכים שהיו יושבין בקרונות של זהב",
+          "proposedNote": "This is a rabbinic narrative applying Isaiah to royal captives or princes, not independently verified historical chronology.",
+          "heSha256": "7b82e08da7635fe4b7f39547577c0425c504984b339fdf2549674490d97028fd",
+          "enSha256": "9d18fa4595457b8ec522286b7ae101bd8798764fd2c0fdcd004f1da8a4e0d342",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
