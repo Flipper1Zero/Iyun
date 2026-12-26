@@ -1,0 +1,422 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "14a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c282ac98ae6611927150ff4262ce2764775f7c56580e923a7f76c05bb95c10cd",
+      "proposedDraftSha256": "2f5ff9c0512b3feb5e98d42f2fadaccecd268d9e8e802b21b6062a0203e46237",
+      "textHash": "0dbe75b8",
+      "reconstructedSourceSha256": "41225f7cd765272eed9930d955442dbaf1fdda7ac695f4199fa1396446442e20",
+      "words": 241,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs reviewed: paternity acknowledgement, majority qualification, after-the-fact case, mixed-lineage widow, two authorities’ contrasting evidentiary principles.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "רוב פסולין אצלה",
+          "proposedNote": "Eligibility here is relative to the particular betrothal, not a claim about the overall moral character of surrounding people.",
+          "heSha256": "cc2ca97829cacfa25d703fd0c4f783eba6362de957faaaf06e2949d758e291f0",
+          "enSha256": "06220f9f69a5743ca98531d40582817f1d788dd9ca0471b0152b5b5c14154bc1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כדיעבד דמי",
+          "proposedNote": "The majority qualification is differentiated for an initial decision versus an existing pregnancy.",
+          "heSha256": "d7e07c4e61a0228e12cd87f83bc80beb957a4225f6aa8771e574815886f7cb93",
+          "enSha256": "7ba9eb89614493a9672d68cd5510fc4b11c9f8d35eb84fd09964ec48c794a0b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תרי ספיקי",
+          "proposedNote": "The two uncertainties concern whether the late husband belongs to the questionable subset and whether that status actually applies.",
+          "heSha256": "362132ae168c7cfeb2a225d4f14e098bda7d95ea552bf1e64b4011cf89956f95",
+          "enSha256": "e25a284038d6f18db80cdf3a17dc62297ba017496ab4b7f969eacd8130ff447b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "14b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "54b39b2d1b3cf55d3b674ae7e2814bd1ea67bc722fad6e1785aedd359d0957e2",
+      "proposedDraftSha256": "9adf4b6db100e9947a475fbd5665100ab5584894f4d13776f989e886029e2bfe",
+      "textHash": "986504f1",
+      "reconstructedSourceSha256": "1627dc653960945d72bbd86c49a9c293e09fe86a5bcbb174a40aacf3e92a5e16",
+      "words": 314,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs reviewed: widow definition, competing allegations, silence and transmitted rulings, rape case, majority challenge.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "logical-scope",
+          "heAnchor": "ממזר וצווח חלל ושותק",
+          "before": "or where he is called ḥalal and he is silent",
+          "after": "but remains silent when called a halal",
+          "heSha256": "909bb7f859b4e9cee1398e840bdcafb4cf1097b2a364af637138b1867e52a706",
+          "enSha256": "1238f900aff2b73eeb4a064f84ecd1ee867c6c0119b6521327853876328ae611",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "הא ת״ק אליבא דר״מ",
+          "proposedNote": "The second cited baraita matches the first version of Rabbi Meir; the first cited baraita matches the Shimon ben Elazar version.",
+          "heSha256": "186aec87a0e27c424e9b9de479dcf5ec716db64aacc6fda9509e0d98ad815a36",
+          "enSha256": "88bec332ad0e9b470e1576d89dbce4a468919a9dfdc1d5f0582bb6544779eaa8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ונאנסה",
+          "proposedNote": "The Mishnah describes sexual assault of a young person; its ancient lineage classification does not imply consent, culpability, or a modern legal restriction on the survivor.",
+          "heSha256": "a4c56c5f6e8d821ffc19e4091f4602d0678ddba84fa6a6a09acb72da928a15dc",
+          "enSha256": "a8133a510cf648c18dad63a6c76b61e01d09bcaf96966c354c5e33563e9d86d3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1680fa20800ec0debde36e4c58d454363c4ab0bbb0f7f55c88e7d63e5f33efa8",
+      "proposedDraftSha256": "3060966c04691537756496138c4e371b84b858b54f368d58aa17e9cd9eab91d2",
+      "textHash": "2d4954a9",
+      "reconstructedSourceSha256": "6e44465d72d74c88f90219612241a5579eeea05a03b3d592a9cab6db75bfd5c8",
+      "words": 360,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs reviewed: wagons, fixed and moving populations, two majorities, store and impurity analogies, historical judicial proof and alternate Rav reports.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "הולכין אחר רוב העיר",
+          "before": "the flawed lineage of the majority of the people in the city",
+          "after": "the majority status of the city’s residents",
+          "heSha256": "75cf3db1151857bfe36d2a4201f90d71e0e84c1c748bb9c14a7d733b974d6cb8",
+          "enSha256": "82f9fa4a42c77956164691aa0a907277c97eeb0916693430a2a5fbe5b8d35685",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מעלה עשו ביוחסין",
+          "proposedNote": "The additional lineage requirement is distinct from the ordinary majority rule for meat.",
+          "heSha256": "ba4a526450fcf6d1dab93e4d126374cd35b0d792b05a3e7c4de6a09cea933e20",
+          "enSha256": "337a463ae22e06915bd60f78fd9aff8856ea39f7de0c38a6d61a5b117619aabe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ספק נפשות להקל",
+          "proposedNote": "This is a historical judicial penalty discussion about doubt, not modern emergency or criminal-law instruction; no distinction in human worth follows.",
+          "heSha256": "908f67ccc800e1e4b022ee894c945853af448c256dc4785f9ed8fcb57a041136",
+          "enSha256": "646379eee7634f4f0a3a48784ebb6515bc2c0d926bf2c368ee4d17826b2e4e7d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "453f881fc03cf91f4d90936aecb08da63224b3c0cec4826d1b056d4631911141",
+      "proposedDraftSha256": "1629bd5e4239db366bebaa0d53ec61a21da5da0f75ba3b1d6c9cab85395178fc",
+      "textHash": "89395088",
+      "reconstructedSourceSha256": "7ad3aa4e2d6bd56a3ce56c4adc824ce4e09ac231e4fdff3edb4dee5ee409c1dc",
+      "words": 254,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 substantive paired segments reviewed: foundling, majority and rescue, Tzippori alternative, dietary and damages scope, chapter closure and new Mishnah. Raw blank English colophon independently drafted.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "מאן דמתני הא",
+          "proposedNote": "The provisional-ruling transmission does not simultaneously report the two-majority account of Tzippori.",
+          "heSha256": "a6414545f6a32f1d9b4306bcf233ebb65ee1537e394fd791c2076a19b4d9d1e9",
+          "enSha256": "e974606a4f9ea72bf16f682e344ee5714f27b2732954657870deebac9e648ece",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין הולכין בפיקוח נפש אחר הרוב",
+          "proposedNote": "The final discussion expressly does not use majority status to withhold rescue. In a modern emergency, help a person in danger regardless of identity.",
+          "heSha256": "53f81a7cdb20d2b48bf8bf791c1bc8f16c49ebd559c3831ec38d9354d1358465",
+          "enSha256": "18771f26b25b643e0d68814ff85178184a8ceb7a15560f3e74dcd8f6bfcd254d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "להאכילו נבילות",
+          "proposedNote": "The issue is historical dietary-law classification, not infant nutrition or food-safety advice.",
+          "heSha256": "5e46bad423e4c3f06e31378f44afc5aae07eb8b7440197d96e3149e5f031c05f",
+          "enSha256": "7f9a8a1e200b438d519d011189e1b814ee50ceeb02a28732a22ceaf2f939eba8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Ketubot 15b g202–g205",
+        "source": "הדרן עלך בתולה נשאת",
+        "translationDraft": "We shall return to you, chapter A Maiden Is Married.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "16c8729ec9a389348de0e10a3b22117305c6175b4e18e20ad5cfc23ea1d38421"
+      }
+    },
+    "16a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7fca5d6b2b0dafe99ed67a7020c52767d251a76fc7a988dff51784622ae531d7",
+      "proposedDraftSha256": "e1bb97c2a33603308003cd7048e315a183819d572fe5ba5b16a10b1bde441525",
+      "textHash": "259068e7",
+      "reconstructedSourceSha256": "4ed1be54397e1f7c4ec9b84dcbc6d3ffe8c15ddf0dd3032e32caa4a6961b7004",
+      "words": 388,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs reviewed: self-disclosed adverse fact, definite claims, prior chapter alternatives, credibility argument and majority/publicity.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ברי וברי",
+          "proposedNote": "The first reconciliation distinguishes two definite assertions from the earlier definite-versus-uncertain case.",
+          "heSha256": "860833e6dfbbed99c77acb6b05cbe2593de15b6a6046b13003c14b1a43b6840f",
+          "enSha256": "7332a6d8971cdd214954eb2c46f3a1b39e2ed8c3fa79456e047c83f88a420c4c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נאנסתי",
+          "proposedNote": "Her statement is of sexual assault; the ancient evidentiary and priestly-marriage categories do not establish responsibility for the assault.",
+          "heSha256": "c064871e8a86216545de7a25936b40dfc935afc548b482763cbfe19e549c6c4c",
+          "enSha256": "d28a18b9daa8399d610d01c6880231f3ffd90ed83ab9b5a96d595ca5745c6e21",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אין שור שחוט לפניך",
+          "proposedNote": "The idiom contrasts absence of an independently known adverse fact with its presence; it is not an actual animal case.",
+          "heSha256": "b1955e8d8b599d0fc571683725f5e1a82af439fa244db13ad4ee6cd7d634b323",
+          "enSha256": "3c459383935246399541a3275b90b34bf392ea7d0a762849dfcfa145cb897b9e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "198e1e367af5c59f7963fcff1f97b331db346a51d0e243c6952a71d50f28a9b5",
+      "proposedDraftSha256": "ea1ecf1a84220c0d5d9f13eb3ab826793e7059dc57f1a77ad55f4d92b590add4",
+      "textHash": "b83ec345",
+      "reconstructedSourceSha256": "7fa6b70ad61ef347a96e4a8c8c22850fd7c66652cd25fdfdb59b8fa40bc17352",
+      "words": 321,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs reviewed: publicity, documentary evidence, receipts, alternative baraita placement, loss versus destruction, wedding symbols and dancing transition.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "רוב הנשאת בתולה",
+          "proposedNote": "Ravina’s corrected rule is a majority, not an absolute presumption; direct testimony can overcome absent publicity.",
+          "heSha256": "cd958770b5c14ec0a4ead9e2df719fd725386579fb605ed0773170fd3edd8b96",
+          "enSha256": "d55ea81da4ddff76792583ea9c2a0cd1446ff32f8d977d6dab8f82cc753e9035",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ואיכא דמתני לה אברייתא",
+          "before": "We are dealing in the mishna",
+          "after": "We are dealing in the baraita",
+          "heSha256": "bb25723f2a30fcc4edd55566fe00b7c1a7b8d0054e79a17d2b1f6230283929c5",
+          "enSha256": "304e3ee1317abd6e7d50f56a25d9cc4ce39d95c6ddae4615f80407deb05fe0da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "זו ראשית כתרומה ראשית",
+          "proposedNote": "The second interpretation of the cup is symbolic; the first eligibility explanation is explicitly rejected.",
+          "heSha256": "b83b9d3ceebca5f0920e8e1e0c4c05c678e59dc1f2d0b6db6311b6da735dd049",
+          "enSha256": "68fc714850affb113edd31a481f9c110a41b0143481c71169357b03a3c782312",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0de5bcd4fffc17dada822906009db76b7d353677c81c5af35750469f5db6752d",
+      "proposedDraftSha256": "46dca56d1ec783ef82767c20b68c0abdd2a45275d5e9f8fb21263990820c813b",
+      "textHash": "b8470224",
+      "reconstructedSourceSha256": "aafd59ecd2d7df68b16c91968da85eb14a7aae29892fed54510ce1b9b6aa814f",
+      "words": 415,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs reviewed: wedding praise ethics, regional songs, scholars’ dancing, honor and processions, Torah study suspension and funeral measures.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "חיגרת או סומא",
+          "proposedNote": "The historical illustration does not imply that disabled people are less beautiful or valuable; the debate concerns truth and kindness in praise.",
+          "heSha256": "e97c2a32de0553c39d31905bbf0d479bb21b6ad1e9d61969fc69234616e5818d",
+          "enSha256": "cd80da49e02067ff9e8438c2d068ef124704f1f8d5b0cec7f69bf1d846b06885",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "שוטיתיה שטותיה שיטתיה",
+          "proposedNote": "Preserve the three alternative words for Rabbi Zeira’s retrospective praise.",
+          "heSha256": "4f40fae2e573adbc34d83f4a9d90fcb5d8ba476313df79a36704824fc063323a",
+          "enSha256": "7cd1f8b7cd678a4854221aa5d16d39a26a378444f9b61735390769e24427bfcd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "wording",
+          "heAnchor": "דחייצי גברי",
+          "before": "the funeral possession form a partition",
+          "after": "the funeral procession form a continuous line",
+          "heSha256": "f6b1ae9ca4401a1f07a48f393242a388ae9b39e09000a9b4ea653e08b4192a1a",
+          "enSha256": "3cdecdb7154b0c10593f5011d7368571a01adfecf3df60115b5b18fe6ad546f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0aee354decd1114e86df818f9e89e5e9c44317b777d813470eaa4c0d9ec3a6fb",
+      "proposedDraftSha256": "8353b838b7688da096f4c72166cfe1b99f2124064eabe246e0a366d488583dd3",
+      "textHash": "00f53298",
+      "reconstructedSourceSha256": "072b7c73019b7b2cf957e84461de53cc3e070e9751f53a021e8ad9b96d3413da",
+      "words": 325,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs reviewed: funeral teacher exception, bridal custom variants, widow custom, land possession, minor heir, remote protest and territorial crisis.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ואמרי לה רבה בר עולא",
+          "proposedNote": "Both alternative directions of the family marriage arrangement remain explicit.",
+          "heSha256": "9c4447b06e49bcc951baa53e2dc070719f71f44062a0b56ff90ad704218889ef",
+          "enSha256": "600773f22ad6a662654e4d93c27522834f55d21fcdd0f4635f511f1b97ad769b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין מחזיקין בנכסי קטן",
+          "proposedNote": "The historical title-presumption argument distinguishes time against a minor heir from time during the original owner’s lifetime.",
+          "heSha256": "878e9b84ad5dff1f702fda68923e4f0f331a717111727372d9e431c67af0cb48",
+          "enSha256": "8da88aa2b7f9efa0c781793927997ceac4925f082e379ba1fa51698a993ce030",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בשעת חירום",
+          "proposedNote": "The geographical exception is explained by blocked communications, not a general rejection of a protest made from afar.",
+          "heSha256": "b17c71a4250ea5cea0312f8c99b906adfab8ade93e80c29ec271bdea8230b450",
+          "enSha256": "2a73f42f389be7afbfd1203311728d82ebc8f3eb0290fcb456ac39603d2d2d7a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
