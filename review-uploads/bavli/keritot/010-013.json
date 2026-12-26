@@ -1,14 +1,17 @@
 {
   "dapim": {
     "10a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Does Rabbi Yehuda disregard a second birth only for the offering, while its impurity interrupts the first birth's days of purity, which are then completed before the days of the second birth are counted?",
           "end": "g55",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Alternatively, perhaps Rabbi Yehuda counts the second birth only when that yields a stringency, not when extending days of purity would be a leniency.",
           "end": "g72",
@@ -76,77 +79,87 @@
         },
         {
           "cat": "answer",
-          "en": "Rav Ashi reports Rava's reading: day forty or eighty is counted from conception, not birth; Rabbi Yishmael sets formation on day forty-one for a male and eighty-one for a female.",
+          "en": "Rav Ashi reports Rava’s reinterpretation of the baraita: its day count runs from conception rather than birth under Rabbi Yishmael’s ancient ritual-classification view.",
           "end": "g253",
           "start": "g231"
         },
         {
           "cat": "attack",
-          "en": "Objects that she would still be impure as a menstruating woman",
+          "en": "A separate blood-related impurity category appears to remain possible.",
           "end": "g262",
           "start": "g254"
         },
         {
           "cat": "answer",
-          "en": "The Mishnah refers to a dry birth with no blood, so no impurity",
+          "en": "The case proposed is one without expelled blood.",
           "end": "g264",
           "start": "g263"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Asks what the purpose of this ruling is, since it seems obvious",
+          "en": "What additional rule would this case teach?",
           "end": "g268",
           "start": "g265"
         },
         {
-          "cat": "answer",
-          "en": "It teaches that the womb can open without blood, so the Mishnah cannot prove Rabbi Yehuda's view on a second birth",
+          "arg": "a2",
+          "cat": "defense",
+          "en": "It demonstrates the possibility entertained by the tanna of an opening without blood in the ancient ritual discussion; the attempted inference to Rabbi Yehuda’s view fails.",
           "end": "g282",
           "start": "g269"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Shemaya: come and hear a proof from a baraita",
           "end": "g284",
           "start": "g283"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "The baraita reads the singular 'day' in Leviticus 12:5 to require all sixty days to be consecutive; Rabbi Shemaya asks which tanna needs to exclude dispersed counting.",
           "end": "g310",
           "start": "g285"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Rabbi Shemaya proposes that the baraita follows Rabbi Yehuda and shows that he gives the second birth effect where it produces a stringency, but not where it would extend the days of purity.",
+          "en": "Rabbi Shemaya tentatively reads the continuity requirement as evidence for Rabbi Yehuda’s asymmetric stringency.",
           "end": "g331",
           "start": "g311"
         },
         {
-          "cat": "answer",
-          "en": "The baraita follows the Rabbis, where a male birth falls within the eighty days of a female",
+          "arg": "a3",
+          "cat": "defense",
+          "en": "The Gemara rejects the proof by suggesting the Rabbis’ view with a later male birth in a female-birth period.",
           "end": "g344",
           "start": "g332"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "Objects that the scenario is impossible, since the first birth's days complete while the second is not complete",
+          "en": "The difference in the recorded periods appears to undo this proposed explanation.",
           "end": "g359",
           "start": "g345"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "The baraita can follow the Rabbis in a staggered twin birth, female first and male later. The new seven-day impurity interval might appear to interrupt and then allow completion of the first sixty-six days, but 'day' rules out counting them in separated blocks.",
+          "en": "Staggered twin births establish why the verse can exclude resuming a prior period in dispersed blocks even on the Rabbis’ view.",
           "end": "g413",
           "start": "g360"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Abaye: come and hear a proof from a baraita",
           "end": "g416",
           "start": "g414"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Baraita on Leviticus 12:4: three days and thirty days, which must be continuous, applied to a male birth",
           "end": "g442",
@@ -156,9 +169,10 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "ec4abc16",
-      "version": 2
+      "version": 4
     },
     "10b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "proof",
@@ -167,90 +181,105 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The Mishnah lists the sliding-scale offerings: false oath of testimony, violation of an oath of utterance, impurity involving the Temple or its sacred foods, a woman after childbirth, and a person purified of tzaraat.",
           "end": "g87",
           "start": "g70"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The baraita distinguishes wealth and poverty tiers for childbirth and tzaraat offerings, and an additional extreme-poverty tier for testimony, utterance and Temple or sacred-food impurity.",
           "end": "g118",
           "start": "g88"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The baraita lists one-for-one, two-for-two, two-for-one and one-for-two substitutions and says the tenth-ephah offering can be worth one peruta.",
+          "en": "The baraita identifies substitutions in four patterns and gives a minimum acceptable value for the tenth-ephah offering.",
           "end": "g146",
           "start": "g119"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "For childbirth one bird replaces the lamb; for tzaraat two birds replace two lambs; in the other three cases two birds replace the lamb, and in extreme poverty a tenth of an ephah replaces those two birds.",
+          "en": "In childbirth a bird replaces the wealthy-tier lamb while the other bird remains; in lesion purification two birds replace two lambs; in the other three cases a pair replaces one animal, and a grain offering replaces the pair at the extreme-poverty tier.",
           "end": "g191",
           "start": "g147"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks from where the peruta rule is derived, citing a baraita on one who vows a sela to the altar",
           "end": "g207",
           "start": "g192"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Leviticus 5:15 values the second-year guilt-offering ram at two sela; the Gemara infers that the first-year lamb is worth one sela.",
           "end": "g228",
           "start": "g208"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The mishnah on nests at a quarter-dinar shows the Torah's mercy for poverty, and the ratios of the sliding scale",
           "end": "g253",
           "start": "g229"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Calculates that the extreme-poverty offering is one-sixteenth of the poverty offering, which equals three perutot",
           "end": "g279",
           "start": "g254"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Objects that the baraita should say three perutot, not one peruta, if extreme poverty is one-sixteenth of poverty",
           "end": "g297",
           "start": "g280"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The baraita derives poverty from the woman after childbirth's bird, a thirty-second of a lamb, so extreme poverty comes to a peruta and a half",
           "end": "g329",
           "start": "g298"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rava: the whole matter is derived from the woman after childbirth, and extreme poverty is one thirty-second of moderate poverty",
           "end": "g360",
           "start": "g330"
         },
         {
-          "cat": "attack",
-          "en": "Objects that the value would then be three-quarters of a peruta; answered that it is improper to bring less than a peruta",
+          "arg": "a1",
+          "cat": "defense",
+          "en": "The final calculation gives three-quarters of a peruta, but the text rounds the practical minimum upward to one peruta as a matter of honor for the offering.",
           "end": "g374",
           "start": "g361"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Mishnah: an espoused maidservant differs from all forbidden relations in punishment and offering",
           "end": "g388",
           "start": "g375"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Other prohibited relations entail a female sin offering when unwitting, whereas the designated maidservant case entails a male guilt offering. In that case only the woman receives lashes and only the man brings the offering, where applicable.",
+          "en": "The ancient designated-enslaved-woman category differs from other prohibited-relations cases in the type of animal offering and assignment of the respective legal liabilities. This is a narrow textual comparison, not a general rule about victims or consent.",
           "end": "g419",
           "start": "g389"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "For other forbidden relations the initial stage is treated like completion and each act can create liability. The Mishnah then introduces a countervailing stringency of the designated-maidservant case, specified on the next page.",
           "end": "g435",
@@ -260,197 +289,230 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "d0db91d9",
-      "version": 2
+      "version": 4
     },
     "11a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The Torah makes intercourse with a maidservant intentional equal to unwitting, unlike other forbidden relations",
           "end": "g4",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Yehuda reads the verse as referring to a half-enslaved, half-free woman; Rabbi Yishmael reads it as a fully enslaved maidservant; Rabbi Eliezer ben Yaakov identifies the half-free case as the one not already explicit elsewhere.",
           "end": "g46",
           "start": "g5"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks from where it is derived that she is flogged and he is not",
           "end": "g47",
           "start": "g47"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Baraita: the verse says there shall be an inspection in the feminine, so she is flogged and he is not",
           "end": "g73",
           "start": "g48"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks from where bikkoret is derived as a term for flogging",
           "end": "g79",
           "start": "g74"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rabbi Yitzhak: bikkoret means reciting verses before lashes; Rav Ashi: it means assessing the number of lashes",
           "end": "g105",
           "start": "g80"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Baraita: where the woman is flogged the man brings an offering; where she is not, he does not",
           "end": "g119",
           "start": "g106"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks from where this is derived",
           "end": "g121",
           "start": "g120"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rava: the verse states that she was not redeemed and not given freedom, and he shall bring his guilt offering",
           "end": "g145",
           "start": "g122"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks why the verse first writes there shall be an inspection and only afterwards the guilt offering",
           "end": "g173",
           "start": "g146"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "If there is an inspection he brings the offering; if not, he does not",
           "end": "g191",
           "start": "g174"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Objects that the verse excludes his flogging but she should still bring an offering; the words he shall bring his guilt offering show only he does",
           "end": "g205",
           "start": "g192"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rabbi Yitzhak: he is liable only for a non-virgin maidservant, since neharefet means changed, as harifot shows",
           "end": "g246",
           "start": "g206"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Rav Hisda: the priests who married foreign women brought guilt offerings, so all had intercourse with espoused maidservants",
+          "en": "Rav Hisda interprets Ezra’s reference to guilt offerings as identifying the designated-enslaved-woman case; this is an attributed textual inference.",
           "end": "g266",
           "start": "g247"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Restates the mishnah question: which is the espoused maidservant",
           "end": "g269",
           "start": "g267"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Baraita: she was partially redeemed; Rabbi Akiva says half-free and betrothed to a Hebrew slave, Rabbi Yishmael a Canaanite maidservant",
           "end": "g306",
           "start": "g270"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asked how the wording 'redeemed and not redeemed' fits his view, Rabbi Yishmael treats it as the Torah's use of ordinary human speech.",
           "end": "g317",
           "start": "g307"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Elazar ben Azarya: all forbidden relations are explicit except the half-free; others read the verse about a Canaanite maidservant",
           "end": "g350",
           "start": "g318"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "The Aherim clause ends by specifying a Canaanite slave as her intended partner. The Gemara then asks how Rabbi Yishmael derives a Hebrew slave as the intended partner despite reading 'redeemed and not redeemed' as ordinary speech.",
           "end": "g371",
           "start": "g351"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rabbi Yishmael infers from 'because she was not freed' that the intended man is free in the relevant sense, identifying him as a Hebrew slave rather than a Canaanite one.",
           "end": "g378",
           "start": "g372"
         },
         {
-          "cat": "attack",
-          "en": "Objects that Rabbi Elazar ben Azarya is the same as Rabbi Akiva, so why state the view separately",
+          "arg": "a4",
+          "cat": "answer",
+          "en": "Rabbi Elazar ben Azarya appears to agree with Rabbi Akiva, yet he addresses Rabbi Yishmael: ordinary scriptural idiom can be accepted generally while this additional clause still establishes the particular partly freed status.",
           "end": "g418",
           "start": "g379"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Aherim also read the redemption wording as ordinary speech. The Gemara asks how they know her intended partner is a Canaanite slave.",
           "end": "g434",
           "start": "g419"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Aherim apply 'because she was not freed' to the intended man when it is unnecessary to identify her own status, thereby identifying him as a Canaanite slave.",
           "end": "g446",
           "start": "g435"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "For ordinary forbidden relations, the Mishnah exempts the minor or sleeping participant, and distinguishes between an unwitting violation requiring a sin offering and a deliberate violation incurring karet.",
           "end": "g469",
           "start": "g447"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks whether a minor is liable for the espoused maidservant",
           "end": "g472",
           "start": "g470"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Rav Yehuda: the mishnah teaches that the adult is liable for other relations but not here, because the punishments are juxtaposed",
+          "en": "Rav Yehuda says the minor is exempt; the linked ancient statutory liabilities in this particular case also exempt the adult from the specific offering or punishment under discussion. This is not permission or a statement about modern criminal liability.",
           "end": "g494",
           "start": "g473"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Mishnah: a sleeping partner is exempt in forbidden relations",
           "end": "g502",
           "start": "g495"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Asks whether the sleeper is liable in the case of the maidservant",
           "end": "g506",
           "start": "g503"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "Rav Yehuda in Rav's name: the mishnah teaches that the awake one is liable elsewhere but not here, since the punishments are linked",
+          "en": "Rav Yehuda citing Rav likewise treats the sleeping participant as exempt and limits this statute’s linked liabilities for the awake participant. The passage does not establish consent, permission or a general exemption.",
           "end": "g529",
           "start": "g507"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "A tanna reciting before Rav Sheshet equates completion with the initial stage, acting with intent with acting without it, typical with atypical intercourse, and the awake with the sleeping participant; Rav Sheshet tests what context can support this formulation.",
           "end": "g545",
           "start": "g530"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "Rav Sheshet objects that these equalities do not hold for an espoused maidservant, citing shikhvat zera and the sleeper's exemption",
           "end": "g597",
           "start": "g546"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Asks how the baraita holds for all other forbidden relations if it is not about the espoused maidservant",
           "end": "g605",
@@ -460,113 +522,132 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "7cf53699",
-      "version": 2
+      "version": 4
     },
     "11b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks why the baraita does not teach the opposite, since completing the act is obviously liable",
           "end": "g3",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rav Sheshet tells the tanna not to discard the baraita: its comparisons concern exempt cases involving atypical intercourse with a designated maidservant, the initial stage, lack of intent, and sleep, rather than a general equation of liable acts.",
+          "en": "Rav Sheshet preserves the baraita by reading each comparison as referring to a specific exemption in the designated-enslaved-woman statute, rather than as a general equation of liable acts. These are historical offering categories, not permission for the underlying acts.",
           "end": "g65",
           "start": "g4"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Closing marker at the end of the chapter, which begins with those who lack atonement",
+          "en": "Traditional closing formula: We shall return to you, chapter Four Who Lack Atonement.",
           "end": "g70",
           "start": "g66"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The Mishnah requires a sin offering on being told one unwittingly ate forbidden fat; conflicting testimony by two witnesses, including two women, calls for a provisional guilt offering, while direct denial of a sole witness exempts.",
           "end": "g102",
           "start": "g71"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Mishnah: two witnesses against a denier, Rabbi Meir holds liability, while the Rabbis hold a denial exempts",
           "end": "g134",
           "start": "g103"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Two instances of the same forbidden food in one lapse incur one offering; different prohibitions incur separate offerings. Two half-measures of the same kind combine within one lapse, but two of different kinds do not.",
           "end": "g183",
           "start": "g135"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks how many witnesses the plural in the first clause requires and whether silence before one witness creates liability",
           "end": "g213",
           "start": "g184"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The middle clause implies that denying one witness exempts but silence before that witness suffices for liability, undermining the inference that silence would suffice only before two.",
           "end": "g230",
           "start": "g214"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "The first clause concerns a denial of two witnesses, which is Rabbi Meir's view, while the Rabbis exempt",
+          "en": "One interpretation takes the Mishnah’s opening as two witnesses contradicted by the person, thereby following Rabbi Meir.",
           "end": "g246",
           "start": "g231"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Asks what the first clause teaches if the latter clause already shows Rabbi Meir's view",
+          "en": "If this is already explicit later, why does the opening clause teach it again?",
           "end": "g256",
           "start": "g247"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "The latter clause clarifies the first; the dispute between Rabbi Meir and the Rabbis concerns contradicting witnesses",
+          "en": "The later clause is read as explaining the scope of the opening dispute.",
           "end": "g263",
           "start": "g257"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Another explanation: the plural can refer to one witness, as shown by the mishnah about a woman whose husband was reported dead",
           "end": "g292",
           "start": "g264"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "The remarriage Mishnah's later clause means without court authorization and not on a sole witness's authority; its opening therefore can describe court-authorized remarriage on one witness even though the report is in the plural.",
+          "en": "The later remarriage clause identifies cases without courtroom authorization; the opening plural can therefore describe a court-authorized case based on one witness.",
           "end": "g331",
           "start": "g293"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks what the first clause means if the denial is contradicted, since the middle clause exempts the denier",
           "end": "g352",
           "start": "g332"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The Gemara asks why the first clause is needed if liability for silence already follows from the middle clause, then reads the first clause as qualified by the latter: silence before the sole witness obligates, but denial exempts.",
           "end": "g389",
           "start": "g353"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks from where it is derived by Torah law that silence before a witness creates liability",
           "end": "g395",
           "start": "g390"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Baraita on Leviticus 4:23: or if his sin is known to him, even when others inform him, he is liable unless he denies it",
           "end": "g423",
           "start": "g396"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks whether the case of being informed by two witnesses requires a verse at all",
           "end": "g426",
@@ -576,9 +657,10 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "f361a12f",
-      "version": 2
+      "version": 4
     },
     "12a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "proof",
@@ -587,84 +669,98 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Meir's a fortiori argument that two witnesses can make one liable for an offering",
           "end": "g14",
           "start": "g10"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Do the Rabbis accept a person's denial against even a hundred witnesses as independent credibility, or believe the denial because the person could instead have admitted eating intentionally and avoided a sin offering?",
           "end": "g49",
           "start": "g15"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The practical difference is whether a claim of no impurity is credible for old and new impurity alike",
+          "en": "Previous versus newly acquired ritual impurity provides a test case for the two credibility theories.",
           "end": "g68",
           "start": "g50"
         },
         {
-          "cat": "answer",
-          "en": "On the miggo view, the Rabbis exempt him for old impurity but not new impurity, since he could have immersed",
+          "arg": "a1",
+          "cat": "proof",
+          "en": "On the alternative-claim explanation, a prior impurity claim can be reformulated as subsequent immersion; a newly acquired status does not allow the same explanation under the assumed timing.",
           "end": "g127",
           "start": "g69"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Baraita: if one witness says you became impure and he denies it, he is exempt",
           "end": "g138",
           "start": "g128"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Baraita: Rabbi Meir holds that two witnesses bring liability, while the Rabbis hold a person is believed about himself",
           "end": "g162",
           "start": "g139"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Infers that the Rabbis' reasoning is that a person is believed about himself over a hundred witnesses",
+          "en": "The baraita’s wording initially supports independent self-credibility.",
           "end": "g174",
           "start": "g163"
         },
         {
-          "cat": "answer",
-          "en": "Rabbi Ami retains the alternative-claim rationale: for old impurity the person could say he did not remain impure because he immersed. The Gemara then asks why that is not already evident from the forbidden-fat case.",
+          "arg": "a2",
+          "cat": "defense",
+          "en": "Rabbi Ami instead interprets self-credibility through the alternative-claim principle in the prior-impurity case; the passage then challenges its novelty.",
           "end": "g204",
           "start": "g175"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "One might think that 'I did not eat' can mean 'I did not eat unwittingly,' while 'I did not become impure' cannot similarly be qualified. The baraita teaches that the latter may mean 'I did not remain impure; I immersed.'",
+          "en": "The baraita teaches that a denial of impurity can be qualified as a denial of remaining impure after immersion, paralleling the qualified denial of an unwitting act.",
           "end": "g233",
           "start": "g205"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "A second baraita reads 'he shall confess' in Leviticus 5:5 as making an admission relevant to liability and exempts one who contradicts a sole witness's claim that he became impure.",
           "end": "g254",
           "start": "g234"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The baraita asks whether denial would exempt even against two witnesses. Rabbi Meir argues a fortiori that two witnesses who can establish capital liability can certainly establish liability for an offering.",
           "end": "g271",
           "start": "g255"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Yehuda: a person is believed about himself over a hundred witnesses",
           "end": "g281",
           "start": "g272"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The Rabbis concede to Rabbi Yehuda on fats and entering the Temple, but not on impurity",
           "end": "g292",
           "start": "g282"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks which type of impurity is meant",
           "end": "g295",
@@ -674,155 +770,181 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "065214c6",
-      "version": 2
+      "version": 4
     },
     "12b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks what distinguishes the impurity denial from denial of eating fats or entering the Temple, where the Rabbis concede",
           "end": "g26",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Ravina retains the case of old impurity: the witnesses say he ate sacrificial meat while impure, and his broad denial that he ever became impure cannot be reconciled with the admitted contact impurity by saying he immersed and ate.",
+          "en": "Ravina retains the previous-impurity case, but the witnesses also specify consumption of sacred meat in impurity. The person’s initial denial cannot be reconciled using the alternative immersion claim in this formulation.",
           "end": "g71",
           "start": "g27"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Nahman rules like Rabbi Yehuda; Rav Yosef limits Rabbi Yehuda's credibility to his own case",
           "end": "g87",
           "start": "g72"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Reish Lakish: Rabbi Meir concedes to the Rabbis that a denial of intercourse with a maidservant is credible",
           "end": "g111",
           "start": "g88"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Sheshet: Rabbi Meir concedes for an impure nazirite, who can claim he had his vow dissolved",
           "end": "g134",
           "start": "g112"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Abaye: Rabbi Meir concedes that one who denies knowing testimony is exempt, since he may claim he did not intend to testify",
           "end": "g159",
           "start": "g135"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Mishnah: one who eats two olive-bulks of forbidden fat in one lapse of awareness brings one offering",
           "end": "g165",
           "start": "g160"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Rabbi Zeira asks why one offering suffices if he ate two olive-bulks",
           "end": "g181",
           "start": "g166"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Abaye says separate lapses create separate liabilities, including for the same prohibition. The two versions ask either why one lapse is not enough for two offerings or why two lapses require two.",
           "end": "g211",
           "start": "g182"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Mishnah: one who eats fat, blood, piggul and notar in one lapse brings a separate offering for each",
           "end": "g218",
           "start": "g212"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks whether the case of one kind of food is obvious",
           "end": "g222",
           "start": "g219"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Reish Lakish: the case is eating from two dishes, per Rabbi Yehoshua, who makes acts separate only for stringency",
+          "en": "One report reads two half-portions from separate dishes and attributes combination in this case to Rabbi Yehoshua’s view as limited to stringency.",
           "end": "g251",
           "start": "g223"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Infers that Rabbi Yehoshua holds separate dishes apply to stringency but not leniency",
+          "en": "On this report separate dishes divide only when the result is stricter; the next report is structured differently.",
           "end": "g258",
           "start": "g252"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "The alternative formulation begins from the exemption in the Mishnah's last clause and asks why two half-measures of different kinds obviously do not combine.",
           "end": "g266",
           "start": "g259"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "In this version Reish Lakish, citing bar Tutini, reads the end as two half-measures of a single food from separate dishes, which do not combine. Rabbi Yehoshua's rule thus applies even where separation yields a leniency.",
+          "en": "The alternative report reads the exemption clause as two half-portions of one food eaten from separate dishes; on this report the separation applies even to leniency.",
           "end": "g297",
           "start": "g267"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Asks why the case is called two kinds if it is one kind eaten from two dishes",
+          "en": "Why call them two types if the food is one type but the dishes differ?",
           "end": "g314",
           "start": "g298"
         },
         {
-          "cat": "proof",
-          "en": "This reading first implies Rabbi Yehoshua's separation rule applies both ways, but invites an objection: if the final clause means one food from two dishes, the first clause must mean one food from one dish, apparently obvious.",
+          "arg": "a4",
+          "cat": "attack",
+          "en": "If the final clause is one kind in two dishes, the initial clause seems to be one kind in one dish, so why is the latter needed?",
           "end": "g332",
           "start": "g315"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Ravina: the case is one with an interval of awareness, per Rabban Gamliel, who holds no awareness for a half-measure",
           "end": "g348",
           "start": "g333"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Cites the Mishnah on writing two letters on Shabbat, and Rabban Gamliel versus the Rabbis on awareness of a half-measure",
           "end": "g375",
           "start": "g349"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Mishnah: the time limit for eating an olive-bulk of forbidden food, per Rabbi Meir and the Rabbis",
           "end": "g395",
           "start": "g376"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The half-loaf interval governs eating impure food, drinking impure liquid, or drinking a quarter-log of wine before entering the Temple. Rabbi Eliezer exempts the wine drinker who interrupted the drink or added any water.",
           "end": "g425",
           "start": "g396"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks whether Rabbi Meir's time rule is a stringency or a leniency",
           "end": "g437",
           "start": "g426"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Stringency reading: the time limit is for a continuous act of eating, so even a whole day counts",
           "end": "g472",
           "start": "g438"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Leniency reading: the toasted grain is eaten continuously, so interruptions exempt, while the Rabbis count total time",
           "end": "g510",
           "start": "g473"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "Comes to hear the Mishnah: the Rabbis say the time must be no more than a half-loaf from beginning to end",
           "end": "g521",
@@ -832,203 +954,237 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "a33dfb89",
-      "version": 2
+      "version": 4
     },
     "13a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Supposes Rabbi Meir is stringent, which explains why the tanna words the Rabbis ruling as he does",
           "end": "g15",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "If Meir were lenient the tanna should have worded it differently, so the leniency reading is objected to",
           "end": "g29",
           "start": "g16"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Concludes that Rabbi Meir issued his ruling as a stringency",
           "end": "g33",
           "start": "g30"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Ravnai reports Shmuel: for forbidden fat and unslaughtered carcass an olive-bulk must be eaten within a half-loaf interval, whereas the quarter-loaf of impure food seems to be allowed to accumulate across the whole day.",
+          "en": "Ravnai cites Shmuel concerning an olive-bulk interval for forbidden foods and suggests a whole-day accumulation for a ritual impurity measure. This is subsequently tested.",
           "end": "g59",
           "start": "g34"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Asks what Shmuel is actually saying",
+          "en": "What does the statement mean?",
           "end": "g61",
           "start": "g60"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rav Pappa explains Shmuel: the whole-day rule applies only if each olive-bulk was eaten within half-loaf time",
+          "en": "Rav Pappa interprets it as a series of olive-bulk portions, each within the requisite interval, even though the aggregate takes longer.",
           "end": "g76",
           "start": "g62"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Objection from a baraita that impure foods combine to make a quarter-loaf",
           "end": "g83",
           "start": "g77"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks whether the baraita refers to eating within half-loaf time",
           "end": "g92",
           "start": "g84"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "No, it refers to olive-bulks each eaten within half-loaf time, the full quarter-loaf taking longer",
           "end": "g99",
           "start": "g93"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Second baraita objects: foods combine only if eaten within the half-loaf time frame",
           "end": "g132",
           "start": "g100"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The baraita disallows immersion after less than the amount that disqualifies one from teruma; food before and after such an immersion can still combine. It separately permits a pregnant woman to eat below the measure where danger is involved.",
           "end": "g152",
           "start": "g133"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Impure liquids combine to a quarter-log when drunk within half-loaf time",
           "end": "g183",
           "start": "g153"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The baraita permits a woman with first-degree impurity from contact with someone who contracted corpse impurity to nurse her child; the child remains pure under this rule.",
           "end": "g193",
           "start": "g184"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Gemara explains the baraita contradicts Ravnai, refuting his view",
           "end": "g209",
           "start": "g194"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The Master said one may not eat less than the measure and then descend to immerse",
           "end": "g219",
           "start": "g210"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks why this immersion is prohibited",
           "end": "g221",
           "start": "g220"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rav Yehuda explains: he might think his first immersion suffices, not knowing it counts only at the end",
           "end": "g253",
           "start": "g222"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Baraita permits a pregnant woman to eat less than the measure due to danger",
+          "en": "The baraita’s historical example permits food in smaller portions for a pregnant woman where danger is involved.",
           "end": "g263",
           "start": "g254"
         },
         {
+          "arg": "a5",
           "cat": "attack",
-          "en": "Objects: then she should be allowed to eat even a large amount",
+          "en": "If danger is the reason, why should the total amount be restricted?",
           "end": "g267",
           "start": "g264"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Rav Pappa understands the permission as covering a large total eaten in portions below the measure when there is danger.",
+          "en": "Rav Pappa explains the ancient ritual measure as permitting a large aggregate in smaller portions. This is not a medical dietary recommendation.",
           "end": "g281",
           "start": "g268"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "The Gemara returns to the baraita permitting a woman who contacted someone with corpse impurity to nurse without treating her child as impure.",
           "end": "g291",
           "start": "g282"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Asks why the child is pure, since it absorbed milk that became impure",
           "end": "g299",
           "start": "g292"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Rejects the suggestion that milk never needed a liquid to become susceptible",
           "end": "g309",
           "start": "g300"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Rav Nachman says Rabba bar Avuh: the child nursed with one strong suck",
           "end": "g326",
           "start": "g310"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "Rava rejects the single-suck explanation: an infant's mouth is visibly full of milk, and he argues at this stage that the source of the milk resembles a spring.",
           "end": "g342",
           "start": "g327"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "Makhshirin 6:8 distinguishes human milk, which makes food susceptible to impurity whether desired or not, from animal milk, which does so only when desired.",
           "end": "g356",
           "start": "g343"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Rava's initial reading treats 'not desired' as milk that is not amenable, yet the Mishnah still says it renders food susceptible to impurity.",
           "end": "g365",
           "start": "g357"
         },
         {
+          "arg": "a7",
           "cat": "answer",
-          "en": "Rava: the child is pure due to uncertainty about the amount nursed and the timing",
+          "en": "Rava gives a double-uncertainty rationale concerning quantity and time for the child’s ritual status after nursing; the separate spring premise is challenged next.",
           "end": "g392",
           "start": "g366"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "Asks whether, per Rava, the milk source counts as a spring",
           "end": "g400",
           "start": "g393"
         },
         {
+          "arg": "a8",
           "cat": "proof",
           "en": "Cites the mishna about a menstruating woman's milk falling into an oven",
           "end": "g410",
           "start": "g401"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "Asks how the milk was rendered susceptible to impurity",
           "end": "g414",
           "start": "g411"
         },
         {
+          "arg": "a8",
           "cat": "answer",
           "en": "Rabbi Yochanan: it was rendered susceptible by the drop smeared on the nipple",
           "end": "g421",
           "start": "g415"
         },
         {
+          "arg": "a8",
           "cat": "attack",
           "en": "Objects that Rava may disagree with Rabbi Yochanan, citing a baraita",
           "end": "g430",
@@ -1044,191 +1200,223 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "f8b627c3",
-      "version": 2
+      "version": 4
     },
     "13b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Tears, wound blood and a woman's milk transmit the lighter impurity of liquids at a quarter-log; a zav's saliva, discharge and urine transmit severe impurity in any amount.",
           "end": "g14",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "If Rava's spring view holds, milk should impart severe impurity like the zav's discharge, so it does not",
+          "en": "The nine-liquid baraita contradicts the proposed spring-like ritual classification for milk.",
           "end": "g37",
           "start": "g15"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Objects that the Makhshirin mishna Rava cited is difficult under the owner-satisfaction rule",
+          "en": "The earlier Makhshirin wording now requires a different explanation.",
           "end": "g50",
           "start": "g38"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Asks whether not to the infant's satisfaction means the milk is not amenable to him",
+          "en": "Does the undesired category mean explicit disapproval or mere absence of expressed satisfaction?",
           "end": "g59",
           "start": "g51"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rather, the child's mind is close to milk, so only explicit refusal makes it non-susceptible",
+          "en": "The explanation distinguishes assumed acceptance of milk from active refusal.",
           "end": "g74",
           "start": "g60"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The Gemara resumes the Mishnah's clause on consuming impure food or drink, or drinking a quarter-log of wine, before Temple entry, and examines what 'remained' measures.",
           "end": "g78",
           "start": "g75"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks why the mishna needs the word remained, since liability depends on entering",
           "end": "g83",
           "start": "g79"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Yehuda says 'remained' measures the time spent consuming the food, liquid or wine, not time spent inside the Temple; liability applies when consumption fits within the half-loaf interval.",
           "end": "g106",
           "start": "g84"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Eliezer's ruling on the wine drinker, with the same time frame",
           "end": "g109",
           "start": "g107"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "The first tanna reads 'intoxicating drink' as requiring intoxicating wine for liability, while 'wine' still prohibits even a smaller amount or fresh wine without that liability.",
+          "en": "The first tanna uses the intoxicating-drink term to distinguish the measure and maturity prescribed for ancient Temple-entry liability, while the separate word wine supplies a broader prohibition.",
           "end": "g152",
           "start": "g110"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Rabbi Yehuda includes other intoxicants in the prohibition, but reserves the death penalty for wine; other intoxicants violate a prohibition.",
+          "en": "Rabbi Yehuda uses the additional word to include other intoxicants in the prohibition but distinguishes the wine-specific sanction.",
           "end": "g177",
           "start": "g153"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Rabbi Eliezer derives that interrupting or adding water exempts one from liability",
+          "en": "Rabbi Elazar’s reading makes the manner of drinking relevant, distinguishing interruption or dilution in the specified historical legal case.",
           "end": "g199",
           "start": "g178"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks on what grounds the first tanna and Rabbi Eliezer disagree",
           "end": "g201",
           "start": "g200"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The first tanna derives the meaning of 'intoxicating drink' by analogy to the nazirite; Rabbi Yehuda does not adopt that analogy, and Rabbi Eliezer reads the word as requiring drinking in an intoxicating manner.",
           "end": "g228",
           "start": "g202"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks in accordance with whose opinion a baraita on honey, milk and figs is taught",
           "end": "g242",
           "start": "g229"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "It accords with Rabbi Yehuda, who includes any intoxicating item",
           "end": "g244",
           "start": "g243"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rav Yehuda bar Ahotai rules in favor of Rabbi Eliezer's wine ruling, and Rav calls Rabbi Elazar the best of the Sages.",
+          "en": "Rav Yehuda bar Ahotai reports a ruling following Rabbi Elazar’s position, and Rav praises Rabbi Elazar’s standing among the Sages.",
           "end": "g259",
           "start": "g245"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Story of Rav Aha of Huzal who vowed against his wife and sought a ruling from Rav Ashi",
           "end": "g270",
           "start": "g260"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rav Ashi declines to rule because he had drunk wine, asks him to return tomorrow",
           "end": "g285",
           "start": "g271"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Rav Aha objects: Rav ruled like Rabbi Elazar, and Rav Ashi puts water in his wine",
           "end": "g298",
           "start": "g286"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rav Ashi: that ruling applies to exactly a quarter-log, whereas he drank more",
           "end": "g309",
           "start": "g299"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "The baraita reads Leviticus 10:10–11 as barring rulings after drinking and also teaching material with practical implications; it permits teaching Mishnah, while Rabbi Yosei son of Rabbi Yehuda permits teaching Talmud as well so long as one does not issue rulings.",
           "end": "g362",
           "start": "g310"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks which opinion the baraita on creeping animals and frogs follows",
           "end": "g377",
           "start": "g363"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rabbis, and it differs here because the subject is taught in children's schools",
           "end": "g394",
           "start": "g378"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav says halakha follows Rabbi Yosei ben Rabbi Yehuda, permitting teaching but not rulings",
           "end": "g401",
           "start": "g395"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Objects: Rav himself would not place a disseminator, so he must not have been permitted to rule",
           "end": "g411",
           "start": "g402"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Rav is different, because he issues rulings during his lectures",
           "end": "g415",
           "start": "g412"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Objects: he could place a disseminator and lecture without issuing rulings",
           "end": "g419",
           "start": "g416"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Wherever Rav sits to teach, he cannot avoid issuing rulings",
           "end": "g427",
           "start": "g420"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Eating notar that is forbidden fat on Yom Kippur while ritually impure can entail four sin offerings: for fat, notar, sacred food eaten while impure, and eating on Yom Kippur, plus a guilt offering for misuse of consecrated property.",
           "end": "g446",
           "start": "g428"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Rabbi Meir: on Shabbat, carrying it out adds an extra sin offering for the labor violation",
           "end": "g459",
@@ -1238,7 +1426,7 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "754b1c4d",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
