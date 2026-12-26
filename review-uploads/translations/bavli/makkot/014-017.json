@@ -1,0 +1,344 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "14a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3627d02208c10cba3937018ec500ad96364a9ffa00fd59a6996cdd780ac2cb0a",
+      "proposedDraftSha256": "c361db9ed81112976075c29f8938dd4975d86e6bc938547e735b48a4a232b204",
+      "textHash": "50dbeb6d",
+      "reconstructedSourceSha256": "55c658fcc2b7bab897ce5ec0db8f8149063d62bbea9c113efb6a1a15302e780c",
+      "words": 258,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Checked Ravina’s nonfinal sanction distinction, separate offerings, five-person analogy and its refutation, two sister clauses and rule against inferential punishment.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "commentarial-expansion",
+          "status": "note-not-correction",
+          "heEvidence": "ברשיעא בר רשיעא",
+          "proposedNote": "The source uses an elliptical phrase for overlapping kinship categories; the detailed genealogy is explanatory, not wording in the pinned text.",
+          "heSha256": "2599976bbf0b3e7901d28acb347f87052b0a0585626dd741bae25524784d2d84",
+          "enSha256": "4871755b2d284d09e44b35287bf49005bc0e148f2c45019695409dc6395793a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "14b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ec172dc0076184e0a4a0c29cdd9a5017d2614a70a6a03686e4ccad670c750631",
+      "proposedDraftSha256": "6830a2e8f37a3e1a8d06285bf0e13e41e8f6c71818e095f03759614772e26ccd",
+      "textHash": "6d405875",
+      "reconstructedSourceSha256": "c2769226c73886746055f245198f2f8fe0f3092b60456249ed3dd479130c9b15",
+      "words": 448,
+      "rangeCount": 41,
+      "oldRangeCount": 41,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Checked separate offering prohibitions, impurity source and exit, temple and sacred-food warnings, distinct eating/contact rules, before/after blood application, and opening remedy rule.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "category": "eating-versus-touching",
+          "status": "draft-correction",
+          "heAnchor": "טמא שאכל בשר קדש לפני זריקת דמים",
+          "before": "whether one touches the consecrated item prior to sprinkling the blood, and it is no different if one touches the consecrated item after sprinkling the blood",
+          "after": "whether one eats the sacrificial meat before the application of the blood or after its application",
+          "heSha256": "6d46225216777ddab3b40c23a142a885f5c3c86692bca9934801a06f8edec667",
+          "enSha256": "0d7d90d48990643f7de29bd169ed15033a69985eee2b38bb9e6aede836d1a30e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "ritual-impurity-terminology",
+          "status": "note-not-correction",
+          "heEvidence": "צרוע או זב",
+          "proposedNote": "The terms denote ritual impurity categories, not a diagnosis of modern Hansen’s disease.",
+          "heSha256": "6c226ed5e2549fa01f1e3f57f2e20d97c39340a6509d2543d99b875c57c742db",
+          "enSha256": "2f53d3c2c4f4316235cce6df1174834e93e962dfd14de7a4942f1e56ca284e4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "595ef98b4b6a176af1b7e1598bb5b1dd44254bbbd12a479a38dd4e445d0e4b42",
+      "proposedDraftSha256": "9b5454bf3a2d3cc79f1aa986c1a97d1c888f8edc503d3620808170ac730f5267",
+      "textHash": "52a1718c",
+      "reconstructedSourceSha256": "b98c9290fb199b705aa21ba3e843817135289b4f4e1f74b77bcd3138bb9e5b29",
+      "words": 327,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Checked transmission denial, competing analogies and refutations, distinction of rape and defamation, continuing remedy and muzzling objection, two theories of remedial commands.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "historical-consent-context",
+          "status": "note-not-correction",
+          "heEvidence": "אונס שגירש",
+          "proposedNote": "The ancient case addresses liability after divorce under a statute, not modern marriage or criminal law. Do not imply a survivor is obligated to marry or remarry an offender.",
+          "heSha256": "3f41dc65017a6ec31706e93ab11d3a9dd9a812d511f5c8541b785eb96b3a783e",
+          "enSha256": "d8b9fa62f5eaf4e3741ebf82d0b28b959351cf2ae45c6090ef7c0e28130b82a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical-consent-context",
+          "status": "note-not-correction",
+          "heEvidence": "כל ימיו בעמוד והחזר",
+          "proposedNote": "The statement is Rava’s ancient interpretation of the obligation assigned to the offender; no obligation on the survivor follows.",
+          "heSha256": "4b45ab217b2b071eb47044dc4b3ccbe3ecde8c0f0d8ae4b46ef3d0b55a824433",
+          "enSha256": "fa744ea23488620aea622f0d9702468a809a890511c50aaaeabef5b33e2cd920",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "rhetorical-question",
+          "status": "note-not-correction",
+          "heEvidence": "מגרע גרע",
+          "proposedNote": "Aligned English correctly expresses the rhetorical question; prior ordering should not turn it into a concessive answer.",
+          "heSha256": "4defea556e2527f17e9ef51add4b09fa0fa2ae73f1c293c33b5b75faf52b729b",
+          "enSha256": "f0c8788cfb213d2eed9929478fa4501c27c1b3b2c539ebe0eaef8292871309bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "29cc3993113a3389a0b257d2dc677646ddd1ec792a01568c5a51fc8c78980dd5",
+      "proposedDraftSha256": "42b1bde572f9e379447e1434af921393cc3c9a361fb2601bfa8f341d06adb6db",
+      "textHash": "4757146b",
+      "reconstructedSourceSha256": "a18d8f9efdf2e4b614bceb469e21ea6608d9f136a08b60a29bd50a40fef29f6b",
+      "words": 108,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Compared mutually exclusive formulations, assigned Rabbi Yoḥanan and Reish Lakish their own positions, and verified the oath-to-eat example.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "temporal-ambiguity",
+          "status": "draft-correction",
+          "heAnchor": "התראת ספק",
+          "before": "it will not be clarified whether or not his action will render him liable to receive lashes",
+          "after": "it is not yet clear at the time of warning whether his action will ultimately entail lashes",
+          "heSha256": "25d0fe9a1bd2184fe56992fd171138882dc9081a5778b5c25b9ffab14d7670f5",
+          "enSha256": "409c2aa3a6cba9a849cc0fb1b08a61393fd946b1ae81285e5c133869457338fb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "provisional-illustration",
+          "status": "note-not-correction",
+          "heEvidence": "התראת ספק לא שמה התראה",
+          "proposedNote": "The vow example is an explanatory hypothesis, later qualified on 16a–b; it is neither the ultimate resolution nor advice.",
+          "heSha256": "a72565a56e1de703aae3c155c5daf1b367b03b4eb9ab88949c36b09085906768",
+          "enSha256": "315e2d9d16924520f9cfa95c1157614edd3683df8ee14437f513d83d55ba2407",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f4e9f0e8f1c71736b2f90d24476b402287c703d2066ffce55d8015960ec6266f",
+      "proposedDraftSha256": "3b30012c94ab0d35e9689c903538b6b45debc0aa20c2fee5e0107a6fea70a18d",
+      "textHash": "01a42239",
+      "reconstructedSourceSha256": "a50400a60903ae197e30fccd9b808fcb6031cd9810d181e4504003057878a359",
+      "words": 453,
+      "rangeCount": 37,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed oath omission, rival readings of Rabbi Yehuda, uncertain paternity, physical-act exceptions, mother bird, rejected and provisional remedy examples, monetary claims.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "reversed-action-criterion",
+          "status": "draft-correction",
+          "heAnchor": "לאו שאין בו מעשה",
+          "before": "that one is flogged for violating a prohibition that involves an action, and that baraita reflects the opinion of his teacher, Rabbi Yosei HaGelili, who holds that one is not flogged for violating a prohibition that involves an action",
+          "after": "that a prohibition not involving an action can entail lashes, whereas the other baraita reflects his teacher Rabbi Yose HaGelili’s view that a prohibition without an action generally does not entail lashes",
+          "heSha256": "9894dd3fd06d30b2eafe0dc090ff217e7206da752c53a1126365c840f62487be",
+          "enSha256": "10c0442113716921eca290f56a29e8c9b8a5d3a6a6488cc4cec35f7d7ecff6d9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "question-not-result",
+          "status": "note-not-correction",
+          "heEvidence": "משכונו של גר ומת הגר",
+          "proposedNote": "The objection proposes a case without an actual recipient of payment, but the next side answers that the monetary liability category remains.",
+          "heSha256": "b7fe25f78cad2c96915c5fb168545c152cf156fb80bc0eacd9fd56fa177fccf7",
+          "enSha256": "d1fa903f645b0e1e346d73c2e698ff3d5704391d96bda193246c6b2c92f861b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "eaed5581159304129a509fc3b35a2b4a46946ee053d87d84865c0e45d387ea9f",
+      "proposedDraftSha256": "130b0986edaa15312032a241475ae9ed1804a41a982e7c65e292715e30c9a2ca",
+      "textHash": "a54f9322",
+      "reconstructedSourceSha256": "ecad1a1db35e959527bacfa6ac570f14b86ec6b3fe3f1ca6a15467ae62043e20",
+      "words": 339,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed deceased claimant, field-corner remedy, correction of Rabbi Yoḥanan’s examples, exceptional annulment of a vow, creature liability categories, aggregate measure and poor tithe dispute.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "creature-identification-and-verse",
+          "status": "note-not-correction",
+          "heEvidence": "ביניתא דבי כרבא",
+          "proposedNote": "The creature’s identity is interpretive; the supplied biblical reference is Leviticus 11:41 in English but 11:29 in the pinned marginal reference. The source phrase is preserved; verify reference independently.",
+          "heSha256": "4262389649c6099012043e06fcdf51acf6354e31cab95499ce71045d0579f245",
+          "enSha256": "c6db1f5808aeeef61d8ee68df65dbd7c172fc2d79b316cb4e1b2b310c631d121",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "stale-annotation",
+          "status": "note-not-correction",
+          "heEvidence": "רבי אליעזר",
+          "proposedNote": "The present English correctly names Rabbi Eliezer, not Rabbi Meir as the old Shakla claimed.",
+          "heSha256": "2b906b2162e37d1b2993afc26185363ddda813edd17712339def25b8bd27fbd3",
+          "enSha256": "984e35fd52e127f37efb4c68bc99a94c7a190b9884489e32bab4761851c13f8b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "proposed-view-not-conclusion",
+          "status": "note-not-correction",
+          "heEvidence": "כתנאי",
+          "proposedNote": "Failure to separate rendering produce untithed is the proposed distinction. On 17a Abaye rejects this and says all agree definite omission renders it untithed.",
+          "heSha256": "2b906b2162e37d1b2993afc26185363ddda813edd17712339def25b8bd27fbd3",
+          "enSha256": "984e35fd52e127f37efb4c68bc99a94c7a190b9884489e32bab4761851c13f8b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6dc03a0580853113041846cc7864564e64df4a248142ee97d8052e86c5a11e26",
+      "proposedDraftSha256": "23894543d19785aa1fca96401267cda4ed6c7b70edeb853430af77e484bccb4d",
+      "textHash": "406532c5",
+      "reconstructedSourceSha256": "9659cf40c507e89ce4bea169b8d2d2f00393dd100e7d8586f88d2168dcf99787",
+      "words": 474,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed demai dispute and rejection, intact grain vs flour and different measures, first fruits declaration and placement, remedy example, five successive scriptural categories.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "category": "implicit-subject",
+          "status": "note-not-correction",
+          "heEvidence": "לאוכל מן הבכור",
+          "proposedNote": "The English identifies a non-priest as the subject, supplied by the legal context rather than explicitly expressed in this concluding source phrase.",
+          "heSha256": "02e21010916789efe32c0f814db12e8293c81ac92c2b7e2b24a88577612b57b5",
+          "enSha256": "27c72ecc00b78d4a2504dd587317edd698c711bd7da8c194ac8deb237b1cdf33",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "scope-of-vows",
+          "status": "note-not-correction",
+          "heEvidence": "נדריך זו עולה",
+          "proposedNote": "This phrase concerns the voluntary offering category designated by the verse; other burnt offerings can be obligatory.",
+          "heSha256": "2be47e0c7047323ead3c44c715abc705506b5843e1095e19a8c098a4d2f68376",
+          "enSha256": "164b5bc6e75760b9c4a33b9b2a2c465cdcbb8565901a22dbd17e26d9619db092",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5779563e1bae4758ba0c372e674c2466002b157a2b7ee21bef97d871c826fcff",
+      "proposedDraftSha256": "7612f7b0290195c3ce86b7dde9bf8cd956e322af3cfa825f674bbd41d8578964",
+      "textHash": "cb89b9ac",
+      "reconstructedSourceSha256": "b3671439861717b87aed48b50d39c61dfd21a2d094edf01efdb8e68e4311376b",
+      "words": 164,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Checked all five counter-comparisons, praise for reordering the verse rather than infallible comparisons, distinction between prohibition, warning and judicial sanction, and the unfinished challenge.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "scope-of-two-consumptions",
+          "status": "draft-correction",
+          "heAnchor": "כולהו חמירי מעולה דאית בהו שתי אכילות",
+          "before": "all of those matters listed in the baraita",
+          "after": "the other sacrificial offerings under comparison",
+          "heSha256": "c85d95e5783959347ba2da5c02f46bfcfa25bbc32cfb50ba8c2541ecb4b424ed",
+          "enSha256": "afa762cec862f61ee3bd26899eae06c8770d052a89c18559422ce071341ba0b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "provisional-answer",
+          "status": "note-not-correction",
+          "heEvidence": "איסורא בעלמא",
+          "proposedNote": "The proposed inference is immediately challenged by Rava and the Mishnah; it is not a settled conclusion on this side.",
+          "heSha256": "45b9adcdb4b38b576051653200e07030225d781bbc6fa01533238a6676b043c2",
+          "enSha256": "6acb78bb03cbe7c9bb204ba06bacecdac1cd190b1c535bb7c85fd6be08ac5fdb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
