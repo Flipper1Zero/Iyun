@@ -1,0 +1,423 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "10a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "414d5f78ce9785f3d04741634061a793bb597a2e1854fa2a86b0ad64c7cb7774",
+      "proposedDraftSha256": "657294e58f3fb6d37bdce3c5f24f2fbb3d46f95ecfa2accf230e689fa3717f2a",
+      "textHash": "f22e14b6",
+      "reconstructedSourceSha256": "14151c7740706691af4c845f04b16abf69a2a08a8f09a55513eb234857b0b08d",
+      "words": 235,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: barley conclusion, personification, initial cow interpretation, three hypothetical distinctions, rejected sacrificial reading.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קמ\"ל דמייתי מן החיטים",
+          "proposedNote": "Rabbi Yohanan challenges Hizkiyya’s proposed reason for retracting; this is distinct from his own interpretation of the earlier Mishnah.",
+          "heSha256": "6937c51e262ee9341b11b6dce3d079d8775998ffaaf02dca554d0c8bd16c740a",
+          "enSha256": "6c179aef7414596dcc6bf6b4e67b36b3cd4bdc9088ccee9b54f2a65596f54011",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דמיחלפן בענבים",
+          "proposedNote": "The association between figs and grapes is a hypothetical reason one might have limited the dispute, not the settled ground.",
+          "heSha256": "4c5ef85cf50ffab051eed9121bd7e834709bb0fe78e921b5caffb501fee1f847",
+          "enSha256": "342e4aea97a1a70dabb5e55a0d6cac6ce945ffe28015d50432e29682ffc9794f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלא דלת בת קרבן היא",
+          "proposedNote": "The door case defeats Rava’s initial suggested reading; his new reading continues on 10b.",
+          "heSha256": "48ff34748ae786c82e4ba080db33ebc34d592d3257fd586a19a4e2feab86912c",
+          "enSha256": "e1b2d276a9b4229cbbdc194bcc8b7580516ae8e673749b222c230fb58c764381",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "10b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6b718a55f91e603e7aa9dbeb344e8dc4699e37fc35093f88499d12c468404396",
+      "proposedDraftSha256": "5d2100a5e0c726b569be4a5a3a828b9cbc5c2d3d526a7e7a2a906136fedb104f",
+      "textHash": "3b003105",
+      "reconstructedSourceSha256": "87e147b199e0bafa22f5e11eade7b766f7c388b3f2f4f13d5458e5e1e484569c",
+      "words": 139,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: wine proposal, flesh proposal, both interpretations of negative condition, independent objection and dialectical answer.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "argument-polarity",
+          "heAnchor": "והא לא אוקמה",
+          "before": "Since his condition was not fulfilled, the naziriteship does not take effect.",
+          "after": "Since he did not personally cause it to stand, the negative condition is satisfied on Beit Shammai’s interpretation and the naziriteship takes effect.",
+          "heSha256": "3d84ccaccc21b5a2635c57bc5b42e014a6c939a83072bc644cdfe4f546dddc66",
+          "enSha256": "a6bb4442ecc4e3c140d4913149672f0a0b9940a1324e6893a8c49e348b7ab4a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "פרה מי קא מתפיס בה מידי",
+          "proposedNote": "The objection distinguishes a vow about wine conditioned on the cow’s behavior from a vow that renders the cow itself forbidden.",
+          "heSha256": "380a2f16733f02e04cd0b87f5dc8324272dcabf3c5f462dcf80ef1484cb09043",
+          "enSha256": "1c5a12749b5b8b8452643f3c4d24892525e98ee080a31fb0fa3a759466e9a3cb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מבשרה לא הוי נזיר",
+          "proposedNote": "Beit Hillel independently reject the meat formula; the condition argument is made on Beit Shammai’s premises.",
+          "heSha256": "1762d4e7780f375dbad868758207c5ce12a264a86f3df888494dec5b65b7c5f6",
+          "enSha256": "d3e07342b26d151d5724dfdf8ad56832d0641dc971d65239547f7fbdf816f668",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "954acde23fa59692f473276cf3b6128c910a85d3adfd02272007f221ffdda2dc",
+      "proposedDraftSha256": "268fb2fe1e9f6bb3e6d5816530585a239ce360ff1a72728435056b34171edf5a",
+      "textHash": "fbeddb0e",
+      "reconstructedSourceSha256": "a1d1fc28faeee64d11315698d0c2213a9b462dddae475a27f0e21aeffa8ab21c",
+      "words": 267,
+      "rangeCount": 20,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: cup and intoxicated speaker, stipulations, ignorance and perceived exception, Ravina versus Rabbi Yehoshua ben Levi, emendation and alternative.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "argument-polarity",
+          "heAnchor": "על מנת כחוץ דמי",
+          "before": "his vow takes effect.",
+          "after": "his partial acceptance does not establish naziriteship according to Rabbi Shimon.",
+          "heSha256": "dbc12b5e3715922190462b94f7e32f686f788282a71f0bf969e5f5685de008c7",
+          "enSha256": "2bbe9ee7aa20eb4e619a25f59dc2d0cb60cfc5716b443bea1a6e1f6ba35028f2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מייתין לי אחרינא ומצערן לי",
+          "proposedNote": "The reconstructed case explains the speaker’s desire not to receive further wine; it does not assert that intoxication invalidates every vow.",
+          "heSha256": "61d234a67ca522c929b9ad579cec3c0103d553b9a041e639921e550827659a67",
+          "enSha256": "3d2b7764101b7174dffa5022cc173c619872787c0a2ba2c5ee4e4a3d30c46fb1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לעולם לא תיפוך",
+          "proposedNote": "Reversing the final authorities is one proposed answer; the alternate retains the transmitted text and distinguishes the cases.",
+          "heSha256": "4377b314f3247c7847ab8937d603b4e1df7438f50ce688f9616b7ca417ce4485",
+          "enSha256": "dd6bdec9d5fba1ef8125c8964125898d5104c9b8234962a66a0041d9b0ea1591",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6fd58cabcc7908c9f35a7b8cdf9dfd4430a5ae6c8c613a17c144566f7ff38c05",
+      "proposedDraftSha256": "b074869174af1f2b2811ef8147dfe5805939fc086e03e65d71213eda365161b9",
+      "textHash": "535ea94f",
+      "reconstructedSourceSha256": "59db30be376d99519baf79a568678f23dbb3da68265846e64bbc21a6b4c50d57",
+      "words": 308,
+      "rangeCount": 17,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: initial acceptance vs dissolution, unavoidable vows, procedural dispute, sponsorship, assent scope, redundancy analogy, new agency discussion.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כי מתשיל מחדא מינייהו אישתרי",
+          "proposedNote": "The Rabbis’ rule distinguishes partial dissolution from partial initial acceptance without treating the two as identical procedures.",
+          "heSha256": "9f25888fe32c56e3d84e74b5c6f24c08411791459c7bb471f30cebda262fdd35",
+          "enSha256": "f6657952b0751afc6fbffc2cde2ea34ad9bea48e814558501157e42eed5f22b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "התירו חכמים",
+          "proposedNote": "Whether the four vows require a formal request is disputed in the next passage; do not treat automatic dissolution as settled from the Mishnah alone.",
+          "heSha256": "81799a484ee4393c86ffbda813173542c181885eead2276098fac5753cf593b7",
+          "enSha256": "db14e32c0f61801e8b568db5cda2e7fad77b4d2c54e37f1b5ef3c2e19dcd6077",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואני על תחילת דיבורא משמע",
+          "proposedNote": "The suggested inference is tested by Rav Huna son of Rav Yehoshua before Rava’s defense.",
+          "heSha256": "2585827e577ac13cd7964b6a6495f93590a7a390c381ee881b3d57be2a8dabc7",
+          "enSha256": "dcc40a61292236585d753cc0b0fc9d964507ac80418061c9721dd4e135fc90c2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "277f8b1db65ea6bc977ff17034efc2beb3fbeb4d45648affb77056c594ce8d2b",
+      "proposedDraftSha256": "be849d018024280fecf309065e7206e1030cae74bda25fa4a457b6749e75b95b",
+      "textHash": "379114bb",
+      "reconstructedSourceSha256": "b0dd75d5ca94033c72ab99470c7f78c8ee033bd5b00660f92c7ab2c4dc84615a",
+      "words": 185,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: unspecified agency, lost nest, fixed/moving classification, later divorce and available acts, sponsorship objection.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אסור בכל הנשים שבעולם",
+          "proposedNote": "The broad doubt is a historical legal presumption about possible relatives of an unidentified betrothed woman; Rava explicitly supplies exceptions.",
+          "heSha256": "fef69f5a9533b0feb6d4a36d425dd61f15a7960066ae738cab8771c9a350d829",
+          "enSha256": "8cf4b3c7e51151434f861fe05e08099415988e2fc51ffe73d6dbe70e5f01b5ad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אשה דלא ניידא",
+          "proposedNote": "Fixed and moving are technical classifications in the source’s majority-rule discussion, not claims about women’s freedom of movement.",
+          "heSha256": "ad07007f4723c903c64b3fce7e88e03c4ba5617bb5c895889654d7f9588cfcb1",
+          "enSha256": "fe5d4a84d3b81db6f480f05b5ce3c12bb8719606e2236e8790fb56d601c4b6e8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "במילתא דקיימא קמיה",
+          "proposedNote": "Rava distinguishes an available act from one unavailable at the time of appointment, which does not preclude undertaking a personal obligation concerning future events.",
+          "heSha256": "d246912b99aa30d46971beec48aafc59797b87c024ad2493d1b593a5b14df2ae",
+          "enSha256": "30013f6faaa75f0d85dd1ae7ab9ba9bc87e995f4ed14e086636d8f41c08eb7c5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "33c7c673fdaa306c87cbd084811567372d0fa697e790b81d5c759ca8f476bbea",
+      "proposedDraftSha256": "3f0af9e20c68edcfd4c46df8f9721280df7e31cb0bbda930100a33c776910731",
+      "textHash": "c25840e6",
+      "reconstructedSourceSha256": "a57ce10938b662e8cb31350a1754ce89eed1e4dc68aa0d681cae35dbe92eec60",
+      "words": 288,
+      "rangeCount": 10,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: future sponsorship vs agency, steward and prospective vows, alternative attribution, half-offering language, son vs child.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא משוי איניש שליח אלא במילתא דמצי עביד השתא",
+          "proposedNote": "The resolution distinguishes personal undertakings about future events from agency for a presently unavailable act.",
+          "heSha256": "fd72040b8fc164a8728d3c3e81012734dc967998826139e11321a39aa88fc5b7",
+          "enSha256": "4bc9964f87166d293672861f030dc02164b98dece8c3493d879e235adf9adbc5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קס\"ד כי אמר רבי יאשיה",
+          "proposedNote": "The proposed attribution to the Rabbis is challenged by the alternative attribution to Rabbi Eliezer; it is not established.",
+          "heSha256": "73c2a3cbf6015cba41953a656ef402ebbf95e3d960f9aab8d468f8805122d3b5",
+          "enSha256": "ad3b94d7c3a7e1436d191c56b932f00124866fc105632780d496476cb2598630",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "נדר ופתח עמו הוא",
+          "before": "he has nullified his own vow.",
+          "after": "the closing language limits the obligation to half of the offering costs, on the Rabbis’ reading.",
+          "heSha256": "092aa14114c76fa224dc7b496b8745f3c4290e115626811672ddb780b46765f2",
+          "enSha256": "bdae1429f454066a0f1a8e2e7bb68bab7bc7d53a74b60f833d793238f315e80f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "טומטום ואנדרוגינוס",
+          "proposedNote": "Retain the historical technical categories with neutral descriptions; the child-based formula includes them and no statement about personal worth is implied.",
+          "heSha256": "b2df0b77d7a3adbe0893d5b1dd128e42d7f9687eef9fbae05e158afd7c195a03",
+          "enSha256": "17a570439940e64539f1668980a7bd44abda3e7f9d2203fe9cc532cea4c741ec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4dc000496cdefb61995e3849feffc7f6bc7d498372bbf311451a54543023cd00",
+      "proposedDraftSha256": "409def1c4bf8476a4a648c2b0b7f099aec5f1c457c73ea6953371c084a2650ae",
+      "textHash": "d69de2a5",
+      "reconstructedSourceSha256": "6813757688f1c092fb9ddf0902c059f8807d62f472e4a52954752353c39cd0f3",
+      "words": 197,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: miscarriage, conditional obligatory/voluntary terms, son and child semantics, offering status and unresolved question, assent to birth condition.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אם היה בן קיימא",
+          "proposedNote": "The historical legal doubt concerns viability and whether the condition was met, not clinical advice about miscarriage.",
+          "heSha256": "0ea212bfd9c8766717af60759932445da9efe341497654a8ea18d8b1fc83e901",
+          "enSha256": "d6e779c376cab16f78e731d6318b13a3641e1727d5b42154e0685af89955fd4a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ולד דמיחשב ביני אינשי",
+          "proposedNote": "The source raises and rejects a narrower social reading; it does not endorse any hierarchy of children’s value.",
+          "heSha256": "d7215f3940b24ba0ff8042e584664ecc95db68e95ceb41332c2057032f9d2f33",
+          "enSha256": "2a6f812a206d83c8ba715ee7394107040d5632f9cbc3c70493a87294c3d2dad0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The status of the previously designated offering remains unresolved; the practical legal distinction concerns permissible use of the animal.",
+          "heSha256": "e6c74defede4aec71b39194dd89c324c59780be51c9363f95f5943e6bb205e0d",
+          "enSha256": "cfd7bf742cacc269fb17e89068e6148ad775728025294bd93a0700401ef061ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "326e98549703d3ded42467d453723b623dca102974c63fb7298e721f5cfb729b",
+      "proposedDraftSha256": "d58c4552ef3809f562d9e4de48edbd3de788d76083146a374312bbef3951b9cd",
+      "textHash": "99d5486c",
+      "reconstructedSourceSha256": "7ead70a47e73febfb010e4af18d7a931a108e6098c700f1a695d86f522daf5f5",
+      "words": 116,
+      "rangeCount": 7,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 4,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "4 pairs checked: third-person assent, priority of conditional and present terms, hundred-day interruption, nested inquiry.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיבעי",
+          "proposedNote": "The final third-person variant is left unresolved, as are the preceding formulations.",
+          "heSha256": "9e2b74fed8e76a242b55dd980df02bd216de1e1e2b3de5944564a5d3c436fd82",
+          "enSha256": "5edcbd0549b3c9ac6c6bf439e8168fc8ec4d53b5cd7f940f2350492fc0720e0e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מניח את שלו",
+          "proposedNote": "Priority turns on the order of the two declarations; the conditional term is not necessarily always first.",
+          "heSha256": "51d1cf8da4e1c30e2abd6c153f16b1aa0164756ef10b8f99f7fc6360965a1c4c",
+          "enSha256": "a65dd7d49ddc84dbb45abf7934ed8527d2fdc89ab4c9a1124374e89dbb30c46e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "גידול שער לבסוף",
+          "proposedNote": "The hundred-day scenario makes the hair-growth period after a possible interruption sufficient; this is a question, not yet an answer.",
+          "heSha256": "3287b7048111e100c05db65fa0c10777e0ab99794973d3a77ca305070a5218b1",
+          "enSha256": "8bd9026ba686ba3764ff416ce0e914c0f034cb8951f21768d61e751b88885242",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
