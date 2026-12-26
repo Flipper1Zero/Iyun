@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "22a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "510f6d923a62ef84842e439cb4dbc2033365b893f89c7945c35c0b0d2cf63c43",
+      "proposedDraftSha256": "9cc13aaa9d25260a477836546dc84f1cbe25f3c4c28f6b55ce3b99799cfca4a8",
+      "textHash": "7e7275ca",
+      "reconstructedSourceSha256": "4fbf75f3f8c22214dce2f1acf6f70755c839653cdc98916f74caa28b5e792693",
+      "words": 362,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: challenged judge, court wording, self-disclosed status, verse use, rationale for retraction and Shmuel’s question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "במותב תלתא הוינא",
+          "proposedNote": "The two signatures do not imply only two judges were present; the written explanation documents the original panel.",
+          "heSha256": "4f5ed598834e26aacd8390818f5771a0187beb1c3d1518485bde5f45396f7fbd",
+          "enSha256": "c1deb15e4139e577a2f66fb5e46ade6ecd7eec9715201fedcd8aeccfcbca51ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נשביתי וטהורה אני",
+          "proposedNote": "The ancient captivity-status rule concerns proof requirements, not blame or consent of a survivor.",
+          "heSha256": "bbb095f80331722aadeae8862f23efd6fc0efef000c5f35e4c2c4fe36919aecd",
+          "enSha256": "a892d53449a41930de7818c0206745780f8d7c93563696eea3deef97f0d86b80",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אמתלא לדבריה",
+          "proposedNote": "The explanation is required to reconcile a changed statement, distinct from a single combined statement that supplies both facts.",
+          "heSha256": "1fe0620e3f32071a5f06357d86db11abc0344f16115c79ede4eca82ceb45ff6c",
+          "enSha256": "0e6f7e57b0a1dce456eea56176ac6b8e32068b4ee868aa909f4ce4a2b6524883",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "22b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "760b8453142bf1fede897b8681f3e991bdb0bce35d86c95b77245a5e4c9fb1a6",
+      "proposedDraftSha256": "be30fe46a5f92b024aac5995837620c837ca08e5dc9399573439dcd3d52343f2",
+      "textHash": "2c827909",
+      "reconstructedSourceSha256": "ed922c199413caa1ae17f3c8d60d1ba36a8ddc7f335060e7b018c0bbe45ce606",
+      "words": 328,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: rationale, conflicting witnesses, personal certainty, three interpretations of death/divorce contrast, prior status and betrothal baraita.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שנשאת לאחד מעדיה",
+          "proposedNote": "The response is limited to both spouses’ own asserted certainty, not a general removal of contradictory evidence.",
+          "heSha256": "a6a6c37bfd4102efab9890b265f6324a3b9e845c1c67b62afa4ec2a0688f8035",
+          "enSha256": "529816de84127872c665561cf0dfd72cb305a7dac6028d9e2d20cf57a54ee946",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לזות שפתים",
+          "proposedNote": "The verse is invoked as a safeguard against adverse talk in this particular initial-remarriage question, not a rule that every uncertain act is improper.",
+          "heSha256": "bae9f842aa345cf02f8a0f66c40502c266df5f0b2c240f45eaed3f4f32da55de",
+          "enSha256": "b417eaeb304962f2676dc6a9470211a132077125f8bc181bbf4fd41ba421634c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "חזקה אין אשה מעיזה",
+          "proposedNote": "The passage discusses a historical evidentiary presumption and the proposed effect of supporting witnesses, not a universal account of women’s conduct.",
+          "heSha256": "cb539e2e100653f6865c734ed61f0b82a40480eb9de0d6af319f4c2eaf85f21e",
+          "enSha256": "b7020d70d283ce992bf0d3f741cbc1b497cfe7ac5baadad643dd4761dc598126",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5bfabfb3cd0d32a58f211eac46559eb840453b4ebd4b55e03a2ee24b5a241d6d",
+      "proposedDraftSha256": "6f89bd0ab4ecd43625626dc540e91c4ed908e0acd1d1c09d0b4d04f43e5bf99f",
+      "textHash": "803fea04",
+      "reconstructedSourceSha256": "b1d3628c6b50a69a143fa7ec852831271cfd3dec92be9ae5f21f45f076f6c5b7",
+      "words": 439,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs reviewed: seeing versus not seeing, private ceremonies, two clause placements, initial permission, captive women and separate testimony to violation.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "logical-scope",
+          "heAnchor": "לעולם תרי ותרי",
+          "before": "she is betrothed and divorced, and two testifying that she is not betrothed and divorced",
+          "after": "a particular act occurred, and two witnesses who did not observe that act",
+          "heSha256": "f8d4e51411d2d8d88dc0f86dfe3843c8b69edc77cd585c3718a6abf3a4aaeccb",
+          "enSha256": "40055f4e617749fe8fffbbe6bd540e596add515971e98ed923edcf88a741a5f0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא תצא מהתירה הראשון",
+          "proposedNote": "Preservation of initial permission does not require actual remarriage in the captive-status case.",
+          "heSha256": "1e1e90c6baba66443ce8102ea3c92636fd8f0456bc1545ddd1d134bd636ca181",
+          "enSha256": "eaf9c8fbfa39f3b2994343d306636c2937a9766b0afdc88c5fa9e5fff667f39a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עדי טומאה",
+          "proposedNote": "The last distinction concerns testimony to assault rather than captivity alone. Neither captivity nor assault implies the survivor’s culpability.",
+          "heSha256": "96a649df99c584ee22f1bdb21c3e030c75496037ca81000da31ace2f8c9df4d7",
+          "enSha256": "cb8ea1b610dfeea986cf280012e5779a49fc3f97ea6b1615ad796d3ae413a2d1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d07e59f9f9232bf30266416903215a096cd05fbc991f74262136c32f5e02a37f",
+      "proposedDraftSha256": "562e6f4f85de74de0d1d126b6efb34933e95fbfeb28cca21f985dae46fe16e58",
+      "textHash": "60dfa1e9",
+      "reconstructedSourceSha256": "a71bac2de2bcb2af93fa702d3cc9aefe29345bc6afeeb94600a39d69cc7f2ca6",
+      "words": 382,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs reviewed: four testimony permutations, Abaye and Rav Pappa’s settings, independent evidence, reciprocal priestly testimony, necessity argument.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מעידות זו את זו",
+          "proposedNote": "The Mishnah distinguishes self-testimony from testimony about the other captive under independently established captivity.",
+          "heSha256": "8d084497db642cd18880637f5a116515c0a173a46eec002a309f672982f9bf6a",
+          "enSha256": "b49bcd050eba04311ab691886797145783b51c1187d25adcd01831a99448c290",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "wording",
+          "heAnchor": "היינו רישא",
+          "before": "taught in the in the first clause",
+          "after": "taught in the first clause",
+          "heSha256": "683453ed892b441b0cc141a79da1a2a31a923e8b9af0608283b5eebd183478d0",
+          "enSha256": "325315bc88bb0b25e6c9fdcb90460af55a4474f555da5796e54d0f15e7836719",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מכשרא נפשה",
+          "proposedNote": "The statements are analyzed under ancient marriage eligibility categories, not judgments of survivor worth or consent.",
+          "heSha256": "e805f4c0018a9a8d8bccfa3951086beaaf0ceccd405f7853d30906c6d0cffdde",
+          "enSha256": "cc7bb13c1daf876cf3a6e16676d381fd399a87066788bd9aadf0c6043924905c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9599c34cf7921c2f01d38e09f67603d8143669857343d65a8f4bd502dc6bb2aa",
+      "proposedDraftSha256": "166553d95ad972b4515d264a84a7fa1b6457932290ed06de5b532fd1993ab13c",
+      "textHash": "59c3553c",
+      "reconstructedSourceSha256": "e55edea692590698fcb6200a6f40a6804cc3d669161c46cee2c0316165ae1a1a",
+      "words": 206,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs reviewed: necessity of Mishnayot, reciprocity, priestly testimony levels, opposite trade case and two reconciliations.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ניחוש לגומלין",
+          "proposedNote": "The proposed concern is mutually advantageous testimony in this specific case; the Mishnah does not presume collusion merely from reciprocity.",
+          "heSha256": "f4792112605aaa5366b4420d473f60967a32e3609ef4b0f3c4c2a7de7507db5e",
+          "enSha256": "4f4885d7a488352f5cd6f522a97561a7975f057f988f904251e5f9d2a7d55cf5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עד שיהו שלשה",
+          "proposedNote": "The three-person arrangement supplies two witnesses for each of the two claimants, not three witnesses for each.",
+          "heSha256": "4478f97cfbd94ec2ec4b0f41fe03774c809fa2d51a2e107a979a72f757f61080",
+          "enSha256": "e3585b2ff616ca14b6864156fd479aba9ffe24f6b8d08f00c06fb30469771a6d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בדמאי הקילו",
+          "proposedNote": "Abaye’s resolution rests on an existing majority presumption about tithing, not a universal dismissal of collusion.",
+          "heSha256": "e60056b7679e8eb42013851ca55e24d24ac8e2baa823b66af523a2f73a8c4f89",
+          "enSha256": "8dccc0a2be9691e3622599bedd71a2c60628f1d0224cab2a588b48bbfaa10b90",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e4a6fc945e752a04722872bddedfbff1d459b3f8bb5746d8597c4abbd154f429",
+      "proposedDraftSha256": "68badc418b1a0f5f7524cf87c5026590ae3e16b00abb0fa096966a96d35e08b0",
+      "textHash": "cd096777",
+      "reconstructedSourceSha256": "51cd49277e764f4aef238a6acfeeac2f7d1a119bbe146344f472661c006fbe7c",
+      "words": 330,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs reviewed: commercial evidence, potter cases, alternative teruma explanation, document and public blessing dilemmas, unresolved reports and Ezra precedent.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חיפופי רשות הרבים",
+          "proposedNote": "The outer pots in the Mishnah are exposed to ordinary public contact, unlike the inner ones; sale-related inspection is a distinct case.",
+          "heSha256": "160f431f58a951da7420f0e3e47f9793105ef6fdaf7e064989d28b2395cfa90f",
+          "enSha256": "771ab7b53c7210b239ed9567eea907279f4bcb0b972e4cf87df215f154266dcd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "חד אמר מעלין",
+          "proposedNote": "The source does not assign the two document-elevation positions by name.",
+          "heSha256": "e8f12abbd1fe6a2214351831343f6b693590c6c4518d2cbdbe52a16e3babedc5",
+          "enSha256": "4602681db75ea30b34d364b77d1d0f5d858abcddbe6862d2d377bb9317847541",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דריע חזקייהו",
+          "proposedNote": "The returned priests’ weakened presumption distinguishes the Ezra precedent from ordinary evidence of priesthood; it does not settle the general question.",
+          "heSha256": "5fde1d5918b14071e3f7aaa3550b6ebcd2899af92363f369b238036e4988451b",
+          "enSha256": "d291a0cd2d9b6c8c8f59b1127ec3e5e0db72a875e4627dc30c7cdb07eb245e25",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f7cb58293192bc71a57a31a2bd7ad35e7ae6441c859b48823d38927fc52ec778",
+      "proposedDraftSha256": "46fcc15b7f5cba6a9a9468cb8eb994c14ee73d807cf4483b2fe1085ad21c4e4b",
+      "textHash": "2a1c32f8",
+      "reconstructedSourceSha256": "6e35011f86c9a45e29337db68f41a03586a65ba3a47f7d6c28b179c7a7bafd17",
+      "words": 319,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs reviewed: two readings of Ezra, sacred-food terms, two baraitot on priestly presumptions, differing halla and teruma status and whole-people arrival.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ואי בעית אימא",
+          "proposedNote": "The alternate account says only rabbinic teruma continued; do not combine it with the first account allowing Torah-level teruma.",
+          "heSha256": "ae0d34ab2702ffa215dc0a0bf356e3a6d878bfff7982efd63222cb7aeaced830",
+          "enSha256": "68da5edea1db33dfdbeb43431ef9dd068366e09e87321ff0ed893186fc562134",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מחלה דרבנן לתרומה דאורייתא",
+          "proposedNote": "This particular reading elevates from rabbinic halla to Torah teruma, not necessarily to full lineage.",
+          "heSha256": "bb75c876c8fb461c024d4e77c399d5fcca01e561fc595c6a919aa6b7b33fc1da",
+          "enSha256": "77d1d8a3dbf79c5a20bd336368c17d58a8ce31d5433f6e9c921fde8d6ce1eb3d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מתרומה דרבנן לחלה דאורייתא",
+          "proposedNote": "The converse reading assumes a different hierarchy of obligations and therefore also does not establish full lineage.",
+          "heSha256": "bed002f5c054db4395b06cf39d91fd9d0cfcc902935e0ce631ee38b36c14e812",
+          "enSha256": "4b506b135f1bca7f4503ac283868116dc933980951805907adbc1d7a0ac3b45d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e533dc03242d98d0f7791d52644dd02e72805497e56e2fe492ee4020f7ea1a77",
+      "proposedDraftSha256": "5380a8e5f4c7a40ca86a14d04b20ceade574572206880045b3d1c77438a347c5",
+      "textHash": "e7a79e72",
+      "reconstructedSourceSha256": "35928f6034426a02695c8c1bd3abaa361a6e07f7c4117ab76dbb1339335caa1b",
+      "words": 293,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs reviewed: Ezra arrival, testimony-based presumption, aliyah order, threshing-floor challenge, proper attribution, father and brother testimony.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "לאו כולהו סלוק",
+          "before": "Since the majority of the people did not come to the land",
+          "after": "Since the entire people had not returned to the land",
+          "heSha256": "61a6ea6b0ca8a7e4a679074a06ee64c526f86b4d8fbdb2a3568d87371a913c27",
+          "enSha256": "ce27ac6e807d27529b3a6a408a4fd2ad5b4fd5b7f1e36563d53a05da08cc7686",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "עדות הבאה מכח חזקה",
+          "proposedNote": "Testimony about observed customary status is distinguished from testimony independently establishing lineage.",
+          "heSha256": "79666d538b3fcf3ac0c36cb1ff3e53d4cebae98958dc7fab7019cfca46df2a68",
+          "enSha256": "03538718947ca5caf6b611a7d66f9149cea6df85c3e015404a74aadc25c34d4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שבידו להאכילו בתרומה",
+          "proposedNote": "Rabbi’s distinction rests on authority over the particular food eligibility, not a general acceptance of relative testimony for all purposes.",
+          "heSha256": "784edb59bff21567bd281c29339ef5d78f661f8470450b1cef1272f50d0a144b",
+          "enSha256": "b5016cc8261cfabef3a3abcbcdd854e6c6c3ddb50dd53b97a13c22750b66c6d1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
