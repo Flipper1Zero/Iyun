@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "78a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "47f84fa7c20b401f9b3c6427c60adb8d6efbf4ac70cde182d5ac69c70cf8ce80",
+      "proposedDraftSha256": "c850634bef62dc9622d37f4748d58102a841c3e903e4f0d24f7f3d1d7b329b58",
+      "textHash": "82b6516a",
+      "reconstructedSourceSha256": "65c2c4d6dcfac3b5026ac7fb79938915c701fae8779b48b9baafd7284394f2e4",
+      "words": 559,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 29,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "29 pairs checked: domain designation, beds, baskets, document identification, asleep recipient, historical mobile domain analogy and proximity.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "agency",
+          "heAnchor": "ניעורה",
+          "before": "and he then woke her",
+          "after": "and she then awoke",
+          "heSha256": "97599e6b4cc8a051fd6e44587112d803362edb704b402e525768e178498e886d",
+          "enSha256": "758540cdff1827827a6c8d2a911ce5d7f91edd5cbb0041255e8eeddc58ad107c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "draft-correction",
+          "category": "agency",
+          "heAnchor": "ניעורה",
+          "before": "and he then woke her",
+          "after": "and she then awoke",
+          "heSha256": "b496137dd58be4f41f46494d4dea7c2000b1de681b6af11bd6cc815865cb972f",
+          "enSha256": "747183c25b94592451c65e11a26bbe120eed4c2171b4f8260506299fc21afadb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "והלכתא בכפות",
+          "proposedNote": "The historical enslaved-person analogy reflects ancient property law, not permission to restrain people or disregard their dignity.",
+          "heSha256": "34aef0d750946d5a38579df65e1983193480c1d04bcbbd393a0cf7349609c7b6",
+          "enSha256": "2583ef1bbd289d6e82670fa95d8c7c039ccc000fae1e8ddca0e018d950955f5f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "78b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8a692dd25a3f11bda407075b119af7c0154ed0019e736d747e18764adaf282cb",
+      "proposedDraftSha256": "49b6de3e7a6aa974b84173c2e1ab16f92a44c0d779fb89127cd7f576a9fe8521",
+      "textHash": "2edbe3fd",
+      "reconstructedSourceSha256": "4d511d4bbc979293d2231802f43b5527e4f060d0b2f6081070b52dc6004e8309",
+      "words": 346,
+      "rangeCount": 25,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: competing witnesses, guarding test, restrictive practical ruling, betrothal, debt stipulation, severance and airspace.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אפילו מאה אמה",
+          "proposedNote": "The next segment establishes that closeness in Rabbi Yohanan’s view means ability to guard the document, rather than physical distance alone.",
+          "heSha256": "8dd1aaef54c3006ba3267cb73420cb992bc3c56adbc000da06c39200b9f1ef6c",
+          "enSha256": "d592f00e2b819c871a50536a762edd01f1555e31fec6a487a95ce09fadf4d157",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "זכה הלוה",
+          "proposedNote": "This quotation reads debtor benefits, unlike the Mishnah’s creditor acquires on 78a; preserve each source wording because the practical release is consistent.",
+          "heSha256": "818765967c2d1828fd9daa12f116da5e0c6e3d0d45198d0a066ef8c1621aa8ad",
+          "enSha256": "d5e3c46a02b4738d75453ed6a268fff0a7fc3c6603f6ab4fba8b92dc52f9021b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מעיקרא לאיבוד קאי",
+          "proposedNote": "The riverbank example defeats the inference about airspace generally; the abstract question remains unanswered here.",
+          "heSha256": "3a11753af41244d0aa6c0cae07a7615cf7284dcc3d25c859cb88fbc6a02bae99",
+          "enSha256": "298aea8250adde7780f197af265b02acf763c4f37bf1196474e4df3027fa6a25",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "79a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cd49e4ebaaa92832c144d957133060da0c1349d24c9f76434fbab75b21a307dd",
+      "proposedDraftSha256": "dce97b27b3424dfaf68312eecea180af3af75aa81d64e741f5ae423f28af8461",
+      "textHash": "8980fbf6",
+      "reconstructedSourceSha256": "3a90d0369739f7fa045e7f3c0d5f5448db2c271b9c94348ff950150a032d24d8",
+      "words": 423,
+      "rangeCount": 30,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: protected roof, partitions, descent and fire, divided domains, ownership alternatives and Shabbat comparison.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "פחות משלשה סמוך לגג",
+          "proposedNote": "The argument concerns the document within less than three handbreadths of the roof; the general principle is supplied as explanatory context.",
+          "heSha256": "31e0bf96749456d512cb295806bd7944e3d71bce1d17fd9b8bbeb09005fd9e0f",
+          "enSha256": "d52f1e1c4ea16f7e1f6b513703752cf3f8c19c4dc65c9dc097fd754039ff559c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מעיקרא לשריפה קאזיל",
+          "proposedNote": "The distinction is whether destruction was inherent in the throw from the outset, rather than whether any fire existed elsewhere.",
+          "heSha256": "b785683a3878bfab950f54fb49d93eafd7bfafd7b281245df466c90b5013ab41",
+          "enSha256": "1bacdb79ebc05bc4c7cccf9e49319358a1a52a623cde776a3e5281660e511fe5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דלמא הא כדאיתא והא כדאיתא",
+          "proposedNote": "Rami bar Hama rejects the inference that both Mishnah clauses must describe one ownership setup; the proof remains inconclusive.",
+          "heSha256": "7284845be54dd59d7975fc907ed6de946e7bd606a00ff75daa43280e1dd9ca53",
+          "enSha256": "1efc6730e3b9930a52fba403b91f2e572256bb103a9a694cf1061f0dcaacbd54",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "79b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ca18f40b0f4b14b96f87038ca33412a7a189e8d8a56d2b0c0c4954a6bc23faa1",
+      "proposedDraftSha256": "7ba1bf9994d58c68d8a6e3d8c5b67172148a78cb24931cf351cb5e287d8d6c06",
+      "textHash": "5db9b021",
+      "reconstructedSourceSha256": "364dc4d6e648b58b877b6f7169a0535af8b50cce004d2a526df1aafcf730073d",
+      "words": 253,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: adjacent roofs, inner courtyard and basket, outdated document, dating and location, historical remarriage consequences.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "גזרה שמא יאמרו גיטה קודם לבנה",
+          "proposedNote": "Beit Hillel prohibits use of an outdated get; Shmuel’s two reports distinguish that prohibition from invalidity after the fact.",
+          "heSha256": "c0f03ad99ee376ce4444bc2ab7e92f796d7c18e3205c5f6fdf1ca364c9488c7b",
+          "enSha256": "3736682d35400f478fdfaeca8e98147464b0e66c6bdd271aaa1c096af7ee4d7f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "וזרקו לה",
+          "before": "a bill if divorce",
+          "after": "a bill of divorce",
+          "heSha256": "b4da3c10b281f07af2ae35a9296265ded93461ebb0fb94bd0836893dacea81a5",
+          "enSha256": "c5d165dfcb4c13b2016a1933787a44a8905cc04eb277d963add92f5b2d07e9ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "והולד ממזר מזה ומזה",
+          "proposedNote": "Mamzer is a specific historical legal lineage category, not a general moral judgment about a child; subsequent discussion distinguishes opinions and cases.",
+          "heSha256": "956f6a30cda212e887838d596cb0bef1b2f49af503bb9153d5e1482c25aa56a2",
+          "enSha256": "ce3224ac0a05a5f9a5bdbe79bf2e3d34f24cce0af3c41a88f0ca61aceb2eb84d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "80a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7c7c8b7112806101ff4a0deeeb2668351786a32d223d74517e3218940ba8a351",
+      "proposedDraftSha256": "f20447f33d015bd262a32814b8f6aae2c4d7f13a63dc33c4f5c9c1b9fb6ee691",
+      "textHash": "a058bc2d",
+      "reconstructedSourceSha256": "34cb4a90ed4e55737c33ab148fac35f764c97152c88579a3ff05d5db779324c3",
+      "words": 291,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: lineage, rival wives, reversed paperwork, Rabbi Elazar’s distinction, Rome, royal dating and actual location.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין להם לא כתב ולא לשון",
+          "proposedNote": "The statement reports an ancient polemical description; it should not be treated as a factual claim that Romans lacked language or writing.",
+          "heSha256": "a1f1428a9723a99d6f5fa7a1ed7a5d5c797ff32b29b9f6cd312bcff95d0841cd",
+          "enSha256": "fdc01e9290becbcd173b6153830b9b5b9c2db797bc06e0a242241eb6811f02bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ונמצאו אלו איילונית",
+          "proposedNote": "Ailonit is a rabbinic legal category in this levirate case, not a modern medical diagnosis or a general judgment of infertility.",
+          "heSha256": "8c4c57e9054477fcba797b0153885f0ca141eca4753722acf1a8ebbb06a9bc20",
+          "enSha256": "7eeeab875f952b2d1ab251794fc1a56adae8f9f35b2169e5ad1394ec4c490911",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ר״מ לטעמיה",
+          "proposedNote": "The strict formula and lineage rule is attributed to Rabbi Meir; the Rabbis’ disagreement is given on the next side.",
+          "heSha256": "41b9c4ed7d8164df3a037c3dd959ed44cf377e76158d797c4b45dbd881192113",
+          "enSha256": "4333bed6162504a47043beaa595c69897067e78a9bca265055620bdcac0b987a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "80b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7bfb32da8e3505b5e17ca84fa0cf98fe5525637cd8214cb0e7751431147fde17",
+      "proposedDraftSha256": "30a8d9c6a3c1c7d2bfcc18f336a00c029c7bf3f8ddbc78cdca4fa91a54519791",
+      "textHash": "829cf2f4",
+      "reconstructedSourceSha256": "61a02801b1ddcc172983d3b89b6ff127b04c904be059e58864138edad0783207",
+      "words": 288,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: dating by officials, differing name and date defects, alternate levirate reports, immediate versus later production.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אפילו לא כתב אלא לשם סנטר שבעיר",
+          "proposedNote": "The Rabbis permit this dating formula; the coming discussion distinguishes a fundamentally incorrect name or city from an irregular dating era.",
+          "heSha256": "a0b3a82801c0c0324f21d45ded063c470b2178a28fbf0ae9c2894a93106fe618",
+          "enSha256": "855d4f04b3b4e568c650170a48f69a3fa392a48ee12cf82620b7120ae51d8c2e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הולד כשר",
+          "proposedNote": "The historical distinction concerns status under the legal system, not the child’s worth.",
+          "heSha256": "b872b0cac6d58f0250827605e1751e4a2a0ef0b34157d22c85dc0e1eaba1d177",
+          "enSha256": "7124f739225b2f046b8d02269d071d5a45195439ec516d539045306fee2ac07d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ר״א אומר אם לאלתר יצא",
+          "proposedNote": "The abbreviation here is ambiguous; the preceding full-name Mishnah reads Rabbi Elazar, while the comparative English expands it as Eliezer.",
+          "heSha256": "1b0499bb218fdb12dbd846fe06aa580d2e89f6e0d92c6cd5d1808c5f0b1e88ad",
+          "enSha256": "2c613578964f690647c0468300ad44b561320ff4d8e818ec14d6dc90493283da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "81a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "93c1a6efdbdfea1b82b1823dbaa6d50385592aae1689e73ce9a612c51f2ea89f",
+      "proposedDraftSha256": "d5e30ebfa228aa72838bc6e271f48f4577526420cb3035826ecbaad792dcf63e",
+      "textHash": "aef3c918",
+      "reconstructedSourceSha256": "087cac42a3fd221c14d26a65b9e2ed009ba8105fa87c1f05f43aa10b5202fae7",
+      "words": 302,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: prospective second spouse, conditional get, rumors, lineage concern, historical captive case, tithes and overnight seclusion.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תצא והדבר צריך בדיקה",
+          "proposedNote": "The initial wording does not identify which marriage; the later answer specifies a second priest husband, not compelled divorce from the first.",
+          "heSha256": "7c3eae3237be0c8b6982b43b23bd22a1a64405e62660a41d02610f0af7db016a",
+          "enSha256": "2da04fa536f95a05d651cca6a9866ec2a78b92c532c9ae079d953d47ddaf21e4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מפני שמיעך לה בין דדיה",
+          "proposedNote": "This ancient testimony discussion distinguishes evidence of particular legal status from other sexual assault; it does not excuse assault or assign responsibility to the victim.",
+          "heSha256": "2503650f96dd5b36dd8e1a0c78248993e6c721966056f1de8b3b8c9ed3e40d48",
+          "enSha256": "c71f32e7cb56d00e7309560622d8310c24826556ae66d08627867709c47c44b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ולנה עמו בפונדקי",
+          "proposedNote": "The following side distinguishes witnessed relations from seclusion; the possibility of renewed betrothal is the question, not a presumption of consent.",
+          "heSha256": "b102e0f9fdc00ff52163a5cfccda3b3792ec025d108c00e6c6ed78a409df51f7",
+          "enSha256": "ece1269b0808a0d52907ade7c9695f4cddd9745f173ffe549e6850a8b30d18e4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "81b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "068f50feb5719748375c8313e095f4057b0c536195a7eb293b8afb9def0f7f02",
+      "proposedDraftSha256": "23c3076b327889d5f6254b492bfadf7c4880b66697e1c8678fef5890752eec21",
+      "textHash": "ca34a011",
+      "reconstructedSourceSha256": "0adf3a6497eee9f0badaee1be9d5ac48b7325e7058913e6b6330e878810297ca",
+      "words": 470,
+      "rangeCount": 38,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 26,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "26 pairs checked: two witness theories, competing reports, tied document, supplemental signatures, qualification concerns, third witness and authentication.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אדם עושה בעילתו בעילת זנות",
+          "proposedNote": "The ancient legal dispute turns on the inference of intent to renew betrothal, not an automatic rule of consent.",
+          "heSha256": "e68379737acb87a669cfded9c924d84152c56dd2f19975a664c5b715c14a6136",
+          "enSha256": "518c40dfff3f658d7432df132c0b79e7dc76a9205433d1943b6962af3b703abc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין לבו גס בה",
+          "proposedNote": "The concession addresses the inference from witnessed seclusion following divorce at betrothal; it is not a general claim about relationships.",
+          "heSha256": "f74ef100865c1dab8a7b34620acefb5927108f68f1ee552154aa63101753f82a",
+          "enSha256": "2c16024dc1a4ce3e24a05b586b21ebefc9cc02a49830b99fb9cdd2abf804ca8b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 24,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "אבל תרי לא",
+          "before": "If there are more than two relatives signed on the bill of divorce",
+          "after": "If two or more relatives have signed the bill of divorce",
+          "heSha256": "a76d5523a02c2d88ed6c3113ef87399df96a2e58528fd1a23868102456157efd",
+          "enSha256": "ad753f941ccb8cee30646806394bd2b8dbc277ecfbbdef6156d8e15e1e390a12",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
