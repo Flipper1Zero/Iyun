@@ -1,0 +1,433 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "22a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9e8b48d09e77785efaec922719a32065e1b0d132d278cc87679fd7aecc00a453",
+      "proposedDraftSha256": "2892af3dcebfaab9273c194ed1c8445fcb5815e63ed937c8f72bbdbbbd2f2ca2",
+      "textHash": "1ca80704",
+      "reconstructedSourceSha256": "3f590a337cc7245171d9485cbcad8e90a46c9661f9bee1d3911a881056ec379b",
+      "words": 298,
+      "rangeCount": 36,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: pot transfer, plants and soil, terrace analogy, border tree, stages of hide and thresholds.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אילן מקצתו בארץ",
+          "proposedNote": "The issue is ancient agricultural obligation; the Gemara clarifies the roots themselves cross the historical boundary.",
+          "heSha256": "d5d0cd9bce21a5887c9c50ce6db0474e1638d21fb233015e3e85daf9acf493e1",
+          "enSha256": "8416b7909aec472901d56471498c48c53c04e1c9acf8a4a63716fca0cf027bec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אוירא מבלבל",
+          "proposedNote": "The explanation describes competing ancient legal conceptions of mixture within the tree, not a modern botanical claim.",
+          "heSha256": "d3727736a0ed26157fadf25ef3e6b8e7c1dff670397c13cef79c5e28f3c84f92",
+          "enSha256": "a681e6e7e6b2087cb655bf35a566e3bf5699362b05089cfa1b9c761874e57054",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "רבי חייא בר אסי",
+          "before": "Rabbi Ḥiyya bar Ami",
+          "after": "Rabbi Ḥiyya bar Asi",
+          "heSha256": "80e513e6eef91dbcb079b9e0c004d9bfa9f37c04510258364fef6835c700cfbb",
+          "enSha256": "b936b5ed7a2b3c88b4bb533946bfc9857fab45d959264196714062c7b0537560",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "22b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "feeb18d5d11d15a68d04d32691e9c4dc9b04e29645d73b805bffa4659d440247",
+      "proposedDraftSha256": "d84483f960c8ddb554144ee98ba6fdd2261930802921545cca4d10cb801fadb1",
+      "textHash": "7eaa481e",
+      "reconstructedSourceSha256": "64b42230b8f40055ba0c37d6d849204c9804efecc3c7649bafc925ecd7d25b5b",
+      "words": 108,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: delivery witness theory, timing and memory, document durability, Mishnah on writers, supervision question.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "certainty",
+          "heAnchor": "עדי מסירה כרתי",
+          "before": "there is no possibility that it would be forged",
+          "after": "the delivery witnesses can attest to the original contents",
+          "heSha256": "7f2ff065ccdff87c6aaf636edbbe032b70465025a9749ed49e7bd3f30736a6ad",
+          "enSha256": "43a79aeb87cd9f3be7ffe8439a4d81303dd200621da2cd906d0061a6d543d7c6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מכאן עד עשרה ימים",
+          "proposedNote": "The concern is witness memory over time, not a method of altering documents.",
+          "heSha256": "bff2e6b633879ab42f42803dcf2db6daa9f9eca52f08031a68f5141fa237ffda",
+          "enSha256": "8178104892fba02f631280e11f9d3d4232cfecdd0628bf9c0c757280e0ae4d47",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "חרש שוטה וקטן",
+          "proposedNote": "These are historical legal categories; do not read them as a modern judgment of disabled people’s competence.",
+          "heSha256": "4e80723715ed1e17f88eb296895c5b941b6ec730b58736394e5709977e76ef05",
+          "enSha256": "dafd6d6b97b0e979034f44c290074d6847e4cce916836f380045aa08c4d5a602",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "67affa2afda857d08719b4634dd733b1eed841dacfccf1d5cc9f5cf78ceba229",
+      "proposedDraftSha256": "7bc3f58c878a3351a2b065d4bb247f18e3ad00fc87c96f8ee7c687cc9561bf5b",
+      "textHash": "34c2cc80",
+      "reconstructedSourceSha256": "2b8b79b635bd059cc166619526bf1140dd6e1c3daec05deaa983f0d9f788f3a6",
+      "words": 417,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: adult supervision, Meir/Elazar and intention, competing reports, agency qualifications, voice recognition, continued sight unnecessary.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ההיא רבי אלעזר היא",
+          "proposedNote": "The baraita is assigned to Rabbi Elazar’s specific writing-intent view; the source does not support a general judgment of non-Jewish writers.",
+          "heSha256": "2169ae0edf0a65c0903dbb1cc4c69026a6dabab74170becc54e7d02969fa569d",
+          "enSha256": "b1b2997795fa47c8b914d84a954a34d48955aafa061d80cc121a612bbc544270",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אמוראי נינהו ואליבא דרבי יוחנן",
+          "proposedNote": "The conflicting reports about Rabbi Yohanan are preserved as differing amoraic traditions.",
+          "heSha256": "886c0604c01caf776c8bd1dbfed8bacd2f4d846705b3837abd46ad67ac933037",
+          "enSha256": "c9fc63394c3b55796690fec394cf695ed5776b3ed23e12f0623ca8f7024aff0b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "הכא בחוצה לארץ עסקינן",
+          "before": "a husband who sends a bill of divorce to his wife outside of Eretz Yisrael",
+          "after": "a case involving overseas delivery of a get",
+          "heSha256": "f50d4deed6f6356ccbb84b5cd313d4201a8c49a31b9ec03506d403208d7237fe",
+          "enSha256": "ab20d633bb038049f77887dcfa24d217cb8ad6fdf091fa1a6ce5e64f8487371f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בתחילתו וסופו בדעת",
+          "proposedNote": "The conclusion explicitly distinguishes legal mental capacity from ability to see; the earlier identification objection is rejected.",
+          "heSha256": "5f0d88c11677577140bbd60448ff0ce9ed6c5e8930b2e7e7551d8b17c1cac521",
+          "enSha256": "133c2f1cccf24d10dba03130b934a7077c80d3cdf717abe0b60750d1e582ab63",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a40ed966e021b8b3763ec0127c818a5237677e1438ef909e1d86db343d52b156",
+      "proposedDraftSha256": "dc775a100556b41aca98ed2169f531d33cc083a2a69703607c6f4716776fd54c",
+      "textHash": "f5b1083a",
+      "reconstructedSourceSha256": "57f953431122713e176d9106d01e10b4c3c2793315a9f930202c232ef6e9b8ab",
+      "words": 351,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: covenant and agency, teruma distinction, emancipation of fetus, listed relatives, Rav Yosef versus Abaye, own delivery.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "תרומה דנפשייהו",
+          "before": "they must designate a portion of it for the priest",
+          "after": "their own separation of teruma has recognized status in this teaching",
+          "heSha256": "fb9523a3b2b24b779c8cfb9cf1edd3d96581b439a37b6e40a6b6ab0efa53b1a2",
+          "enSha256": "f4c0e22522b432412b4dd690823bf36e5dcd0cd9d34bc099a51777a6ee2bb693",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עובר ירך אמו",
+          "proposedNote": "This is an ancient legal classification in a partial-emancipation argument, not modern medical or moral advice.",
+          "heSha256": "7931ae8e2beef84a51a9b5ad5fff2a209c9ce1f8da61c26a56bd2dc77cf09318",
+          "enSha256": "7bd36dc12174eb828f9b27ae58cbcbc816be439dc74cfbd793c8602b5ee67001",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "משגחינן ביה",
+          "proposedNote": "Abaye reverses the location distinction by reference to a possible later challenge, not general credibility of women.",
+          "heSha256": "eed94ffabc3c3777581e5f80c1d0ff46b604fbea1d5a484d6caa36b2fcf8c978",
+          "enSha256": "01612c67b2d49a5b4f5234d3a08ef70e3f8e1e763755bcb6b843ce67d466b94b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e3b39c2320f63d6abc5f36824ad0cb1d7f6ac66f53bc577b3fdfc4b76b372ce6",
+      "proposedDraftSha256": "6816345a128533dbd207845505f503e60e847b946b2be94751c16148c1eaf57e",
+      "textHash": "520057a8",
+      "reconstructedSourceSha256": "e68b966f8f4a7a018369860e4d27424e7a4d3ade3e1b63a57266679e1e68fc07",
+      "words": 319,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: competing location reading, delivery and receipt agency alternatives, chapter closure, particular-recipient Mishnah.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "סוף סוף כי מטיא התם",
+          "proposedNote": "Rav Huna’s court-condition proposal is challenged, not the resolved explanation.",
+          "heSha256": "99154cab04602b74e8487b96a9c5f4a791dec0b59e28ed44e84e2a186146f0b8",
+          "enSha256": "cfa3ae792e4d7677fa2809aec3d5680bb31b9060c1859c70bc8a46ba176d797c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חצרה הבאה לאחר מיכן",
+          "proposedNote": "This is the independent concern about acquisition of a courtyard after placement; sender consent cannot alone resolve it.",
+          "heSha256": "8f698a2d6f322a1404b15be6d5cbc8ec5b47d535bd88af2dab5cf3b69492d5f1",
+          "enSha256": "e6ed04046f6d49fea4b73f88c13d25021e158dd32c96be1ef0a5554a4dfd7e38",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "role",
+          "heAnchor": "ומשוי בי דינא שליח",
+          "before": "you should then appoint the court as an agent, and they will give the bill of divorce to you",
+          "after": "the court appoints an agent who delivers the get to you",
+          "heSha256": "3e50ef15f10cad30b87e2764b8d428bd687f52cf9472779af51f61549312cf2d",
+          "enSha256": "2f23158ec28a515bcc7987a3ae13bd8789874a86258b99b3880bf2a13c8f6a15",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Gittin 24a g262–g265",
+        "source": "הדרן עלך המביא גט:",
+        "translationDraft": "We shall return to you, chapter HaMevi Get (One Who Brings a Get).",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "17bfa238ba8c3e929938f79587dc51c180fab500235c390e966cd6aff96f6ed9"
+      }
+    },
+    "24b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0e5765cd4fef04c16fe03bb7c2b84a3b78d50e86e00baf0b8e05be2e687ea3c0",
+      "proposedDraftSha256": "30040e44f4dc86a94e869498bfe6deb374ab5db4b5d200468db4981ef798ca7e",
+      "textHash": "bc1b5e85",
+      "reconstructedSourceSha256": "9cee1db0f4d8569b783c380eaf89fa19fc4cb35e97f80400e6521c14ad664319",
+      "words": 307,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: progressively more specific intention cases, derivation, duplicate names/debt documents, Rav and Shmuel ancillary invalidity.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לאיזו שארצה",
+          "proposedNote": "The final case has future selection, not specific original intention; the phrasing is contrasted with definite writing for another wife.",
+          "heSha256": "9b25f7d8d954434ec6df19fbff0ffaf1e88813b963d54f6a3d0ac92b15a36c28",
+          "enSha256": "39451f6d6e351fff07846f1e60c2df733a221ec52201f9bf60f6a697a8900ab3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הא גדולה מצי מגרש ביה",
+          "proposedNote": "The inference is then tested in Rava’s same-name analogy; delivery witnesses offer another explanation.",
+          "heSha256": "582c5df5500f19fd2454a15b8f33dafbae9c90b9cae5d5c8ea2946592296f89c",
+          "enSha256": "e2afd883d55556c161caf59d68dfa6867a3b54f6b1526fe2c4eed030e91f6ef5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "פסול ופוסל",
+          "proposedNote": "An ineffective divorce document and a separate effect on subsequent priestly marriage are distinct historical classifications.",
+          "heSha256": "67a74dba0900c1382d43fea4227b2f07c321d833eff13d486bd921a825c15c5a",
+          "enSha256": "f9102bcf04b7f07f8ac3e73922ce6e8f580c22c2c14aa43ff998383313f6f4bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "04f2886965ded13b852c49c43e14ab2d1e40bde274db2433a03f84171ec2d18a",
+      "proposedDraftSha256": "1ffda20788756fd45729aeb570655264ae73faa8b71a95b8bbd8a2fa4cbec532",
+      "textHash": "78f2aa0f",
+      "reconstructedSourceSha256": "ab754d5f6d72797a8b0489bc7512b7d63d8327d4fb93fc1ed43d10c9d72b66b5",
+      "words": 310,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: halitza carryover, secondary status, inherited land, retroactive selection, Paschal registration, own versus others’ determination.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אף אחרון נמי אינו פוסל",
+          "proposedNote": "Rabbi Yohanan rejects even secondary disqualification in the final case, unlike Ze’eiri and Rav Asi.",
+          "heSha256": "b0fd7b8c876936430e3e2e2fe650ef3a8ba638754c1b15541e3ad238a21c58a6",
+          "enSha256": "e1f453d94f3b8b993c499549d05a023a36f7e0d3be1a655a33fb628c81ad702d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "לה לשמה",
+          "proposedNote": "The witness references a different verse number than the earlier wording; preserve the actual verbal derivation without silently harmonizing.",
+          "heSha256": "914155aa3e67d25357af6b204ca360f4c993e10b51e4d33e002e9edbd569db8e",
+          "enSha256": "951e039faf208d1797a5d7834c439e5530e2c25e41076070018586699981b6d9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כיון שנכנס ראשון",
+          "proposedNote": "The competition is not newly establishing ownership; the cited registration rule supports prior inclusion.",
+          "heSha256": "5ebc7118a393f61ca1888be2291b0aa82cfbabea0229e322e1a8bf8e006c7383",
+          "enSha256": "5d7afb6421856bb6c1aed76635c6d91fdcd4c359d92676eca996dd1408cfd32e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ae2f91ef7975ecd173a49310a4ea62982c5d37658816cbf68b91068f91b5c019",
+      "proposedDraftSha256": "58617f448bde3c96fa8742484bc8fcab18c3246d5ad2ed95bceaf1322843f29a",
+      "textHash": "7c996a72",
+      "reconstructedSourceSha256": "3f6363c02b1c55405b47fba4915af3c08b9e4bccc558c7f363a898cb234cd508",
+      "words": 92,
+      "rangeCount": 9,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: wine designation, conditional divorce, Rabbi Yehuda and Rabbi Shimon distinction, paternal-approval condition.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תולה בדעת אחרים",
+          "proposedNote": "The discussion includes an outcome not controlled by the giver, such as the illness condition, within this category.",
+          "heSha256": "2c4d964c0687d6a486fe3979124c615e3d73830e77c3b4a2cfb8f8987135959d",
+          "enSha256": "11a2f37ec603497bb8778229b5c191b7d4a9ba12eaeb655f170208f4f6a0ef44",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ולכי מיית הוי גיטא",
+          "proposedNote": "The claim concerns retrospective effect of an earlier conditional document, not delivery after death.",
+          "heSha256": "fde74fe428c55773a761f01893575f2f13babfd481898cedb0e78e42422ae081",
+          "enSha256": "d2710add7c187e0ade2bb18a512690dda16adbd58eef4161add95b5aef12c9dd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "על מנת שירצה אבא",
+          "proposedNote": "The dispute is about the effect of a stated condition within historical betrothal law, not permission to disregard sexual consent.",
+          "heSha256": "1fe2bfdba0f379445b2c46873191ea7d11128108dc175eee710de1a81640d8ff",
+          "enSha256": "20d3529848d4cc7b31f20a4d150cbdb692aa510565af267df2deed7e87d66eac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
