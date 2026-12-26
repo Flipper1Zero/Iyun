@@ -1,0 +1,421 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "66a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d8e950dd50c0dd67129a02443b45306a65222957c438170f8fcba543ab702699",
+      "proposedDraftSha256": "f4c0aa45703e36438490298b2ce639650082b083a45b7101781affcd153037c5",
+      "textHash": "d13c3238",
+      "reconstructedSourceSha256": "a05b5186023d8ae7e8d715eff2d3d3223179214e7a999daa0ba5c52325ce3735",
+      "words": 515,
+      "rangeCount": 32,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 26,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "26 pairs checked: historical source attribution, disputed wound status, successive cases and variants, customary versus legal rule, proposal narrative and transition.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "כיצד בודקת את עצמה",
+          "proposedNote": "This is an ancient examination description, not a safe or reliable diagnostic procedure. Recurrent unexpected bleeding warrants professional medical assessment.",
+          "heSha256": "4d641ad8044a58dcd12b74c6d20236db2ce59e246ec8411cbfab6f86a052830c",
+          "enSha256": "9f0f271d16ddfda725c6ec457f9f7360f5c4f3e0b4b952e9fa9baff4949fff41",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איסורא ואת אמרת מנהגא",
+          "proposedNote": "Rava distinguishes his legal prohibition from a customary stringency; the geographic or situational limits belong to that custom.",
+          "heSha256": "322dd0cb7b62e1a21c5e39b14e4b814860dd82e831a99e7ee74658f39ae8b40d",
+          "enSha256": "b36cd12eb728008f79c593740f2f14862997dd82ea4def19f480ea97ed448b51",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "status": "draft-correction",
+          "category": "calendar",
+          "heAnchor": "לארבעה יום",
+          "before": "in four days, i.e., on Wednesday",
+          "after": "on the fourth day of the week, Wednesday",
+          "heSha256": "ba0b5c0280da092ded698b11b738d45a743954049c4cbdb42704049f8b61ebba",
+          "enSha256": "3e731a15f3f592cdc4644d118c763f80f73580116c25f0375a0a90e5fe93ff68",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "66b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d592f964a7577b770cd5c52d3495f5e478fc4cef78a6661546e80482833334a1",
+      "proposedDraftSha256": "386ae294c60ce5654ceeccda187123fa589296323a9f5477d5309b9b88e7431a",
+      "textHash": "1aa04527",
+      "reconstructedSourceSha256": "6b0f98bcbe72b46bbdde9c2dc0a284e520802bd108112013c0c9e5031595de31",
+      "words": 202,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: preparation, analogy, interposition case, variant timing reports and competing rationales.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "analogy",
+          "heEvidence": "כל הראוי לבילה",
+          "proposedNote": "The analogical principle distinguishes actual performance from fitness for performance; it does not mean water must enter every hidden area.",
+          "heSha256": "19e940ad8bf722f9cf282c2e750b2ab882d353f4289f355871afea041eb3d364",
+          "enSha256": "cf32b512b7ad3f01026ca5ffc64d227a4c433105330399eeed344ce4f03b459c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "ונמצא עליה דבר חוצץ",
+          "before": "found on her hair an item",
+          "after": "found on herself an item",
+          "heSha256": "63e8bb521f5e9418ceebc46bc3329eeab15aef032eadcd012131a0deeabf2339",
+          "enSha256": "531cac4517012a0c42116ef3f31ddfb060bd5a35ee215c0d20e34687b4644ddd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "temporal-scope",
+          "heEvidence": "למיחף ביממא ולמטבל בליליא",
+          "proposedNote": "The practical distinctions concern temporal proximity versus same calendar day, not two identical requirements.",
+          "heSha256": "24e234921bfc5b39d9aa234e22e36bdde55ed75f62ef52fab9a7aed5fbc43e9d",
+          "enSha256": "1f0caa492ca86d4dab80e7c1e766bb9ca0be6398fc293ffd0c9eed111e167a66",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "67a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "337c5bd3f284116c6fb2f1bb2e11eab04b7474dce4144d8f87b7ec25e4b98b74",
+      "proposedDraftSha256": "0f1dd5d78b9e6e29456caf27a92dc2c2eddb4326a6acb97476f39d73fef3cf51",
+      "textHash": "e25adcc2",
+      "reconstructedSourceSha256": "86a6988a7dc53aff1de03f9440df6a78cead4a8a66db365e17933bb942476575",
+      "words": 134,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: port and food analogy, seasonal practice, historical residue categories, normal posture and hair-knot continuation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "source-scope",
+          "heEvidence": "עבד לבנתיה מקוואות",
+          "proposedNote": "The source reports preparation of ritual baths and mats by season; specific construction details are explanatory rather than explicit.",
+          "heSha256": "88e90768bed8f40d7055f643173cb80b77ce12e28043d482b8bc45755b770b3b",
+          "enSha256": "9b2795eeae74ab3facb5e45c168a5bdb015c63277087281893f53d9fe03e6357",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "רבדי דכוסילתא",
+          "proposedNote": "This historical ritual classification of bloodletting marks is not an endorsement of bloodletting.",
+          "heSha256": "79b11360c731fec3eacbdd42f2321c20bccc04ba9bda8a7f274546a45bd63fdf",
+          "enSha256": "7651907bca81b1d302c94c7fb5de3343dc1d945185d6b667acee87688fa5d25b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "נימא אחת קשורה",
+          "proposedNote": "Comparisons involving two and three hairs follow across the page break.",
+          "heSha256": "76400d7adb5c67050f61eb7db92e6270667c8d5fb7096e1dbd64df644b5da38e",
+          "enSha256": "74b3338d821eb1a10f4f220061818f146a576fd7033c8ff47096cbeb3460714d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "67b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d09bc36a8853853dd328fdf59d3d5955a9511efbaf010099bf16f24f8eaef3db",
+      "proposedDraftSha256": "0c1efe1298658c7967ac08df92471120771679b0aef29ad9dbf6eef428106791",
+      "textHash": "06afed40",
+      "reconstructedSourceSha256": "350b9d82f476922cc39b7f00638b9b5c9e48492f3895f8383c0617fe6e5ac6c8",
+      "words": 347,
+      "rangeCount": 22,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: knots, layered interposition rules, timing and exceptional dangers, sequential analogies, competing rulings and unfinished story.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "uncertainty",
+          "heEvidence": "שתים איני יודע",
+          "proposedNote": "Rabba bar Rav Huna leaves the two-hair case unknown, whereas Rabbi Yoḥanan recognizes the single-hair case only.",
+          "heSha256": "9328821ac9bd4da06b1fcc1b4707fe2c11c3f2379ce6dece8e275e1f6a65ebc6",
+          "enSha256": "97246009279fba6340f8fa8906c50476d1c318f2d04761efffbd7faaaa9c54ee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "ואף רב הדר ביה",
+          "before": "may never do so during the day",
+          "after": "normally performs the immersion at night in either timing category",
+          "heSha256": "b6b5647a9c0e9d80720c7a343818c693d39736a2e932870cacce2b3d5113e9f8",
+          "enSha256": "b3d080ca0714fcffc84bc0c4851754fe612bb337cb8818af633335930bcfad01",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "source-scope",
+          "heEvidence": "משום אבולאי",
+          "proposedNote": "The source specifies gatekeepers as the reason but does not itself give the particular threat; the other local exceptions establish the context.",
+          "heSha256": "d6b7b917fd0dfee4ef4f0c766b96dd92c790242ee4003d790ec25db5bbc264a5",
+          "enSha256": "6bd05a4fa65b7158a2762cd27f37f4823c8d273b2852be44a9a8c679975f3740",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "68a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d20d67d128ae13ebfdb4e9c589aaf7780f91c017d1c19f774249aadc05a3f334",
+      "proposedDraftSha256": "9189c3a06fcf5c4e904bd4e0e8e073f67edbd6975fcd30612097cb48d6c8e10d",
+      "textHash": "0d4f923e",
+      "reconstructedSourceSha256": "e2c4a646eb2e86ffdc7f7edcb43846b4107dd1c369f50fa90f6c0e73f9ad12a2",
+      "words": 291,
+      "rangeCount": 20,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: narrative conclusion, public retraction, feasibility distinction, mishna presumptions, independent Rav-Levi dispute.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ותמה על עצמך",
+          "proposedNote": "The proximity challenge is part of Ravin’s quoted position as transmitted by Rav Pappa and restated by Rava.",
+          "heSha256": "872ebe2340f5b5cc636efac72bd042b5096516ea95f3d5553d63adee869a68d5",
+          "enSha256": "386994c8ecb368f5a2a6bd61fc3a0085a2fdfa5ad1e4b3ea55876ed290dd79f6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "role",
+          "heAnchor": "אוקי רבא אמורא עליה",
+          "before": "appointed an interpreter before him",
+          "after": "set up a public spokesman to transmit his teaching",
+          "heSha256": "45bdda474ba726b14b44775b28083964d54cc599ec6c37c9bc2dbce03bf42bfa",
+          "enSha256": "34ff8eac12c4b72615c2f7c8efde7c592b2d1b4250df0c2f2f6687543229d254",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ומטמאה מעת לעת",
+          "proposedNote": "This later impure finding and retroactive treatment are read in connection with the clean-to-impure case, not the second case ending in a clean finding.",
+          "heSha256": "dec26866604d90342dbee3908ce91e66f76744a3b97a572bb5bd19ea6ed37988",
+          "enSha256": "c168362aed85af38b11e1ba97763011fa9f03265c3a0991cc8427397239eb4ca",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "68b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d3753bca34adc3272c2705f94bbbc441d78484bccb2371cce99766d4d2d90dd7",
+      "proposedDraftSha256": "f03207ca07b11cd5b1538eb52bb9fe2ba4f10b853610e0653c8213ca9f19097a",
+      "textHash": "6b54f150",
+      "reconstructedSourceSha256": "4db2bd988436e1da378ff9a746453bcf98c5d645c75566f8e8e8f6ebe0018fad",
+      "words": 434,
+      "rangeCount": 31,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: Levi baraita, Rava and Shmuel defenses, earlier-day inference, three-way count dispute, exceptional interruptions and pending dilemma.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "temporal-scope",
+          "heAnchor": "בראשון",
+          "before": "the first day of her counting?",
+          "after": "the first day of the menstruation period?",
+          "heSha256": "5dd3239bf575f7403a9a4429ce66f151cdd574e468805fc5a1c8e66ef9431ab5",
+          "enSha256": "25dda6a1a111af2a2adf3c2e3f7ae027b8e5098971f1a9fd7ed03fadc6496a31",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "בראשון לא שאלתי",
+          "proposedNote": "Rabbi himself infers the first-day case; the explicit answer from Rabbi Yosei and Rabbi Shimon extended only through day two.",
+          "heSha256": "795ef53759d1ef7af00e1d5f79d378566c4e39db819ae15efe1ba1ef6db9f6e6",
+          "enSha256": "e0bb61ff126c8ad6e62e0009cb623239f949f2cea7fe27c5e38ef9db373252d1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "draft-correction",
+          "category": "count",
+          "heAnchor": "בספק אתי לאיחלופי בודאי",
+          "before": "only the first day counts for her",
+          "after": "the earlier first day is still credited alongside the final examined day",
+          "heSha256": "14be592392b8c189d94913d7a9da3e0b80556c4f20e5edb3a4010541efe61867",
+          "enSha256": "5f34bc0fa13c3e47eaaf936bd18a33453729c9a5c01008a57c0e1a98b0362d7e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "69a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fa8b909d715f2794564a18d60151841f0d869bcf81e263481b633c5587973063",
+      "proposedDraftSha256": "a54eb2f34e5dffca636ef1e3e83e9bb1c174766548781323d4b88495d381feda",
+      "textHash": "a333d48b",
+      "reconstructedSourceSha256": "668f81e8f07bd08080c57038d1d9f59a7372237aca836b9d0b459ffe1f860789",
+      "words": 400,
+      "rangeCount": 28,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: endpoint disagreement, two corrections of reported wording, earlier objection and interpretation, immersion arithmetic, narrative analogy and revised case.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "speaker",
+          "heAnchor": "רבי יוסי ברבי חנינא",
+          "before": "Rabbi Yosef objected",
+          "after": "Rabbi Yosei son of Rabbi Ḥanina objected",
+          "heSha256": "7a0a3b6cdc22b90fedc6d6e5c837988017ac0b6b6a941e4f39dd7e9c77a343a4",
+          "enSha256": "16a4c71ddc65c09ad1f1a70ade5b38d18ada775014ae86c232317eec6e8b2ea2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "unit",
+          "heAnchor": "אחת עשרה",
+          "before": "These eleven days",
+          "after": "These eleven immersions",
+          "heSha256": "1f418a9c3709d88ad60b930decf5cbae918a6fafa34afb1885f822b86abe735a",
+          "enSha256": "badd1678cc149a580b3654a0c47977fdb3586613955cc652493334ede7c50ba2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "ואיני יודע כמה ראיתי",
+          "before": "I do not know how many days I saw blood",
+          "after": "I do not know on how many days I saw blood",
+          "heSha256": "e79e3fae33c86d87b0a7a180e3da5e42bd9f634e69ebebe4fc01b970212c4da2",
+          "enSha256": "6b43634434b17569a3dbb1b5298cec172785ff52e5cfa6d1a46d4486b7d50123",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "69b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "994dcf386cb52c9dcbaf2658e6ad16cab456c10347daa4f63ae1e2ff7ab9c8e5",
+      "proposedDraftSha256": "4b305584e8632b953f0e3095121229121710059b1f16369bfb9505f643a6e39e",
+      "textHash": "fbbb8dfb",
+      "reconstructedSourceSha256": "def85b1a5c1c13af179fdbeb80693d1118d304885e52a988c61e74090a88b4ca",
+      "words": 320,
+      "rangeCount": 28,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: fixed versus contingent arithmetic, alternative reconstruction, special carrying rule, rationale, Alexandria question categories and daughter-status argument.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "נכרי שמת טהור מלטמא",
+          "before": "once he dies he is ritually pure and is prevented from transmitting impurity",
+          "after": "after death this particular rabbinic carrying-impurity rule does not apply",
+          "heSha256": "9915333845918c230dd50aab89f543d01007f68fcef900250cd770f2cfeb777b",
+          "enSha256": "b3dc6013a299a5f9302e37b9cdfa19cf4fd34880cdd94d947b1b9ef339a3ac75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-legal",
+          "heEvidence": "מדברי סופרים",
+          "proposedNote": "Rabbi’s explanation concerns this particular rabbinic ritual distinction, not a claim about human worth or all corpse impurity.",
+          "heSha256": "5be5cc007287d9a9b96d2078e4a2c08cc5029c959e48815fb0c7cd51b112b7f7",
+          "enSha256": "9febefd84966f187f4d9875e74c0aa5d8c5023b898b9f404f52997db38f3088b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "זו שאיסורה שוה בכל",
+          "before": "this daughter of a remarried divorcée, whose prohibition applies equally to all men, is it not right that her son should be of flawed lineage",
+          "after": "the remarried divorcee, whose prohibition is not restricted to a priestly class, should not her child likewise have impaired priestly lineage",
+          "heSha256": "7e89cec46500cd1643b894b9f8401caf3465bfd28fc48ca0f2ed3556d8493adc",
+          "enSha256": "a8a5437bff68a6d65df631ca73b0fdabd9558606693afd730a9d3e225214f39d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
