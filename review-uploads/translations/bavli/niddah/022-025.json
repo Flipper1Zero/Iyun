@@ -1,0 +1,424 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "22a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "39c5dbbb2d830810bd3a8f2cb736d21cc8a51506cd35105d6fbd1bbfb6ba637d",
+      "proposedDraftSha256": "d83ac16657c4884493158caea957c4dd5652cf58b702717b7a05a9f917a9314d",
+      "textHash": "cc05c5a3",
+      "reconstructedSourceSha256": "1c74d5b2e003cf08fc56e55159821e0972758b65be34128e335071a6395560b5",
+      "words": 294,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: tissue dispute, Rava alternative, emergence measure, contact objection, count distinction, dried material and cross-page proof.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דכולי עלמא",
+          "proposedNote": "Rava’s explanation is a distinct alternative, not a continuation of the earlier dispute over ordinary occurrence.",
+          "heSha256": "ce4a5121e416597c263483c75da5923c2efd68f4f69ac5f26b8dee09c68d277e",
+          "enSha256": "a6452b84cbc11ea85dd28e0a41988ec65fd1ad5b4b102b216d08bd4739c93ce4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ממנו",
+          "proposedNote": "The scriptural question concerns indirect emergence and ritual status, not instructions for medical or intimate procedures.",
+          "heSha256": "f85f68661f91e21830816bc876118d30c9dee44ce077dc1255ce1816c091c0f9",
+          "enSha256": "9c3c3cd7edfee8dc4c8cebac0f9bcde848195ac0b235d68960489938188a9178",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "גזירת הכתוב היא",
+          "proposedNote": "The answer attributes the differing effects on the count to scriptural law rather than an empirical medical distinction.",
+          "heSha256": "30b687bc707773ba3460b7c292b04caabb2070462c11f8e85d3468dfb8d06af1",
+          "enSha256": "2bdee7702f19a20bbc5f71b8e9bd14f9e9b911bce00a11c84816c9b45dbc77bd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "22b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8ad1aad7016dddf24fcebd76e71ab72c245aa3e4fff6e94396d118d5d34eea7b",
+      "proposedDraftSha256": "b136ea00bbd6f00168684efdb999f3f35aa61a1c87d16dceed4266dd90d33209",
+      "textHash": "0075a47f",
+      "reconstructedSourceSha256": "65990ecd4f8815b0db4313f7f997c2d283437550d7975efdece240a0029630d0",
+      "words": 476,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: material distinction, historical consultations, unresolved interval, alternate Yoḥanan report, formation and creation, redundancy and competing analogies.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מעוך על ידי הדחק",
+          "proposedNote": "This describes a historical ritual distinction, not a validated diagnostic test or directions for handling biological material.",
+          "heSha256": "659cdc94a06c0c0517d3cff1304b8d1724d67c0608661a3ad2585071c0f54af5",
+          "enSha256": "d3a7733e2312bad28159636800b0b1d76dba3b00e904c17acf244003fe5ae45d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The question about the necessary interval is unresolved.",
+          "heSha256": "34f265699b023f9197ba1053e886347f9be73499d20c33bcb8e857ea511eec56",
+          "enSha256": "4e5002cd9b89fec120c41c6d9d830b1e20b7c175533279fad780875e252c9549",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "אין למדין הימנה",
+          "proposedNote": "Shmuel’s report rules out inference when neither side is redundant; a distinct report at 23a allows inference subject to refutation.",
+          "heSha256": "16a3d0502149e5c7ce33f99130e5a164d9f6cc5bb6e6c8e1eccbd2925e3ca2ba",
+          "enSha256": "3e617a22ad7ce1529807b018e5550764fd4c6138510bc5447c4491913cb4a9a2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7c90738a121b194593d8ebb93d1fa57320919286f8005a25bb25a8584f8f8461",
+      "proposedDraftSha256": "66b74a82e2634173232cb3aea88b0df7f4dc9584a298788d831a2f9bfa4df4b7",
+      "textHash": "6a77c0df",
+      "reconstructedSourceSha256": "4a7afc3b461ac1ba3789126229df8d01a069ea53b752e67abe0f145821298703",
+      "words": 510,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "25 pairs checked: competing analogies, specific refutation, mountain and wind, eyes and bird distinction, alternative attribution, hypothetical and Rav’s limitation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "משמיה דרבי אלעזר לקולא",
+          "proposedNote": "Keep Rabbi Elazar’s alternate formulation separate from the earlier report in Rabbi Yishmael’s name.",
+          "heSha256": "66ae4575ae4cc3fa20f91cecb694a5b06ee5c37ba2c797aa83a855322c3fe260",
+          "enSha256": "3c41f0fec23770ee38823c73d48f9acb787abccd7714ad3f2a9197b65515ca8c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "הא באוכמא הא בציריא",
+          "proposedNote": "The answer distinguishes anatomical terms in the historical comparison; the English anatomical identifications are interpretive, not modern zoological findings.",
+          "heSha256": "5e69d3801d7d2c0faca98d08488a97357abfe5012dfdaed6d2b756403ac46661",
+          "enSha256": "217ec5f7e4be599aa56297d8182489cfa215b31fd4a0dd4c57dfc87bd707521b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "למאי נפקא מינה לאיתסורי באחותה",
+          "proposedNote": "The hypothetical probes a legal consequence for kinship and is characterized as an attempt at humor, not permission or a practical proposal.",
+          "heSha256": "f0aa44f9ee18404fd6b802652b11452cfc99e4b5e40734f445e8cee9441503c6",
+          "enSha256": "785dc6f842adcb487f623383c51995c1c12e9ea3494d4b93469515aee3045c2d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8a55188828c696369a714c7ab7cc6bfedbed904b98918557995744995f2e6bd4",
+      "proposedDraftSha256": "7dadfbf3b25a9f0f8f426d3b67f31828b018314a4dea5976f1885cb7988c336f",
+      "textHash": "bc12fd45",
+      "reconstructedSourceSha256": "445a6377f7dd2a4dbb11594a604f15a534aace42d2f9be61e7a491601451d815",
+      "words": 313,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: inheritance distinction, rejected proof, hypothetical comparison, reversed attribution, facial-form interpretations, historical categories and next answer.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "source",
+          "heEvidence": "ראשית אונו",
+          "proposedNote": "The pinned reference token points to Deuteronomy 28; the quoted phrase is Deuteronomy 21:17. Preserve the display and record the discrepancy.",
+          "heSha256": "6087b8929f10079959be7775eb48759f8e0bded635e406e673db022376e9d53a",
+          "enSha256": "465c9204e6cf607561ad34fdb2bc0da726d2af9ae6c41129dc9246faa0a5a4cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "כל צורת וחכ״א מצורת",
+          "proposedNote": "The baraita explicitly reverses the expressions, not necessarily the interpretive effect assigned to them in the comparative witness. Preserve the Hebrew and distinguish literal wording from interpretation.",
+          "heSha256": "c9632c275b639fa35a511b7be3786f8dcc85485359f3b7f6d9e20d1a16bd05b8",
+          "enSha256": "da41fa7f3ae98063cfe24d5055f8f938efd24548a258695154fdce5e13f7ba1e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "גוף אטום",
+          "proposedNote": "The ancient ritual classification and assumed viability are neither clinical diagnoses nor a judgment of the dignity of people with disabilities.",
+          "heSha256": "8d6a079d87849ccd4d183839dd604cdf16e5f30e191963646aee6346861f389c",
+          "enSha256": "7a9649d75367cf2338d7ff2a899061726f121411138d45800aaebde9a1f33a1e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7524d96f760249273baba7a2d8ff9be282601d74111b6018952d17d2988b9cbf",
+      "proposedDraftSha256": "7890408d58138c5a55446473ed19ffa75fc42050773bbbe193102ce8d889924f",
+      "textHash": "8efc4096",
+      "reconstructedSourceSha256": "97ac39d3a868426c3304c3f41acee08e0289e53445e71303c1637173d15be978",
+      "words": 385,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: historical categories, variant Yohanan/Lakish report, sons of Hiyya, Rav and Shmuel, lexical derivation and rival readings of exclusion.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "טרפה חיה",
+          "proposedNote": "These historical assumptions concern ancient ritual classification, not modern clinical prognosis.",
+          "heSha256": "d0fb5a9264f78c03c9129b3b3205353fcdfbdd8e97c883a4af2c51fa650aec5f",
+          "enSha256": "84e655c78e18cf303a4042ca250c307736c2bb20e3db30f5c35af5a982561ab6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "ואיפכא איתמר",
+          "proposedNote": "Rav Pappi’s version changes the described form and reverses the attributions; neither report should erase the other.",
+          "heSha256": "113b5a20c286420adc55b0866124c010d93c78347ba9d4f5394d3a08a5da3f97",
+          "enSha256": "a3ac6505cb0c523f5ad6482fb63d041139e16fdb1697b96f76a6458f745485a5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "חומרא דאתיא לידי קולא",
+          "proposedNote": "The objection addresses the simultaneous lenient consequence of awarding a subsequent purity period.",
+          "heSha256": "86fb1eb3bcc7b6ca242e8971a276464cc6833e02123af6e01dbdbf00b99986f1",
+          "enSha256": "8efd6212545e790f58f2d4106b9dca866232381f552bd9e30f2535fd665a0f1a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d737ebb7088280d775a46937ed70bf224f85d0cc7c8d592709ce0b8090c4ea29",
+      "proposedDraftSha256": "8bc535525675761aab9dac1e40d0becb7e4c07b1025f7cce50f4a1b969c62430",
+      "textHash": "1b610907",
+      "reconstructedSourceSha256": "d7f6cb8a26546eaed807f00424dbe189bc2d33470d349d39903a9e055db39e49",
+      "words": 576,
+      "rangeCount": 24,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: Shmuel reading, Rav’s addition, stringency counterargument, historical gestational analogy, folkloric form, attribution, testimony, Mishnah and narrative.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "יולדת לתשעה ויולדת לשבעה",
+          "proposedNote": "Ancient gestational assumptions are part of the argument, not reliable current predictions of neonatal outcomes.",
+          "heSha256": "3496f20bde117bf8d954e3bb3bd9bb5aad627f5a1af2fd23ecac6668acbe0462",
+          "enSha256": "9fb052ced33f45d41a432b5376d4536b88d596d34b5c3e4e0f23de48c645ba8a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "ולד הוא",
+          "before": "a viable offspring, only it has wings. This",
+          "after": "an offspring, but with wings. This",
+          "heSha256": "f3c1324fff2aa95f2a2f6db57a1c81699cd9f51c0b9c0aeef863bbde6a48cd61",
+          "enSha256": "185c1c74a0820bc65aa475ff12594c9d96dcea245b1ac2f008b4efe854b92d98",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "ולד הוא",
+          "before": "they said that it is a viable offspring, only it has wings.",
+          "after": "they counted it as offspring, but with wings.",
+          "heSha256": "f3c1324fff2aa95f2a2f6db57a1c81699cd9f51c0b9c0aeef863bbde6a48cd61",
+          "enSha256": "185c1c74a0820bc65aa475ff12594c9d96dcea245b1ac2f008b4efe854b92d98",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כמה יין חי",
+          "proposedNote": "Abaye’s rhetorical rejection is not a medical explanation of pregnancy loss or a suggestion of any intervention.",
+          "heSha256": "b1cf371e8ef66acbf427e1e449f261bb8794620fb211544baeb3c9b1d3da4470",
+          "enSha256": "d9945a86cc865e5052d503abd0c0b2cb59d9d0425ee479e616740c6c4ff6df7e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "040583db00e9454db6d9c681d282a03760006ee1386ac57eb45a7044f5d7841c",
+      "proposedDraftSha256": "a7b54f20bc61302dbfe9c91ca2f093f86544b02bd62f26037f5052748f784538",
+      "textHash": "9c50211f",
+      "reconstructedSourceSha256": "5517215a6397f6c4cc2063e34e05af0db9971281d60ff5af4a52c96e2a61e762",
+      "words": 473,
+      "rangeCount": 37,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 27,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "27 pairs checked: height narrative, individual traditions, unresolved scope, objections and scriptural support, monetary versus ritual uncertainty, Rav and Shmuel, ancient descriptive classification.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "Whether the disagreement extends to turbid fluid remains unresolved in this question.",
+          "heSha256": "e4324a942d3b3301874d9ee373dd37f2c2bc3f91b77b89fee14dffa1724e80e3",
+          "enSha256": "85a1a7671a88bb2cf1a06956abad2685b9ae0f51375e28e30e29cb8cd2b8a393",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 24,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ומקורבין זה לזה",
+          "before": "these eyes must be close to each other",
+          "after": "the nostrils are close to one another",
+          "heSha256": "e279889fa6065636428456305bd96d627a96273ce33c280958f2dd4780f72953",
+          "enSha256": "794fb44ba3f8a9ef6af74b5764c07288f368090f79209465aa129be21b1f87ad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 25,
+          "status": "draft-correction",
+          "category": "source",
+          "heAnchor": "מפורש בקבלה",
+          "before": "the texts of tradition, the Prophets",
+          "after": "Scripture, here the Writings",
+          "heSha256": "d55446bb6f0aee2d042a615cb65d2d31ddafaa881d0819c3d2c052c7a54ddb00",
+          "enSha256": "b761a94e1cabcac05cafb0469dac2c9082a93793e4acd5692a94bd6ff896ae3e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a27b980d4f6c36cd96a235e6d2f075619c217d7c3eab1d978b3f2954b947c1ac",
+      "proposedDraftSha256": "0ee5354a5537368c7049145b7309fa6aca930f42b3192a2afd4a571128f6c0b8",
+      "textHash": "499cbd24",
+      "reconstructedSourceSha256": "158b84c900edde5e5d30e39827fabb0fac4d5b732de6599946932305788a6b8e",
+      "words": 411,
+      "rangeCount": 35,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: historical examination distinctions, Shmuel’s qualification and narrative, sandal classification, attributed ruling, sibling and sunset count, next citation.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אבא שאול בר נש",
+          "proposedNote": "Preserve the alternative name. The historical examination is neither validated clinical practice nor a procedure to reproduce.",
+          "heSha256": "acf92ab7d435d886d8001fdee2f8caeb8e4d066d5ed77096a9199a417a269190",
+          "enSha256": "301fd6e9c12ff67fc507278d3bf9ce8c8362abaf5c3fe03db7194402a45cfa2a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כפתיה ואודי",
+          "proposedNote": "The narrative describes a coerced confession; it is not a model for questioning or a validation of the attributed dating method.",
+          "heSha256": "324cab7d7880eb2addd7b9cde86e2525898d90c0744b0e9a701c81cfc19c4188",
+          "enSha256": "bb08b325c962bd84628f8b92c9561edb99950ca7965f183aa704baf02f06d333",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אשה מזרעת תחילה",
+          "proposedNote": "The text’s historical theory of sex determination frames a rejected inference, not current biology or reproductive advice.",
+          "heSha256": "98bd835f2ec0dad244d4a833e1f30eefab7618325bc410dd353f4543cb6f3b41",
+          "enSha256": "61778c198f6c06771a0c45fed21476772fe1418525e32ace09c096d4ef427caf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
