@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "50a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a16503b3362ad4049ce3dec4059529a94220e44c419c8211ffe3353843e9f643",
+      "proposedDraftSha256": "c118998347288aa82251a567439afe9c61ab2a6e18a1c7bdd7acbb7fb47560d1",
+      "textHash": "bcba57d8",
+      "reconstructedSourceSha256": "2933c6c4beecb94be02c62f322118989a0d531823e750e9daa012b40b9316453",
+      "words": 336,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: guarantors, refutation of Mar Zutra, note stipulation, land standards, marginal parcels and adult heirs.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "יותר ממה שהאיש רוצה",
+          "proposedNote": "This is the attributed ancient rationale for an ordinance, not a general factual statement about women and men.",
+          "heSha256": "5a64bce7fd09492005af6154cd21a8fb0b7ad1ab013ee13410e30778f9d610dc",
+          "enSha256": "52755f4534559454ce1f16e53f8d81009a27f95fac831e822180953ead1245a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כיון דדיניה מדאורייתא בעידית",
+          "proposedNote": "Rava distinguishes the expressly contracted superior-land entitlement from the general rabbinic standard for ordinary debts.",
+          "heSha256": "dbe333d97fd093a04bd40acf8732209b5d7a0aa8aeba845f54fa9f62b545d2d6",
+          "enSha256": "e47b3bd00cba84607166f97699590c5c939f6a3f95aba525dc69f3bbc2564ece",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דלענין שבועה",
+          "proposedNote": "The evidence about adult heirs could concern only oath requirements; the final ruling follows on the next page.",
+          "heSha256": "17ff5fd7e4df1be65b2a28ecffd9dec9405ccdcb4f3c269f972021681a213356",
+          "enSha256": "62e3a803fdc3a0d03237b0d77a84fc3189a571c5d66a1dec7c0acdd6c9080c29",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "50b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "51b971fe2a3e9e3c932791cfbf938b524c918a73c9f927c5c5035b1da3cfbb98",
+      "proposedDraftSha256": "d5c2a7ca5ba0d8db19a3bef6cd092dd87bb64f1c04aef7f1d4fbd50cc2d6cb50",
+      "textHash": "fe8afe95",
+      "reconstructedSourceSha256": "1d71eb2ded577f0cc4d5a637ce6f29673729c62f62233e7b64797ba463438169",
+      "words": 277,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: heirs ruling, gift dilemma and testament, alternate readings, recorded liens versus fixed amount and maintenance exception.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שמע מינה במתנה",
+          "proposedNote": "The inference is preliminary; the next exchange supplies multiple explanations that avoid deciding the gift question.",
+          "heSha256": "eb7c6079cb25924de0143f41bd07b080dc3fbfe6366c9f1858d5f7d32db48734",
+          "enSha256": "40915a51ba1ba63bfa3806a665e3045addd5bddbc4ee4d9c28468f2fde22385a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין נפסד אלא אחרון",
+          "proposedNote": "This reading distinguishes the immediate collection source from the ultimate allocation of losses among recipients.",
+          "heSha256": "07f08db031e6be357dcb525cb700f58924b48495189875a49effb1396a0c615d",
+          "enSha256": "a8258351940385a97d2f414291cc8b659418277b7828967ef4a71c112916e246",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קצובין וכתובין בעי",
+          "proposedNote": "The question about whether a fixed amount alone suffices is incomplete until the next page.",
+          "heSha256": "1d469ac5c65c5ecc87f22898ffae7347118334804f8fb81f632fd0d9c88b274b",
+          "enSha256": "2792686b27a27fd0fb7d03ea714c8bf2f6b8359c375dd7eca2779ad3a5b559e1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "10bad0dad2d333ded7332446a39d760d3ab7d53e28ee766f886c00990729b542",
+      "proposedDraftSha256": "11e524c918065a3530ea7aa76ca3d82c1805693dbc0b628a054a9d383036d367",
+      "textHash": "3f57b125",
+      "reconstructedSourceSha256": "5c41ee211bbb97bd2739012ee3d209beda9c4e5cb2890c593059eb09c21a35aa",
+      "words": 284,
+      "rangeCount": 25,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: dowry and sustenance, fixed claims, stepdaughter, alternative distinctions, enhancement timing, tannaim and finder oaths.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אית לה קלא",
+          "proposedNote": "The dowry’s publicity gives it the force of a recorded claim, so the example does not decide whether writing is additionally required.",
+          "heSha256": "07fe1828f978606a6b249bd9a52b609b1c16faee6f4c07f6e4b2fc09acccbbd6",
+          "enSha256": "c730c388a2064fd247eaeaa5f020288f2a0e593c467f4273c39219449f08e965",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא מהני לה קנין",
+          "proposedNote": "This proposed explanation is immediately rejected; the revised explanation concerns a possible prior allocation.",
+          "heSha256": "b72295436071bbd78b7bb464c773d47e570e573e42a59b7f00baa3c26ef164b2",
+          "enSha256": "fb604d8bbf22818e20119e08defe46618592c4c414eb5873b1369cc354d2f72e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שוורין מנתחי מהדדי",
+          "proposedNote": "The distinction concerns how strongly the finder’s partial admission establishes that both items were found together.",
+          "heSha256": "a1c214fdc3c86b5ec14390787fcbc6c86be7f6eda3102129409abbc5edf78511",
+          "enSha256": "b566e5bb3c798042ea94962666af1b23b324528c980133de27ff63588df6356c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b83195bf7334876168176f05e6c7f32ba29874dcc1d2ee7369c6a3f30c9f1a93",
+      "proposedDraftSha256": "0fc26c8622181793736cede2a4fdfef65d4c7413aee4c105175caa4e99b17730",
+      "textHash": "acefbd9e",
+      "reconstructedSourceSha256": "5e74f765c3505b67617dea9ef01b3ba8b44864fa45bcef1f628d9eae120c7f89",
+      "words": 193,
+      "rangeCount": 11,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: partial admission, voluntary restoration, adult son, oath rationale and competing presumptions.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בטוענו קטן",
+          "proposedNote": "The initial apparent reference to a minor is corrected in the ensuing exchange to an adult son.",
+          "heSha256": "3d97864f6aba4dd8fc4365cdceec2f1d4531e361b44a92882faec2449091d553",
+          "enSha256": "4c58abc8d18ff20b6f1c0d0c4912ad20d8dca2c9d93c36627708a20785bd053a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "חרש שוטה וקטן",
+          "proposedNote": "These are specific historical categories of capacity for an oath in the cited Mishnah, not judgments of a person’s human worth or modern legal capacity.",
+          "heSha256": "bf0e007d880add2cafecfd7f5fa1a1f727d14de7fddcc967cffa8f4634c67de3",
+          "enSha256": "35814b22d68a139ecb7206e0a388828bce27853160e599b156d4a002095b0271",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אישתמוטי",
+          "proposedNote": "Rabba offers a legal presumption to explain the oath; this does not prove any particular debtor’s subjective intention.",
+          "heSha256": "604fa3df20177af30c00a9bb09351ac2293da792705987462af3a2b814a30ed4",
+          "enSha256": "0a0749edbe0eac7fa4321f356dcc49af31c9d9bb89a9c3c48bed422251d7223e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4b322c0f1bf781d4c87aad540269289b35d2848e0b4a968ebc5eb5fa34c35f93",
+      "proposedDraftSha256": "fc24c1420a657db869f2a932064419898eaa4dc45e40b9bc8836254808a8331d",
+      "textHash": "fe0e104a",
+      "reconstructedSourceSha256": "0d951e21f2fa20dc33819f0c30b4a17ef7395282835cc7d60cb8da7846a24dc0",
+      "words": 532,
+      "rangeCount": 41,
+      "oldRangeCount": 40,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: steward obligations, tithing, asset and expense limits, litigation, appointment, narratives, acquisition and price changes.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין פודין עליהן את השבויין",
+          "proposedNote": "The limitation concerns using the minors’ estate for variable expenses; it is not a general prohibition on assisting captives.",
+          "heSha256": "5d8bf75a6a07f7e78a026610ff332663c9b7977da482ad2b0ef8dddedc10211e",
+          "enSha256": "3356e53bf9e2938a4ef3576742687b0730ca89664f335382cd2f5b309b8a0285",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין עושין אפוטרופין",
+          "proposedNote": "The historic appointment rule explicitly allows the father’s own choice; the ensuing elderly caregiver case also illustrates de facto stewardship.",
+          "heSha256": "c84761569a5b10e8eefaa8b72e07f362fb3d49ada9db2050ea6d370644032909",
+          "enSha256": "781e64c416f1879536692fe4f1e59529855f7b4582b19a9c7950cece740b7a73",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "תורתא",
+          "before": "had an ox",
+          "after": "had a cow",
+          "heSha256": "23684da4cb0fcf0a8f345ff40a6d77c4536a7be9fbbbf47f208983a8373806da",
+          "enSha256": "55e179fae2a5d86863e69ae91d41daae4ad9027af23ae6e57ba03bdd5c92868e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f153bc08f7bd92b61b72f99baf8f9daf51ff92e2a6ffcdc652bef87df014990b",
+      "proposedDraftSha256": "0f95952d33669bfbf5769c8474b200db2aa738bcd2b809d15c74146830a7f5ec",
+      "textHash": "50c58420",
+      "reconstructedSourceSha256": "211fdba11e0d118bb8d14f82de0d185f8fe2a4baf12aba308c0ca9ae209630b7",
+      "words": 329,
+      "rangeCount": 37,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: price change and market incentives, urgent sale, steward removal, oath dispute, paid comparison, invisible damage and libation interpretation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "יהבי להו זוזי ליתמי אפירי",
+          "before": "the orphans should acquire the produce at the lower price",
+          "after": "the buyers would remain bound at the earlier, higher price under the students’ proposed reading",
+          "heSha256": "d855a285da5bab1ea8c44a067eb702e20285a48d84aa8f7fbdb26e710a482d04",
+          "enSha256": "eaea7a6713b0bcb9407e8304184fde6167183ef863c32c7de179f5e829a09b9c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "והלכה כדבריו",
+          "proposedNote": "The baraita gives a competing ruling alongside Shmuel’s ruling for Abba Shaul; preserve both transmitted statements.",
+          "heSha256": "cdc33b23cc291e74f9e9a599809626871cfd293d4754e82ef74b3bc41aa93222",
+          "enSha256": "b7f08d2dc3c046b9bd647c9bfc3dd1725cf6b78751a1a06c1d25dd9eec727d7e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כנושא שכר",
+          "proposedNote": "The correction from a paid steward to one treated as if paid is substantive and should be retained.",
+          "heSha256": "8d0f5fe3e630d5e1d77d73ea1cffe5ac2a6a3a4ab1aaee137032d0f2894a255a",
+          "enSha256": "c8ca16cd9ebabe840bb6fdc887888ca1f7662acc29ef140a875fdea98169d171",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "53a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4c208afbf37951ba01118459dd1ebefd16301783d798ff67e00872299993a5a3",
+      "proposedDraftSha256": "f07b8052d02a48099e73dd815cd110e533dbf25ae92f13c50e22d4c3e5156ee5",
+      "textHash": "bc1e63b2",
+      "reconstructedSourceSha256": "76648f5f2cf1b2e976822d95523b43395d109b2b4c5d9c236a3fa604ace9af47",
+      "words": 300,
+      "rangeCount": 29,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: fines and multiple cases, loss differences, Hizkiyya and Rabbi Yohanan, disclosure, deterrence and ritual-status objections.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "אי תרומה",
+          "before": "renders another’s teruma non-sacred",
+          "after": "renders another’s teruma ritually impure",
+          "heSha256": "451eab38301fcf2ade9f1f1f0283d7e8d0b5c70f29486a90f4da2d9c3c11529f",
+          "enSha256": "f2167ba90e3177900c6615e9be5c1f1d4455e0447f8e1d1a61277600a81445c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אודועי לא מודע ליה",
+          "proposedNote": "The stated expectation is part of Hizkiyya’s explanation of the ancient rule; it should not be treated as a factual guarantee that deliberate misconduct will be disclosed.",
+          "heSha256": "1c38c5061cd62d14a91592675649a453daaf3de5e5bef29b1401c0e3ec80c70e",
+          "enSha256": "ac9deafde3a73128dd5016fc83d11c80c2ce440f02335d0a39311bc5403c8cb7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הכי נמי קאמר",
+          "proposedNote": "The passage offers a reading that reconciles the priestly baraita with Hizkiyya; his overall view faces another challenge afterward.",
+          "heSha256": "b0b0f9920ce2e68d92c92af1a2c8e8b9e1c11958d3d2098cb461cfb9e57e2178",
+          "enSha256": "bd4ab5dd60a45199a3d9a0d6d00586838e238112a0e323ec9557d4c1c5993d1a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "53b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5ea37388fc7bb72fbdd0921b6ce6df09ac1e6a99ec5c1d0741e64e6776c24454",
+      "proposedDraftSha256": "0d039f2dda3c9fa2057e81140d077d6a5c97bca8cf3b9e4202d84006f1b10f38",
+      "textHash": "76b426e2",
+      "reconstructedSourceSha256": "7e4c1cbedf855404c253e2c5e56457029da71b8a4f05e953ba9a7e4556a53f71",
+      "words": 321,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: ritual water distinction, stolen property refutation, tannaitic fines, Shabbat cooking, gravity distinction and planting.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קנסו שוגג אטו מזיד",
+          "proposedNote": "The tannaitic disagreement is alternatively about extending the fine to accidental acts, not necessarily about underlying Torah liability.",
+          "heSha256": "ce81bb50f8ec26d02c0e6929550902388aaa6745f2f501ffbe7a723c849312b8",
+          "enSha256": "8eee3f0928b731fac007e980ec36aa77a7ee377998a06f57e11b8a007c361538",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לאחרים ולא לו",
+          "proposedNote": "The distinction between the cook and other people is specific to Rabbi Yohanan HaSandlar’s position.",
+          "heSha256": "7ef6ebc6fb1fef7b945c06fecb1962af3fcc978a94a956e00b6e63f3485ca408",
+          "enSha256": "2f83e383ebd38a938a27f3e6bd33bb4e7160e64adb71950e0ee4c187025900ed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מונין לשביעית",
+          "proposedNote": "The distinction concerns the lasting public inference from the recorded age of a planted tree; the next side continues the explanation.",
+          "heSha256": "5ee109195c277609d7e04179f32fdb12c67166222754ec88a494029de254d394",
+          "enSha256": "875eb9e5ab664f85cf79b1e8a48b988bc5a5026a3f7f92a5e887dcab860ed150",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
