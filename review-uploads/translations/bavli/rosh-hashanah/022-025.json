@@ -1,0 +1,676 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "22a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3b881ff7a9b88e846cfc879a4cc28f4a3bd65d1e7556ff785480d388ab8d0e8b",
+      "proposedDraftSha256": "f75605352f05bf83119f7a4cb23be5211c5c4c9ee80936d207348afb6066afe7",
+      "textHash": "9c292698",
+      "reconstructedSourceSha256": "d74cbbb43e94f75a0f5ea6c6834401777bddde78f930a4e687da1b29a102d1eb",
+      "words": 312,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Thirteen aligned pairs plus missing chapter colophon: Rabbi Akiva incident variant, qualified witnesses including relatives and freed person, reversed attributions, disqualified groups and special testimony, travel limits, identification requirement.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "status-precision",
+          "status": "draft-correction",
+          "heAnchor": "עבדו משוחרר",
+          "before": "they accepted him and his slave as witnesses",
+          "after": "they accepted him and his freed servant as witnesses",
+          "heSha256": "892ceaecac1339c408a14d68b106a5840af18cf7b782cddb69676bc85fc97617",
+          "enSha256": "79b6b9dd6c3c7f02843903b522e68ac96a0b6015a74fa8a225f908ce028ea62b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "category-precision",
+          "status": "draft-correction",
+          "heAnchor": "אלו הן הפסולין",
+          "before": "as they are considered thieves and robbers",
+          "after": "under the disqualifications described in this mishna",
+          "heSha256": "c8ed2ce798ebdb06ff3f0913a5ae8869ba8c3c96d0a5f183ecc96565ca5fb7d4",
+          "enSha256": "45cd968427132b16b0b0be5509d18b011bcba94a6b5894e8a9fccf0c7af4a367",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "scope-of-permission",
+          "status": "draft-correction",
+          "heAnchor": "על מהלך לילה ויום",
+          "before": "in all cases, the Festivals must be fixed at their proper times, even if it entails the transgression of Torah prohibitions",
+          "after": "the specified new-moon testimony needed to fix the festival dates can override Shabbat under this rule",
+          "heSha256": "ce1c398f4ceae6fc29ead571092f16c015dbabd6152b76f3c384f928b5495601",
+          "enSha256": "a86ad90ebf769c33c17ce5335ad32851870b890501289a2c985dd6e8b85bec88",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "citation-variant",
+          "status": "note-not-correction",
+          "heEvidence": "אלה מועדי ה׳ אשר תקראו אותם במועדם",
+          "proposedNote": "The pinned source cross-reference is Leviticus 23:37; the wording במועדם matches 23:4 in the English witness. Preserve this mismatch for citation review.",
+          "heSha256": "ce1c398f4ceae6fc29ead571092f16c015dbabd6152b76f3c384f928b5495601",
+          "enSha256": "a86ad90ebf769c33c17ce5335ad32851870b890501289a2c985dd6e8b85bec88",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "scope-of-court-recognition",
+          "status": "note-not-correction",
+          "heEvidence": "משלחין עמו אחר",
+          "proposedNote": "The identity verification is clarified as a pair in the Gemara on 22b; the mishna’s singular is not the final ruling.",
+          "heSha256": "0d1adcc7f143b81b91f8c19efab5ef2210d9741253989e199a8a654e50cab145",
+          "enSha256": "869ec3f9a0df40f008e8489a8d9f12e9c6edbb25e949f3219c88b941d23e0de8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Rosh Hashanah 22a chapter colophon g279–g283",
+        "source": "הדרן עלך ארבעה ראשי שנים",
+        "translationDraft": "We shall return to you, Four New Years.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "5e7aa2b732ecc1f1a40f70c3c9c20e1c200d85e14bf03732cac51662fb0da401"
+      }
+    },
+    "22b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "08b47fe618d037da0dbd78a91bc8df30dd69e5f4eabc5172d89ec3ec1892f6c3",
+      "proposedDraftSha256": "d29e41fbccf96cf3b25c4d98d5b175dd5b2c0baf0554a54d6c11654cfeb1edf9",
+      "textHash": "ff8b90c6",
+      "reconstructedSourceSha256": "a31255c706d5bda6d555f1b82b689ddb0bb0b21c8cc8434fd08fc57e5b78ecc8",
+      "words": 429,
+      "rangeCount": 37,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Sixteen pairs: pairs of verifying witnesses, Nehorai and uncertainty, one report of court declaration, recruitment and revelation of deception, beacon method and timing.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "biblical-quote-precision",
+          "status": "draft-correction",
+          "heAnchor": "משפט כתיב ביה",
+          "before": "a judgment of the God of Israel",
+          "after": "a judgment of the God of Jacob",
+          "heSha256": "97bb7b363e1694f0b6934705408ce5bfb34e3c90998af43ce0ac12b7297c7b77",
+          "enSha256": "62a5931492c0288ead3a41e7ebb584d9bd310fffeb886860564483ee930d86fe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "evidentiary-scope",
+          "status": "draft-correction",
+          "heAnchor": "קדשו בית דין את החדש",
+          "before": "Although Ulla was the only witness, his testimony was accepted",
+          "after": "Although Ulla was the only reporter, his information about the court’s declaration was accepted",
+          "heSha256": "6e554fcb392b0502150b7e489e593e5218bcd07e0e172132b78669035341d7bc",
+          "enSha256": "2638e3457d3730a68264c3b010b327c209ac2d93045b8549027223342871adb0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "historical-attribution",
+          "status": "note-not-correction",
+          "heEvidence": "בקשו בייתוסין להטעות",
+          "proposedNote": "The Boethusian interference is the baraita’s account of the particular episode, not a general claim about all members of a group.",
+          "heSha256": "aa1acecb863638f2a7093858566e7f2f0cad756c40b3bd3742eba9812cee304e",
+          "enSha256": "e34b61d0206b2a26804448c484eef5be51ffcc9e97ebbf9773180ca92aac38e1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "historical-attribution",
+          "status": "note-not-correction",
+          "heEvidence": "משקלקלו הכותים",
+          "proposedNote": "The mishna attributes disruption to the Kutim; distinguish this account from the preceding Boethusian witness episode.",
+          "heSha256": "9b4e62e2c2a2abc6db2d2f5d327817cb5bd552f06db52a5ef200afe3c4b83820",
+          "enSha256": "7fe257807f326b63911bd25547fbd8604aec7ab147c4a95c1a9ddcc3cd15f212",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "geographical-scope",
+          "status": "draft-correction",
+          "heAnchor": "כל הגולה",
+          "before": "all the way to the farthest reaches of the Diaspora",
+          "after": "through the responding settlements; the next daf identifies the Diaspora here as Pumbedita",
+          "heSha256": "bef4ae168ee974702d17d3fa600bdb763290976ebb09134177d9292189266bc4",
+          "enSha256": "5aa3e15315a3a46b3462d7b99d21b000e762c857262a46ecbb73e69d3e75942f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e6b133c520749829cfe3bf740f50bf861a29008b143ad750ad4acde70a169002",
+      "proposedDraftSha256": "0e1ec36ed99da887be1909735efc763e79e3f5679d3e21c61918ee6eb3d2ad65",
+      "textHash": "60b2f933",
+      "reconstructedSourceSha256": "04f7905e69acaa2cdd77af3dd03fe1ae334f16cc23273f37d3ed2b48f8979513",
+      "words": 366,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Fourteen pairs: signal ambiguity and labor disruption, traditional tree categories, coral and pearls narrative, Jerusalem restoration, alternate myrtle homilies, persecution and irreplaceable martyrs, location question.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "ancient-plant-taxonomy",
+          "status": "note-not-correction",
+          "heEvidence": "ארבעה מיני ארזים",
+          "proposedNote": "The traditional grouping of cedars is broader than present-day botanical genus Cedrus; the exact species corresponding to the Aramaic names are not always certain.",
+          "heSha256": "4c8067e085d81769c838615d7c7e089fcd112c12477c0a38fc676d63600da4fe",
+          "enSha256": "315cebc7b01a77197825d6e7f334c116cbf3e0a46ba1533bf8448d95cf314200",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "inconsistent-identification",
+          "status": "note-not-correction",
+          "heEvidence": "תדהר שאגא תאשור שוריבנא",
+          "proposedNote": "The English calls the same biblical names plane/larch and maple/box; modern species identification is uncertain, so retain names or mark alternatives rather than asserting both.",
+          "heSha256": "43598123a6c76390b76fe246d2a619b00c5087d7b93fa25f5b08454521f6855c",
+          "enSha256": "423da48cccf5e62bb07d7292f9438afb6ac64bc64bb2fb8f5d0e81ae552fc15c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "attributed-ancient-account",
+          "status": "note-not-correction",
+          "heEvidence": "שית אלפי גברי",
+          "proposedNote": "The coral collection technique and immense labor figures are presented by the text, not verified current historical or engineering claims.",
+          "heSha256": "82863912518e831bcce30f1710c6908f376d0fa1b0abbe8ecf8cc6678b30eacb",
+          "enSha256": "7dc0977a5b113c4307edfe27984d98e937032c23d26651671d9d1c0319de31fb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "number-agreement",
+          "status": "draft-correction",
+          "heAnchor": "תרתי בי ארמאי",
+          "before": "In the one belonging to the Romans",
+          "after": "In the Roman ports",
+          "heSha256": "041a173150d10cf985080c3f8de0cd4cd21d7d72247ffd88bf836b6bb751c252",
+          "enSha256": "67a07f46b40cb3008a1e8154614863f623db38a473bfef3652f936beb95c5d77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "number-agreement",
+          "status": "draft-correction",
+          "heAnchor": "חדא דבי פרסאי",
+          "before": "the Persian ports are called royal ports",
+          "after": "the Persian port is called a royal port",
+          "heSha256": "041a173150d10cf985080c3f8de0cd4cd21d7d72247ffd88bf836b6bb751c252",
+          "enSha256": "67a07f46b40cb3008a1e8154614863f623db38a473bfef3652f936beb95c5d77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "historical-scope",
+          "status": "draft-correction",
+          "heAnchor": "תחת ר״ע וחביריו",
+          "before": "Woe to the nations of the world, as they have no remedy for the sins they committed against the Jewish people",
+          "after": "Woe to the persecutors condemned in Rabbi Yohanan’s teaching, for their wrongdoing has no remedy",
+          "heSha256": "0ea2cb4ba64d0529d927e3016509d3763ad7b883f853096040ed4e8ff7b5c6a5",
+          "enSha256": "a7e1e0e34176ca5021d63a7adf1d6054e8854e94d7c57a67cfbcd2713e969005",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "witness-variant",
+          "status": "note-not-correction",
+          "heEvidence": "לעובדי כוכבים",
+          "proposedNote": "Pinned unpointed witness has idol worshippers; pointed witness has nations. The explicit example is the killing of Rabbi Akiva and colleagues; do not extrapolate collective blame.",
+          "heSha256": "0ea2cb4ba64d0529d927e3016509d3763ad7b883f853096040ed4e8ff7b5c6a5",
+          "enSha256": "a7e1e0e34176ca5021d63a7adf1d6054e8854e94d7c57a67cfbcd2713e969005",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "41d8155ed4452e1efa4c784473bf2e8e7a7e98125ed898852cf3d8cffe265fad",
+      "proposedDraftSha256": "7df29c1af0ba07f257cf88b94c69ef15f53ce6e75c913f94186b7ded4065df03",
+      "textHash": "093b759b",
+      "reconstructedSourceSha256": "364c499b8585e4eb73033d36c9b978c8a092ffab6b0cf629894ece357cba5b77",
+      "words": 363,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Fourteen pairs: Biram/Pumbedita and distance, courtyard hospitality and Shabbat limits, competing name interpretations, witness examination and crescent geometry, aggadic celestial peace.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "source-scope",
+          "status": "draft-correction",
+          "heAnchor": "והבא להציל",
+          "before": "comes to rescue Jews",
+          "after": "comes to rescue others",
+          "heSha256": "302a6d1fe67cd7c8100b002d0c34864eec87069dfe41eb24b3421d115b52e6b4",
+          "enSha256": "8b64c8243e619d2172c0ea51baaf4542d4dbea7c49c3e258df6990fd6902e4f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "typographical",
+          "status": "draft-correction",
+          "heAnchor": "לישנא מעליא",
+          "before": "an lofty term",
+          "after": "an auspicious term",
+          "heSha256": "05f30e4230cbbccd7cea61e1dbbe615408082b5efaa79dc8cb4e5b828eb8615f",
+          "enSha256": "5c437eaf58cd8b8c4b1d247e47dfe334b7753fd8a29b85694f3431c76473ae06",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "observation-specificity",
+          "status": "draft-correction",
+          "heAnchor": "לפני החמה",
+          "before": "he saw the moon in front of the sun",
+          "after": "the moon’s concave side faced the sun",
+          "heSha256": "7a33ab314f1454d4e2c0e251946a9636c0de6856a6e5b238db77c291e9a1d6bb",
+          "enSha256": "aa2f7ab8d752826a272d91457563d77eedea82a0f42ed89e2dc4c2e50b39929f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "attributed-homily",
+          "status": "note-not-correction",
+          "heEvidence": "דחלשה דעתה",
+          "proposedNote": "The personification of sun and moon is the aggadic explanation; do not present this as a physical mechanism.",
+          "heSha256": "d2a9a9c5c446d264f3291161ee0f2206a90baf7745eb2d6ac08843c643a6bd99",
+          "enSha256": "99a061b02221887eefe159b188c6f75529b0d3cd2ee975eac311683dfa44bfc9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b6004a945e462c219f6a9c5530557a5935a23f6e110c30fda0a7daf026bf1165",
+      "proposedDraftSha256": "af36183d04d1910bda4fae5e0c97d9a780e6c77de8447f74d0600cddd72f3a46",
+      "textHash": "8beff436",
+      "reconstructedSourceSha256": "7fff55a336a57291ec8700808b9f41f6fe1dfa34492da0cbed7d7eb740f21cfb",
+      "words": 402,
+      "rangeCount": 36,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Twenty pairs: seasonal observations, discrepancy and indirect views, chance sighting, month proclamation and three rival views, Abaye’s unsuccessful proof, diagrams and image-making question.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "ancient-astronomy",
+          "status": "note-not-correction",
+          "heEvidence": "ימות החמה ... ימות הגשמים",
+          "proposedNote": "The seasonal distinction is the text’s calendrical examination rule; actual apparent position depends on date, observer and lunar geometry.",
+          "heSha256": "2f1b68d8ef5468653ca1a07f7766c55be1657b4e015049542b009b1927abd482",
+          "enSha256": "89704ff5a723a9e1fe9899f504481b822936612ae1b5d1965e27219bd77db0da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "visibility-precision",
+          "status": "draft-correction",
+          "heAnchor": "חציו ברקיע",
+          "before": "until they see the entire moon in the sky",
+          "after": "unless they directly see the entire visible crescent in the sky",
+          "heSha256": "5da4d57cd0ce82b811db9f951e889ea2d26c91ee6531ca5f2c889944c8e9c785",
+          "enSha256": "0a1367c4d07b40bcead4213889da52198de3a4862c275f0a6f2bb2e842671c48",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "מעובר אין מקודש לא",
+          "proposedNote": "Abaye’s inference about the following day’s proclamation is not accepted as a decisive proof; the next line explains another purpose of the mishna.",
+          "heSha256": "a8090c3f908839464e3e74e227ace10447bb1bff7f072c8920c75b7934439f5d",
+          "enSha256": "eb896416f92ace618932ff0ea8cfe364042888af5a7bc22b945db87720dc1ad5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "source-precision",
+          "status": "draft-correction",
+          "heAnchor": "בטבלא ובכותל בעלייתו",
+          "before": "drawn on a tablet that hung on the wall of his attic",
+          "after": "on a tablet and on the wall of his upper room",
+          "heSha256": "6040edbb3669e9d8e905267767d7f17db1b44d02e1fe273dcff356afc37cc393",
+          "enSha256": "e564aa4e72cffcad3c0ba8093f5e2acdb68fdb3931df046ac6ddcaea1f14e50c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "citation-variant",
+          "status": "note-not-correction",
+          "heEvidence": "לא תעשון אתי",
+          "proposedNote": "The Hebrew annotation cites Exodus 20:23 while the aligned witness cites 20:20; the next side cites 20:19. These are verse-numbering traditions for the command, not necessarily different source texts.",
+          "heSha256": "6840f2bbd7021997df3c2cd7d7018f3264c0645184b658ec8e5bbf44aa286f37",
+          "enSha256": "dae750bd79f80e287ac16443e4aa3a7a044dbfce042e2e26d8c34ef0e5736b72",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "לא אסרה תורה אלא שמשין",
+          "before": "the prohibition does not apply to these objects",
+          "after": "Abaye proposes that the prohibition does not apply to these objects",
+          "heSha256": "a4a256f0ae6273fce6a57f2f1841f25d8082ea5ec997affb412bdbd11c72bb86",
+          "enSha256": "9ffc02e1e7747db97bc4e92aa53b7a8cc3e81980379090e530d653cc7eb2eb4f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "395ac3f6142b6c6c2817e7470fad7732fa762748194c4cec27fc4ccdd219c8e8",
+      "proposedDraftSha256": "9dee542855af70cf2f04527089338f0179f1ddd4d492693342d54e1c5c0a108b",
+      "textHash": "7e54ddd0",
+      "reconstructedSourceSha256": "cd2b677c6442262d52b60e95b2ef12927324f49998afad05a85830036b4501ec",
+      "words": 315,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Fourteen pairs: menorah replicas and materials, progressively challenged Abaye interpretations, worship vs making, possession and protrusion, community and piecemeal or educational exceptions, next mishna.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "opinion-status",
+          "status": "draft-correction",
+          "heAnchor": "כדרך שעשו מלכי בית חשמונאי",
+          "before": "When they first purified the Temple they had to prepare the candelabrum out of wood",
+          "after": "On Rabbi Yosei’s account, when they first purified the Temple they prepared the candelabrum from wood",
+          "heSha256": "b8e5c82ea819d128f98da8260de9d522b8c27d8c7e2f9dafcededf10c74aa580",
+          "enSha256": "ad03d470bd848bd57688025d16c70db39e5ca24abcf0c43a5c66d47731f38483",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "דמות ארבעה פנים",
+          "before": "However, all other images, which are not the likeness of the ministering angels, are permitted.",
+          "after": "This is Abaye’s provisional explanation of this particular prohibition; the next objection concerns the human face.",
+          "heSha256": "4dac4f538eeadb0cbaa9793e4925590bfb39e2f4e4f2a13380c60c8d9101f99e",
+          "enSha256": "2bbe6cc5c0a19ad44f062e85b8bb5ae2c6bfc6764cb40f46449481330df0dd08",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "scope-of-restriction",
+          "status": "draft-correction",
+          "heAnchor": "פרצוף אדם",
+          "before": "it is prohibited to form an image of a human being",
+          "after": "this baraita prohibits making the likeness of a human face",
+          "heSha256": "373c6e40e5dfe68c15d34c378ed06ed99fdaff124c1a34b7455600d6f9d45fb6",
+          "enSha256": "d6644b1d54f549cfec545390f291296d0d28d3cc101a41b4d51717bd0d88f583",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "כי תניא ההיא לעבדם",
+          "before": "there is no prohibition against forming an image in their likeness",
+          "after": "this baraita alone does not establish a prohibition against forming their likeness",
+          "heSha256": "ee08d09e8afac65d73120af48702786a99870caa6f55d6dba251c7d6951feff9",
+          "enSha256": "354d20f106814d7f5835290cce6a010bdf42548d0deb369e5cd81a58c8a92455",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "scope-of-resolution",
+          "status": "draft-correction",
+          "heAnchor": "דפרקים הוה",
+          "before": "Only complete images are prohibited.",
+          "after": "The piecemeal construction may distinguish this case from a prohibited complete likeness.",
+          "heSha256": "bffa48570cab9f9905b81f7b988391aa108227c96cc3d04ae1d2de4a0fc3986c",
+          "enSha256": "1410157d22b7f85d4c30c203b23bcab04bc70f99066ad7ab4ccad0ea0b0c50d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "scope-of-education",
+          "status": "draft-correction",
+          "heAnchor": "ללמוד להבין ולהורות",
+          "before": "it is permitted to do certain things for the sake of Torah study which would otherwise be prohibited",
+          "after": "the derivation distinguishes study for understanding and instruction from study for performing the prohibited practice itself",
+          "heSha256": "fd440ee2e6851832134f7d357e5b50673599219a9d8e80275f33f3e1466695e8",
+          "enSha256": "8ca9c365839428fced8110e52cdf7f69bcaaa1ca3225203c922f16f500ce81a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0b2f99231cd94314ad42f06c0ea695e472d426852b477b38bba6ba37860fce8c",
+      "proposedDraftSha256": "075d1c784bbbf8a0f5e3f16d0c1ba9df58b504c9034e7afd85a089a02f986e71",
+      "textHash": "be971299",
+      "reconstructedSourceSha256": "18e56e614a838b7fae9ad083cf9c97bc2297816eabca59328d821c7577ffd3f0",
+      "words": 507,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Sixteen pairs: two witness incidents, dissent and court authority, Yehoshua’s appearance, lunar-course and inherited interval, eulogy and consolation, names of elders and biblical judges.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "opinion-status",
+          "status": "draft-correction",
+          "heAnchor": "עדי שקר הם",
+          "before": "as it is impossible to see the new moon so soon",
+          "after": "on his view it is impossible to see the new moon so soon",
+          "heSha256": "c8c356bddda2d1c165458a6e5b5385e7d182f97ca4037c01fb9bcfd7e97c8bec",
+          "enSha256": "be22c45415a66f6391f21ba908a3c04c211e8a35013305fc604308f604a7fb27",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "authority-scope",
+          "status": "draft-correction",
+          "heAnchor": "כל שלשה ושלשה שעמדו בית דין",
+          "before": "has the same status as the court of Moses",
+          "after": "has comparable standing as an authorized court for its own generation",
+          "heSha256": "93c256ea0379cf80cb653b1a2846b16a36584201f2b2444aab9a9fb1777c67ab",
+          "enSha256": "08111f3782ee78c4b3230f5046a99a4f131ddd1d5eaae81efdd342068067c40f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "unsupported-superlative",
+          "status": "draft-correction",
+          "heAnchor": "רבי בחכמה",
+          "before": "as Rabbi Yehoshua was wiser than anyone else in his generation",
+          "after": "recognizing Rabbi Yehoshua’s wisdom",
+          "heSha256": "e21b02f853d8c94558c31ecfb0765fbfba3dae7a96bdd9e4d06f399ff82f6919",
+          "enSha256": "2ac2f6baa8b9997f0681df92252ab99ef1e2f4fb797a5c5ccf49104013bea194",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "ancient-astronomy",
+          "status": "note-not-correction",
+          "heEvidence": "שמש ידע מבואו",
+          "proposedNote": "The verse is interpreted as contrasting relative regularity of solar and lunar courses, not a literal claim that modern solar motion is identical every year.",
+          "heSha256": "8d54d51154a5176ed4776061bee9634c540388a84f6972222c415b31e593fd73",
+          "enSha256": "a7f63e69dfe4de29ffe2c6a3e5bf3638ab5928d63c4be6af50cb2597388254db",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "mean-vs-minimum",
+          "status": "note-not-correction",
+          "heEvidence": "אין חדושה של לבנה פחותה",
+          "proposedNote": "29 days 12 hours 793 parts is the traditional mean synodic month used in the calendar; actual intervals vary. Preserve the baraita’s literal no-less-than wording as the attributed statement, not modern scientific minimum.",
+          "heSha256": "4a8b9dbec36bd3d9d6802f162a2f75fc9c83209be5a5e8cc6b9663f77b317606",
+          "enSha256": "e90a02626c88c4f5d06676b382942be235aa42829bc6bc87feb8a60625efcf1e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "motive-precision",
+          "status": "draft-correction",
+          "heAnchor": "לא מפני שראויה לכך",
+          "before": "not because she was worthy of this honor",
+          "after": "not because her standing was the reason for such an extensive eulogy",
+          "heSha256": "8dedf7b9ddc050301545509e1820a3183c429f353f066d4f0cafc5101f8967ef",
+          "enSha256": "fa527a5c6a7a12b2faf980e5e2a8090ddde5a2d5a334388982234e80ed08f15f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "authority-scope",
+          "status": "note-not-correction",
+          "heEvidence": "אפילו מזידין ... אפילו מוטעין",
+          "proposedNote": "The teaching validates calendrical declarations within the authorized court’s jurisdiction; it does not confer blanket authority for intentional misjudgments in other matters.",
+          "heSha256": "a71421789ba9305d66e39d3ba2ce3d069d363067296866c896f2c15af1e2fa97",
+          "enSha256": "fcf89f25bad756bd1cb99c448482aa891daa9598c3a7260bfa1173fe9354a8c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c367d6c0bb1eff2831f26bd1260ade629c342f86d5fc235a6248b3ea9a039488",
+      "proposedDraftSha256": "eea048877097541e18bd08e7c9650f98942953f2ed477003bddfe6f01b7f6b5f",
+      "textHash": "6b8fa8c0",
+      "reconstructedSourceSha256": "8c716506a593f6f44fe8c60017cbd3a6f0827fce979a12ddb02d033764e293fb",
+      "words": 442,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Eighteen aligned pairs and missing chapter colophon: appointed judges, Rabban Gamliel’s praise, declaration deadline, alternative case and monetary contrast, own sight at night, expert rule, witness/judge challenge.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "authority-scope",
+          "status": "draft-correction",
+          "heAnchor": "נתמנה פרנס על הצבור",
+          "before": "all are required to heed him and obey his rulings",
+          "after": "he is treated with the standing of the duly appointed leader in the context of this discussion",
+          "heSha256": "69dae9d2fb0c9380f922b071f1389e9e226424a46757dff555f01eb497f87adf",
+          "enSha256": "5670eb029f4e9ff7fb36c0a4f57ad9998bb3587deb47fcfa9f705a3b6fc7ddbd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "logical-connector",
+          "status": "draft-correction",
+          "heAnchor": "נחקרו העדים",
+          "before": "and the witnesses were interrogated",
+          "after": "or alternatively the witnesses were interrogated",
+          "heSha256": "47a7977edbc3c143f21f47f9dc8eb11345890a997db8d8e16e247e60e051e4cc",
+          "enSha256": "8a2f415c162179848c132385312182b05b68d53e88da757962c77d5ead1e1bd7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "scope-of-declaration",
+          "status": "draft-correction",
+          "heAnchor": "ולא ליעברוה",
+          "before": "the New Moon must be declared by the court",
+          "after": "a public sighting alone does not avert the need to extend the previous month if the declaration misses the deadline",
+          "heSha256": "fb3ea12a0ab5f47a1b87235ce6f3379e84a2a800a557808fb54427dce4ddbfe6",
+          "enSha256": "23cb7b9eba4ba3dae996f635589bfc1c26dae97e609203a62064ce5185e00854",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "legal-stage",
+          "status": "draft-correction",
+          "heAnchor": "דנין ביום וגומרין בלילה",
+          "before": "may judge the majority of a case during the day",
+          "after": "may begin adjudicating a case during the day",
+          "heSha256": "480777165652fb04207512e94653e6ef56fa70065f264383d2b56050d44b1d54",
+          "enSha256": "a97f07ab3e14e66957e9cb93f7265c9e88fddbe2f1bc6fa780ef6f06385c336e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "legal-stage",
+          "status": "draft-correction",
+          "heAnchor": "אימת הוי חק בגמר דין",
+          "before": "the primary time of a judgment is during the day",
+          "after": "judgment in this context means an act that must occur during the day",
+          "heSha256": "bd89b38629d39b597da2021b1c2966cf324a4f4ba1c2453337071b4546ea176c",
+          "enSha256": "9f28a65910d1722d92c5bf1cf7bb7e62b842b89d78d29581fbcd61f0234cfb02",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "witness-variant",
+          "status": "note-not-correction",
+          "heEvidence": "ותנן",
+          "proposedNote": "Pinned text parenthetically reads ותנן (we learned in a mishna), while aligned English says baraita. Preserve the textual variance.",
+          "heSha256": "9191a7e47a9ab206c073e997f0c3ced6e7b69aa2b715e7713f2bde5ae01e8f6c",
+          "enSha256": "cb01e50d609f0d72d37432bc53e0b9d0dc6580975989407ed27336eae77e41b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Rosh Hashanah 25b chapter colophon g145–g149",
+        "source": "הדרן עלך אם אינן מכירין",
+        "translationDraft": "We shall return to you, If They Do Not Recognize Him.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "9fb6c46206273976cd8d2c0f9a1cc5b7baeabcfc446c8cd48be9b4c481d200d8"
+      }
+    }
+  }
+}
