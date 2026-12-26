@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "62a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b14745aa590cbf44a3ee4c697cb6dd4773468a08877171b84f529f7a66742c3b",
+      "proposedDraftSha256": "9f660c2f9c2a6bfd87bf6cadd8fd3b0e39c9fb59e4761c647afbc4333a878c13",
+      "textHash": "33f048ac",
+      "reconstructedSourceSha256": "b41526cbd3735e2560c56241cb0f134403630ca18b2153a5001bf95491e870c9",
+      "words": 199,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: ordinary and incidental wages, rental, transferred value, Sabbatical produce, penalties and gift analogy.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מכרן וקידש בדמיהן",
+          "proposedNote": "The proof concerns the legal effect of proceeds after a sale, not permission to make the original sale.",
+          "heSha256": "5fa81902243d7cbc61750803a423aec6537e24cde049a8323e2bad46f3b3412a",
+          "enSha256": "81ce0c1f7ae1f84ecf3828d169e832c00310002ac2835227af0d8e1b89beee16",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "לקוט לי בו ירק",
+          "proposedNote": "The extra word bo is crucial: it specifies the purchase value rather than a simple wage.",
+          "heSha256": "e5408a2f2756cbc1d561080891a96634590703b66b5b117453a10925455cf260",
+          "enSha256": "4b0e8682bb2f6e18d3036d2aa3344fb163e37e2e80740656615e8e8b490bbfd2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בצד היתר",
+          "proposedNote": "Abaye’s gift explanation is challenged by Rava’s alternative on the next side.",
+          "heSha256": "87d5d434aaaab98e24caf125d743c0337fb68eb09875d2086ca6b95ed8aaee71",
+          "enSha256": "e14606b7f0bd0187ae070d9b1a4622b8835b74226305c8b49b0e1adbd8dde4b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "62b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "acb38f6af576a573975eabbff29f45cf0e19ae09c65f9eb8fe24293bec2cb0b8",
+      "proposedDraftSha256": "a707fe3d24790711fed21320d7858b3217d42a0b65c146cc3cbbf1ea732d6a0c",
+      "textHash": "bde9bb97",
+      "reconstructedSourceSha256": "db139dde64c5b53b60d4af9ff34625057aa6755d0a0db7da890c74bd20b36c84",
+      "words": 247,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: tithe gifts, driver penalty, ordinary wine, disposal reasoning, borrowing and temporal distinction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "דקדוש בקדושת שביעית",
+          "before": "the produce with which the drivers are paid is sacred",
+          "after": "the drivers’ wages acquire the sanctity of Sabbatical-Year produce",
+          "heSha256": "5cd9b47a56ee7d712facfb6e5ea8d99d12287cb65e2f9888259364d6dc914768",
+          "enSha256": "b007e38a0d74ea8be4671859b9b2ef0345eaca1ae2466365c594bd8f03e0a431",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כולם נקברים עמו",
+          "proposedNote": "The comparison concerns the recognizable status of property associated with an ancient court burial, not implementation of capital punishment.",
+          "heSha256": "774bf44fd2c719803c7d47a7417e3e5861a8ecabb10b84fabe4423d01dfabf73",
+          "enSha256": "783ad017020638ff6770e30c044d240af5c9b7ecfdff2e0f119bb31130ab9c0d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "נתן לה ואחר כך",
+          "proposedNote": "The provisional timing-based analogy is subsequently qualified by acquisition and designation; no advice on sexual transactions is intended.",
+          "heSha256": "8d5e9cf52aea45b0be0616eb74086c44f55009dc8cecc230d5f918fa6d379520",
+          "enSha256": "5dd09df5309e7170260e7347063857b80f8a4ca8b3a6de2baa0d105cafd5b575",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f2cc0698da880fd661eb8e9e572dcb43ebc7e7f8141fb8be05b3f61bbe33d2f7",
+      "proposedDraftSha256": "657bce67d17481aa78b8f1bfd17556e573a68498bad204bc8e3fefeb914c3f56",
+      "textHash": "29e469d8",
+      "reconstructedSourceSha256": "04c6b0b29be9fbdd73d0511e99bef4d6c52e438a825e496df492021ee841c8b1",
+      "words": 248,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: retroactive status, possession and consecration, unresolved question, earmarked versus generic payment and collateral.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מה ביתו ברשותו",
+          "proposedNote": "The verse supplies an ownership or control requirement for consecration, not a general statement that possession establishes ownership.",
+          "heSha256": "83372ac84574bb6d75e40cba34e4c6227ada3b7080f14700666e04a899bfc6b5",
+          "enSha256": "9207a4d5d4ed3c399dd8637fc38754468b6da8255ff53c0a011a028823241eac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The distinction between prior sacrifice and prior verbal consecration remains unresolved.",
+          "heSha256": "84b61758054ef0d2ed8eed14ce22126a17477960adbfeb1a4aef1980171b3131",
+          "enSha256": "2976ba4d48aa43516f01c221e9ae40b46cd8f9be7cdbdbe3123edd91199b049d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מחסר משיכה",
+          "proposedNote": "The passage analyzes ancient acquisition rules in the context of a disputed offering; it is not modern transactional, sexual or legal advice.",
+          "heSha256": "15ddcfd5161cdcb567803f1f4965ac123296dd5da63f8b56560b43d8c3d71dd5",
+          "enSha256": "3b190b82282ac4ec83d0e3770d55847b79f80481fe602b651fd62656d1621b21",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fe7a1badb7c5d70823f0e17b2042676850c8c61ad9ce62b37e3ccbf1606cfd45",
+      "proposedDraftSha256": "0b28d9f77893033e7b202cdd6584228f8f12c4ef0c09b49852128ff50283d006",
+      "textHash": "89cd2a8a",
+      "reconstructedSourceSha256": "443867877abc1b5e4b9ea1d024b70b00b38f677d9db97451d94dc060b9b7cade",
+      "words": 262,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: reimbursement, credit, guarantee, earmarking, advance payment, direct delivery and barrel disposal wages.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "reversed-polarity",
+          "heAnchor": "צאו ואכלו בדינר זה",
+          "before": "he does need to be concerned",
+          "after": "he need not be concerned",
+          "heSha256": "3633f63956bd42fef1e5201eab435225ac022b62823017e61e83a9abd778a49d",
+          "enSha256": "4e3e6098e286ca23df0afbb73e40c0aa94704ca6cf536038e35befbfbe923a91",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא מייחד שיעבודיה",
+          "proposedNote": "Rava distinguishes the existence of an obligation from designation of payment for the forbidden item.",
+          "heSha256": "1aff99cbd14b688c026476614b2139de892d7ad15e3073a1b0b542d5684baa9c",
+          "enSha256": "3686ab6e18e2d54730cc41665dd7e74f7c691174873591898426552df9ef0be0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "למעוטי תיפלה",
+          "proposedNote": "The question concerns payment for reducing an ancient ritual prohibition, not justification for damaging others’ property.",
+          "heSha256": "05165c1d2fa5d26a587b9e34d3eabade2a0a2e593ee3fcec88507fd99c15730b",
+          "enSha256": "aea52ce78f77ba6a2238ff4b4cf3e25f7c073e8689905a3c52bd68e0e604a752",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "64a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ff42d0d78543727dea6b24edf82951577e852f596ff9a300fbc45a07b3e0df3b",
+      "proposedDraftSha256": "49091f5b361e6d0e496a63d6870011ff047a1281de4a4f843327fac1baaac609",
+      "textHash": "b03b842f",
+      "reconstructedSourceSha256": "89589e4f6a26064e9867f1ed205b26eea982937e0a32a77b17a4f1682dfd57b3",
+      "words": 305,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: upkeep of mixtures, unpaid work, proceeds, conversion, creditors and inheritance.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מתנת חנם",
+          "proposedNote": "This is a specific ancient opinion on gratuitous gifts, not a general modern endorsement of discrimination.",
+          "heSha256": "81339a909346264ac1f2531c969fa4bf9c9c0df1de622aa2103838cd5c0f17ed",
+          "enSha256": "1861b81d2290ca4562d5fa32aa768d2b4d799815c1ca3f7a62f3a613d562f4f8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ודאי בטלה",
+          "proposedNote": "The conversion example is rejected as independent proof because the objects’ status may already have been revoked.",
+          "heSha256": "144cd6e424d9a44da2f1e88044e29a362f9e906254d3b76b398378b632185c20",
+          "enSha256": "1ad7976887d3a3a42559fdb7be24331f5d394c8dad44dc10a014e9b60c30eff5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שאני ירושת הגר",
+          "proposedNote": "The final answer treats inheritance specifically as an exception, not ordinary commercial partnership.",
+          "heSha256": "7730fae5724622f1740b6cbccb2fd5ced11e1d07003420fede16859d0d191399",
+          "enSha256": "cc96f876d0d62b0bbf9015e436211e32763183d1187206934053548bf0848e98",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "64b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0ea26982e6a4bc817e49c6cdd4f2c40d3dce158b543f6bafb4bcd33531ce3c61",
+      "proposedDraftSha256": "94fc465e5b31b378d134f56bcb52f0ffccff32153a629554434b66905de597b0",
+      "textHash": "3eca4e6d",
+      "reconstructedSourceSha256": "4c0205588d740ae20d0eb993fe241b724c47b2311a20c816976e04f4044b683d",
+      "words": 307,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: inheritance, ger toshav revocation, definitions, wine supervision, oil correction, disputed report and Shabbat domains.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "גר תושב",
+          "proposedNote": "The following baraita preserves several definitions; do not assume a single uncontested set of requirements.",
+          "heSha256": "0e64ba25574ed57f8af416f457f63741b3706bb53b65b4938d91c619f5074c7c",
+          "enSha256": "4757cf428b059f3dc3df21c4ccce1f1500302e46d6b45593337668cdadd01169",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "גר אוכל נבילות",
+          "proposedNote": "Here this expression defines a ger toshav in a particular opinion, not an ordinary full convert.",
+          "heSha256": "daec88a0446a74fe2365f89a9e12a11612e43ca0f18be6e7130c87909d37446a",
+          "enSha256": "83d5098158c23242c95960435dc32b44e98899e61d2439f170ca353dfe4fc6b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ואמרי לה מותר בשתיה",
+          "proposedNote": "The two versions of Rabban Shimon’s statement differ sharply and must both be retained.",
+          "heSha256": "00a8b1c350186d31a171248a919fee8ca03c0287f60636f8751d7af8f53fe0d8",
+          "enSha256": "1c27ea34fb1dfdf25b8e1579b9d998b339172264eed8a03db2354d416d27e428",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1415ab083be944942ea071ccfc13227e3f9e8e1afbaff41027dfa7395b423631",
+      "proposedDraftSha256": "5546c674b36c7c2da8eb6b482f749ad8584f9221796f80fcbf33805538b3ddcc",
+      "textHash": "3df1ce3b",
+      "reconstructedSourceSha256": "0977b7e9ef41ff869bbbffa437494adcc64282cc734361bd789cf5e41e44aee3",
+      "words": 407,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: gifts, formal resident status, bar Sheshakh narrative, afterlife verses, wage structure and donkey rent.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "קיבל עליו למול ולא מל",
+          "proposedNote": "The statement is limited to someone who undertook a specific commitment and failed to fulfill it, not every ger toshav.",
+          "heSha256": "456d0847add644da21b0dded0ff2636a9798214a43f845526d81e60a3ee9dbc6",
+          "enSha256": "e973d5412ebc310709e464889c1b78fb6e6636d04dd093104906309a361db242",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פקע עיניה",
+          "proposedNote": "This is a literary narrative of an uncanny outcome, not evidence that words cause physical injury or advice to cause harm.",
+          "heSha256": "2ea3cc560e0721e9a6fc176114b054ed6c50aaf8fd8b42676f2d04b1842530d3",
+          "enSha256": "dd4dbc536fad8cc30f487d57478e30184f932c93c93b05a0ffdde7bb573a50e4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חבית חבית בפרוטה",
+          "proposedNote": "The separate rates allow permissible portions to be distinguished from the prohibited barrel’s fee.",
+          "heSha256": "7db4a2c83ef74482b53e8b882541722808cdbcbe836805782d28600e25b4f730",
+          "enSha256": "e0dc6e95ac9ff51715b5682905eb5e08216bd3b3754380ef4ab9ebaf909a8f88",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "33029eea2164f7616b1307bf45eca409dd3da829ce33c3bddf00b55ed8d2d404",
+      "proposedDraftSha256": "684c9c271f660a1fe790da1c415f66abaefdb3ebb0035cc5f0f6d8e2f01b1d96",
+      "textHash": "4e79aedc",
+      "reconstructedSourceSha256": "76b856a1c619870c2e8cbbe050316ead7e724f6fa45b9762d4d7c21e0220c892",
+      "words": 235,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: wine seller, crossing, payment, grapes, flavor, dried figs, mixed textiles, resale and wheat seams.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "הוה שפיך להו",
+          "before": "Rav Ika was accepting a wage",
+          "after": "the father of Rav Aḥa son of Rav Ika was accepting a wage",
+          "heSha256": "abdb0eeb711f2f6c66615a2972772b5c42dbaae7285d1d0c7c913d8913cc6be8",
+          "enSha256": "0dc6d9f93f656a22d2dcb075fc0c79ecda09e879e4761031aeb54ca738b07c42",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נותן טעם לפגם",
+          "proposedNote": "The principle concerns detrimental flavor from an otherwise prohibited ingredient; it is not a modern safety or spoilage test.",
+          "heSha256": "e9f33cfe71cc7c3067e4c56b630e689d831c69240399d5e17973a51e8f741829",
+          "enSha256": "8ffee4390a2a01c30c04e00fb9d94001c12f75cf23718ae0499829d9989f5ba7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הדר שרא",
+          "proposedNote": "Rava’s revised historical ruling addresses ritual resale concerns, not a present-day recommendation to conceal product information or compromise food safety.",
+          "heSha256": "31ea954a174bd960fec0dd9a493f542b9280410871103c797a863c46c5efe6f9",
+          "enSha256": "4ce3718b0c8f060e5ec368948c07358ebd3ed5c515e4cfb84a10a2f5d8599013",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
