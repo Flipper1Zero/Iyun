@@ -1,0 +1,378 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "26a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "616300c0877ea55d530abdc978e2bb54411630b87ec1fc28957c77970b13b215",
+      "proposedDraftSha256": "147f7e0582d9e8950141b5d1c3a92eb67b22380712dc3ae794da167bbb222ed7",
+      "textHash": "405e2d79",
+      "reconstructedSourceSha256": "755f7eb3afe012811043d40d5bf574d01d6904405f4750bdf3042b6fb15d0fce",
+      "words": 343,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 aligned pairs and 21 ranges reviewed: alternative scope, expert authorization, Eduyyot proof and refined burnt-offering question.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "three accounts",
+          "status": "draft-correction",
+          "proposedNote": "Rava identifies three descriptions of the scope of a dispute, not three independent disputes; prior expert permission remains common ground.",
+          "heSha256": "2a182cd7bc29392a935a1950c0b8da34cd7b61675a63760ebe51a164293865e5",
+          "enSha256": "e26efe97b84ec0a27ee22ee8e45842acc63ad583f0a7c2e21639c1176402b1ae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "case distinction",
+          "status": "draft-correction",
+          "proposedNote": "The cited Eduyyot case expressly says slaughter afterward; do not replace that fact with a generic reference to death.",
+          "heSha256": "f4260a03b7b237e08f23b0fd9fec930da2770f04edfca3b7a7f066776ea0d3c5",
+          "enSha256": "d7e084dd8da89742ee6444044737ae3708d7dd497f37d8e8231630ae8e6a2b4c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "case distinction",
+          "status": "draft-correction",
+          "proposedNote": "The dangling-wool clause is ultimately established as describing valid slaughter, not a firstborn that died unslaughtered.",
+          "heSha256": "06060bd3ea87bb7810ce1f69ffcef843d77661d45da9e068b685e4f299fb8b22",
+          "enSha256": "2c85b22b1b165027da9cc654a0955b263fb3972c49a0f72313ec62da13cf47da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "26b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ede5f3e14e231244072b343945400aa50f0027e20d1e1a8ab66e800e559cbc5a",
+      "proposedDraftSha256": "60d277636573094f67a611ce14d828206590a183f58798f41dcdb303f91204f9",
+      "textHash": "5b312c46",
+      "reconstructedSourceSha256": "e664a1bf70f4df60973dfbe032807289bf1cc9cdb73c26ebefa7608c0e3b5c8b",
+      "words": 429,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 20 aligned pairs and 29 ranges plus separate unpaired chapter colophon reviewed; burnt offering inference rejected, waiting-period derivations and compensation issue preserved.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "case distinction",
+          "status": "draft-correction",
+          "proposedNote": "The dangling-wool framework established on 26a refers to slaughter rather than any death without slaughter.",
+          "heSha256": "6d35c6b4ab01ba1a38562f98d1bc4a6d50dcfaecdeb319923ece6326a75a5c04",
+          "enSha256": "e880ff44a988e46d4020831633e9076cea0e466db99102ee432fc077fef4d471",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "scope of explicit wording",
+          "status": "note-not-correction",
+          "proposedNote": "The source expressly names teruma and tithe as dues in this wage prohibition; the context encompasses workers at several kinds of premises.",
+          "heSha256": "4cfc22379d4f83c122c2aafec617a35a32c04995ab9b1017e041ca547a5130b7",
+          "enSha256": "9c31fcb3df6d2e38811f910f78f75b60d77d3a5bb913fedc9ced6d9af10f7987",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": [
+        {
+          "rawIndex": 6,
+          "category": "blank-comparative-English-chapter-closer",
+          "status": "separate-unpaired-source-note",
+          "proposedIndependentCorrection": "We shall return to you, One who purchases an animal.",
+          "evidence": "Raw daf array index 51: 21 merged Hebrew and 21 English segments, raw segment 6 is Hebrew colophon הדרן עלך הלוקח בהמה and English empty. Filtered paired array has 20 units; pinned range g122–g125 contains only the colophon.",
+          "hebrewRawSha256": "85033dd45387f345b69edb5f937982165e01a06ba67b35ee8885fdac0f6ef834",
+          "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "pairStatus": "unpaired"
+        }
+      ]
+    },
+    "27a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "59fff7aff1db33bb553b011caa41dcf73e2c7e442f36f1ab336d99695ef070ba",
+      "proposedDraftSha256": "ce40e2bc92893b01f4b5fd150e4a995b2d45196c3c75d1df066a4b1722418759",
+      "textHash": "5eed1c22",
+      "reconstructedSourceSha256": "c38ed3790477a1f9f45317ac9e3bc55e994e7303b09120e5b83e66b21d473832",
+      "words": 222,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 11 aligned segments and 13 ranges reviewed, including discretionary benefit, outside-the-Land distinctions, and incomplete dialogue.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "ritual distinction",
+          "status": "note-not-correction",
+          "proposedNote": "The concern is treating priestly gifts like ordinary items after payment, not an inability of an eligible priest to sell gifts already received.",
+          "heSha256": "4981025a3e987be3843937c8704f6134e2c2d87fa593309ff91d26fb9f9d541f",
+          "enSha256": "826d3186777f05d5c473466ea9fa6a66d0d8f859c1fd3f55b06d488d73692db4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "historical ritual practice",
+          "status": "note-not-correction",
+          "proposedNote": "This is a recorded ancient nullification practice in teruma law, not contemporary food-handling guidance.",
+          "heSha256": "11348176daa7281661d360e91afb36169955cd8719d883f74e235d0aec307959",
+          "enSha256": "f6f83099a94c057db8c555746718a7c08d462d4e9ac6a44c654d19d1dc751c1b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "27b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "34b7f6d7c44cd92fce94314ad8d5feb9b1d89d6c28e7e2f2508adcf1678ea2a1",
+      "proposedDraftSha256": "e65be895be668f60d48b3e77036338f337dc17298f90f3bfb39df0312c723ebd",
+      "textHash": "0d8643df",
+      "reconstructedSourceSha256": "fac580118d5076cd9dbf4ae4de425616798abae072619cf6470a98908c710eda",
+      "words": 179,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 7 aligned pairs and 20 ranges reviewed; two rejected immersion teachings, age calculation and competing duration sources.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "scope of rejection",
+          "status": "draft-correction",
+          "proposedNote": "The two rejected rulings would require immersion for corpse/contact impurity before partaking of outside-the-Land teruma; do not read their rejection as a blanket ban on consuming it.",
+          "heSha256": "e2d15ca3e372b3a6597058549e765fcbecf9f0a7860d4d6c6535a83d8ebde1e6",
+          "enSha256": "68acf439a44f3092e28860f69131dba19fa52b39e800444ff50811676ca89332",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "question precision",
+          "status": "draft-correction",
+          "proposedNote": "This question concerns the source for the animal's own annual cycle, not the two-day eating duration.",
+          "heSha256": "5f37c24fd4b305aa290a1d75f40a9f1990df238addb3c4677f15f7de824ef556",
+          "enSha256": "893254d946ae75287f2c6e10c886ff72e2584e6641cf17d142d7f5542ab5f337",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "28a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9d24289f1c5cbc45f6848a0022261ee669b2dda3b8e4c6b406077de5491d189b",
+      "proposedDraftSha256": "0a81f9224bfa577dec6687422586c296c79b4498968af12b33aacac2c2d181be",
+      "textHash": "7ecaeab5",
+      "reconstructedSourceSha256": "2518897058b4034e170501f95b958c69f9873056f4a9e256995bc98ccd926b4d",
+      "words": 386,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs and 26 ranges reviewed; scriptural distinctions, first-year timing and competing variant, expert evidence and penalty distinction.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "time arithmetic",
+          "status": "draft-correction",
+          "proposedNote": "The cited example yields thirty days total from the blemish, fifteen before and fifteen after year-end, not thirty additional days after the first year.",
+          "heSha256": "97dea9fd286f9d7d6eb50338593f0b258f50a05381209a31e088341c26593c29",
+          "enSha256": "c02cd229cf8041a26962743692a70651a1b3484792b821dd0ed8ed4f54472e05",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "variant specificity",
+          "status": "note-not-correction",
+          "proposedNote": "The conclusive refutation targets the alternate attribution of a full thirty days beyond the first year, not Rabbi Elazar's first version.",
+          "heSha256": "2bd8efd607e2f55c9f92a5460abc5ec973d179e36b97b4238638139f839f81a4",
+          "enSha256": "8831680063e9bbc00557dd2b2504045247fccdfd322018ac19785dd398362c4c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical classification",
+          "status": "note-not-correction",
+          "proposedNote": "The distinction between changing eye blemishes and stable bodily blemishes is a rabbinic evidentiary category, not a modern veterinary diagnosis.",
+          "heSha256": "6ebd78bc6e95391d0a31c12fad9fe0bb28620c4f0cd7b3b4cc734da68523e17d",
+          "enSha256": "df0207c4a327439d21abea6a2f12bb24b0c7399b8051526dfbbbc18691aa9700",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "28b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "df011b6998c68a5dddcfbfc7b88be2558ed138b0b4ca4e939122500ff2e7028e",
+      "proposedDraftSha256": "fa224f08c95ebee4e6552ecec27b0a3ab36783a2273bb2af1104d77aaf890da8",
+      "textHash": "2befc9ab",
+      "reconstructedSourceSha256": "331bfafb2a71f4dc54ae0303b44b38646205cef5c0710e37a0f63a430e4bc81c",
+      "words": 330,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 paired segments and 24 ranges reviewed, with direct-damage examples, actor and legal exemption precise.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "terminology precision",
+          "status": "draft-correction",
+          "proposedNote": "The inquiry concerns corneal blemishes that may change, not a universal assertion about the entire cornea.",
+          "heSha256": "e54dcb666822276f2276c74771d83ebd93208fbde9c2566d0a0a668b262bffb1",
+          "enSha256": "ccfb0e6b28481754540131b4a027ec0b47764472d92eeaa6894641efdab34efa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "scope of decree",
+          "status": "note-not-correction",
+          "proposedNote": "The reduced compensation is attributed to the small-livestock decree; the surrounding explanation is a historical agricultural/legal context.",
+          "heSha256": "7e8e0569e8917217161cdb30db4f848fafd5d2a28df7bf89ac7a00463b9941e4",
+          "enSha256": "1d8d865f68f883530aaf7016cddd38c362769ebfa9e5d1fc23851b75991b5ed3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical legal terminology",
+          "status": "note-not-correction",
+          "proposedNote": "Tereifa is the ritual legal category here, not a modern veterinary prognosis.",
+          "heSha256": "3cdb12d38cbd557e16ece637a23440038c5cc917a15a9ca778f9eddb0fd756b8",
+          "enSha256": "7726a9c172796d9fd5e293125200ddfbac4d655940a6dcbca7f179ac704bb916",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "actor identity",
+          "status": "draft-correction",
+          "proposedNote": "The Gemara asks whether the judge physically transferred property, not whether the defendant did.",
+          "heSha256": "09a51976ef0882202c4853344f930af88444267fa3d2124994c79657f52cea21",
+          "enSha256": "a2c2e74f9a34d3043b67f8d4299d79ac7c48b71737564e777dce6906a05e44a0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "29a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f3526c76e82f9899d28b77ef9ce496f33d6367b237882c2b2bf090db12fb9c46",
+      "proposedDraftSha256": "b67a2eca9069e73bebfa9fc7b3e92b50a8f6766c3efef02effcb290b9ed17ca0",
+      "textHash": "0b26b04a",
+      "reconstructedSourceSha256": "f4190cdb0a5b4d4410ee33ebd8ac86f3b32d8e2ec3b7ea591b57897d7a13d255",
+      "words": 256,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs and 17 ranges reviewed, including incentives, fee once per animal, reimbursement vs wages, free teaching, and ritual distinction.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "reversed suspicion",
+          "status": "draft-correction",
+          "proposedNote": "The suspected distortion is declaring an unblemished animal blemished to receive the fee, not declaring a blemished one unblemished.",
+          "heSha256": "0d37b568736c3890a620bbbd57581e98fd06ee6cb4d897c5d676ae13236b3cb6",
+          "enSha256": "e3e54427c73994a8c0a8f407a0fb6cdfdae7091abc567cccf80a9c4d6c51a257",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "overbroad gloss",
+          "status": "draft-correction",
+          "proposedNote": "The contradiction concerns remuneration and the value used for betrothal, resolved by distinguishing ritual labor from material transport and collection; the source does not make an unqualified prohibition of all benefit.",
+          "heSha256": "d903b5b3f0861f94b88e48baa5456d5152aa2e60840d29ce14e97d7d5ca1ba3f",
+          "enSha256": "e5b0dfa64f4c27f13a3e46b63ccccf87c8bc7fe31be46a14bd3a4aebda730c0e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "29b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ef9c004146d805be3bb7b579f72d3bf463cde5445463e9578d7792ff00716657",
+      "proposedDraftSha256": "3a1a1f14a3fee825b5dc8d49742aea59925a2f8f9a5665aaf18fb1c9fb519882",
+      "textHash": "7f17671c",
+      "reconstructedSourceSha256": "09503cce1206c99294cc976ea5288133265b088a3ae59d7feb0506e14785f1e0",
+      "words": 216,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 paired units and 22 ranges reviewed, including rabbinic impurity, idle worker compensation, fleece gloss, flax terminology, and exact narrative boundary.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "material referent",
+          "status": "draft-correction",
+          "proposedNote": "The preceding Mishnah concerns flax; the witness's gloss unexpectedly changes the material to wool, not specified by the Aramaic term. Use plaited material in the flax context.",
+          "heSha256": "7e07e1d78903958e049348b8e8fb56b3689fa19f4171a166b73bea3fac61ca7c",
+          "enSha256": "1bcc59de76fc4079d930e36392234ce5c17530a2086091a54904be74d01b26b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "narrative boundary",
+          "status": "draft-correction",
+          "proposedNote": "The fish-innards answer specifies olive oil. The butcher story begins independently at the following words and must not be conflated with that example.",
+          "heSha256": "49dacb2e3a2997cc0389257b6e896b79a94517c8ed54884bd2a90aed5bbfceb8",
+          "enSha256": "4743f530cc83734fa3e5e7412be0fe19ac92b11dec60cde119b45c576f3c9a61",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "category": "historical ritual context",
+          "status": "note-not-correction",
+          "proposedNote": "The field, bone-impurity and teruma discussion describes ancient ritual categories; do not generalize to modern safety advice.",
+          "heSha256": "e336dc08d5b09b1ef308a460d6ca8a60d7f49c1218020014ad388e11e80f1c37",
+          "enSha256": "b1b19a706d52af088a05f5d5c71fe6093a402f3d01ce14c5205520bcd1f40216",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
