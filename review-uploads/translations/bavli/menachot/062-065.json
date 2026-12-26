@@ -1,0 +1,424 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "62a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "acbca6a935890add47f563ff97ce0d5265c0702fa2ca5d1f18e4d3ef85354b9e",
+      "proposedDraftSha256": "a24337d882177af091a871660b038931ae668a1f07e93555b5bd30beafdf7701",
+      "textHash": "de695802",
+      "reconstructedSourceSha256": "909afbc0c7a2f002e4117c08108bd0156d71b7a20fc755b53d934b3280b40a30",
+      "words": 485,
+      "rangeCount": 26,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: seemingly opposed placement verses, competing views on loaves and lambs, al as adjacency, reasons for waving, alternative verbal-analogy principles.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ברוב עם הדרת מלך",
+          "proposedNote": "The stated basis is honoring God through broader participation in the service; do not conflate this with an explicit invalidation rule.",
+          "heSha256": "656eed88facea2e3054cab62b83f16a9a125a670b50722204f5399776d94aa0e",
+          "enSha256": "50a1a5b745c8c43ddec34471962092ea1bb6c4b2297693f4a67fa1522639c946",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ואמרי לה",
+          "proposedNote": "Retain both possible directions of the Rav Hisda–Rav Hamnuna exchange.",
+          "heSha256": "a516d40000c399af0d85981a43d65f165cb1720e5f3eb7721f6e00d3c95f785f",
+          "enSha256": "d8b3256c28d4bf28aaf7b2d03a720041b79714c51a40ad950c99363089057757",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "אמר רבה וכן לולב",
+          "before": "Rava says: And one should conduct himself similarly with a lulav",
+          "after": "Rabba says: And the same applies to a lulav",
+          "heSha256": "120c7c8dc0367b6d4752a6ea184a796511344f5f25a619dfad1e360fb6318a00",
+          "enSha256": "64c137b770141bb3042076256d3192ca883e6ac78b47d303c92e5cfffb3e29eb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "62b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6283f18b7eb016db79dd5520a7d7e5b58d3c0f4815ec9799382d4d496a72bbcf",
+      "proposedDraftSha256": "6ca985cfbd66392368452d233c35acb23c2b15ff1fc3175db0b5ca3c4d5ae7aa",
+      "textHash": "51c958cd",
+      "reconstructedSourceSha256": "7823d1cd78e6969075d982910b223648fca08e91589b0a2dc5b7d1fbe0a2b349",
+      "words": 236,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: two alternatives for analogy, three kinds/two rites, three proposed inferences and exclusions, representative waving.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דבר שמתנה לכהן",
+          "proposedNote": "Rav Pappa makes the priestly portion the controlling analogy; this is an alternative explanation to the initial disagreement over interpretive rules.",
+          "heSha256": "27861726daebdc26b601a6cc3be28d42e4a186b1bda0d89dd52279afc0cec904",
+          "enSha256": "e4fab72cd019cc54455f99e766d5a37059b084e69696d156078543660fe86fce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "שלמיהם ריבויא",
+          "proposedNote": "Ravina instead assigns both parties the other interpretive rule and grounds the Rabbis in an explicit inclusion.",
+          "heSha256": "b4ad5fd1de5f3f0727a2addf9e61a9bd6ecf05fc5b7042f21c1cbc7bb856d599",
+          "enSha256": "3b07b65949314706214b5b88b97b9b472e8d08cd274296f85a1659ae4ea977a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "גמירי שתי סמיכות בצבור",
+          "proposedNote": "The received tradition limits communal laying of hands to two cases, overriding the proposed inference for communal peace offerings.",
+          "heSha256": "f28aa03eb04a3de21d977e7337027ca15c53db37d923b9658c19cbc6525b9bdc",
+          "enSha256": "699b7e42bca240f5de10f50fc45e0b1aa7b0bc7a67df2473e602a0d0ef463b19",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "51e0b3438537cd318d386e37554e77ec75c7180e041b26eca8f82a223652e87a",
+      "proposedDraftSha256": "38fd06267dab1f566ff497abb2bc1b2173bc36698b8adaefc0e7db27ddc6ffaf",
+      "textHash": "e6fa0441",
+      "reconstructedSourceSha256": "63b5e3cf37019b09e9ad53e377d95625bcc7f4e5927a7588597e1f64357b58bf",
+      "words": 339,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: vessel names/cover/depth, vow uncertainty, Beit Hillel’s distinction, oven variants, designation versus consecration and mixed-form vow.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "אלא גמרא גמירי לה",
+          "proposedNote": "The vocalized witness explicitly supplies mouth in the wordplay; the pinned wording is less explicit, but the rejected derivation is the same.",
+          "heSha256": "df199207a029f9a3dc455890dfae1f7af97b7431d70373c7073bf6237ef0ccfc",
+          "enSha256": "bfe30d50e7228c159778415564702cf4d29ef3757c26ed4275dac6b26af94fde",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אי על שום כלי נקראו",
+          "proposedNote": "The uncertainty concerns an unqualified vow naming the object, not a vow explicitly specifying an offering prepared in the vessel.",
+          "heSha256": "25f87e55bf1cae2f71f442757d0460340a426162807c6e30af5059208f6f7177",
+          "enSha256": "238818ef2235420378308d310424b68234719548419852891c3047749cef19a0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הקדישן בתנור",
+          "proposedNote": "The initial wording appears to make the oven consecrate; 63a’s subsequent challenge and response revise it to designation for oven baking.",
+          "heSha256": "23f4d3e2b72e9147cccbd5a52450c63710ad453c0c9a1924123e1c6954e43bfe",
+          "enSha256": "a5382c4227b92fa1d055a48bc85768308b30a0da7015f12ef4c4c2fca6e3254c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c7f1a66d41f45ff205bbc92c0c44cb1c02e5a588f2a2acdf2d29dd643ec6a8ae",
+      "proposedDraftSha256": "ece00a496e665256ee3f709d2298f9c3888e13a23b90bf4ea87f191f09fac120",
+      "textHash": "70f2cbc3",
+      "reconstructedSourceSha256": "323d90c33ee018c5dd2265e0aa462af11839335be89f1cb2690a67058d6f97d1",
+      "words": 354,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked plus untranslated colophon: one versus two offerings, after-the-fact distinction, new chapter on omer harvest and proposed analogy for Shabbat labor.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דאי עבד",
+          "proposedNote": "The father and son disagree after the fact, rather than in their shared initial prohibition.",
+          "heSha256": "1c39d06ece5aa23522798ab2e8e8133940c5f7e7acf571c50e5d7b170a3e1b56",
+          "enSha256": "0a2cbe793b29e847ec241642f2a5602f490592af7f93dc99a210801e5249a530",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ואל ירבה במלאכות הרבה",
+          "proposedNote": "The legal comparison concerns minimizing the number of types of labor in this specific historical Temple service.",
+          "heSha256": "d43ef9a0ca13c015f77426f7136a3b20d067dc8365f0bf08f21fda760f7ba2a6",
+          "enSha256": "e6aa5029435c33da157cf5740065d8dfc22140e1cf05ec19e7a0e69e956ed5b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "הכא נמי כיון דאפשר לא טרחינן",
+          "before": "since it is possible to perform the necessary task without the extra flaying",
+          "after": "since the required omer quantity can likewise be obtained without the extra reaping",
+          "heSha256": "4bd803a6e0847819312910ae687bd2a8766de061a55714e8f0690c4e183513cc",
+          "enSha256": "abfb03f76bc85c840f776c4a25d47edf46b14f9ec7fd0a3f6ee993c71119d5da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Menachot 63b g150–g153",
+        "source": "הדרן עלך כל המנחות",
+        "translationDraft": "We shall return to you, chapter Kol HaMenachot.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "23becfcdaae0544da08b9129fd6344abb99037d3db3f3c96bf0303cfd87dffd7"
+      }
+    },
+    "64a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "72dcd64c2d123c231293ed4b0237561661fcf085503e355440a71ca602f0420b",
+      "proposedDraftSha256": "1fae73f6b2938b1feba7575041bc982ed81a6e2dbcd20e28686ca45ccba39806",
+      "textHash": "897d6593",
+      "reconstructedSourceSha256": "74c2d30dc7434ea76fe0e02a111956ca25ad37f19d2b80ac61d50c8d5016acd7",
+      "words": 500,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: rejected parallels with sacrifice, public harvest and witnesses, alternative communal-offering rulings, intent and outcome, historical patient case.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "סמי כחושה מקמייתא",
+          "before": "he did not state a ruling about the second animal",
+          "after": "the clause about the first animal being gaunt is omitted, leaving the earlier general ruling about the second intact",
+          "heSha256": "a3daac6c1e80df6befe28eaea3d63c00ea34173b069ae9f3e984f24b3350f6c1",
+          "enSha256": "3f0dc120d97e999b3d547eb4a28687fb27d9ee14f9c2206c45f82b8d1df0d463",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ואיכא דאמרי",
+          "proposedNote": "One transmission makes prior awareness relevant; the other distinguishes intention from outcome. These are historical Sabbath liability examples, not emergency response instructions.",
+          "heSha256": "05826f2c003c0b4c1537e6d011c71dba0d6af72290eb0f4a836f6ab30144dbbc",
+          "enSha256": "ec4c493f88a3c97f372965976bed48630807c29219ea8414144d09927f3c1bd4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "עשרה בני אדם ... עשרה גרוגרות",
+          "before": "ten men ran and each cut and brought ten figs simultaneously, one each",
+          "after": "ten people each brought one fig, ten figs in total, simultaneously",
+          "heSha256": "3787a183430bcfebda49e5aa407a3fb842d5e85ad96dba3944cf3dbdf1360cd8",
+          "enSha256": "fef38f160bc6c246176d3fd16af17259bf06d48642c3413ef1467a90b9bbe87b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "64b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6acd757d11229b27923d683795c8a049a64babd24c8aed4d7d159b88975e1927",
+      "proposedDraftSha256": "d1bbcdd62d8b1aa3465515c074094ae1ffdef15a276cf368a104bbe268e07d0a",
+      "textHash": "7dde4242",
+      "reconstructedSourceSha256": "58617234378988503f362c4a0d898b2a392be0523a8ca896fdc37a0d25bf5742",
+      "words": 280,
+      "rangeCount": 14,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: historical labor comparison, location of grain, Hasmonean narrative, gestures identifying places, ambiguous offering purpose and verification.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דכי ממעט באכילה קא מפשא קצירה",
+          "proposedNote": "The historical legal illustration compares quantities with labor; it is not medical or emergency care guidance.",
+          "heSha256": "1bb2eee0470afb03247064aeebcba75419188414709fa675d88d5ae0dce4d09d",
+          "enSha256": "794df32b49018d5b980f741b11cd7d45d9ad6896e18a23e75fc4cd5c458769cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "genre",
+          "heEvidence": "ונזדעזעה ארץ ישראל",
+          "proposedNote": "The dramatic geographic measurement belongs to the baraita’s historical narrative and should not be presented as a measured geological event.",
+          "heSha256": "095cbdd5db6af0d63f8de413fed7a4775bf2acd4e40fdb6838d0b77cee141d96",
+          "enSha256": "96e3f730edcd17dd5bbe6335c26d26a023f4de7428a5e28df18b37d71100fc71",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "grammar-scope",
+          "heAnchor": "שלש נשים דאייתו שלש קינין",
+          "before": "Once, a certain three women brought three nests for their obligatory offerings of pairs of pigeons or doves",
+          "after": "Once, three women brought three pairs of birds for offerings, whose purpose had yet to be clarified",
+          "heSha256": "a2c8f2634a1e30a141b027642309ced889dbec8c5a75c54cadef5ca237baec48",
+          "enSha256": "8c3994d220b5abee9c21fa78b2372e073eda1b08b860c91d23fbde89bb9b0de4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ae78168e2bddd6ef200b5766b6b2508001a3ef73e948c3f7371dfd783fdd8f41",
+      "proposedDraftSha256": "43d2d2418d5cbf19602dae1aabd971dd168db722b33928483ff74060dae79639",
+      "textHash": "803ccd98",
+      "reconstructedSourceSha256": "e8c5a5cec106bcfb2b873b2d7a565567a57781aed856095f19470cf59f021ac0",
+      "words": 319,
+      "rangeCount": 14,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: Petahya’s linguistic skill, public omer harvest, commemorative dates, Sadducee funding and Boethusian calendar debate.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "genre",
+          "heEvidence": "בלשן",
+          "proposedNote": "The identification of Bilshan with Mordekhai reflects the Gemara’s wordplay; do not present the interpretation as independent proof of historical identity.",
+          "heSha256": "0eadf40db27b391d766e9905ea0425d1611104ee534b9ddbd2ed7aaa75d10477",
+          "enSha256": "9ff701f8ad9f0f43a8ac8aedcb884a349ccf11c0d572b660d10dae2af78cf658",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מפני הבייתוסים",
+          "proposedNote": "The repeated questions publicize the disputed date, not uncertainty on the part of the emissary.",
+          "heSha256": "3e5b0236c00e42db3d29b2360797e9584756508f9bcebc5cc33e6cf786b728e2",
+          "enSha256": "436952e6c3339748f8cc1a16ffe3ab2b2d5b2a60e83d6986f8f04e0205bcc156",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "שהיו בייתוסין אומרים",
+          "proposedNote": "The Sunday-only argument is explicitly attributed to the Boethusians, not the Sages.",
+          "heSha256": "554e7751ce870cb4a6bbd7553bd6260ea3b540e75f4ad183c9078a5c4124e3f0",
+          "enSha256": "96694693f5aaf4901e51fd8d5a707ebbc9112a4e05f441e2fbda52870135f679",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ec0f65816e785c329fb493a850562ed421aaddbcb84d9cae5db62d992812a1e9",
+      "proposedDraftSha256": "93b73a7505b974584effc312b5e96b55e56167134be17285b505075297caeea2",
+      "textHash": "53579336",
+      "reconstructedSourceSha256": "9a3b6d6037b1cdacaf1a190180625fe5631b340fe2be31af06b9ca19726fbacf",
+      "words": 262,
+      "rangeCount": 13,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: response to elder, fifty days versus seven calendar weeks, four textual proofs, individual count and postponement consequences.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "באמצע שבת",
+          "proposedNote": "Complete calendar weeks are contrasted with a continuous fifty-day period when the festival falls during the week.",
+          "heSha256": "16a096620e45bdda458dba4fb3f07d6c1be864543bf76af81753c5216cfcd1e9",
+          "enSha256": "a53b1b62a06a296c4b10ce00f4937dfccbb7c3bd18ebb7a9e7b0e6045d647f8b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "ספירה תלויה בבית דין",
+          "proposedNote": "The calendrical determination belongs to the court; this does not negate the individual duty to count stated below.",
+          "heSha256": "ad200b4764326c7275837ce57f85a366640cbc847d7edf9d5b15ae41988ee869",
+          "enSha256": "ff848f755f3eb7d0ba145b34a8ff34aec101d504ffbf49632bc272f6de8813b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "חמשים ואחד",
+          "before": "fifty-one days from the first day of Passover, which is the date that the count began the previous year",
+          "after": "fifty-one days reckoned from the fixed day after the first festival day of Passover",
+          "heSha256": "4eeba4e99c167c2617a527a4970cd6a3275e4c88e048c05f87692d538f25c9e1",
+          "enSha256": "35818d531f91c33e780e91cecb5c1393ac04e686c32c221a3b144ea92020f679",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
