@@ -1,30 +1,40 @@
 {
   "dapim": {
     "70a": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "The accompanying peace offering is optional, since an obligation would also override Shabbat and impurity.",
+          "en": "Rav Ashi infers the accompanying ḥagiga is not obligatory: an obligation would be brought on Shabbat, with abundant Passover meat, and in communal impurity.",
           "end": "g13",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Why bring it when the Paschal portion is small?",
           "end": "g17",
           "start": "g14"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The accompanying peace offering is eaten first so the Paschal offering can then be eaten in a state of satiety, not as the first food needed to quell hunger.",
+          "en": "The accompanying ḥagiga is eaten first so that the Paschal offering is eaten at satiety rather than to quell hunger.",
           "end": "g30",
           "start": "g18"
         },
         {
           "cat": "statement",
-          "en": "Ben Teima gives the fourteenth-day accompanying offering one day and one night. The fifteenth-day offering has two days and one night. The fourteenth-day offering may fulfill rejoicing but not the obligatory festival offering in this baraita.",
-          "end": "g74",
+          "en": "Against our mishna, Ben Teima allows fourteenth-day ḥagiga only one day and night, but fifteenth-day ḥagiga two days and one night.",
+          "end": "g62",
           "start": "g31"
+        },
+        {
+          "cat": "statement",
+          "en": "The fourteenth-day ḥagiga can fulfill rejoicing, but not the obligatory festival ḥagiga; the delayed-slaughter qualification is explained on 71a.",
+          "end": "g74",
+          "start": "g63"
         },
         {
           "cat": "question",
@@ -34,7 +44,7 @@
         },
         {
           "cat": "proof",
-          "en": "A verse joins the festival sacrifice to Passover in its rule against leaving it overnight.",
+          "en": "Rav taught his son Ḥiyya: Exodus 34:25 distinguishes festival sacrifice and Passover but applies the same prohibition of overnight leftovers to both.",
           "end": "g100",
           "start": "g78"
         },
@@ -58,19 +68,25 @@
         },
         {
           "cat": "proof",
-          "en": "A baraita identified with ben Teima requires a yearling male from the flock, prohibits cattle and females, and limits eating to the registered group, roasted, in one day and one night.",
-          "end": "g238",
+          "en": "The baraita requires a first-year male sheep or goat, eaten roasted by registered diners within one day and night.",
+          "end": "g223",
           "start": "g181"
         },
         {
+          "cat": "answer",
+          "en": "Identifying the baraita with Ben Teima resolves the listed species, sex, age and eating requirements.",
+          "end": "g238",
+          "start": "g224"
+        },
+        {
           "cat": "question",
-          "en": "Does he also prohibit breaking a bone of this peace offering?",
+          "en": "Does 'in it' exclude the accompanying ḥagiga from the bone-breaking prohibition, or exclude only a disqualified Paschal animal?",
           "end": "g273",
           "start": "g239"
         },
         {
           "cat": "proof",
-          "en": "A mishna distinguishes the readiness of a found knife from that of a cleaver.",
+          "en": "A knife found on the fourteenth is presumptively pure; on the thirteenth it needs immersion. A cleaver requires immersion on either day.",
           "end": "g292",
           "start": "g274"
         },
@@ -82,19 +98,19 @@
         },
         {
           "cat": "proof",
-          "en": "The provisional inference is that the cleaver is not presumed immersed because ben Teima forbids breaking the accompanying offering’s bones. The ensuing objections test other explanations.",
+          "en": "The provisional inference attributes the rule to Ben Teima, since the cleaver would be unnecessary if breaking the ḥagiga's bones is prohibited.",
           "end": "g318",
           "start": "g307"
         },
         {
           "cat": "defense",
-          "en": "It could instead concern a Passover eve that is Shabbat.",
+          "en": "The Rabbis could agree here if Passover eve were Shabbat, when there is no accompanying ḥagiga.",
           "end": "g324",
           "start": "g319"
         },
         {
           "cat": "attack",
-          "en": "The mishna’s later clause explicitly mentions Shabbat, implying this first case is a weekday.",
+          "en": "The latter clause specifically addresses Shabbat; Rashi reads its subject as the cleaver, so the first clause cannot discuss Shabbat.",
           "end": "g352",
           "start": "g325"
         },
@@ -105,676 +121,812 @@
           "start": "g353"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Pesachim, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "e5a9addc",
-      "version": 2
+      "version": 4
     },
     "70b": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "How could they know in advance that the Paschal portion would be large?",
           "end": "g2",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "How would one know in advance that the offering would come in impurity?",
           "end": "g9",
           "start": "g3"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "One proposed scenario is the death of the Nasi, which would produce public corpse impurity.",
           "end": "g12",
           "start": "g10"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "If he died on the thirteenth or fourteenth, the knife and cleaver distinction still needs explanation.",
           "end": "g36",
           "start": "g13"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The Nasi was near death on the thirteenth. People prepared the knife even with uncertainty, whereas the cleaver faced the additional possibility that no accompanying peace offering would be needed.",
+          "en": "The Nasi is dying on the thirteenth: the knife faces one uncertainty, his death; the cleaver also faces possible abundance of Passover meat.",
           "end": "g53",
           "start": "g37"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Yehuda ben Dortai separated from the other Sages over whether the festival peace offering overrides Shabbat.",
+          "en": "Yehuda ben Dortai and his son relocate south; he criticizes Shemaya and Avtalyon for not teaching that ḥagiga overrides Shabbat.",
           "end": "g102",
           "start": "g54"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Rav explains his view through a verse pairing flock and cattle with the Paschal offering.",
+          "en": "Rav reads Deuteronomy 16:2 as flock for Passover and cattle for ḥagiga, linking both to Passover slaughter in ben Dortai's argument.",
           "end": "g136",
           "start": "g103"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rav Ashi rejects taking a secessionist practice as the normative interpretation and assigns the verse to Rav Naḥman’s derivation.",
           "end": "g149",
           "start": "g137"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "He cites another reading: surplus Paschal animals become peace offerings that may come from flock or cattle.",
+          "en": "Rav Naḥman citing Rabba bar Avuha instead derives that surplus Passover consecration becomes a peace offering, a class permitting cattle as well as flock.",
           "end": "g192",
           "start": "g150"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "The Gemara asks why the Sages rule the festival offering does not override Shabbat, given that the public as a whole brings it.",
           "end": "g202",
           "start": "g193"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Rabbi Ile’a derives a seven-day limit that excludes its sacrifice on Shabbat.",
+          "en": "Rabbi Ile'a cites Rabbi Yehuda ben Safra: seven days out of Sukkot's eight including Shemini Atzeret indicate ḥagiga does not override Shabbat.",
           "end": "g231",
           "start": "g203"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Ravin notes a festival schedule can yield only six permissible days.",
+          "en": "Ravin objects: if Sukkot begins on Shabbat, Shemini Atzeret also falls on Shabbat, leaving only six eligible days.",
           "end": "g251",
           "start": "g232"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Abaye replies that eight never occur, while seven occur in most years.",
           "end": "g269",
           "start": "g252"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Ulla rules that peace offerings slaughtered before the festival satisfy neither festival joy nor the festival offering.",
+          "en": "Ulla reports Rabbi Elazar: pre-festival slaughter of peace offerings satisfies neither rejoicing nor the obligatory festival offering.",
           "end": "g287",
           "start": "g270"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "He begins deriving the joy rule from the pairing of slaughter and rejoicing.",
           "end": "g296",
           "start": "g288"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Pesachim, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "2ab5b6dd",
-      "version": 2
+      "version": 4
     },
     "71a": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "On Ulla’s report, the joy offering requires slaughter during the time of rejoicing. The obligatory festival offering must be funded from unconsecrated property.",
+          "en": "For Ulla's version, slaughter must occur during rejoicing; obligatory ḥagiga requires unconsecrated assets, not an animal already consecrated elsewhere.",
           "end": "g15",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "A baraita includes the last festival night for rejoicing but excludes the first, seemingly supporting that ruling.",
           "end": "g46",
           "start": "g16"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Is the first night excluded because no same-day offering is available?",
           "end": "g53",
           "start": "g47"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "The baraita instead relies on rejoicing having preceded the last night, unlike the first.",
           "end": "g86",
           "start": "g54"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "A baraita allows a fourteenth-day offering to satisfy rejoicing, apparently without festival-day slaughter.",
           "end": "g108",
           "start": "g87"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Idi says it was held back and slaughtered during the festival.",
           "end": "g115",
           "start": "g109"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Rav Ashi supports the delayed-slaughter reading: the baraita follows ben Teima, so meat slaughtered on the fourteenth would already be unfit at the following night’s endpoint.",
+          "en": "Rav Ashi supports Rav Idi: Ben Teima would disqualify fourteenth-day slaughter by the following morning, so the baraita must concern slaughter on the fifteenth.",
           "end": "g139",
           "start": "g116"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Rava argues that eight days of rejoicing would sometimes shrink to seven under this rule.",
+          "en": "Rava cites Sukkot's eight days of Hallel and rejoicing; Ulla's requirement would leave only seven if the first day were Shabbat.",
           "end": "g164",
           "start": "g140"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Rav Huna proposes festival goats as the source of rejoicing.",
+          "en": "Rav Huna son of Rav Yehuda proposes the festival sin-offering goats, which override Shabbat.",
           "end": "g173",
           "start": "g165"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Rava objects that the festival goats are eaten by the priests, and in this case eaten raw. That does not furnish the other Israelites with festival joy.",
+          "en": "Rava objects twice: their meat could not be roasted on Shabbat, and only priests could eat it, leaving ordinary Israelites without that rejoicing.",
           "end": "g194",
           "start": "g174"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Pappa offers clean garments and aged wine for rejoicing.",
           "end": "g202",
           "start": "g195"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Ravin transmits a different ruling: a pre-festival peace offering can satisfy rejoicing but not the obligatory festival offering.",
+          "en": "Ravin reports Rabbi Elazar differently: slaughter need not coincide with rejoicing, but an obligatory ḥagiga must still come from unconsecrated assets.",
           "end": "g243",
           "start": "g203"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The baraita excluding the first night again seems to conflict with pre-festival slaughter.",
           "end": "g280",
           "start": "g244"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Its explicit reason concerns rejoicing before the night, not the date of slaughter.",
           "end": "g312",
           "start": "g281"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Rav Kahana reads the adjacent word “first” to limit the overnight burning of festival portions.",
+          "en": "Rav Kahana uses adjacent 'first' in Exodus 23:19 to interpret Exodus 23:18 as disqualifying fifteenth-day ḥagiga altar portions at the first morning.",
           "end": "g340",
           "start": "g313"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rav Yosef asks why that extra word is needed if the meat already expires earlier.",
           "end": "g367",
           "start": "g341"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Abaye cites a Paschal rule where meat and sacrificial portions have different deadlines.",
           "end": "g385",
           "start": "g368"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rava sharpens Rav Yosef’s objection: why would the baraita about the meat need no additional word 'first' to identify an ordinary morning, when Rav Kahana needs one for the altar portions?",
+          "en": "Rava clarifies: why would bare 'morning' mean the first morning for less sacred meat but require 'first' for more sacred altar portions?",
           "end": "g408",
           "start": "g386"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "A baraita on the meat begins the comparison, continued on 71b.",
           "end": "g423",
           "start": "g409"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Pesachim, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "b45d2595",
-      "version": 2
+      "version": 4
     },
     "71b": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "A baraita ultimately derives two days and one night for the fourteenth-day peace offering.",
-          "end": "g60",
+          "en": "Deuteronomy 16:4's first day plus morning suggests the second morning, giving the fourteenth-day ḥagiga two days and the intervening night.",
+          "end": "g25",
           "start": "g0"
         },
         {
+          "arg": "a1",
+          "cat": "attack",
+          "en": "Alternatively, might it mean first morning, leaving the familiar two-day period for a different ḥagiga?",
+          "end": "g41",
+          "start": "g26"
+        },
+        {
+          "arg": "a1",
+          "cat": "proof",
+          "en": "Leviticus 7:16's vow or freewill wording supports two days and one night even for the fourteenth-day ḥagiga.",
+          "end": "g60",
+          "start": "g42"
+        },
+        {
+          "arg": "a1",
           "cat": "question",
           "en": "Why does it reconsider the first morning after already mentioning a second morning?",
           "end": "g78",
           "start": "g61"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The reconsideration imagines two festival offerings, each limited to its own morning.",
           "end": "g96",
           "start": "g79"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "One verse establishes the established longer period for a festival peace offering; that frees the first verse to give the fourteenth-day offering two days and the intervening night.",
+          "en": "Both offerings cannot be restricted to one day and night, since Leviticus establishes two days for the fifteenth; Deuteronomy then concerns the fourteenth alone.",
           "end": "g146",
           "start": "g97"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The baraita uses “first” to identify the second morning, confirming the earlier inference about wording.",
+          "en": "Where the text says morning without qualification, it means first morning even without 'first'; Rava's argument undermines Rav Kahana's added-word derivation.",
           "end": "g168",
           "start": "g147"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The mishna assigns sin-offering liability for mistaken Sabbath slaughter based on the animal’s fitness.",
-          "end": "g197",
+          "en": "Unwitting Shabbat slaughter of a Paschal offering under another designation incurs a sin offering.",
+          "end": "g177",
           "start": "g169"
         },
         {
+          "arg": "a2",
+          "cat": "statement",
+          "en": "Other offerings mistakenly designated Passover incur liability if unfit; if fit, Rabbi Eliezer requires a sin offering and Rabbi Yehoshua exempts.",
+          "end": "g197",
+          "start": "g178"
+        },
+        {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Rabbi Eliezer argues from the Paschal sacrifice: if misdesignation makes even that normally permitted Shabbat sacrifice liable, misdesignation should not excuse other sacrifices normally barred that day.",
+          "en": "Rabbi Eliezer argues: if misdesignating the normally permitted Paschal sacrifice incurs liability, misdesignating normally forbidden sacrifices should certainly incur liability.",
           "end": "g221",
           "start": "g198"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Rabbi Yehoshua distinguishes changing a Paschal lamb to a forbidden purpose from changing other offerings to a permitted one.",
           "end": "g236",
           "start": "g222"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rabbi Eliezer adduces the fixed public offerings: another animal slaughtered in error under their designation is still liable on his reading.",
           "end": "g247",
           "start": "g237"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Rabbi Yehoshua distinguishes communal offerings because their number is fixed.",
           "end": "g263",
           "start": "g248"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rabbi Meir gives a broader exemption for offerings mistaken for communal ones.",
+          "en": "Rabbi Meir extends Rabbi Yehoshua's mistaken-mitzva exemption even to slaughter of other offerings designated as the fixed communal offerings.",
           "end": "g272",
           "start": "g264"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "The mishna contrasts wholly ineligible and partly eligible groups in mistaken Sabbath slaughter.",
+          "en": "Slaughter exclusively for unfit, unregistered, uncircumcised or impure people incurs liability; mixed eligible and ineligible designations exempt because the offering remains valid.",
           "end": "g291",
           "start": "g273"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "A discovered ordinary blemish makes the mistaken slaughter liable; a concealed tereifa does not. If the owners had withdrawn, died or become impure without the slaughterer knowing, he is exempt because he acted with apparent authorization.",
-          "end": "g315",
+          "en": "A discoverable blemish incurs liability, unlike a hidden tereifa that could not have been detected beforehand.",
+          "end": "g301",
           "start": "g292"
         },
         {
+          "arg": "a3",
+          "cat": "statement",
+          "en": "Undisclosed prior withdrawal, death or impurity of the owners exempts the slaughterer, who acted with authorization based on available knowledge.",
+          "end": "g315",
+          "start": "g302"
+        },
+        {
+          "arg": "a3",
           "cat": "statement",
           "en": "The Gemara begins on 72a.",
           "end": "g316",
           "start": "g316"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Pesachim, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "ac0751d2",
-      "version": 2
+      "version": 4
     },
     "72a": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Does the mishna’s first case assume an intentional change of offering purpose or an error?",
+          "en": "If the first clause concerns misidentification, it implies mistaken uprooting changes designation; perhaps it instead concerns intentional redesignation.",
           "end": "g12",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "An intentional change would make its later distinction between fit and unfit offerings inexplicable.",
           "end": "g42",
           "start": "g13"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The first clause addresses deliberately changing the sacrificial designation. The later cases address mistaking one animal for another. Rabbi Avin confirms this division.",
+          "en": "Rabbi Avin confirms: first clause intentional redesignation, latter mistaken identity; intentional designation does not necessarily mean intentional Shabbat violation.",
           "end": "g56",
           "start": "g43"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav Yitzḥak bar Yosef asks Rabbi Abbahu for the mishna’s reading and repeats the answer forty times until it is as secure in his memory as something in his pocket.",
+          "en": "Rav Yitzḥak bar Yosef repeats Rabbi Abbahu's distinction forty times until it is secure in his memory.",
           "end": "g84",
           "start": "g57"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rabbi Eliezer’s comparison seems flawed if the two clauses describe different mental states.",
           "end": "g116",
           "start": "g85"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Rabbi Eliezer does not recognize that difference.",
           "end": "g121",
           "start": "g117"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rabbi Yehoshua answers both on his own terms and by distinguishing forbidden from permitted purpose.",
+          "en": "Rabbi Yehoshua distinguishes mental states on his own view, and prohibited versus permitted intended purpose even on Rabbi Eliezer's view.",
           "end": "g155",
           "start": "g122"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rabbi Eliezer introduces communal offerings as a counterexample.",
           "end": "g167",
           "start": "g156"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Rabbi Yehoshua distinguishes their fixed number from the unbounded Paschal offerings.",
           "end": "g185",
           "start": "g168"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Circumcision of two babies is also a bounded mitzva, yet Rabbi Yehoshua sometimes exempts a mistake.",
+          "en": "A two-infant case challenges fixed-number liability: prematurely circumcising incurs liability, while overdue circumcision on Shabbat is disputed and Rabbi Yehoshua exempts.",
           "end": "g239",
           "start": "g186"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rabbi Ami distinguishes an upcoming Sabbath obligation still occupying the person from the case where the fixed public sacrifices had already been slaughtered.",
+          "en": "Rabbi Ami proposes that overdue circumcision occurred while the timely obligation remained; the compared communal offerings had already been slaughtered.",
           "end": "g264",
           "start": "g240"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Rabbi Meir’s exemption and a parallel baraita on babies challenge this distinction.",
+          "en": "Rabbi Meir exempts extra communal offerings, yet his reported baraita makes overdue circumcision liable and prematurely performed circumcision disputed.",
           "end": "g343",
           "start": "g265"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "How could Rabbi Yehoshua exempt where no mitzva was done but require liability where one was done?",
+          "en": "How could Rabbi Yehoshua exempt an error accomplishing no mitzva but impose liability where a mitzva was accomplished?",
           "end": "g357",
           "start": "g344"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rabbi Yannai’s school instead places the first case after the child due on Shabbat had already been circumcised before Shabbat.",
+          "en": "Rabbi Yannai's school explains: in the liable first case, the child due on Shabbat had mistakenly been circumcised on Friday.",
           "end": "g369",
           "start": "g358"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Pesachim, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "dd83db2e",
-      "version": 2
+      "version": 4
     },
     "72b": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The baby already circumcised changes whether Shabbat remained available for the intended mitzva.",
+          "en": "The timely obligation no longer applied to that person in the first case; the second still permits Shabbat circumcision. Communal offerings likewise permit Shabbat slaughter.",
           "end": "g16",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rav Ashi argues that another baby could still make Shabbat available for circumcision.",
           "end": "g30",
           "start": "g17"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "For this particular person, no such obligation remained.",
           "end": "g37",
           "start": "g31"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Which tanna draws the mishna’s distinction between fit and unfit offerings?",
           "end": "g64",
           "start": "g38"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "A baraita identifies Rabbi Shimon’s view against Rabbi Meir’s broader exemption.",
+          "en": "Rabbi Shimon distinguishes fit from unfit offerings; Rabbi Meir transmits Rabbi Yehoshua's exemption even for unfit animals and communal-offering designations.",
           "end": "g108",
           "start": "g65"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rav Beivai extends Rabbi Meir’s exemption even to a peace-offering calf mistaken for a Paschal lamb.",
+          "en": "Rav Bibi cites Rabbi Elazar: Rabbi Meir exempts even a peace-offering calf slaughtered under Passover designation.",
           "end": "g126",
           "start": "g109"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Rabbi Yohanan says Rabbi Meir concedes liability for blemished offerings.",
           "end": "g140",
           "start": "g127"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "The blemished animals did not occupy the slaughterer’s attention as an offering.",
+          "en": "Unlike an obvious blemished animal, the consecrated calf had occupied the person's attention as a sacrifice.",
           "end": "g149",
           "start": "g141"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Would Rabbi Meir also exempt slaughtering an unconsecrated animal mistaken for a Paschal offering?",
+          "en": "Rava asks about unconsecrated animals; Rav Naḥman says Rabbi Meir exempts even mistaken Passover slaughter of ordinary livestock.",
           "end": "g171",
           "start": "g150"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "The exception for blemished animals challenges Rav Nahman’s affirmative reply.",
+          "en": "Rava cites Rabbi Yoḥanan's blemished-animal exception; Rav Naḥman distinguishes ordinary animals that can be confused with consecrated ones.",
           "end": "g184",
           "start": "g172"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "A peace-offering calf shows that confusion alone cannot be the whole explanation.",
+          "en": "Rava challenges visual resemblance as sole criterion: Rabbi Elazar's peace-offering calf is not easily confused with a Paschal lamb.",
           "end": "g213",
           "start": "g185"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Either being preoccupied with a sacrifice or reasonably mistaking the animal for a Paschal offering can support Rabbi Meir’s exemption. Noticeably blemished animals provide neither ground.",
+          "en": "Rabbi Meir exempts for either sacrificial preoccupation or plausible confusion; visibly blemished animals satisfy neither condition.",
           "end": "g231",
           "start": "g214"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "A discussion contrasts mistaken eating of leftover sacrificial meat with intercourse with a menstruant wife or sister-in-law.",
+          "en": "Rabbi Zeira and Rabbi Shmuel report Reish Lakish's liability for confusing sacrificial meats, and Rabbi Yoḥanan's divergent mistaken niddah cases involving wife and yevama.",
           "end": "g273",
           "start": "g232"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "One version considers the leftover-meat case all the more liable because it accomplished no mitzva; the other excuses it and distinguishes a case in which inquiry was practicable.",
+          "en": "Two reports of Rabbi Yoḥanan's position on leftover meat: liability because no mitzva was performed, or exemption because inquiry was not possible.",
           "end": "g297",
           "start": "g274"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Why distinguish the sister-in-law from the wife if intercourse can be a mitzva in both cases?",
           "end": "g310",
           "start": "g298"
         },
         {
+          "arg": "a5",
           "cat": "defense",
-          "en": "The first suggestion concerns a pregnant wife and timing outside conjugal duty.",
+          "en": "The provisional explanation excludes procreation with a pregnant wife and then ordinary conjugal obligation outside its appointed time.",
           "end": "g319",
           "start": "g311"
         },
         {
+          "arg": "a5",
           "cat": "attack",
-          "en": "There can still be a duty to please one’s wife near her expected time.",
+          "en": "Rava's teaching about marital joy challenges that answer; the response locates the case near the expected menstruation date.",
           "end": "g329",
           "start": "g320"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "The Gemara distinguishes customary reticence around a yevama from interaction with one’s wife when information could be requested.",
+          "en": "The discussion distinguishes whether inquiry was practicable in the differing marital relationships, a historical rationale for mistaken-act liability rather than practical guidance.",
           "end": "g341",
           "start": "g330"
         },
         {
+          "arg": "a6",
           "cat": "question",
-          "en": "Which precedent supports Rabbi Yohanan’s exemption for a mistake made during a mitzva?",
+          "en": "Potential precedents are Rabbi Yosei's lulav and Rabbi Yehoshua's offerings or circumcision exemptions, but each may depend on urgent timing.",
           "end": "g395",
           "start": "g342"
         },
         {
+          "arg": "a6",
           "cat": "proof",
-          "en": "Rabbi Yehoshua exempts a person who ate teruma in the mistaken belief that his priestly status was valid from the special repayment imposed for that act.",
+          "en": "Rabbi Yehoshua exempts one mistakenly eating teruma as a priest from principal plus fifth; Rabbi Eliezer requires repayment.",
           "end": "g414",
           "start": "g396"
         },
         {
+          "arg": "a6",
           "cat": "defense",
-          "en": "That case may be urgent or special because teruma is called sacred service.",
+          "en": "Teruma may also involve urgent Passover-eve timing, or special validity because its consumption is treated as sacred service.",
           "end": "g438",
           "start": "g415"
         },
         {
+          "arg": "a6",
           "cat": "proof",
-          "en": "Rabbi Yehoshua validates service by a priest later found disqualified, citing divine acceptance of his work.",
+          "en": "A mishna disputes offerings of a priest later found disqualified: Rabbi Yehoshua validates them, supported by Deuteronomy 33:11.",
           "end": "g474",
           "start": "g439"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "A story about Rabbi Tarfon begins to establish why eating teruma counts as service.",
           "end": "g521",
           "start": "g475"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Pesachim, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "05d3d4a6",
-      "version": 2
+      "version": 4
     },
     "73a": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "A priestly-service verse is used to count eating teruma outside the Temple as service.",
+          "en": "Rabbi Tarfon cites Numbers 18:7 to equate priestly consumption of teruma outside the Temple with sacred service.",
           "end": "g16",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Why state Shabbat liability for slaughter for ineligible eaters when the offering is already known to be invalid? The first answer points to the contrasting exemption taught with it.",
+          "en": "Invalid slaughter for ineligible diners obviously creates Shabbat liability; perhaps the mishna states it to contrast the exemption that follows.",
           "end": "g32",
           "start": "g17"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The repetitions mirror other clauses and set up the dispute between Rabbi Eliezer and Rabbi Yehoshua.",
+          "en": "The exemption also seems obvious. Both cases accompany the prior misdesignation case, which introduces Rabbi Eliezer and Rabbi Yehoshua's dispute.",
           "end": "g62",
           "start": "g33"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "If destructive wounding is exempt on Shabbat, what constructive result comes from invalid slaughter?",
+          "en": "Rav Huna bar Ḥinnana asks his son to consult Rabbi Zerika: how is invalid slaughter constructive for the view exempting destructive wounding?",
           "end": "g86",
           "start": "g63"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The constructive effect is that qualifying altar portions would not be removed if they had already been placed on the altar.",
           "end": "g91",
           "start": "g87"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "What constructive result comes from slaughtering a blemished animal?",
           "end": "g98",
           "start": "g92"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "A slight eye blemish can still allow the altar rule under Rabbi Akiva.",
           "end": "g108",
           "start": "g99"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "What constructive result comes from slaughtering an openly fatally injured animal?",
           "end": "g118",
           "start": "g109"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Even an invalid-for-eating slaughter can keep the animal from having the legal status of an unslaughtered carcass.",
           "end": "g122",
           "start": "g119"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "Ravina asks the same question about slaughter outside the Temple for idol worship.",
+          "en": "Ravina asks what constructive effect remains in the baraita imposing three liabilities for slaughter on Shabbat outside the Temple for idolatry.",
           "end": "g139",
           "start": "g123"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rav Avira says slaughter removes the status of a limb from a living animal.",
           "end": "g146",
           "start": "g140"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rav Huna in Rav’s name initially treats a guilt offering already assigned to grazing as a valid burnt offering when slaughtered without an explicit designation; this is challenged on the next page.",
+          "en": "Rav Huna reports Rav: an asham already consigned to grazing, slaughtered without designation, is valid as an olah; apparently explicit uprooting is unnecessary.",
           "end": "g165",
           "start": "g147"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Why would the same not hold before it was sent to graze?",
           "end": "g170",
           "start": "g166"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "A decree guards against treating an offering awaiting atonement the same way.",
           "end": "g176",
           "start": "g171"
         },
         {
+          "arg": "a5",
           "cat": "proof",
-          "en": "A mishna on a guilt offering whose owner died or received atonement supports that distinction.",
+          "en": "A mishna offers grazing then communal freewill funds, death per Rabbi Eliezer, or sale for a personal burnt offering per Rabbi Yehoshua.",
           "end": "g215",
           "start": "g177"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Rav Hisda brings the Paschal mishna to challenge Rav Huna’s account.",
           "end": "g227",
           "start": "g216"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Pesachim, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "be902b1a",
-      "version": 2
+      "version": 4
     },
     "73b": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
           "cat": "proof",
-          "en": "Immediate burning on a weekday suggests a Paschal offering without owners retains an intrinsic flaw.",
+          "en": "The weekday baraita requires immediate burning; if explicit change is necessary, ownerless slaughter remains a Paschal offering invalid in its own right.",
           "end": "g27",
           "start": "g0"
         },
         {
           "cat": "attack",
-          "en": "If its purpose changed automatically, the flaw would require waiting before burning.",
+          "en": "If it automatically becomes a peace offering, the fault is slaughter after the afternoon daily offering; this external fault should require delayed burning.",
           "end": "g54",
           "start": "g28"
         },
@@ -786,19 +938,19 @@
         },
         {
           "cat": "answer",
-          "en": "Rav’s statement can instead require explicit slaughter for a burnt offering.",
+          "en": "The provisional revision of Rav's statement requires explicitly slaughtering the former guilt offering as an olah; later arguments retain the original reading.",
           "end": "g86",
           "start": "g70"
         },
         {
           "cat": "attack",
-          "en": "Rabbi Hiyya’s special second-Passover case suggests ordinary offerings do not need that redirection.",
+          "en": "Rabbi Ḥiyya bar Gamda reports that corpse-impure owners deferred to Second Passover require explicit change; this implies ordinary cases do not.",
           "end": "g115",
           "start": "g87"
         },
         {
           "cat": "answer",
-          "en": "Rav Huna proposes an animal designated before midday whose owners died afterward.",
+          "en": "Rav Huna son of Rav Yehoshua proposes designation before midday, owners' death after midday: previously eligible then rejected, the offering cannot regain eligibility.",
           "end": "g144",
           "start": "g116"
         },
@@ -810,7 +962,7 @@
         },
         {
           "cat": "answer",
-          "en": "Rav Pappa assigns the baraita to Rabbi Eliezer, who regards the changed-purpose flaw as intrinsic.",
+          "en": "Rav Pappa proposes Rabbi Eliezer: an offering explicitly slaughtered under Passover designation is intrinsically disqualified, even if its status had automatically changed.",
           "end": "g176",
           "start": "g157"
         },
@@ -822,39 +974,45 @@
         },
         {
           "cat": "answer",
-          "en": "Rav Yosef son of Rav Sala gives the baraita to Yosef ben Ḥonai for intrinsic disqualification and immediate burning, while explaining Shabbat exemption via Rabbi Yehoshua’s principle of mistake in the course of a mitzva.",
+          "en": "Rav Yosef son of Rav Sala the pious attributes intrinsic disqualification to Yosef ben Ḥonai, who accepts Rabbi Yehoshua's exemption for mistaken mitzva.",
           "end": "g232",
           "start": "g192"
         },
         {
           "cat": "answer",
-          "en": "Rav Ashi compares Rav to Rabbi Yishmael son of Rabbi Yoḥanan ben Beroka: if time allowed discovery of withdrawal, death or impurity, the slaughterer is liable; the animal waits before burning. The proposed inference is that explicit redirection is unnecessary.",
-          "end": "g282",
+          "en": "Rav Ashi invokes Rabbi Yishmael son of Rabbi Yoḥanan ben Beroka: time to investigate owner status creates liability, with delayed burning.",
+          "end": "g275",
           "start": "g233"
         },
         {
+          "cat": "proof",
+          "en": "Perhaps delayed burning proves the animal's change of designation requires no explicit act.",
+          "end": "g282",
+          "start": "g276"
+        },
+        {
           "cat": "attack",
-          "en": "Delayed burning might instead be required even for an intrinsic flaw, as in another school’s treatment of piggul. The second-Passover case in particular remains presumptively designated Paschal.",
+          "en": "Delayed burning might apply even to intrinsic piggul by analogy with notar; corpse-impure owners' Second Passover designation still requires explicit change.",
           "end": "g332",
           "start": "g283"
         },
         {
           "cat": "answer",
-          "en": "The earlier attribution to Yosef ben Honai remains the clearer explanation.",
+          "en": "The conclusion returns to Yosef ben Ḥonai's attribution, preserving Rav's original no-explicit-change explanation rather than proving it from delayed burning.",
           "end": "g340",
           "start": "g333"
         },
         {
           "cat": "statement",
-          "en": "The chapter on acts overriding Shabbat closes.",
+          "en": "Traditional Hadran colophon: We shall return to you, Elu Devarim (These Are the Matters).",
           "end": "g344",
           "start": "g341"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Pesachim, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "165bf3d7",
-      "version": 2
+      "version": 3
     }
   },
   "schema": 1,
