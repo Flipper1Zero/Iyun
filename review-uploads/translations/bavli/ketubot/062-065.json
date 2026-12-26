@@ -1,0 +1,422 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "62a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3a9207977a3b887dade7c38a39d4ec2da0d5f82dccfb47786fddb047b2394b8b",
+      "proposedDraftSha256": "b182bb32d40ad325369c00b65fb4b54dfe1f806023bb4ae51d755dc1baab17a3",
+      "textHash": "c19c7453",
+      "reconstructedSourceSha256": "7c2723699e077018fd3cd24c85dc72541dce97fe38d939a0be366d6047586e85",
+      "words": 397,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: acceptable absence, competing scriptural models, grief imagery and anecdote, leisure identification and rejection, strength stories, laborer intervals, cross-page challenge.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "דאית ליה הרווחה",
+          "before": "with regard to King David, it is different, since he gains profit from working for the king",
+          "after": "in the case of service under King David, the person serving receives a financial benefit",
+          "heSha256": "9a89cd902bf4c05fd00d9bf107829c6bbb021567119b99c2213d69e3870d28d6",
+          "enSha256": "3ae35adbf2ac7a1567cefdc9a11b6c44086ea9a0c95582648954404dd3ee4aaf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "אנחה שוברת",
+          "proposedNote": "The physical language of anguish functions as an interpretation of prophetic imagery, not a clinical description.",
+          "heSha256": "f7591a19874b5c959b4cc49d72110069396fff0ff8c68bcfd77860021ba43954",
+          "enSha256": "0095ba4734d912018de55f848c86f044b67dd4599ca4281ad3a166381b307c17",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "איכפל תנא",
+          "proposedNote": "The question is whether the earlier vow ruling reaches occupations with longer ordinary intervals; the answer continues on 62b.",
+          "heSha256": "14c4dc1db71639d3060881354583c0c7debab37082d72ced69739895d272145d",
+          "enSha256": "d1090e23b976ed2d7dba7d41a4b7d4a0c87fe7fdfd718e495d431fbf908839c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "62b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "207d3aa701ab4870779d3d4d17edf432fe57cd017e9092345104d5e8c64dd592",
+      "proposedDraftSha256": "c37327a5cfb1ca865df5e16f5e0008ccb111dcd62b993c79174a0e5e073ff5d7",
+      "textHash": "50782a8c",
+      "reconstructedSourceSha256": "47601bb52ff60b35d328d0f2c3540b14964866fb53cb0718a705107360b49370",
+      "words": 576,
+      "rangeCount": 20,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: profession changes, competing study-duration traditions, tragic absence stories, scriptural interpretation, family lineage, marriage and study stories, prayer and return, Rabbi Akiva opening.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ועבדי עובדא בנפשייהו",
+          "proposedNote": "The following narratives complicate rather than celebrate prolonged absence without agreement.",
+          "heSha256": "f8a73768f75d38804533b59808d7d54ed1fc260019c42cd406e15209fa8f025a",
+          "enSha256": "f60733f966884a19baad769bcd33ae1abdb3304acac79a877f490f08ab29723f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "causality",
+          "heAnchor": "איעקרא דביתהו",
+          "before": "had become infertile, as a consequence of spending many years without her husband",
+          "after": "had become infertile during his absence",
+          "heSha256": "24cc3c9d8b2cc2385b4311f1c011ea0c8663b675bfe904b26336cc1f1ab3d723",
+          "enSha256": "718cda10b4726fe3df809174408f42c549c391529c794a07eff4e824e2bac763",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "בעא רחמי עלה וחייה",
+          "proposedNote": "The account reports a miraculous recovery in a narrative, not a remedy or medical instruction.",
+          "heSha256": "da251ca40ea25e6bacdc8d79de9ef38b6506b26e500017aacee511a981ba12e7",
+          "enSha256": "bac7151f53b5c5d7da2fb649b3c9a49adc8970c1d77f90f628ba730f0995fa38",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a7b836f81600d191299751cbfc1386c7ae22d4b94d496416a18a4ac9dd21926f",
+      "proposedDraftSha256": "ecd7c1facc4190bcffc13e9251dc4a29452acfafcecb299da8b3ebbe2f3dc388",
+      "textHash": "c4583f27",
+      "reconstructedSourceSha256": "0b46f23597d8f6743d2df96836cf83d7513f597a009d982333d4a51b177d4f13",
+      "words": 338,
+      "rangeCount": 14,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: Rabbi Akiva and wife, vow and ben Azzai comparison, father-son story variants, settlement adjustments and alternate formulations of the rebellion debate.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "agency",
+          "heEvidence": "ברשות קא עבידנא",
+          "proposedNote": "The narrative emphasizes the wife’s own approval and Rabbi Akiva’s acknowledgment of her contribution.",
+          "heSha256": "678198b4aef8c14c258a64d2a5e40055f15d9889916b0e6bc1fdb551d4194350",
+          "enSha256": "1206ee49c11ccf491d6f62cec968c4c617db3e8f64c26b019966c267e068b632",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "זונתך ... יונתך",
+          "proposedNote": "The two reported expressions differ sharply in tone; preserve both rather than harmonizing them.",
+          "heSha256": "08ee349ffda46ef5eeec5923d1f35d756a19771704a2878114c77e45e639e300",
+          "enSha256": "f539afcba816be6e33c10bd75557effff61473f3881fd0ffb0523bf01357d4c0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "meaning",
+          "heAnchor": "מי שיש לו פת בסלו",
+          "before": "one who has engaged in marital relations with his wife in the past",
+          "after": "one who expects permitted relations to resume later",
+          "heSha256": "026a9ccdc1781cbf6066274fe907b06a05f5ca469a33ce533a9ea4e8e6f2fdd3",
+          "enSha256": "71409b8f185c4ca3131171c2626547356c3bbcabd1791b490cb0bcbf3b9b5ffa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f3dc7bdd39f0a0e59726aaad328fb3e264505694268e2701ef1eb80a7dccf428",
+      "proposedDraftSha256": "817e2c84f4989152a9060e762eefe0f7e4277e14d9ba5573a9db41eb2ca326ba",
+      "textHash": "bb35b9cc",
+      "reconstructedSourceSha256": "5d9df218021ff529379a2224a5978a9e51b3d3984e4f934538951a9cb13ff059",
+      "words": 292,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: mutual refusal interpretation, alternate sanctions, two procedural traditions, distinction regarding aversion, rejected coercion precedent and clothing case variants.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מכריזין עליה",
+          "proposedNote": "The passage describes ancient contested financial and social sanctions, not a modern prescription for coercion, humiliation or forced intimacy.",
+          "heSha256": "915bdd331eb55f4e9568fa050198bf13a4268b9e2037e672834723091483b85d",
+          "enSha256": "885b1bdae46319bafdfe3f5d8489681d7bff5621a7426f9870973d83651cc63e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מאיס עלי לא כייפינן לה",
+          "proposedNote": "Ameimar’s position rejects compulsion in the described case; the alternate report is disputed.",
+          "heSha256": "39f5360b82b9bfe31295ad98ef2a6268ac83a7cb4afa159ba0443e346645330c",
+          "enSha256": "a6864b11a41b9dd566c9fcf53aef23655cb4b31431a7bb69ca0aefdaf13c9638",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "argument-role",
+          "heAnchor": "ולא היא",
+          "before": "This demonstrates that even such coercion can cause a blessing.",
+          "after": "The incident is presented as potential support for Mar Zutra’s position, but the Gemara rejects that inference.",
+          "heSha256": "7ca5c9aac4d5aab93f9d950de7de5d64313c95ff022c3d4c01b7738aec6605dc",
+          "enSha256": "8e1ec4fbe6d5b27b61841fe4482eb67080636f734920676f268210066219271a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "64a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "253eaa80cd3cb321b610ec1a34fb0d94a3e7958464100857e320406e62df25f5",
+      "proposedDraftSha256": "85a3f501e72f11076099cfe98c98c2d2391d95e0b62004ce79d378b517abaa4f",
+      "textHash": "cd9cbe95",
+      "reconstructedSourceSha256": "477c63de1317e5cc4bde654454ef70ec12d48fafa8b09a64695cd1a46eec2fc2",
+      "words": 318,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: unresolved garment case and waiting period, rebellion document conflict, three attempted distinctions and final earlier/later Mishnah explanation, coin conversion and Sabbath wages.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "uncertainty",
+          "heEvidence": "מיבעיא בעי לה רבא ולא פשיט",
+          "proposedNote": "Neither formulation settles ownership; possession governs the provisional outcome.",
+          "heSha256": "bcb67e55ea4de6a27a90b84b8b482eeec5c5690e5ac10fb15193cbc31d0590a2",
+          "enSha256": "9e60a3c91a78ab70cf107498cfafbdbb1ce3d96bf069e820cab993b572ab4ad4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בבאה מחמת טענה",
+          "proposedNote": "The proposed rationale is challenged in the following line and is not the passage’s final resolution.",
+          "heSha256": "45d9abc41478f252ce9e24ea445e7189b64c2b730ae5f6cc310fa20448cf06f9",
+          "enSha256": "14b12f46b4ff89b0295ed3d39bcee982667049f57f0a00b54cc3e9a168ae5f5e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מצות חליצה קודמת",
+          "proposedNote": "The later Mishnah prioritizes halitza rather than levirate marriage; historical rules are not permission for coercion.",
+          "heSha256": "d0380069834061c4c2dbcd0a6a1cb1a5460bc22c9a5dbd5d7314c04a77764792",
+          "enSha256": "23f7910d2d04c41e2ea9dc3986cf275b811bd3831640ffcc9406a8406e044171",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "64b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0cb77755ab114a18b2d0caa1d3abd3fd8818fb1c6af29d08da37cf6f96155a13",
+      "proposedDraftSha256": "fb1dc353d8744ff280074c6308aff1bc556c7500f76c897b4ff47864f55194ec",
+      "textHash": "d2ffd825",
+      "reconstructedSourceSha256": "6b2b977431cf4df6283a26463af71bd8f0d795da856df38042159e9a9dfb6742",
+      "words": 435,
+      "rangeCount": 29,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: Sabbath wages, historical sanctions rationale, support minimums and quotas, competing loaf measures and markup, guest allocations, local barley and wine omission.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "זה יצרו מבחוץ",
+          "proposedNote": "The source gives historical explanations for asymmetrical sanctions, not a universal statement about gender or justification for sexual coercion.",
+          "heSha256": "12298d9333fd93fdf852cbcc6f936e29831a70b35cec139d630ec22fc20bbfbb",
+          "enSha256": "84c4f10afb282422738277490434d5bfe3d45e9b0e2471673182224791496da4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "calculation",
+          "heEvidence": "צא מהן שליש",
+          "proposedNote": "Removing a one-third retailer share from the loaf price makes the raw grain share two-thirds, increasing eight meals to twelve.",
+          "heSha256": "e1ae022d930a822272da12531546e4c285b9b14f3ef36effe2535bf68254f039",
+          "enSha256": "e92796b6b31b84987fc0cdb90a5e8e16c8303ff02847c95e98c59ae334a89326",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אפילו תימא רבנן",
+          "proposedNote": "The Rabbis’ three-meal position is retained, not rejected; visitors explain the extra portion.",
+          "heSha256": "281cdd50de1230e25d7ecabb07ad45984d2209904272353b2beda1b1fc242e45",
+          "enSha256": "2ec0a6f55fc80f8e8a58ab2e3bda13f88b4fd858d56acdd8f111ea80f234b06d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2506ca05397edd70831362aababada3b63c82b42afbcbe7323202efe29dc488c",
+      "proposedDraftSha256": "6f6fa34c862e780da0da85255e7215b28db7ed8bc822ad8d6d9f95f06ee61e0e",
+      "textHash": "b053eb44",
+      "reconstructedSourceSha256": "a01be12a888a5c381b1f12ad3033519f5945d3c3942e50fc55104d6423aa7696",
+      "words": 503,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: wine omission and competing scriptural readings, exceptions, household custom and disputed historical assumptions, narratives, silk and bedding provisions.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כוס אחד יפה לאשה",
+          "proposedNote": "The statements about alcohol and gender reflect ancient stereotypes and are not clinical guidance or a basis for exploiting intoxication.",
+          "heSha256": "018948a9ba7ffa2ea0e112b5c88b3711a3195e8ba3a1324048490930a95daf32",
+          "enSha256": "efaf62c3430b7a3315ba56301c6389b921dc3157f600c8ccd4847880a09a136c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "דלא הוה שתי חמרא",
+          "proposedNote": "Rava’s cited recollection concerns Abaye’s drinking; Homa responds by describing what he gave her.",
+          "heSha256": "a5a999a5ac26ab7d6a6314474b9edd7141718d6e2e1ca1c00b94800e94962841",
+          "enSha256": "cacdff8364183cf9427fbaa1d5ad49c68189e6ee438566e310e1049e3971d059",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "קטלת ליך תלתא",
+          "proposedNote": "This is an accusation in a narrative, not proof of homicide or justification for violence.",
+          "heSha256": "2e3a7b4debb3e9d47746987a567d28801d97f56cb0801927fa8856f92cd49154",
+          "enSha256": "be9b3ef4caca74ef5fe2878861120ed6f674cb08c1d459fc62d9cb3b60a3fa9b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7600fb7c2c69a351199ce3bd3e0d1cdd8ed45103e4859312450a648b4c86b7aa",
+      "proposedDraftSha256": "264d76810072bea659bd319a9e357698487feeeb1a4fd6cc75a745e2976e1aa7",
+      "textHash": "c1ad987b",
+      "reconstructedSourceSha256": "1eb714230cfb56f7c4875cfa1493f37c8cf5e110757b78e01fa3375343df89ba",
+      "words": 394,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 aligned pairs plus missing colophon: footwear, currency, worn clothes, disputed eating terminology, support for small children and inconclusive proof, historic nursing claim, new Mishnah and compensation dispute. Raw equal H/E count blank index11.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בימי נדתה",
+          "proposedNote": "The explanation expresses historical social assumptions about menstruation, not a medical fact or judgment of dignity.",
+          "heSha256": "b2511003955fba5e0df6ed785a9dd06b794f9fc799880d88b4170760d8c35780",
+          "enSha256": "ab0fd9c310fe68242c523633f6505f486f75ca9b470e48aeee76daea224a0da1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "שהיין יפה לחלב",
+          "proposedNote": "The ancient assertion about alcohol and nursing is not evidence-based breastfeeding advice; seek appropriate clinical guidance.",
+          "heSha256": "4d8090df5825c2a7fe601f04117233eb938a65581d9aea357c32dd14fab1d730",
+          "enSha256": "5591f9d7cc34136d551d59f16084f084acc39744e5ea43c3daef0ae2a90d7576",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בזמן שבגלוי",
+          "proposedNote": "This is a disputed ancient allocation of financial compensation, not an endorsement of diminishing the injured person’s entitlement or dignity.",
+          "heSha256": "ad30aa597937bb528b77d69c5b6f246a7c2a126a8f6983bce2ed81d3a594716a",
+          "enSha256": "3e584fd82aaaf735f758d4c0dd23987216cbb25cc22797d2aebd9132289cc64f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Ketubot 65b g287–g291",
+        "source": "הדרן עלך אף על פי",
+        "translationDraft": "We shall return to you, chapter Af Al Pi.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "2843bb15a60d3037c3ae43075b2c22ed428ebf13f9ff857d5fbdc7f7052a8a28"
+      }
+    }
+  }
+}
