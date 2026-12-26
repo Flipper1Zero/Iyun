@@ -1,0 +1,511 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "6a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "97285bc28bc17b47184f43f25a8de69f5007978683a695a7eec4cffacff0e86b",
+      "proposedDraftSha256": "eaa840c74fdc1b8cc6f98c95d325a1bc0fcbea4614cf966056359c157e577ac0",
+      "textHash": "337cb0f1",
+      "reconstructedSourceSha256": "88952bcb6ab1886e660bdc3a98a1eb32016b38d7829d32658d6e48cffac97a2f",
+      "words": 635,
+      "rangeCount": 76,
+      "oldRangeCount": 76,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 aligned pairs: alternative place identifications (Rabba/Rava actually match paired Hebrew here), Zebulun’s preference and resources, attributed measures, Caesarea/Jerusalem homilies and Isaac’s dialogue.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "source-precision",
+          "status": "draft-correction",
+          "heAnchor": "חמי גרר",
+          "before": "that are adjacent to Tiberias",
+          "after": "(as identified in this teaching)",
+          "heSha256": "74155013b4debfd092f3338b2596c04d82ee6385c43a2e6cd1aad9c15f951867",
+          "enSha256": "9609e805da2a87069dddb75b5c375c34207905d292c2f5faa5aeac6357f55278",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "ואי סלקא דעתך",
+          "before": "It is clear from the exposition of the verse in Judges that the territory of Zebulun did not contain fields and vineyards.",
+          "after": "The foregoing homily depicts Zebulun as dissatisfied with his allotment.",
+          "heSha256": "670d2e82c8666784f8aee29ce5f35469d05863804afe0e53f254128e3b916014",
+          "enSha256": "628553d273881515bd46d8b26af0b1fcc15c087e659944d94f3871fc2a07d31a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "historical-attribution",
+          "status": "draft-correction",
+          "heAnchor": "ישבו שתיהן אל תאמן",
+          "before": "The two cities cannot coexist.",
+          "after": "The homily uses their opposing fortunes as a symbolic contrast, not a literal rule of geography.",
+          "heSha256": "9fce5f0125901ab4b9c4df8d6c6dc87813720d4cff94d475a34925b194ef8f76",
+          "enSha256": "f9ebd73611d756dec80bf86281f37bcb3edd6769f6d009aae963556070043a18",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical-attribution",
+          "status": "note-not-correction",
+          "heEvidence": "ועקרון תעקר זו קסרי",
+          "proposedNote": "The Ekron/Caesarea comparison is Rabbi Abbahu’s exegetical interpretation and should not be treated as an archaeological identification.",
+          "heSha256": "d8d5a0f887878814c141fd506b033d5a65c5abe43fbda0f39c4881b3d895e536",
+          "enSha256": "5560b695a174a6578d30c56d9e6d69b78d4ea43bf3436c529e228d9dd4dc03b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "6b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "494d12c282eb4673717f6f9faaad79e0e78e876694c74dda09b7aa0d30c267c8",
+      "proposedDraftSha256": "463e06d897285c09950448c646af2847aed7ff722dd3256339cda38b96f07ec6",
+      "textHash": "8b7018c1",
+      "reconstructedSourceSha256": "0dd1603ce96b51e183ce941b3a037aa45a096d428f7a4db2b3fdc15301d6c4a9",
+      "words": 686,
+      "rangeCount": 43,
+      "oldRangeCount": 43,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 29,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "29 aligned pairs: attributed imperial rivalry, toil distinctions, private/religious/fortune qualifications, Ulla’s figurative geography, leap-year mishna and competing tannaic interpretations, decision for Adar II.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical-attribution",
+          "status": "draft-correction",
+          "heAnchor": "גרממיא של אדום",
+          "before": "i.e., Germany, which is near the land of Edom, i.e., Rome. As, if the Germans would go forth, they would destroy the entire world.",
+          "after": "a locality named in the aggadic account of Edom. The passage depicts its forces as restrained, not a prediction about the people of any modern country.",
+          "heSha256": "9d692af733575a42075fd3499381928dbe59a903051ce7ccf745b47db4c08389",
+          "enSha256": "b7b19177103c2b63f99f682f05785d1468a798f2cbc476c84cb9f206ac6593ec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "סייעתא הוא מן שמיא",
+          "before": "it all depends upon assistance from Heaven, as there is no correlation between success and effort",
+          "after": "the passage emphasizes the need for assistance from Heaven",
+          "heSha256": "80fa4ec8bcf8a61522a7f97bb0be076fc74c2283302b891f3fb0658eb974cb6c",
+          "enSha256": "dfa398f9d930ac7741ddd54dc5bf611a593f206800fdf721682795d47089ac75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "causal-precision",
+          "status": "draft-correction",
+          "heAnchor": "ולא עוד אלא שדרכיו מצליחין",
+          "before": "but if you provoke him, his undertakings will be successful",
+          "after": "but his undertakings are prospering",
+          "heSha256": "7cee573802d0c02de4c2f76b5a43ebd4487fa720950f71dce9d9f1a66074c85f",
+          "enSha256": "cb7934ef9363718680e7c00cc702dcccf732806dba0a62fe68a874220342920f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "הא לענין סדר פרשיות זה וזה שוין",
+          "proposedNote": "This is the initial inference, not the definitive interpretation. The mishna can alternatively be limited to the two fourteenths.",
+          "heSha256": "4c044a7efa6eb2c732e0b52840e3a2fc97690a3c5d1e7440ca853eb66a5f9f2a",
+          "enSha256": "b7c5b1e5542e2edbe3bd002327b90069fdd40721fb82c147f9085c812a494567",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "12a3089ba66b05c36e581c4f0e5de640f96672e7285cd36e3962f6aaf84df8c7",
+      "proposedDraftSha256": "17ce116d62e6ac6d50bea0a3f3f218ad43339252bbd97ab8f9bb5ce4d1a80093",
+      "textHash": "9f8d5768",
+      "reconstructedSourceSha256": "068e6664d38a25f06aeec9d75c3107340390219547e579e0ddad8067e8f11421",
+      "words": 544,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 aligned pairs: two Adar derivations, Esther’s request, canon and impurity debate, multiple inspiration proofs and refutations, gifts quantities, opening gift account.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "קנאה את מעוררת",
+          "before": "arouse the wrath of the nations upon us",
+          "after": "arouse resentment against us among the nations",
+          "heSha256": "829682a4a62b355f9232f881ac8ee0646e93fae78822dc4db87a5f3c9eeef6ed",
+          "enSha256": "5d7b2672329fb3213ded50a642f485a52f907859a81c0b469be7824b0c1aebb1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "transmission-precision",
+          "status": "draft-correction",
+          "heAnchor": "כל כי האי זוגא",
+          "before": "wherever this latter pair of Sages is mentioned",
+          "after": "wherever this group of transmitters appears in this form",
+          "heSha256": "fe98625d9f48d33533d4232102005847738c2b2b0a123c1fa758b1f07c96ab97",
+          "enSha256": "5b5fd181b0f3326c8dfa466825ae0b410cf4c3ab5a66a0db923382c01ee82768",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "speaker-precision",
+          "status": "draft-correction",
+          "heAnchor": "רבי שמעון אומר",
+          "before": "However, everyone agrees that the books of Ruth, and the Song of Songs, and Esther render the hands ritually impure",
+          "after": "However, Rabbi Shimon identifies Ruth, Song of Songs and Esther as rendering the hands ritually impure",
+          "heSha256": "57659575aa950b956ec6a586d2982edd33e263c80044fdd09e03b2b6293be135",
+          "enSha256": "2abace8a27a3a6fc1bb1535c771c0017094fe095bdddd3cc1330e86f8b330bb0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "identification-uncertainty",
+          "status": "note-not-correction",
+          "heEvidence": "שני טרשיים היו",
+          "proposedNote": "Tarsiyim is retained as the ethnonym; the exact geographic identification is not established by this sentence.",
+          "heSha256": "3f3dbbe5e968ba3d59f06f40e3b129fbd89644966abe19d2f4dfc4fec408f7f1",
+          "enSha256": "e1a062aaa9a1820e47d6057ddb76318abd06e7f628d8a87da92a558bb23955e1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d21f30a1708f59d713bbe9c087acd696be2c52c49ff90a24bd3a71f2bb1799dd",
+      "proposedDraftSha256": "6299e235baabb86482629038d75b914d0c8fb38b64f0254dd0c2a5d3aa7f3676",
+      "textHash": "85cdccf2",
+      "reconstructedSourceSha256": "726b5f57e6f993631868548d0b290201a774c3f783c1424c5ab8c0f5ad160b53",
+      "words": 498,
+      "rangeCount": 41,
+      "oldRangeCount": 42,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 aligned pairs: gift narrative, food descriptions, attributed Purim drinking dictum and cautionary narrative, daytime meal and speaker ambiguity, Yom Tov preparatory works, Shabbat versus Yom Kippur sanction, karet and lashes.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "quantity-precision",
+          "status": "draft-correction",
+          "heAnchor": "ואכלי בהו שיתין פלוגי",
+          "before": "sixty portions from each of them",
+          "after": "sixty portions among them",
+          "heSha256": "88342afe7ab4eba98d0ba62bdc74a9a37046e9aa3dde5d17eb99fc0f471b12f6",
+          "enSha256": "ef863e75e411eb3d2fc20d3a744656859095d910b54ea115cb82b1729b60d447",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "interpretation-scope",
+          "status": "note-not-correction",
+          "heEvidence": "מיחייב איניש לבסומי",
+          "proposedNote": "Present as Rava’s dictum, alongside the following cautionary narrative; it is not practical guidance to consume a dangerous quantity of alcohol.",
+          "heSha256": "39c10ac803d5e721d482bb2187d9b8cc3f1ed47f3fb0597d2ad29a62d37d4b77",
+          "enSha256": "b119b45f40022c7c0a53bf3dced263d1e2e581b50674909b9416c2165c716e93",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "speaker-uncertainty",
+          "status": "note-not-correction",
+          "heEvidence": "אמר ליה מאי טעמא לא אתו רבנן",
+          "proposedNote": "The pronouns do not identify each speaker explicitly; the paired witness and prior annotations reverse the attribution. Keep neutral where uncertain.",
+          "heSha256": "5af434c643eea0b2532d7d3d0c056d0a7c192ca4e2b03749555c78fa4f1c13de",
+          "enSha256": "937b3686d1a97aba98f6d9a6876124a2d87d1a65f76be86e4b9c2d2fd0eb7fca",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "legal-sanction",
+          "status": "draft-correction",
+          "heAnchor": "אף יום הכפורים מתחייב בנפשו",
+          "before": "in the case of one who intentionally desecrates Yom Kippur, he is liable to receive the death penalty",
+          "after": "in the case of intentional desecration of Yom Kippur, he incurs karet (not a judicial death sentence)",
+          "heSha256": "ff314fd34affd40e5785f84e30e630d0bca20ddf18f6c930de45fd43d2384430",
+          "enSha256": "6eceab834eacf79104abc9eaa28661b28c6f3f351abb2bfc47cec3c7af6ec976",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "legal-actor",
+          "status": "draft-correction",
+          "heAnchor": "ולמה יצאת כרת באחותו",
+          "before": "why was karet administered to one’s sister excluded from this verse",
+          "after": "why was karet for the offense involving one’s sister singled out from this general verse",
+          "heSha256": "8717b4de9664412f7bac71f44972c2c7937199b4c2031526b045e908d62c33b7",
+          "enSha256": "415d077c3a5bd050df553ffab20e6ff3bb2af42ffed72cb907d81a6fc29611a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "07e72aa73c038729981fbca619f265be08c8e83a2eb71e6ca07bf95b2169f28e",
+      "proposedDraftSha256": "c667597d90dda8788163fc15146021af5d16d2281e449ccbbc77122b0de6b488",
+      "textHash": "93dcbddc",
+      "reconstructedSourceSha256": "389b3accf9e07860d5ff442124d3e638c299ba82669523b5aa457331675a91f8",
+      "words": 324,
+      "rangeCount": 30,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 aligned pairs: benefit and food vows, replacement and lateness, zav count and rejected assignments, dual textual proofs, cleansing from discharge independent of skin affliction.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "בל תאחר",
+          "before": "If one delayed bringing either a vow offering or a gift offering, he violates the prohibition.",
+          "after": "Both are subject to the Torah’s prohibition against delaying beyond its applicable deadline.",
+          "heSha256": "d65316dd1a5373b7dd3272668c37d88af1eaafbdb8ad2767b99d8892670e9935",
+          "enSha256": "9a1308d1a8cd836609afbe6137ad71bdaec2ef6070d80fc1de0d6f90435fba43",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "ולא מזובו ונגעו",
+          "before": "he need not wait until he is asymptomatic of his leprosy before counting seven clean days",
+          "after": "he need not wait for clearance of his separate tzaraat affliction before counting seven clean days for the discharge",
+          "heSha256": "80e9a2fb01cb4cc6c00c8ddd3931c2f0c261b88281240bfacf903525f08d36e4",
+          "enSha256": "64f59c97afc8d97033739cbff2ea42fbf26232e19732f172df2bdf5d3fe52e6f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "זב הרואה שתי ראיות",
+          "proposedNote": "Zav is a ritual-law category; the passage is not a medical diagnosis or instruction.",
+          "heSha256": "3856a94963de9754c9ee654924f55563f612552433dc27057f726ccb92e0f9f1",
+          "enSha256": "9e0bb653251cb10d8bff1235313428a30c5daea39e06f28c20e720646a955e9b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7c25ddac1a11818e88ee8aecc05fec1181c1330544fb4d6e5e9e437ea4492b39",
+      "proposedDraftSha256": "2097b888a765046af57bcd62cf0572cec4f7b21c0ea3dfdb719eb012ec5aeb25",
+      "textHash": "3b6d72f9",
+      "reconstructedSourceSha256": "0b7cbcd4f235ce1ee33b7c96be9de68d337ce8fe2d3d9776cd21146d079fd8aa",
+      "words": 397,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 aligned pairs: failed inference, identical expression with separate uses, confined versus confirmed tzaraat, cleansing and retroactivity, hair/garment and bird rites, script/translation mishna and baraita challenge.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "לא יהא טעון ספירת שבעה",
+          "before": "he does not require a count of seven clean days to become purified",
+          "after": "he might not require a count of seven clean days, were it not for the following verse",
+          "heSha256": "c44957990d920bb16cb063c02c40cc7cbc944c71ee2c92a5e27d01c5f6c11715",
+          "enSha256": "10bdf7b85bb61567f723d77fa2364d26b7839dda2ee780aedb36542b186c0afe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "terminology",
+          "status": "note-not-correction",
+          "heEvidence": "מצורע מוסגר למצורע מוחלט",
+          "proposedNote": "Metzora and tzaraat denote ritual classifications, not necessarily modern Hansen’s disease. Use transliteration and explain the confined/confirmed distinction.",
+          "heSha256": "45e48fbdae9831caab28dac36e5545184801a005cd78691dcc542e01fb2c1e3e",
+          "enSha256": "af6390fd75f565b2054d98db0993da5480adaabd02eaed64eaa961b243e69cd3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "legal-vs-medical",
+          "status": "draft-correction",
+          "heAnchor": "מלטמא בביאה למפרע",
+          "before": "These subsequent conclusive symptoms are unrelated to the previous inconclusive symptoms.",
+          "after": "The later confirmation does not retroactively undo the intervening legal purification.",
+          "heSha256": "495a62c09df226e8babf68a1fddfad8e9268d9e73feb103f90ef0d01dff6d0a7",
+          "enSha256": "4ac17ec822c5ffdf35f56c969cb20907e3002f73e7b8c9bb864e1db66e98e131",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "אף בספרים לא התירו",
+          "before": "the Sages permitted them to be written only in Greek",
+          "after": "among languages other than the Hebrew original, only Greek was permitted",
+          "heSha256": "6f8ef80e35c3bb36013932970aff884c810a1b4f8aafa9f2cd651e5561bb1682",
+          "enSha256": "e82874126a7257f159607aac3f9d6f73f47996c94ad3c325450610b601dc8712",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d73dfe70a61b29cfe5d9228c6bc043a38eacf65630a071451383521ad711396a",
+      "proposedDraftSha256": "9699dac1d8153d6ce884f71946aebe28e9d4b715effa36f9e1364ba1ae6ed9a7",
+      "textHash": "a863cfd0",
+      "reconstructedSourceSha256": "584a6bb36996f530c7fcaa771227e78251e24bff7737f30377be01f7f8da0be3",
+      "words": 333,
+      "rangeCount": 25,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 aligned pairs: four proposed distinctions for writing script/language, Torah versus other scriptures, original Aramaic terms in Esther, Ptolemy account and exact variant renderings.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "יגר שהדותא",
+          "before": "a verse written in Aramaic translation",
+          "after": "an original Aramaic expression",
+          "heSha256": "20287d52fb9898bc05bac2e5f6b8867f42d78d8c2c5caa04e0d472e58ec13df6",
+          "enSha256": "b03b849a386a841ff2e503fc5c46de4b7b002e81211d8da59ba8e951a2f0d8e3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "כאן בספרים כאן בתפלין ומזוזות",
+          "proposedNote": "This is a provisional distinction, immediately rejected because the baraita presupposes original Aramaic wording.",
+          "heSha256": "07759449d8316445bc6d569aca06c7cf23b57cce513f6eb5685067b25d0b4c9e",
+          "enSha256": "94026b9965688827aabf8fe1606ce8b3a9b6e2593c747f3281186c77749108be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "historical-attribution",
+          "status": "note-not-correction",
+          "heEvidence": "מעשה בתלמי המלך",
+          "proposedNote": "The account is a baraita about Ptolemy’s translators; the list is the Talmudic tradition, not a claim to reproduce an extant Greek manuscript.",
+          "heSha256": "66ed402d1981c8eafa41364f9a572bf4bf9bb36aa39956a40ef28167e301a686",
+          "enSha256": "eed3ddaedda075275f2c04336eca67457faed87a1760ef32cdcc39647c8d2936",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "textual-witness",
+          "status": "note-not-correction",
+          "heEvidence": "ארבע מאות שנה",
+          "proposedNote": "The pinned text explicitly gives 400 rather than the biblical 430. Retain this witness reading; do not normalize it to another edition.",
+          "heSha256": "402292c9f4a751ae657da828dc3a61af88063b07f0f859cabaf943e0f4ec48d1",
+          "enSha256": "de895f33ef69553aa61277822603ed5d1a237400542a33eb54635af4483204e5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "92bbd29a34d6e9bc6d84de0d434603cd0c692502cad2f6d6bb7613b2899130c4",
+      "proposedDraftSha256": "2072981d731c27e50d7989439cde3c39b862eb5bee9eb9137a03fee14e200df2",
+      "textHash": "56193808",
+      "reconstructedSourceSha256": "898f7a36ef5ae3992d0bc92289f8e92709471b19f2b7b06f1e79cd66a22fc022",
+      "words": 397,
+      "rangeCount": 29,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 aligned pairs: Ptolemy variants, Greek permission and attribution, High Priest anointing/garments and substitute’s status, different tannaitic clauses, public and private altars, Shiloh visibility.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "לא התירו שיכתבו אלא יוונית",
+          "before": "the Sages permitted them to be written only in Greek",
+          "after": "the Sages permitted Greek alone among languages other than the Hebrew original",
+          "heSha256": "8eb3f1d590d25a7590c7bf5594b73eb96131ab5d62d922dd1b9d91688277b80f",
+          "enSha256": "aa50c4d5aa3245b114d48a99cd6426066921e71322e24b81a114a60342bcb587",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "attributed-judgment",
+          "status": "draft-correction",
+          "heAnchor": "יפיותו של יפת",
+          "before": "Greek is the most beautiful of the languages of the descendants of Japheth.",
+          "after": "the homily treats Greek as the language exemplifying that beauty.",
+          "heSha256": "818dd8fbea597239932aee880eb07337790ec76f4b7bcebee3566e912465b7bd",
+          "enSha256": "a612ee4568539a063f911b93f70bd98580cd500a689ed650288eeedfb44fdc51",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "בכל הרואה",
+          "before": "as Shiloh was not a walled city and any place within its Shabbat boundary was regarded as part of the city",
+          "after": "the mishna makes visibility of Shiloh the stated criterion, rather than an enclosing city wall",
+          "heSha256": "860250eb4d604173673a47c63b6056b03f6965d5bd42b0a9f38007fb82702c97",
+          "enSha256": "c8950784551d3147c957e80ed2762e184b50351fdec2c59cf1315f7ae0c73a9a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "historical-attribution",
+          "status": "note-not-correction",
+          "heEvidence": "שאשתו של תלמי ארנבת שמה",
+          "proposedNote": "The wife’s name is the explanation given by the baraita; distinguish this from independently established Ptolemaic genealogy.",
+          "heSha256": "a1f0f5b6aa5c82ee14b356a4b6832f09acc7ec43e037d6aaec53ce959e80b64b",
+          "enSha256": "e2263d21bd2573dc7466af2fb944ac37f1f68e250e380cb9e1089498a1816319",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
