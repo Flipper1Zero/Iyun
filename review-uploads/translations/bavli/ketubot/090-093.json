@@ -1,0 +1,421 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "90a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "56ee9b1b85de125b3f37e78a09c223f3deb3cbf46b02d1eb860972260fa9ea33",
+      "proposedDraftSha256": "40e125bbee5e65157198b9057413490405b418db987314d0946cc5f3b688133d",
+      "textHash": "05222cbd",
+      "reconstructedSourceSha256": "22e78fa4f02beb6e64cfb12e1a9e9299404d9dcc9205b25c77897a6cf9b388a9",
+      "words": 229,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 aligned pairs plus blank raw English chapter colophon (equal raw counts, index6): document chronology, historical status and additional settlement distinction, closing formula, priority and alternate inferences.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "קטן שהשיאו אביו",
+          "proposedNote": "This reflects a historical legal institution and financial claim after maturity, not permission for child marriage.",
+          "heSha256": "b397aec4661cc1a414714c680e47ee2dbe71df690cb8c4b4f530adb020c41daf",
+          "enSha256": "cf7219341c549c9731cc412bb76c06348f2a27a128c2c58b63e8e44fd77be4a3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "נוטלת מה שחידשו",
+          "before": "the additional sum that which they introduced",
+          "after": "the new amount they introduced",
+          "heSha256": "362d5b25ed5d5746c36fabad3041ab6661e85ee88daa0f7b08c428c6e37c204d",
+          "enSha256": "22553366672884ad8fd9e54bbd929c8e1d41cdc3dcb1169b742d6033236b5905",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מה שגבה לא גבה",
+          "proposedNote": "This is the opposite proposed inference in the alternate report, not a final ruling.",
+          "heSha256": "5c453ab01bc71d942af692944899da9d8bc8d038d074dc3bf36b094b64773ced",
+          "enSha256": "f17638dec3ae17f54599884e274c11da641f5342a40fb672f16705e3abf3aae4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Ketubot 90a g110–g113",
+        "source": "הדרן עלך הכותב לאשתו",
+        "translationDraft": "We shall return to you, chapter HaKotev LeIshto.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "9324ce9ec04d3345d57a9b5fa88dc572c9d8af1244cdac3645917987f5cda5c3"
+      }
+    },
+    "90b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5fcf7b796e41c087f31fed21402376291b1683eda9c91d8a4b1699a04988afa0",
+      "proposedDraftSha256": "7ce867462982a90f5b4edd7f24346762015c0c53d7fe2a2c80e1fbca6cfbed69",
+      "textHash": "371817d7",
+      "reconstructedSourceSha256": "286a02a950cee89a7adae2cb73897dbf113edfbcb7dc899a998d4cb971dbd8ad",
+      "words": 367,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: three proposed inferences, Rav Ashi’s counterreading, two tannaitic disputes, creditor surplus, alternative explanations.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כתובה נעשית מותר לחברתה",
+          "proposedNote": "The proposed inference is disputed by Rav Ashi before the explicit ruling on 91a.",
+          "heSha256": "45b19f2b27913cf106e018cc775ac28fb18aa988d0430b44bdea3998a3679db8",
+          "enSha256": "99d44e5af2c519b977bfc544ae4ce306bc74cd33bac2ccc691d36e0167271a1f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "והוא הדין לבעל חוב",
+          "proposedNote": "This interpretation belongs to Rav’s school; Rabba separates ordinary creditors from settlement obligations.",
+          "heSha256": "e15457433eececc133a74aed6d22d422349dd5412e5be10e94ffbae73de69fb5",
+          "enSha256": "a3094f331758310cb1d00c3de93fef85efb3fe65838152da4e9ccce9d81b3159",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "לא דכולי עלמא",
+          "proposedNote": "The alternative reading of the second baraita continues on 91a.",
+          "heSha256": "b6667f305332e08eba523302a8c3a9eec55c74ed4d6897ca4a8a6cbebb662673",
+          "enSha256": "bf5c679badb0d0d08422b69d64a96bc4b4d35a0099dfde5c0abdcd9a3e913b9e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "91a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "baf93117f636c66a6e71827cd0896619b075c46df9c0a8aca6a3b1c2aa2ec33b",
+      "proposedDraftSha256": "304cd8a70ca7d83a416b095023c7713174e3c877951f6e3473811ad99173ea40",
+      "textHash": "2e285d86",
+      "reconstructedSourceSha256": "9bcf8c832d04383fef19a574e4c43866f62ade082708b2610f34537442235073",
+      "words": 373,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: successive surplus explanations and corrected attribution, two-part ruling, Mishnah valuation, estate changes, sanction idiom.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "יש להן כתובת בנין דכרין",
+          "before": "entitled to the collect",
+          "after": "entitled to collect",
+          "heSha256": "87c26c8ffd300467146e998d2afd3ac2ad5c82f26e73086b20440dfc842b3ec5",
+          "enSha256": "54632278f332f47abb03db7b89b939c685bd5e72e3256a15d66f98508d1eeffd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "יולדת נקבה",
+          "proposedNote": "The inheritance distinction is historical and depends on the presence of male heirs in the described situation.",
+          "heSha256": "4c171a7199ce816ca96c341ed82ed35392c36c6982eddcedc7c0fce63a4a83b6",
+          "enSha256": "fe4c8dae3fe3e04ffb8485c2443a173c53f496cfef1bfecc8118082b87f0074a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "meaning",
+          "heEvidence": "בסילוא דלא מבע דמא",
+          "proposedNote": "The idiom is interpreted as threat of excommunication, not an instruction to cause physical harm.",
+          "heSha256": "91a792e2f9844d9f9408112f3d0a6f11e81703e32534c3ff98ec4d1c7dc669f7",
+          "enSha256": "7dd6da833204bc7050ea7ec2212c01a393dc830b7af2699cf30f3b78d385e124",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "91b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d1ae037e35cf56c93b5c1cd813345c23a75e7d9ea8d31632e1baf6a986a2b66c",
+      "proposedDraftSha256": "ba1c906f8fa280d92a4290abf3a53fc6ca6e2d6668317e0893f26ce6b23e10e2",
+      "textHash": "1f893b70",
+      "reconstructedSourceSha256": "9483aa7a7c9537728f7ed5fabda39b10177fba4e6423e27daa9a31be4c1b195c",
+      "words": 331,
+      "rangeCount": 19,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: time of valuation, mnemonic, parallel repossession cases with distinct sums, specified-payment exception, contingent settlement sale and resale warranty.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "contrast",
+          "heEvidence": "כך מועטין ונתרבו",
+          "proposedNote": "Appreciation preserves equal division if there was insufficient surplus at death, not the preferential settlement shares.",
+          "heSha256": "402d1c2a19b6529568eb4a42f9d81e8b91e375a31028e77f292a279c9c33afb6",
+          "enSha256": "8d79d7fdb75cc74f5fbb7664def9fa21410c42855618f4e02348a6a4a43f261d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "בדין קטריף",
+          "before": "he is repossesses it lawfully",
+          "after": "he repossesses it lawfully",
+          "heSha256": "e3365800f3ca97ffb42d68523c6638387e550992928b5fb6138c9bd266130887",
+          "enSha256": "4e8e29ceace55c209ddab46a2fe2ed4be90b8a5d57934ed24f4a9f04febf4a7f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא מפצינא לך",
+          "proposedNote": "The stated exclusion concerns reimbursement for the mother’s challenge, not the son’s own.",
+          "heSha256": "50d18ec46754b717f8ee9f75a817d9aba6a2c4576d5d57091383a530c2b205ab",
+          "enSha256": "16523552fdedee2d7fe09821532fda0ed33475d206124aff7fde4620ef9c91cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "92a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d01db632d18c5cd70ff0b9faf96f8b38805f0056464a5b6ef0ef40957f2812b9",
+      "proposedDraftSha256": "6bba7518585d595b15c75894b0d9c12a99306e82047ca39fb93f3d4e609afd27",
+      "textHash": "be166cf5",
+      "reconstructedSourceSha256": "2d7982f0c1977911eea791a94ca046397c6c26538a176879ef72fe621858e533",
+      "words": 187,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: personal versus external creditor, inherited property, unpaid price as debt, differing securities and successive buyers.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אחריות דנפשיה",
+          "proposedNote": "The relevant personal creditor is Reuven’s, not a claimant against Shimon.",
+          "heSha256": "acc08d47bae0618f8f3bcb87c5e412d5289f6d98a5d56f349037dc1f27b8e095",
+          "enSha256": "b705fa4897bb89555bdbdbace2317e31462fcd8e6c78bb54c9208bcb597e57f6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "יתומים שגבו קרקע",
+          "proposedNote": "This reports an ancient distinction between movables and land as estate security, not modern debt advice.",
+          "heSha256": "4a05bee05fa09d550d7e7ccbf4f27ca9e0e991f6beb03b2c58ecb66da4ced714",
+          "enSha256": "5b0908d42ed9ce5eac4b4a0ffcb65bd938cb888c2629fa2e34eb4015f3eb5f4a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דזבנה בינונית",
+          "proposedNote": "The previous broad ruling is qualified by land quality and availability of equivalent assets.",
+          "heSha256": "3941b5a7f904420defe7836c6cdea3bab7cca0dd15e99007c96d0cc51ab1d8ac",
+          "enSha256": "2f26abf7189e48cba26af4e4cb85d03e5463fec5c5e2ad90edcda823f0ec1e77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "92b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a54bea6fa0e752fc222f3808e7ebabf5f6c14bc5a609680712eee5369855b1be",
+      "proposedDraftSha256": "eb4fdae1ad2fe7069a32c86bf159a7abe66ca217ec4558c83c2b8bc330360119",
+      "textHash": "ce27f88e",
+      "reconstructedSourceSha256": "24e3820ef585e52092a3338d8ec134896a2aa71a9aa3f4bfb323e913038da318",
+      "words": 73,
+      "rangeCount": 5,
+      "oldRangeCount": 4,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 4,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "4 pairs checked: equivalent land retained, seller standing, alternate warranty rule, next disputed title case.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "עלי הדר",
+          "proposedNote": "The original seller’s standing rests on his reimbursement obligation.",
+          "heSha256": "eee171d9c717c66ce74abeebdfbcc698be2bb75cc637e37eacbb441a1786b653",
+          "enSha256": "8022393fcd81376018d8957690f760e07672d0c443a340041a9d9d8be1ea6781",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ואיכא דאמרי",
+          "proposedNote": "The no-warranty position is transmitted as an alternate account.",
+          "heSha256": "aae63fc983a95f481a3a05f1392d1e3df6513a6a39ab954a93ef303f72d2b51d",
+          "enSha256": "d8e619cc1dd4cb6912b822dffffd5b0b27cd58b63ac349e4c6b66f9cb923fd0e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "ויצאו עליו",
+          "proposedNote": "The competing title claims and distinction about possession continue on 93a.",
+          "heSha256": "71b67679d8d1ff212830ccb2c81e4ebef58efb5f4e01f40c6c2228c342588806",
+          "enSha256": "c93685ac1d92df58ff18a1d09cb95e0304c81b6f97928d0587c79b614eb725b8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "93a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c6473761f5bd662acc2d11893aeee4a2d3d87fbe4ec22d7f0c22194e5aa4930b",
+      "proposedDraftSha256": "9a7cc8f5c6304b5a7c242e2ad4d03dfa3bc99f5bea163590ba64772c8fa626ce",
+      "textHash": "6f95e52c",
+      "reconstructedSourceSha256": "34c4c61571790ae2590cd3e40e75b2d62ca9cd0afa0f6ef3bcfde73712f0b0b7",
+      "words": 253,
+      "rangeCount": 17,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: withdrawal and warranty, three settlement distributions, limited waiver, alternate installments, tannaitic disagreement and partnership comparison.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "שלשה שלשה של זהב",
+          "proposedNote": "Each gold dinar represents twenty-five silver dinars; the two claimants receive seventy-five each.",
+          "heSha256": "141ba474c5110a34d3664666040f786b6aa8a8073cdf440c660b106ca93a0edf",
+          "enSha256": "96e23121c30ec6ca1194883eb97fdd968107d9dc68172bd689cbd6055c527d36",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין לי עמך במנה",
+          "proposedNote": "The waiver is specific to the other claimant, and the next objection clarifies that it is not a complete renunciation.",
+          "heSha256": "4cc04207d1ac1710fd2d20ab11cc5055166648def0af19de563b8c4b0a379b17",
+          "enSha256": "ac23101b046b35da30b0d5e597aad862d5ba51b140c492d7eed507ae791694c9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "שבעים וחמשה ... ומאתים ועשרים וחמשה",
+          "proposedNote": "The second example has two installments totaling three hundred; it is an alternative to Shmuel’s waiver interpretation.",
+          "heSha256": "e88dfc9245bfa921010ae4d7d805a8886f650867072c54424c96ed911a69ccde",
+          "enSha256": "4cde8930a5dcbb57b1bdee79a2d792c672b89d52576cdda6e7c46eba5a819370",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "93b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "af48d9614bc811be6f4e301788d0493aec2444b0293d0ab1ef1355ad8741b681",
+      "proposedDraftSha256": "268cfb827d01849e489a3be63cbbaecb62a54f630a5b631013bf559fb54054bb",
+      "textHash": "d8c28f72",
+      "reconstructedSourceSha256": "a978a86bdb12faf28cbdeb274aef18faa24afc3ed921d9cc2af739d98323122a",
+      "words": 241,
+      "rangeCount": 11,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: partner proceeds, competing interpretations of asset use and mixed purchases, altered currency, dated priorities and last claimant oath.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "השכר לאמצע",
+          "proposedNote": "The dispute concerns distribution of proceeds where the original intended use changes, not instructions for animal harm.",
+          "heSha256": "f07620f5159183ffc676f95f04f9c7d43e15a7ac37a4dc3b5f7d510859103b8d",
+          "enSha256": "7ba2c29f616b1eef21dc257a24d862b5ed833facbf9e4aa9df3e8eb3e4ecffd8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אסתירא דצוניתא",
+          "proposedNote": "The coin term is interpreted as defective currency; the historical wound reference is not medical guidance.",
+          "heSha256": "0367782e747eba5838baec3497f39e89d7b30a7eddc730ac34d3758b4a985d6e",
+          "enSha256": "11c61eac82cacc6066e8b4939e76a040249eebf02a72bc3f4546b6a299d40b32",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בן ננס אומר",
+          "proposedNote": "The precise reason for ben Nanas’s additional oath requirement is investigated on the following side.",
+          "heSha256": "cc702927b510cfd861b1ecf8b401a0db7b62cb98fc042908988293b5c37a251a",
+          "enSha256": "a925ac3921004877d798b70aac263d1986669a3dcb17ccdcdabcd1442e8adaeb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
