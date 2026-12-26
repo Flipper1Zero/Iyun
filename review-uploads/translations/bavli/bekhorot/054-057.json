@@ -1,0 +1,394 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "54a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "97e005b42284aa30c72234660d4f7f05fa0dd905f2f20dee0622343768ba0bbe",
+      "proposedDraftSha256": "e2dc8e4127b13df89da4e1c6db9b3d35c2095cf54132a9f938fc59ef918ebc72",
+      "textHash": "252f20e2",
+      "reconstructedSourceSha256": "f8d11e244337a0187048bf253a91edcb205e23b4bd3fdbb3892025ae69ffaabe",
+      "words": 134,
+      "rangeCount": 7,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all 5 pairs and 7 ranges, verified revised forbidden-mixture inference and transition to cattle/flock challenge.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "plant-versus-produce",
+          "status": "draft-correction",
+          "proposedNote": "In the discussion of planting, the terms wine and oil stand for their source plants, not the liquids themselves.",
+          "heSha256": "f912d62804c820ec52f14e0af652e4e14fdb4059cd2ca538a8f5ae0ae69c3bcc",
+          "enSha256": "380d95a29e8df4dfc05e94fb7ae7a2d4ddd8120d233ccc088386d039907c3763",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "rabbinic-tithe-scope",
+          "status": "draft-correction",
+          "proposedNote": "The source says the Sages apply species separation to rabbinically mandated tithes in parallel with Torah tithes; the issue is the obligation of these other produce kinds, not a new prohibition on mixtures.",
+          "heSha256": "94afd7eddd3f681409c7525ca93d0e9e0f15743350a5007aebbd15035dbe5c41",
+          "enSha256": "ab65a86a94603fde224a987db560b6d9e57b0041973cf3983f75f0d020b0822a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "54b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bfd93a4168c3d8c1d43a0d4b9a9816d5962e3d76f561be18a4b1bdbb301ecbe7",
+      "proposedDraftSha256": "372f7d4479842f4815e4f99a74c95771719ec450d18b58d85bfdfa91593398d4",
+      "textHash": "f05777dd",
+      "reconstructedSourceSha256": "47e435d562c658e863cc86509c8dad97a12cbe794364baa1fa958f739a79274a",
+      "words": 331,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 15 pairs and 23 ranges; preserved alternative attribution, cross-kind vs year scope, and direct/joined flock limits.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "year-group-referent",
+          "status": "draft-correction",
+          "proposedNote": "The preceding animal-tithe inference compared new and old animal flocks. The witness's wording 'new grain and old grain' obscures that reference.",
+          "heSha256": "5d0cc8713ff54c353a6df2116d8f995a1b2c2b4b5690c93bfe9b1a27bd278718",
+          "enSha256": "afcf94dff256ece2c4935afb061374c87151e98c46fb38e84e5060ea466229f2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "alternative-transmission",
+          "status": "note-not-correction",
+          "proposedNote": "The alternatives are retraction or attribution to Rav Pappa; the source does not explain that attribution through biographical details.",
+          "heSha256": "cee5cd767091c2a531d8bc53ec3b89e4673032ee7763b76a8d54008bd5bee429",
+          "enSha256": "58663c9adc51730b304757744d13910f408867591f15b48a38d2774984fe981f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "distance-scope",
+          "status": "draft-correction",
+          "proposedNote": "Sixteen mil is the direct joining limit; thirty-two refers to the later case with a middle group, not an alternative direct limit.",
+          "heSha256": "9569251c8e388eba413f7eccd3a3fe1f23bb67e870afc136ae1fc321645c09f1",
+          "enSha256": "c91e52b3b35edd84a6fb26c07f09268851173075e3395d9e3b93c65f1e33dd5d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "55a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "459f46c993e2018933ffcd4e28b6cacebd68b328a0c03ac97ce91060ea133f43",
+      "proposedDraftSha256": "bbbed471e31b42677870751f44a69da37efd53ad8ce8b20ddcaf32531bc265eb",
+      "textHash": "2f8e9208",
+      "reconstructedSourceSha256": "b86604e47fbf9841fd54a2482d62377dae2fe9cf2430bd891f7d5a8f8a8ae648",
+      "words": 444,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all 22 pairs and 29 ranges; distinguished apparent versus resolved Rav challenge, crossing vs formal boundaries, both tannaitic positions and historical water-origin account.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "apparent-refutation",
+          "status": "draft-correction",
+          "proposedNote": "The baraita appears to refute Rav but Shmuel provides a reading compatible with him; do not present the initial objection as conclusive.",
+          "heSha256": "6569b0727cb7bf6b7dc003c50a247e7ac5711de6220e2dfcf9126aeb46ba585f",
+          "enSha256": "fe4c96f33f4e023b54b09f245d5e24158b596f1468a1d4dc6766324009e56110",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "citation-metadata",
+          "status": "note-not-correction",
+          "proposedNote": "Pinned citation is Numbers 33:51 for the crossing phrase; comparator cites parallel Numbers 35:10.",
+          "heSha256": "b8d1a059226921dee11270734793f4734661e71d942b754ba284ffa1dd08ff4c",
+          "enSha256": "c164a1a0bf72d7f4e160ec6e0af2e202f19a781a4fc952ced6418342872d9c3b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "citation-metadata",
+          "status": "note-not-correction",
+          "proposedNote": "Pinned tag Judges 18:23 differs from witness's Joshua 19:47. Preserve the quoted renaming phrase and flag the references.",
+          "heSha256": "bc536ec0f8917039c54882447a216f76b93c49fe16d6b5c3b51c09ca39da81cb",
+          "enSha256": "07951ccdb53099c2c4b740334438e5d45ec5ffe391bb603bb9a5cb4075b2d42f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "historical-anatomy",
+          "status": "note-not-correction",
+          "proposedNote": "The liver-blood relationship is a traditional legal premise, not an assertion of modern physiology.",
+          "heSha256": "8bd28b550693d4a88f14dcdbafdc27f345d5733c47be069bb7943cb4004111e3",
+          "enSha256": "480d22e011821bf56b22a5d3b5b21b8a61a81ef155d7c304dae62c35f905a996",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "category": "historical-geography",
+          "status": "note-not-correction",
+          "proposedNote": "The Euphrates-origin statement is the text's traditional cosmological account used in a vow argument, not modern hydrologic guidance.",
+          "heSha256": "00a369a4e0bef32bc0b5b3137f510ed1c647e7180061dd88f85d9112b079d55e",
+          "enSha256": "c0dd7cd33e772a90c41f9dabfd5b933bbaebddf41b358e4637cb3272d50ad826",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "55b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7a0537c0514ab7248ab05740154936db21a5d156e11ca4cc7404d388c601e612",
+      "proposedDraftSha256": "f83d9ea41e3c47c6687dafdce31330b26f42a1109d033ffc48f6706ea6d417d2",
+      "textHash": "9497d755",
+      "reconstructedSourceSha256": "714b9fd907bae95bdb5180fd9d7392d3fd2d096805092d8c3b045442ad68862f",
+      "words": 158,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 10 pairs and 13 ranges; source-account debate, immersion implications, unresolved Shmuel contradiction and mishna purchase exemption.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical-hydrology",
+          "status": "note-not-correction",
+          "proposedNote": "Retain the explanation as a reported traditional geographic account, not a present-day claim about groundwater movement.",
+          "heSha256": "f824fab098247f18ac38938a3f8c4cf8bbe98594432facee0a2d59d140c63350",
+          "enSha256": "8bc669def590f5678b2e56ab73c284bd620f12e252c8475b54eaef9895fe703e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "internal-conflict",
+          "status": "draft-correction",
+          "proposedNote": "The passage explicitly identifies conflicting statements of Shmuel and does not supply a resolution here.",
+          "heSha256": "237d4a73d6e8b5055a605d0f7e927bf51238ca80a97648db835c13f94b79cfe4",
+          "enSha256": "72f4f8a018470fec77262ee95a17598814ee8820f0b4b965dc380ed0f729814c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "56a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6874f0464a808bacdc77cb07793c6e18a3b3699571b0b541c716b55ea7e67ecb",
+      "proposedDraftSha256": "dc8770282f2370c56e66a4630554925385d1393685a1565f7e046d7a3cabdc33",
+      "textHash": "0027050f",
+      "reconstructedSourceSha256": "b5cf9fc26670460a642507792a60b81cf92d832fd6bc212a761dc0f7d247cb55",
+      "words": 255,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all 12 pairs and 16 ranges, verified tested alternatives, timing exemption and exceptional tanna's age eligibility.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "time-scope",
+          "status": "draft-correction",
+          "proposedNote": "The distinction is the absence of a fixed annual occasion for the obligation, not the absence of all time requirements.",
+          "heSha256": "fb7d2c0c8fa942eddb8c088730da2439dc88c25d4d3a2d69406c6fef096abf4a",
+          "enSha256": "d6e473aa9b736cbfcf95512c9f39ed785526471c917cbc170cfb60eaca80cc90",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "eligibility-scope",
+          "status": "draft-correction",
+          "proposedNote": "The time-of-action threshold is disputed in relation to animals not yet of sacrificial age; fetal acquisitions are the central exception, and the later baraita qualification must be retained.",
+          "heSha256": "772d0302a23eedc3b8c517ab48e1687010109790fc5218365c238b3ada52ddbf",
+          "enSha256": "dec742d0897f1e0e5750719094d8a6fe1b8d93efe1a8790794b6245bb490f9db",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "exception-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The fetal purchase explanation removes the ordinary purchase exemption here; other restrictions are discussed in the continuation.",
+          "heSha256": "fc1cfa523bf8c09f29cdda6055ae2ec91c9e05d7fd26759f7fcee6f2c82bf107",
+          "enSha256": "05412a5d375284a2f15981d0b70a0aff005be0134ce7e587decf238283a91b3f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "56b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1c8c049aca9d05343aff03f0b5e7bd756e67bd1eacb1c5984b558b84202874d1",
+      "proposedDraftSha256": "8b6f433a8e4930f4376abee9dd92e3521deb59f35c72a11301af83b51295a363",
+      "textHash": "0122ec41",
+      "reconstructedSourceSha256": "8b583d0cd2b9654876637adb92502306d1e94b02de161244a2017f837ae5e482",
+      "words": 326,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 21 aligned pairs and 18 ranges; distinguished specific historical priestly liability, inherited estate vs ordinary partnership, four liability combinations and competing partition doctrines.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "specific-liability",
+          "status": "draft-correction",
+          "proposedNote": "The text discusses the specific prohibition of profaning priestly lineage; it does not state that other conduct is permitted.",
+          "heSha256": "670409c3d3244784004cdda65777fda2b6a8c388ffc34befb0d0dbae1d596e2c",
+          "enSha256": "720283d00f93bc23a0fb6feeb260fcf7e0c7a73a373d78063b49c880573b2367",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "historical-lineage",
+          "status": "draft-correction",
+          "proposedNote": "The exclusion concerns lineage recognized for this priestly provision. Avoid implying a denial of biological parenthood or personal worth.",
+          "heSha256": "eec628f3ef41c6943a21d6afec275b24d77af59b2f3a6461e0ec49a52152782a",
+          "enSha256": "1fe1bb58f8b78e425c88fed97481cb93de1ad7eb07daee27b9fc7cca34020300",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "two-asset-classes",
+          "status": "draft-correction",
+          "proposedNote": "Actual division of money controls the premium, while the status of inherited animals controls animal tithe. These two axes generate all four cases.",
+          "heSha256": "1b4a13512a082f4699d736733f417b2de5f90b714462ab4a7a8e33982de7da8c",
+          "enSha256": "1c57db578616a1ffec4b7be3f9ed03fcf04747a28355f335e8b8d9ca45d170a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "57a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d00bc66b7d3f6d4a1d21dfa99d618b39962933f09c754377e62970592050e94e",
+      "proposedDraftSha256": "2f1f56a554aed4a858ec820e1b788ffd2c3a696720f555635424161a5a353633",
+      "textHash": "ff078df5",
+      "reconstructedSourceSha256": "cdb432eb928c1fc3aed6c791c3da9d35e3218aceef0ecca1a811b7a84cb5b9b8",
+      "words": 483,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 19 aligned segments and 24 ranges, tested retroactive division inference, differentiated tithe and sacrificial eligibility, tracked five exclusions and three additional cases.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "historical-ritual-criterion",
+          "status": "note-not-correction",
+          "proposedNote": "The text's explanation of tereifa under the rod is a ritual derivation, not a reliable current veterinary diagnosis or assertion about all such animals' mobility.",
+          "heSha256": "bad5507d6e5ee975944af4173245a66c9a164b57d060de707a2a7be5a333ea63",
+          "enSha256": "c31da3c8c318a393983963ccd8209ab0a750799bbdc3f000e86b44bd52dbefb6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "eligibility-versus-sacrifice",
+          "status": "draft-correction",
+          "proposedNote": "The specified statuses do not exclude inclusion in animal tithe, even though they can disqualify offering on the altar. Inclusion in tithe is not permission for every subsequent ritual act.",
+          "heSha256": "0d8ad8023abc0a3b58805c4c3ccf1918255a0117631c9689474d64f7718b4d99",
+          "enSha256": "d589f1466a1739b5aa548ae7ac045cd9eb22934db1110cdf2c9fccd4cbabb839",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "uncertain-sex-scope",
+          "status": "draft-correction",
+          "proposedNote": "Both listed categories are considered uncertain by this tanna; the resulting inclusion applies to both, not merely the tumtum.",
+          "heSha256": "e536a3640ad393c1c404e4543960181a09e625fb59378ba8721948fe80b3313b",
+          "enSha256": "aa9ea1f229556beb84267a004b5ba1419279e263c4107fa2502e9e28a5751bde",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "57b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "14d324260be5d145ae9669285a5557ffa95524a4c7988498fc12e694fb59fbe0",
+      "proposedDraftSha256": "ae1f7b5c321b7e1cb898d4cbc504492fcd8ae00c3231ddd800578f0954a4572d",
+      "textHash": "f7053995",
+      "reconstructedSourceSha256": "e3bf8200e06c6b36d8b4d252b70d16e3eb8348eb3f35a0fe1ef2f95379c70189",
+      "words": 267,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all 11 aligned segments and 19 ranges; verified continuation of three exceptions, historical reports distinguished from present-day animal care, and calendar cutoff versus gathering.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "historical-animal-care",
+          "status": "note-not-correction",
+          "proposedNote": "Retain the historical purpose of the maternal-hide rule without presenting the described practice as modern animal-care guidance.",
+          "heSha256": "7d406a0c9d5adbd5d48eb2dad4ef5fed02b94defecba57fbacbf57af5d5b5428",
+          "enSha256": "fc852e84e0b199c17caf8c0ac2a87571b0566e5c29a8e4bb813d8dedf8d51c95",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "aggadic-lexical-context",
+          "status": "note-not-correction",
+          "proposedNote": "Hazirin and beit hameses require contextual lexical gloss; the extraordinary quantity is a traditional report, not verified zoological or botanical data.",
+          "heSha256": "5c108f7b8e567d95db833b2eed54b6dc23d3ddbbb9e1d447d0bd4c01ccd665f0",
+          "enSha256": "5d6dc5b4a657511e09bf77fb520cfebbbb92a952d8e4f0e2676b1bbef56e9931",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "annual-cutoff-versus-deadline",
+          "status": "draft-correction",
+          "proposedNote": "The annual boundary prevents groups from joining; the gathering dates affect the permission to dispose of animals before tithing, but do not create separate annual groups.",
+          "heSha256": "6a742f583316c4909f008c40aea45156d765fa58b0750c9a9019e97ed7392a01",
+          "enSha256": "1915c3e17dc84527549ea8bf820cd333c6d4f80ca6b5efa0765df5c208fb2f1a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
