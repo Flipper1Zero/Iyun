@@ -1,0 +1,418 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "2a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0e693ca8b063b234b5c777cc533f5de3d7c61d649f1b8c6b983acf5a699d1944",
+      "proposedDraftSha256": "890ab0dbcf26a4f6cceeff41a988c56fcf4afc6b618008f39863e0b01c1456f8",
+      "textHash": "fa0eca5c",
+      "reconstructedSourceSha256": "1bb005bea703e83085cce7fc2ec8f510aef5edc72c01e8abb54457c1d1795dec",
+      "words": 279,
+      "rangeCount": 24,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: witness thresholds, historical ritual status and unresolved suspicion, tractate order, matches homily, and witness derivation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אל תדברי",
+          "proposedNote": "This initially puzzling wording is clarified by Abaye at 5b: warning against conversation alone is ineffective.",
+          "heSha256": "f3d88712b8541f1464d45214662cef4f789e95631b8c24a679f9541f31357baa",
+          "enSha256": "d9a6c3412f7b0e746ad8a9003ced139877e0b77058e327b3ef51e665afcd9a90",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "הא בזוג ראשון הא בזוג שני",
+          "proposedNote": "This is the Gemara’s reconciliation of the preceding theological traditions, not a claim that real-world marital outcomes establish moral character.",
+          "heSha256": "de3f8c307d275be8351efb69fd84974d99fafde10c91466fe63557fdf83e445f",
+          "enSha256": "bbb60ec43ac689eb858e4bc13e46e22fd218c298f25b895660bf2e188271ded7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-legal",
+          "heEvidence": "עד אחד אומר",
+          "proposedNote": "The rule concerns the specific historical ritual proceeding, not general proof of misconduct or a modern evidentiary standard.",
+          "heSha256": "d2207bbb561f39c15f76ffa6453f6f626683fb548680cdb4ea0e9ea113fb4f68",
+          "enSha256": "b5ece7ebf297021a3ff7e82206250fb538f05deba2409f1643af5fbed027269f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "2b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a6dfcb9a73d2c19c416bf1257ad8f3834f2ef1af4206b6fd34d48d06aab076d0",
+      "proposedDraftSha256": "1acf49c4ffd71fc783d1ba734913ab6d56cf0b0bf731567afed8ce6832f452ba",
+      "textHash": "129a98ff",
+      "reconstructedSourceSha256": "6a6e048188492b615de95d5316df4fe27cfbbb3e00bdd1b2cf5cb33998c0ab30",
+      "words": 489,
+      "rangeCount": 42,
+      "oldRangeCount": 45,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 29,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "29 pairs checked: lexical inference and hypotheticals, opposing exclusions, alternate transmission, objections concerning unverified claims, reattribution and competing word meanings.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "סד״א סוטה שאני",
+          "proposedNote": "This is a hypothetical explanation of why a contrary verse might be needed, not the final one-witness ruling.",
+          "heSha256": "d49cca06a2d87948d368ff309985843fbf9776fb35f38b9aaa02841648a80999",
+          "enSha256": "9325666a3438e4e5f311fbe3b10b3415b479387c1b827939216fc3f9493cb6dd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "syntax",
+          "heAnchor": "ואימא בה ולא בסתירה",
+          "before": "also derive: With regard to it, but not with regard to the seclusion",
+          "after": "derive instead: with regard to it, but not seclusion",
+          "heSha256": "6b4a12291c2d1b7e369d0e75e2f324530077fa98333f0663d4496c15eb2fd435",
+          "enSha256": "1638e74922df3137da34fb851ea6f5677d016105bba014af8d7e26c445633b06",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 25,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "אף למשנתינו",
+          "before": "since the concern there is less severe, as there is no legitimate basis to render her forbidden to her husband",
+          "after": "although the concern is less severe in our mishna because the warning itself is witnessed",
+          "heSha256": "73b5013cf3cf852324b09efbcc65672f4a177ecc4d7d1b548653339f0f4f8da1",
+          "enSha256": "f28833dbed116d204fc0228d0db24fce4f3c913a9df546086254c4897fc03ea1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "711638cf0427c26f63c9dd2ee31af7ec9a0e6f76dc199714a29c02a8410e196f",
+      "proposedDraftSha256": "4e5d248c7928d2887ad0aacd44d0a99190e9c45f62716e5469480d1d2edac245",
+      "textHash": "98e959d8",
+      "reconstructedSourceSha256": "d244c869e8584e414be523b29b7531b3806677778cfe69309b7d5cdc6018941e",
+      "words": 435,
+      "rangeCount": 40,
+      "oldRangeCount": 43,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: wordplay, private transgression homilies, sequence of warning, competing spirit readings, three distinct scriptural disputes and first two rationales.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-legal",
+          "heEvidence": "שרגלים לדבר",
+          "proposedNote": "The argument gives a textual rationale for the specific historical evidentiary rule; suspicion by itself does not prove misconduct.",
+          "heSha256": "917cb8d7c00b7c38b805cd49d061c83c4c2392c167e63397d974206d50352070",
+          "enSha256": "c33a0c137b9a637acbdbec0f1ffd0f60d348b4469ddf14f380ca3d2dd39e4bf4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-legal",
+          "heEvidence": "לעולם בהם תעבודו",
+          "proposedNote": "This records a historical interpretive dispute involving slavery, not a general ethical endorsement or a contemporary instruction.",
+          "heSha256": "01e7161cbd359ded5da2b1eb75e40bc9104584607b0968ea2d68ab276247498f",
+          "enSha256": "89d716b518980a6c30e959b371cae2436b2e151ba1f4709b7c037630d4b281f1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "name-variant",
+          "heEvidence": "ואמרי לה רב משרשיא לרבא",
+          "proposedNote": "Both speaker attributions remain part of the report; do not collapse them into a single certain transmission.",
+          "heSha256": "f851422fa639f484ff44775a70358ab4a482e2821c48f73eaf67eb50ee402518",
+          "enSha256": "2a663b556ef7c571f21e84fe89f08bf5896d3978011e96778768113bd17e62ac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1639f0283ffb8930c5182add38bf4d79290ed3efcdfc7bd7c3b4dcc59fd2bab5",
+      "proposedDraftSha256": "9572e76a410e20dca7866ad64eaf3dfdefe6a67b87561885f3e82f2311dce5e6",
+      "textHash": "4db8510c",
+      "reconstructedSourceSha256": "eef24cad5fe7605da2aba5a0c7882c011ba53bfbd27bf27109c55ebcec8deed9",
+      "words": 509,
+      "rangeCount": 32,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: repeated-verse argument, historical slavery law, aggadic teachings, paired a fortiori arguments, revised proof and testimony distinctions.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "והוליד ממנה בן",
+          "before": "in order to permit one from any of the other, non-Canaanite nations who engaged in sexual intercourse with a Canaanite woman and she bore him a child",
+          "after": "to specify the historical legal status of a child of a non-Canaanite father and Canaanite mother",
+          "heSha256": "24f217eec45636146b162946d93928ea6074ff6d85e2578dbf9a0cc6f8f9bb6b",
+          "enSha256": "bbbd7e3f5b0c84a391e0939f2e22a4d456922933db43b72298f201f14f2dca3a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-social",
+          "heEvidence": "אידי ואידי באיתתא",
+          "proposedNote": "The gender-specific evaluation is Rav Ḥisda’s historical statement, not a general claim about men and women or tolerance of harmful conduct.",
+          "heSha256": "8a39889d52ce2b7678f5d44c6b3495000f664fd59e3f358e7488feaa3931d6ea",
+          "enSha256": "e6f1f940ffda988153a77fa3f148b9da5bd9ffdec36c1322276f2c0232f61d0d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "עדות הראשונה",
+          "before": "testimony of two witnesses must be provided by two witnesses",
+          "after": "testimony concerning seclusion requires two witnesses",
+          "heSha256": "f46d5218da1157d7ad4e5466b1f209bddc5b936503fd6ff3fcd957cedc5bf984",
+          "enSha256": "82416326b1dd8882697206ec3574e30c03422d346ffc660965fdba059596b0a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "92d17fa20e732cb9501cf159281532b70661d6250a01cc4bbe02f14f98006a01",
+      "proposedDraftSha256": "2a04d48286a468b793c2e3e5f54b8e0c9039373c37af3657135621e2e2ae2906",
+      "textHash": "747260fd",
+      "reconstructedSourceSha256": "d2318e89363056da0c41e60254dfc8624f710c53e4155efb40e14449851745bd",
+      "words": 409,
+      "rangeCount": 44,
+      "oldRangeCount": 47,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: parallel measures and attributions, rationale for multiple wording, resolved and unresolved variants; historical text not operational guidance.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "וכל הני למה לי",
+          "proposedNote": "The next three answers concern the successive terminology, rather than requiring a separate explanation for every later example.",
+          "heSha256": "254e429c0e109a0446c7347ee938f9ca23a760e2b52496d09532dc8f9a34c76a",
+          "enSha256": "23a6c28967f5199702df0bdcc74feae73785e43d8100e9e8bffe5015fb8235c5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "syntax",
+          "heAnchor": "ונסתרה",
+          "before": "The verse states: “And she was defiled secretly”",
+          "after": "The verse first mentions seclusion",
+          "heSha256": "9c185f18510912787b029461a70610bf681755631ae354380a103ea608e4c7eb",
+          "enSha256": "56fb2bfe604ef244d2950d77db534484a3a85dbf96cfaa45bc3c18c4ca813978",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "מזיגת הכוס",
+          "before": "pouring a cup of wine",
+          "after": "mixing a cup of wine",
+          "heSha256": "c32bd12b061a36de15e6895c33bd91a054f37301cf768c97aab3c9ad1b720606",
+          "enSha256": "039cf4cabc3ac7c3136aba038de9f44b1b4a94ae4078395f7f8cbe55c0206b2a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "be6f3725346c9ac1c26267a6d82a62e47dbfc42accc6bc3cf2a5b0f73449e2c6",
+      "proposedDraftSha256": "0ed48251f47b0258ebdf5cedb5d3997e1f491053386cf7b79af5be3364c06ca9",
+      "textHash": "6dad640d",
+      "reconstructedSourceSha256": "3fa91160694cbe36ceffc10abe363c8f4b41a5f3aead9114db52f1549b28c833",
+      "words": 454,
+      "rangeCount": 32,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: unresolved measurement, alternative experiences, handwashing homily and counterreading, arrogance comparisons, three hand-to-hand readings.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "alternative-reports",
+          "heEvidence": "איבעית אימא",
+          "proposedNote": "Three alternative explanations for Ben Azzai’s knowledge are offered; the text does not choose one historically certain account.",
+          "heSha256": "6d75d6a31320210379d5cfa3eacf8b0b03e7744e7a9045343be536f489ef6510",
+          "enSha256": "fd53accd8204f856ecc08f56106a63c5f7365704a55dc8c77635f7e233d4c05e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "במה",
+          "proposedNote": "Bama is a private altar. The word itself does not specify idolatry; the comparison is a homiletic condemnation of arrogance.",
+          "heSha256": "9c9b4ca00319c9143ed6ca7edb0650c65df1652cb1a0abfbd8387ad9406ca534",
+          "enSha256": "e89c53acf504a193d0d00dd78c0b648e320ace1d3b610cd5e8b48bc5ccf3a3f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "לא ינקה מדינה",
+          "before": "he will not be unpunished from the judgment of Gehenna",
+          "after": "he will not escape the judgment of Gehenna",
+          "heSha256": "dbd1e9c9483849c9f724d045207fd3cd26e9664fefbe98d73559135625d6d78d",
+          "enSha256": "14980457597d6968b3dd237db69e5815e6b8f3b53247cc9e75e3d75f80a6a752",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "04b86bdabdcc9706b84e6ce0eaca904668cb2562ef4a534421c4cf444af9367d",
+      "proposedDraftSha256": "ab01f253bfd8ca05c85fd296ba04210e7cc42b8b34eca132cb1381475c690e9d",
+      "textHash": "0a3aa95e",
+      "reconstructedSourceSha256": "b9dde059dc5e148e1210a6a1b2f3787d2b524a46e880b4958bb943c871b38f37",
+      "words": 596,
+      "rangeCount": 53,
+      "oldRangeCount": 60,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: concluding moral homily, warning verses, repentance, ambiguous attributions, Sinai and humility, competing minimal-arrogance opinions, wordplay and transition.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "לא ינקה מדינה של גיהנם",
+          "before": "he will not be unpunished from the judgment of Gehenna",
+          "after": "he will not escape the judgment of Gehenna",
+          "heSha256": "482b88f077c53187d578871eba1b043732c876c88c275f03b1252caae41f933e",
+          "enSha256": "04c853f19b1c2973bac87d40567ec31b40851f4d3a4d69ec2bb3db40f2149f2f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "רביעית אחת",
+          "proposedNote": "The quarter-log of lifeblood is part of an ancient homiletic comparison, not a claim about modern blood volume.",
+          "heSha256": "46885dded7a0c8672a5a914468b0b1c66abd6ece9b677238480270e2719c2f5b",
+          "enSha256": "2980e9fabf9b41597d1086e4153eb4b9c645f81a29c4266904cf63d90d994c08",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "בשר כתיב ביה ונרפא",
+          "proposedNote": "The textual contrast is a homily on humility, not a medical explanation of illness or cure.",
+          "heSha256": "340cc80544284fd89494297567c59ff42b31f9f59f7cad4ab94bb437072862f0",
+          "enSha256": "3645eb4a488009639bc1f78ee92f91c27edc5aaafdf5b20316b45c26c1fd963c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1b63d6975157817e8b69065b3a2228f01c15bc5d370d60a26fe2c6a57094575a",
+      "proposedDraftSha256": "f59fc0290395801c5ade0cd92bf90938bedc5b781643060742592a3104d23ebd",
+      "textHash": "b8ee82e4",
+      "reconstructedSourceSha256": "7e3d33c93ef0e34f212ddedbf95d7ed26ae4e44d792f3fceadef7be9b34ee315",
+      "words": 278,
+      "rangeCount": 23,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: concluding lexical homily, humility, appraisal of ways, Abaye’s clarification, competing levirate argument reports and continuation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "wordplay",
+          "heEvidence": "שאת ולספחת",
+          "proposedNote": "The source links ritual lesion terms to elevation and dependency homiletically, not as a medical mechanism.",
+          "heSha256": "34f5aaa73da0f2713cae4c4b008bbdde80ac2ec2cb0db8f787c52486ff4cf842",
+          "enSha256": "b358b74d01150e797e9aa3bf5140b6ba0f9e223d7f5a0650b507a6dcd54596bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אל תדברי",
+          "proposedNote": "This is the mishna’s initial formulation under challenge; Abaye rejects speech-only warning in the answer.",
+          "heSha256": "25b31c2c5b396b4481c370ecd8c5d5bc1a1f9ed0338b73c6daa201512e6ce4b5",
+          "enSha256": "c39cc3e067fe21e46104bb9480f131cba55c6e6d193a32bbebfc9be0f05b3c35",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-legal",
+          "heEvidence": "ואם מת חולצת",
+          "proposedNote": "The Gemara expressly addresses an unresolved suspicion rather than an established act; the legal distinction concerns ḥalitza and levirate marriage.",
+          "heSha256": "4ce3f886eaf0b34329b30f5df44209cc3ba79cc23ccf4b6f0a533cf321b1662e",
+          "enSha256": "01cdccf4ab05fe4d4334e2995c092f62b29f2f041adf894ef6b605f1bf9e003d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
