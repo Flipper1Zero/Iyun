@@ -1,0 +1,433 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "14a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "60556ccf4f6e8f88d4de0364bee2bdbfb09b7f01c0d50b01fd409d5ed9376365",
+      "proposedDraftSha256": "8ac62aae2c25a17ebb7a0ffacd83e03894ea0c7482cbe626d08e6a45e516317d",
+      "textHash": "17807d8f",
+      "reconstructedSourceSha256": "f543b4f11fc346114cfd91e4e9785b4ee251c8cbfd6a58fa86d0adfb4cfdfecd",
+      "words": 127,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: short-term assumption, hundred day overlap, permanent and Samson terms, Moses phrase, first resolution, two views of interruption impurity.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "sequence",
+          "heAnchor": "ומעכשיו נזיר עולם",
+          "before": "a standard permanent naziriteship after twenty days",
+          "after": "a permanent nazirite vow starting now, in addition to the ordinary term scheduled after twenty days",
+          "heSha256": "e0e3fe06bd6bac68139f62200b13b0b6f1da7a7841ee2db912395caf867eef51",
+          "enSha256": "4b9c26b19d2df8214e792989f0fe2005b1edee416a497e49b4ca5f7b40604290",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "פשוט מינייהו קדמייתא",
+          "proposedNote": "The quoted source resolves only the hundred-day scenario. The subsequent permanent and Samson-type questions are not resolved in this passage.",
+          "heSha256": "992d6ff3b60b92f17017e345210385c74b5e5c21e9a98e1b9d5fdabc66fb5193",
+          "enSha256": "4181d11341d03242fa86e71164a0d72415ef231da694d248b1b2d9032efbf789",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ודבריה לחוד",
+          "proposedNote": "Reish Lakish’s separate terms contrast with Rabbi Yohanan’s one extended naziriteship for the limited purpose of impurity negating earlier days.",
+          "heSha256": "06aa9bf307be3b14a529967f9e205669230d62e35edc601f58e1010de0bf1184",
+          "enSha256": "2a8e8087fc083d3eb8681ff883385f0c9393851a6caa2a6345b3b741df0127aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "14b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "78990adcb68e3105f0269a838a164a9ab4bb6412848f35963181f81bc33dafeb",
+      "proposedDraftSha256": "91507bc60320fbe9cd64c7d2f168aa55d90bb00f3209feb03a5337d44053b087",
+      "textHash": "5925f8ae",
+      "reconstructedSourceSha256": "346fb33bf0b518a90fe27952e91fea15afe35d508b7f7e1a9d8a9064b8d4a5f8",
+      "words": 234,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: tzaraat interruption, alternate hair growth, blood application and scope of remedy, liability distinction and counterverses.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "גידול שער מישלם נזירות הוא",
+          "proposedNote": "Rav distinguishes additional hair-growth days from the prior segment itself; Shmuel disputes the legal consequence.",
+          "heSha256": "02d4fb6e005ed1b6cbfbcfd6f38c9db577ebd08cc817cfb06a92a73434c47caf",
+          "enSha256": "d58c32f00e61a186ef6ddc8daad84c309abb80a13dd3e28c500177f1ed15cb88",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אין לו תקנה",
+          "proposedNote": "The unrestricted initial interpretation is challenged; the resolution is specifically the absence of a remedy for shaving in ritual purity.",
+          "heSha256": "f31a3d02606eeb85a53093ce990776f3f316016a2c8fc8bf18e03d039f84d92e",
+          "enSha256": "81e3cd0c34bf66bf188af022cb6dd77f4cad770d927dce2d06253f020064639b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אינו לוקה על התגלחת",
+          "proposedNote": "The distinction is Rabbi Yosei son of Rabbi Hanina’s proposed historical liability rule and is conclusively refuted on 15a.",
+          "heSha256": "886a035638b45aa56c13d1c8928a172fa05580fb5105a2d13be7f91c8b68024a",
+          "enSha256": "6309a691fef4834974e61fdc57136a8ee35abf0c99c731aa3a9f3bc5c6090624",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "08afe128976e036fcd73b6bdcf4a4f5bdc7812fd26dc38d5f2bcabd521d0980d",
+      "proposedDraftSha256": "70e173cd65e42cd1fc68ac21c015b1541a9d452dad3f8aab9d56ef0c5fa3a1e4",
+      "textHash": "719e1e2c",
+      "reconstructedSourceSha256": "d7dbf0b890b3df77dea7d75bc4c023bc4bd05dbe2bbc4e237ca98a6c12c517fc",
+      "words": 190,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: three prohibitions after term, birth during hundred-day vow, day seventy count, rejected alternate reading, Abba Shaul proposal.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיובתא",
+          "proposedNote": "This is a conclusive refutation of Rabbi Yosei son of Rabbi Hanina’s liability distinction, not simply an unresolved objection.",
+          "heSha256": "2d39a63c269b3b07324cf8fc438aa71d4a085d4b7aaceb66e0e47eb140da84c4",
+          "enSha256": "a466c7f847670401e0b68bedc2041b1928df1ebf39b0af02e2ce649677b7a020",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אחר אחר",
+          "proposedNote": "The reading as day seventy-two is temporary and the next exchange rejects it.",
+          "heSha256": "25d3902d2465b8b25221245ca21a31b98f731f80fb65d970044d11ddb87edba9",
+          "enSha256": "2d25d1a7d5c3f4608f7f49eb625c729f3d3b52e0368f7f749ad9dba4beda2670",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אחר ממש",
+          "proposedNote": "The conclusion here is that the Mishnah conflicts with Rav. The ensuing passage tests which other tannaitic authority might support him.",
+          "heSha256": "fae01579c39fe0984a6e57a12e76ced92f9874ac8f5225155229b3df43c3cdf6",
+          "enSha256": "1709cae58ce665aae389b00d69aa5703611dd1359eb1df7313a2e32f480b4dbc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "7f2985e84ca0d999a9d11e69f4d0b30802d106aa73470660e2b1d8abe9555f52",
+      "proposedDraftSha256": "44f7220032a156f7ddd80959847186ecdb73d3ca50e9b3cb78521e817752cd22",
+      "textHash": "70c50c14",
+      "reconstructedSourceSha256": "57fb6f2e0b9d939df32edef8b9e9e94a6ecd25ac3a42e933c0abc589dbd131cf",
+      "words": 197,
+      "rangeCount": 14,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: mourning analogy, Paschal exemption, part-day and prospective impurity alternatives, unknown impurity, Rabbi Oshaya and Rabbi Yohanan corrected report.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "ואחר כך ראתה",
+          "before": "thereby retroactively clarifying that at the time the Paschal offering was slaughtered she was unfit to partake of it.",
+          "after": "so she cannot eat the offering; her obligation to offer it remains fulfilled, and the reason for that exemption is examined next.",
+          "heSha256": "e726389f11074b2a128c58546c843d6492a878d36eaae54b5b4fe8bece8f9719",
+          "enSha256": "bb9c2be88395bd7039133568013809e2362e9e7f6e22206fb5cc90dd10b206de",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מאי למפרע מדרבנן",
+          "proposedNote": "The proposed distinction is Torah impurity prospectively, rabbinic impurity retroactively; the following reply offers an alternative.",
+          "heSha256": "ca77dcbb46db35a037158315bd3fbaa405f1349e89f06deb96562df50d5d7e58",
+          "enSha256": "32e7e3fff6f9ecde75b151459b116c3e973142aedffacbb64672ad758b97efce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תהום דזיבה התירו",
+          "proposedNote": "Unknown impurity is offered as another possible explanation for exemption from the second Pesaḥ, not a final decision in this debate.",
+          "heSha256": "295e82127eddf663064a407ee56e6c016bf5009ef45ebb1a8abe48ded1e776b0",
+          "enSha256": "3bc3d42922387a7220827a7b074a4e27bd2ad23afa10931bba70b23b08b42360",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "(אבל) הרואה זב",
+          "proposedNote": "Preserve the parenthetical source reading and distinguish historical ritual classifications from modern medical terminology.",
+          "heSha256": "ae5747fdd53e226a9911bc77275834baf8c0b158883beda636452e40cdfa8e71",
+          "enSha256": "3a6a2d7f14dc937512312142f3c4c9aedbbc8ad0e7e9848353bbb0be060155b7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "66c4e2d6ba4adeef4957f9177b39e0bb2eaafcd11a4e873989823b98822313fd",
+      "proposedDraftSha256": "ea58740848e91137da89ca36231dcad8c05cd5bcf23d19117ab93562c9147a09",
+      "textHash": "cf0e71ea",
+      "reconstructedSourceSha256": "6618a011336ca9379eb738d118034cb319fe4bdfc9dddba77227be071a81761f",
+      "words": 233,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: ritual count question, two possible cases, explicit and implicit days, two-period arithmetic, Rabbi Pappeyas and impurity cases; untranslated colophon separately recorded.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מכאן ולהבא מטמא",
+          "proposedNote": "This reconciliation as transmitted by Rabbi Oshaya concerns historical ritual impurity rules, not medical advice.",
+          "heSha256": "4df9fca200c70a89e4799a0eb9dcd0cd94565224eb3ffaecf44f2a9c63107e98",
+          "enSha256": "bbd0864f7821eb29fee5b2fdb32b0219650664deddab1f5ddfddc1e59130668d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "reference",
+          "heAnchor": "ואת השניה יום ששים ואחד",
+          "before": "the sixty-first day of the first term",
+          "after": "the sixty-first day from the beginning of the two terms",
+          "heSha256": "4da2150c3196295409d4f1814b9a132f60073c35b975789625ceff27eacb0dd5",
+          "enSha256": "a18d079803bbe2f783a8056c1da8a462ad410ddaf3754bc2edb63e5b51053de0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אינו סותר אלא שלשים",
+          "proposedNote": "Rabbi Eliezer distinguishes the completion day from a new impurity after the term and the explicitly full thirty-day term.",
+          "heSha256": "be86e81d379ae96704c80da9a008129787a2029868d65aa919cd3df0df3b19ef",
+          "enSha256": "aaf334dd508269ebf94462d76c3069869e19a29227cc7196c92660b1d26b074e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nazir 16a g63–g66",
+        "source": "הדרן עלך הריני נזיר",
+        "translationDraft": "We shall return to you, chapter I Am Hereby a Nazirite.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "51f6af0803f0ffcddebaeca39773bf564d7afed3cc4b4368b1f99ca3ab266b06"
+      }
+    },
+    "16b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "65bc068e4941e9cb16b5b700fdf750ab29e7e8359eb818f934c81e25ec9b775e",
+      "proposedDraftSha256": "84a57de1e61034171499eb83726970c67c6f5a5f175054fa8104e1489c446f26",
+      "textHash": "17592371",
+      "reconstructedSourceSha256": "52174f73ece248b970c552b949ad1c8a56a345346ca6617fa5d391843e92eecd",
+      "words": 215,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: completion day, explicit days, initial cemetery impurity, reentry, Rabbi Eliezer first days, initial validity dispute and objections.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין עולין לו מן המנין",
+          "proposedNote": "Lack of counted days in a cemetery is distinct from the validity of the vow itself; the Gemara later revises the dispute to agree that it takes effect.",
+          "heSha256": "241f4b60bfdc134e4665f2e87a47c669fd38265d35713327977b0fae020a1cb5",
+          "enSha256": "36e046ce53f2d3ad3fe1bbcefe92fee0232c75170efb7bce3da9adae3c966614",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אי הדר ואמר חיילא עליה",
+          "proposedNote": "The initial account of Reish Lakish requiring a repeated vow is revised on 17a.",
+          "heSha256": "287bcef469df9f157dc9ad34572a8fcee5c232f4b1eaaab24251c3d1d8c4d126",
+          "enSha256": "3bd38fdf4f1c6f16563a2c05cd71601e3ebdca26ebd3bbb0d279d9abcfddd872",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אינו בתורת טומאה",
+          "proposedNote": "The response occurs in the provisional account of the dispute before Mar bar Rav Ashi’s revision.",
+          "heSha256": "75103e029d3f2fd690c3664ec59d2df38c232f18c96912c9f87cdb903f1950cb",
+          "enSha256": "bff77d1620271f5dbdd37b92cc6f9db4630fe9612d25e23d2bcd7501f80cc3bb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b2c7bfa630f525934d22fddac998fba9bc166d1414aaca790f904887a9e74d5d",
+      "proposedDraftSha256": "eb20f1de44c77cdaffab8d70df78bf2b4d087f697e0efc3db64a99cf1aada95b",
+      "textHash": "7a0cf634",
+      "reconstructedSourceSha256": "a085f9bce637c7d07efc133c411e8c7f3d29ea57395135898513577ff56fcc8a",
+      "words": 234,
+      "rangeCount": 13,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: initial answer and revision, validity versus punishment, prior-source inference, seventh-day shaving, conclusive refutation and delay question.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אין עולין לו מן המנין",
+          "before": "since his naziriteship has not yet gone into effect.",
+          "after": "since those initial impure days do not count toward the term, although the vow itself takes effect under this revised account.",
+          "heSha256": "9ad75087fef6ff5e2616792d19fdb3117cb5ea1ecf76631faf4fd7696509fbe5",
+          "enSha256": "51c4c07188ed4ea83065a6aefe0c5498e6dda60299d2c20d5c252a93712a3898",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "argument-polarity",
+          "heAnchor": "תנא רישא אינו מביא קרבן טומאה",
+          "before": "so this should not be seen as an indication that he is not flogged.",
+          "after": "so the wording does not establish that he is subject to lashes.",
+          "heSha256": "93785cdc94a4113c0ee90e02ed94a2bbb60c6a0fe8576991e3318623b96b171e",
+          "enSha256": "253be1d1aaa2a914dbf6d008276d5d17b7dc541edf67bb83304ed4c41ed4891d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ואם גילח ושתה יין ונטמא למתים",
+          "proposedNote": "The pinned source’s opening list omits the corpse-impurity prohibition stated in the previous version, but includes it in the liability clause.",
+          "heSha256": "f1dbf0675cd13105e0f5a2f6d38e6dab9ef62647a72301d4e0736c3c140291ea",
+          "enSha256": "a53013c75c2f70629fb9c58c05bcf78a531b5a85a8ee126b57fc255b74fc712b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "09bf4f42ec884b56e3a4af85e1d95c3f538a04ed24e242b7766f9764b46d375c",
+      "proposedDraftSha256": "516541e4e487bf29126959a700881921dd97be58a6cd62a49cdcf1e31b4910d4",
+      "textHash": "7590c310",
+      "reconstructedSourceSha256": "3d311191ae925a44da479858fcd338ad5b33da97c21b2f0079b3b098e22bf65d",
+      "words": 252,
+      "rangeCount": 15,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: involuntary exposure and unresolved delay, initial impurity shaving question, two inferences, confirmed tzaraat analogy and rejected alternative, continuing proof.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The question whether a delay before leaving is required remains unresolved; do not conflate it with the separate shaving question.",
+          "heSha256": "1b640662bfd7a5da39944a4b039699781ac18462b8001a4b2bc083d11ca36bee",
+          "enSha256": "f6db66fa58b6aab071fbad2b8b5cfca4cb4d58c1f9b3fdc00f6be7a3432026be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "משום דלא בעי גלוחי",
+          "proposedNote": "This is a possible rereading that rejects an inference, not a conclusive decision.",
+          "heSha256": "f0ce56205ef14828bc9a21d9a3e3444d5acbb52319bcddcc5ff60b5fa9362588",
+          "enSha256": "6bb872a3a5929eb30d4f041a4769fa37fa14407077d3827aee6283506d7f7269",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ששערו ראוי לתגלחת",
+          "proposedNote": "The type of shaving meant by the baraita is the contested interpretive point.",
+          "heSha256": "21447acba81834cb7c3bccd7e56843f9d0eb3057b992d39aa2a5eb05725e092d",
+          "enSha256": "ffa272c09b1d4bb635c249133e2106c63651ba17366a38552e870d5fbc20a36c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
