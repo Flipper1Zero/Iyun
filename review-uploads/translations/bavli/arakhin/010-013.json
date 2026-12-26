@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Arakhin",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceProvenance": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/arakhin/build-review-source.mjs; not live reader readback. Loop i=2..65, cwd adaptation and stdout-only map SHA256 56b6861e0628b6ae3f24a517f839dd30d554f2a5fb299400573acc01e26420aa. Input SHA256 Hebrew 1a25d9524ec1d35eee64749794e158a24bfa10177bc9c6db56b4fca6adbc9ed4; Davidson English b578acdff2fb375387393da1a17ed0474dbd4cd1555a4357300439d218d2c139; merged Hebrew 9b39eff71aae736aecb994f03ed3dad4d55b19fe27b4525c667956766ae9b25a. Davidson CC-BY-NC contextual compare only; independently worded corrections, preserve attribution.",
+  "witnessSha256": "56b6861e0628b6ae3f24a517f839dd30d554f2a5fb299400573acc01e26420aa",
+  "reviewed": [
+    {
+      "daf": "10a",
+      "segments": 14,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "10b",
+      "segments": 18,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "11a",
+      "segments": 20,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "11b",
+      "segments": 23,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "12a",
+      "segments": 16,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "12b",
+      "segments": 11,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "13a",
+      "segments": 11,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "13b",
+      "segments": 20,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "10a",
+      "kind": "scope of full Hallel list",
+      "proposedIndependentCorrectionOrNote": "English says 'these are the days' on which individual full Hallel is completed; the two Paschal slaughter dates on 14 Nisan/Iyyar are not verbatim dates in following eighteen-day annual list. Avoid equating the two lists.",
+      "status": "draft",
+      "translationIndex": 11,
+      "hebrewWitnessSha256": "d64dfa05f15b0bc1713626ead0a647c4c1f50e04c4389d3c1492af2fa73aa27d",
+      "englishWitnessSha256": "638a1152fa7390e413a976fd7ea76f7ebb9d60a900c5f50db046d5ce7337da5f",
+      "independentCorrection": "The Gemara explains the flute occasions in connection with full Hallel, then cites a separate enumeration of eighteen annual individual full-Hallel days."
+    },
+    {
+      "daf": "10b",
+      "kind": "scriptural reference witness discrepancy",
+      "proposedIndependentCorrectionOrNote": "Pinned Chronicles reference 4:19 versus comparator 4:16 for refined copper; preserve pinned source markup and flag contextual reference.",
+      "status": "draft",
+      "translationIndex": 12,
+      "hebrewWitnessSha256": "354655ea46f1016cdb065ae11a0acaa54bbe0a6060ce13caabe0d9d0f3d5350c",
+      "englishWitnessSha256": "640389ff297d204425117d155c1847850da3691f995f488dc980a5765ccf634a",
+      "independentCorrection": "The copper vessels are described in Kings and the parallel Chronicles description (4:16), and Ezra 8:27 treats the vessels as comparable in value to gold."
+    },
+    {
+      "daf": "10b",
+      "kind": "ancient-instrument interpretation",
+      "proposedIndependentCorrectionOrNote": "Pinned tavla gurgadna is glossed as hydraulic organ in English; this is an interpretive identification, not a specific technical description in the Hebrew.",
+      "status": "draft",
+      "translationIndex": 16,
+      "hebrewWitnessSha256": "a7e186cc774c3986e9720d5945a5f5313fdf0845c5d2343ff8fd9ef39282b7f8",
+      "englishWitnessSha256": "6314ca57d565c1894b59998bbb2285699ae22a6d228a0c0caed46d13af016449",
+      "independentCorrection": "Abaye calls the hirdolim a tavla gurgadna (understood by the comparative edition as a hydraulic organ), excluded because its pleasing tone interfered with the music."
+    },
+    {
+      "daf": "11b",
+      "kind": "death-liability distinction",
+      "proposedIndependentCorrectionOrNote": "Comparator says Levite liable to be put to death, while context concerns מיתה in the same service-law setting as preceding death at hand of Heaven. Do not misrepresent as court execution.",
+      "status": "draft",
+      "translationIndex": 3,
+      "hebrewWitnessSha256": "85be58442f9cccb086cd796d85ed8f6d820b2f19297a41890eb5003a28c2b0a5",
+      "englishWitnessSha256": "d4a8c6e93c30f298fd8c4d5ea70bfd5e772e6793140c17c9bbf7a2e511cd728c",
+      "independentCorrection": "Abaye assigns death liability at the hand of Heaven to a singer who performs the gatekeeper's duty; the next baraita contests the liability."
+    },
+    {
+      "daf": "12a",
+      "kind": "traditional chronology rather than modern historical claim",
+      "proposedIndependentCorrectionOrNote": "The sugya uses its own chronological computation from Ezekiel and Jubilee tradition; comparator explanatory timeline is internal to that argument.",
+      "status": "draft",
+      "translationIndex": 6,
+      "hebrewWitnessSha256": "a943858faf9182bc670593a6046f14b86dec4ca83286ec8b3871e187b7a483eb",
+      "englishWitnessSha256": "d487e6567cd913c6fbe3ad6ef2c0a31dbf513436c876da72e3fb4b2972fafcb7",
+      "independentCorrection": "Within the sugya's traditional chronological framework the tenth-of-month new year is Jubilee, and the destruction date is tested against its fourteen-year interval."
+    },
+    {
+      "daf": "13a",
+      "kind": "contradictory comparator conclusion",
+      "proposedIndependentCorrectionOrNote": "English concludes 'destroyed in a Sabbatical Year' after subtracting six, contrary to Rav Ashi's explicit role answering the challenge that the destruction followed Sabbatical. 414 = 400+14; the preceding count ends at cycle completion, followed by destruction year.",
+      "status": "draft",
+      "translationIndex": 3,
+      "hebrewWitnessSha256": "eb9dc718e37920e276acf7d4dff6eadf9853b1af816cf822bbef887e60436385",
+      "englishWitnessSha256": "60853197f5489b122cafa09f8ab0d732576d27f9965caf06559535a9ee22ca80",
+      "independentCorrection": "On Rav Ashi's reckoning, the initial six years are uncounted; the remaining 414 years complete eight fifty-year periods and two seven-year cycles. Thus the destruction in the following year can be post-Sabbatical."
+    },
+    {
+      "daf": "13b",
+      "kind": "empty raw English chapter closer excluded from segment count",
+      "proposedIndependentCorrectionOrNote": "Hebrew raw index15 contains הדרן עלך אין נערכין; English raw15 empty. 21 raw Hebrew paths, 20 nonempty contextual English.",
+      "status": "draft",
+      "rawSourceIndex": 15,
+      "hebrewRawSha256": "05cc11262683c38831c3afd63067cf7a62a605d6c05e974bb20e3b6188a09092",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "Chapter-closing formula: We shall return to you, Ein Ne'erakhin."
+    }
+  ],
+  "untouchedGaps": [
+    {
+      "daf": "13b",
+      "kind": "empty raw English chapter closer excluded from segment count",
+      "proposedIndependentCorrectionOrNote": "Hebrew raw index15 contains הדרן עלך אין נערכין; English raw15 empty. 21 raw Hebrew paths, 20 nonempty contextual English.",
+      "status": "draft",
+      "rawSourceIndex": 15,
+      "hebrewRawSha256": "05cc11262683c38831c3afd63067cf7a62a605d6c05e974bb20e3b6188a09092",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "Chapter-closing formula: We shall return to you, Ein Ne'erakhin."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reconstituted exact Hebrew source and compared the licensed English export, independent corrections only; live shard unavailable."
+}
