@@ -1,0 +1,425 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "34a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "50ed72db7f983e5ff8e33af28e7afe72f09919c630502c2a42dab831ea544265",
+      "proposedDraftSha256": "35005e6ccef73dc00ddc1dae6d7dd23bd464780395a993a3c14d9b28a0c9c973",
+      "textHash": "c5a4b49c",
+      "reconstructedSourceSha256": "cb5cc6e63155000f3187ec70f05b5aed20058e902b874c24712c178cb80e751e",
+      "words": 223,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: definite vows, grain heap, koy classifications, nine people versus nine terms, chapter opening.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא נתנה נזירות אלא להפלאה",
+          "proposedNote": "Rabbi Tarfon requires definiteness at the time of declaration; this is distinct from Rabbi Yehuda on later unresolved evidence.",
+          "heSha256": "6d1bbe3fb250b7d700a85ac89788c83e9e9746cee6d5ea1e0cd543f3d8466cf2",
+          "enSha256": "c623434e4a11c8926b8b75d592a4a796cdd6c3cc3b10a06b86f359efaaec69c0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "argument-polarity",
+          "heAnchor": "תלת היכי משכחת לה",
+          "before": "If one of you is not a nazirite",
+          "after": "If none of you is a nazirite",
+          "heSha256": "e3646d7cd79fe6e87e46d611699daba07c7f18f59d2f28b5d6f0b0b110e88156",
+          "enSha256": "42bad815b1824f86a143b9e37deb2c84cab2f90a54dce970c7c90a3eca683441",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "וכל היוצא מן הגפן מצטרפין",
+          "proposedNote": "Only vine products are described as combining in this clause, not all three prohibited acts.",
+          "heSha256": "23420115d65579551af865832422dc0478b3596a429f2b90d191c2ae3457e54e",
+          "enSha256": "330f1a8999671c622ba43c4ccbff6d44fd207c9004fc31ac51c63db30aa4b2f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nazir 34a g194–g197",
+        "source": "הדרן עלך בית שמאי",
+        "translationDraft": "We shall return to you, chapter Beit Shammai.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "633b33038bfb892057cb02e811709b3a81efbee5560532231cd96bbd476c3fd5"
+      }
+    },
+    "34b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8cadf74bada56ce77224c30bc7e3eadb92f1fb3d3b09c764c9f834f31137ca52",
+      "proposedDraftSha256": "3b87da424ff673a1944583a57504e9ed162e0e16051805b35c55360ba7e5c171",
+      "textHash": "2e785d3f",
+      "reconstructedSourceSha256": "fd564b2c3caa05254e493a7210354ba38f618857f84f1b5dd77d509888bfe71b",
+      "words": 404,
+      "rangeCount": 47,
+      "oldRangeCount": 46,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: thresholds, separate vine categories, competing definitions, two readings, hermeneutical systems, fruit residue and repeated detail-general principle.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "ambiguity",
+          "heEvidence": "החרצנים אלו החיצונים",
+          "proposedNote": "Preserve competing definitions: Yehuda calls outer skins ḥartzannim, Yosei’s mnemonic gives the opposite identification.",
+          "heSha256": "5cbcdcd961c8088d24d2173b41fec86bc24d5d10ffff6a1034703af28d1c2870",
+          "enSha256": "d1eecc0fc04312abbdc6f1bf6d488e721665f94cff5d9f4a82e01d019955bab3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ריבה מיעט וריבה",
+          "proposedNote": "The pinned source begins with an additional amplification word; the witness reads restriction and amplification. Do not silently normalize.",
+          "heSha256": "4ee1e7be643e68aeffbf3f9426f638a4d656b8353e45b509a9628e6cff30a2c8",
+          "enSha256": "0dc74906403bd326b8dd8349100b2b66de78c04f90c068a17a26ad3dd5651778",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "argument-polarity",
+          "heAnchor": "אי אתה רשאי למושכו ולדונו כעין הפרט",
+          "before": "you cannot broaden it and learn that the generalization is limited to be like the detail",
+          "after": "you cannot restrict the general expression to cases resembling the detail",
+          "heSha256": "d15f1b493f76b93328236c5e0c2b9fcff0e5feb873b8e679ad4110cab1aef720",
+          "enSha256": "63050aad92ec6de9d150b6a60d6bf3ad2cfb797a518d4e987d5a97279fe85b68",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2810316d6b6a07ef9cfe58a2799584bf7bfba4a09e27f8674ce32ebdb4cef449",
+      "proposedDraftSha256": "826aff281982c580aed04a87a013251d39dc26291ccb363a39a918fbd6e8e440",
+      "textHash": "853a88be",
+      "reconstructedSourceSha256": "43236ca343b12115b489e2d21e71869951bdaa74db9bc2b5b8135ef292c77eda",
+      "words": 216,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: dual numerical and placement derivation, alternative source verses, bailee, flock, animal category objection.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "source-variant",
+          "heAnchor": "או שני חרצנים או שני זגים",
+          "before": "either two grape seeds and two grape skins",
+          "after": "either two ḥartzannim or two zaggim",
+          "heSha256": "71ae3cf59988cb03d3d6111d1990e6d8f43b5458f32f889a64fa798f62a5558e",
+          "enSha256": "32699734258f44b57d0114ca5f18a7c1547978ca7c8e7b33dfe5be25b28a0353",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "שני חרצנים וזג",
+          "proposedNote": "The English identification of seeds and skin follows Yosei’s interpretation rather than resolving the preceding explicit disagreement.",
+          "heSha256": "9a2dd157307f726d2dc71f86326d8b5de78119aba2d83f4b2e10bbb40fc56ba5",
+          "enSha256": "7987f5e45080d30c25b99c0be932cdf616854f2c3f6f3563ee360b1bb2743a11",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אי אתה דן אלא כעין הפרט",
+          "proposedNote": "The actual line states the general exegetical principle; the witness supplies an explanatory example, not words in this line.",
+          "heSha256": "d442465098597294e023b7c62c4e8cd5d318afcf282f9f735e32ade988706fa8",
+          "enSha256": "877db23ff33bd5ea7ee10b796986b51e3958b5a3a0106f2ac31b0a8c073bd6c4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4e004a55bc70e5ac79af9cb83a8747ff2ca6ca3d0b26637e0fdace6a9b29a1ce",
+      "proposedDraftSha256": "3877c70591048d25f76b54242c72780146977e6e33048b5082c4d4ca8f236ba8",
+      "textHash": "1fd05ca7",
+      "reconstructedSourceSha256": "696c1e2216a4fad6abb29af6c5a27a3a6dc19a2e10ecbdf7bfc0d7e568774314",
+      "words": 210,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: animal inclusion objection, second-tithe exegesis, role of second general and second detail, one/two similarities, two-part methods, combination source.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "והוה ליה פרט וכלל",
+          "proposedNote": "Pinned wording reads detail and general; witness explains full detail–general–detail pattern. Retain the textual discrepancy.",
+          "heSha256": "73286ba46be22fb311b92174d41e1430186c759c170ea0a487f236c770140598",
+          "enSha256": "d0d2602ca6e5d314163743339ac85827dbcf36837d4937d569a686ee4243f932",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "פרי מפרי וגידולי קרקע",
+          "proposedNote": "The cited criteria are reproductive origin and ground-derived sustenance; the enumerated examples are witness commentary.",
+          "heSha256": "a3d98c216a60a0596dd5550c2269dedabab81bfa009bb42f38f530ee44f5a0d8",
+          "enSha256": "c45732e534a9bd2132943a3c8af949bca4301d92849f8dd37e0df60176518502",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ומיעט וריבה לולבין אין עלין לא",
+          "proposedNote": "This two-part comparison is distinct from the broader actual nazirite derivation discussed on 34b.",
+          "heSha256": "5df9724ac8620ef46211e1ff30505719529e4cba9c70deeaf2e9fec46d7073f0",
+          "enSha256": "fac888450cd6404ca79ed5a5288bd0acb5ad37e3745ac3b2deacfda12ca4574b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "36a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3b0e7327c63a26c3683718c449f97666b9e648f848e4c1a9061bfe8b62dc1e33",
+      "proposedDraftSha256": "ee63552ada84de274e0a7b8485e5faae0aa2bcdfc01e5daeda2affb8dbdb9f79",
+      "textHash": "8c17a206",
+      "reconstructedSourceSha256": "baeffa79a75ec379668fbdb9f44c482da7500f7e8520f7d1951450f1f2839e23",
+      "words": 93,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: leaven combination, Passover extension, significant amount, teruma soups, disputed measure.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "כר׳ אלעזר",
+          "proposedNote": "Pinned source names Elazar; English witness expands the name as Eliezer. Keep the discrepancy explicit.",
+          "heSha256": "d6925c14f1508d8f814a411fa144e614c26de0258bd7b582cbbb8b76319f2595",
+          "enSha256": "6d14131e64d3b7a215750062ab7bedc7d40db72fae456f5896244388bae26861",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "הואיל וזר לוקה עליה בכזית",
+          "before": "anything into which teruma is mixed is considered teruma by Torah law",
+          "after": "the liability implies that the mixture can contain the necessary amount of teruma; its calculation is still under discussion",
+          "heSha256": "9912b1d2c54c90726da5122ce0a1e72efda34eeaa00781bc38e78a3289474e93",
+          "enSha256": "6089a6e6ed579e8a470c560e472df4fca0aa23ceb8d37aaa12f51ebdad59850e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מאי טעמיה",
+          "proposedNote": "This concludes Abaye’s question rather than stating the answer, which follows on 36b.",
+          "heSha256": "46cbac9f6a3f9348bdb45c9c8935c4beb8b607846f3ac56e1db8d31547f2e869",
+          "enSha256": "08a63bebd00686e2fbbc52995d014e5cf59c926f30b1585039921d808fa3f3f1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "36b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cadf074f5eef8262f62e9801aa33f56e553ecd43d148f2c2ca4959b95f99e5db",
+      "proposedDraftSha256": "192e3d3ad17b83475a7d1bb83952814be9d9b0a496123a7fdc26d76a633c3fd3",
+      "textHash": "b25b78c5",
+      "reconstructedSourceSha256": "dcaed449d848c920bdfd8d059f264c58e3e2b9282c9ba6db28a048a912b74f26",
+      "words": 166,
+      "rangeCount": 13,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: actual forbidden amount, interval, Babylonian dip, spices, rabbinic teruma, two baskets unresolved objection.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "דרבי אלעזר",
+          "proposedNote": "The pinned text names Elazar; the comparative witness reads Eliezer.",
+          "heSha256": "0cb47db3868e825ed6956b6a02556f4538258e07e85a4d2cf4545d60742762d3",
+          "enSha256": "0dea8d8bcd0ba1f19edb59dbd3d80296928db8dffa47199313e039f6773e0edf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שתיהן מותרות",
+          "proposedNote": "The teruma pot is permitted only to an eligible priest; ordinary pot permitted generally.",
+          "heSha256": "310b58ebaf91d7575fac5efb8271eb2c5c95de98875073c0f2d76e554c65671c",
+          "enSha256": "990ca5ac013561a2a23f9bdaac43a1dbc51cea08689e06844fcf2de4e5609c36",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תרומת תבלין דרבנן",
+          "proposedNote": "Rav Dimi invokes the rabbinic status of spice teruma; the next baraita tests the rule beyond spices.",
+          "heSha256": "9eb63e09da4b076b76db93a9965cc83cb801b91434e6f919deeba6fd312083db",
+          "enSha256": "ef738410c74593eb2350f62bb718fa9ecedccb2dcc48c0656f041e276052b87a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "be9b817fac9e3c02e95610e82a691b39a57fa2d7f9e7e1ea61a23781433c9970",
+      "proposedDraftSha256": "06f780e3ccb6ce809328b6507b6374c9dc5b0ab7b617af7fa711ec9101350130",
+      "textHash": "5241af27",
+      "reconstructedSourceSha256": "e255a6a650e55420842504520d223d7ee3fa5409853329f584581eeaa59d2bf8",
+      "words": 287,
+      "rangeCount": 23,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: majority and concentration, present-era teruma, two meanings of soaked, severity analogy, Akiva’s mishna versus baraita, rejected meat-and-milk derivation.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "והוא הדין לערלה בשתים",
+          "proposedNote": "Two aspects are relevant; the extension concerns the continued prohibition of fruit from the first three years, not new fruit grown later.",
+          "heSha256": "c9c5a6f5085f51587efa16ea32fabb32ed3ce6b20af898f0fc415dcfcb971709",
+          "enSha256": "6ab5ca85807d82a0e9ddbe8c319665e17adf8ee3557ee62dfd59b626d2baaa24",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "citation",
+          "heAnchor": "רבי עקיבא דהכא דתנן",
+          "before": "(Shevuot 21b)",
+          "after": "(Nazir 34b)",
+          "heSha256": "1f5217eb89d8e8e17d46fcf6b9817fa33410f4574dd6df54081bb32a113c4903",
+          "enSha256": "79f41766328529503c0aaf771651718ae41856179086e15ff3dded7cf06d7d18",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תרו ליה כולי יומא",
+          "proposedNote": "The historical discussion distinguishes Torah-level cooking from soaking; this is not a practical dietary ruling.",
+          "heSha256": "a45101e47f55e424a170bbc3784e1e6f2fad7f001d6775898e676b89099177d3",
+          "enSha256": "5d5cafcb398613b1e68ed8bdef5af6d7e367c96527844c13ac243eb813203143",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f0c7427df93ab37a8f24b4217248539aaf7b6fa9fe679451835830de2b2e3807",
+      "proposedDraftSha256": "8e952d0b64d3c376d366001c137ebe0d650bb39790d77a7c834faae76ff4e7e1",
+      "textHash": "c50fcc9b",
+      "reconstructedSourceSha256": "b0dcea3734d3732edf44beb8c37fcd1a414b69d7f4780288ac5ca5b1646dc4ae",
+      "words": 338,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: absorbed taste in vessels, detrimental flavor, same-day dispute, two verses, sin-offering absorption, competing rules, successive combination.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "אי אפשר דלא פגמה פורתא",
+          "before": "taint the food absorbed in the vessel",
+          "after": "impart a slightly impaired taste",
+          "heSha256": "422103ed35786ad94106c6eb83deeb553a91ddef23954d07a57dcb8332d363c5",
+          "enSha256": "5a2b7ab3fbae3ed72f233c6331c04ec275462a0156b352d96863efd8db2b28a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "להיות כמוה",
+          "before": "non-sacred meat that touched it will also be disqualified",
+          "after": "non-sacred meat that absorbed from it will also be disqualified",
+          "heSha256": "99dbac50f0f91097f00cf04956b9b217aa2c305ce3cb45d454d15d6507269c20",
+          "enSha256": "ef36fb22077dbe9ccd0caea98ee38a52b7a5a7d33633a176d22bcf2bc1e344b4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בזה אחר זה",
+          "proposedNote": "The distinction concerns simultaneous versus successive consumption of forbidden components; it does not assert unlimited time between them.",
+          "heSha256": "7905ea62015207ab0e351c3099841d955a12858891a603b4cd385e2230eb690d",
+          "enSha256": "3d32ba534dee31ffd3ec6f1008af080f9ed4cf84ad18b7d68fe89c73fb8e9c4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
