@@ -1,0 +1,419 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "58a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "59eb5940654dd5ce0410fcb0f1af7d56b92961442032b997ebed49d80f9c174a",
+      "proposedDraftSha256": "602f2bd6b7c9f8fc0acfb487daac6263f58003a2b908fdb3b29bfbcf4a2dca5b",
+      "textHash": "6c1dd472",
+      "reconstructedSourceSha256": "47aeb4e96c9836c3891cd65550bddfdfed5a9e56b596c9d3e2bb08bd1c4d77e2",
+      "words": 187,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: gate narrative, affected value, city precedents, inspector, mistaken oil contact and server case.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לבר מדמיה דההוא חמרא",
+          "proposedNote": "The attempted distinction excludes the affected portion’s value from permitted sale proceeds.",
+          "heSha256": "68b6caa84c24dbe133339f6e24d0ebc86a58d64e53d669e739f2687286363621",
+          "enSha256": "4d24774c253b4e6aadea25f0f39430ce87b4bd64a973afe297bd4ba7e45765d1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיובתא דרבא",
+          "proposedNote": "The refutation concerns the proposed narrower reading of the inspector precedent.",
+          "heSha256": "31c424862ea45291693cea8193ab9cbe34a247bfbfe068555e2f41e548ecfe71",
+          "enSha256": "7a44fa9b43733808e617eb1a8e05685e4bdd346d4f1d6f0889c876a52dacb13c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "חד אסר וחד שרי",
+          "proposedNote": "The narrative leaves the two individual rulings unattributed between the named sages.",
+          "heSha256": "041066ae6cb9bd1f90e5ccd645682c5e3a04e5181be3a3562143dd43fbf50dcc",
+          "enSha256": "d89b7193af5c462623573076a98a946d0409be55f07e3092fc1686c94c959eca",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "58b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ae0e450c5a8444e3459d38704c24dc1151c51ee0a488e45fe49ec09efc1c8134",
+      "proposedDraftSha256": "45f45acaff3faa2100a4e542d1a910c8cfb173de7506b44228e28df947fac976",
+      "textHash": "9dcdff45",
+      "reconstructedSourceSha256": "78f44dd31075814145dd3e41ba0abf3b51ec47457beeb3cc825c94a902f97608",
+      "words": 215,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: mistaken beverage, contact versus force, biblical/rabbinic vocabulary, dilution and Bozrah.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "שיכרא",
+          "proposedNote": "Beer or another fermented beverage is contrasted with grape wine; the generic liquor gloss should not suggest distilled spirits specifically.",
+          "heSha256": "da66f57aeeba252ef070c653734b8a38858084415049531984ae9840bd099e73",
+          "enSha256": "f8e0aa86f1c85b46015ebc40f2cb136b3b5b2d52ef558dafcda2dfcda7975aa9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כחו שלא בכוונה",
+          "proposedNote": "The response distinguishes indirect movement of wine from touching it, in the scenario where the server misidentified the liquid.",
+          "heSha256": "225ff6bad11f637d41c5c8730db29ea87670630cfbe34bfab079b18f53b1a500",
+          "enSha256": "98a8138cea33a63906872067bbebd2fb207883bbf34e14bbecd96a1a36e4d0d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בצר לאו היינו בצרה",
+          "proposedNote": "Rabbi Yohanan corrects two rulings independently: the place-name identification and the status of publicly owned water.",
+          "heSha256": "9e8ed23a381f9fc764a0a89a34763232f91a4db10372bed910f9af324d1d74ae",
+          "enSha256": "c1b6b7dd2653577cb5d3f900586ba00342395eedd2a33a10802e9e077cc6c47c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "59a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "576420968568256ff5992db03243d78f569d77dddfa43e5c9cda2fa0f1df8bcb",
+      "proposedDraftSha256": "d4a5d0a8953a186e5ad31ab493720a36d416b336290b0af2735de539a240da8a",
+      "textHash": "a6b1689a",
+      "reconstructedSourceSha256": "c0b725bd93c297e00c2eee74c4ba6a4b8ac936187f7c025a7b4e30d5b36dadd8",
+      "words": 261,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: public water, natural detachment, Gavla, Rabbi Yohanan’s two legal premises, dilution, lupines and grape carriage.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "על בניהם שהן ממזרים",
+          "proposedNote": "The passage reports Rabbi Yohanan’s position in an ancient legal-status debate, not a universal current ruling, a label of personal worth, or an endorsement of stigmatization.",
+          "heSha256": "0f3ba05e1e534e72648c35fc038342034364adefd968be772440efc94a9e2bd3",
+          "enSha256": "5e4db48fe9be8bf7027e7c5344b0cb5075fda9f1cf44514695e3d7dc304470d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עובד כוכבים ועבד",
+          "proposedNote": "The cited opinion encompasses enslaved persons in ancient legal categories; it does not condone enslavement or establish contemporary personal status.",
+          "heSha256": "84132d6b19f05817ee9c228eb6cde7f493f7fc7d7404aa3f8b793f140194d437",
+          "enSha256": "0399a1015fc99fabe007fbd6d331f527ef89c27fd42f06adc28535e30d55c36d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ללפת בו את הפת",
+          "proposedNote": "The alternative formulation concerns foods suitable for a king’s table alongside bread, rather than the earlier raw-food test.",
+          "heSha256": "36d5a9d115aae2be0aa9da42bbfb830606abf92f96a9d6cb18de5f9d3a3ecb32",
+          "enSha256": "2630497997274699833638c41d72b52927a820687be5d0a89eb16a9982ab549d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "59b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e6090c15d74031a5ae81e4c833367c03168b4b1517cb2d96e3dde0788777d738",
+      "proposedDraftSha256": "dae04895b5e8f7a4c2e90d3806b1f9e8b78381873dbae5c65ec0170da638953c",
+      "textHash": "85ebdb02",
+      "reconstructedSourceSha256": "c3474db173a3e698d4e419aa3eeabaaa5ee340e2be7530a7dad336c52c9f741e",
+      "words": 129,
+      "rangeCount": 7,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: carriage, etrog incident, damages versus sale, unauthorized action and opening of barrel case.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הביא קאמרת אנא לכתחלה",
+          "proposedNote": "Rav Kahana differentiates an initially prohibited action from an item permitted after that action occurred.",
+          "heSha256": "ed50e7fa5b22953cc8cfd106abce303ae0f484fb3116950c7e89261b8be1df0c",
+          "enSha256": "a3e42d2ef6bcda8d070d1ca79d0d3e691e1c6ff803c0d0c4c876882a5e93cf10",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נקטוה לידיה",
+          "proposedNote": "This is an ancient narrative about limiting incidental contact, not instructions for physically restraining another person.",
+          "heSha256": "d012f6b1d21742b057d538926b00a77df8b533ed8d6dd7d1e5c58a458113c46b",
+          "enSha256": "7d4f3d67c392a2ed0292de3ffcd51ea0a18e1f5d351ec97927f36a3600973811",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא כל הימנך",
+          "proposedNote": "Rav Ashi’s compensation rationale uses the unauthorized-act distinction without adopting both lenient tannaim’s rulings on the wine itself.",
+          "heSha256": "16bdc181354d5d9c56f1690e193d91051864eadd19511ec8fcf6b9dda28caa90",
+          "enSha256": "8383c374826ffe808db855b2d89ad1303d741421d99e7092b3b5d32cb7e04ccf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "60a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ff834734550c064a5e9a82a0c637e34d0852a1ea2164e8003eae1e3353494904",
+      "proposedDraftSha256": "5c02992d5a31e791299313b67736cb3b1034277c31b8931615df5aeccd890613",
+      "textHash": "24eb78f6",
+      "reconstructedSourceSha256": "54a359f62d743d79a0196af5eedcaeb34ac1087184474f18ba6f1cd43cdd05b4",
+      "words": 156,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: stopper, pierced barrel, pourer, wineskin/beaker, press mechanism and two reports.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "מצידיה טהורה מכאן ומכאן",
+          "before": "whether it was touched from here or from there, i.e., on either side",
+          "after": "on both sides of the affected portion next to the lateral opening",
+          "heSha256": "2fe52374029e70928333fb38ad863eff917500beb492e711ceb9fe15db582c1e",
+          "enSha256": "346fa98229c525a1030441f71cf7b0832d482f0cead09b4f747071c9f1947d25",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "זיקא בין מליא ובין חסירא",
+          "proposedNote": "This alternative ruling concerns the wineskin, not the open beaker.",
+          "heSha256": "32fb331415cbaa34aa0e16f93b113c6db5eb232ae784cd4d663ef5050c1c709c",
+          "enSha256": "c16e541a2fdc00c53997d1124da0cb4db3c51f55d0c2ee0dbeff9d8b7d1c0dec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איכא דאמרי",
+          "proposedNote": "Preserve both transmissions because their locations of consensus and disagreement differ.",
+          "heSha256": "9ebcf6fad65eb37f21c31136b251421ff5d362786d0c5db30e491248d3453909",
+          "enSha256": "3d5cad0f61b0fd2ddbcc487f84873e4a40ca59d32839ee2b6dd8097f230e0c25",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "60b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4c3f1c721fbe8d3070e2e7a366062e48dba92b7cd7974166f3634593a98885a8",
+      "proposedDraftSha256": "c76b65c7488a6cfbf91c4b0e4c611edfda1dc9218e78d2f115e9005099452d72",
+      "textHash": "aefb8157",
+      "reconstructedSourceSha256": "1de213cf9b66caf8225fb5f9cdfa5481b6d530c04cc45d866ab3a121b11d9266",
+      "words": 313,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: barrel split, cleaning, lien, incidental contacts, rescued person, variant reports and zav analogy.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "טופח להטפיח",
+          "proposedNote": "The measure denotes residual moisture sufficient to wet another object; it is a legal threshold, not a modern sanitation standard.",
+          "heSha256": "48276c67f9de74a604dfc9c85904fe2af3093a18e3fba1e18ae7c9737e41b609",
+          "enSha256": "902728cd809671b8da8a01bc9b331cf38ff8c798d1a12d8fe1c6a4c84929a4f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מלוה על אותו יין",
+          "proposedNote": "Shmuel requires a claim on this specific wine rather than merely a debt between the parties.",
+          "heSha256": "a0b135f7d550f19c4954da0510d91183e7fa326776e8678e280e1b946461c3b9",
+          "enSha256": "6170658e137e5ab40618598c15e3aa4a745a909c69625933d302d85a9c36ba9c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואין הלכה כרש",
+          "proposedNote": "Despite the earlier reports favoring Rabbi Shimon, the concluding line states the opposite ruling.",
+          "heSha256": "36ee3b44b1ca450c7a72ad76e071bc0b3abb64e4149f0b874b48769a9d380ae1",
+          "enSha256": "511e4eaad6ea8bd55a7c4909d9f678c773dfedf8c8096685dbc97611b09594fa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "61a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "98807480f2917f4dffbf0991abc90737f8551481e50d5f34e52f4b1f1595f46f",
+      "proposedDraftSha256": "ec2512043bd6616e2dec29fe549f1b0dc155c2ca6373d126988dd5c3e8a4e216",
+      "textHash": "37e1d9be",
+      "reconstructedSourceSha256": "8f0fe3dba6e9e68540d088026f0e2f23709c11b56897c19cb02f4f1af0958a54",
+      "words": 161,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: propulsion, supervision, receipts, gates, visible spaces, cut palm and rented house.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מיניה ומיניה",
+          "proposedNote": "The reply treats the barrel as repeatedly propelled, distinguishing it from a single released throw.",
+          "heSha256": "777f1ca4e6977f1bfd7e04708fdab57b3daeb888f3131fbb1fbf68f290206581",
+          "enSha256": "a3d33c608df93cf1fd1f09746ac9d2906ed3dda4e25134e381e655ed8a34eb74",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ואינו מניחו",
+          "proposedNote": "The decisive factor in the receipt case is control over removal despite the outstanding payment.",
+          "heSha256": "fe6569b567bbf6360008448c1fb05ba069390f0cbe3012227bf104ec5557fd87",
+          "enSha256": "c308b9cf1558f71ea53b8fbed81e241093aafe85f6cda994b4ec86735c58a2e6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מפתח וחותם",
+          "proposedNote": "The source literally names key and seal; the witness glosses them disjunctively. Retain the wording rather than silently deciding the associated legal interpretation.",
+          "heSha256": "ff168a549e5b145b76b76135d9861d52025c6cf5607c4de21fd686e0e86c44df",
+          "enSha256": "848e732cad93f9d77c4ef616f6428cf1938cc2dc12f349980ce302fb69853d66",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "61b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7decc34913ec0cb089b9b2a8b04dee1eae498df3e528b69e130b44f301bfabaa",
+      "proposedDraftSha256": "df85e5f8b616c0e401e94b7478676646eb2f56ab3cd65527ff9c5924cdf3b2f3",
+      "textHash": "799f2694",
+      "reconstructedSourceSha256": "9f44dde17bc35d48a0f686e1b05a13a0238383a9455a6cd9b9d11d5cd8f00ab5",
+      "words": 317,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 paired segments checked: courtyard, key and seal, unexpected monitor, two readings of one domain, sharecropper and theft presumption; the sole unmatched Hebrew segment is the chapter colophon, retained separately.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שאינו בא לקיצין",
+          "proposedNote": "The final corrected wording is unscheduled, not scheduled, visits.",
+          "heSha256": "5c89fe78acbf376a465bc9ca91239398e5b59541e76d4d0ee485361f9ac16335",
+          "enSha256": "c62d52a57547a521f574cf36831722361cbef26f432ecc0a8051ba09088fa70a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "להקל",
+          "proposedNote": "The permissive interpretation is Rav Yehuda’s version of Ze’eiri; Rav Nahman’s version and the confirming baraita favor the stringent meaning.",
+          "heSha256": "afb9a6736fe5910eb43e554498d5cea243cc862233d1944a15ecf708b7d25f8b",
+          "enSha256": "9ba8482b354d2d1e88fd13e20cdd9cc8338df7084e291beb0730df6d6e8ffb04",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מירתת מיניה",
+          "proposedNote": "Rava distinguishes intimidation by the official from reciprocal favors, explaining why his case is not controlled by the same assumption.",
+          "heSha256": "2ce7d50657db58f5fe01fe154b894893d7c1b82d5e7dc264ee6222ecde2d02d7",
+          "enSha256": "ba0e3641cada4959f70fc3859702ff5e7d8932309e41fbe60f9f6bf5a6a3525f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Avodah Zarah 61b g313–g316",
+        "source": "הדרן עלך רבי ישמעאל",
+        "translationDraft": "We shall return to you, Rabbi Yishmael.",
+        "sourceClassification": "traditional chapter colophon; raw Hebrew 16 vs English 15; no missing substantive paired segment, no witness realignment",
+        "sourceSha256": "da2be2ae36d4c049d70f3050e2d609c054855e0a7111799b57c4e054695e105b"
+      }
+    }
+  }
+}
