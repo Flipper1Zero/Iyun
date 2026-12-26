@@ -1,68 +1,80 @@
 {
   "dapim": {
     "18a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The answer does not infer lashes solely from a fortiori reasoning. It relies on Scripture repeating a detailed series of prohibitions after the offerings were already introduced.",
           "end": "g8",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The first passage has already directed bringing the offerings and eating before God. The second could have simply prohibited eating them elsewhere.",
           "end": "g20",
           "start": "g9"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks why the Torah needs to specify this, as if it were not already clear",
           "end": "g27",
           "start": "g21"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Repeating and specifying the categories sets out a distinct prohibition for each of the cases Rabbi Shimon identified.",
           "end": "g35",
           "start": "g28"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rava says a non-priest who ate from the burnt offering before sprinkling, outside the wall, is lashed five times on Rebbi Shimon's view",
           "end": "g49",
           "start": "g36"
         },
         {
-          "cat": "proof",
-          "en": "The Gemara asks why an extra set of lashes would not follow from the ordinary prohibition on a non-priest eating sacrificial food.",
+          "arg": "a2",
+          "cat": "attack",
+          "en": "Why not add the ordinary prohibition on an unauthorized person’s consumption of sacred food?",
           "end": "g61",
           "start": "g50"
         },
         {
-          "cat": "statement",
-          "en": "The answer limits that prohibition to food that is fit for priests; the burnt offering is not fit for priests either.",
+          "arg": "a3",
+          "cat": "defense",
+          "en": "That restriction presupposes food that priests may eat; the burnt offering is not for human consumption. The passage begins another objection.",
           "end": "g73",
           "start": "g62"
         },
         {
-          "cat": "proof",
-          "en": "Cites the verse that you shall not eat flesh torn in the field, as the source",
+          "arg": "a3",
+          "cat": "attack",
+          "en": "The next suggested additional liability invokes the verse prohibiting flesh taken outside its permitted place.",
           "end": "g82",
           "start": "g74"
         },
         {
-          "cat": "statement",
-          "en": "Meat leaving its permitted enclosure can become prohibited, but that rule assumes meat that was fit to eat inside. The burnt offering does not qualify.",
+          "arg": "a4",
+          "cat": "defense",
+          "en": "The proposed prohibition presupposes flesh originally permitted for human consumption in its enclosure, which is not the case with the burnt offering.",
           "end": "g98",
           "start": "g83"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "One more proposed sanction invokes Rabbi Eliezer’s rule on sacrificial food that became disqualified.",
           "end": "g105",
           "start": "g99"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Rabbi Eliezer’s source is the phrase barring eating ‘because it is holy’ in Exodus 29:33; the reasoning continues on the next side.",
           "end": "g113",
@@ -72,209 +84,243 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "55fcfa4d",
-      "version": 2
+      "version": 4
     },
     "18b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The rule about something sacred becoming disqualified does not add a sanction here, because it requires something formerly fit for eating. A burnt offering was not fit for people to eat to begin with.",
           "end": "g24",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The separate prohibition on eating something wholly burned can indeed apply; Rava’s original count was of prohibitions drawn from the particular verse under discussion.",
           "end": "g46",
           "start": "g25"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "In the first report of Rav Gidal citing Rav, the case is a priest who ate a sin or guilt offering before the blood application and allegedly receives lashes. Rava’s objection leads to a replacement report.",
           "end": "g60",
           "start": "g47"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks what the reason is for that ruling",
           "end": "g63",
           "start": "g61"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Cites the verse that they shall eat those things with which atonement was made, so eating is only after atonement",
           "end": "g72",
           "start": "g64"
         },
         {
-          "cat": "answer",
-          "en": "The argument infers permission after atonement and a prohibition before it from the same positive formulation. The Gemara challenges treating that inference as an independent prohibition carrying lashes.",
+          "arg": "a1",
+          "cat": "proof",
+          "en": "A positive formulation permits eating after the atoning act, and the first report infers an independent negative command before it; Rava immediately challenges that inference.",
           "end": "g84",
           "start": "g73"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rava objects from the verse on permitted animals that cloven-hoofed, cud-chewing animals may be eaten and no others",
           "end": "g108",
           "start": "g85"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Objects that if so, why does the verse say this one you shall not eat",
           "end": "g119",
           "start": "g109"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The corrected report of Rav Gidal citing Rav exempts a non-priest eating a sin or guilt offering before the blood is applied.",
           "end": "g136",
           "start": "g120"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks what the reason for that version is",
           "end": "g140",
           "start": "g137"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Explains that where the verse they shall eat applies, the non-priest prohibition applies too, and where it does not, the prohibition does not",
           "end": "g176",
           "start": "g141"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rebbi Elazar reports Rebbi Hoshaya: for first fruits, placing is essential but recitation is not essential",
           "end": "g190",
           "start": "g177"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks whether Rebbi Elazar really said this, given his other ruling",
           "end": "g195",
           "start": "g191"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Reports Rebbi Elazar's ruling that if he set aside first fruits before the festival and the festival passed, they would rot",
           "end": "g212",
           "start": "g196"
         },
         {
-          "cat": "answer",
-          "en": "The proposed contradiction is that expired first fruits are left to spoil because their owner can no longer recite. If actual recitation were dispensable, why would that matter?",
+          "arg": "a4",
+          "cat": "attack",
+          "en": "The objection assumes spoilage follows the loss of eligibility to recite; if recitation is not indispensable, that appears inconsistent.",
           "end": "g223",
           "start": "g213"
         },
         {
           "cat": "question",
-          "en": "Asks why they would rot, under the other view",
+          "en": "Why then leave the first fruits to decay?",
           "end": "g225",
           "start": "g224"
         },
         {
-          "cat": "statement",
-          "en": "Rabbi Zeira’s principle concerns mixing: actual mixing is dispensable for something fit to be mixed, but not for something unfit. Similarly, eligibility for recitation matters even when actual recitation can be omitted.",
+          "arg": "a5",
+          "cat": "defense",
+          "en": "Rabbi Zeira’s mixing principle distinguishes an omitted act from a case that is not fit for that act. This provides a model for first fruits ineligible for recitation.",
           "end": "g245",
           "start": "g226"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rebbi Acha bar Yaakov taught it according to Rebbi Asi, who reports Rebbi Yochanan",
           "end": "g255",
           "start": "g246"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Objects that there is a contradiction between two of Rebbi Yochanan's rulings about placing and reciting for first fruits",
           "end": "g274",
           "start": "g256"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Rebbi Asi asked Rebbi Yochanan from when first fruits are permitted to priests",
           "end": "g284",
           "start": "g275"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rabbi Yoḥanan distinguishes first fruits fit for the declaration, permitted after it is made, from those unfit for it, permitted once they enter the Temple.",
           "end": "g296",
           "start": "g285"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Objects that the answers conflict, since recitation and placing are each contradicted",
           "end": "g304",
           "start": "g297"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "The Gemara reconciles the recitation reports as Rabbi Shimon versus the Sages, and the placement reports as Rabbi Yehuda versus the Sages.",
           "end": "g319",
           "start": "g305"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Asks what the view of the Sages is against Rebbi Yehuda",
           "end": "g324",
           "start": "g320"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "A baraita of Rebbi Yehuda: the verse says and you shall place it, meaning waving, while another verse says place it, meaning placing",
           "end": "g351",
           "start": "g325"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Explains that the verse means waving, and the other verse is the placing",
           "end": "g359",
           "start": "g352"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Asks who is the Tanna who disagrees with Rebbi Yehuda",
           "end": "g362",
           "start": "g360"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "It is Rebbi Eliezer ben Yaakov, as taught in a baraita",
           "end": "g371",
           "start": "g363"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "Cites the verse that the priest takes the basket from your hand, teaching that first fruits require waving, per Rebbi Eliezer ben Yaakov",
           "end": "g384",
           "start": "g372"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "Rebbi Eliezer ben Yaakov's view as attributed",
           "end": "g388",
           "start": "g385"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "Asks what the reason of Rebbi Eliezer ben Yaakov is",
           "end": "g394",
           "start": "g389"
         },
         {
+          "arg": "a8",
           "cat": "proof",
           "en": "The repeated word ‘hand’ links first fruits and peace offerings: the priest named in the first-fruits verse and the owner described for peace offerings participate in both.",
           "end": "g425",
           "start": "g395"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "Asks how this works in practice",
           "end": "g427",
           "start": "g426"
         },
         {
+          "arg": "a8",
           "cat": "answer",
           "en": "The priest places his hands under the owner's hands and waves",
           "end": "g434",
@@ -290,101 +336,117 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "244b473d",
-      "version": 2
+      "version": 4
     },
     "19a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
-          "cat": "question",
-          "en": "Rava bar Adda cites Rabbi Yitzḥak: liability for eating first fruits begins on their entry into the Temple. The Gemara identifies the supporting tanna.",
+          "cat": "statement",
+          "en": "Rabbi Yitzḥak’s reported rule sets entry into the Temple as the threshold for liability concerning the first fruits; the Gemara asks which tanna supports it.",
           "end": "g9",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "A baraita of Rebbi Eliezer: partly outside and partly inside, the outside ones are like unconsecrated food and the inside ones like consecrated",
           "end": "g30",
           "start": "g10"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Sheshet holds that for first fruits, placing is essential but recitation is not essential",
           "end": "g41",
           "start": "g31"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Identifies this view with the Tanna of a baraita",
           "end": "g46",
           "start": "g42"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Yose reports teachings from three elders. Rabbi Yishmael asks, without yet affirming, whether someone could bring second tithe to Jerusalem and eat it when the Temple does not stand.",
           "end": "g66",
           "start": "g47"
         },
         {
-          "cat": "proof",
-          "en": "The proposed analogy is that as a firstborn offering requires the Temple period, so does second tithe. The objection notes that firstborn offerings also require blood and portions on the altar.",
+          "arg": "a2",
+          "cat": "attack",
+          "en": "The proposed comparison requires the Temple for both firstborn offering and second tithe, but the blood and altar portions distinguish the firstborn.",
           "end": "g98",
           "start": "g67"
         },
         {
-          "cat": "proof",
-          "en": "First fruits are offered as a counterexample, but they too have a distinct requirement of placement. The argument then turns to an explicit juxtaposition of tithe and firstborn.",
+          "arg": "a2",
+          "cat": "attack",
+          "en": "First fruits might supply a counterexample, but their required placement distinguishes them too. The solution moves to an explicit juxtaposition in Deuteronomy 14:23.",
           "end": "g117",
           "start": "g99"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The verse equates second tithe to the firstborn, so second tithe is also only before the Temple",
           "end": "g130",
           "start": "g118"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "The Gemara asks why the objection did not mention recitation as well as placement. Rav Ashi notes that recitation would still be a mitzvah even if it were not indispensable.",
           "end": "g151",
           "start": "g131"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Rav Ashi explains that the objection does not universally hold: a convert’s first fruits furnish a case in this discussion where the declaration about the ancestors cannot be made.",
+          "en": "Rav Ashi gives the convert’s first fruits as an exception to the declaration requirement in the tannaitic view under discussion; the general recitation objection thus cannot apply universally.",
           "end": "g176",
           "start": "g152"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "A joint inference from firstborn offerings and first fruits also fails as an independent derivation, because both have an altar-related feature absent from second tithe.",
           "end": "g190",
           "start": "g177"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "If the initial sanctification endured beyond the Temple’s destruction, why would one not be able to offer and eat even a firstborn offering now?",
           "end": "g204",
           "start": "g191"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "If the sanctification did not endure, one would instead need to explain why a firstborn offering provides a settled starting point rather than being in doubt itself.",
           "end": "g218",
           "start": "g205"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Ravina answers that the view holds holiness applies for a time only, and here the firstborn was sprinkled before the Temple was destroyed while its flesh remained",
           "end": "g240",
           "start": "g219"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "The flesh’s permissibility is linked to the availability of the altar for the blood, not to physically putting the meat on the altar.",
           "end": "g249",
           "start": "g241"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "The Gemara challenges using the firstborn analogy again to teach second tithe. Its first answer classifies grain tithe as non-sacrificial produce; the following side tests the answer.",
           "end": "g263",
@@ -394,185 +456,216 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "3cdc331c",
-      "version": 2
+      "version": 4
     },
     "19b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
-          "cat": "question",
-          "en": "Asks what can be said for the one who follows the teacher, if the law follows the learned teaching",
+          "arg": "a1",
+          "cat": "attack",
+          "en": "The objection depends on whether chained juxtaposition is classified by the item teaching or the item receiving the inference.",
           "end": "g14",
           "start": "g0"
         },
         {
-          "cat": "answer",
-          "en": "Blood and flesh are one matter, so the same reasoning applies to both",
+          "arg": "a1",
+          "cat": "defense",
+          "en": "The response groups blood and flesh as one subject, so the chain is not two separate derivations.",
           "end": "g19",
           "start": "g15"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna’s second-tithe clause seems to repeat an earlier rule about unredeemed second tithe and sacred property. The Gemara distinguishes the cases.",
           "end": "g30",
           "start": "g20"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Yose bar Ḥanina makes the later case pure tithe eaten by a pure person outside Jerusalem; the earlier case involves ritual impurity while eating inside Jerusalem.",
           "end": "g55",
           "start": "g31"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks from where one is liable for eating second tithe in a state of impurity",
           "end": "g60",
           "start": "g56"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "A baraita of Rebbi Shimon cites the verse I have not removed from it while impure, and distinguishes impure-pure cases",
           "end": "g80",
           "start": "g61"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks where one is warned about eating in impurity",
           "end": "g84",
           "start": "g81"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The discussion treats the scriptural prohibition for someone bodily impure as already explicit; the remaining problem is where Scripture bars eating tithe that is itself impure.",
           "end": "g89",
           "start": "g85"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Cites the verse on a person who touches an impure thing and may not eat the holy things",
           "end": "g105",
           "start": "g90"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "The question concerns the impurity of the food itself, as distinct from the eater’s bodily impurity.",
           "end": "g109",
           "start": "g106"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Derives from the verse you may not eat in your gates, and the later verse saying the impure and the pure may eat it in your gates",
           "end": "g127",
           "start": "g110"
         },
         {
-          "cat": "statement",
-          "en": "A baraita of the school of Rebbi Yishmael: impure and pure may eat from one dish without concern",
+          "arg": "a3",
+          "cat": "proof",
+          "en": "The school of Rabbi Yishmael permits a pure and an impure person to share one dish of the blemished firstborn’s meat in the cited case.",
           "end": "g139",
           "start": "g128"
         },
         {
-          "cat": "statement",
-          "en": "The comparison takes the kind of impure food tolerated in the other verse and reads the ‘in your gates’ prohibition here as excluding such consumption for second tithe.",
+          "arg": "a3",
+          "cat": "answer",
+          "en": "The shared phrase in your gates distinguishes impurity permitted there from impurity prohibited when eating second tithe.",
           "end": "g151",
           "start": "g140"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks from where Rebbi Elazar derives that redemption applies to impure second tithe",
           "end": "g158",
           "start": "g152"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Derives from the verse you cannot carry it that carrying means eating, citing the verse in Genesis where Joseph carried food from before him",
           "end": "g185",
           "start": "g159"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rav Bibi cites Rav Asi for the view that pure second tithe can be redeemed as close as one step outside Jerusalem’s wall.",
           "end": "g200",
           "start": "g186"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Cites the verse for you cannot carry it as the source",
           "end": "g205",
           "start": "g201"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "The Gemara tests exclusive readings of ‘carry’ as eating or taking, asking why the verse did not use the specific word if only one meaning were intended.",
           "end": "g223",
           "start": "g206"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Concludes that we learn two things from the verse",
           "end": "g233",
           "start": "g224"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Rebbi Chanina and Rebbi Hoshaya ask about the case of the gate of Jerusalem",
           "end": "g244",
           "start": "g234"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "Obviously, if one is outside and carries inside, the case is clear",
+          "en": "The walls capture the tithe when its bearer stands outside but the burden itself is inside.",
           "end": "g249",
           "start": "g245"
         },
         {
+          "arg": "a6",
           "cat": "question",
-          "en": "Asks about the reverse case, where the walls take hold of him inside and he carries outside",
+          "en": "What is the status when the bearer is inside and the burden outside?",
           "end": "g256",
           "start": "g250"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "An elder in the school of Rebbi Shimon bar Yochai taught them the answer",
           "end": "g265",
           "start": "g257"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "Cites the verse that the place is far from you, supporting the elder's teaching",
           "end": "g273",
           "start": "g266"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Rav Pappa asks about a load supported on a stick across the boundary. This passage marks the question unresolved; the next side offers a proposed answer in another context.",
           "end": "g281",
           "start": "g274"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Rabbi Asi cites Rabbi Yoḥanan: liability for eating unredeemed second tithe outside Jerusalem attaches only once it has entered the city.",
           "end": "g295",
           "start": "g282"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Asks what the reason is for that ruling",
           "end": "g297",
           "start": "g296"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "Cites the verse that you shall eat it before God in the year after year",
           "end": "g307",
           "start": "g298"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "Explains the verses by the places where each phrase applies, so that in each case the prohibition follows the eating",
           "end": "g346",
           "start": "g308"
         },
         {
+          "arg": "a8",
           "cat": "attack",
           "en": "The objection cites a baraita of Rabbi Yose about a priest designating contributions and tithes within a single fig. The case and counts are completed on the next side.",
           "end": "g379",
@@ -582,155 +675,188 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "545e192b",
-      "version": 2
+      "version": 4
     },
     "20a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "In the stated case the priest incurs one set of lashes and a non-priest two; before designation the unseparated fig would bring one. The Gemara infers a third sanction outside Jerusalem and tests that inference.",
           "end": "g19",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The initial answer supposes the fig had entered and then left Jerusalem. The objection asks what novelty would remain in so ordinary a case.",
           "end": "g30",
           "start": "g20"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks what case we are dealing with here",
           "end": "g33",
           "start": "g31"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Explains: the case is where they brought the gifts in as tevel, and the view is that untithed gifts count as tithed",
           "end": "g52",
           "start": "g34"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rabbi Shimon ben Yehuda reports Rabbi Yose: Beit Shammai and Beit Hillel agree about produce that passed through Jerusalem before its processing was complete.",
           "end": "g82",
           "start": "g53"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The houses dispute produce whose work was complete and passed through Jerusalem: Shammai says return the second tithe and eat in Jerusalem, Hillel says redeem and eat anywhere",
           "end": "g105",
           "start": "g83"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Objects that if untithed gifts count as tithed, the walls would take hold of him",
           "end": "g117",
           "start": "g106"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rabbah distinguishes the Torah rule governing eating from the rabbinic capture by the walls for redemption, which was not applied to produce still in tevel. The staged English spells the speaker Rava. Ravina separately proposes a load on a reed.",
-          "end": "g145",
+          "en": "Rabbah distinguishes the Torah rule on eating from the rabbinic capture rule governing redemption; the latter was not extended to produce still designated tevel. Current English also names Rabba.",
+          "end": "g135",
           "start": "g118"
         },
         {
+          "arg": "a2",
+          "cat": "answer",
+          "en": "Ravina gives a separate reed-borne load explanation and proposes resolving Rav Pappa’s dilemma.",
+          "end": "g145",
+          "start": "g136"
+        },
+        {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Mishna: one who makes a bald spot on his head, or cuts the corners of his beard, or cuts a cut for the dead, is liable",
+          "en": "The Mishnah lists making a bald patch, rounding the hair at the head’s edges, marring beard edges, and making a mourning incision.",
           "end": "g161",
           "start": "g146"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "One who cuts one cut for five dead, or five cuts for one dead, is liable for each one",
           "end": "g179",
           "start": "g162"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The mishna details the cuts on the head and the beard, two on each side and one below",
           "end": "g193",
           "start": "g180"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Eliezer counts all five beard corners as one if removed simultaneously. A separate clause of the mishna requires a razor under the first view.",
           "end": "g209",
           "start": "g194"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Eliezer disagrees with the razor-only limit, extending liability to plucking with the named implements.",
           "end": "g218",
           "start": "g210"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "A baraita cites the verse that they shall not make a bald spot, and derives that each bald spot is a separate liability",
           "end": "g245",
           "start": "g219"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks why the verse says on their heads",
           "end": "g248",
           "start": "g246"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "The Israelite verse says not to make a bald patch between the eyes on account of the dead. The baraita asks how that wording extends to the entire head.",
           "end": "g261",
           "start": "g249"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "One might think liability applies only to the space between the eyes",
           "end": "g270",
           "start": "g262"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks from where the whole head is included",
           "end": "g275",
           "start": "g271"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The verse on their heads includes the whole head",
           "end": "g281",
           "start": "g276"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The baraita has so far applied the full head rule to kohanim, whom Scripture gives additional rules. It then asks how to extend the rule to other Israelites.",
           "end": "g290",
           "start": "g282"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks from where the same applies to Israelites",
           "end": "g292",
           "start": "g291"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Derives the Israelite rule from the common word baldness in the other verse, by a verbal analogy",
           "end": "g304",
           "start": "g293"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Applies the same analogy: liable for each bald spot, and for the head just as between the eyes",
           "end": "g321",
           "start": "g305"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Just as there the prohibition is for the dead, so here it is also for the dead",
           "end": "g329",
           "start": "g322"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks how these four or five bald spots are to be understood: one after another with five warnings, or otherwise",
           "end": "g341",
@@ -740,23 +866,27 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "97761135",
-      "version": 2
+      "version": 4
     },
     "20b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "The remaining case is several bald patches under one warning. The Gemara asks how they could nevertheless produce separate liabilities.",
           "end": "g4",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Objects from a mishna on a nazirite who drinks wine all day: liable once, but if warned each time, liable for each",
           "end": "g28",
           "start": "g5"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The example applies a depilatory to five fingers and puts them on the head simultaneously. The single warning applies to each simultaneous patch as a separate act.",
           "end": "g43",
@@ -769,162 +899,189 @@
           "start": "g44"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Huna says a visibly bare patch; Rabbi Yoḥanan cites Rabbi Elazar son of Rabbi Shimon for the size of a bean. A baraita similarly contrasts the measures.",
           "end": "g70",
           "start": "g47"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Yehuda bar Ḥaviva reports three tanna’im: a bean’s area, a visible patch, or two hairs. An alternative substitutes a lentil for two hairs, with a mnemonic from skin-affliction measures.",
           "end": "g102",
           "start": "g71"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "A baraita discusses removing a scissors-tipful of hair on Shabbat, not over a week.",
+          "en": "A baraita discusses removing a scissors-tipful of hair on Shabbat. The aligned English correctly says Shabbat.",
           "end": "g109",
           "start": "g103"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Asks what measure a mouthful of a pair is",
+          "en": "What quantity constitutes a scissors-tipful?",
           "end": "g113",
           "start": "g110"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rav Yehuda says two",
+          "en": "Rav Yehuda identifies the measure as two hairs.",
           "end": "g117",
           "start": "g114"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The wording ‘two for a bald patch’ sounds as if the Shabbat measure differs. The reply reads it ‘two also for a bald patch.’",
           "end": "g127",
           "start": "g118"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The baraita repeats that one who removes a mouthful of a pair is liable, and the measure is two",
           "end": "g138",
           "start": "g128"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rebbi Eliezer says one, and the Sages agree with Rebbi Eliezer on plucking white hairs from among black ones, where even one is liable",
           "end": "g154",
           "start": "g139"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Removing a white hair from among dark hairs is said to be forbidden even on a weekday, in the practice context associated here with the garment verse.",
           "end": "g169",
           "start": "g155"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Mishna: one who surrounds the corners of his head",
           "end": "g173",
           "start": "g170"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "A baraita defines the end of the head: the line from the temples to behind the ear and to the forehead",
           "end": "g187",
           "start": "g174"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "A Tanna taught before Rav Chisda that both the surrounder and the one surrounded are lashed",
           "end": "g197",
           "start": "g188"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "Rav Ḥisda’s sarcastic example of a passive date eater asks what physical act the person being shaved performed.",
-          "end": "g207",
+          "en": "Rav Ḥisda asks rhetorically why a passive observer should be liable for an act performed by another.",
+          "end": "g204",
           "start": "g198"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Whose view is it? Rebbi Yehuda's, who holds a negative without action incurs lashes",
+          "en": "He attributes the passive-recipient baraita to Rabbi Yehuda’s position concerning a prohibition without an act.",
           "end": "g217",
-          "start": "g208"
+          "start": "g205"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rava explains the baraita as someone rounding his own hairline, directly acting and filling both roles.",
           "end": "g223",
           "start": "g218"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rav Ashi explains the baraita as the person being shaved actively assisting the barber.",
           "end": "g229",
           "start": "g224"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Mishna: one who mars the corner of his beard",
           "end": "g232",
           "start": "g230"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "A baraita defines the end of the beard as the locks of the beard",
           "end": "g242",
           "start": "g233"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Mishna: one who makes a single cut",
           "end": "g246",
           "start": "g243"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "A baraita cites the verse on making a cut for the dead, and the word for soul limits liability to the dead",
           "end": "g266",
           "start": "g247"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "So one is liable only for the dead",
           "end": "g272",
           "start": "g267"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Asks from where one is liable for five cuts on one dead",
           "end": "g274",
           "start": "g273"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "The verse says and he shall cut, to make one liable for each cut",
           "end": "g292",
           "start": "g275"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Rebbi Yosi says one cut for five dead is also a case of liability for each",
           "end": "g295",
           "start": "g293"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Asks from where this is derived",
           "end": "g297",
           "start": "g296"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "The verse for a soul is used to make one liable for each soul",
           "end": "g315",
           "start": "g298"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "Objects that the house that fell and the ship that sank were already excluded from the verse",
           "end": "g322",
@@ -934,167 +1091,202 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "7d43a02a",
-      "version": 2
+      "version": 4
     },
     "21a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Yose treats the two scriptural terms for cutting as covering the same subject and obtains the mourning limit from the parallel verse. Shmuel rules that cutting with an implement can be liable.",
           "end": "g14",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The challenge distinguishes hand from implement even while grouping the acts under one theme. The response aligns Shmuel with Rabbi Yose.",
           "end": "g28",
           "start": "g15"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "A Tanna taught before Rebbi Yochanan: for the dead, cutting by hand or tool is liable; for idolatry, by hand liable, by tool exempt",
+          "en": "A reciter presents different ancient liability categories for mourning and idolatrous incisions. The second classification is explicitly challenged and amended next.",
           "end": "g47",
           "start": "g29"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Objects that the verse reads the reverse, with swords and spears, so the rule should be stated the other way",
+          "en": "Rabbi Yoḥanan invokes the biblical account of the Baal worshippers to reject the second classification; the revised teaching reverses its stated categories.",
           "end": "g64",
           "start": "g48"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The mishna’s two locations on the head are now under discussion, not the separate mourning-incision case.",
           "end": "g67",
           "start": "g65"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Sheshet marks the place as between the joints of the head",
           "end": "g73",
           "start": "g68"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The mishna counts the five beard locations: two on either side and one below.",
           "end": "g81",
           "start": "g74"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Sheshet marks the place as between the joints of the beard",
           "end": "g87",
           "start": "g82"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Eliezer treats simultaneous removal as one violation. The passage then quotes the first view’s separate requirement of a razor.",
           "end": "g102",
           "start": "g88"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "A baraita cites the verses on not shaving the corners of the beard and not destroying it, and derives that the shaving must involve a razor",
           "end": "g146",
           "start": "g103"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rebbi Eliezer says that even plucking with tweezers or a blade makes one liable",
           "end": "g155",
           "start": "g147"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks whether the gezerah shavah requires a razor, or whether scissors also count",
           "end": "g170",
           "start": "g156"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rather, one always learns the gezerah shavah, and holds that these also count as shaving",
           "end": "g178",
           "start": "g171"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Mishna: one who writes a tattoo but does not prick, or pricks but does not write, is not liable",
           "end": "g190",
           "start": "g179"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Liable only when one both writes and pricks by hand, with blue or any material that marks",
+          "en": "Liability requires both marking and inscription with a lasting marking substance; the pinned wording בידו differs from the pointed witness בדיו, read as ink.",
           "end": "g199",
           "start": "g191"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Shimon ben Yehuda cites Rabbi Shimon: liability requires writing a name. The next discussion explains the name intended rather than assuming the Divine Name must be written.",
           "end": "g213",
           "start": "g200"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Cites the verse on not putting a tattoo on yourselves, I am the Lord",
           "end": "g224",
           "start": "g214"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Rav Acha son of Rava asks Rav Ashi whether this means he must write I am the Lord literally",
           "end": "g237",
           "start": "g225"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rav Ashi replies that as Bar Kappara taught, one is liable only if he writes the name of idolatry, as the verse says I am the Lord and not another",
           "end": "g262",
           "start": "g238"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav Malkiya reports Rav Adda bar Ahava: it is forbidden to put ash of a burnt coal on a wound because it looks like a tattoo",
           "end": "g283",
           "start": "g263"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav Naḥman son of Rav Ika gives an attribution list: spit, maidservants and pores to Rav Malkiyo; forelock, ashes and cheese to Rav Malkiya.",
           "end": "g300",
           "start": "g284"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Rav Pappa gives a competing mnemonic: mishna and baraita rulings belong to Rav Malkiya, amoraic teachings to Rav Malkiyo. The discussion asks where these lists differ.",
           "end": "g316",
           "start": "g301"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "The attribution difference is maidservants. A separate return to the ashes case contrasts Rav Bibi’s stringency about a puncture with Rav Ashi’s view that the visible wound explains the ashes.",
-          "end": "g337",
+          "en": "The two attribution schemes differ regarding the teaching concerning maidservants.",
+          "end": "g318",
           "start": "g317"
         },
         {
+          "arg": "a6",
+          "cat": "statement",
+          "en": "Returning to the ashes discussion, Rav Bibi is stringent even in a minor wound case, whereas Rav Ashi treats the visible injury as evidence of the act’s purpose.",
+          "end": "g337",
+          "start": "g319"
+        },
+        {
+          "arg": "a7",
           "cat": "statement",
           "en": "Mishna: a nazirite who drinks wine all day is liable once, but liable for each warning when warned each time",
           "end": "g361",
           "start": "g338"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Mishna: a nazirite who defiles himself for the dead all day is liable once, but for each warning if warned each time",
           "end": "g383",
           "start": "g362"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Mishna: a nazirite who shaves all day is liable once, but for each warning if warned each time",
           "end": "g404",
           "start": "g384"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "The mishna now presents a person wearing wool and linen together. Continued wearing incurs one count; removing and putting the garment on again despite renewed warnings can incur separate counts.",
           "end": "g427",
@@ -1104,113 +1296,132 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "61ac6a8a",
-      "version": 2
+      "version": 4
     },
     "21b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The eight-count case combines plowing with an ox and donkey, misuse of consecrated animals, mixed planting in a vineyard, Sabbatical and festival labor, and a kohen and nazir entering a place of impurity.",
+          "en": "One furrow can combine eight prohibition counts: plowing with unlike animals, two dedicated animals, vineyard mixed planting, Sabbatical and festival labor, and the distinct impurity obligations of priest and nazir.",
           "end": "g22",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rebbi Chananya ben Chachinai adds that one who wears mixed fabric is liable, and they answer that it is not the name, and he replies the nazirite is not either",
+          "en": "Hananya ben Hakhinai adds mixed fabric; the Sages object that it is not part of the plowing act, and he answers by analogy to the nazir category.",
           "end": "g40",
           "start": "g23"
         },
         {
-          "cat": "statement",
-          "en": "The discussion tests whether repeated wearing needs full removal and redressing or can occur by moving the arm through a sleeve. Rav Ashi adds that continuing for the time to remove and redress can suffice.",
+          "arg": "a1",
+          "cat": "question",
+          "en": "Does the Mishnah require complete removal and redressing, or does a lesser motion count? Rav Aha demonstrates his understanding; Rav Ashi offers the alternative of waiting the relevant interval after renewed warning.",
           "end": "g77",
           "start": "g41"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Repeats the mishna about one who plows a furrow",
           "end": "g81",
           "start": "g78"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rebbi Yannai says a group concluded that one who covers with mixed kinds is lashed, and Rebbi Yochanan says this is our mishna",
+          "en": "Rabbi Yannai reports a group decision that covering seeds of mixed kinds entails lashes; Rabbi Yoḥanan points to the Mishnah as a source.",
           "end": "g97",
           "start": "g82"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Quotes the mishna of the furrow with the eight prohibitions as Rebbi Yochanan reads it",
           "end": "g113",
           "start": "g98"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Rabbi Yoḥanan asks how plowing relates to the planting prohibition if not by covering the seeds in the furrow as the plow moves.",
           "end": "g125",
           "start": "g114"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rabbi Yannai answers with a metaphor: without lifting the shard, Rabbi Yoḥanan would not have found the pearl. He credits his own question with eliciting the insight.",
           "end": "g134",
           "start": "g126"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Reish Lakish says he would otherwise assign the mishna to Rabbi Akiva, who makes maintaining mixed growth liable even without relying on the act of covering it.",
           "end": "g157",
           "start": "g135"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks what Rebbi Akiva's view is, and what is taught in a baraita",
           "end": "g161",
           "start": "g158"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Taught in a baraita: one who weeds or covers mixed kinds is lashed",
           "end": "g165",
           "start": "g162"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rebbi Akiva adds that one who maintains mixed kinds is also liable",
           "end": "g170",
           "start": "g166"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks what the reason is for Rebbi Akiva's view",
           "end": "g172",
           "start": "g171"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Rabbi Akiva derives a ban on maintaining mixed growth by rereading the adjoining words as ‘mixed kinds in your field, no,’ beyond the explicit prohibition on sowing them.",
           "end": "g200",
           "start": "g173"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Ulla objects to Rav Nachman: then one should also be lashed for sowing on a festival",
           "end": "g211",
           "start": "g201"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rav Naḥman proposes that the list is not exhaustive. Ulla objects that the specific number eight makes that unlikely.",
           "end": "g222",
           "start": "g212"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rava holds that there is a distinction among labors on Shabbat, but none on a festival",
           "end": "g233",
           "start": "g223"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "The phrase ‘that will suffice’ accepts Rava’s answer provisionally. Abaye then asks whether festival labors really cannot be counted separately.",
           "end": "g245",
@@ -1226,7 +1437,7 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "a99464c1",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
