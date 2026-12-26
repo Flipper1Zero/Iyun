@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Bava Kamma",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/b/bava-kamma-f0f11e.json",
+  "witnessSha256": "4a062ea9aab999b7125f4d53014b1b81e76654437f7ef13e6a8a97b902e6d1c4",
+  "readerURL": "https://orbitdodge.com/texts/daf/bava-kamma-f0f11e.json",
+  "readerSha256": "15d4f793aae80af0c395a65966193794734ae07a4d4b9fb055e56498316ed608",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi, Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "humanSignoff": false,
+  "reviewed": [
+    {
+      "daf": "30a",
+      "segments": 28,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "30b",
+      "segments": 20,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "31a",
+      "segments": 18,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "31b",
+      "segments": 10,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "32a",
+      "segments": 22,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "32b",
+      "segments": 24,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "33a",
+      "segments": 23,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "33b",
+      "segments": 24,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "ref": "30a:24",
+      "kind": "source genre",
+      "proposedIndependentCorrectionOrNote": "The English calls the Hanukkah lamp source a baraita, but the original says vehatnan and refers to the mishnah on 62b.",
+      "referencedSegments": [
+        {
+          "daf": "30a",
+          "segment": 24,
+          "hebrewSha256": "bf66a54b46b6ea38a83f8f81e23ace8d8ec945b640154a532847bcb5151897b3",
+          "englishSha256": "ec546abdc392207706ec7084b3df16c8572882945a96f3ad5626ad43e1bb2679"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "30b:6",
+      "kind": "ambiguous referent",
+      "proposedIndependentCorrectionOrNote": "The bare Hebrew describes prohibition against robbery without specifying straw; the object under discussion is dung as the apparent contradiction. The subsequent discussion distinguishes the two classes.",
+      "referencedSegments": [
+        {
+          "daf": "30b",
+          "segment": 6,
+          "hebrewSha256": "02861c3731d2271a90ec63685f6b0fbbf3a0bbd039a527c0e61be71492d3d3d0",
+          "englishSha256": "41907d552583fc009da1dfd893b8bbd8daa91b0edf73baff7434c5749a9dddbb"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "31a:17; 31b:5–7",
+      "kind": "semantic direction verified",
+      "proposedIndependentCorrectionOrNote": "The native witness correctly distinguishes causative versus recipient categories. The first reading is about the damaging body/property, the rejected alternative is about injury to the recipient's body/property, and the final answer returns to the first. Current Shakla drafts reversed both readings; corrected precisely. Rashi clarifies the first's property injury to persons versus vessels and the second's lack of liability from his property.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "32a:3–9",
+      "kind": "historical legal framing",
+      "proposedIndependentCorrectionOrNote": "Rav Huna proposes exemption while Rava argues injury liability despite permission; keep specific debated ancient legal categorization, not a general statement about sexual consent or authorization to harm.",
+      "referencedSegments": [
+        {
+          "daf": "32a",
+          "segment": 3,
+          "hebrewSha256": "efc5feb8ee59eaad7565b57e4965d7f49bc2220dbe2bf5322ea3d7eb1777a891",
+          "englishSha256": "2abd09b84716c2cc8f862a4339315323326f1d93aac6bc179d174e77c77a65e4"
+        },
+        {
+          "daf": "32a",
+          "segment": 4,
+          "hebrewSha256": "ea2232f021da6072813260bd062df68a15dba2869b4fffc73c03efd22ae1569a",
+          "englishSha256": "bfb68e956e847dc4aeb6fea021d80881e7eb1749f13a936fc50c63ab1f9adb61"
+        },
+        {
+          "daf": "32a",
+          "segment": 5,
+          "hebrewSha256": "0818ae17285afed2791957481f2321079c3485a2eb8855cebb7ad31632d72b7d",
+          "englishSha256": "3e6933023d5dcc219a011e59639a82c39d89e27106751841dd136449f4bd6d6a"
+        },
+        {
+          "daf": "32a",
+          "segment": 6,
+          "hebrewSha256": "92b664146ba0724ccf7d60b4b03219dcd68c8afe9238c3f0cfef323431f10a34",
+          "englishSha256": "af26625a0958c91d811c6fc187e425fa76ebafbeba7f8f5b62798e80c09687a8"
+        },
+        {
+          "daf": "32a",
+          "segment": 7,
+          "hebrewSha256": "1d7900fe639574e0c7eecae79e4f400030c29c2ad06094edcd550da19fad7d55",
+          "englishSha256": "7659f9fc7c3cc415785d31c6aea0a9fee1b0bb5d4c275c2dd52f06feb5aab0de"
+        },
+        {
+          "daf": "32a",
+          "segment": 8,
+          "hebrewSha256": "6cc9c98bfdc7ba08a8b86d474154efc3302232d573d30079fbf7220eb01fc18a",
+          "englishSha256": "6a47e87c481263eacc5dffef6a737e25d7a99b57f00eb988b8478d6c81254519"
+        },
+        {
+          "daf": "32a",
+          "segment": 9,
+          "hebrewSha256": "493515d1a1c4fd0f4a9c3ee5a73d1589ed6dd2da0fd1d74492ed8b3cb22edc8d",
+          "englishSha256": "9584c68344b322074225de0d35ddcab65c7cef8636626eac3410d4f90bdd629a"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "32b:22–24; 33a:1",
+      "kind": "historical terminology",
+      "proposedIndependentCorrectionOrNote": "Napah is a smith/blacksmith; English calls the artisan a welder. Independent clarification: the case concerns a smith and his apprentice, and disputed exile liability for an accidental fatal injury.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "33a:8–11",
+      "kind": "semantic direction",
+      "proposedIndependentCorrectionOrNote": "The native witness correctly specifies that only the greater damager pays a net difference, not each owner. The prior annotation said each owner pays half; corrected.",
+      "referencedSegments": [
+        {
+          "daf": "33a",
+          "segment": 8,
+          "hebrewSha256": "2e8087d74bfe91278626274c26f47fbd419986a191be54e1fb82c043d053e6fc",
+          "englishSha256": "cdaf407a8dcf449d1de68de18cf302e21951f623aebf4eb92c8fb1f2fed91c46"
+        },
+        {
+          "daf": "33a",
+          "segment": 9,
+          "hebrewSha256": "6332ac4f09f3b3b03ac65bee7d23b72f0d5c7771a07dea352cb299530b2aecc2",
+          "englishSha256": "c15a9b2a6a06b377b4eb5eddb4b14674330415e4f60ec024aacc7a5fe451941b"
+        },
+        {
+          "daf": "33a",
+          "segment": 10,
+          "hebrewSha256": "6eb3b3bfc70e83c4a43670e254003f92cbba15d983e09e4dfc8941b117037276",
+          "englishSha256": "61000c455be432ff8978bdf8f1c709ac3bca2d297222aae26873c5dbf9a5ee3d"
+        },
+        {
+          "daf": "33a",
+          "segment": 11,
+          "hebrewSha256": "be4cdcb87597d1d59e7e0fde3d3c51c306ba54dec03754591a4ca88e637f1f69",
+          "englishSha256": "fdfc90073f7b7f01120fab7d841f3c07023d7091c6fef99e800bcd83faeb3f0f"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "33b:17",
+      "kind": "quotation precision",
+      "proposedIndependentCorrectionOrNote": "The Hebrew's second citation drops the word חי (live), which is the basis of the inclusive derivation. English repeats the earlier full phrase including 'live'. Independent clarification: the later citation reads simply 'they shall sell the ox,' supporting recovery even after slaughter.",
+      "referencedSegments": [
+        {
+          "daf": "33b",
+          "segment": 17,
+          "hebrewSha256": "c625af0b55b642f2cd04ed193c80e9af22d0df670d1fcde3667ced1472e26bcc",
+          "englishSha256": "6fc58fca86ba8e506b6bfe73d223548fbb089f79cc86a12e7f5844b607b81fe1"
+        }
+      ],
+      "status": "draft"
+    }
+  ],
+  "method": "Source-reviewed every aligned segment; independent notes, original attributed witness unchanged."
+}
