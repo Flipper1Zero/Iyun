@@ -1,0 +1,402 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "14a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2d05c3ce7300a25ceea3b665bbbb2989c3a5c64754e58d3736fd20427d1bcf05",
+      "proposedDraftSha256": "fa5b2ca6751e96a4edbcc9611c81b908a5e41600a7f54a44b48796da99033a4b",
+      "textHash": "b8c53b06",
+      "reconstructedSourceSha256": "ed7db470e3f911087faaad817f8a8272fddd6aa09d884e319c70090a74b5f525",
+      "words": 409,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed cumulative inclusive and expanded prohibitions, competing animal and limb status proposals, one eating act and quantities, variant count, rejected carrying inference and beginning kinship case.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "category": "rejected-majority-inference",
+          "status": "note-not-correction",
+          "heEvidence": "תפשוט דבעי רמי בר חמא",
+          "proposedNote": "The majority suggestion is withdrawn; the local text does not resolve the separate limb-status question.",
+          "heSha256": "c192cb6035855f6d14a3c843d96908c1f935818bb3ed9056b8d9b90c510cae42",
+          "enSha256": "476ee306b068b82cb3654aafbab309349c577ee9a87e28896612f0d1d7f59b7d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical-volume-assumption",
+          "status": "note-not-correction",
+          "heEvidence": "אין בית הבליעה מחזיק",
+          "proposedNote": "The ancient volumetric assumption relates to the ritual-liability argument, not guidance about safe swallowing.",
+          "heSha256": "c856c26bb13d931e41cf489604c93fb0f50810125ffd43f912e84713b3c5e4d9",
+          "enSha256": "423708d4087a03ad77d9b0695717c571ea471d16c31fe782124b45799afddd37",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "refuted-ruling",
+          "status": "note-not-correction",
+          "heEvidence": "ברותא היא",
+          "proposedNote": "The reported statement is expressly dismissed, not a general rule of permitted carrying on Yom Kippur.",
+          "heSha256": "f8fc32a236aaf54096494bc22d44529bd771f9d72a10e0531688f730fc362280",
+          "enSha256": "9f6fbd6f815fa74c1e5b2ef81668135189df7c07a8c71942a0e77c44f73f2cfe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "14b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c753e9b2d5c0450891a5230c3af18230491b0d31a36fff7166b78066ff82eeed",
+      "proposedDraftSha256": "c233f044d61367d139fe2b49003c63e477d33eed4dab2d675bbdda8076c60426",
+      "textHash": "35d106f7",
+      "reconstructedSourceSha256": "e4beb1aeafb60a75face2cfe9c63da949e6cd4d7335d7fbea313a76de4cbac8e",
+      "words": 320,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed contemporaneous and expanded-prohibition chain, relation of status and permissibility, Rabbi Yosei’s priority doctrine, additional persons and Rabbi Yoḥanan ben Nuri’s multiple names argument.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "validity-is-not-permission",
+          "status": "draft-correction",
+          "heAnchor": "אי הכי מאי עבר",
+          "before": "they were married legitimately through levirate marriage",
+          "after": "the marriage took legal effect through levirate marriage",
+          "heSha256": "b86e525e35007dbf2e47e5c8f3a8f242146a3348d94fea515d10730cf3d1a0c1",
+          "enSha256": "0c6b853b011976a4ef489df4d02420dbe9a6de81f5f0eddf9590effa0340b77c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "limited-expanded-prohibition",
+          "status": "note-not-correction",
+          "heEvidence": "מודה רבי יוסי באיסור מוסיף",
+          "proposedNote": "The proposition is limited to an expanded prohibition, not the general layering of any two prohibitions.",
+          "heSha256": "5c734a36864e7f3f2dc20272368587cc2f418411cdc62624a94b1fb9627258b8",
+          "enSha256": "cbd5dcd9e8af4bd3ae10c06803b9d926a9b01ff78e35afb7f19b353f139ca7f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "82658b976024c4394689efa7e4c6ccea781dda386cc8783631767f7e6ff13d89",
+      "proposedDraftSha256": "c01e5cfac6e72d4c15b67241f08f6b0d0ed60ef108134f123f6de105da0758ea",
+      "textHash": "1e1ad066",
+      "reconstructedSourceSha256": "485ced4a97a2760f78c567558cd5bdd9226b705810c0bc4d2051fdd2d1169d9b",
+      "words": 618,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 28,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed competing reasoning behind Sumakhos, distinction between separate people and names, failed a fortiori and scriptural resolution, repeated-act liability and alternative explanations of reaping.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "same-lapse-not-simultaneity",
+          "status": "draft-correction",
+          "heAnchor": "בהעלם אחת",
+          "before": "at the same time",
+          "after": "within one lapse of awareness",
+          "heSha256": "7cf2529442c348dbe75d511ed4e4d47f18a3e64f0e771793c498aa5864bd0394",
+          "enSha256": "42cbf6462ef32f928c74fce14dc67f54ca342fdb8f6799afcbbb3aa1fed674a2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "karet-terminology",
+          "status": "draft-correction",
+          "heAnchor": "בא עליה וחזר ובא עליה",
+          "before": "excision from the World-to-Come [karet]",
+          "after": "karet (divinely imposed excision)",
+          "heSha256": "837437cfc301b126163a0040da6c1df020f292cc3231cf97803e76b06199d3ca",
+          "enSha256": "61cbc83428ed66e1a414bccc0b09001dda1b0d772ed55d2434123297252ebe1f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "sensitive-historical-hypothetical",
+          "status": "note-not-correction",
+          "heEvidence": "ברשיעא בר רשיעא",
+          "proposedNote": "The hypothetical explains overlapping legal designations and does not imply permission or need to reproduce details beyond the logical purpose.",
+          "heSha256": "68b85c375fe48556e230cd34ebc0a713f2eafaf2f534d950d5e1601ebf17dfeb",
+          "enSha256": "bed945c95477c9a08e273afafed3087e06a66ad159e8aa6d2e9d85e9d03714fe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2a933cfb5dad6a1376da51b51d1c3af97b095a8dbc1b2ad0f132862f82b32ca6",
+      "proposedDraftSha256": "2d1889c2c087e4e013f392984d84dd9bdbdc340d7057fda66bac07cd627c7ab4",
+      "textHash": "e529b1c4",
+      "reconstructedSourceSha256": "ea9f2aa1b1bf927442f992eebc9c4ff767249b925bbff7543a6d09d693c8d6a1",
+      "words": 532,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed ritual attachment analogy, susceptible food and water, separation versus contact, alternate questions of slaughter or notar, refuted analogy to misuse, and proposed baraita evidence.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical-surgical-account",
+          "status": "note-not-correction",
+          "heEvidence": "מוכי שחין",
+          "proposedNote": "The passage is an ancient anecdote about ritual status and is not a safe or recommended medical procedure.",
+          "heSha256": "e59f46194e79792f7d5cee032e008fe3ff967b31e7d65dc8f16750b75dfd8000",
+          "enSha256": "87e7f338be8ba280e6e548b998f4bba905288875139b925e4df10a91a888f642",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "ritual-contact-not-procedure",
+          "status": "note-not-correction",
+          "heEvidence": "בניתזין בכל כחן",
+          "proposedNote": "The explanation concerns the theoretical timing of impurity and contact. Do not read it as a method to carry out medical treatment.",
+          "heSha256": "7d42e5f23336a47c737e5a0866ecee9a55392fc954f38b6f99133799df213510",
+          "enSha256": "c77141b3725abae9c363bac4dfd12f6346c397e5f7adef813e52cd4388ddbe42",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "proof-not-final",
+          "status": "note-not-correction",
+          "heEvidence": "קיבלה רבי יהושע",
+          "proposedNote": "This baraita is a proposed test of Rabbi Yehoshua’s acceptance of the objection, with further analysis on 16a.",
+          "heSha256": "59ef11084af3e6846b76c4c65421a67e4450a9a30473a5d171d166ebbd6b9ab9",
+          "enSha256": "5d230b81fc69cccd013e198cb81335dc2cf2f9b41d62a8228d0347105538dcb1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2a309db954de52996cdfd68d103c532fa3623772c261e6d491accef70c275365",
+      "proposedDraftSha256": "4a89d7547d65a190e3f56c14beac0918b31f465f4dc636bb1cb19adabdda0f13",
+      "textHash": "0efa9131",
+      "reconstructedSourceSha256": "53b2824f58546bf8e576297e41d6ae8e85582d4ca065afd7e825d1a348431829",
+      "words": 388,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed opposing inferences about acceptance of a refutation, alternate report, five kinds of misuse, two questions about Shabbat and subcategories, and comparison logic without confusing adult and minor liabilities.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "adult-liability-not-child",
+          "status": "note-not-correction",
+          "heEvidence": "חייב על כל אחת ואחת",
+          "proposedNote": "The speaker is discussing adult offering liability; the minor is exempt. The prior Shakla summary erroneously made the girls the subjects of liability.",
+          "heSha256": "643ef18b302a54c6dcf85d890a058e73284c487a89221faed47d5d0ce296a0cf",
+          "enSha256": "9b8c0d04967f995dec39387f9c4513a680afa4e4b1df588858be3134f9b5684e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "proposed-comparison",
+          "status": "note-not-correction",
+          "heEvidence": "הבהמה כשבת",
+          "proposedNote": "The analogy is explicitly rejected; no general liability doctrine or permission follows.",
+          "heSha256": "0431835e799054c036d4bfb8e500960ff10462c97cc55d75bcd10bfbcf29c3a4",
+          "enSha256": "f58679b979cbcd5c8e5a2019e4894ae1404f953351ecedef7f4cc3f51fcadedb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1c864359e7fcaa570fdb9449f5eb4cad4ecbf41bdc14091ffaf6bf7f6716be87",
+      "proposedDraftSha256": "a0f5cb05f2757133ad012ec11b3759d4ef4739555b5dbaa80e76dba8fb048e92",
+      "textHash": "425b6c1d",
+      "reconstructedSourceSha256": "c1bd407ec7aa3ae1cb5e8aec055effbcf6b0db3688fc10331b3f1b6c9abc5ab7",
+      "words": 341,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed distinctions among three error states, differences among Rabba, Abaye and Rav Hisda, inference from Shabbat Mishnah, and two conflicting letter-writing baraitot.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "attributed-reading-not-final",
+          "status": "note-not-correction",
+          "heEvidence": "ולא קיבלה מיניה",
+          "proposedNote": "This is Rabba’s interpretation; Abaye and Rav Hisda give alternatives which distinguish what Rabbi Akiva accepted.",
+          "heSha256": "e383f31a1f909c606a9bb2b966349f0287cc487204ddadd6ba647c8e1d30b834",
+          "enSha256": "9b9bb313afbbe5aa947c3fe8951e2b4725352bcc76bbc8d99beac0f6d3dff7a0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "hypothesis",
+          "status": "note-not-correction",
+          "heEvidence": "קא סלקא דעתין",
+          "proposedNote": "Rabban Gamliel’s accordance with Rabbi Akiva is an initial assumption, not a settled attribution.",
+          "heSha256": "8492a4d4d5b535ad01ba16e5e04621f22eaeb3ea83a6aaf33acc76daa2d03e93",
+          "enSha256": "e1718ee2a6ccf2ed4e29f53d7c906a9798d24fefc76257b1fa10d6825900af13",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3239d89eb8dc89d4662487b5db676da2a66702ccc918cc22a45cfaafad9a3782",
+      "proposedDraftSha256": "84db8ad3904d6a105869a2e933c4b6318d842e606f9cec0ccf9bc912e0fc6080",
+      "textHash": "d1d9265d",
+      "reconstructedSourceSha256": "981f4d4da1afb5e619947739f17aa3fa513c18a9a89760be55ae0d442b39f842",
+      "words": 519,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed both writing baraitot, alternative attribution and carry-domain dispute, singular/plural transmission, intervention by purification, reverse-question baraita and colophon.",
+      "translationIssues": [
+        {
+          "index": 14,
+          "category": "textual-variant",
+          "status": "note-not-correction",
+          "heEvidence": "תני נדות",
+          "proposedNote": "The transmitted singular and plural readings are explicit. Neither should silently replace the other.",
+          "heSha256": "9c48c2db4aee7ccbd1ba4c700aebc756e9de1a12d4cbeb70a6dca36395c23157",
+          "enSha256": "adee0ea1881083e1d7ae934926cbcc7872aa43e0d30fcf3201f2bacb7ff82565",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "category": "adult-liability-context",
+          "status": "note-not-correction",
+          "heEvidence": "חייב על כל אחת ואחת",
+          "proposedNote": "The liability argument concerns the adult actor, not liability of minors; it is a historical judicial-offering comparison, not permission.",
+          "heSha256": "52d98cdef90f4e0d843b8e4ce07c5b7014c4c686bac91303e489cd223e59a5c1",
+          "enSha256": "626e83942434a0065014aafbd38c25210cca78bb189ef1590e5d2d3b0f5f6b33",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 23,
+          "category": "elliptical-conclusion",
+          "status": "note-not-correction",
+          "heEvidence": "הבהמה כנדה",
+          "proposedNote": "The source equates the cases elliptically. The English’s explicit one-offering outcome is explanatory and must be read with Rabbi Akiva’s prior rejection of the proposed proof.",
+          "heSha256": "b07ccd3ee45fd9c405d4396ced219f04aa862fa849c32332ebb82582f88dbfd0",
+          "enSha256": "bf19bf0711c2e7169de75aa1675fd12ba7b1b0b404e8c7e0d034feddc731b477",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Keritot 17a chapter colophon g501–g504",
+        "source": "הדרן עלך אמרו לו",
+        "translationDraft": "We shall return to you, chapter They Said to Him.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "072608e739169992bc0dac077434d403ef5b3b2190eec8e46e6ca4a6c57c1190"
+      }
+    },
+    "17b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fcdd338951d7d7e50f39eb11e0efaf35af832debdf30a38d97b65eddca3910f0",
+      "proposedDraftSha256": "8650580351d548346aa6586ff9d0562393245457a375b69b895a118ecd6e82db",
+      "textHash": "3ff97ced",
+      "reconstructedSourceSha256": "f1633897eda2c20f528633cfa68f5daf1fc83df1029e059111a4263d6da955a0",
+      "words": 467,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed doubtful consumption and measures, singular written versus plural read, variant attribution of objection, distinct rationales for two items, challenges each answered by Rabbi Eliezer’s view, and differential half-measure case.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "single-piece-inclusive-not-exclusive",
+          "status": "draft-correction",
+          "heAnchor": "חתיכה אחת שנינו",
+          "before": "applies only when there is uncertainty with regard to a single piece",
+          "after": "can apply even when there is uncertainty with regard to a single piece",
+          "heSha256": "3938a8fceeb587a4a12d8082cc0673ca83605f14f90422cb0fd8d7a64d497bd0",
+          "enSha256": "df162d6f2f7f1d048ee2c37c4246361716b8fcda84088fdfc2841d2598cf8f16",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "citation-mismatch",
+          "status": "note-not-correction",
+          "heEvidence": "ועשה אחת מכל מצות ה׳ בשגגה",
+          "proposedNote": "The pinned text cites the wording of Leviticus 4:22, but the current English quotes the provisional-offering clause at Leviticus 5:17 and labels it 4:22. Preserve the distinction pending source-edition review rather than silently combining the citations.",
+          "heSha256": "917ae0fa41c43bc0dd4088f6aafedc69a690d230f51c8c4aca1e291821818b31",
+          "enSha256": "ccd7e7bafbbd96bd73b3b5216a2ce2f399f67d67dd505a5d029c26d6a8640912",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "historical-paternity-hypothesis",
+          "status": "note-not-correction",
+          "heEvidence": "ספק בן תשעה לראשון",
+          "proposedNote": "This is an ancient legal hypothesis about uncertain lineage and offering liability, not a modern medical or paternity determination.",
+          "heSha256": "515782a17384de475bea3ac77136c4cf0960af774242ee1d0dfb36656ad6f34e",
+          "enSha256": "c0e7547b9c1c34c98e476986d1cc9d2323a0ce21ad2c390df0b4ac5f8a2cd64a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "ritual-status-context",
+          "status": "note-not-correction",
+          "heEvidence": "לאחר זמן",
+          "proposedNote": "The case concerns the cited Mishnah’s ancient ritual classification and the offering resulting from uncertainty, not medical examination guidance.",
+          "heSha256": "a73551f70c77821846015bbeea7e2b1fcdae502df1c5cb560af9c40d41e369a2",
+          "enSha256": "79893679080ea9e05ed3f189f6f6a0081747d1e0b0462cd74f157c446ed4e279",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
