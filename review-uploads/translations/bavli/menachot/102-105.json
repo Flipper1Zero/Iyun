@@ -1,0 +1,425 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "102a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "616e39e78f36f6570373fe86d1364b816f173efb6747bc2299119d17057cb0ce",
+      "proposedDraftSha256": "ac92f6c5082e8b3aa7e9af0af2d78b3c81e07d98b634dc25a04a90a72f686634",
+      "textHash": "708cba1d",
+      "reconstructedSourceSha256": "f736f0ccbfbc96c985ece7029611930a1c96a1caf0a4a295981bae56cd517c23",
+      "words": 287,
+      "rangeCount": 16,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: piggul stage, prior fitness, possible redemption versus actual sprinkling, misuse distinction, provisional guilt offering.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שלנה ושנטמאת ושיצאה",
+          "proposedNote": "The witness inserts prior sprinkling in the initial explanation; the Gemara subsequently tests the alternative case of both blood and meat left overnight.",
+          "heSha256": "a96e1f3599009fdc11ea022c3cd4596ae7f1609b3f1a1e120a22a51dccbf9c42",
+          "enSha256": "799950618ad45ba7b1cfb92d8d08ce0f234af74ea605ee109cfc931850bbf25b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "דפקעה לה קדושתיה",
+          "proposedNote": "The lapse of sanctity concerns liability for misuse of the priests’ portion, not a wholesale cancellation of every sacred status.",
+          "heSha256": "9e6680d7cbc30ee21ab3128c737b5f060dae1677889bed9b84ab8ec11241a406",
+          "enSha256": "0f65093b7c7688be0b1c369c6a66705a89ded71640958c97065e481a84566d28",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "משוי ליה אוכלא ... [ולא] מטמא",
+          "proposedNote": "Preserve the bracketed negation and the distinction between actual food status and the earlier legal release from misuse liability.",
+          "heSha256": "0a37e0ffb957b839fe73ca2d767bace969e6559c37fb9cea854240a830e0854d",
+          "enSha256": "a62ef68eed47887005d8a57e63c417c7d74ddea34faae71db2cf1678937a94bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "102b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0a22b6e02176d4132fbdb0f4c4270c64dd2eda41011baca8b01cdbd71aeea522",
+      "proposedDraftSha256": "20324efaeeaa658e22024e1fb39091328ee186a66386f712b166366ef87efc1f",
+      "textHash": "8bd2aa9f",
+      "reconstructedSourceSha256": "b352c129f5ad7c5f958e66cefbb35123514d9338c5df70ac79a15163c775092e",
+      "words": 347,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: provisional guilt offering, competing reasons, rabbinic impurity, wrong pan and vessel counts, designation and ritual sanctity.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "נותר ופרה אמאי מטמאין",
+          "before": "since there was a time that they were fit for consumption by the priests",
+          "after": "because the earlier argument assigned them a period of fitness, actual or legally constructive depending on the case",
+          "heSha256": "025f564fc02191452fd4244adb0619d36d01548a949fc7a6c8b6e840b43f304e",
+          "enSha256": "3fc5e3c8ddf4651764290946ac35527673d08b6a8aa7f9ad405e1300e8acc257",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אמרי במערבא משמיה דרבי יוסי בר חנינא",
+          "proposedNote": "The western transmission explains Rabbi Yosei differently from Rava; neither explanation should be merged into a universal rule.",
+          "heSha256": "b69e847e57f2d9189ed36f431f7f590b020cf774c1c2a6cc42f5b25933092c75",
+          "enSha256": "ddc96a09a79487583a40ed006d27f8cc2208d86b95962d8588643f781335d181",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא קידשום ליקרב אבל קידשום ליפסל",
+          "proposedNote": "Abaye limits the vessel’s effect to disqualification, not validity for presentation.",
+          "heSha256": "008c930d65b914359fe28bc8f82175731e4061644a55d6d20dc279984212fe38",
+          "enSha256": "78034a82ddf0d9a55db4ae29a4f9bbae969e68ad57afd9cdd96ab07d59bc1617",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "103a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "db4848ff058605d2305cbb86b653f278323034694a15adbea974ec2a7cf1f05a",
+      "proposedDraftSha256": "b331f25cb1cfdcf04f37877940f7615f0801090dba21fe0729b22ffc43edb6a7",
+      "textHash": "aa888b59",
+      "reconstructedSourceSha256": "d7931e1d56af3ce40ceac74f0c2ed66012fe10e62de0b86bf15ff6f8e175632b",
+      "words": 270,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: vow-time fixation, impossible ingredients, flour and fractional quantities, Beit Shammai and Hillel, retraction and dialogue.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נדר ופתחו עמו",
+          "proposedNote": "The premise is a possible contemporaneous retraction, which the next answer distinguishes from a genuine mistake about barley.",
+          "heSha256": "399add53da3b4f914cb474b84cb81bd2c3212d76d4c4587934d751983ad23997",
+          "enSha256": "a25423cd8ed22792748cdba0127881a60c887cf6ce95c2db0125358a99409a43",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ורבי יוחנן אמר אפילו מן העדשים",
+          "proposedNote": "Read the initially reported ruling alongside the next segment, which construes it as an argument addressed to Ḥizkiyya.",
+          "heSha256": "ee1e874e1256c360494d25556898132f4ea720f8168ed327d507495d85f151d7",
+          "enSha256": "125b41380b747226b4ac13b6cc0233cc2bdaa7b6d1b7dadd68b9c334ae91c2bb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "עשרון ומחצה",
+          "before": "a tenth and a half an ephah",
+          "after": "one and a half tenths of an ephah",
+          "heSha256": "9b955a2268a18d325b48fd51f4db68adfd6b168f1e0552efc1b7a67149348e4e",
+          "enSha256": "82aacb22cc50f0a129c26f8cbac44bb6a1687a747e4ef41bc5782c9adc508302",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "103b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8831231e675e2b78be39b95ef966698194106d55cede7e5003f7eaf203254824",
+      "proposedDraftSha256": "ead84dca5345282c9b2ab6dcb0c594d54bb003a2ec129b71c96a4254a3440bc3",
+      "textHash": "0c354cf8",
+      "reconstructedSourceSha256": "507e57d548f3ccd1ff9b94d733cd112956aae59ea341cbd16ea6ba89c8ffd1f7",
+      "words": 522,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: grammatical vow, first and last wording, 61 communal tenths and animal categories, capacity versus mixing, measurements, carcass testimony and subsistence anxiety.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ששים ואחד",
+          "before": "two goats, and fourteen lambs",
+          "after": "two rams, and fourteen lambs",
+          "heSha256": "1944e9697fc88aec4572819261797f5cd02759247b0ccaf0242bbf150ef2fb0f",
+          "enSha256": "3c21db889fd6a0a4d12c47423c20e94a7fb05d6ce6961716547e14ae50da6771",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ששים ואחד",
+          "before": "two tenths for each goat",
+          "after": "two tenths for each ram",
+          "heSha256": "1944e9697fc88aec4572819261797f5cd02759247b0ccaf0242bbf150ef2fb0f",
+          "enSha256": "3c21db889fd6a0a4d12c47423c20e94a7fb05d6ce6961716547e14ae50da6771",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "וכי אין נבללין מאי הוי",
+          "before": "Even if sixty tenths do not mix",
+          "after": "Even if sixty-one tenths cannot be mixed",
+          "heSha256": "e5699bdae4595a86959a9224329495bdb7d4d9af086ee9c3f8ff34fce1546d3f",
+          "enSha256": "c267da6c81a436b80adef00d6f33d7f4c52d16c53d5b9a1f28d31f663ce7f1c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "104a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cccb9ac83623bb722389929d5e340b8dc3e447554a3e79f1e61200cd33a0ace5",
+      "proposedDraftSha256": "fc593c469be341beacfbc27e8fd31bc5a964b9fda2e8ba98585adc1c75dc51aa",
+      "textHash": "5ff9c129",
+      "reconstructedSourceSha256": "4fdf47afb3a242ab04edf2143dd5ae1712cd981a5bb4fa3c99637ab8514e4530",
+      "words": 268,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: ritual quantity dispute, fixed versus divisible libations, collection horns, five-log objection and eleven-log hypothetical.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "יכול לקרוש ולעמוד על כזית",
+          "proposedNote": "This describes the ritual quantity criterion under the reported tannaitic view, not a modern blood-handling or medical threshold.",
+          "heSha256": "9f8f16cf2d405b516b4ea389f89cbd2cfecd0c0a19dd346a5a6b4a58ecbe777c",
+          "enSha256": "b23564b1fa13263a2dbd6f2b0fb34f3a6d73848bcb3aa1dfbf4521c68ef7ae37",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ואידך הוי נדבה",
+          "proposedNote": "The excess is allocated as a voluntary contribution; it is not established here that a one-log independent libation is valid.",
+          "heSha256": "fc23c20870eeaf102d377df0a70774378f1b0d9f2580984a7a0fce753c40c15d",
+          "enSha256": "519133b313d62b87ced425bc3820489e888ad12044ae0395202a5202051dd77c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אם תמצא לומר יש קבע לנסכים",
+          "proposedNote": "Abaye’s fixed-amount classification is expressly hypothetical despite the earlier Rava inference.",
+          "heSha256": "520521eedef3b7f58adfa9f4c8d099568fdc47b12abbb0480bfaf1ae9962e7ba",
+          "enSha256": "d10cd67f5159fb8d1cd153009de5a00884fed0aee41cc49ded26e9406aa86542",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "104b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5e7765a15b8ff766500bd17078b975ed2691aab8d7f1a9c024540714ea5f24c2",
+      "proposedDraftSha256": "090f97305b6fa37c83a11722a0de6673345ff377d0d4d559c54d471190af69d4",
+      "textHash": "794c3ea2",
+      "reconstructedSourceSha256": "1ae7a013e0996100a35bafa63abda21c08877546bb2fad7937f5152067a29f48",
+      "words": 426,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs and untranslated colophon checked: independent oil and wine, partnership, nefesh homily, minimum plural, forgotten quantity and vessel distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תרי מחד מינא וחד מחד מינא ... תיקו",
+          "proposedNote": "The unresolved question concerns eleven log under the fixed-amount hypothesis; it does not imply every libation question remains unresolved.",
+          "heSha256": "bee51187540e263ba681ae6b6e38ae9b5e204e14b29c5b3b26ab4db2baa37d36",
+          "enSha256": "950793f34263a7cef2e44386498410c3874786ea479ebded6c20e6acde300874",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מתנדב אדם מנחת נסכים בכל יום",
+          "proposedNote": "This statement permits a specified meal offering associated with libations as a voluntary type, not an additional daily obligation.",
+          "heSha256": "79dc75d102c047bc819633e7e0870a6bef8acfae80fc56261070ed99091e12d6",
+          "enSha256": "5d595015d2a154344b85ab8f462bfefee7d275c0514d4b1152cbbe426cdf4848",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "שיתין עשרונות בשיתין מאני",
+          "proposedNote": "When no single vessel was specified, sixty tenths in sixty vessels suffices; distinguish the 1+2+…+60 tally where a single vessel was fixed.",
+          "heSha256": "975eb403140aceb1f1f0cb36281b0f76526c7f4e63db59941dc46d942ab9a9dd",
+          "enSha256": "4950d8e01280526a08797a2a4a872c7e237ab8b092ec53a7dde750a4c3671239",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Menachot 104b g267–g271",
+        "source": "הדרן עלך פרק המנחות והנסכים",
+        "translationDraft": "We shall return to you, chapter HaMenachot VehaNesakhim.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "b96855554a4e6699ceb7bcfb92a3e84f143e80531559dd8aaad4512cacadc656"
+      }
+    },
+    "105a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f47947f7d85d236f221dcc15542e96e4d015094859eff522e3176c00a9e3b9d8",
+      "proposedDraftSha256": "7675c6ca390786185033e9eff3f4ad3c07a6b9dd8c54f012140adf1d3fe0f75e",
+      "textHash": "bd1cec50",
+      "reconstructedSourceSha256": "1d85eb68939da73b28244b7e621193397cdae8bd61d134c3a15f9385a3093180",
+      "words": 293,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: first verse rejected, unmodified name, mixed grammatical number, loaf and wafer variants, fourteen combinations, conditional alternative.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "reference",
+          "heEvidence": "וזאת תורת המנחה",
+          "proposedNote": "The pinned editorial reference reads Leviticus 7:1, while the verse quoted occurs at 6:7 as given by the English witness.",
+          "heSha256": "ab6c1e6c0f9ca0b91e90e06b6aaa06750834606b52ae51e9e8207f8b004be0b9",
+          "enSha256": "51a529d18a26e23cac5b6f30bd671f9c7cd6eabf910089f856313bdf2ac9975f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "תורים",
+          "before": "must bring doves as his burnt offering",
+          "after": "would have to bring turtledoves as his burnt offering, under the rejected inference",
+          "heSha256": "1211fd04765d095819791aba19b82d18c831cd6f1d342d576f889fdc32a11ac3",
+          "enSha256": "4933c962915056a4117a9960ab3d91ce774bd5875ab5cc10ee3842b96e0303b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מייתי ומתני",
+          "proposedNote": "Abaye’s stipulation proposal is tested against the quantity and handful objections on 105b–106a, not presented as unchallenged.",
+          "heSha256": "d661d5d088f50589a8bc8f6bc221b01910fb59c962a140d110847b1d00ae8d90",
+          "enSha256": "cc7cb7844027222e74403245cfbdee816fb756268e08dd15eeacf1e050554ca3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "105b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9ad248d4ce2926777b3a0f7d8b9df84c31c7c8f7278fb7edc14d7c71f794ad1e",
+      "proposedDraftSha256": "a49578ae99ba4b30b9914757d4a1dbe427714ea06f7311aeaa0a723424db9d95",
+      "textHash": "91646cef",
+      "reconstructedSourceSha256": "905238cd42640469b1d50234d2e817d8bbbaea6e6f802cd0afd42ae07f3af6ae",
+      "words": 161,
+      "rangeCount": 9,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: conditional guilt/peace offering, shorter eating period, initial versus after-the-fact stipulation, cross-measure validity and handful challenge.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אשם זה יהא שלמי נדבה",
+          "before": "because their sacrificial rites are equivalent",
+          "after": "with the divergent requirements of both categories accounted for in the subsequent discussion",
+          "heSha256": "4e98d15e282e7480b92f82a5ed3926fb801b10ec4a05f48c26e6a0cd0e9b36cd",
+          "enSha256": "1a61c77231d176482f0e3d448a0a1e4ba5340696a3510eef5a72871b04a4fa60",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לתקוני גברא",
+          "proposedNote": "The exceptional permission is limited to remedying uncertain personal ritual status where a shortened peace-offering window would otherwise bar an initial stipulation.",
+          "heSha256": "80558824588b76f3ecf639cca9c0b40ce1d5cfe9f21eac8966c7eb43a50e6ef2",
+          "enSha256": "304da879f86bc22686952141d894e7cf4b8c410782ac5a37917a4d173de8ec7e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "עשרון אחד משני עשרון ולוג אחד משני לוגין",
+          "proposedNote": "The objection is that a conditional mixed offering takes its required single tenth and single log across two independently measured sets.",
+          "heSha256": "33c2010f46f276add04357c7b299a9af3809ac8329072cbfcbe75567b39c131b",
+          "enSha256": "6e0c655af7826daa6f2953b0375cabcc89976f1cc14d7bbf8ec0255ed591d07f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
