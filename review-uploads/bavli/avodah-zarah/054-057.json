@@ -1,14 +1,17 @@
 {
   "dapim": {
     "54a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Hizkiyya asks which verse is the source of the halakha",
           "end": "g3",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Isaiah 27:9 links the disappearance of the asherim and sun images to the altar stones being reduced to shattered limestone.",
           "end": "g29",
@@ -51,26 +54,30 @@
           "start": "g74"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rava starts from the comprehensive ban on serving idols and reads the instruction to ‘live by’ the commandments in Leviticus 18:5 as an exception for coercion.",
+          "en": "Rava reads the command to live by the commandments as establishing a duress exception in the argument.",
           "end": "g109",
           "start": "g90"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Cites Leviticus 22:32 that the name of God is not to be profaned, even under duress",
+          "en": "A second verse is cited to limit that exception.",
           "end": "g118",
           "start": "g110"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Asks how these verses can be reconciled",
+          "en": "How are the two verses reconciled?",
           "end": "g122",
           "start": "g119"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "In this argument, the two verses distinguish coerced worship in private from coerced worship in public; the latter can still give the object the status of something worshipped.",
+          "en": "The proposed textual distinction is between private and public conduct under coercion.",
           "end": "g125",
           "start": "g123"
         },
@@ -117,18 +124,21 @@
           "start": "g214"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Naḥman says that Rav Huna already taught a comparable case in Babylonia: a physical act of sacrificial slaughter on another’s animal can prohibit it before the slaughter is complete.",
           "end": "g263",
           "start": "g234"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks from where the prohibition is derived",
           "end": "g266",
           "start": "g264"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The priest analogy may fail because priests are responsible agents; the altar-stones analogy may fail under Rav Pappa’s account of desacralization. The proposed alternative appears on 54b.",
           "end": "g279",
@@ -138,197 +148,230 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "7d48310c",
-      "version": 2
+      "version": 4
     },
     "54b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Cites II Chronicles 29:19 on Ahaz's vessels, read as buried and replaced with sanctified ones",
           "end": "g26",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Objects that a person cannot forbid what is not his, so how could Ahaz forbid Temple vessels",
           "end": "g33",
           "start": "g27"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The inference is that Ahaz’s physical act upon the sacred vessels made them forbidden despite lack of ownership. So too, an act upon another’s animal can prohibit it.",
           "end": "g47",
           "start": "g34"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Dimi transmits R. Yoḥanan’s distinction: bowing to natural ground does not prohibit it, but physically altering it by digging as an act of worship can.",
           "end": "g66",
           "start": "g48"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Shmuel bar Yehuda reports Rabbi Yohanan: exchanging an animal for idolatry renders it prohibited",
           "end": "g86",
           "start": "g67"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Ravin reports a dispute on whether the exchange of an exchange for idolatry is also prohibited",
           "end": "g111",
           "start": "g87"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks the reason of the one who says the exchange of an exchange is prohibited",
           "end": "g113",
           "start": "g112"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Cites Deuteronomy 7:26: whatever one takes in exchange for the idol is accursed like it",
           "end": "g131",
           "start": "g114"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The other tanna reads the word it in the verse as excluding the exchange of an exchange",
           "end": "g139",
           "start": "g132"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The other reading reserves ‘it’ to exclude the proceeds of orlah and vineyard mixtures, not those products themselves: the text says betrothal with the money from selling them takes effect.",
           "end": "g152",
           "start": "g140"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Explains why the other tanna needs no exclusion: idolatry and Sabbatical Year verses teach together",
           "end": "g175",
           "start": "g153"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Leviticus 25:12 treats Jubilee produce as sacred. In the Gemara’s parallel, proceeds of Sabbatical produce acquire its restrictions, just as redemption money acquires the status of consecrated property.",
           "end": "g202",
           "start": "g176"
         },
         {
-          "cat": "question",
-          "en": "Would the original produce then lose its status, as redeemed consecrated property does? ‘It shall be’ teaches that the produce retains its original status.",
+          "arg": "a3",
+          "cat": "attack",
+          "en": "Could the original produce lose its status when an exchanged item acquires it, as consecrated property does? The verse is read to retain the original status.",
           "end": "g221",
           "start": "g203"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Asks how the transfer of sanctity works in practice",
+          "en": "How is the continuing status expressed in the example?",
           "end": "g223",
           "start": "g222"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Meat bought with Sabbatical produce also acquires Sabbatical status. Subsequent swaps pass that acquired status to the newest substitute, while the original produce retains its own status.",
           "end": "g259",
           "start": "g224"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Explains the other tanna's view: the verses teach jointly, so the word it excludes orla and diverse kinds",
           "end": "g269",
           "start": "g260"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Gentiles in Rome ask why God does not eliminate idolatry if He does not want it",
           "end": "g282",
           "start": "g270"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The elders say that dispensable objects could be removed, but people also worship the needed sun, moon, stars and constellations. Why destroy the world because of the worshippers?",
           "end": "g305",
           "start": "g283"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Gentiles counter that God should eliminate useless idols and leave those the world needs",
           "end": "g319",
           "start": "g306"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Sages reply that doing so would support idolaters, who would claim the surviving objects are gods",
           "end": "g336",
           "start": "g320"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Baraita: philosophers asked the Sages in Rome, and the Sages answered that the world follows its course",
           "end": "g386",
           "start": "g337"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Baraita example: a thief who plants a stolen se'ah of wheat, where by right it should not grow",
           "end": "g411",
           "start": "g387"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Baraita example: a man who has intercourse with another's wife, where by right she should not conceive",
           "end": "g433",
           "start": "g412"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Reish Lakish uses the image of God’s coin die made public and God compelled to seal the result: wrongdoing does not prevent the natural process from running its course.",
           "end": "g453",
           "start": "g434"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "A philosopher asks Rabban Gamliel why God is jealous of worshippers but not of the idols themselves",
           "end": "g478",
           "start": "g454"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rabban Gamliel's parable of a son who names his dog after his father: anger falls on the son, not the dog",
           "end": "g531",
           "start": "g479"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "The philosopher objects that calling the idol a dog ignores that it has real power",
           "end": "g541",
           "start": "g532"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Rabban Gamliel asks what the philosopher saw that made him think the idols have power",
           "end": "g546",
           "start": "g542"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "The philosopher cites a city fire that burned everything except the idol temple",
           "end": "g562",
           "start": "g547"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rabban Gamliel's parable of a king at war against the living rather than the dead, so God punishes worshippers",
           "end": "g591",
           "start": "g563"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "The philosopher argues that if the idol is a dog or dead, God should remove it from the world",
           "end": "g604",
           "start": "g592"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rabban Gamliel again argues that the world needs various things people worship, now including streams and valleys. The verse introduced here is quoted on 55a.",
           "end": "g633",
@@ -338,95 +381,111 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "da0ad4da",
-      "version": 2
+      "version": 4
     },
     "55a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Zephaniah 1:2–3 supplies Rabban Gamliel’s promised proof-text: the list moves from people and beasts to birds, fish and the obstacles associated with the wicked.",
           "end": "g22",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "The dialogue asks whether objects should disappear because wrongdoers stumble through them. People are also objects of worship, so the same demand would extend to humanity itself.",
           "end": "g34",
           "start": "g23"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Cites the continuation of Zephaniah 1:3 about cutting off man from the face of the earth",
           "end": "g44",
           "start": "g35"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Agrippas asks Rabban Gamliel to explain the jealousy of God for idols that are not gods",
           "end": "g52",
           "start": "g45"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Cites Deuteronomy 4:24 that the Lord your God is a devouring fire and a jealous God",
           "end": "g63",
           "start": "g53"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks whether jealousy arises only between equals, such as wise with wise and rich with rich",
           "end": "g72",
           "start": "g64"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rabban Gamliel's parable of a second wife: the first wife is jealous only if the second is less distinguished",
           "end": "g92",
           "start": "g73"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Zunin asks Rabbi Akiva why people with broken limbs are healed when they worship idols",
           "end": "g113",
           "start": "g93"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "R. Akiva tells of a trusted custodian. One customer normally used witnesses but forgot on one visit; the custodian rebuffs his wife’s suggestion that they deny the deposit, rather than abandon their own trustworthiness.",
           "end": "g162",
           "start": "g114"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "R. Akiva applies the parable to suffering personified as bound by an oath to depart at an appointed time. Though the sufferer goes to an idol shrine, the afflictions abandon their objection and keep their oath.",
           "end": "g218",
           "start": "g163"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Cites Rabbi Yohanan on Deuteronomy 28:59: the sicknesses are faithful to their oath and times",
           "end": "g233",
           "start": "g219"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Rava bar Rav Yitzḥak challenges Rav Yehuda with a report of an apparent link between a shrine’s violent dream-oracle and ensuing rain. The point is whether the apparent success establishes the idol’s power.",
+          "en": "Rava bar Rav Yitzḥak raises an apparent correlation in a disturbing shrine story as a challenge to the explanation of idolatry.",
           "end": "g264",
           "start": "g234"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rav Yehuda replies that he could not have explained it if he were dead, and now gives the explanation",
+          "en": "Rav Yehuda welcomes the opportunity to transmit the explanation he remembers.",
           "end": "g272",
           "start": "g265"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Rav Yehuda recalls Rav’s wordplay on חלק in Deuteronomy 4:19: people can be allowed to follow misleading appearances, without those appearances validating their worship.",
+          "en": "Rav’s wordplay treats misleading outcomes as part of the freedom to pursue a wrong course, not proof of divine power.",
           "end": "g295",
           "start": "g273"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Cites Proverbs 3:34 as Reish Lakish: one who comes to sin is given an opening, one who purifies is helped",
           "end": "g319",
@@ -442,71 +501,83 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "3314494b",
-      "version": 2
+      "version": 4
     },
     "55b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The Mishnah completes the non-Jewish case: one may tread together but not harvest together. With a Jew producing in ritual impurity, neither harvesting nor treading together is allowed, but one may carry barrels to and from the press together.",
           "end": "g21",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "For a baker working in ritual impurity, the Mishnah prohibits helping knead or shape the dough but permits carrying the finished bread to the dealer.",
           "end": "g35",
           "start": "g22"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Huna says that once wine begins to flow from the mass in the press, contact can give it the prohibited status discussed here. The Mishnah is now raised against him.",
           "end": "g46",
           "start": "g36"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Challenges Rav Huna with a mishnah that permits buying a winepress trodden by a gentile whose hands touched the wine",
           "end": "g57",
           "start": "g47"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Huna answers that the mishnah refers to a stoppered and full winepress, where the wine does not flow",
           "end": "g62",
           "start": "g58"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "The next challenge cites another clause of the same Mishnah: it sets the threshold at descent into the collecting vat.",
+          "en": "Another clause of the same Mishnah specifies the threshold as entry into the collecting vat.",
           "end": "g70",
           "start": "g63"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Answers the same way: the second mishnah also refers to a stoppered and full winepress",
+          "en": "Rav Huna again proposes the full, stoppered press case.",
           "end": "g74",
           "start": "g71"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The final challenge cites the same Mishnah’s ruling that only what is already in the vat is prohibited; the remainder may already have begun to flow.",
           "end": "g82",
           "start": "g75"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Huna resolves it: the mishnah follows its earlier version, while his ruling follows the final version",
           "end": "g93",
           "start": "g83"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "In the earlier scheme, the baraita prohibits harvesting with a non-Jew for the press because it causes impurity to ordinary produce of Eretz Yisrael; it prohibits treading with a Jew who processes produce in impurity because that assists a transgressor, and permits treading with a non-Jew.",
           "end": "g131",
           "start": "g94"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The revised scheme begins by prohibiting treading with a non-Jew on Rav Huna’s reasoning about flowing wine; its remaining clauses continue on the next side.",
           "end": "g143",
@@ -516,65 +587,76 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "e7a67fa7",
-      "version": 2
+      "version": 4
     },
     "56a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The later rule prohibits harvesting with a Jew working in impurity, and all the more treading with him, but permits harvesting with a non-Jew for the press because the later authorities permit causing impurity to ordinary produce in Eretz Yisrael.",
           "end": "g20",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Repeats the mishnah: a gentile's touch makes juice libation wine only once it descends into the vat",
           "end": "g27",
           "start": "g21"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "A tithing source gives a different marker for wine: משיקפה, when residue rises.",
           "end": "g31",
           "start": "g28"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rava initially assigns the residue criterion in Ma’asrot to R. Akiva, and the Mishnah’s descent criterion to the Rabbis.",
           "end": "g45",
           "start": "g32"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Raises a dilemma: does Rabbi Akiva mean seeds floating in the vat or yeast floating in the barrel",
           "end": "g52",
           "start": "g46"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The tithing source still permits casual drinking from the upper press or connecting pipe after the residue has risen. That locates this rising in the lower vat, not the barrel.",
           "end": "g70",
           "start": "g53"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Rav Zevid’s school-of-R. Oshaya version assigns descent and rising residue to the first tanna, and transfer into barrels to R. Akiva.",
+          "en": "The school of Rabbi Oshaya transmits a different allocation of the tithing milestones.",
           "end": "g89",
           "start": "g71"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Resolves the baraita contradiction by reading the first baraita in the same way",
+          "en": "The earlier version is reinterpreted to match the distinction between vat residue and later barrel transfer.",
           "end": "g98",
           "start": "g90"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks whose view the mishnah on libation wine follows, and whether it is a three-way dispute",
           "end": "g112",
           "start": "g99"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The alternative to positing a third tanna is that the Sages were stricter for wine liable to prohibition through contact than for the tithing milestone: descent can suffice here, before any residue rises.",
           "end": "g118",
@@ -584,9 +666,10 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "74e8a094",
-      "version": 2
+      "version": 4
     },
     "56b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
@@ -595,78 +678,91 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Mishnah: what is in the vat is forbidden, and the rest that has not descended is permitted",
           "end": "g12",
           "start": "g8"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Huna explains the rest is permitted only if the wicker strainer was not returned to the winepress",
           "end": "g27",
           "start": "g13"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Asks how the wine in the wicker strainer itself becomes forbidden",
+          "en": "How did the wine in the strainer acquire the prohibition?",
           "end": "g32",
           "start": "g28"
         },
         {
-          "cat": "attack",
-          "en": "A continuous stream looks like the explanation, but the inference is rejected. As in R. Ḥiyya’s flask-and-funnel case, the lower wine may have risen into direct contact with the strainer.",
+          "arg": "a2",
+          "cat": "defense",
+          "en": "A continuous stream is suggested, but direct contact from the rising liquid could instead explain it, so the inference is not conclusive.",
           "end": "g44",
           "start": "g33"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Narrates that a gifted child who learned Avodah Zarah at six was asked a question",
           "end": "g51",
           "start": "g45"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "The people ask whether one may tread grapes in the winepress together with a gentile",
           "end": "g59",
           "start": "g52"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The child answers that treading with a gentile is permitted, per the mishnah",
           "end": "g66",
           "start": "g60"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Objects that the gentile pours libation wine by touching it with his hand",
           "end": "g70",
           "start": "g67"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The child limits the ruling to circumstances that prevent contact by hand.",
           "end": "g73",
           "start": "g71"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Objects that the gentile can still pour by touching the wine with his foot",
           "end": "g76",
           "start": "g74"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The child answers that contact by foot is not treated as libation.",
           "end": "g82",
           "start": "g77"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "In an incident in Neharde’a, a Jew and a non-Jew trod wine together; Shmuel held the matter for three festivals.",
           "end": "g96",
           "start": "g83"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "The Gemara asks why Shmuel waited; the first suggested explanation opens here and continues on 57a.",
           "end": "g100",
@@ -676,107 +772,125 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "c18fc7cd",
-      "version": 2
+      "version": 4
     },
     "57a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Suggests Shmuel delayed because he hoped to find a tanna who prohibits deriving benefit, like Rabbi Natan",
           "end": "g8",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The first tanna permits sale after measurement with either hand or foot. R. Natan distinguishes hand, which prohibits it, from foot, which permits it on the point at issue.",
           "end": "g22",
           "start": "g9"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Objects that Rabbi Natan's view cannot be what Shmuel awaited, since he would have said foot-measured wine is forbidden",
           "end": "g31",
           "start": "g23"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The Gemara instead explains the delay as a search for supporting tannaitic authority for R. Shimon’s leniency even for drinking.",
           "end": "g39",
           "start": "g32"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "In Biram a non-Jew descended a palm tree and the tip of the branch inadvertently touched wine. Rav permitted selling the wine to non-Jews.",
           "end": "g66",
           "start": "g40"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rav Kahana and Rav Asi object that Rav himself said a one-day-old gentile baby renders wine libation wine",
           "end": "g84",
           "start": "g67"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav replies that he meant the wine is forbidden for drinking, not that deriving benefit from it is prohibited",
           "end": "g93",
           "start": "g85"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Restates Rav's ruling that a one-day-old gentile baby renders wine libation wine, even without intent",
           "end": "g102",
           "start": "g94"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Rav Shimi bar Hiyya objects with a baraita on slaves and gentile maidservants' sons who lack immersion",
           "end": "g129",
           "start": "g103"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "In the wine clause, the baraita defines ‘adults’ by familiarity with idolatry and its implements and ‘minors’ by lack of such familiarity. Only the former prohibit wine by contact under this clause; which group the distinction describes is disputed below.",
           "end": "g158",
           "start": "g130"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "This appears to contradict Rav’s rule about the infant. The reply begins by confining the adult/minor distinction to sons of maidservants.",
+          "en": "The baraita’s treatment of those unfamiliar with the rites appears to contradict Rav’s infant rule.",
           "end": "g165",
           "start": "g159"
         },
         {
-          "cat": "question",
-          "en": "Does ‘and likewise’ not equate the purchased people and the sons of maidservants? The first answer limits the equation to spittle and objects subjected to their tread.",
+          "arg": "a4",
+          "cat": "defense",
+          "en": "The answer limits that distinction to the household-born group and the comparison to spittle and tread impurity.",
           "end": "g172",
           "start": "g166"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks what the baraita teaches if spittle is pure, since then the equation would be unnecessary",
           "end": "g182",
           "start": "g173"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The defense of Rav equates the two groups on immersion, not age: contact after circumcision without immersion can prohibit wine, but after both it does not under this reading.",
           "end": "g204",
           "start": "g183"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Says this excludes Rav Nachman's report of Shmuel, that slaves still render wine prohibited after immersion",
           "end": "g232",
           "start": "g205"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rav Nachman reports Shmuel: such slaves render wine prohibited until idolatry leaves their mouths, and Rabbi Yehoshua ben Levi sets twelve months",
           "end": "g261",
           "start": "g233"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Rabba now uses the same baraita against Rav Naḥman’s report of Shmuel. Its comparison of purchased slaves and sons of maidservants opens here and runs onto 57b.",
           "end": "g280",
@@ -786,65 +900,76 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "112ebf64",
-      "version": 2
+      "version": 4
     },
     "57b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabba’s cited baraita continues: their spittle and the objects they tread on in the marketplace are impure under one report and pure under another.",
           "end": "g4",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Regarding wine contact, the baraita distinguishes people familiar with idolatry and its accessories (‘adults’) from those who are not (‘minors’). How broadly that distinction applies is the point of the discussion.",
           "end": "g33",
           "start": "g5"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rabba infers that after both circumcision and immersion contact no longer prohibits wine, which would contradict Rav Naḥman’s report of Shmuel.",
           "end": "g42",
           "start": "g34"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Explains that the baraita is about the sons of maidservants raised in a Jewish home, not purchased slaves",
           "end": "g45",
           "start": "g43"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "The challenge presses the baraita’s ‘and likewise’; the initial answer limits the comparison to spittle and objects subjected to their tread.",
           "end": "g50",
           "start": "g46"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks what the baraita adds if spittle and treading are pure, since then the comparison would be unnecessary",
           "end": "g60",
           "start": "g51"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "In this defense of Shmuel, the wine comparison equates both groups on the adult/minor distinction, not on whether contact after immersion prohibits wine.",
+          "en": "The reply here equates the groups only for the distinction based on familiarity with worship; this differs from the prior defense of Rav.",
           "end": "g91",
           "start": "g61"
         },
         {
-          "cat": "answer",
-          "en": "Says the baraita excludes Rav's ruling that a one-day-old gentile baby renders wine libation wine",
+          "arg": "a2",
+          "cat": "proof",
+          "en": "Accordingly this reading contradicts the infant-contact rule attributed to Rav.",
           "end": "g103",
           "start": "g92"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Narrates the Mehoza incident: a gentile stirred the wine in a bucket, which the storekeeper emptied into a barrel",
           "end": "g142",
           "start": "g104"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rava permits the sale to non-Jews. Rav Huna bar Ḥinnana and Rav Huna son of Rav Naḥman oppose it, and the competing courts publicly announce opposite rulings.",
           "end": "g172",
@@ -854,7 +979,7 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "1d75ae9c",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
