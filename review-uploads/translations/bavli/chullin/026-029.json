@@ -1,0 +1,387 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "26a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1f1e387326926d931b83e89db266e117e4dd0fc29d7e7d43bccb0a7ab25dc8ea",
+      "proposedDraftSha256": "6774dcd8c2d29348220cf56b112b1e1cbffcc8514fc5a3d453c73d52035cab1c",
+      "textHash": "165310e5",
+      "reconstructedSourceSha256": "aba09aca5d19c8ef7c6166e6422dba323313b710f7eba166daa99b2cc96b3aa5",
+      "words": 165,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All ten pairs and 15 ranges; retrospective purchase, monitored sample, ben Nuri appearance principle, contrary Elazar tithing report.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "scope",
+          "status": "draft-correction",
+          "proposedNote": "The source expressly invokes both taste and appearance of the unfermented liquid. Its treatment differs from the retrospective-fermentation position.",
+          "heSha256": "a968563dd0d984bc71b76fb31e816a93977426060c29ee1bdcba84b52946c2ca",
+          "enSha256": "0a6d383f71754d248420493f296939f0e8ed372914ecee8dd051d33831b67dee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "Rabbi Elazar's dispute concerns unfermented temed, and the Rabbi Yehuda obligation in that account is limited to separation within the batch.",
+          "heSha256": "aceb6e14dac9126f48b1357218592888b0f033fd698b4fc36a8c3d2fbddc5ba5",
+          "enSha256": "4850348c2cfb31ff556bb3d2416b64a232f87f96abeb01468a47fa794083753b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "26b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "549df97826a715a1d432d75d4a609c5fbe7c50ea79d070cb516359d0428250fc",
+      "proposedDraftSha256": "e87a3dcfe5dbcd4f8201e571635b96fd3fc7e0d303f84f1eabe05df35e675971",
+      "textHash": "c012344f",
+      "reconstructedSourceSha256": "327b50321a9601a758eb7c122d5acb036ba6d2db7558e4878da80826add7b13a",
+      "words": 369,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 aligned pairs and 28 ranges checked; raw 19H/18E exactly verified, missing 18 terminal closer. Water-contact dispute, two historical legal comparisons, two tekia readings and explicit havdala decisions.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "This is an ancient legal comparison concerning servitude and compensation for sexual wrongdoing, not approval or guidance concerning exploitation of children.",
+          "heSha256": "ee773fd1acd1208a00c0b567715bedf450ac05f40c9255f9b6867641419ebf94",
+          "enSha256": "f455a29005c7846e9718ec540bc5b6ab28af38ee3bcfdf98d612dccf2484a685",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "The disputed criteria concern historical legal eligibility, not modern marriage or adolescent-development recommendations.",
+          "heSha256": "0e111a7aade19a7a41f859d69139b9e9f0b506191cd80b4f66386d75ec101a6d",
+          "enSha256": "26b0c54775a4ee63d03ec90bea827b374bc5350f07880cc67796a43a1b9bcc88",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "Rav Sheshet's ruling is explicitly rejected; Rabbi Dosa's alternate formula is separately rejected in the next paired unit.",
+          "heSha256": "bbed45c05c3bcddf03f305a7aa8d9a2483bfc98520b1d36eea2163f76fb4b29b",
+          "enSha256": "d6ebcffb9449b976d7a4414ec5373a254f579fcebc4cb47354cfd59e36185e8c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": [
+        {
+          "rawIndex": 18,
+          "category": "missing-comparative-English-chapter-closer",
+          "status": "separate-unpaired-source-note",
+          "proposedIndependentCorrection": "We shall return to you, Hakol Shohatin (the completed chapter).",
+          "evidence": "Raw merged Hebrew index 51 has 19 segments; raw English index 51 has 18. All raw indices 0–17 match their respective topics in order, and raw Hebrew 18 contains the chapter-closing formula הדרן עלך הכל שוחטין, with English undefined. Preserve as separate unpaired source note, no invented aligned index.",
+          "hebrewRawSha256": "ff7193a06177d88a805ceeaf6704f733b879715632e93ac02d135b475e829550",
+          "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "pairStatus": "unpaired"
+        }
+      ]
+    },
+    "27a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9ddd00efc40cf99f0cf29bfb06256199e2129587acab59d99fe36692a1ed4c08",
+      "proposedDraftSha256": "80cecb8df988b9f41ed1b4356bd5c8e42b4fa0228f5b9dcc99ead9c3099783a5",
+      "textHash": "680573d2",
+      "reconstructedSourceSha256": "62b522c16a2d976b67b2da454875c23bb8ece4c3b104ffe73b9ccc6a9d310d3f",
+      "words": 372,
+      "rangeCount": 49,
+      "oldRangeCount": 49,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs and 49 ranges; three failed wordplay derivations, mnemonic, received tradition, alternate Rabbi Hiyya derivation and two different head/fat verses.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "citation",
+          "status": "note-not-correction",
+          "proposedNote": "The pinned marker references Leviticus 14:49, while the quoted completion of the purification phrase is in 14:52 according to the comparator. Preserve and flag the reference distinction.",
+          "heSha256": "11a4a85b99cd4073a06f1ff8570e45dc1d839f18c13d98be9a1de754579ca765",
+          "enSha256": "50ecd46c876c2ad846a8b47c1c0a70a7a4e40a1e8277677d5b87865a39a8ada2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "The first proposed biblical wordplay fails; the received rule, not that homily, supplies the location in this exchange.",
+          "heSha256": "b3a228775a5cac6a47d1379f5d4ddaefc7d50f923ae68fa04132d9af86b10f0c",
+          "enSha256": "7f61d14299599ff92482814f87aaebf7d14193b7f0f48f68b79d2a2bbd0c6b0c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "citation",
+          "status": "draft-correction",
+          "proposedNote": "The resolved reading assigns inclusion to Leviticus 1:8, while 1:12 is retained for priority. Do not confuse the two possessive formulations.",
+          "heSha256": "cbd57c37e83d496ce33b7beedb27f4229a337fd72308891d04bb7a529a992f82",
+          "enSha256": "22403b6cdf77313fcf384eb008fc334099a4b10b4ca4de1535bf6b76e9d9c7b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "27b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6213e3d8d759b136c5b773261d47926592c3c9f5e083d0b7dc2f3e082655dbae",
+      "proposedDraftSha256": "119e985aba01b84f29c58963720c7cc4525e2cb17095f66863c3798f411baf9b",
+      "textHash": "9391c2cd",
+      "reconstructedSourceSha256": "e3e363ee576ca682a4cc3eeb13ac4802db08481a26c488d90fb4e3ba8fa2c86f",
+      "words": 481,
+      "rangeCount": 42,
+      "oldRangeCount": 42,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 pairs and 42 ranges; distinct tanna analogies, fish-gathering context, two aggadic reports, alternative Torah/rabbinic bird requirement and pending blood-covering objection.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The three creation-origin descriptions are biblical homiletic interpretation, not a scientific taxonomy or account of biological evolution.",
+          "heSha256": "28093dcea8306e20704d0203daa2e700cde40fe89ecc252afac71d6d48eea349",
+          "enSha256": "b9d5988c0b3affa267b5f76120d819c1e4d523bfb59fd4448065438341f77bae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "version-distinction",
+          "status": "note-not-correction",
+          "proposedNote": "The second report reverses the two audiences' answers; it must remain distinct from the first report.",
+          "heSha256": "0ba09c53afadb949cbb7f4993fde9887d136e8ba3dc6b7b672ae157bbb9c702b",
+          "enSha256": "645785687b7f885b6c248b9c91fc81b9e5bbd39f5e85455241fcab7d9439785d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "28a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "701e6f90ceb9313999282f9adcd9b96ffedcd2dfaec6ac1c9212cc1f6b343f43",
+      "proposedDraftSha256": "3daeb93abb4d35bb49b904b068d7c4bfc2f69ee6063e3b5c1694d831d3c17cdd",
+      "textHash": "d6f3aa33",
+      "reconstructedSourceSha256": "4887e17acb6d09b86565beafdd4e76dea5387d3bdbccee84fb155eb1792bcb10",
+      "words": 371,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs and 26 ranges; rejected blood proofs, actual tanna disagreement, five proof sequence, provisional refutation reversed, pending duck case.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The historical remedy and dye examples distinguish hypothetical species; they are not practical household or medical advice.",
+          "heSha256": "874569f9ac97c6edc26da753ef531be42ca4b6ea30307aae2475b5fefe9f48f8",
+          "enSha256": "c01a51411139e951ceedd9bd0533211b199cd87bc59ea1dd09cfc15ffe7cbc45",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "argument",
+          "status": "draft-correction",
+          "proposedNote": "The stated refutation is provisional in context because the following unit reopens the possibility that melika has a different legal criterion.",
+          "heSha256": "57c64323dcb6fd2b4b80f028fea3236058d58d9691d9a05924e66c200766a0ac",
+          "enSha256": "5e0e8e05d0ed59a05c7bcf795b13f5ccb50bf746963bcf76528eb8c21b85b37a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "terminology",
+          "status": "draft-correction",
+          "proposedNote": "The bird is a bar avaza, a duck/goose-type bird, with a blood-soiled neck. The text does not say that its blood was crushed.",
+          "heSha256": "006913f93296d2e85971ff5a14ef847d4ba58ff6a627325f0cbb7e69052aab9c",
+          "enSha256": "d6792faddc0ea6d6781554f1c72a9e34de337a06ba287b2afb099cdc4a7162b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "28b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "efcbaa703453ee9d23d81d63c73890086d8a8377ebd3d21f884ead758f1b385e",
+      "proposedDraftSha256": "e00fbd6957cc707448363c199d7cdace011b92809933d1d9e47b6708e380316a",
+      "textHash": "746944c2",
+      "reconstructedSourceSha256": "e33bd9d4b9d19d578ddcff013e75dd4708fb8360c9434175d062d1943d448876",
+      "words": 349,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 pairs and 32 ranges; duck proof accepted, three vein-component proofs rejected, alternate reports, exact-half dispute and vessel-majority challenge.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "attribution",
+          "status": "draft-correction",
+          "proposedNote": "The requirement is Rabbi Yehuda's in the Mishnah, interpreted by Rav Hisda; the comparator slips to Rav Yehuda.",
+          "heSha256": "ced680969d0f8c1d93107854cae4fedc25d712f996f133979aba2bbbf73558ae",
+          "enSha256": "756177417756440f6284d84a0b5e5184b1a06fa13e7ed0bd217025c9cdcf4eee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "The two halves do not constitute a majority of a single siman; the passage does not state that one half otherwise suffices.",
+          "heSha256": "d759208ef9e80c27f41d9e09f0fe6c9e588223e81685d6fd5e46487ceb38b2a7",
+          "enSha256": "2d7e0f993e1d5186217c27c8f829f613f188dbbc2808f19281313964f843bee8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "reversal",
+          "status": "draft-correction",
+          "proposedNote": "The objection assumes exact equality and treats each as a putative majority, rather than asserting the halves are unequal. Rav Pappa rejects simultaneous majorities in one vessel.",
+          "heSha256": "a9bed76869f3afe20c02abb4a7666cc8f374bb8022edfddd8f82dc802e76e771",
+          "enSha256": "2cc03ef2e54cad1075fb35f67b2780feeda426ecbb5fd048260890a003d7a208",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "29a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "084f54eab17fbe6182c84fcfd88d8454368ddb9fc4ead24286885030df26c518",
+      "proposedDraftSha256": "7e8c91f953e7e42a636dc79eb753ef53df0ffa8e92c67f757c0172253213741f",
+      "textHash": "43555759",
+      "reconstructedSourceSha256": "1722106a6c300d43ca9a73f312c19ab3d8232b5ab502cd57d6a8a2ad96ed5faf",
+      "words": 478,
+      "rangeCount": 38,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 24 pairs and 38 ranges; explicit reinterpretation, Paschal majority, four supporting rationales for sacred clause, Reish Lakish's completion question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "scope",
+          "status": "draft-correction",
+          "proposedNote": "The response uses the single-siman requirement of birds and a whichever-way argument; the text does not specifically establish completion through the other siman.",
+          "heSha256": "8cd215a4d5a83b9d54135af72d0478ed3c954535e3aa5467076378ec26dd9170",
+          "enSha256": "d39312af3681f8df19514979dea14e60e2800f18e20cb7109c7f0703cd2a5772",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "argument",
+          "status": "draft-correction",
+          "proposedNote": "The final revision withdraws the exact-half dispute from ordinary slaughter entirely; both authorities require more than half there. The actual dispute is Paschal congregation equality.",
+          "heSha256": "aa46641b2d9a03539578c18a633b692ddcfbf1da4692ee179b1ce18edb4804eb",
+          "enSha256": "ac4757cd278309aba9449ed191160378e9821a66d22975e4a08594cce57927e5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "Majority of each required siman has different counts for the bird sin and burnt offerings; the phrase cannot specify one universal count.",
+          "heSha256": "03d8a832f035c51597698863c4ef58dede1dc150040028d360850e85a415a234",
+          "enSha256": "aeee5600c9a771d550ee229f63e5ea52844906e39e98a39d9230290687e420d2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "29b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "90106ed0b69e517d65969d6e1f6b20881be2137938e93f33eb31ae0f65224faf",
+      "proposedDraftSha256": "c67fd6e21b85c0e15d6ef4d287a5bf2fbc970fe8d31434cfb1a22657e8d00f0a",
+      "textHash": "503d9806",
+      "reconstructedSourceSha256": "ae9c1578c6c5c6d4101f2ac244afd5006d9549e2c031ffa0f88228162a95b61b",
+      "words": 339,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs and 24 ranges; completion not indispensable, timing of legal effect, alternate case definitions, retroactive invalidity, disputed applicability of two-actor baraita.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "version-distinction",
+          "status": "draft-correction",
+          "proposedNote": "The alternate Rav Yosef version moves the disputed case from a complete first-stage event to a minority-stage event; distinguish invalidity from the liability question in the surrounding argument.",
+          "heSha256": "939f25e3edbf50094d30568bc4f89658edae505cd429da3d24a30270717041a0",
+          "enSha256": "cc615e12117058744fdabb95868f40c687910ea49cd3a3dd011ee82d7d5c4938",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "wording",
+          "status": "draft-correction",
+          "proposedNote": "The first participant's legal act would not yet take effect on the completion-only position, not that he had literally not begun.",
+          "heSha256": "166ed7279cbdea6258f89daabe33717ceb55936cc8dcdcb6341c8c5a91428718",
+          "enSha256": "be0936688f4ec93d11d6a80cf89ac7f585f70a76fe701571e7eba768ac7115b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "citation",
+          "status": "note-not-correction",
+          "proposedNote": "The pinned source marks Deuteronomy 12:15 for tizbah and Leviticus 19:5 for tizbahehu; the comparator quotes the latter verse to explain both. Track citation distinction.",
+          "heSha256": "1e633a384be2a25fe254020b4ba7c09d3549295a2edb31651bad327340fb2b94",
+          "enSha256": "b52b322c5a94bd977f0b18fd84bcd2e256ab402dd185b29b9b3124af582deeff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
