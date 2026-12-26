@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "6a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c24853941a97814330ccecd91e3154291729084c348121e99a973776a8241d11",
+      "proposedDraftSha256": "6ad4ce59f0c9339fe76ec9ca3906556a74676ab5bfa461e737c336de2a1d27e8",
+      "textHash": "baaf938c",
+      "reconstructedSourceSha256": "9ff3f01df173cd976bf44de1e1d2a5dd0d913f5c7a18e1627e57b8cbd206f4af",
+      "words": 435,
+      "rangeCount": 27,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: competing common-feature derivations, rejected counterexamples, three verses, Mishnah disqualifications and Rabbi Shimon explanation.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "אף על פי שאסורה",
+          "before": "Even though is it prohibited",
+          "after": "Even though it is prohibited",
+          "heSha256": "37530d1f05a5dead52caf6981e07c4f1f4bf5c7a5ef44135adbffe9ce0c42629",
+          "enSha256": "8aaf0ef9db5c4e0ac821559600f2b2cccf9272d400cf83e7ceddfb33a13e2e3d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אינו קדוש בבכורה",
+          "proposedNote": "The distinction concerns a caesarean-born animal and a tereifa firstborn, rather than a generic blemish.",
+          "heSha256": "c7dcf47b4147ef56e2682aea7cc7e878eeca0c59629e30d87268868580f470be",
+          "enSha256": "06c2ef15831647bd8352cbaa31127f3237fe17499f615d0c27f502d75b6ad400",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "sequence",
+          "heEvidence": "הקדישה ולבסוף נטרפה",
+          "proposedNote": "All three verses are needed to distinguish initial ineligibility, ineligibility before consecration, and ineligibility after consecration.",
+          "heSha256": "aaa89994240ce38e03b406c3b1d793baf189b094272bd545fbd55657655973cb",
+          "enSha256": "2b302934552f4ca5a27fd909f1ada7e3d47ee4be1733f59f081c1156b3b49bee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "6b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0870c79832bc755c4d63cf45b338185a1b87d72ee6d07d5ded6f8a5dda794d0b",
+      "proposedDraftSha256": "a7fd0f2a254bb7e2ff09f7e1040bdac175426c22cf46016361f2c50ea13e72fe",
+      "textHash": "a2bb7194",
+      "reconstructedSourceSha256": "b260cf8a67edbc211be23db302b40e9b3ae70219e01c4c7cb26b2d69d43d385f",
+      "words": 422,
+      "rangeCount": 26,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: special wording, return of handful, alternate explanations and contradictory versions of Rav, vessel completion.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כי פליגי דחסר קומץ",
+          "proposedNote": "This explanation is tested and abandoned in favor of another reading of Rav.",
+          "heSha256": "433d15e5bce826a9e3eb5d8085d0397ad45e0afd8bd1a7d7f713f043e2e0a170",
+          "enSha256": "e103e2f9fa550cc45c06ad5027d29b1d68509d423378ef32694ab98a4b3e513d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "כי קא אמר רב לבן בתירא",
+          "proposedNote": "Rav’s ruling is assigned to Ben Beteira specifically in this reply.",
+          "heSha256": "340ca29b015660e904c3a43641da68e65f450437a61cb133c365f7463337abc9",
+          "enSha256": "732ca49f6c34bee3311e858f622f74fe25f52ade44cecc9a00eb648d5ae68bc5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "version",
+          "heEvidence": "ואיכא דאמרי",
+          "proposedNote": "The second report reverses Rav’s ruling concerning placement in a consecrating vessel.",
+          "heSha256": "bea72d09641cdc06e34e244393fe488462d05e6d020adc581db93a4cf85e0560",
+          "enSha256": "c00f9f2594126df6e8a9e93c1a08c7f8ea46c52b75766cf69b3b80d4b8ba174a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4b75604658eb68b6b763cbaa1a1fa798e2b29231f42df1890ead0ed7e21912db",
+      "proposedDraftSha256": "ffa5c749ddf0be5235228a38e17c5424405fe98d7f983710d7ac72540351ded8",
+      "textHash": "5d8658bb",
+      "reconstructedSourceSha256": "3cfc52d66a654b1c13cb7c70c9ee5c1f9c60b6138a1fb0f64f516ca702ffb404",
+      "words": 286,
+      "rangeCount": 25,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: vessel intent, indirect return, ground vessel dilemma, Avimi narrative and analogy.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מקדשין ליפסל",
+          "proposedNote": "Consecration sufficient for disqualification is distinct from suitability for altar service.",
+          "heSha256": "7e8fa81cd45ba0d657fac6532acbac90740164211a0c331172c8012b820cb587",
+          "enSha256": "5caf0aec77bce008d474b8441a6d7d0a7a336857030da2f5d860b90e7fab4900",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "לאדכורי גמריה",
+          "proposedNote": "Avimi is the teacher who travels to his student to recover forgotten learning.",
+          "heSha256": "e53ef930a6dc841f8a0d2c2e7b08e9180b66a703e20b7943d54b9482b45f2000",
+          "enSha256": "303fee033ddb2abc03b8a279319353792ff34c04a8c4fee73c6e4b1ca6561f3a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "פוק חזי",
+          "proposedNote": "The shewbread analogy is brought as proof and developed on the following page.",
+          "heSha256": "c156eafa9e8afc1399f3ca423187509b3edfbd233ebf54147f8e7b2dd1e6d007",
+          "enSha256": "fe08b2bcde03e8640a85ffd3a374ce778ff3bb1d1c586a875a591c7fe7bce07f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a5e0bedffecaf0710bba76b747bdbc5de88845b4675026413454a9ba8cb0e1ce",
+      "proposedDraftSha256": "b84591e1c1036e207061e98bd43ba4a7752c121e8e1caa50f464b321c328eb6d",
+      "textHash": "7529b6b9",
+      "reconstructedSourceSha256": "7394b1703c3b13f55873263de602c1b01d559b5a925b57f78311e33ad8f8d6ed",
+      "words": 398,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: resting vessel, divided quantity, textual evidence, residual blood and distinct griddle-cake question.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "sequence",
+          "heEvidence": "הדר ביה",
+          "proposedNote": "The contradiction is answered by a retraction, not by rejecting the analogy to blood.",
+          "heSha256": "3ebfefeb4570810845bd9e09a1d84ff7a65df90c13f23026f6643b818a93f41c",
+          "enSha256": "9dbbfa8acf38d029ebd589c17665f653474f00252779481de221dc85ebb2497c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "שיעור טבילה מעיקרו",
+          "proposedNote": "The initial collected quantity and sufficiency for dipping are distinct, as the next segment clarifies.",
+          "heSha256": "a271256ab421b2264392d043b8535bbf69fd213fd5e5e1be4b14bc3b1d8c9d2a",
+          "enSha256": "90acfd789befd0c9465073ff29cd88f902ac819cecee3870775cbd01fe12a8a0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "עד שלא גמר הזאתו",
+          "proposedNote": "This is an attempted interpretation of before and after; the answer applies them to each individual sprinkling.",
+          "heSha256": "1dd8a5387aacd21884ed276a191a54fbdf6535edb1dd34c821b96446de7bb0aa",
+          "enSha256": "26ba6a73d1b308e3bf13629cff9ee1159f032ad1746b64fc69e092812d7ec890",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "00ec2ee77e1df46b484957fcf1e0e2ca9daa5ff5afc0ad748b3974d5ab6fe33c",
+      "proposedDraftSha256": "5ebdc9199b1634a8511f4d97b1ed36d8c42b54c1e2e7f0281b26bb568bbc40d4",
+      "textHash": "aef78d70",
+      "reconstructedSourceSha256": "230e597c8c9b5549e017606ec20479351655613c937834c300254af00a8bdcd6",
+      "words": 410,
+      "rangeCount": 21,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: source categories, separated frankincense, griddle-cake measure, intention to add and separate components.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבי אלעזר סבר לה כמ\"ד",
+          "proposedNote": "Rabbi Elazar is assigned one side of a live dispute about deficient remainders.",
+          "heSha256": "9679eeb32b3825444c9f5740628db9723fb844b02b9664944f0a6d2384994881",
+          "enSha256": "264a9ea208165c97e7a45542d8e47a901d85a927d70071153f7675ccdfe2a5ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "להביאה שלם מביתו",
+          "proposedNote": "The distinction is between bringing a whole tenth from home and sanctifying portions after arrival.",
+          "heSha256": "059aae62fb725445c0c09241d76801a0ba7c735d38cec4c2e11e421eb57fd10f",
+          "enSha256": "d4e334429be6c6b11e37ca395ebef2df1f7a273176bff41d95fcb2bf8283b811",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "condition",
+          "heEvidence": "דעתו להוסיף",
+          "proposedNote": "Rabbi Yohanan’s ruling on incremental sanctification depends on intent to add to the quantity.",
+          "heSha256": "4e7b32389eccc1b95233328cf363e0114b136ff1a581b20a2f379fbd77d655f2",
+          "enSha256": "46856e2c69ecf47c47a8434a60abb3b7cd24fe97a3e8783811de9e93fae81580",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "61610a1c1ab1f3f3210923eb57c166597b584999126404b4e48fd48ad0727a7f",
+      "proposedDraftSha256": "a01c8405b6ad43ef29c623e725c611a0e4477c07b6dcbc96d45be47b97bd130d",
+      "textHash": "4f808ce9",
+      "reconstructedSourceSha256": "160d6301818bb2a041ab3b9a4c36eb76aa653f0ca6c376a59d099579d4500d0d",
+      "words": 308,
+      "rangeCount": 21,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: component eligibility, vessel classifications, sanctuary removal, successive analogies and courtyard eating objection.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "לא זו קדושה בלא זו",
+          "proposedNote": "This is Rabbi Hanina’s alternative to Rav’s separate consecration rule.",
+          "heSha256": "2274c8a6581eb7326f0347e5ba76e9de39da93f69f210161bc68bbb43584d39d",
+          "enSha256": "f6f1edf847a31acbfaff42d201d13636f61c2671054cd7da99c62d28dfc3b556",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "ואי ס\"ד קסבר שמואל",
+          "proposedNote": "The longer explication appears parenthesized in the pinned witness; preserve that distinction.",
+          "heSha256": "9d93b8e0a84d3c097051bc0e3439b0f115b42aabdea2d021a025f8fbde70c8e6",
+          "enSha256": "871062e492303ac1307c0d2c01abbce96ef3280c5fcd2392f61be72819b1d689",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ממקום שקמץ כבר",
+          "proposedNote": "The asserted restriction to the courtyard is the proposed objection, not final law.",
+          "heSha256": "66e72ed74be16e87a948a14975d1e4250112ff828c8a1eada396322515c2c8d6",
+          "enSha256": "7765b10acb880f0e796ada47a266ec9fd4847460c86429d5cfe5e99373bd7feb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "92e25b83d7fcaf998390fa9308d7b53f1798673c335ecbc09d7add47b578bb52",
+      "proposedDraftSha256": "c30f64f6f1eb56fbeb79921a60da2dac40120693b2009b27ec935e67496ebd55",
+      "textHash": "6de1637e",
+      "reconstructedSourceSha256": "f74f2b218e022fcb9f5e97799d259f97872f55570bf84d37e2777ab93e72bd38",
+      "words": 298,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: performing vs eating in sanctuary, mixing dispute, successive deficiencies, Rabbi Yehoshua’s limits.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "בחצר אהל מועד יאכלוה",
+          "before": "consume a peace offering in the Temple courtyard",
+          "after": "consume the most sacred portions in the Temple courtyard",
+          "heSha256": "c02309ba06da59256d3a9a8d0b83862ea0876994707ab6a17d489d26b2efcdc9",
+          "enSha256": "245687eb828edc3ff232c4b7dd96f593fb2b54300d31cd68ac5809001bf949d8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "מקטיר קומץ עליהן",
+          "before": "and that the remainder is then permitted for consumption",
+          "after": "while the question of whether the diminished remainder may be eaten is addressed separately",
+          "heSha256": "f91af843342348faef8ba0cfe760b509ee27f9351fd9a20ecec60549a7a8e328",
+          "enSha256": "31d99831bfc9448a302dbdf791f6a634b6214241c4c117f09db8b76d8884e3e3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "logic",
+          "heAnchor": "דלא אישתייר",
+          "before": "where nothing remained from the meal offering other than the remainder",
+          "after": "where none of the remainder survived",
+          "heSha256": "81f61b46ffccdb16a6759d73d69579f5a7f5442a11c9d181ebb6d8a3fc155d14",
+          "enSha256": "b09a35aa8d914e7fe00109dfd6a4f8006e182423a055fe9beb7643e3347a2549",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d18898ae440af56c5bcb6d11c91d4900a72423d4b2701756a7fa13fbc6a3c0c1",
+      "proposedDraftSha256": "3d3c4953806ea5f42eb713c5a0e7f129512e5feeea2e0889be9900622075a124",
+      "textHash": "4f4afb75",
+      "reconstructedSourceSha256": "efea8213d37621a7d2e3f30e7eb71da6211a71db11ee76533e2ca9edf77555c2",
+      "words": 407,
+      "rangeCount": 29,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: whole versus deficient offerings, shewbread, communal analogy questioned, separate remainder prohibition and right-hand derivation.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "citation",
+          "heEvidence": "והרים הכהן מן המנחה",
+          "proposedNote": "Pinned reference and English witness have differing verse numbers; retain the exact Hebrew and mark for citation review.",
+          "heSha256": "3a1cb1d55057081795110b38c3ccd1f449e21e63f230cbcc0f8acfa4f15d54aa",
+          "enSha256": "0c872311e09cba82a6637a95361dc17ca53eba6cb161d507c911a411478afa31",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מנחת העומר דציבור",
+          "proposedNote": "This objection prevents a definitive inference from silence; retain the competing view.",
+          "heSha256": "69ba7f56c68bfb2859c7c727f5167b1029b71743ed96a228ff44bf4691f5dabc",
+          "enSha256": "80a67505ee04bac1b44791b8de3975ef5e6e3095c1e56d43aa938acc9f8d1829",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אותן שירים אסורים לאכילה",
+          "proposedNote": "Even where the handful is burned, the deficient remainder is not permitted to eat; do not conflate altar eligibility and consumption.",
+          "heSha256": "e4a307b434dec948025dce22bb5e9249c53b62eeb77dd8861787025ab3f6cc4d",
+          "enSha256": "2e942ed8f60dc827a98ba92cbb8262231740e5212fd74ade46a819adf7224680",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
