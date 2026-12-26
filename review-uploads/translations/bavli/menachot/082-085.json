@@ -1,0 +1,424 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "82a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "194f25349779a7445bdbd3d1b68364326faaaf949577c53ae5d20da1896b4096",
+      "proposedDraftSha256": "ec9c706f4a9a986063a4560e11c9e68f57999825119cd9668d9e50a80daa09d0",
+      "textHash": "62e747ca",
+      "reconstructedSourceSha256": "4e2a73890ff9ea1ad5ebba76b8d6c9e61b3c6b8c697dc213247a5c3a50d9b165",
+      "words": 364,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: scope of purchased produce, overlapping sanctities, private versus divine ownership, two fifths, obligatory offerings and Egyptian Paschal comparison.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "מעשר ממון הדיוט הוא",
+          "before": "Second tithe is non-sacred property",
+          "after": "Second tithe is privately owned property",
+          "heSha256": "065552f14d68585aad2ac060a444dbfbc92b9616913c0b1a9b320875140020ff",
+          "enSha256": "a45ed993bad92e3481f0c576b18e4589692892b3283e9be4b7e57c4657e5f935",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "הא מני רבי יהודה היא",
+          "before": "second-tithe money is non-sacred property",
+          "after": "second-tithe money is privately owned property",
+          "heSha256": "a838045ed6a757ced7a686b71bc9b269e1cca7db3123c83ece85e03e5fef5de3",
+          "enSha256": "38bfc2fb5b9f41ff6282d0733404c6fd61055134e21689c7f0cf5e8609d3d7f2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין מין מעשר",
+          "proposedNote": "Rabbi Zeira’s reasoning is about the category of produce, in contrast to Rabbi Yirmeya’s distinction between original tithe and subsequently purchased wheat.",
+          "heSha256": "6f4386ff809b17bee2aafdd54b8c69766f3db11bf27806a0a34053951e208d73",
+          "enSha256": "a51f862e6b2f3ea611587715d395ec6a21797fbb59b1dc6201c5cc4f14710cac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "82b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "27ea745dad5bc131d05ade6fc863de18dee05d4c0352e71d8edd0f927df7f13a",
+      "proposedDraftSha256": "7bba91a44798d4605047ab09e6a0e5a806a19c79e0210bfb5a9c0d4fbc41a4ae",
+      "textHash": "9d9f3232",
+      "reconstructedSourceSha256": "8f473287784610b2fa7530513f68371f2ffab46ab04920465ac8828beb39f96a",
+      "words": 260,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: two objections and responses, wilderness case, chain-of-juxtaposition objection, alternate comparison source and male-priest eligibility.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לדידי אין דנין ... לדידך",
+          "proposedNote": "Rabbi Akiva retains his objection and then addresses Rabbi Eliezer’s premise for argument’s sake.",
+          "heSha256": "9d3fd8e33b405ae2ccfad32f189e725a8d3ee6a5b333661cf425b1909a79ec48",
+          "enSha256": "86f4bac91ee89d9508a02ff68990285643d4ba69145fc5d6c0b091b0d6fe2024",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לדבריו דרבי עקיבא ... לדידי",
+          "proposedNote": "Rabbi Eliezer similarly answers under the two distinct premises, not by retracting his own rule.",
+          "heSha256": "f4850ef7bfd56aacb17e4d93812bee29f2deaa3295185f37945b33296ddb30a4",
+          "enSha256": "85abb462961ff427f4f38fd34675e3c0a529fe24bc105b12e5617b6ee224d563",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ויקח את המאכלת ... ויעלהו לעולה",
+          "proposedNote": "The biblical narrative is cited as an ancient ritual derivation, not practical instructions.",
+          "heSha256": "c60f0f0901a850b50f5c3f2247e8c0ef8fdd1b30b5b5e4850742a5c5a40e4bae",
+          "enSha256": "a557c0ae6e2147eab5810ad79678951c87f04707f6b16147c89b6251d2a93bc9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "83a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0c0e012fc43bf2fcc62b3c348e83286726a5e2b152685f17cc8b5870025f592e",
+      "proposedDraftSha256": "0e17b8600eeaf08c43b095aab1a2e936cd827c7d8731bb88e3bd3f97e43f7a3c",
+      "textHash": "2a941c22",
+      "reconstructedSourceSha256": "5c7e4c9dfbfd1bf981e2580a05e1775d7ba3ea9facef16076412d59c6c93fdec",
+      "words": 248,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: male-priest derivations, absorption, guilt and inauguration comparisons, ordinary-funds source, independent daytime and right-hand rules.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אינה באה אלא מן החולין",
+          "before": "all offerings mentioned are brought only from non-sacred animals",
+          "after": "the relevant obligatory offerings are brought only from ordinary funds",
+          "heSha256": "af1886716ab27b9dec76c38b2569d60ecb1faf863dc1b02e71500e0a300aeed4",
+          "enSha256": "43c8a43eeefa288b851c3666ea42a25cccd60ec449132a7a8a7b0d8814c9883a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "reference",
+          "heEvidence": "והקריב אהרן את פר החטאת אשר לו",
+          "proposedNote": "The same wording occurs at Leviticus 16:6 and 16:11; the pinned editorial reference and comparative witness cite different occurrences.",
+          "heSha256": "cab24af256e5f2ab98efb2dc830825b6a016393505afcad37a88cc42fb4ffc6d",
+          "enSha256": "762f5a02517fa863d1f2bacec7b01e20b1834db6bc5390e83c7b327773561dec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "grammar-scope",
+          "heEvidence": "אצבע וכהונה",
+          "proposedNote": "The source joins finger and priesthood; the witness renders this as alternatives. Preserve the source wording and avoid resolving the broader right-hand derivation dispute here.",
+          "heSha256": "04f8a717a909e546e8b14d4f9ba46896bfc837a851319f9c9dd959ae93f064f9",
+          "enSha256": "f30457457443494d83bf970aa34d442813765ac57583c497307d98cfd78fe674",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "83b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2502752c58e7ed0b58742e4c9193844e7573b46a802888395b0d2f8db40be0da",
+      "proposedDraftSha256": "cb3df49b33e371796d61d1bdade4a369683ea57afddf22d2c22d1c18f2236125",
+      "textHash": "d0d12f68",
+      "reconstructedSourceSha256": "a8423d7bf67f88f982e4dee76a7b0048ac50e0cf47b2e3210c1dbced12791b80",
+      "words": 360,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked plus untranslated colophon: three leftover Paschal settings, local grain and old/new disagreement, preferred places, two teachings from plural verb.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא עברה זמנו ולא עברה שנתו",
+          "proposedNote": "The third case remains fit for the first Paschal offering, so it differs from the second-Pesaḥ case and the fully disqualified case.",
+          "heSha256": "34e67ff60d8aa6d107e05af7836c2fe44d307f1052d50a4465272d8df4aa6d9d",
+          "enSha256": "090feec3cf91f949848398fa06adb9f0108914da954856fb1ba5021944c2066e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "מכניס וזטחא",
+          "proposedNote": "The vocalized witness records alternate forms Mikhmas and Zoniḥa; the pinned reading has Makhnis and Zateḥa.",
+          "heSha256": "b9a173171d703251539905c76d51bd87472d435d567f985802efbdc57750af9c",
+          "enSha256": "579bbb71682b4451aac083093787a5f0c6f816d70e8ad01b99b7efa5649f530e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שתהא חדשה לכל המנחות",
+          "proposedNote": "In this tannaitic view the term concerns priority over other offerings made of new grain, not necessarily use of new wheat in the two loaves themselves.",
+          "heSha256": "ddbf77a0ace36fb18227809bdd7a47c8ac49386489e10c66c8de82bbc900a732",
+          "enSha256": "ad3ce892a8e5d559874ae7fdc4869b7512a9846dacc14562be4917452e31cbaa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Menachot 83b g187–g191",
+        "source": "הדרן עלך התודה היתה באה",
+        "translationDraft": "We shall return to you, chapter HaTodah Hayetah Ba’ah.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "a230cc3bae68bfc17dc8e8c16ddcd1311c5b3596e162d59d53dd0acefaacbd2c"
+      }
+    },
+    "84a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "88332b89899cf9a57970cd87f0a75f91a3271bb2920e165a456af33c59128cf8",
+      "proposedDraftSha256": "4bc5063114ca84b27895eac521c9dd7a4d99d3dc536092ab01e7b03c5c6bf7e5",
+      "textHash": "8b0e1156",
+      "reconstructedSourceSha256": "cf0d3db0b14013961d157c0e9797dff1b6ffea6414c4132604aa959e7ef9e53b",
+      "words": 271,
+      "rangeCount": 17,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: geographic dispute, Sabbatical produce, three-stage old grain exchange, two sources and barley arguments, first-fruits exclusions.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "reference",
+          "heAnchor": "חדש בחוצה לארץ דאורייתא ... ממושבותיכם",
+          "before": "(Leviticus 23:17)",
+          "after": "(Leviticus 23:14)",
+          "heSha256": "9e3c51343c8e75b986dc747e593da516beb196999b79f4a329eee0ef61997ee6",
+          "enSha256": "5e8d51b565d594831f7e148066698e79ceee8d011d56b12f3ecbf383e1210ba0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "חובתו מן השעורין",
+          "before": "in the case of a sinner’s meal offering or the meal offering of a sota",
+          "after": "in the case of the sota meal offering; the sinner’s meal offering is wheat",
+          "heSha256": "765cf9699d701dc7f7fc51babf1038a532e9ec261b5f323998bfbfe11cdad825",
+          "enSha256": "e2cad8406d933137b90f9b4a382c7d891893d57c77e099085cdd2fb05a92d207",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אלמא משום ביכורים הוא תיובתא",
+          "proposedNote": "The recorded refutation concerns Rabbi Yoḥanan’s proposed derivation from freshness, not Rabbi Elazar’s alternative.",
+          "heSha256": "f2e5b9e45ab8a38eb7ccf71093ec86aeded864e6f982790ca6fb0a9785a038f7",
+          "enSha256": "c0ea69f267ca51ef76c3f1aba67090f1c83afba6fb6f0c98e27fc8b967c6c4ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "84b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "257a5b75d44eb83b13d10c828e45e27138abd5ed9ac1b394d08b7b4257388855",
+      "proposedDraftSha256": "58cfdd6da870f1d6577f0859210a199677a4c15cbdd9b4623d1b7c0b86bace84",
+      "textHash": "937eaec4",
+      "reconstructedSourceSha256": "c8b6629aab48660c345531b6afff4cf2edad023ab7a6be894097b025fce1c8eb",
+      "words": 380,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: priority of two loaves, atypical locations, two readings of priestly household verse, consecration dispute, land and recitation conditions.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "reference",
+          "heAnchor": "קרבן ראשית",
+          "before": "(Leviticus 2:11)",
+          "after": "(Leviticus 2:12)",
+          "heSha256": "234d2da6b42589bc2f81c5723376536188995685fdc9fda85d521984ecbcce70",
+          "enSha256": "1f99196541d8c9f85c7a98c347f5bfd456ddf714760dcded0c83c169e60ab63c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "סיפא אתאן למנחות",
+          "proposedNote": "Rabba’s distinction assigns atypical growing places to the meal-offering part, not an unconditional first-fruits allowance.",
+          "heSha256": "9201f63ff8577bb4d0c22e33be78ffd4d10193bb8c05fdcc750025f00d262728",
+          "enSha256": "d8460d83e09c482394d2d713a81f2237d1c42138bf420d82f3e9a35b81ed1cf5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כאן בספינה של עץ כאן בספינה של חרס",
+          "proposedNote": "The distinction is the traditional legal characterization of soil connection, not a modern assertion about plant nourishment through vessel materials.",
+          "heSha256": "4d94b8e0d5eaf5edf76b95dc45fa1e9d1dcadaa16e06eadbbf85422a7c25a390",
+          "enSha256": "9263d4b13b0642fcd08196e44887852226a58e40ee154617d47f3682e8283aee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "85a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "516b0add3fd8490bf67399d780240aeb8af91ef0beface35dec25cc6b8647977",
+      "proposedDraftSha256": "fd0512706d0a9fd62bdf297e40c37348324e158dc08ffacc5886bbf7db947e31",
+      "textHash": "66051818",
+      "reconstructedSourceSha256": "dd3a565a4e43d4b5e5a4ccfaa96094b047a2a347d41d9b8163aeca46b1b598e3",
+      "words": 215,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: dissenting baraita, proverbial anecdote, preferred fields, flour inspection, soil cultivation dispute and challenge.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "חיטי כרזיים וכפר אחים",
+          "proposedNote": "The pinned wording specifies wheat of the named places, while the witness discusses barley because of the surrounding omer example. Preserve the distinction.",
+          "heSha256": "fc2d0fa54ac6e0e0a0a4f58ab088df68287e70dc22c08b1c505d3d38675e42f1",
+          "enSha256": "d2defa50442a88938f17c5346cb3d7c6d42f0b57dec740055733841d67e2611e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "genre",
+          "heEvidence": "תבן אתה מכניס לעפריים",
+          "proposedNote": "The dialogue is a rabbinic narrative using a proverb about local expertise; it is not quoted in the Exodus narrative.",
+          "heSha256": "d344053b9794645b5fee75ef0b679ad67823130706907ad8d79297033a3e05a2",
+          "enSha256": "dd8cad61c00ef0bdc883a429ba91725ddbaf740e3bf2e27b6a7ef91e4ce26a70",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קתני מיהת חורש ושונה",
+          "proposedNote": "The conclusion from this baraita is provisional because the mishnah does not mention the second plowing pass.",
+          "heSha256": "f3dd98717965320b1a7ccfe50e1b47b1c2f1995066cb4ec3cd969d13019cb6af",
+          "enSha256": "6f6de41d3cebe5ebb508b539ab3fe4a6748ae4ace0ee70239df6c58d92b26d60",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "85b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a06a8ca95344a6f93033f5792dd9915832d183ac19fd3609b3f90ec9305dec77",
+      "proposedDraftSha256": "44ee6d5282bf090bacd6de669475304934e4578dacb71ac3ef23c663a3830456",
+      "textHash": "4d803711",
+      "reconstructedSourceSha256": "c1bdbabb15f918ba230d79a1042c97ca684690f4d81abf07e6a88a01bcadda60",
+      "words": 509,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: crop rotation, grain yield, worm thresholds and two unresolved liability questions, preferred oil, Tekoa and Asher narrative, opening contradiction.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "genre",
+          "heEvidence": "חלקו של אשר שמושך שמן כמעין",
+          "proposedNote": "The text introduces Asher’s blessing as a new narrative topic; it does not explicitly locate Tekoa in Asher’s territory.",
+          "heSha256": "a206a460b3f878bc6f74bcab000151b7f35708b5bbf6ae9751fe91acedac7dc6",
+          "enSha256": "a7e39b6ad84796502716afaa2026fb4078a213206357a1ec90fcfc53cd69d3d1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "genre",
+          "heEvidence": "לא הניח ... שלא שכרו",
+          "proposedNote": "The travel and enormous oil quantities form an illustrative rabbinic story, not verified financial or transport statistics.",
+          "heSha256": "6352750f2564bf75564a8849c4ba6099962fb3e5f3d52de18713040d14e20952",
+          "enSha256": "0410b4d668568c63540df74a891cfd5140579801a491e4effb66454cc58eb6a3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "סולת שהתליעה רובה",
+          "proposedNote": "The majority thresholds and unresolved kernel-versus-measure question classify Temple offering fitness, not safe levels of contamination in food.",
+          "heSha256": "6cac73de026b0161062e1e45421fa2fa9c1035aae4bb4d2ff214a0cf367828bd",
+          "enSha256": "dee3df22ab0a9ca8f48b641177b544a79dc9a3525c62abd6316445b8417aede2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
