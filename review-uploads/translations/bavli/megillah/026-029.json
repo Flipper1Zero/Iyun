@@ -1,0 +1,497 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "26a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "83bcf99eaec58cf8456346aa4f980bc74e8c8fe4d0a236ef6f204afb9e2e1fd0",
+      "proposedDraftSha256": "daa3b95189b4997e96c02ff0d29d7030eb0a575844160c16b781275a74637b6c",
+      "textHash": "c4dec67f",
+      "reconstructedSourceSha256": "3b322cde60fb171baffcbef12d575b31051e44c1ab3504f31788d4073dffab93",
+      "words": 339,
+      "rangeCount": 20,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: sanctity sale ladder, town square dispute, village/city synagogue distinction, tradesmen exception, house-affliction ownership and Jerusalem allotment, host etiquette and authorized sale.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "ritual-terminology",
+          "status": "draft-correction",
+          "heAnchor": "בנגעים",
+          "before": "leprosy of houses",
+          "after": "ritual house afflictions (tzara’at)",
+          "heSha256": "6e8052015ec2be81f1a2964a0da8692e3dc4a8c4abf5f1aa1ea8e7ee162be8d8",
+          "enSha256": "c732c9812e10fa3528c1039dc41c9bf960ea6031304b31c5c9e178bdec6f7ac3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "ritual-terminology",
+          "status": "draft-correction",
+          "heAnchor": "מיטמא בנגעים",
+          "before": "can become ritually impure with leprosy",
+          "after": "can become ritually impure through these afflictions",
+          "heSha256": "6e8052015ec2be81f1a2964a0da8692e3dc4a8c4abf5f1aa1ea8e7ee162be8d8",
+          "enSha256": "c732c9812e10fa3528c1039dc41c9bf960ea6031304b31c5c9e178bdec6f7ac3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "מקום מקודש",
+          "before": "it is only the site of the Temple itself that belongs collectively to the entire nation.",
+          "after": "the qualification for sacred sites remains under the preceding explanation.",
+          "heSha256": "4940e23f3c580f305670a50a7b1e920d8de57329fd3edbd02695f03a4207fdf9",
+          "enSha256": "316e3b5c3fb7f41d5818225d2714b1615a548d9a2a40df274172ce3a6e8489f7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "interpretation",
+          "status": "note-not-correction",
+          "heEvidence": "ורצועה היתה יוצאת",
+          "proposedNote": "This is the baraita’s territorial account in one tannaitic view, not independently verified cartography.",
+          "heSha256": "58502633a30c2344af390f11ce7ff33d8e0087ef604a8dcde5c52de7560efac3",
+          "enSha256": "2130b2cd630b8c83b9ba3afcb77f882bd34c77e11c1560ce5341e5d603e3c201",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "26b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f3f287e9a6b138d66afb7aef11d0ea5be0ff21cd0fd7b8213417ec7e3ef19188",
+      "proposedDraftSha256": "4cdf0062d28a73479cb17058e34ec23e8a6afaf8557234aa9c683304d0cc3007",
+      "textHash": "910307fb",
+      "reconstructedSourceSha256": "6dfc50cd93ef691e277144ba1e2c979e649eef7089560f5e2b6ff6b53c152329",
+      "words": 422,
+      "rangeCount": 27,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: authorized synagogue sale and sowing, dismantling safeguards, renting/mortgaging/gifts, unused materials, sacred accessories, worn articles, movable ark and corpus impurity, burial and competing conversion traditions.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "ambiguity",
+          "status": "note-not-correction",
+          "heEvidence": "למישתא ביה שיכרא",
+          "proposedNote": "The reader phrase literally says drink beer with/in it; English interprets proceeds. Preserve the authorized-sale condition and avoid deciding the pronoun more narrowly than the evidence.",
+          "heSha256": "4e5f56cc4d05a88f854694f7b89cea3ba308e6d2eba2a9f8665f6903e7e3d55c",
+          "enSha256": "a83263a241d6f2608ae2cb43752df44fd404044f50302e33856f192820802299",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "literal-location",
+          "status": "draft-correction",
+          "heAnchor": "כי מנח ספר תורה עלויה",
+          "before": "resting inside it",
+          "after": "resting upon it",
+          "heSha256": "21e0eb227e2ee44159527df76b30c9fa224ba5a0d91a5259c341631ac5d673b6",
+          "enSha256": "8f3d5859cf749605c9648c1a7487e0632d5c430934f01de1cc33203e3e23bd7c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "אוזופינהו",
+          "before": "renting them out is prohibited",
+          "after": "lending them is prohibited",
+          "heSha256": "7e7b18eb9e8f003a18c9821f5b7870fa61e00eb7b63cb489b6f0eccc010e5405",
+          "enSha256": "7ce610e0bfc8c08b9e5d35ad88c7fdcde99703f058da7e145446a38f10ce767c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "scope",
+          "status": "note-not-correction",
+          "heEvidence": "לנטורי בעלמא עבידי קמ\"ל",
+          "proposedNote": "The objection is that protection alone seems insufficient; the conclusion includes protective covers even without separately proving their purpose is honor.",
+          "heSha256": "c66294237f60000c895d20e235fef4630aa98c4d038f4cb1e3739c3ed703ef34",
+          "enSha256": "aec4daa416254e73d607625849007101cc79fb20336593057d1e3fbc26851654",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6880de911cd2e72d3e7ab80bf38c20c4b90e0b3eba616e1b5709985f082a866c",
+      "proposedDraftSha256": "bc0985e94822c31d657ae7969a0046a452813423ae4d6b139571dc681f7d0136",
+      "textHash": "c71ba778",
+      "reconstructedSourceSha256": "2df4059792b81bedd32043b07d592ddf2e726d03a52da975925fd463c1345985",
+      "words": 580,
+      "rangeCount": 28,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 26,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "26 pairs: synagogue to study hall, great house derashah, Torah-scroll replacement unresolved case, rejected wrapping/stacking analogies, study and marriage exceptions, surplus funds, town horseman and visiting charity.",
+      "translationIssues": [
+        {
+          "index": 15,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "לא ימכור אדם ס\"ת",
+          "before": "Clearly, it is never appropriate to sell a Torah scroll for any purpose.",
+          "after": "This baraita warns against selling the scroll even when it is unneeded or the seller is in great financial need; the earlier passage states specific exceptions.",
+          "heSha256": "df7d4b676fc2e6e5313c85e559ff823eb210d449679c7acd699a32746358973c",
+          "enSha256": "0545f67a7ea3cb4175c881ae6456eb4b1e393c73d9ec384230bca6687534efa4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "interpretive-context",
+          "status": "note-not-correction",
+          "heEvidence": "שאני הנחה דלא אפשר",
+          "proposedNote": "The proof rests on unavoidable stacking and rolling in the discussed case, not the claim that all Torah arks physically require stacked scrolls.",
+          "heSha256": "e1661a5c37d0052d135ae4209cf1e684c2e3174bcf8b895204561d2d079f3ebf",
+          "enSha256": "cebe0a7d1f4651be5881f364e931465c1f733116c8978a1ebda4a13eda76c957",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "ומכר ס\"ת או בתו",
+          "proposedNote": "The ancient sale of a daughter is mentioned as a warned-against act in the baraita; no modern endorsement or practical instruction is implied.",
+          "heSha256": "df7d4b676fc2e6e5313c85e559ff823eb210d449679c7acd699a32746358973c",
+          "enSha256": "0545f67a7ea3cb4175c881ae6456eb4b1e393c73d9ec384230bca6687534efa4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9e842ede2ced6b5d34281f406a92c2a0cfe51baed82482b112cb523082b6041d",
+      "proposedDraftSha256": "2797761349ceef7a8ac03cd4be482ac0a0d2918d093e1ff18e67384ac60a8077",
+      "textHash": "6dfdd5f0",
+      "reconstructedSourceSha256": "28b391eb7ea857edc8d727fcb5c55c7f12970c634e42ff276e1abb5bd57bf92e",
+      "words": 504,
+      "rangeCount": 44,
+      "oldRangeCount": 45,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs: group charity administrator, communal-to-individual sale, conditional return and interest analyses, synagogue prohibited uses, temporary prayer space and waiting, Zakkai, Huna, Shammua and Perida longevity accounts.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "בתוך ד אמות של תפלה",
+          "before": "where one has just offered a prayer, i.e., one may urinate even in the same place as he prays.",
+          "after": "a place where someone previously prayed; the subsequent exchange also addresses a waiting period.",
+          "heSha256": "44e4e3ba071d99aca47fdad48cce9faa3f198de45facd9c02696b51d7f8f6ffd",
+          "enSha256": "82ee0d3b5a33fc2a658acf4ea7d91ebb73463f6b8ed549eab18fa28afdd89712",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "scope",
+          "status": "note-not-correction",
+          "heEvidence": "ריבית ע\"מ להחזיר",
+          "proposedNote": "Rava gives an alternate analysis of the field dispute; this does not establish modern loan terms or a stand-alone ruling.",
+          "heSha256": "9442c4a14cb989f89197b2405079f186b9f70e688b6f3401ddae4c6ea3da728d",
+          "enSha256": "7f9427b2dfdfa6ac51c222ef252e0e7733856353c2b0017b605c3aae32e1d869",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "wording",
+          "status": "draft-correction",
+          "heAnchor": "ואתאי ביה קידושא",
+          "before": "I brought wine",
+          "after": "I obtained wine",
+          "heSha256": "2b586c692afe971069ce8c718ce1ece41e11ce9d87de8f4982da73a2f75c70da",
+          "enSha256": "cbcdf8ced3b5571ab24fd49b536602f24af61d425a259e1eaad55d50cb5de746",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3e52cf9947a7e243f6dbcf557cf1ec98b7d89e7cdf7ff401638092dbbfd3334c",
+      "proposedDraftSha256": "afa15bac0b3422ad8f961430f5c22757c6e98407f14be61f063c22d4ec87b5c4",
+      "textHash": "024b29fe",
+      "reconstructedSourceSha256": "2c478196868372b8447859f9bc9ac6b7160837575331677956af08179e327aeb",
+      "words": 587,
+      "rangeCount": 42,
+      "oldRangeCount": 41,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "25 pairs: Perida, priestly gifts and precedence, Neḥunya forgiveness and generosity, Akiva question, gifts and hospitality, overlooking offenses, Joshua ben Korḥa, Isaac aggadah and Zeira, ruined synagogue.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "חייב מיתה",
+          "before": "liable to receive the death penalty",
+          "after": "described as deserving death",
+          "heSha256": "c26244af16e519605f9195e37e3e61596a68906a90183a36115bbdb4d37561a2",
+          "enSha256": "c26f8ed8755e89b8c3b59934d13e6afcad707b020204ba5c5e1d3e2d9ae92bfd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "interpretation",
+          "status": "draft-correction",
+          "heAnchor": "ולא עלתה על מטתי קללת חברי",
+          "before": "If ever I offended someone, I made sure to appease him that day. Therefore, when I went to bed I knew that no one had any grievances against me.",
+          "after": "I did not take resentment over another person’s offense with me to bed, as the later example of Mar Zutra illustrates.",
+          "heSha256": "5486163554b85980abb63a16f15ad670c098de9cbe7e45e109bfc9513822c302",
+          "enSha256": "f3ec29462328c9826f27cae06273aae52005b10f12398d41ef1b930a07857bfe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "witness-variant",
+          "status": "note-not-correction",
+          "heEvidence": "בכותי ... בהדי כותי",
+          "proposedNote": "The unpointed reader has Kuti; the pointed source has goy, and the English adds wicked, absent from that paired source. Translate historical personal abstentions with the witness difference explicit, not as advice regarding modern groups.",
+          "heSha256": "dc51bc845d8d862e9a60421cb03f59ab802d1ae4ab2104dbb05621727274c276",
+          "enSha256": "ad3752e0ee8c0c6bf0737726225d2db0c5f7f4f934dd1885e588b7c8029d1f92",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "unsupported-qualifier",
+          "status": "draft-correction",
+          "heAnchor": "בגוי",
+          "before": "I never gazed at a wicked gentile. And the other one said: May a blessing come to me for I never formed a partnership with a wicked gentile, so as not to have any association with a wicked person.",
+          "after": "I never gazed at a gentile. The other expressed gratitude for never forming a partnership with a gentile (the unpointed reader has Kuti in both clauses).",
+          "heSha256": "dc51bc845d8d862e9a60421cb03f59ab802d1ae4ab2104dbb05621727274c276",
+          "enSha256": "ad3752e0ee8c0c6bf0737726225d2db0c5f7f4f934dd1885e588b7c8029d1f92",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "attribution",
+          "status": "note-not-correction",
+          "heEvidence": "עיניו כהות",
+          "proposedNote": "The passage is a theological narrative, not a medical claim that viewing an individual causes blindness.",
+          "heSha256": "a768b3817a0574562927246d290ca4b19c461e0ed078175eb844c9651f37b6fd",
+          "enSha256": "b00a419df9c7ddbc2c2f1cfc2b74c584374b78a8e40ad84c92d788580c2f37fa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7b32399ae50fb0b536a0ce333567224dcef07e190bd47531a218436f51f98684",
+      "proposedDraftSha256": "ef389a3343a865baf6cc3453ccfb82c4a24c772ea5f07364cdf561d3983ad59f",
+      "textHash": "9e7c0e03",
+      "reconstructedSourceSha256": "e3826f742d66e6f2d7853c38a61ad8b4796dbe49abad8ca22d8458526e971c80",
+      "words": 461,
+      "rangeCount": 38,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: synagogue conduct, grass clause repair, condition and business calculations, scholars’ use, shelter and entry, public eulogies, service by learned people and Rabbi Zeira counting stringency.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "הספד של רבים",
+          "before": "a eulogy inside them for a Torah scholar, if the public attends the eulogy.",
+          "after": "a public eulogy inside them.",
+          "heSha256": "1ee7d2277b5ead44c3b27d4038b9cce72552f3c527310ddee740ff36bb0cc1ea",
+          "enSha256": "a7693b61119b98ff167b3190da01dae748beca651439924b7e7fd63997ba0db2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "הספד של רבים",
+          "before": "a eulogy inside them for a Torah scholar if the public attends the eulogy.",
+          "after": "a public eulogy inside them.",
+          "heSha256": "144350d18ff1774858a82312f86a7cfcd9f9bd3b633bc7b69abb78d1b18d8254",
+          "enSha256": "bc9f8e75e6b9f4dd6d1d5ec99427c007ca621b7c08b5c6fb14d7331b831d491b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "measurement-ambiguity",
+          "status": "note-not-correction",
+          "heEvidence": "בכ\"ד שורתא",
+          "proposedNote": "The phrase mentions twenty-four rows; the paired English interprets the twenty-fourth row. Do not assert that he taught all twenty-four rows or that rank is expressed explicitly.",
+          "heSha256": "7bdfe2c0f3aadbaeb7cbf80ffd21b4cdf1f7a61e14a964263ead97cf3a7d03dd",
+          "enSha256": "ffd23d7081bc860205da7b401a878de0a5937d282d1284d19e1d5639f37d5244",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "attribution",
+          "status": "note-not-correction",
+          "heEvidence": "לסוף שילינו בו מת מצוה",
+          "proposedNote": "Rav Asi’s warning is an aggadic prediction, not a demonstrated causal connection between business calculations and deaths.",
+          "heSha256": "13cf88df5fc80ad54097aafcc5dc21a703826c2e7861a54c1c8c77c8ffefd50e",
+          "enSha256": "351a4018e480530daf34042da8557d85a9e3fdaf13c25d2085b18617b2f22a75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9edcb01a33590bf5bb3f47202c8c436d0f3816f7a0a71a3a342da9458fb32b29",
+      "proposedDraftSha256": "f62f34e030b30d68977888b9bd018e8cb7bb5cb266dc9bbc92fb7b38ed4f3b56",
+      "textHash": "2a78043c",
+      "reconstructedSourceSha256": "38bdae16a853bb318199a9e3602579d17ee49bd0ac4052e3b1ce53d74d282176",
+      "words": 572,
+      "rangeCount": 48,
+      "oldRangeCount": 48,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs: funeral and wedding attendance, Divine Presence in exile, synagogue traditions, mountain homily, shortcuts and grass, cemetery respect, seasonal four readings and Adar announcement.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "unsupported-inference",
+          "status": "draft-correction",
+          "heAnchor": "עלוב ושאינו עלוב",
+          "before": "Now I am blind and wretched; why then do you expect me to defer to the angels?",
+          "after": "Rav Sheshet compares his own distress with that of the angels; the text does not equate blindness itself with being wretched.",
+          "heSha256": "2c8cf578b9aad4826e90ba125bf176d938f6c0734b229ed4a6c8630345fb7946",
+          "enSha256": "d78c129e1b5a8cf97f04fda3fe567023f2338529e056324e3a54b0939ff77cd3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "argument-scope",
+          "status": "draft-correction",
+          "heAnchor": "אהייא",
+          "before": "it should be burnt out of respect for the dead",
+          "after": "it should be burnt, with the respect clause taken as its rationale",
+          "heSha256": "589f5e6bbc180c98bea5b3605546dc12b0caca10a34800e03253e2279539abc8",
+          "enSha256": "1ef28688d458ff055ef3dc03f375009c81080d0e89f65b3c69ad4f308fa811f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "calendar-precision",
+          "status": "note-not-correction",
+          "heEvidence": "בשניה ... בשלישית ... ברביעית",
+          "proposedNote": "These are the numbered special readings; intervening breaks are possible according to calendar cases discussed later.",
+          "heSha256": "d06d3fc17f209e4e36853d8f3f070bd866b97ba09a928484045af7bc149933d1",
+          "enSha256": "5fe3a7623a0c0bb03f381d0ad7b4d1259fa62af48281a173ed004ecf574f1f69",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "interpretation",
+          "status": "note-not-correction",
+          "heEvidence": "למענכם שלחתי בבלה",
+          "proposedNote": "The verse supports the Divine Presence accompanying Israel through homiletic interpretation; preserve the passive vocalization used in the exposition.",
+          "heSha256": "ccc41e044c52ca3f05fc73d53b5c9831efb54e2c32be5fb279d2bc48ebd2527b",
+          "enSha256": "1ee62f06479142c158b1d5b0d173089cfabcfb0a85b230a71972aec6bfb119aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b152235a773644753c6c3d4fde7dd0f733216f71e9e4273c8a704dc7e1df3548",
+      "proposedDraftSha256": "a338229b5e29270c1896bf407ada85daa823c5c90812ce86041f019b1ac582d9",
+      "textHash": "17279c22",
+      "reconstructedSourceSha256": "6d1af41207f941d7e3af6587a880c71748083b2dd7f6337e3df4d8e0684bdbc5",
+      "words": 533,
+      "rangeCount": 45,
+      "oldRangeCount": 44,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 29,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "29 pairs: timing and purpose of announcement, two-week opinion, competing Shekalim texts, distinct reader allocations, three contributions, haftarah and triennial cycle, three scrolls and Tevet weekday decision, Tetzaveh boundary.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "מתרומה חדשה",
+          "before": "Offerings during that year may be purchased only from collections made for that year.",
+          "after": "The teaching calls for communal offerings from the newly collected contribution starting in Nisan.",
+          "heSha256": "c1dff9e4189f6b4662b595b0d6a394b21eb7407434e3f35242eac22976f0bc8f",
+          "enSha256": "7cfa017197787a9e19590fdf10f36124f2351bcf35d307531a99e244b79dfc27",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "precision",
+          "status": "draft-correction",
+          "heAnchor": "שלש תרומות הן",
+          "before": "three contributions of half-shekels",
+          "after": "three distinct contributions",
+          "heSha256": "0bb70399fe416d49db110c6da451587481ad7076e485099bc832185a0babab6a",
+          "enSha256": "af669eafd95062f12310332bd834de535c2b3face557a37440379edb76f117fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "calendar-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "וקרינן באחד באדר",
+          "proposedNote": "The public announcement is on 1 Adar while the special Sabbath reading is advanced when the date falls midweek, as the mishna explains.",
+          "heSha256": "760ef2f755cb33a1f6daa76f821f494471ce5085785f704aad44594b22f62caf",
+          "enSha256": "c413a8ecc105f60ea4d18f5830d584bd508d6654935101352fa626c657696cfc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 27,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "אין משגיחין בחנוכה",
+          "proposedNote": "This means Hanukkah does not receive priority in the allocation, not that its reading is omitted.",
+          "heSha256": "e1e4aed06a3e961f07ea8051466a5bfeacef53c0a91d6290da58a4cfa8c5d9d2",
+          "enSha256": "2a1d92d5e22e9c8660959c8bdb8834724cfaedb6b23e45536224a4e7ab84b61c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
