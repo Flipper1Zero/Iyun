@@ -1,0 +1,322 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "6a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b62f06d77f54f176e3344cee8e513749ba82bc263d57dc10c8a3b5c081338e7c",
+      "proposedDraftSha256": "4ed1d380cd24fb5bb0ef779d9cf9f66979f9832d1f4f9a73c7977ed41035e81b",
+      "textHash": "19ce6bd6",
+      "reconstructedSourceSha256": "67a04192b14f00cee8cf0b77b2fbcc800a4fc1ef3b5960c0326996683820e9c2",
+      "words": 459,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 aligned translations and 25 ranges read; distinguish earlier decree from public acceptance, eruv rights, and retrospective mixture exemption from direct mixing.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "category": "citation",
+          "status": "note-not-correction",
+          "proposedNote": "The source introduces the teaching with detnan; the comparator identifies it as Tosefta Demai 1:24. Preserve the source formula and record the bibliographic distinction.",
+          "heSha256": "33a297af1851991260c43ca12673a656f00761ea0c1c2694b585f9bb77d3895a",
+          "enSha256": "770f83b4ae1b433dc714e97c34c38533218d6e637a939355e56523052adc7a3b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "scope",
+          "status": "draft-correction",
+          "proposedNote": "The already mixed products bought from an unreliable supplier are permitted under the demai rule; this does not grant permission to mix unquestionably untithed produce.",
+          "heSha256": "00b8d077eec0cfad269774b0292ffc9412517c88458ed960e880fa9fb1c6a469",
+          "enSha256": "a4931e340678a2ecf9a2c617de9a13bab2153cec277a9039f9e90701e6e06b7c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "6b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ceba14fdcd38b7cd91bedbefeb14e39fe5d7f6254cde4ead69947972547d2d20",
+      "proposedDraftSha256": "60a245ad0b7e67d308cb0bef726c9a1d1ebf9fe2c4bbe60d0d1104d0c85de6bc",
+      "textHash": "0949f637",
+      "reconstructedSourceSha256": "4ae2c389df44dc9b64ffb7138cdad3f0e1109629b961614b30c307ba964482d9",
+      "words": 170,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All seven paired segments and 14 ranges checked, including three specifically motivated substitution cases, Bea She'an testimony and inter-page Hezekiah analogy.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "scope",
+          "status": "draft-correction",
+          "proposedNote": "The testimony is that Rabbi Meir ate a vegetable leaf at Beit She'an; Rabbi's resulting exemption concerns the land-based tithing status, not geographic exclusion from Israel. The precise distinction is developed on 7a.",
+          "heSha256": "89962d09d47e8a48da2d0bfe0c0a97dbc8a433b0a8636632badf84e35d1e8f2a",
+          "enSha256": "70361a1ce814e9c56aa58c5b85e2d565d21f05c8006d2c9d19c727d42f2cbb69",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "7a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4498ad76ec5b72799dd9bee4bb323515af883eedec3fed1db98b83f7abd618b0",
+      "proposedDraftSha256": "36a705a7bc5b9c749181d9acd9f24485d98faa2f82381d1ca2c0796ada001533",
+      "textHash": "066f69aa",
+      "reconstructedSourceSha256": "b2f668a403bfbf42110aa9ae5f86d51dc62b9e0e49575f4596849de292eb5d55",
+      "words": 341,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 pairs and 22 ranges read, including three lexical variants, first versus second consecration, four objections to the testimony, and the revised miracle comparison.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "transliteration",
+          "status": "draft-correction",
+          "proposedNote": "The second wordplay is yiznah (from the root זנח, abandon), not yizaḥ, which belongs to the first citation.",
+          "heSha256": "b8420d3c2dcb2f42b42f22d7e43c60204b7af3f97a458e91338f96481c9c769b",
+          "enSha256": "62c3b6679e2c4446f446bd16f51b6be0a20380457b046f6858d94821f02cb6ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "The text invokes the stature of the witness; it does not explicitly say what signs a witness could observe in silent designation.",
+          "heSha256": "40fe35d85999e6661ebc5ba09e0d9f948c1547cecea4a9314bbfd9a6e633a308",
+          "enSha256": "6aceeb0d139fbb4895c6b0954dd62fa5e1390bfdd7f899975a2e76ab61eb9a7d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "7b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4a9f0bb953735e9fd20bc27684009a48ea492b35330ca00857c189b6c767a6e5",
+      "proposedDraftSha256": "f7c146cd7a9c2cf8cedddd544e35943440bca5c7f1430f80131a8a249d8bbb50",
+      "textHash": "0fd0415f",
+      "reconstructedSourceSha256": "f26cf1107a01ef73fff6f43daf6b6e5e501d799eb591a8691c5be51b327fed75",
+      "words": 483,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs and 32 ranges checked; preserves refusal for dem'ai, rejected alternatives for dangerous animals, two revival explanations, and qualifications of aggadic claims. Nonprocedural summaries.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "terminology",
+          "status": "draft-correction",
+          "proposedNote": "Naaman's tzara'at is a biblical ritual-affliction category, not an assured modern diagnosis of Hansen's disease.",
+          "heSha256": "4223863a5920cb4cec66ada783ebffd985b3c171a5d087be9a7c2d9771ebb3a9",
+          "enSha256": "a0555e982135196961fbdabc88255fbdf0847e1ef2914747684565c5f1980ff6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "This is an ancient narrative observation, disputed and narrowed in the passage, not a modern animal-injury prognosis.",
+          "heSha256": "806fded2ac07de232715b827019d9b49b51aa698a9b84b4ad38344bbc1e86b41",
+          "enSha256": "edfc2f78012858c87a51c3b8f44e1be89db1e432dd928976666d32897bc196d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "aggadic-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The atonement comparison describes accidental injuries in aggadic terms, not encouragement to wound oneself.",
+          "heSha256": "11a803e5bfce1cd65bb57aba477fa3a2e33f3d343c1a4cfe5d53bfea8b444e06",
+          "enSha256": "3bae9949db03575fc41b6284d859efdace5ab8014b0b5619384a674fcc41d306",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "8a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c7cd526833f494977e481c74b1bf2ba6cdc1d0bf003d84b10077e67d30ee237b",
+      "proposedDraftSha256": "1ce2400d2a3a0a66de8ffc0a20f60b36e78ea774e74a4d06b005702c051c4137",
+      "textHash": "6250a310",
+      "reconstructedSourceSha256": "5ad772a7ab7bd00650c48a904aee594fddc01b18f6bb8c17819963d05c654d79",
+      "words": 246,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs and 18 ranges checked. Historical legal category summaries only, not operational injury methods; distinction of benefit versus depreciation maintained.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "terminology",
+          "status": "draft-correction",
+          "proposedNote": "The boil/burn question belongs to biblical ritual skin-mark law; avoid equating it to a modern infectious disease.",
+          "heSha256": "a01ab3ea63b95ac22069d20872aead644503ad112ad203c4b71c9c8a265109ad",
+          "enSha256": "32d9e8506fdaa1e48a62de423affeb4657fd82e0d3a8279adbb00777953ba78d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "Both proposed analogies fail; no general resolution follows from either.",
+          "heSha256": "8af555449b7b9b78b5e9eaa1a857afb252747057788b5f2941503421e22d09a6",
+          "enSha256": "4f8648efadcab9f037f2819eaba35b93556b67f2aa8647ad6f66ab43fb8b4f67",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "8b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f8939fa1ac7e6196ac70a0302c0f755b3601632d424ffba7f11944003e4b02fb",
+      "proposedDraftSha256": "403759726a28b020bce03b9f2cd466e1d986e8d9cfd2dfb6eddb4b49788f6125",
+      "textHash": "57ceace4",
+      "reconstructedSourceSha256": "7877a292a539b3996ea61b299351d69d820aeb6d3110b95e550d55d06a81f191",
+      "words": 267,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs and 22 ranges read, including both alternative explanations, the explicit textual ruling, separate implement/vessel rationales and inter-page membrane question.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "The initial suggestion of a temperature dispute is not a settled explanation; the two subsequent accounts each assume agreement on temperature.",
+          "heSha256": "60d19bafa97ef338245ed464ffe2c58a018991c3d3c858494b102b135f2c3756",
+          "enSha256": "baee32eb723f6f1be44100d79b7e1309861feeef1c70f963b9c3fe771cf745dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "These are historical ritual-residue presumptions, not modern sanitation or food-safety evidence.",
+          "heSha256": "55767fb1bc5e50a6b41371fcfb75de679692cb35e1f8f869fe861217a1ddad12",
+          "enSha256": "20a4cb42c46a1e31a5ef133992466bf24d9ad73601e0d325d8cb293dd8e00092",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "9a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ba1a29fdf7c988496a16b89f68ed56e571e140f6777d1cf46e0d59245de9915a",
+      "proposedDraftSha256": "754a35a24ea045d19297295354c95c319d5410d351be1abc4338a9305f548db4",
+      "textHash": "165c3e7e",
+      "reconstructedSourceSha256": "e128e3b77159cb90321024f6c6787c3574bd7ec7664978c465d1172c405a98b3",
+      "words": 291,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 pairs and 29 ranges checked. Shmuel attribution, provisional examination proof, divergent impurity status and successive dilemma formulations distinguished; no modern food safety advice.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "attribution",
+          "status": "draft-correction",
+          "proposedNote": "The cited teaching is Rav Yehuda in Shmuel's name; the English comparator's references to Rav are inconsistent with the source.",
+          "heSha256": "53f94ea840323540c250b28d9a8393160cd39ce9dd03896e26f742ea5db7ad3a",
+          "enSha256": "3c6680400403e2fe1b4c054a58a277f633ea8179819e5e09372c4340f4b5bd7d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "argument",
+          "status": "draft-correction",
+          "proposedNote": "They disagree in the application of Rav Huna's presumption to ritual impurity after death, not whether eating the unverified animal is prohibited.",
+          "heSha256": "79f74cdd3b8df41d2615a4c7bf6b125f385392ccb626bd0524981d908b52ef76",
+          "enSha256": "9650b99f9adc9554e9c92fc9ae17446fa2a39b1608c698267a8b560d1f339a39",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "9b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0d18ac3598b741716f5897d71ab05393d126479199c2a28fbe56d56eb569f7ba",
+      "proposedDraftSha256": "65ede4a5da8fd113ebfb33da5b8536dab6f6b078bf310d989a3599938992827c",
+      "textHash": "8b5cf301",
+      "reconstructedSourceSha256": "355fe2352d941e1b17d064819d5c186d16a7e0199e97d4f04db0a3e59ca62f90",
+      "words": 148,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All nine pairs and nine ranges checked, including danger-versus-prohibition dispute, two limited sota-based counterexamples and the pending purification-water rationale.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "terminology",
+          "status": "draft-correction",
+          "proposedNote": "The legal test is whether the relevant party can be questioned about the uncertainty; it is not a modern scientific assessment of consciousness.",
+          "heSha256": "35d70b73bd06e3a314df34c730eee7b42590bd881c2ce376e660a636d0f3d03f",
+          "enSha256": "47cdc417f561aaaa85738c1e45cf4d2596c46dc196551183a1ea9c8d9bcf488b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "The vessel case differentiates disqualification for ritual use from ritual impurity; the next side explains the remaining contrast.",
+          "heSha256": "b4b2e4c37ec3ab621f9d67d2317972833cc388e3277e860200b02e3c5e7a4129",
+          "enSha256": "b2b4d800beca466672e4ddbabe0f85b6faa80b708e75f0a6cad6cb54b6a7406b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
