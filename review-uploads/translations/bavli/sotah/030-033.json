@@ -1,0 +1,430 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "30a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "377e8f2c762779af45a5d27131a3a8960b4f0a895bf1a1fad57ccd1a892fa53e",
+      "proposedDraftSha256": "d2a886420cceb0c2dafd0c16805242fbe33dcece4b3095f33f3c5cd97d642e6a",
+      "textHash": "714ed85f",
+      "reconstructedSourceSha256": "735a75d8bb548586eb173cfb2599787a14f17903ce7706fef85a03085377ab34",
+      "words": 198,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: previous inference, five attributed tannaitic positions, degrees and challah example.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הא אייתינה ממחוסר כיפורים",
+          "proposedNote": "The objection is to the proposed explanation of Rabbi Yosei’s choice of proof, not a new independent purity ruling.",
+          "heSha256": "af8b92c733962cc9a17f5769f1a32e3e34d3f7dd9ef63e24bb173a0c4e2a81d6",
+          "enSha256": "70a8f5ec06b480aa15f8d49f59050d98dd9171be29fa7820ca0a23b299a1d135",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "ritual-terminology",
+          "heEvidence": "מטמא את הקודש ופוסל את התרומה",
+          "proposedNote": "Keep the distinction between transferable impurity and terminal disqualification.",
+          "heSha256": "26d6dc982fe259f6797aa4f1ddcc9392b89727a2d0fb3adbb59ba471e3e50ab7",
+          "enSha256": "c9342fdc8529b55eb18df699961b08fd59a8460a6a52327f9af513e633d88dd7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "source-scope",
+          "heEvidence": "חולין שנעשו על טהרת תרומה",
+          "proposedNote": "The Hebrew specifies food prepared under teruma purity standards; it does not itself specify a vow as the mechanism.",
+          "heSha256": "6e3978b8e3d8545ae579edcba741014597ea603da8df8d5f66c71cb7a2e2c393",
+          "enSha256": "bba369f16408a1ea08087553130faa65d23293af81dc1052276ad849232d8d81",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "30b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7dfdfa91ce35ad53976bd6419bc223c0f2114e788678a1f96894825c9ddb0b19",
+      "proposedDraftSha256": "c75e8506a1afa676e67ca71a9bd14e11963195bf57938d5d63f8fb5277f98a11",
+      "textHash": "0c35d56b",
+      "reconstructedSourceSha256": "8e6190c709f04d147128fda08694d0fc2c8b2203382cb6a5a30129ed06297feb",
+      "words": 307,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: dough arguments, Shabbat distance classification, three descriptions of song and infant/fetal traditions.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דכולי עלמא אין שני עושה שלישי בחולין",
+          "proposedNote": "This alternative reading rebuts the necessity of the prior proof, rather than definitively resolving the original tannaitic dispute.",
+          "heSha256": "323f382a41096dc3b73a783f469833422e4a9b637a3c2df6817ec203427cc078",
+          "enSha256": "9f93450ceb84b2e4af507f3da3848670fd5d855fe3a55ba8431d1b562d7b8f9b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "sequence",
+          "heEvidence": "ראשי פרקים",
+          "proposedNote": "The first position describes the repeated opening unit as a refrain; distinguish it from the second view of repeating every unit.",
+          "heSha256": "ea83a42a72f594db4f174474fa0a965df8311c3941f2b1184d6a0be54480593b",
+          "enSha256": "2d8a74a1ffa674c61714d95d607e8e2fa8449f67daf21ba8d97638feabd7a8d5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "עוברים שבמעי אמן",
+          "proposedNote": "The attributed claim about fetal participation is aggadic interpretation rather than a physiological assertion.",
+          "heSha256": "a726ba36e33793e7e0e19a709fded38b15e4712993eb469bd7034c05eb6f494f",
+          "enSha256": "d06d5908e62eb83d7aa50b5d624ac0c9b21dad8b41a7ac92f12a0ec421775a52",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9e989cdc28adbdc08ec14d970cc6802eeb11a804dc29aab48b52e3fa6d7f604b",
+      "proposedDraftSha256": "171cd407b23933c9a16047b6dfe138408688cd31ab79adddf240f0bd91a0af1a",
+      "textHash": "4eb95618",
+      "reconstructedSourceSha256": "a592ca6ef53e999488c071b57aa90c0d09d9c1cba37f85c05fd9a3bfcf011fae",
+      "words": 338,
+      "rangeCount": 28,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: song narrative, Job wordplay, service through love or fear, dream traditions, chapter closure and witness eligibility.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "כאספקלריא המאירה",
+          "proposedNote": "The luminous-crystal description is explicitly an attributed miraculous narrative, not anatomy.",
+          "heSha256": "7b46b2d5cd1b9c5774a7e20dffb3cedf9d065b77ab907a645c07fb42bff7939c",
+          "enSha256": "e72652c69ffcb0348bc72157ebcf4ce7d398149796de9708239247fedc728709",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "textual-variant",
+          "heEvidence": "למד אלף",
+          "proposedNote": "The interpretive issue is the written and read forms of lo; preserve the ambiguity rather than translating both identically.",
+          "heSha256": "71bfa95fd749c540e2b5de4bffc0851e209d555c1be0f2d881f4e8d4872d28b1",
+          "enSha256": "3124cdc7f628011a136928e38430b9c4a45383b4a9f53aa4d07d38b5e79caf8a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "עד שישאו ויתנו בה מוזרות בלבנה",
+          "proposedNote": "Rabbi Yehoshua states the threshold of public discussion in this clause, rather than a requirement for witnessed seclusion in this specific circumstance.",
+          "heSha256": "5edeb14f90980e30915e633bc3aea6e2e29a2bd1650f21e19e4bbef55c878164",
+          "enSha256": "170d19144c6317710b76cc7074ead8325fa915673da560e1f2f39c0f6872d9f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Sotah 31a g228–g231",
+        "source": "הדרן עלך כשם שהמים",
+        "translationDraft": "We shall return to you, chapter Just as the waters.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "f10ffadb7640d97c5802ed8942af5bd828c20a1db3854f2d03cfa033c1fd1786"
+      }
+    },
+    "31b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "778e8156acf1fdc0bbc403eba0d0836e480a92fbf47d87595dc39f927c9f97b3",
+      "proposedDraftSha256": "2b29b82b667aab5a4da289314dd1a12e64a707ea634120fa17d5282423b39314",
+      "textHash": "0edab880",
+      "reconstructedSourceSha256": "ff5525d1c51eea4360b303f97735f84c6320702fd30aecac2cbad1bae1fe6b79",
+      "words": 374,
+      "rangeCount": 20,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: competing witness thresholds, distinct case of ordinary accusation, Ulla/Ḥiyya sequence and majority versions.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ערות דבר",
+          "proposedNote": "The Gemara later assigns this verbal analogy to ordinary accusations without prior warning or seclusion; distinguish the initial Mishnah reading from the revision.",
+          "heSha256": "9c02618d6162c0810f6963ede25c1e2da9f72c9c497ce0681a7677cc35d26f41",
+          "enSha256": "a73168d2f7eb06df60f3cc5b5fae7e042cee18bfd0aa417a8befdb4774155708",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "omission",
+          "heAnchor": "אתה אומר בשנים או אינו אלא באחד",
+          "before": "Do you say that the verse refers only to a case where there was not even one witness",
+          "after": "Do you say that the verse concerns two witnesses, or does it instead refer to a case where there was not even one witness",
+          "heSha256": "246c52f9120a8a96f153d9f0d85cd0a614f231d53051de7608eaebe8eeb66a31",
+          "enSha256": "2896e7c7828ef20468660547f83508c42410b670cc5b1b788f45c81ff53f17b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בפסולי עדות",
+          "proposedNote": "The passage discusses historical testimonial eligibility, including disputed weights; this is not a general assessment of credibility by gender.",
+          "heSha256": "43ef4c7e210c18632e992f0c89d7824631c8547ffd48f161f07172ff690d8436",
+          "enSha256": "0d310f87b24a81616a2324bdea16aacd2572d2da6ddd46a35b3e520082e6816a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "32a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1c758faebfad2eac5a7cc05e36462e8873624580ddf63cd883850a3bd420deff",
+      "proposedDraftSha256": "1bd0fcf02efd611d089345f68957d54680e3c62c39cf516da8f7d9c0d8d4a13f",
+      "textHash": "ccc8f3b4",
+      "reconstructedSourceSha256": "d0c9ea409ed3d74309f3c223562443dbf5c8f4b3e40995e92c5256e868ce6277",
+      "words": 337,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: majority readings, chapter close, language lists and sources, mountain ceremony and seventy-language inscription.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כי פלגא ופלגא דמי",
+          "proposedNote": "The comparison is specifically the given variant of historical legal testimony weighting, not universal gender-based credibility.",
+          "heSha256": "5b819121e647ab4af6a68180cb15cd5c7f5cf84f37444a2c61728e072e3140ab",
+          "enSha256": "82f904fbc964b3176178aa366aa94f0df087c68d01247090147f9c43d1b4737b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "אבל לקולא לא אזלינן",
+          "before": "she would still drink the water even if there is one witness saying that she did not commit adultery",
+          "after": "she would still undergo the rite despite two witnesses attesting to defilement against one denial",
+          "heSha256": "d5170e15cb4931ac2f48acf47fdfd2607cc527e6ad029fd122c57773e22ad739",
+          "enSha256": "d099926d7f401e71e123b8101ad130dae4ff1e4411677df2823c359a6a6e5696",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עד שתאמר בלשון הזה",
+          "proposedNote": "Rabbi Yehuda derives the required language from kakha; the question of indispensability of speech is treated separately on 33a.",
+          "heSha256": "91a35a7d695720f4f1e464bfc4827911a19841694321cbd83375a69d689237c6",
+          "enSha256": "c6194ccaff3e45004bd5dc192769c57eba7559b0027335f66a417537086b4574",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Sotah 32a g60–g63",
+        "source": "הדרן עלך מי שקינא",
+        "translationDraft": "We shall return to you, chapter One who warned.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "720e8d58ef93449f66b6b55f55bf5c15c533850a1925111ce785ce17d1bb9cb8"
+      }
+    },
+    "32b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dfec47bb52958a8bacbee6c555114cc01a5d812c1110dd4636540a0f361183c8",
+      "proposedDraftSha256": "a3ff72c562fc90cee982cf00a8a789643abcfe7495a7c455a7234e5fa1df2dbd",
+      "textHash": "7436c985",
+      "reconstructedSourceSha256": "41fdb5ae0ba4563d15bd37cd4860a398c2d9f731e4c13c080444cbcdf716447d",
+      "words": 387,
+      "rangeCount": 30,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "25 pairs checked: language derivations, sharing distress versus humiliation, exceptions, Shema language and order.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שלא לבייש",
+          "proposedNote": "The initial contrast concerning discredit is rejected by the privacy rationale and should not be presented as a final rule.",
+          "heSha256": "1bc38f7776d41795b4e2aff0d7420a711cddf4ccbd517fdf5a374fe29ee533b4",
+          "enSha256": "411f6968fad26c0f33a5e95e934116385c1ea19facc6806af521883558d18d96",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "צריך להודיע צערו לרבים",
+          "proposedNote": "The text values communal support for distress; it is not a requirement to disclose sensitive health information publicly.",
+          "heSha256": "e474bf13616baf659cbdd619f4bf2d84893b278cfe28ccc8aa15dbabdaa7572c",
+          "enSha256": "50cdfdbc7a62e2530af158efc0cb3bc2a3f3ba6eedf8c6a37eda27c09efaf2a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 23,
+          "status": "draft-correction",
+          "category": "logic",
+          "heAnchor": "ורבנן סברי לה כמאן דאמר",
+          "before": "And from where do the Rabbis derive that one must recite Shema audibly?",
+          "after": "And the Rabbis hold that audibility is not indispensable.",
+          "heSha256": "f43455fd2f14ea44b8eca6d13aff354213387a38f2bbf95e0fe28c29c3e5eaf5",
+          "enSha256": "408b8ff26be3c22ea731fb0d43296c0dcb74029965c3007612bd8f61cb75c60e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "33a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "56018313259b4fdfe2d0f5f5ca55e8e254eed4db55fb57fb8c4abe702ba03ab5",
+      "proposedDraftSha256": "227006fd724114bae00b23c5f5352ba014430f684b3634ca2c8269c5f584022f",
+      "textHash": "34aa83ff",
+      "reconstructedSourceSha256": "a041b9094856c5b220c7c7c22fd9a6e7e78d8a7b0ce798d2e626e43e857428bd",
+      "words": 298,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: rejected language inferences, prayer, Aramaic tradition and alternative answers, blessings, oaths, Levites and halitza.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דאי סלקא דעתך",
+          "proposedNote": "This proposed general inference is explicitly rejected, as is the subsequent converse inference.",
+          "heSha256": "79d9288eaf5e7119d3b6929d22ef8d29f8f9e255772010641889bb8d3196bba5",
+          "enSha256": "ddfb7f98121eab38bb5cfab07b1514ae88137dfb7a522045f91b01b615b4bcbb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-narrative",
+          "heEvidence": "וכתבו אותה שעה וכיוונו",
+          "proposedNote": "The passage records an attributed narrative and its claim of matching time, not independent historical confirmation.",
+          "heSha256": "ce5aaa6cef970a699f53e2513724f1feeac9785eb0d0846166c3a4847b2c61c5",
+          "enSha256": "5ad558311d3af3b5c369530a9fda17f9db51c5afb639b6db06710770398ded24",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "exegesis",
+          "heEvidence": "מכה ככה",
+          "proposedNote": "Rabbi Yehuda derives two implications from the longer form while the Rabbis do not expound this difference.",
+          "heSha256": "2a8b7e6acede3cd2fab17e662e6bab9b68cdf43b5ec2b9cea1a51f986036a756",
+          "enSha256": "4a6f8c78a8dba07a5cd09bc6ccbcd86aa97eee0a31f3b05ac68005a3f3e29d45",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "33b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bf8e32cd7bd316a5edda744ab6a9bd762c503e0341e3ec0bcdefe9cf6245c553",
+      "proposedDraftSha256": "91aafc3e6a8f4ca16387cbb668247dade3a663d855f1d2f13264338fbf705100",
+      "textHash": "fa080e1e",
+      "reconstructedSourceSha256": "9f4f0e409523224dc8c4c6baf60730e0a398195cd6033bb3a9a5dc90a036a0d9",
+      "words": 334,
+      "rangeCount": 15,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: analogy transmission, geographic readings, polemical account, alternative route explanation and Ark carriers.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ענייה ענייה גמיר",
+          "proposedNote": "Rabbi Yehuda’s transmitted verbal analogy is a distinct basis; the other analogy was not transmitted to him.",
+          "heSha256": "cbb42dbd7bf39280ce1587ea4802a037bfbe9af7361cdc34e4981f843e1b5e2e",
+          "enSha256": "81654e23c58dd5a73317f4432777c0960237e3713e51f5bd42d7cd0b4f39153c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "זייפתם תורתכם",
+          "proposedNote": "The statement is an attributed ancient polemical exchange, not an independent finding about modern Samaritan texts or communities.",
+          "heSha256": "aa7f07106eeab1a14f1558c5a6af96e902430d0940c97954079215b77ef89416",
+          "enSha256": "e7174b3efed1a62dd3353a12885d4cfa4b47926bf7c3c49ba26a39b353995455",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "להראות להן דרך",
+          "before": "easier to transverse",
+          "after": "easier to traverse",
+          "heSha256": "90f27990d9a7810222c7ad5f93af5cb9abdbecf3bdf4f429cf06a49e70c08daa",
+          "enSha256": "90e1606dd16ea59b2ce73894282115333af62f68375107d7666a30dea90d00e4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
