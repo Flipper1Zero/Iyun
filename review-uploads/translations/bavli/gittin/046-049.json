@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "46a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "af9a0d09d4641168501b9b24db1424aa6a4c785e30dd6f5688be5ce8fae319e4",
+      "proposedDraftSha256": "808ca169ba668e97e5740f930547ed293afa6cd9fbf6179b38bc34be7b3734a5",
+      "textHash": "a8164a87",
+      "reconstructedSourceSha256": "dc81a94e94f4870ce560347cbd0d5b79d27e8eaa8e4a660199ce7115deee7948",
+      "words": 345,
+      "rangeCount": 20,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: two reasons for remarriage restrictions, baraitot, Gibeonite oath, public count, vow types and husband’s vow.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ונמצא גט בטל ובניה ממזרין",
+          "proposedNote": "This is a concern about the historical legal status of a divorce and lineage, not a judgment of the children’s dignity.",
+          "heSha256": "d15381ceb04a0a3c2bd812b8609fa5c4a73c000f3f2380ce81a6577856ba9698",
+          "enSha256": "b50574b9077f8aae9855cdf680603a891c771f7d17386963983da52075a2b143",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "reference",
+          "heAnchor": "ולא הכום בני ישראל",
+          "before": "in the Torah portion describing the interaction of the Jews with the people of Gibeon",
+          "after": "in the account in Joshua describing the encounter with the Gibeonites",
+          "heSha256": "21d7619dd741d7114740b4ba5c5b7999082fd4cf5de56bf57f965e76e92ce31c",
+          "enSha256": "931272e32111874a2e2e6972da3cbf4bc4bc640708e38856592dafaf29b08747",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "reference",
+          "heAnchor": "דכתיב עדה",
+          "before": "in the Torah portion discussing the people of Gibeon",
+          "after": "in the account of the people of Gibeon in Joshua",
+          "heSha256": "d9972652467d1bdece4e66da2defacef03f4ae2c0d474fc45bc806289052bcf1",
+          "enSha256": "b21627a29ede4da623e33af7b7250c06f7cbfee51924118db8da06bb59802796",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "46b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a986d28d0336df850751604a07b8b5488205abdd17fe3564d9da71db4b030f50",
+      "proposedDraftSha256": "bc142afc6b18771a2d94456e43d3ccc02c009d79db5a1dc610f4b67a3ba52d66",
+      "textHash": "0af4dc77",
+      "reconstructedSourceSha256": "1a835479a148b1bde97cbd3ec9b5771648211deca93affb69d8e73dc3cdb1e9b",
+      "words": 327,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: konam, public-welfare readings, assumed ailonit, attribution dispute, doubled condition, repeated sale and two captivity narratives.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "משום אילונית",
+          "proposedNote": "The ancient legal category is a stated ground relied on in the divorce; the narrative tests it against her later having children. It is not a modern medical diagnosis.",
+          "heSha256": "0292bdb1261d35779855ab88416233eee31522ead403d8ef7ebbbbec0211b1cc",
+          "enSha256": "345132702d33afcf1334c64e98704b646b536644e847c0d45e293d5dc6424b53",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שתיקותיך יפה מדיבוריך",
+          "proposedNote": "The Mishnah depicts a disputed legal argument about challenging divorce; it is not advice to silence someone seeking financial rights.",
+          "heSha256": "a954b11bcd530d2951bb2b9358b313d966712353c60c66ffdb3c03ba7bc5fe47",
+          "enSha256": "05b27bea7b200b3c7db5b1e75f872095fc60bd05184a4a4473b34d150692cc5b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "לעולם לא תיפוך",
+          "proposedNote": "Abaye preserves the attributions; Shmuel’s reversal remains a distinct alternative, not an editorial change.",
+          "heSha256": "b62233b8408062e25e85bdde8ba7f5997e824d314dcd91a73d74de2829870a05",
+          "enSha256": "863aa8d5594b16f06e3019293d8b27a9521423cd890e9a826ad07f29a7cc64d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "47a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "839e7e39b461e03d47bd45e35561550160322c27b68932dc53952d59c56fc0fe",
+      "proposedDraftSha256": "35600bb3f9a661a139a7b2989c6d49270e83f0aeb867274b1d6f9b586ff3e786",
+      "textHash": "b0762467",
+      "reconstructedSourceSha256": "fd6524cce4e3712cd348b601b338d6a07a70059e6f820f2e1a138e887acfb5dd",
+      "words": 368,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: redemption debate, historical narrative reviewed without procedural expansion, first fruits, ownership and processing distinction, gleanings and Syria proof.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לא קא שבקי לי דאפרקינך",
+          "proposedNote": "The narrative describes a historical disagreement over redemption; it is not guidance to withhold emergency help because of someone’s religion or conduct.",
+          "heSha256": "a069ba5eff30f10257ae65136f28a0da941fcfcf9e384ca8f528b1d19722d8fb",
+          "enSha256": "de856a3912eaf3144bac37f18bbab94104747f7e06a129ba4acce41cb4e7e9a2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ועזבו לאחרים חילם",
+          "proposedNote": "The passage describes this individual’s attitude to wealth; it does not establish a general instruction against saving.",
+          "heSha256": "95788e891ad3fe9a5c49de59ef42cf7a10c9dd3d288a86837d98b41e8699fa57",
+          "enSha256": "dc5e25826d6be8d5176757a4053672c95702d9921b3a4e1b1b9b2b64c64b443f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דיגונך",
+          "proposedNote": "Rabba’s distinction turns on the identified finishing stage of produce, not every aspect of harvesting.",
+          "heSha256": "dbe7c9638c590fa6627d92fa2670f88b99f01012591a30eb7ff6ec0623d43b73",
+          "enSha256": "bef2f4c0bd89225417d724c2511ff6080e12a2f7db502171cfcc1e2081c4a344",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "47b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "14c0437d875a483ab7092c779ef08b208cda171dbb3437b2789166c0a03aa9a8",
+      "proposedDraftSha256": "a0494a915aeb815a3fedd003a6e3be1042ed8abb92d6d60cef08101299702449",
+      "textHash": "918f374d",
+      "reconstructedSourceSha256": "afbeb2e4684978f328e788b9b3a169cb01917fff82756ce30ef2e8680aadf96b",
+      "words": 259,
+      "rangeCount": 25,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: partnership, Syria qualification, first-fruits enactments, produce rights, wife’s field and same-person taking and bringing.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "עד כאן לא פליגי",
+          "proposedNote": "The partnership inference is followed by a counterexample placing the source in Syria; it is not a definitive ruling about all land.",
+          "heSha256": "2c1cb93bffb4ce0dae19cee0bcaa3b0326982055747ae117a7081f847d66c029",
+          "enSha256": "4165270ae58ea7effeed7be1fdfc94245ede5dff67bba4e07e4db4b06709c189",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "chronology",
+          "heEvidence": "הדר תקינו",
+          "proposedNote": "This is a second enactment reversing the first after the initial policy failed to prevent long-term alienation of land.",
+          "heSha256": "6586099b6c102ffae9868dd1b865d4127bea36d074ba33960830d76cec2c08c8",
+          "enSha256": "5339f609129e37a732fa38fdbdbb1cfccdef1ea6c3b0d721c616e2364a75fb76",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ואיכא דאמרי",
+          "proposedNote": "The alternate report reverses which sage raises the objection; both responses preserve the disputed principle.",
+          "heSha256": "c80b1bb6598c10ed009f827946ed2c974af29ff56a981c673e16ee760a4f36d6",
+          "enSha256": "e9ecfc8f16c666cabf40d9a1d0f28d68c856b645dd317185b49ac23c1c3a1dfa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e24ee93099b8c021634ca4262b6a0abff26f30aa09bdd87ef03e92acf1d6c34f",
+      "proposedDraftSha256": "50981f14dfb32be78635d30147fdd11f6f995ea14ca7d5ffc0b3d43588786bfd",
+      "textHash": "442789a8",
+      "reconstructedSourceSha256": "3083d4009a699fd2829210a256bb15fddae47c9dfd1d238239047a5d5bbf84a2",
+      "words": 384,
+      "rangeCount": 34,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: Jubilee and produce sales, trees, first-Jubilee explanation, inherited field derivations, brothers’ division and coherence of Rabbi Yohanan.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ביובל ראשון",
+          "proposedNote": "The first-versus-second Jubilee distinction is Rav Hisda’s explanation based on the expectation of reversion.",
+          "heSha256": "357b7229bfedf8ca326a7835800020f463fb4ca42886cd254bff6a4e65ac1916",
+          "enSha256": "dbee213af475d83509243a1b160cd9dddae97ef5e41150834b41b3547515ee3b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לעולם אימא לך",
+          "proposedNote": "The competing views on an inherited field are not conclusive evidence of differing positions on ownership of produce rights.",
+          "heSha256": "a1da4ef0816e0ea5c6c070f2492ae7839e3f0d3bd7d6aee81380fef1437392cb",
+          "enSha256": "a93fec884f4cba55033a37c9c74bf875d1df9f20f95ba945b09e049aa2d8d326",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא משכחת דמייתי ביכורים",
+          "proposedNote": "The larger discussion distinguishes bringing from recitation; the argument concerns the ownership needed for the declaration.",
+          "heSha256": "ba66c2559785c4fca56a4621bd10ea961bbc63b8789c2c245710f71d24bce3e7",
+          "enSha256": "76b222c7ae50131310d70eb2b212d2ed6ca6bafe44eef0511caebbdfe8af2c5d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7cd45a4de0e7e9818ac1425f2a6255c1205f6977cb9e25e1320101e6632f90a3",
+      "proposedDraftSha256": "196c6d504a3a9a012e8b59b087405a64d158eb31c7b28a6a5a9066e3b0cc60f8",
+      "textHash": "2e7a2036",
+      "reconstructedSourceSha256": "5b3e0d30808884761e9a3d3161281947bdb6be169dad3ee5f8959904d16449d5",
+      "words": 221,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 aligned pairs plus missing chapter colophon: Jubilee verse, firstborn, legal authorization, three land grades, lien priorities, damages appraisal.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ולשבח קרקעות",
+          "proposedNote": "The rule restricts recovery of enhancement from already transferred liened property, not the underlying claim against the seller.",
+          "heSha256": "69f8bd6bc810c9aaec54920b30e3cfd1702470a1a45e85ae0c1a3a265ef2f76d",
+          "enSha256": "7a46fa89c4695d447d60dafcf25d737a228d82ad4498aa8b71e8d37f9226211f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא צריכא אלא לרבי ישמעאל",
+          "proposedNote": "This is Abaye’s explanation of the ordinance, not a universal attribution; Ravina supplies another reading later.",
+          "heSha256": "01712bd70a20c3af44dbf49f704decc1a8e2416e2b98720ef26b30ac8da420ce",
+          "enSha256": "346b7c16ca2c602f9a5272e65fd3e78c410bc913ad8a41a03d2b56af96365b2d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Gittin 48b g42–g44",
+        "source": "הדרן עלך השולח:",
+        "translationDraft": "We shall return to you, chapter HaSholeach.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "1c42bb8c3fd460ca9dfa45dd43e084090d8ac7318c139571944af17af242b741"
+      }
+    },
+    "49a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ac82151280c81eadb0ed75d908b368236f02f95403b09bd636f31b783369fd51",
+      "proposedDraftSha256": "0edc46b0c06702f03a0ddb0b40b643bab46404e10e1ec48779cf8b3ab40f1811",
+      "textHash": "6c92fd28",
+      "reconstructedSourceSha256": "7b005de7f863b15777aca56f14072100e142016519e50e3993d6723196281e0a",
+      "words": 233,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: injured/damager standards, verbal analogy, Temple pledge alternative, creditor comparison and Rabbi Shimon ben Menasya.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אהני גז\"ש ואהני קרא",
+          "proposedNote": "Rabbi Yishmael combines the comparative standard with the literal reading to avoid collecting inferior land that falls below the benchmark.",
+          "heSha256": "8ed5dbf1b3f70dbd261fef3b66c04323bdb9813274eb9276bea765feaa8b910e",
+          "enSha256": "cf5972acdc1b10d15b23283550a2807bd7a792fb885d2215a32f30bd04f7b919",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלא לאומר הרי עלי מנה",
+          "proposedNote": "This interpretation is temporary; the subsequent objections return the discussion to damage involving consecrated property.",
+          "heSha256": "20e130ea2c53d2579ace76566a914e1c7fd924428d155d43eec58e8ea06bc6b7",
+          "enSha256": "872c51b5160b43a2d74d65a3ef50b2a883a1727b1a0450caab383bf2ebfd7920",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דלמא דכ\"ע בדניזק שיימינן",
+          "proposedNote": "The suggested shared standard is rejected by the wording and explicit baraita.",
+          "heSha256": "c1596f4f321b74f0d13b8c126ebdabef1e73b62525fb43e823634e107c4c603b",
+          "enSha256": "0fb20549d547fba580f8fa95eb532d41efe96f107d028b034b656cad8d009773",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "49b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "359fc829da1b42f950b2c81b19e15ecf289b4d8d7ce0d5af2ad601217efa3d83",
+      "proposedDraftSha256": "96599301a3f380059afddab9519d9a620d5f4c93279d3520549f98cf172d1821",
+      "textHash": "cb76fca8",
+      "reconstructedSourceSha256": "cc4f3dc544247bc6784a0a34a9db01d1a6f264db51daed059b6c776f583db899",
+      "words": 439,
+      "rangeCount": 38,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: explicit damages rule, public-interest rationale, creditor incentives, settlement grades, competing collection proofs, father as guarantor and exceptions.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אשה יוצאה לרצונה ושלא לרצונה",
+          "proposedNote": "This describes the historical legal framework of the argument, not modern permission for coercion or disregard of consent.",
+          "heSha256": "fe5aaedec4c726d084274283b2cf69a65ff1120ec21135aaa0d4a55621750687",
+          "enSha256": "8e2a205e85267be92eb88ac92db074c9be245fa290421166de8e0c5c26440150",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "כתובת אשה דלאחר מיתה גביא",
+          "before": "payment of a woman’s marriage contract is only after her husband’s death",
+          "after": "in the case presented, payment of the marriage settlement takes place after the husband’s death",
+          "heSha256": "3753e5c674c72daca8034b7c1bf0ad3d3413677ddc805e9db61598d24d59f2fd",
+          "enSha256": "ea569ffe2f0d06066362d6896a2649552dabf6cafbbd9350f3930b2be56cc457",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "ערב דכתובה לא משתעבד",
+          "before": "Therefore, even if a collection is made, it is only from inferior-quality land",
+          "after": "Consequently, the ordinary guarantor case cannot account for payment from the father at all",
+          "heSha256": "a0c1f726b947640ebd7c656c794aadcde09dedd6aad6acd3516684b39e092602",
+          "enSha256": "d987924bd327333a9242343eba2f8e74fa86cc31a062312656a4e6101c01222b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
