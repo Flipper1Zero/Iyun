@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "2a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "695f72bb77c015db2edfa737005d3d67f45d17c03e84be7514401c538b93bb05",
+      "proposedDraftSha256": "8d4e63fd7f1093446499fe6090d6199a0a4ca0f1e9480bff1065b2e91497a22f",
+      "textHash": "5e1cd516",
+      "reconstructedSourceSha256": "15184c486d7c5214e62e46439602dba8968eb78a7dedc62952dce9eaa103928f",
+      "words": 224,
+      "rangeCount": 19,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: festival commerce, competing spellings, preliminary and replacement proof, transition to the future judgment discourse.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "עובדי כוכבים",
+          "proposedNote": "The pinned text employs the idol-worshipper wording while the merged witness uses goyim. Interpret the historical context rather than treating it as a general statement about all contemporary non-Jews.",
+          "heSha256": "a22380369d4108d69107af7ef5db3c966cff1887a78b62cd78709e319c45153c",
+          "enSha256": "803ef05d2e31bf269e788e48a415e70abba474d52ad377ded75ad1600fdef9d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "יתנו עידיהם ויצדקו",
+          "proposedNote": "The initial Isaiah proof is challenged and replaced by Isaiah 44:9 below; the two readings themselves remain recognized.",
+          "heSha256": "965944cec49e98c7af2e60bcd4fe4ec46ea7694a8387982d30fc27b5a0680aac",
+          "enSha256": "0a577b8707c418b0f0f8bc56baefb2e218686d7f8eadb3e5ef79bf852ddd1680",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ואיתימא ר שמלאי",
+          "proposedNote": "Both transmitted names are retained for the same aggadic discourse.",
+          "heSha256": "c44e3a66b6fdf3e46381fe9a446b397f1832b7805807ad6325e32ee88d82ab87",
+          "enSha256": "37a5f8455e974bb6cc671311462792b0a57b141d4b372bbcee89b55c4be9dc1e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "2b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d65e17b6bc977e65950f4bec9b0d2a8af1f86394cf88bdee156a45d889d22fbd",
+      "proposedDraftSha256": "68d097161dbe8a7da65dcf616499b335a6c6e3299b8b1d10573820e5fdd5c133",
+      "textHash": "a1520a37",
+      "reconstructedSourceSha256": "842279c9e1e23431a1be83fabc6d56cdca36a40ea5b8209c8084c1bdf4ed0d33",
+      "words": 554,
+      "rangeCount": 60,
+      "oldRangeCount": 60,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: order of empires, Rome and Persia’s claims, other nations, Torah offer, coercion argument and Noahide reward challenge.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "טבעה יצא בכל העולם",
+          "proposedNote": "The expression evokes worldwide prominence, possibly currency or reputation, not proof of moral superiority.",
+          "heSha256": "2902e46f5d01955d30cab027f02193f6ada9dc8136f21644933bc2746ec36f07",
+          "enSha256": "120fd48025f044c4f4a6037bd2c074d87173f4f6087b49cca1967f97279142da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אלו פרסיים",
+          "proposedNote": "The bear comparison is an ancient aggadic ethnic stereotype within the symbolic reading of Daniel.",
+          "heSha256": "56bdcbcfe1b0ab84219b721c921d5294812df696ddc9de6785b1a0aa0ca6dbf4",
+          "enSha256": "fe33968646ef5542d9caf96130cf99bf0737e4a4178b719b0edb1409e3d10e25",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איתגורי איתגור",
+          "proposedNote": "The apparent release from obligations is immediately challenged, and the next side limits the meaning to the character of reward.",
+          "heSha256": "72c838f37b82eb67695d1169d052f68782168b21338cb16cd98e4483b611e353",
+          "enSha256": "7e9bd30793e9b6b502dc722ce31a78d3559e9fb4835733e0d6d0a3b17c0f74c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "234b397db2de0df5ed883f29c626bf1130c2730ad4c802384174eb815eb52b66",
+      "proposedDraftSha256": "10255560cf7cb4e7496290641f95486f370f84145f365b1e5160664ba1a30bea",
+      "textHash": "257e6916",
+      "reconstructedSourceSha256": "3010f619bce35e4078e2cdaf651fe31da1c02bd2f0bc4778363b385f5063a160",
+      "words": 427,
+      "rangeCount": 36,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: reward distinction, witnesses, cosmic covenant, new trial, timing of mitzvot and sukka challenge.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "האדם",
+          "proposedNote": "The proof affirms the value of Torah study beyond Israel in the stated discussion, and defeats the no-reward hypothesis.",
+          "heSha256": "6b1149bf1a2cc097215e6aed77be24b31b5c440ecd23a5471e2a6a412a8d5d12",
+          "enSha256": "c842fcd408d2131bf984e19858f78db706e53794085acdd63793f6b55af158ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "בתחלה יראה ולבסוף שקטה",
+          "proposedNote": "The sequence resolves the two descriptions of the personified earth and explains its interest in Sinai’s outcome.",
+          "heSha256": "b1ffb05cd8a7d942ef1fbc208ce8bf224d4fabfdc5ddfac5e06fd889adbcd31b",
+          "enSha256": "819b1f310b067c6d05fc4f704e6e463e552d0c98e0bdb0f6573b6df4aea44c93",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כל אחד ואחד מבעט בסוכתו",
+          "proposedNote": "The next side clarifies that departure under distress is allowed; the criticism is the act of contempt toward the sukka.",
+          "heSha256": "4c22c9451ff297e56a5fb2f9aaf0c3bf136798318feedb65b821dd8406d2a747",
+          "enSha256": "dc21b2ac85df4e37570099631795d3b7408e39d9d6c35996e6b0298e3d204b2e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9b588c5bf9d04ddec8dbd361e95e81fe88ea8003437285421fec8108f2595c8c",
+      "proposedDraftSha256": "b0c0325e03feb9f8a56262088382cf9d9195f47c2e8f687ac8b5588ddca3e256",
+      "textHash": "19312f86",
+      "reconstructedSourceSha256": "6ac64730d1989129c2614bd2db6cb49c3d6dc89ba5233bda772caa09b9846d49",
+      "words": 613,
+      "rangeCount": 57,
+      "oldRangeCount": 57,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: sukka exemption distinction, alternate aggadah, divine laughter, four periods, nighttime alternatives, study and fish metaphors.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "נהי דפטור בעוטי מי מבעטי",
+          "proposedNote": "Permission to leave a sukka when distressed is explicitly distinguished from the narrative’s criticism of kicking it.",
+          "heSha256": "bb96e717ae904bb68229b685b31ffec44892735a41102b83275070be4fdafa23",
+          "enSha256": "de3ae7fb134b48e8c8cdde6489d00abbd480531c504c3ee4e5be17ef3ccecfce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "גרים גרורים",
+          "proposedNote": "The narrative describes self-attached adherents rather than formally accepted converts, as required by the preceding objection.",
+          "heSha256": "531b61494a6a4eae325e20bd720f12ed856ee19c953a0082ed4f17a07f5db205",
+          "enSha256": "b916932d31413d9608041969ecf1ac8d4259389af44e923e1c228b24f159a30b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "חוץ מצנים פחים",
+          "proposedNote": "The maxim is part of an ancient homily about avoidable hazards, not a literal medical account of all illness or injury.",
+          "heSha256": "718e61ad74d2fc0757d22ecbf3910dd00fb9e923b455a36b7dd7bf36f5aef85f",
+          "enSha256": "f338ea9752c52478cc8a972aec86349137c4e079ef4f5bd764c5e6eac523f4ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a8c431309c6114d43fae2967fc7de78b717ccc0a5378aff71a468568dd5ec090",
+      "proposedDraftSha256": "6c8237c67bcd83d08d27d1afe4db38965ac880fc53ed46ff29f138c5750e4410",
+      "textHash": "5a94f516",
+      "reconstructedSourceSha256": "45f6b72185f4ce53e1e5102e25a8c6b8920f29ec67b4f7d3c76013cc579c3891",
+      "words": 649,
+      "rangeCount": 52,
+      "oldRangeCount": 52,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: sun imagery, government metaphor, conflicting divine attributes, conditional judgment, Abbahu parable, righteous and incomplete righteousness.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אם יש להם זכות אפדם",
+          "proposedNote": "The homily explicitly conditions judgment on examination of merit, rather than ethnicity alone.",
+          "heSha256": "fab93d2195b6b6049944d49e910337151542ced5ea456911df9d36151633b008",
+          "enSha256": "03dbc01c0e986f9db16012ee65ff90fb9026e4e768b6d54c26cafc365b5894e5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שהיה בידם למחות ולא מיחו",
+          "proposedNote": "The distinction turns on the capacity to object and the failure to do so in the story, not an endorsement of collective punishment.",
+          "heSha256": "988ada2f2e562c8106f540d776f203e8afc738ab574fcaa8952658fb940c075e",
+          "enSha256": "6d44f442de7eed46dee58b724e32ba5d50fb91c90526fdb94a12a8a8ddca929a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "כאן ביחיד כאן בצבור",
+          "proposedNote": "The explanation applies inability to withstand indignation to an individual and the recurring indignation verse to the community.",
+          "heSha256": "111e6a444064fc8e96c35a1a2cd5679e8b29cb03840cf9670478da1aff9a6dd0",
+          "enSha256": "d98321187b6260a0716b2437ee00cf72fcb0e91e875ba1c1b52d4006200c546f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8aa4ff7876899f668d0ace054e212c1168f06640e064aef837d92bd6ce7dd0fd",
+      "proposedDraftSha256": "15552dcfa8772163320d2fd7bc7ca25d7247ccd2225aad6f93205a91c728ee79",
+      "textHash": "9805e28c",
+      "reconstructedSourceSha256": "860ccd41b96f69a2d8b965dd49107492ed3caf8862b448fbe44a74a27caf9749",
+      "words": 593,
+      "rangeCount": 45,
+      "oldRangeCount": 44,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: Balaam wordplay, divine restraint, mercy narrative, individual and communal prayer, two scheduling answers, witness and repentance teachings.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "משונאיהם של ישראל",
+          "proposedNote": "The conventional euphemism refers to Israel itself; the pinned text also contains an intervening variant wording. Preserve the source rather than silently editing it.",
+          "heSha256": "a9734850497143caef97b4b827a4d1b31c4145e89ba0013b560458baeebe05cf",
+          "enSha256": "53933e41b6c0173494819f28e9f8f88f20ed13a9deba2fab8e360c7828e3fa9c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "לאו אורח ארעא למיעבד הכי",
+          "proposedNote": "The narrative’s conclusion explicitly rejects cursing an antagonist and appeals to mercy, rather than presenting a practical technique.",
+          "heSha256": "accae6581cbacef1494f9bc1f91f70f47a2f15ad57d8a4577858f132e08f4d42",
+          "enSha256": "3e44f82d3ce38074178b6b0d2939b79d2d0c5702a3b82ea93f1c542eb4e88926",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "draft-correction",
+          "category": "typo",
+          "heAnchor": "בעולם הזה",
+          "before": "this word",
+          "after": "this world",
+          "heSha256": "acf2bd6389a22d77849fe9eeed6330f60901ab9c65d5f6fe648afc18a2191fc3",
+          "enSha256": "64923967f9b86db1b7a1fe490b3c47d979b6ab6472aad8de6c69e5a96ec9e82e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "46aeb8cda19749d1c42dd8a679f8809706603a2d0e4a911e31523ff7059bf500",
+      "proposedDraftSha256": "a4df67a809fbabd403779a1bebbd2fc657f0031464ea9dbe3702ea60b7e0d807",
+      "textHash": "a1379c5c",
+      "reconstructedSourceSha256": "ea6b0503ff221741300af9a8ea4c3f627b205b690944bdfd5785abd0c199d131",
+      "words": 636,
+      "rangeCount": 60,
+      "oldRangeCount": 57,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: repentance analogies, mitzvah and transgression images, offspring objections, conditional verses, competing mortality accounts, supplication and ingratitude.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "lexical",
+          "heAnchor": "וכבוד ה יאספך",
+          "before": "shall be your reward",
+          "after": "the glory of the Lord will gather you in, or guard you from behind.",
+          "heSha256": "f777ef277d8477057a3ea060a3b0eee82c0494455991a1180ec6b1ad98d92ad4",
+          "enSha256": "5e86c332e6579207c5dd7baf58f62ced5a462518c8b0983646f226c79875903e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלא כמי שלא באנו לעולם",
+          "proposedNote": "The Gemara explicitly replaces the literal denial of subsequent births with a figurative reading.",
+          "heSha256": "69a045b8118ef93facf8335bc82762986568d626b064c924b897bc3613770787",
+          "enSha256": "50c11551c70812937eb40e00591a8f7778c446b388491ec6394c1bd232f55807",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מצורע",
+          "proposedNote": "Tzara’at is an ancient ritual category, not equivalent to modern Hansen disease. The surrounding hardships are figurative, not claims that those affected are less alive or valuable.",
+          "heSha256": "01390ee1f448c27b29c7f5863d8aef17882d8e334c899d3aad2abf41dbb89b3a",
+          "enSha256": "1245e17a0924dc619997474b114891b7a02fb466cd1e63433aa3e7867f5534fb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f9b8333f7cefd88092a327f26edd08fab0652ae84e0bbaf19b51b66feed28ad7",
+      "proposedDraftSha256": "cb93a4c9896b0eedd37bafd0eaf2b9ee897032f934e0ee6955708248095d0b0c",
+      "textHash": "d0fcc5d3",
+      "reconstructedSourceSha256": "30b86dde0fcf2df119f35129b652ff4d9d099d15e5c532f583999742b4041fd3",
+      "words": 280,
+      "rangeCount": 26,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: ingratitude and forty years, Torah and kindness imagery, return to festival commerce, one/three/thirty days, sacrifice eligibility and tereifa challenge.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "עד ארבעין שנין",
+          "proposedNote": "The forty years is a homiletic inference about deep understanding of a teacher, not a universal minimum time for learning.",
+          "heSha256": "905ec2731726da34ba83a9c0804a7339855831f5555babe069690095a0579a74",
+          "enSha256": "983fe35f8a85a80d6196e2547c6359acae800ee1e101ba11c293a977179e453f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מחוסר אבר אית להו",
+          "proposedNote": "The contrast concerns ancient rules of sacrificial eligibility, not veterinary or animal-welfare standards.",
+          "heSha256": "ec002b87f8a5bc81f1d7d54972b3cac01b6373716b9000178974af4322b47662",
+          "enSha256": "b6ebb1a454fbb37e2621a837d104e9ffdd84bfe71e2320a7187884811f9405eb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "למאן דאמר טריפה אינה יולדת",
+          "proposedNote": "The derivation from seed depends on this disputed premise; the other opinion is considered on the next side.",
+          "heSha256": "f2b10f611408b34ca52deb54f7346c77ace8a224fa7031b0cfb33cfad76a436f",
+          "enSha256": "6cdc18bcd691b45fd41db980de7b30a535b6511ca037936cba5267ddd7c549d2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
