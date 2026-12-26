@@ -1,0 +1,415 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "74a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dc586327acca53bab322b26b862fc0b8f6a0bc152b11c51b9a4a73be5e999bcf",
+      "proposedDraftSha256": "4ea10500ba01d51431ee55bdf308d8ffbe32e373c90fb5ab5a5ae42c1e0f5ead",
+      "textHash": "c2a58891",
+      "reconstructedSourceSha256": "8381f1db772ededa443d1aa76891f1a4a7e300a2ccd90051d6a7737cb3e50a79",
+      "words": 297,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs: prior rejection dispute, analogy of mixed rings with qualifications, corrected subgroup reading, compound uncertainty dispute and next-side question.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "רבה בר אבוה",
+          "before": "Rava bar Avuh",
+          "after": "Rabba bar Avuha",
+          "heSha256": "c742de47c0511d5025241a3c1f02646e9853535e83cda7d294ee717109d31ceb",
+          "enSha256": "d63f99695af23c05ab82fd2b74f1391c114f6c9dcaf712974a196bb5bcd9c870",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "numerical-scope",
+          "heEvidence": "במאה טבעות ופרשו ארבעים וששים",
+          "proposedNote": "The source speaks of a hundred-ring mixture subsequently divided as forty and sixty. The comparative added term permitted can create an apparent one-ring counting inconsistency.",
+          "heSha256": "92c9205a37867fe75b52acec2bcc5508f4cd107c37f650640257eeb7ded6168c",
+          "enSha256": "2627230da90fd8da450712bf22328f256c659e4c4a4604660d176fa41cf76d47",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "סבר לה כרבי יהודה בחדא ופליג עליה בחדא",
+          "proposedNote": "Shmuel agrees with one portion of Rabbi Yehuda’s position and differs in the other; do not imply full identity.",
+          "heSha256": "e7a47e3a8323e30efe566c94cac3aa23e3ce1a8bbeb6ef77dc9172d813fb334a",
+          "enSha256": "1aba5955dbde30cc14c8547e5b33ba37fb93a9966e98ecba01f67d734def44cb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "74b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d27e17c7e0b6476fb3c92ed14781fe380ee15c556a64f7f08fb050cdb182a3a9",
+      "proposedDraftSha256": "24d3b104fd497bc98aaad2f3fb935cd59c5c43b2b72c6f8a16149803458e4bca",
+      "textHash": "92378a5e",
+      "reconstructedSourceSha256": "f7b7e064cb00f6c522760f487ec6bd80636b2d0e11109c833894fc367ffe4683",
+      "words": 284,
+      "rangeCount": 24,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: total of three, alternate source for Shmuel, complementarity of mixture cases, differing barrel/fig scope, corrected after-the-fact wording, ancient disqualification identification debate and owner obligation challenge.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "פותח אחד מהן",
+          "proposedNote": "The initial formulation is explicitly corrected to an after-the-fact case in the next segment; preserve both as part of the debate.",
+          "heSha256": "fe44a1df8488b1bd6ec8cca0dd9ee621ade60da152641986d15326462a788e40",
+          "enSha256": "a1ad1f76a1f551ebb228e098155b2c9eaa8969cac09cf129b11d39b4edde2d80",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עמדה צריכה מעת לעת",
+          "proposedNote": "A disputed ancient ritual category for an animal after injury, not present-day veterinary guidance or a diagnostic protocol.",
+          "heSha256": "dca6622dfde4a08b1dc913559abd6c18fbad7c456cbaf7915dbc6524052b5c4b",
+          "enSha256": "34e8b5bc0bbf1be8143b0c1bec2f0ca5810fcb4022dba6f05ddecfcb11c929da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מידע ידיע האי משיך והאי עגיל",
+          "proposedNote": "A distinction asserted by particular historical scholars to explain why they reject the proposed identification problem, not an independently verified medical criterion.",
+          "heSha256": "1119be855e4c31a339e3b50b0248629f53935cba80599a647f84a618b0fe111b",
+          "enSha256": "f8e42263d0052561cfbea35a15af36ac4b9e92a2acf89ff46e496847456dd1e0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "75a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8099d4dc5abda41b6eb9071e5df4374787273c60ff4da7f0712a6c4209a1213e",
+      "proposedDraftSha256": "eaafc883c76256bc0a9fd5f43634fdfdc5531068e487aa28753a56a0d21abde8",
+      "textHash": "4a04dd25",
+      "reconstructedSourceSha256": "2d4258855c2376ed55717dc283e9bb00b94646a82ba4fba0bb4c0bb28719bf13",
+      "words": 151,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs: apparent living-animal counterexample, mixed-versus-separate cup reinterpretation, and opening of measure contradiction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שנתערבו חיין",
+          "proposedNote": "The original wording apparently distinguishes living and slaughtered cases; Rava subsequently reinterprets it.",
+          "heSha256": "acfb37c218f2394710d87654fdcef7e285e412b1d3d43030a67cc3128034cac3",
+          "enSha256": "079fc228f1934131d9df5771a456e09e317034bc415a85b923175294cb9ddb23",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "רואין את המתנה",
+          "before": "the blood of the placement given from each animal",
+          "after": "the quantity of the single placement from the combined blood",
+          "heSha256": "f2e3d21132de03a0fa7fa5e4614368b8a21a743f9bb68633296d38c54a6a0244",
+          "enSha256": "5b83f5d206f17a1c56dcafd2529e790eb69ecb69cc30672364c4e6e93044d1cb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "לדברי רבי אליעזר",
+          "proposedNote": "The quote is explicitly attributed and incomplete on this side.",
+          "heSha256": "1ef4299cb0a530eeeb7c1681f258e8d3114007f44e83422cbd420c27b555a5bd",
+          "enSha256": "5ed39f2051994740070ce7f1ad8990c14d19b73aed659b3b9d599dd4fddc9b5a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "75b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0981f323bda70a8be4b95fdfe55a4b8e9535cc95d65624af46e8d7034bc49ca8",
+      "proposedDraftSha256": "e8b5d088b14c53e82be0e4edc36d7ee1b95dd6632798e45c2a95c705c64fc07f",
+      "textHash": "eec641f4",
+      "reconstructedSourceSha256": "e9de22414555a19d0451e65ecc94a7470986eec11cb1b80bdcbf03a8d2d28d5b",
+      "words": 280,
+      "rangeCount": 25,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: ritual measure distinction, firstborn substitutes and dedication rights, distinctions among offering types, stricter mixture treatment debate, after-the-fact versus initial scope.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין מאכילין לנדות",
+          "proposedNote": "A specific ancient ritual impurity restriction attributed to Beit Shammai, not a modern medical or dietary assertion.",
+          "heSha256": "41dcb675b3d8350279e908d829e58cdf9517fe6d11e2e54184e4b87f66d93fb6",
+          "enSha256": "96cad9fcbb610452df90f0e6dc2d07e548898b3733c15e54acb540a28b636178",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "אשם מצורע",
+          "proposedNote": "Metzora is a biblical ritual classification rather than a modern medical diagnosis.",
+          "heSha256": "f5179b6bc1358dfdc7dc7132eb4dd722608ac2cfc09d71d5a8a91a9441f466a6",
+          "enSha256": "abab6909a581843e9d1c752dbb9a054ea142541b36db296ab877e15bf2c4eb69",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "קמיה דרבא",
+          "proposedNote": "The unpointed text has Rava; the pointed comparative witness explicitly corrects to Rabba. Attribute the variant rather than silently normalize.",
+          "heSha256": "95948984611ef511669257508004171f37126d631bfe729a3b418ea3ba73b979",
+          "enSha256": "ac76db52affecd952a750e37ce9c09b7808c4c5c1a5607717d86f53a9a64d467",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "76a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "40e2bed818a9eb9cc831cad4232e249206f6ac1c54ba5093eef43dffe619cf9c",
+      "proposedDraftSha256": "5e3d1e573d753fd95f8cf6a270454f38d231294501263201d69d3aa6eeeabd7d",
+      "textHash": "782ed712",
+      "reconstructedSourceSha256": "01e44b7e07a757a3b434f8c4425b2c75c617c570e6bfc50280ab72156ed94356",
+      "words": 191,
+      "rangeCount": 15,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs: multiple objections to Rabba’s distinction, alternative rabbinic status and already-mixed readings, competing remedy analogies, conditional ancient offering case.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אישתיק ליה",
+          "proposedNote": "The text reports Rabba’s silence on that objection, not explicit acceptance of the opposing position.",
+          "heSha256": "70daef729d583ba2ee9e8f7e1b0dac846febf7c525f7f986836b9dc1d0121258",
+          "enSha256": "bedc8a1e7603175a4bf72c6902df60579d733d9b91cce1470a59ea0b200b72c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הכא נמי דאיערב",
+          "proposedNote": "The after-the-fact interpretation is proposed by Abaye as a possible response, not the final settled explanation.",
+          "heSha256": "b9d55a0f0e691810dd4bcef407a5aee614721914d54d10666b7c8ac46ed89dac",
+          "enSha256": "6a48d511feed3735dcbc7989b95bfc69a925507cb05873a3afae9fcbb2abdfa5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "אם של מצורע",
+          "proposedNote": "The conditional offering concerns uncertain status under ancient ritual law, not a medical treatment.",
+          "heSha256": "653df934061d36a7fc2aec973be32512e2c06a9d9ed75d314ef6df254f835d23",
+          "enSha256": "994992d06c487ce11a21d83b9b616a3bef2fe23f5f21ff34f6ddbe032c86dd25",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "76b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "24f4c7b74bdc6897a1ad03d26a94eafc7c161688bb9f2bee528d765b74ecde6e",
+      "proposedDraftSha256": "490f48ac2be37d9215f21c03fcb9d19457f840fa689901a1fe42539ae3c38df4",
+      "textHash": "e50013ed",
+      "reconstructedSourceSha256": "2655484ac3545fd73a9fd57e27195e0327a0af645e435dea6baeaa4d8ed479ab",
+      "words": 123,
+      "rangeCount": 8,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs: conditional legal category, person-specific distinction, unresolved oil category and conflicting textual constraints, proposed interpretation of pleasing aroma.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "תקוני גברא שאני",
+          "proposedNote": "A distinct legal accommodation for the person’s ritual status, not a current health intervention.",
+          "heSha256": "0f4a1c68a83ea5e3d834a62305a9c7e6773b54e6bc35cd1d52ec19ae1c25348a",
+          "enSha256": "05d510794846b98ccc2b0a0543127ac2366f75cc8b609a1559d4a27715e69b35",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לוג זה יהא נדבה",
+          "proposedNote": "A proposed conditional authorization; the continuation tests conflicting requirements rather than presenting a simple final instruction.",
+          "heSha256": "20b8af985c2a9d1fe6420c2f06d1b2b6dee79a5880d0d53c171eff8f54020a0c",
+          "enSha256": "7eb53118cedfe81ec87f85725f3e69cdac1b54f16d4bdd1c41e3884451d6d875",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "אבל אתה מעלה",
+          "proposedNote": "The verse interpretation completes on 77a; preserve the page boundary.",
+          "heSha256": "4b4f1d80064f73ec7bc5738091beaa2f77074ba726267b094848b8338a2d8e72",
+          "enSha256": "ab5bd9c8f6f9d451c31e0174f11ffab9385c51eea06194210a996193b39d63ae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "77a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9b04f8c33d629789cd6966541a35e2f614e70ad6db306b699d5daffa3375bf2d",
+      "proposedDraftSha256": "5f19d41c3a04a369d874b0c6ff9aa191896586c08aaa8e0596cc617d122c8cfe",
+      "textHash": "cef43c5f",
+      "reconstructedSourceSha256": "6d8539c13ed163362e23cedfbbb47926c0377afd6438be60445d83d60c2b988e",
+      "words": 233,
+      "rangeCount": 13,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs: remaining conditional case, redemption location and legal distinction, rejected attribution inference, competing views about altar categories and alternative baraita.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "דבעי מילינהו",
+          "proposedNote": "The pointed witness records an alternate reading; preserve the exact pinned unpointed form and note the difference.",
+          "heSha256": "aeaeff50e6d33ed832c8bca32a6b888653b864513fcb2efe87d31994798e9856",
+          "enSha256": "a789b37d655cccdffab1f8867b02bb84220009d806346bfc26f92756ac1b7feb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "תורה תורה אימרי בדיכרי מיחלפי לך",
+          "proposedNote": "An attributed rebuke from Ravina identifying a category error, not a direct biblical statement.",
+          "heSha256": "6e2c00ac50dfd183ef685d3fb6cc39e1a3c721950256e37ab249ca8e8de8dfa3",
+          "enSha256": "7b412f158a75f938eaa5db6acd404528ff2b5ec3553910919e012ac35f34bf0c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "איברי עולה תמימה שנתערבו באיברי בעלת מום",
+          "before": "the flesh of the limbs of the sin offering above",
+          "after": "the limbs of the blemished offering above",
+          "heSha256": "59fdca4237e8d22cde89ee826b40a1a9b668ecaa4f99b9a817570ee624c071b0",
+          "enSha256": "036c60c1548968bef876f8911ec898046a9b673ffac9d0a96741673a53f485fd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "77b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "868f87931d107747feb9350ede60ea463909a896856690a964402912667f0f76",
+      "proposedDraftSha256": "1cf695a56c1acab1ac7be94db5110631e98683681e0fffdc37b4af4a2de2da04",
+      "textHash": "dd81013a",
+      "reconstructedSourceSha256": "a8204517b04d56b8a7083d5f2c253cad6418d56b0aa3614b6578a10d1943ef16",
+      "words": 199,
+      "rangeCount": 12,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs: proposed after-the-fact analogy and its limitation, textual alternatives and argument on opponent’s premises, paired versus individual rule, new Mishnah on appearance in mixtures.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אם עלו לא ירדו",
+          "proposedNote": "An attributed after-the-fact principle, challenged as insufficient for an initial action.",
+          "heSha256": "bca575ef664a48762dd23ca42c22f89be53850e032a93406c5d876365bb703c0",
+          "enSha256": "e7f919e6d5ed739510bc0bebdc833f0b4c4293b842441f24dd3aadfff88e1a58",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "number",
+          "heAnchor": "חוץ מאחד מהן יצא",
+          "before": "all of the limbs must go out to the place of burning",
+          "after": "the remaining limb must go to the place of burning",
+          "heSha256": "8eaffe27047434c69707b54220874d7cfb003ea1fd41e50db2734434796d60bf",
+          "enSha256": "4cac74fd7868fe5eba5200f31327580794b5fec7afa731a0e97df28a3e0e46e3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "number",
+          "heAnchor": "חוץ מאחד מהן יצא",
+          "before": "all the limbs must go out to the place of burning",
+          "after": "the remaining limb must go to the place of burning",
+          "heSha256": "e2f10588f5a3bec295fbf044e4528cc5ab00f334df9e3ed7a1abaf59ea4a6ba2",
+          "enSha256": "107fa83fd237fb20c233cb9cd883b7416b59647acdd41681a9e0525941da933b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
