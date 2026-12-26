@@ -1,0 +1,415 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "43a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "55ab99ab23d74518e816a0e4025db6d07cc391e8f440f0f3bce13292f0deb4ab",
+      "proposedDraftSha256": "b0da5d9e93c32e870737630f16b18e02d10c28f058cfcb0ef33e8a6cd1230fd1",
+      "textHash": "784391c6",
+      "reconstructedSourceSha256": "25338deea254491840abb1291cdd6fc450916ecfc03e472eeb70a6632268aa29",
+      "words": 242,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: timing of entry and impurity, initial proposals and alternative cases, death/profanation distinction, two textual derivations and Oholot objection.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "במותם יטמא",
+          "proposedNote": "Pinned citation label is Leviticus 11:32; witness identifies Numbers 6:7, the nazirite verse. Preserve discrepancy.",
+          "heSha256": "261d6354b42090c679270d894c96987c89c2c3b2ca2f4c0b8f1ffdee77e68b15",
+          "enSha256": "4c5ef64e8b5600e4e380bd801b826b9a083ed29b7f728c84d1b3c33d7f2d5579",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "יצא זה שמחולל ועומד",
+          "before": "There is no prohibition against a ritually impure priest becoming impure from a corpse",
+          "after": "This excludes a new liability during continuing contact, as distinguished on 42b",
+          "heSha256": "2401b42215b8ef905f7fc1f59b39d0a6cb1152ed257f2d43b75f67a325f95f03",
+          "enSha256": "bbb640c229f3acda370551e32a2d7ec6a6e20f374afa7fd1b7ef822552a19485",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לענין טמויי",
+          "proposedNote": "The final distinction concerns historical ritual status, never permission to withhold medical care from a dying person.",
+          "heSha256": "62106fba19ce921401fa46a988607431402d61d619d2a846f32fe3b7b48391fc",
+          "enSha256": "2b9e414f75ae7e8ef3863710d0fd10ffd212632439be3bfe3bb73c0555f2972b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9f282d646eccb6da7eedc2fe1e6baa0e60dc00c38926ccb0d11103da874caa57",
+      "proposedDraftSha256": "eff41930342874eaeb4dc67000e0ca2f707ae0221485ad0f3eb6d1fd1a80fb74",
+      "textHash": "9e41f51b",
+      "reconstructedSourceSha256": "f3ca586b01aa00f9c220d396d02b47bebc28a3bbeb63299b3ccf1683268d15d0",
+      "words": 195,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: whole body restriction, unattended burial exception, isolated bone, living versus deceased relative, skeletal threshold objection.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "קורא ואחרים עונין אותו",
+          "proposedNote": "The availability of other buriers, not simply the presence of a relative, determines this case.",
+          "heSha256": "a657bef2e4cf722493639cee5090f4999a6b9e9f4a558ebd5846485f46381eb4",
+          "enSha256": "70f463e8c17a0fec9483deef3a80e56a6cc2f6ecf546edd568e13d3309fd1029",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ההיא ר׳ יהודה היא",
+          "proposedNote": "The permissive rule is Rabbi Yehuda’s position and is not attributed to Rav.",
+          "heSha256": "5453b5314d85ca50372447f7c5a2859c635fee17e4df8d322008e8ec6ec8027b",
+          "enSha256": "16255326860bafb2b291ea89a220db3669af0ead6289f47761402702dc9c9db3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "מלא תרווד רקב",
+          "before": "a full spade of dust",
+          "after": "a ladleful of decomposed remains",
+          "heSha256": "1dc28a3ec1d11d5e45f7455377d4cc101d4ca22fb5c76f4aab5e5797517c9c22",
+          "enSha256": "ea4ac3e0a6e83cb0b8983b60e7e11351b4eaa1815da176d90c8b04ac6b7d7f26",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c83391d52fd342d5079308b03b20b20f8e17f41fe91f636518f8fca30e37e5f4",
+      "proposedDraftSha256": "9fe6f6d7ee51249812008922a8b38f2c145cde984ce156868e68c85ca937bbad",
+      "textHash": "2d167ac4",
+      "reconstructedSourceSha256": "ab786aa6420150ffaa7c34fc8d1fad30fb8dbaeced692791e7d8d3025a349d8e",
+      "words": 460,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: Yehuda versus Rav, burial story, restriction/exception comparison, eight attempted inferences, hair-growth rationale.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לאביו בזמן שהוא שלם",
+          "proposedNote": "The judgment concerns the particular burial exception, not the general duty of respecting the deceased.",
+          "heSha256": "27bb262875f912b2322a77a6fef5a66c39f71d393e1b535805d9316e0bb9bfb9",
+          "enSha256": "99e6723dc69b20f853bbc7de35b757b1cfb504c8cf1334d5b4f05f588ea23eeb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "לאביו ולאמו לא יטמא",
+          "proposedNote": "Pinned citation label differs from Numbers 6:7 as identified by the comparative witness.",
+          "heSha256": "5b3e1036a30d8ff3b74bedd965a60133510859522df3659e0c05643e9c8a1317",
+          "enSha256": "464bb23b8e384f0ef5c9ad093d77b8d935668cea306a193310eba2aa2c31c6aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "תער לא יעבור על ראשו",
+          "before": "Since the verse is written in the passive",
+          "after": "Through an expanded reading of the expression “shall not pass”",
+          "heSha256": "c9d1af685b20ecaa3fba9111d00a02fa093e73e4199d6e380eab80708b9fe7d8",
+          "enSha256": "1d8c28ca0f75cac0baedb883531ead1f07c382ce42bda0d196a40256ec00b3d2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "541e06f111ca82787af47f7519e33e3624d30c2a19fc6aa074cbe9526ff414a9",
+      "proposedDraftSha256": "bf524befab83a4034617e7821aae01a756a1dd0538ee36c76d65adc49fcab9d9",
+      "textHash": "91ef73e5",
+      "reconstructedSourceSha256": "413031a944b5c035b295803aa2a93e5f36ea2d8ae03dd4c2238102934626f4f9",
+      "words": 150,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: impure shaving, day-seven immersion and day-eight offering, Tarfon’s unresolved acceptance, zav entry and parallel nazirite wording.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קיבלה מיניה או לא",
+          "proposedNote": "Hillel’s apparent proof is not decisive because Rava supplies a different factual distinction.",
+          "heSha256": "c308add0cdffc056e51fd9f03e9204730d96a81f2e1b9563c8fb8701aa755670",
+          "enSha256": "8b0b1709494953557fd3d96ce49ed946264a9973e6d9e7b92f86df7a74876905",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "חבריה דרב נתן בר הושעיא",
+          "proposedNote": "This is the teaching of Rav Natan’s colleagues, reported by Abaye.",
+          "heSha256": "95f3f063076ee314311a8ca1bcf39ea3b8b985641f0eac2060571ada0d63c436",
+          "enSha256": "a736abd6d1a07ccccfde57b343d538cbc3e5161447a1f9bcdf829ee03d94d641",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "טבול יום של זב כזב דמי",
+          "proposedNote": "The status is specifically considered for the historical Temple-entry rule; Abaye challenges the inference on 45a.",
+          "heSha256": "34910ea9f7ed66407a514ca275fdd87c8614d0513ba771949f8306e306f58494",
+          "enSha256": "dd5990362c9af5b023dbbf1266620ab5e4a8bdd3c334605b6ad0e275fd4715a0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "430eab0e7c55329da5a66be6613f9705c8b564e985bdf6ec47847ed99f99f3d2",
+      "proposedDraftSha256": "5eadd23d71e6caa7d473d588fee9e309e2ee854a7ae9c223167ccea1dc5fa844",
+      "textHash": "34d73459",
+      "reconstructedSourceSha256": "860e421609b3b3d03c172ffc44b4a62093499bebac41ebbe378792919c8e862f",
+      "words": 340,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: entry-zone distinction, final offering order, alternative readings of entrance and location/time, bracketed variant, gendered argument continued.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מחוסר כפרה לא עייל",
+          "proposedNote": "The discussion concerns the full zav pending atonement, not every person lacking atonement throughout the Levite camp.",
+          "heSha256": "dc3c3429122bedfdc9bd9a1b9c779b97106ae583caa9987c3000ae6ba43d1f60",
+          "enSha256": "7be15294191ca90343091596b460c51fb7eed326ad474c1b901ebb27e23f1fff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "לא תעלה במעלות על מזבחי",
+          "proposedNote": "Exodus 20:26 in the pinned numbering versus 20:23 in the witness is a numbering convention difference.",
+          "heSha256": "e3e706b8a506b418d48050d9fff65893a075e577df45cd0727185e603ba740f2",
+          "enSha256": "3f64dc4b0c7ab305f12cd2dc2248e24abcde903d652873eb6d04b537e75c2061",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "נ״א במדרש בפרשה נשא",
+          "proposedNote": "Preserve the bracketed alternate version as an alternate textual witness, not a separate new dispute.",
+          "heSha256": "828252586b5dd3f5283fcb9ed14ae6c3a683fdecc37de209003b7e1bd1c4cfc8",
+          "enSha256": "30988fa40a773a83722f262d1715d21fb8bb959a1dc0b1e137a0e35595823881",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0e6fa62b3a1eeda965785adfe6969a55afca4c9b85b24a630a32b08658d9a92e",
+      "proposedDraftSha256": "c27ecd6e3755f4d3c23748dc6019c8c734505af4c585f81d10738ca807da2e28",
+      "textHash": "82ad63e4",
+      "reconstructedSourceSha256": "ad2a08db4122774d7f5c72cad695a9c36177cec83715a51f662784203482c374",
+      "words": 261,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: historical appearance argument, hair disposal cases, alternate offerings, dual derivation of sacrifice phrase, distinct authorities, waving.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "והעמידה לפני ה׳",
+          "proposedNote": "Hebrew citation label and witness differ on Numbers 5:18 versus 5:16; preserve the local wording.",
+          "heSha256": "b537914c4abb697de283ce2c6b85d2b1d405573d070a5c379f403411a8e33f18",
+          "enSha256": "bbeb761efb65faaf75c9669e12294f7471f4ad5de1e929fc9c72d5fc94db30c9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "זו כוחלת ופוקסת",
+          "proposedNote": "The contrast is Rabbi Shimon Shezuri’s historical rationale, not a modern judgement of women or justification of harassment.",
+          "heSha256": "eb7e4c01ca80d5a7444e441c1fd25633fb760340b2a96c4e0ca385f475569170",
+          "enSha256": "f91713866f36dd12acfea0b5f4d6f58ae33776a043cd3ece2c2b6a8b97b4318d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבי יהודה אומר טהורים כאן וכאן",
+          "proposedNote": "Distinguish all three positions: Meir excludes one impure outside, Yehuda excludes both impure cases, Rabbis include only pure inside.",
+          "heSha256": "4aa5e7e366aba43e1bfdbd232d6dbbbcf69d4cad356ff7cb9910d60d60453628",
+          "enSha256": "b8e8cad14d8d68c73ec8c864704a1d4d842ff7ebd6cf432177ef2d2629ebc94f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "46a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "82b5c8fbe569386e226debebf75f50a3bedce7973ed5a4e309eb1e4ba28c8af9",
+      "proposedDraftSha256": "b8948ee1a613510a4ddd72f75c17bd35d23e803c244c1e4fb28787c19fbdee03",
+      "textHash": "8eed59f3",
+      "reconstructedSourceSha256": "237d9e0768bb9939423449346da1929a87bb04b137f68c20b1747dd4425ac1ad",
+      "words": 111,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: release after one offering or all acts, verbal analogy, proposed combined acts, Rav’s waving requirement.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הותר הנזיר",
+          "proposedNote": "Release from wine and corpse-impurity restrictions is not the same as discharge of all remaining ritual obligations.",
+          "heSha256": "2c8a66aedbc6d2476e6f7f37375b57d0367a4bda0457e02f5549ccae376a1cae",
+          "enSha256": "ed75a6c323eedd1b6a44713a29bca0b9d149eb39aad453968f326a4b98f82e0f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "argument-polarity",
+          "heAnchor": "תנופה מיבעיא",
+          "before": "Is it necessary, then, to state that waving, which is not indispensable in the case of other offerings, is not essential for the ritual of a nazirite?",
+          "after": "How could Rav require waving if the Rabbis do not require even shaving for release?",
+          "heSha256": "aab2a54d0ddf15f7893b6c2b72bfbdcd8ea77aa5f048dca20ea2fa7e54ce408b",
+          "enSha256": "92786ddd3e9d297d9f5c266e8f84267d69ac0361d3c032b2d557003a1d8179d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לענין כפרה שירי מצוה",
+          "proposedNote": "Waving is dispensable for atonement in the comparison, but Rav says it remains necessary for release on Rabbi Eliezer’s view.",
+          "heSha256": "e08ebd46f23128b3e9a0dce95213bb47161305cd0ca81926a075c00f27634a3e",
+          "enSha256": "ba27e4ba5710fa8ad806d1ac2eade34077d40042fefcf179cd91c8a2886e6c07",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "46b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3bf08481b7c61cac1259e8b8d22fa9f760f3811cef6f3ebd9adc8d7822fd4061",
+      "proposedDraftSha256": "abd6a8a916a2bdb34cf091215cf95d3ec11de4541329c4c4171f622f7a4de4f1",
+      "textHash": "fd7b8109",
+      "reconstructedSourceSha256": "4fd54db847988e75540d91637fa3faadc4f8fd13abf852fb3776e0ccf57104dd",
+      "words": 310,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: no palms or hair, two opposite readings of the bald case, missing limb ritual alternatives, wrong offering intention, voluntary peace-offering inference.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "זאת תורת הנזיר",
+          "proposedNote": "Pinned source labels Numbers 6:13, whereas the witness cites 6:21; similar wording occurs in both.",
+          "heSha256": "955967afbe9c038b801042765a50ac5e7d27b298a58613dc209ef3ce83747299",
+          "enSha256": "8461fb7f0102e082c55a5c5cc088f3f06a54380d224d018e0470920a7d948369",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "בהן יד ורגל",
+          "before": "on the spot of the missing thumb",
+          "after": "on the place of the missing thumb or toe",
+          "heSha256": "d37eb4a46b627fd559ab929715ffcd5412424ae3ef68b758e9d531c8ac10b26c",
+          "enSha256": "5c645c01631c67fad08832465b38dd5c589a907cbcadc24a85e722f5efcd70c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "תנופה בנזיר מעכבת",
+          "proposedNote": "The alternate version preserves the affirmative statement but later questions non-indispensability; do not normalize the internal wording or conflate the opposed readings.",
+          "heSha256": "d3843d2b8892c9850d83dd522595aed7297f504b2dcf237fb66e1d7e798ccd19",
+          "enSha256": "3fe88a9588a21ae9808b1e6639514660d48a5e3e761d7d120b95897bb30f4269",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
