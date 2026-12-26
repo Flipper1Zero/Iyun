@@ -1,0 +1,434 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "70a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e9c04eb696d173c474f12b0a5a31a0cf38a1c3f59726dc64cab5525d433221dc",
+      "proposedDraftSha256": "476ea2452be0ba94b0db8b335e1aaeea85e157e270a50416ff44a64cb30812cb",
+      "textHash": "95d44504",
+      "reconstructedSourceSha256": "e09d8b3adffc0ee9bff5516794442cec0d6222d47eab67d7a58b0f72d213fd50",
+      "words": 584,
+      "rangeCount": 41,
+      "oldRangeCount": 39,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 26,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "26 pairs reviewed: historical medical claims, vocabulary and attribution, dietary teachings, scriptural strength themes and cumulative warning.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ומפקיד אביתיה",
+          "proposedNote": "This historical injury account concerns leaving instructions; the proposed treatment is not modern emergency care.",
+          "heSha256": "401d2edd1f8400e08f089c753f666ee4fe9315e960e061a8d0533ae7e46b50c5",
+          "enSha256": "9904930d417047d7a7506588a213fa0d91d0fa2073da40fff28591da59cd1188",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "תנא והממלא כריסו",
+          "before": "Rabbi Yehoshua ben Levi explicitly mentioned",
+          "after": "the preceding anonymous teaching explicitly stated",
+          "heSha256": "3dc3c4a222b6bd50e7b390f7bc12d9a175c4ffc206f7acc2826d05b61f4b72b1",
+          "enSha256": "e941bf7f38246fad2d7a1dc17ea917cf6e2287db69208e2b6e1d7e542e2e7ab4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הקיזו שניהם",
+          "proposedNote": "The causal reproductive claims are ancient beliefs, not medically established facts.",
+          "heSha256": "841c3a81c9afa6bfdaf2e82ee1513bfced7edc516196ecba6a5d74cd4e4ac5fd",
+          "enSha256": "3d6fd2b91bc4783c2798eaa661c1ae21d4082ef5df87cd4090c01c5a988883eb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "והוא שעשאן כסידרן",
+          "proposedNote": "This is a historical warning about cumulative physical strain, not a reliable account of lethality or actionable guidance.",
+          "heSha256": "a8f0274451dbd9d9d96f13c9ef7dc4444f5f75bfb0e819a18dd21772247f3068",
+          "enSha256": "ef34ec7db9bb3b501387747fc579bb4e2ec2deaab5703ca3b116530c2a0a9d04",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "70b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cc34802f387df08a49954338e98710867ceda65e482318d4914140efa2f9dc95",
+      "proposedDraftSha256": "1bc5a988e10173fca4a9102d5137e3d92043985241612c26f24b5be51f121abf",
+      "textHash": "00ad8133",
+      "reconstructedSourceSha256": "124f171935f2c94aa5ef1ffd936b9698fcf5addea91fe2220d3df09acabd2821",
+      "words": 333,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs reviewed: historical seasonal claim, temporary capacity dispute, severe injury evidence, legal causation and comprehension tests.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "מדמי ליה לשוטה",
+          "before": "compares him to an imbecile",
+          "after": "compares him to a person treated as lacking legal capacity",
+          "heSha256": "b29f43fa0b1a22197e692743ac926adbff2f3e82d9b73f80c446ee3f3a8a1196",
+          "enSha256": "97e57ade62e628cb5a88c520817d2dccf6cc24effc449e06ca9617d5e8312f52",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שוטה לא סמיה בידן",
+          "proposedNote": "The historical contrast about remediability is not a modern judgment of disability or a clinical prognosis.",
+          "heSha256": "c100bec1c73e84acac9ec476f6702839b4a748ac51758132db1e3854f32c0dcf",
+          "enSha256": "ea57da374084ec31dedbb1509d76c027dc378b4b7ef9e8f71e6add46f3ae2a6a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שמא הרוח בלבלתו",
+          "proposedNote": "The argument is about legal causal attribution in an ancient case, not a reliable medical explanation of death.",
+          "heSha256": "479db84f12f20cb5a334f62c6e913891da2185cf9e997db9d1986084ec47f809",
+          "enSha256": "1f7fd3ccdc81d069dcc1ae22cacbd052797be70f42a6e051be9f4c37fa30b400",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דלמא קורא אחדיה",
+          "proposedNote": "Seasonal clothing is rejected as an indicator because individual circumstances could explain the answer; another test follows.",
+          "heSha256": "2a9b2a4dd8d2d0ae8f5f308272ccf549e98f0ba9ec0aec1f53f536a989b027b0",
+          "enSha256": "8394e12bd3b96cbcb64bb69916729e0e859650357b5a513f008aea1807c488f7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "71a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "80159475c18cf8db4ab8c7e4332048b91da2c81b533152f27891601d718b6a38",
+      "proposedDraftSha256": "74d12e302c2dfc37b9d1fe05f65839ce2396980ddab08c43e0bce4be269fd30e",
+      "textHash": "85dcb632",
+      "reconstructedSourceSha256": "c57f3efa49ae8ee7a60dead6518595ae324e1e3114bacc376ad0e26505560f16",
+      "words": 290,
+      "rangeCount": 25,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs reviewed: written instructions, oral testimony, inheritance exception, communication categories and distinct levirate cases.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "וזה וזה הרי הן כפקחין",
+          "proposedNote": "The discussion sets out historical legal categories of communication; it does not determine the capability of deaf or nonspeaking people today.",
+          "heSha256": "512d01c84853256954b30cd06430e2d2c1806b5b36719c28c8beda72cfb1730b",
+          "enSha256": "36635fe3a31d1caeb90279fb462b221453c93d51ea1e13566e86ede9fef29f0d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "omission",
+          "heAnchor": "ולמתנות",
+          "before": "business transactions, testimonies, and inheritances",
+          "after": "business transactions, gifts, testimonies, and inheritances",
+          "heSha256": "a23ae28811bb0a322e257308caf3eef46085246121a99b5c04e6d6278dabd1ec",
+          "enSha256": "d9041100001525bc49c448499804a2afe3fd338280eb1308ea6e330fc8206923",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "גזירה אחיו חרש אטו אחיו פיקח",
+          "proposedNote": "This is an alternative answer that faces a challenge from another Mishnah on the following side.",
+          "heSha256": "295afbe74d278a600e6f51e7a61d6a273aae347c2d6b4c3afd74dbd1f7c8524a",
+          "enSha256": "bba37a598ffca40cec27fc6676c76adb9271d0d7765018581d775fbb715609fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "71b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f17abb25812f9b23df8509658a691024933c9cba7bed8bc3b49210b82659714d",
+      "proposedDraftSha256": "d890a0b244e0b79fc9f132657881fa7362b6741b5b4aa93c602780442127ad28",
+      "textHash": "ea484a5e",
+      "reconstructedSourceSha256": "b5487939b013eb28b8697ad0ab58c3af81ef089b3f62529d0339dcdfa89df37f",
+      "words": 283,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs reviewed: levirate cases, writing disagreement, historical safeguards, delegation and conflicting tannaitic attribution.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נשתטה לא יוציא עולמית",
+          "proposedNote": "The passage reports ancient legal categories of capacity and should not be treated as a contemporary judgment based on a disability.",
+          "heSha256": "e4f4972a71324595a6cfbc7d16178eea9fde591fade7314007583585a22ace95",
+          "enSha256": "920c065304d8b3f5b2e405a0777482c8dac0a5a292e0b093848a3e7473edd31c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שלא ינהגו בה מנהג הפקר",
+          "proposedNote": "The stated ordinance is framed as protection from exploitation in the historical legal system; the rationale is not a modern consent rule.",
+          "heSha256": "6684827b4e7ec26711bacd485d4b3007c2ee01b53ac90ef4d01e0a61235bf985",
+          "enSha256": "e5628cb3763a0ffde23f2c537728554deca4e8841bae5cd9b8c7ce0450abe03a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כולה רבי יוסי היא",
+          "proposedNote": "This proposed explanation based on express delegation is challenged twice; the discussion continues on 72a.",
+          "heSha256": "56ebbd2ab3f459b7c00c23d1c0d384282aebccecbb484e0f23253b746d6e1ca5",
+          "enSha256": "737871c98834b313bca4412687df5bbd44acfa4c7bb765f06a29d3b264648b87",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "72a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "42ce8d85c7da5397f410e93e22b8852ae7653ef4587ac05eb0a9c445565e17c5",
+      "proposedDraftSha256": "52beafe3d872032eb15ee912665f917474f3108a0a9a519ea16c973efb649992",
+      "textHash": "d78b0bb3",
+      "reconstructedSourceSha256": "8bc0be2b42fd15178f1edf08e332b6e7fe57a7c378f0e6b6507cc6ace1c9dc23",
+      "words": 384,
+      "rangeCount": 24,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs reviewed: delegation conclusions, written instructions, conditional documents, date principle and Rav Huna’s narrower uncertainty.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רב אשי אמר כולה רבי יוסי",
+          "proposedNote": "Rav Ashi gives an alternative unified attribution, distinct from the preceding split attribution.",
+          "heSha256": "e8773da82180ee931ec1830f05ec50009e2b336211125b2152cf944017b1abc4",
+          "enSha256": "5fee31be377a4b9de2e4c168779c9c612dd5b7e5a4a09b62e14e54acc3c639d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ועמד והלך בשוק",
+          "proposedNote": "The following pages distinguish arising and supported walking from full recovery; the English gloss should not settle that question prematurely.",
+          "heSha256": "748f86cf4199f983db284e96d6b8b1ebce4cda30e7ae9077f43727581d28c88d",
+          "enSha256": "c35a512452ebce92a83cb44c2a99f167f8c06d3b02b6317a1cbc94015150c3d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "cross-side",
+          "heEvidence": "אלא מספקא ליה",
+          "proposedNote": "The unresolved distinction is narrowed on the next side; Rav Huna’s uncertainty is not about Rabbi Yosei’s principle in general.",
+          "heSha256": "8ffd2e9a6af6e3d7ea78909b681db95e28f91ce4208321f1227f96e4ac4d84b7",
+          "enSha256": "aca4086eee04630dace0dc059d961d3a75c31e1794f6f5e3661c35014b6633c5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "72b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "eb8219d83c36d58aa59e137d13ffe2e8cae08cfb8c75c7c3ae6b4f9a9e341f78",
+      "proposedDraftSha256": "5fccd53897d04dbbb483da2dfba128f2b0b355a390e35beed3020832ce10c46f",
+      "textHash": "4a396796",
+      "reconstructedSourceSha256": "b1b1b7ed5751f461835996a2bff31bdbc6384878e1f9c2e097b5e72ffedd6209",
+      "words": 371,
+      "rangeCount": 22,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs reviewed: oral condition, alternate version, contrasting Rabbi and Rabbi Yosei, deathbed gifts and assessment.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אי הלכה כרבי יוסי בעל פה",
+          "proposedNote": "Rav Huna’s remaining uncertainty concerns adoption of Rabbi Yosei’s rule in the oral-condition scenario, not Rabbi Yosei’s own position.",
+          "heSha256": "b69bbb1a8af7d7a9f3a717647fe80be82c59a6424aaa59f79dcd86bbb1e35e72",
+          "enSha256": "a973fe189acb2e0c9f1ff4fee6df58d70efc2cb75ac272728983308225234976",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואיבעית אימא",
+          "proposedNote": "This alternative says Rava’s novelty is the choice of words, rather than proof of a ruling like Rabbi Yosei.",
+          "heSha256": "8ca488c15cb645092199a5d07acd7a7e4f8409b35ed12f7d4b513c456a2cc2aa",
+          "enSha256": "3db014c4798791fffcc15f084c076c7d21af51033829a32f0057b07523958e53",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ולדברי רבי יוסי חולצת",
+          "before": "when the date is supplied verbally",
+          "after": "when the condition is spoken alongside the dated document",
+          "heSha256": "0789830b9561bb232a88d76678e993182a8bbc77204b9fcc13bcef0f52963f55",
+          "enSha256": "d94cecfe43a947bb0496ba23d505f4eed52622f2fe1b4db5e92854ac582a49e4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "73a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "410ed58f2e11512f88909c256408942d342c42b445402fe461777590521e1230",
+      "proposedDraftSha256": "2e2d59335007351875c406fc6dc1fa80e7d50bb10110b212136d613db068df82",
+      "textHash": "1fb3b22c",
+      "reconstructedSourceSha256": "ce462a73ca0b685bd020ecf50e6321355d893c7d77f552b83a29aa416e8c4c2f",
+      "words": 310,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs reviewed: recovery and gift, rabbinic invalidation theory, unusual events, inconsistent baraita, commercial cases and interim status.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "גזירה שמא יאמרו יש גט לאחר מיתה",
+          "proposedNote": "The disagreement is about implied cancellation following recovery; the concern is how the document’s effective date will be understood.",
+          "heSha256": "08a2611909e9315ccfe27d34013be3f87ce162bc41e9742eb365dc73d29183aa",
+          "enSha256": "d696b87c3552d6b75d5bfcb24c30ae0d04d58459f81944d8547aaccbab8ad18e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מאי שנא רישא ומאי שנא סיפא",
+          "proposedNote": "The conflicting clauses are eventually rejected as an unreliable transmission, rather than harmonized.",
+          "heSha256": "a31ff7ffd388a5e360a0d287b9582ee691115ec01c4dc0b3ea8a4ed504bdcdb4",
+          "enSha256": "e80d40f6a1f5d503e4345410ecc10a745945c0898109cd489a0633abc475263b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "זיל בתר סברא",
+          "proposedNote": "The proposed uncommon-event rule is applied to a historical commercial agreement, not offered as modern contract advice.",
+          "heSha256": "f414a2c79d8cd518c89ce21fc7d3077600865f34296f2291ab204045ccbef3ca",
+          "enSha256": "34caab88bac0174ca98bbdae4d5059ef9426eb89128318259ea5e88b5defa289",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "73b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0a08c660571331f9bdbe3081f0338bb28546877eb134ba08cbfd110f662f78c3",
+      "proposedDraftSha256": "b08a9761d42622aabd03b84c53627b7dd3685612ddf30912ae59b6145cb1428b",
+      "textHash": "3ac98ff0",
+      "reconstructedSourceSha256": "8cc04259250a8a2cea6e328a964623fd601d166a081265aca261799fa035f5dc",
+      "words": 265,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs reviewed: three baraita readings, Beit Shammai/Hillel comparison, last moment of life and interim rights.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "נתן לה כספים",
+          "proposedNote": "The money case is Rav Nahman’s proposed reading; Abaye rejects it because money is absent from the quoted baraita.",
+          "heSha256": "d397461dfa5889c2bc2cdecadfdf35ebb29a1de008ae546158282d7cca1d2899",
+          "enSha256": "8b3118425224158d0ac788a903ef9903bbaceed4ccc198e544788540b3b96a39",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אף לא ראוה שנבעלה",
+          "proposedNote": "Rava interprets the additional concern as extending to an unwitnessed case; this produces a different relationship to Rabbi Yohanan’s report.",
+          "heSha256": "d49a11c14c3fb89e2254087f47c5d22a94c915504cc51ac796ee0ef0d41d3cc6",
+          "enSha256": "b70afdb07bbe53e6604bd1780f6ebafe9676ab6d04bad130d2b6798b30466cca",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "cross-side",
+          "heEvidence": "ויורשה",
+          "proposedNote": "The enumeration of historical interim marital rights continues on the next side; subsequent qualifications belong to that continuation.",
+          "heSha256": "c8b85bb9915670768d0051ad04ecba20876a51c0214b59f7e70575911a97a109",
+          "enSha256": "783403253d04f48351f6a7af89cf86e8b387a6fa5573471c2be9347605f63031",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
