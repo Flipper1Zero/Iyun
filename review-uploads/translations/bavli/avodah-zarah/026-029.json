@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "26a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6ca445c28b9242ff0d407fc7c9ac2b5719b6367f6b70161716819476fdad2333",
+      "proposedDraftSha256": "745a75b38f2d69f251b32c3ce2460c88c45960339d30abe3c0b24cfbfd862430",
+      "textHash": "c831184b",
+      "reconstructedSourceSha256": "6c238a2ae03f195542435d5153f2047a490433b12c11f777b3ae4a9661d5bc28",
+      "words": 454,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: road narrative, childbirth and nursing dispute, supervision, disputed boast, paid assistance and objections, rescue debate.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "במילתא בעלמא",
+          "proposedNote": "The immediately following response disputes the credibility of the reported boast. These polemical accounts are not evidence of contemporary group characteristics.",
+          "heSha256": "9e5354c96d21de40f383a391b51adfd20ecffbf3de14c901c28c73914c16546d",
+          "enSha256": "98090b0ecab27160bf05fb107e68aa66f9afd826258ca3e1749af5ceb643c7c0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "סבר רב יוסף למימר",
+          "proposedNote": "This is a proposal followed by an objection, not a standalone conclusion; the historical argument is not medical guidance or a reason to deny emergency care.",
+          "heSha256": "4f8cc3eb93996d3f69cf4d9c6506ba95c97724f9e3c7fb635753498eb8ca5233",
+          "enSha256": "99ed9a2c1fb358fd178b7c75e4df941efad0be0d76ecc5574978d363e13575d6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "משום איבה",
+          "proposedNote": "The historical rescue debate is not a recommendation to withhold aid. Call emergency services when someone is in danger.",
+          "heSha256": "8e14064edae6cb832a64035afeaf99e01397c1cbdba78a9a20e2ec65005025c9",
+          "enSha256": "4f14b7b8076659c639ea3f3b6cd49170b6d20067c50e6a144173a15a3ffe3d1d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "26b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "205b71d9ea1aab89b2e05bc505c7003ce50802c97bcb2b290d5a8ae76f0a12b4",
+      "proposedDraftSha256": "2d42f81e700efdae316077220ce615218925e76f309185394d83cb6fcb28a4ca",
+      "textHash": "a50b6211",
+      "reconstructedSourceSha256": "3bb0bee941b11a38d1387c87164cff06fe7fa1e557630b48a2e74c51fb84bf65",
+      "words": 299,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: apostate removal, motivation dispute, redundant clause, competing circumcision traditions and provisional reversal.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "סמי מכאן מומר",
+          "proposedNote": "Rabbi Yohanan explicitly removes the apostate from the category rather than accepting the initial baraita unchanged.",
+          "heSha256": "87bae30430ada2f9fb19011f922c76432d1af2b7cc3fee7a1e16934e214fe81d",
+          "enSha256": "5a48e1522948590652d13f7dd8b209f64dd6a41f4043005ab073134944a6f2af",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "השתא אחותי מחתינן",
+          "proposedNote": "The historical debate about non-rescue and harm is not a contemporary instruction; protect life and seek emergency assistance.",
+          "heSha256": "1af415d65072495987d10ff59334d221a3b7360ff103c769a84a201bca14a873",
+          "enSha256": "49315289f10bef30c10e1048b717854fd4fc9a911592afd94ebc9bdd8fa9fc23",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלא לעולם לא תיפוך",
+          "proposedNote": "The reversal is provisional and challenged; the discussion continues with an expert distinction and attribution resolution on 27a.",
+          "heSha256": "f35a8c103c27b583c6c54d030265f111858ceb09d670e8daef4df77b599cd35c",
+          "enSha256": "5f141174326dae13cda7d9e480cd3a15dd4fa12fbf943b18192e1fba341b1d76",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "690f9449eb135314ec5c162e1bb7fdfce83044a0302f73ebf0aefdf2964b805e",
+      "proposedDraftSha256": "b120d0dfdab349b3767e94b75dd3764590f2c9ed04eaa4132a0d1c49dea0203f",
+      "textHash": "b96a148f",
+      "reconstructedSourceSha256": "961dc9620fcb8a9bfed605385510fc8b026454702c5aac7d9315fe0a5b83a2dd",
+      "words": 385,
+      "rangeCount": 38,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: expert, restored reversal, two Rabbi Yehudas, intention, three distinctions, Zipporah, treatment terminology and advice.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "גבנוני",
+          "before": "an Arab or Gibeonite",
+          "after": "an Arab or a gavnuni",
+          "heSha256": "dd92cb4fee75108bc74ed9d801001640a52cf1bbca66eecfbdc72f0273aa0f5f",
+          "enSha256": "35757f12f2aef8ba14f26607aacf7aebf33eb86957411a451c4c2fbd2eeefb17",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ואסור במולי עובדי כוכבים",
+          "before": "the uncircumcised of the nations of the world",
+          "after": "circumcised members of other nations",
+          "heSha256": "a5a907e993fc52d0a12e960a5be0898c2e241eb0eb1b3c7619813e4d62d1a1ff",
+          "enSha256": "fdcfe40c4edbd790c3c2b04eae51a897f45f7dafdae0cdf36370f72f2f1b95e4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ריפוי ממון בהמתו",
+          "proposedNote": "The final interpretation distinguishes treatment of property from treatment of oneself in the ancient text; it is not a modern medical restriction.",
+          "heSha256": "6c8f532f04054244e7d4380a3461718116a15943443f5e18b97cf44494dd7a5f",
+          "enSha256": "62416c93c5e36449f96a4e54246f4dbafee3d1c4a39990dac7cba74344cc114a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0b6d868209856142e40dc56ab2e0396a6d7484dc98b5374288e1410a7505b8e8",
+      "proposedDraftSha256": "1a09fe6bdff734089cf4ce932af7edc7592fb42c2efbc88809bea4d13448c88d",
+      "textHash": "3ce32759",
+      "reconstructedSourceSha256": "101284344b96f8accdcf1ae4dc5308a099f28610753f1814ea3113090f8dd151",
+      "words": 269,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: reputation, short-life dilemma, biblical proof, sectarian distinction, ben Dama, proposed life-preservation verse and variant.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לחיי שעה לא חיישינן",
+          "proposedNote": "The argument is about a specific ancient treatment dilemma, not an assertion that a short remaining life lacks value or a directive to decline modern care.",
+          "heSha256": "fb30c17f8253e6ac297f5d30395a9715549e30b83a096c5885556356b5e9968c",
+          "enSha256": "4c6eac195adddddc2dbe887e247c80789137650083b6b8f34d6292dbf2e844be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא הספיק לגמור",
+          "proposedNote": "The narrator says ben Dama died before completing his argument; the story is not advice to delay emergency treatment.",
+          "heSha256": "76025d1e570b0b695933989722b22757479cbda93a7b7897e4b9d39f48c07e1d",
+          "enSha256": "26ee49d158aa26a27a16f0699014d9f43652fdd29f3dd388ca8fadcaf2baf441",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הני מילי בצינעא",
+          "proposedNote": "The public/private limitation belongs to Rabbi Yishmael’s particular coercion and idol-worship argument, not every prohibition or every medical emergency.",
+          "heSha256": "39955f32690b9af5c14e7b74ebb8947a83d87edf8019482daedb8ce25e90271e",
+          "enSha256": "a469c965fbc4bdfa364ba90df98baf868b4d983c449eee2722b50b201061c332",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "34f7de206d87b18799c0bbbecfaed12b08d577541707270437e75cf1b59e242a",
+      "proposedDraftSha256": "f82e06a468b02e9744277cdd9d5060512ef3e5bf5e65756cdfd7420836bbf8c2",
+      "textHash": "fc55c660",
+      "reconstructedSourceSha256": "713d592ba575998623a1f26b85b08e6a092a8990dd6e217c11b2053c94178ac6",
+      "words": 425,
+      "rangeCount": 37,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: Shabbat injury classifications, two unsuccessful proofs, oath, historic therapies, expert distinction, three additional conditions.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שאני צפדינא",
+          "proposedNote": "The particular ailment is distinguished, so this proof does not settle every case of tooth or gum pain.",
+          "heSha256": "af7da567df495001a85d675a8db56ae5a8e45d12bf994b5ddb7787abdb05f387",
+          "enSha256": "56199fccf8fa516b8906095f4e8fb8d273b0d5d2810ca3f01f52ce9e20a35f63",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מאי סימניה",
+          "proposedNote": "The list of symptoms, causes and remedies reflects historical medical belief. It should not guide diagnosis or treatment.",
+          "heSha256": "f1b5a6a43bc70b2224ed3be6f2c76c31f80d8abb7ebe8a032c929860c1cad68e",
+          "enSha256": "f5cc492843435687f7b869a8acbb00f7af075e7268d3d0bf65a35b6c1b920e06",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "האי סימטא",
+          "proposedNote": "The ancient abscess account is not a safe medical procedure; do not attempt it.",
+          "heSha256": "7c4a26f5a62e1f4cd669390ad3024245b57bc11421852eb6cb172a5ac04bf526",
+          "enSha256": "868a5f766fea10177417d08ca6b8c21f12bc53a150a6195da45b2a9a5556a2fb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6e725241d7c433741d3286590eacca3b928111fa7626fbc6b683034a09f61a94",
+      "proposedDraftSha256": "c8539a443d18e874a5f51fa9e73b33e5bf6c7e25f9fd294c2a555c6a2d51aebe",
+      "textHash": "556e9202",
+      "reconstructedSourceSha256": "6b46177b430085e57c72d08355269d7327ac1ae11f0743108820874f4bd7cb2b",
+      "words": 443,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: ancient ailment and ear remedies, two versions, eye emergency, broader Shabbat allowance, final traditional cautions.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לא איברי כולייתא אלא לאודנא",
+          "proposedNote": "These ancient anatomical and remedy claims are not current medical evidence.",
+          "heSha256": "6770c17ac69ef82410eb0a1773e3cad1c1fec206033105bc8227cfb63b708d92",
+          "enSha256": "de44ebedeeaa3c014ea6041cfaaaccda895b91e9061fa1878f4817381703fc49",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "איכא דאמרי בסם אבל לא ביד",
+          "proposedNote": "The two transmitted versions reverse the permitted approach; retain both rather than merging them.",
+          "heSha256": "276a797cbfa0145bc95e96220cf65f88dcbe713b731ad41a7c37b0e036159d92",
+          "enSha256": "b94ffb9c53497915a52831c427de54f9ab91bda30f9b94d212ab03f61cbac834",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "וליכא דאשגח בה",
+          "proposedNote": "The narrative depicts serious harm after an urgent complaint was neglected; the explanation of eye physiology is historical and not clinical guidance.",
+          "heSha256": "eba60174b71921c31ad72c1ce01c14b26d5d811bad3b2bc7dfffab06a9a87093",
+          "enSha256": "67bb72bb0e59b5ca7faf3c40095ed65c2084bea5f212beab8dd2ead2483f480a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "00c7a351da6b026b7622658449d92db9bd628375bddf9dc87ece5a51cbe1b027",
+      "proposedDraftSha256": "861d6999c0db88388f2d27c083df99bca080f5e9ad94bf343ff81e9e8906250e",
+      "textHash": "2a2584e4",
+      "reconstructedSourceSha256": "266e66181bb5224fe1f2a5183be8aaa46f34507407d0cd3a7fc7be710196904d",
+      "words": 417,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: ancient health advice, unkali and mnemonic, contrasting foods, haircut dispute, two sages and attribution mnemonic.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "typo",
+          "heAnchor": "כאיב עינא וסבורי סכנתא",
+          "before": "endangers to his life",
+          "after": "endangers his life",
+          "heSha256": "1293953c53287368d31cd058619aa922ae1f1779b1d133e5f9652a8c2ab9995c",
+          "enSha256": "91b987fcbac6f62c8f8d1f52d9dab59f98396a66c005ab172942cf7c2cef70c0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עשרה דברים מחזירין",
+          "proposedNote": "The listed relapse claims and wordplay are historical medical beliefs rather than dietary or treatment recommendations.",
+          "heSha256": "a9c6fec33771a7e426f5990ba571b94b0d92be2230bd512b55282b19a0fb2e99",
+          "enSha256": "a492dfb1b31ec9cd045698a42587426d5986517e8db91c3768f5f4b1650024a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "typo",
+          "heAnchor": "כי רואה מאי הוי",
+          "before": "the Jews observes",
+          "after": "the Jew observes",
+          "heSha256": "86fe42386df91dd259682c47eb01ce6db573a307c7d03e2445fc8d1b5ecb605b",
+          "enSha256": "f99c996c49b79039f9ef9487c69f78d6c9665b4171dc0df1d27a354257cce0c7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9c0c711a2d1614acc12bd294cac9f76c73bdbb410e4b49a9afd7af8e6165bb8d",
+      "proposedDraftSha256": "44900cc477008b0fcc56229d7f9e17790b8ab43fe4a3f750d19ae37e59403aee",
+      "textHash": "2a0b76be",
+      "reconstructedSourceSha256": "598b8c94393b9c9d85fadfb6a6ab99142c2c3b2a67a00c78b881fecd4e9b8c0f",
+      "words": 390,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: prohibited goods, benefit distinctions, two cheese explanations, redirected vocalization debate, derivation chain and seals.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין איסורן איסור הנאה",
+          "proposedNote": "The Sages reject the prohibition on benefit, not necessarily consumption or all other restrictions.",
+          "heSha256": "2b710c06b27379241dfd3e5d2a601fb3dd25cbbb819f5fa4466ad51166933d79",
+          "enSha256": "1f14c81e96ce532f99e253c89f3c73576086284d6ac3ae0ced104c958ff5426c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "אין נהנין ולא מועלין",
+          "proposedNote": "The text distinguishes prohibited benefit from liability for misuse of consecrated property; neither is a general food-safety rule.",
+          "heSha256": "f1eecca5e812734cafba627162cedddf0c6c80fece560bd630d70a209957035b",
+          "enSha256": "f98b16596ea5d0b7842f267935e8452a2787e741c980260d977ee03bd1264e61",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "חומץ שלנו ביד עובד כוכבים",
+          "proposedNote": "Rav Ashi distinguishes the originally prohibited wine from vinegar belonging to Jews during custody; the seal discussion concerns the latter.",
+          "heSha256": "95f451235adedbc9841e6e0ae731fd8185a0a69aab1f44cc5422df2de59e4e5b",
+          "enSha256": "f07e333468e7231a65989f003cfda0823f8df83560c6b3c2d8b5817fbbd478f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
