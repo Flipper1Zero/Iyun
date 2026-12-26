@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "34a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bce24c6a3d918d68fb07dfdaf7f6eef72e0aea5fe1898b2757f37a0d2db5fb63",
+      "proposedDraftSha256": "12d6e04c9190ea474337871faecf04a2fc3017c9308cd4f13eef7e11e6590c24",
+      "textHash": "381b360b",
+      "reconstructedSourceSha256": "e07f11e0fbb5b30b52678b344ef4af7ec10cca0f79e2e4bd18a620f3655a24f1",
+      "words": 334,
+      "rangeCount": 20,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: orphan division, monetary/prohibition distinction, disclosed intent cases, competing proofs, ferry, two deadlines and Rav Nahman rulings.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "chronology",
+          "heAnchor": "אתא ופסקיה מברא",
+          "before": "He came after thirty days had passed",
+          "after": "He arrived at the crossing but the ferry prevented his timely arrival",
+          "heSha256": "b02102a7a0787610acc3a5d5071c62515424fab4f3d43ec5b282e3fbfb123aad",
+          "enSha256": "b334b9f92f5dda8a5eb8cfd986f9ed2515b5e7f2d4f64b73d7cec21e53489a5e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "על כרחיה",
+          "proposedNote": "The ancient court narrative supplies an argument concerning intent; it is not contemporary authorization for coercion.",
+          "heSha256": "3c2b6e5c2f9aee7c2f8468ecbc1f0530141535f756509a8077dc97ae173bc278",
+          "enSha256": "7ba7dbc905f8332528b642e3f52aa96e80d0721f1dacaffb13ceebdc10d67872",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אנא לריש ירחא דניסן אמרי",
+          "proposedNote": "The man claims a different intended deadline, unlike the preceding report of unsuccessful efforts.",
+          "heSha256": "a5b87a86c2621c58fe3beb695b8688a6e5d5ecface625fb5936b812aced26418",
+          "enSha256": "75c2755eca6469eb943001c283a42119319588b4f5b68811c1196b1401e7b6a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "34b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "10f496eeaba498e2ddee66e6ebbf21a1a171b419baa1d3174b181dd22bf72c7c",
+      "proposedDraftSha256": "a8a4510582589c04f85257bb752ec020afafc035c95e66fb0d28ec968f415f22",
+      "textHash": "c2b52407",
+      "reconstructedSourceSha256": "7fbdd5f5a27a4e394fd5e1997abc14e7790131d40102cf98418712edf9025e66",
+      "words": 247,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: Abaye ruling, regional naming, primary name, widow’s oath and vow, further ordinances and general creditor rule.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "כנחמני",
+          "proposedNote": "Nahmani is Abaye here, distinct from both Rav Nahman rulings on the preceding side.",
+          "heSha256": "4ba027a64ea6849c4c5abc2c40977ead54827bec0cf6f916c9c621694b5cf449",
+          "enSha256": "96e7fa20a83f15dcf26140558966865f402207754e1552e5be28ef08f0e7e113",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הא דאתחזק",
+          "proposedNote": "The operative distinction is established knowledge of multiple names in the relevant location, not the mere existence of an alias.",
+          "heSha256": "2886000c0f23c09d2b2008fa881a057ac64f9ee0e22c6436ffa94fed01bcc77a",
+          "enSha256": "8effa5922f9daeb7aa1987ca0fbc2634b8272fbbe165c58617ee933c1253e1a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "העדים חותמין",
+          "proposedNote": "The basis for requiring signatures and their identification is disputed and explained on 36a.",
+          "heSha256": "da2c80c9daf97f7de9edd10702a6fa37d9c049f449298401c539b6b875f692bc",
+          "enSha256": "742aae92d76d094b574131a0806b6db10b59015e065db43182653991280d04bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a5c6af31ae9606c64d072edb017288798a835fcf8cfb7ce6f24513c985edeacd",
+      "proposedDraftSha256": "61c9e5972bd280848a164e234bb905dd29a38ee454257e41b1e20d6f7dffe062",
+      "textHash": "3cb87409",
+      "reconstructedSourceSha256": "4b5ffbbd96e2b231d0d4fd2c70888df0c021b2a1d37a30a8d9badc9df00bed95",
+      "words": 384,
+      "rangeCount": 29,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: oath rationale and narrative, widow-specific distinction, alternate traditions, vows, two rulings on maintenance and document challenge.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כמי שנשבע באמת",
+          "proposedNote": "The historical narrative links the oath and death as a moral warning; this is not a factual claim of causation or grounds for blaming a bereaved parent.",
+          "heSha256": "5e37a755414e338629856a08ecff85e6c3add7df79ac0ce32293b2866150ef3b",
+          "enSha256": "a450db54b816fbbcb26a78dce238948f09d0547561fc2e3bd955d65f9d331cd4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "רב ושמואל דאמרי תרוייהו",
+          "proposedNote": "Sura’s version remains difficult; Neharde’a supplies a distinct attribution rather than erasing the first report.",
+          "heSha256": "e24189d6f60866915e662f1d9fffbfd3460b36a73a621ae1c4ef83f0304fd455",
+          "enSha256": "892d9684253d54bad24ee9a87f07935db7f7c2d84d9939ace975385a86f16be3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "הפכוה לכורסיה ותרצוה",
+          "before": "he overturned his chair in order to fulfill the curse literally, and then stood it up",
+          "after": "they overturned his chair and then set it right",
+          "heSha256": "d1b7e52acfbd141a286b2069d60d9179bcac3a44011fb6fe61af5d27c9302730",
+          "enSha256": "97a2a35585b229c9e1965d25e66cfe2f83ac73950bff891be67bc8cabf966fbd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "22a693d49b0578d38d04cd9c928c2d81c973d56dfe8e01f9dcb57663294c4e66",
+      "proposedDraftSha256": "11a106379a92e6be92ff5b254511e87319544da3dea3d8f9fb27b4f90fae3959",
+      "textHash": "e81cf51c",
+      "reconstructedSourceSha256": "c157576f15ba58b20190c1bd061dbc9bc76d41f9e458b4fb635b6034fcbfba43",
+      "words": 183,
+      "rangeCount": 22,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: document response, remarriage, vow annulment, competing tannaim, disclosure dilemma and priest challenge.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "גט יבמין",
+          "proposedNote": "The document is explained as a levirate case, so the property claim belongs to the deceased husband’s estate.",
+          "heSha256": "8c43738c3822fd7bd24932f5d764d57bca661759ebd9025fe38cab6f55291896",
+          "enSha256": "97ab2e43576c60b0e929b7204765f8f86d5d36b0df652c5cebc407e761574db1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תנאי היא",
+          "proposedNote": "The difference between the two baraitot is associated with the disputed possibility of annulment of a public vow.",
+          "heSha256": "8cd5b3963547a6c5a9832a0d5d598c137fd3f186987d9355f1a1328de8b26438",
+          "enSha256": "2cfc6e943f1807adfce080ae32816dce5d9f25672e5e38cedb729675e023e967",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "זימנין דגייז ליה לדיבוריה",
+          "proposedNote": "Rav Nahman’s concern is an incomplete account followed by a mistaken assumption of total release.",
+          "heSha256": "9aea161eccffe4d73bd6f2c45cfc01e2549a51255a323558342fc3443a5ffc36",
+          "enSha256": "64a21e5b8a78240acac008fb107bf46771e25667eec63d1477d09c810121a983",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "36a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "05cc415cd9b0e3be489c9642548d68b17bf4ab85e10bdb0419778c2ab0aedd0a",
+      "proposedDraftSha256": "80b62c1b2715d9f77e4cd7365f9ae263a9986e6a3e0518450d6ae836f1bc8e71",
+      "textHash": "a98f63e9",
+      "reconstructedSourceSha256": "176498852463b1d0be9bef3ec9289e4dcb60df90d01dd56e2f76049b74e5d0ed",
+      "words": 318,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: public and public-consent vows, mitzvah exception, two signature rationales, identifying marks, prosbol purpose and debt/land release link.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "על דעת רבים",
+          "proposedNote": "A vow contingent on the public’s assent is distinguished from one merely stated in public.",
+          "heSha256": "a7dcd719d2ec0ba5ea53d3b892e4d8f3f7cb5f99ef77632e0b8fd20d178f5d39",
+          "enSha256": "7befa16c950799dfe562a4fcd62f10aa9024efd8be1fcd0fe512c9a0a8ea0791",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דהוה פשע בינוקי",
+          "proposedNote": "The teacher narrative is an ancient case about vow dissolution; it does not endorse corporal punishment or establish modern safeguarding standards.",
+          "heSha256": "e8ad5eddca099b2014ce1870e9ae3d96d636d780f748c8805a474e55184b3d3c",
+          "enSha256": "73297909bbf45f606e144063533f39f76a2eb11a23260ef6e8987532b6057ab0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ורבי היא",
+          "proposedNote": "The reduced status of debt release in the present period is Abaye’s explanation using Rabbi Yehuda HaNasi’s view.",
+          "heSha256": "98a12a39512e3e92e4d83b831114d4081224d717838d9b9acd0e48ba4ac93af1",
+          "enSha256": "e275398178aab54e246c1c11e369244096e8f8da0abdac402ed5bffc9d90b704",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "36b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c06a983ddb821b97b842620b2ecefe4eb426bacbc3e0607c48418a5598226246",
+      "proposedDraftSha256": "bbb3fb5d5541f9b176f5c32a490c2109671cc18f96abf661f5af8a1928c5adea",
+      "textHash": "d5aa49c0",
+      "reconstructedSourceSha256": "3b28b6cc82ae9312ca84056765cf9c4c7b76ae3b1270eb2c14300b61dc4ec7a3",
+      "words": 338,
+      "rangeCount": 22,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: rabbinic debt release, authority, temporal scope, two attempted proofs, Shmuel and Nahman, lexical discussion and prosbol etymology.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הפקר ב\"ד היה הפקר",
+          "proposedNote": "Rava’s answer invokes the judicial power over ownership; distinguish this from Abaye’s passive nonperformance argument.",
+          "heSha256": "1f8d0c2bcedb1597478876462abcc2d8f4e5d23e0f0d3f6b20d02f7df7c0018e",
+          "enSha256": "cfed819800c521439b5c1bd4844f6f3ee965b37967cb09114593ad88ba2955b7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אם איישר חיל יותר מהלל",
+          "proposedNote": "Shmuel’s statement does not establish that Hillel’s enactment was temporary because it admits this alternative reading.",
+          "heSha256": "979dfb0375428c7eaa1dfc58be0ea997ef4f767ed3d2590e4b882b32e9b4a338",
+          "enSha256": "c57a33e66a7921916b54bbc8a432c63badf62b05dcd2f90ff69950e3c28811df",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "lexical",
+          "heEvidence": "עולבנא",
+          "proposedNote": "The two proposed senses are explicit; the ensuing examples support the sense of affront or insult.",
+          "heSha256": "039d01fa81bbab4c646c43cd0087e8b39c781c1bf041dce0266c6915d25e5a8d",
+          "enSha256": "a6e76e8e42273b7a0c3ca761ca5998e7232e7f53b61241e8c0c48b14c3568e94",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5ed7ce24c83999658b57ac71ccb036b218fb507d6eb2d4412242e16f24923cb7",
+      "proposedDraftSha256": "a3de18e01434587191be2ea133a0f717f6341018b8512a4ba66df0669f6150f5",
+      "textHash": "625ece71",
+      "reconstructedSourceSha256": "3a04ff957ec70c914d0186817083d46d6ea0dd8ebf1ecc0b07518f302da9b38a",
+      "words": 461,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: etymology, orphans, land requirement, oral declaration, direct debtor chain, rival note interpretations, theoretical/practical distinction and pledge.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ותני רב יוסף",
+          "proposedNote": "Rav Yosef is specifically cited for the prosperous groups of Judea, not the whole etymology.",
+          "heSha256": "7f20b2ef916bd8a1d00ab7a9eb06b5022e95e6acc4e3211753e8b7d28ac09ac9",
+          "enSha256": "432e4849880caa2ef3785afad45709232432f0f4718efa0356c02313cd382f36",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "וכי מפני שאנו מדמין נעשה מעשה",
+          "proposedNote": "Rabbi Yohanan distinguishes theoretical analogy from practical decision; the supporting baraita may reflect Beit Shammai.",
+          "heSha256": "1d3416f874918e803890bc3406f7a1a3e8efb7797dde066e33d3903aa2d7518a",
+          "enSha256": "8d4e9c737dff6a396efc22425c5b5a06f6a6653546d9eaf7620e55402d228d67",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שאני משכון דקני ליה",
+          "proposedNote": "The pledge exception is based on the historical legal acquisition associated with collateral, not mere occupancy.",
+          "heSha256": "5aff7d3644d92704c476acda27145bcf2a436858f14899fe7bd4ff2514b0a980",
+          "enSha256": "56b9f10c989df0d0cd4f98372ca6b3a5d3a2049d50ff152562b2760f3b5ffb30",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cf567ce6d53243f26cf12d68b8ba583270d5e222f8b50a72e6f1e2b0c378f417",
+      "proposedDraftSha256": "fb234ad01ce9290097a3aa36598e8b1f3c4dd88c39eeb7254b6ac2a700a8b94a",
+      "textHash": "fc1e9118",
+      "reconstructedSourceSha256": "2b8143ac4beab2b59239c92f60f3e41b7acc33ff67de5a920da5873e4fc3226b",
+      "words": 510,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: voluntary payment, story, lost prosbol and tannaitic dispute, historical captive redemption, competing explanations and captor labor claim.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "lexical",
+          "heEvidence": "ותלי ליה",
+          "proposedNote": "Commentarial readings differ on the force of this expression; the English witness adopts the interpretation of hopeful expectation.",
+          "heSha256": "9642344e62936fbb105e482ae57174a60305ad67d26737a6b96ae9fae46e6ec9",
+          "enSha256": "703693e236c8aca335332ccf1f7be1d27f4a1d4212518474d9aa72d43344d44a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שלא יהא כל אחד ואחד",
+          "proposedNote": "The argument reflects an ancient slaveholding legal system; it is not authorization for slavery, captivity or coercion today.",
+          "heSha256": "082fb477ed6b5debf9f31405e9bfd1602fa552c36f9e8abde47c9d0742d89cfe",
+          "enSha256": "bfe1ca09cce157724c085d6fc4072c54fef37f8a95e8cd54af69ba47fc92f76a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "עובד כוכבים",
+          "proposedNote": "The pinned reconstruction uses this expression while the translation witness’s Hebrew uses goy; preserve the source variation.",
+          "heSha256": "45e6aa4ac79faac96acc83b3b265d1e0bdddf04d892fa76e68def3be5abe94c0",
+          "enSha256": "46c8763fc1e9c61d66fe4754864f3dd2dfcb75c1b1789fee582c9775dbf81504",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
