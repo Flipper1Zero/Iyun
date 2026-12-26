@@ -1,0 +1,415 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "26a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c39b66ea7f36f796d55dbf9aa06cd1b0184bab67f8a25bde0cfd52b1d518caa2",
+      "proposedDraftSha256": "a079260849f7e43b419578a4d40544d4843bd9e67622870ddc48b4f956928365",
+      "textHash": "520f6a0b",
+      "reconstructedSourceSha256": "2a0f8908d76d3e9bf8ca3e5d490d8abcc6ca735642d610bfaf7c47b8c7683e4a",
+      "words": 247,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: retroactive clarification, wineskin objection, three document templates, specific-intent verse, Shmuel’s repeated qualification, competing decrees.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "והתם כדקתני טעמא",
+          "before": "the reason they do not prohibit him from relying on the separation that he will later perform",
+          "after": "the reason they prohibit relying on separation to be performed later",
+          "heSha256": "cecadbaff5abda213da43b62c0bd9cef46b11d709fbab7fa08860b680a94885d",
+          "enSha256": "cf79dbba25dacfc808d782766cf22a552b379cd6d6f5713377fcc616824c59dd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "צריך שיניח אף מקום",
+          "proposedNote": "Shmuel adds the essential permission phrase to the spaces left blank; this is tied to Rabbi Elazar’s interpretation.",
+          "heSha256": "d9ce0bbe22d76d49596b31927f332440b1b0aeab79bee1c2343407de6f6b19d8",
+          "enSha256": "4e412817136860e637049a26ce052f223485abf4a39209cd3a4d090ab53c8378",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "משום תקנת סופרים",
+          "proposedNote": "The scribe’s convenience is Rabbi Yonatan’s explanation, not the only explanation of this ordinance.",
+          "heSha256": "959fbebc9906d296dd4b037e50cccdd0d423457cbb12c6ac9d9d2d87bd8ec86a",
+          "enSha256": "14dfbc4084d05a1863c37f6ff014e2c198e6773989f1f15f8fe7ef7229265f95",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "26b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "27d262f1460791fd32cc262bc0b3fecbfb299437f50ee8d7eac4b04eb4830725",
+      "proposedDraftSha256": "132321f603550c2c62b36277daf5eb831b3d906353261fa7b93e47a3b7140718",
+      "textHash": "debbef98",
+      "reconstructedSourceSha256": "cb3bf918e38824010c45dec2a69059606752eead3fdab8266109fe2c58635b3c",
+      "words": 303,
+      "rangeCount": 18,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: competing Elazar traditions, quarrel and agunah rationales, betrothal dates, attributed ruling, false appearance and terminated lien.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תקנת עגונות",
+          "proposedNote": "The two versions explain the ordinance in opposite practical directions, either restricting full templates or permitting partial templates.",
+          "heSha256": "0f26d77027dc8ad622af7634d3ee63aae2e5dafe31e0390a2bf42df235f94ddd",
+          "enSha256": "8a7ff79a630dc4c6b044cd53c7c2cfbe34e38363b8436ad3663fcdb7c221cbe2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "ארוסה מי אית לה פירי",
+          "before": "does a betrothed woman have produce",
+          "after": "does the betrothed husband have rights to her produce",
+          "heSha256": "2bb031a72c86ebb4190fb982926709b7478143f9d2370dfd19bac5cb34ddfd3e",
+          "enSha256": "076f579780eea2dff4b3d2e14e2bc55dae86004922619c76b13b7f020f12ea2f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תקנת ולד",
+          "proposedNote": "The concern is avoiding a misleading chronology that could affect historical lineage assessments; it says nothing about a child’s value.",
+          "heSha256": "f72385cdbfd58dd9b968acaba25080b148b89b2a9ef37e22e53b8bf14ab3ecb8",
+          "enSha256": "7865b4be7379ab20822792cd99ba615943f33b3712fc278a2deb34269d7aadf8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "586ae6e9d947f098077df93ec186d5767663be7f9fd3dcd63a65ad9acd9bb54f",
+      "proposedDraftSha256": "7bd0e55e59c9b8a50d85728990c88bb5ffa28e4d98f7e03c67f25ffeb1dfaac5",
+      "textHash": "ade6d98b",
+      "reconstructedSourceSha256": "22a61ce0bd4f2ffdc4ef38b2860a05c19e1ddd019d723cf4de453ecfcac33635",
+      "words": 218,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: lost get, returned court documents, namesakes and caravan traffic, Sheviri, two flax-house reports, marketplace baraita.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אם מכירו כשר",
+          "proposedNote": "The recognized-item exception is separate from the elapsed-time limitation.",
+          "heSha256": "06896b121bbde138e8c0f173f51b069328907f3bf82050208fbe3ff3bb82b52c",
+          "enSha256": "b88e1abe55fb343eabc9b8523c164f1b2f742df8aefa89b8837d40b9bc887d44",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חוששין לשני שוירי",
+          "proposedNote": "Rav Huna raises the possibility; Rabba’s subsequent reasoning does not accept it absent the stipulated evidence.",
+          "heSha256": "69f879f2591d1b50236481237d33a6031b352fb934dff5615f57d3a93a21e2db",
+          "enSha256": "eaccb2429d43d9f1c26c4e6e6a4ca5221b8ae125aa44ca6349a2744700c21648",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "איכא דאמרי",
+          "proposedNote": "Two different reports preserve both flax processing with known namesakes and flax sales without known namesakes.",
+          "heSha256": "f6b3e8b39b30cac58830c0a3f11809888ac81d96895f1c0f7b2904f4cd54826d",
+          "enSha256": "67760ca38f519f5426d73517e45fe2f46f4e523434ddd162d457d8f75b8f9f56",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c0e64883c1847bf5536ab04bb43a9caea3cc2b47426874b179bda640798d4885",
+      "proposedDraftSha256": "b1cc418725e7837928c67e7314287be4178f7cb04677b592210b6c3ec5f3030b",
+      "textHash": "5c3cf4b1",
+      "reconstructedSourceSha256": "4b5757eec20a04cbaaa28c97f58d95c2472f613641d8784bb36e034d7713a00d",
+      "words": 259,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: Zeira’s versions, source choice, signatory identity, precise mark, uncertain basis of return, temporal measures and found containers.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "איכא דאמרי אף על גב דלא הוחזקו",
+          "proposedNote": "The second report does not require established namesakes; preserve the conflict with Rabba.",
+          "heSha256": "f63dd263d8d86ea6eed20abe05132a7d69df0b5a397e86c7cf810af79abfe58f",
+          "enSha256": "6cc87251f76604acdd0331bcffbe4520b444c54c1537409927611cb687b8cdad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מספקא ליה סימנין",
+          "proposedNote": "Rav Ashi’s doubt concerns ordinary identifying marks, not a uniquely distinguishing mark.",
+          "heSha256": "8e8342935e326cd18d2b275d098e7a4b0886d368a7b9195f8c597e8b9a56e1db",
+          "enSha256": "844e63094bacdf899671d51acb57a175f9b620e168b6da37cbd7df15a5aa25bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איזהו שלא לאלתר",
+          "proposedNote": "Different opinions measure the delay by different events or times; they are not cumulative requirements.",
+          "heSha256": "5c1ad74599b1499efcb7e02c1b01b2e6db2929fc19f4aa5ee67775c8071c7bd4",
+          "enSha256": "bc56e042029da40379acec307f3219d0fa8a16f3482343fe876c22f617320c68",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2abb4accc597dc9a8b01c598332733ef03ee617417fc9b60c6a552183fa7e78f",
+      "proposedDraftSha256": "361d17f0399c6046777b64aaff366e7d2d5d97168a9bc98c191213b162daae66",
+      "textHash": "04ccd57e",
+      "reconstructedSourceSha256": "85579a40fcca99f0e10d3142de800d76738d66d91b19398d77df3fbb89f47138",
+      "words": 282,
+      "rangeCount": 19,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: elapsed-time rule, containers, presumption of survival, age exception, immediate versus future death, conditional teruma and wine analogy.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "רוב חולים לחיים",
+          "proposedNote": "This is an ancient legal presumption, disputed in the passage; it is not modern prognostic or medical advice.",
+          "heSha256": "fa6fd7b1eeff2ca0215b81e46ec2de692cae51d9d01637c929018ef3ed6c5506",
+          "enSha256": "3bcdccaf57c4a28db8097e9e398e2d28a60cb526cac6d1818f39f246548368b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואי בעית אימא",
+          "proposedNote": "The passage preserves an alternative response after first calling the baraita a conclusive objection.",
+          "heSha256": "bd9c361b52b097cfc0bf1fb8df59db2f7c51c4fb4cf6380c53e97a9fc87b02d3",
+          "enSha256": "d7ee628c3d0a0b6e5ed17224c5607320d449275a658270d7f0fd820940c4075c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "certainty",
+          "heAnchor": "דילמא איהי מייתא ברישא",
+          "before": "meaning that she will definitely be prohibited from partaking of teruma at some point",
+          "after": "on this reasoning, the specified condition creates concern that her eligibility may end",
+          "heSha256": "1b5116520d8f3502994c2daaf9bf3bde8026c5a0d24bda98056ed6522f384856",
+          "enSha256": "d819dec85894b2a061f0fc5e07592e0f5e2da3114975e61b6620d24364d9be5d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "97dd376f06ff8aca6402f78771e7d71d29f620747e48139159e1c0b78225c1a2",
+      "proposedDraftSha256": "b3e9e47cd305bf5b73675fccdfbaee61d68bedc30a4b382ae5eca272afc61916",
+      "textHash": "9946faf9",
+      "reconstructedSourceSha256": "a2647f820c858d6efe282ed16f75512e188bed061cb883fd9f27dcbefb8d9837",
+      "words": 332,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: past/future death, three contexts, uncertain survival cases, two court reports and credibility, alternate version.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שמא ימות תנאי היא",
+          "proposedNote": "Rava’s revised conclusion distinguishes prior presumed status from future contingent death; the latter is disputed.",
+          "heSha256": "e30cf58b839f0b8d10f287f77288bf556bfb4aab4135c9e6b654dff5599a77c4",
+          "enSha256": "79a1b573cf714a06a9f3322def9a3f4f7a5a03fc35c47486518f371b631c134a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חומרי חיים וחומרי מתים",
+          "proposedNote": "The two-sided stringencies do not declare actual death; they handle uncertainty about life in this historical legal context.",
+          "heSha256": "77d1c4fe62294d464287d4cc3d15c423b9e2d3c138bcfd75d0e5bd30337335b8",
+          "enSha256": "f9d8446e8558e127afb424c267f788eb68e2a9d74f4ccddd96684575bfd73e7f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "מילתא דשייכי בה",
+          "before": "a matter that is relevant to the gentiles",
+          "after": "a matter in which those officials have an institutional interest",
+          "heSha256": "07437b9ddac35bb3dd63420da23d8549629e32a17a658b5260268734890af0cc",
+          "enSha256": "8732b390f455def11cdec12b5a97de5607d795b8e60b98507444f3626e214d35",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bb9defc86c6af9e0466d67bb6e94c49161578a66bd83c9a549558273ec1ec23f",
+      "proposedDraftSha256": "4334f463f209ad1d98e7bf6e688d6ac17a3a797c0fd4381aa64bf44e06773122",
+      "textHash": "0f57305f",
+      "reconstructedSourceSha256": "6da00e1d856cc95a253f3b15cd444cddc399a586483d57e398cf32f22a8779f7",
+      "words": 439,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: second court version, proposed proofs, death-report reliability, agency when ill, wording alternatives, verbal directives, collecting deposit.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "אבל בב״ד של ישראל",
+          "proposedNote": "This is the continuation of the second report, which reverses the court distinction at 28b; neither should be silently substituted.",
+          "heSha256": "a20aca94f3d3ddb289cc784fa0b70f220e727fb17974355af14b2231427eefea",
+          "enSha256": "6c73a4e4b26f8d7855e30618338479463988e4288955418e422404a34a98c501",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "מילתא דשייכי בה",
+          "before": "a matter that is relevant to the gentiles",
+          "after": "a matter in which the reporting officials have a stake",
+          "heSha256": "ff937dfec79620ed7e7ed655c73038462096bb93d437b91655bcf7ee95c5a52e",
+          "enSha256": "147394f99c189c106aeb7ea542c58eaf646d0dc918b4c8bd1765528ea170320f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מילי לא מימסרן לשליח",
+          "proposedNote": "Rava distinguishes delegating mere oral directives from transferring a delivered document; the gift case tests the boundary.",
+          "heSha256": "c4be20498db1f3e3a609cb4aae9e6d0309216522f2df5f524c2dc1de9ad82357",
+          "enSha256": "7547b772c734213d0712b4d502d86919476e1ae9e3c2a4580e2a77cc6a71428b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1ceee5f461ce887e4c4a1e6ce502128486d0acc2de6003700d0d99e9bae14fbb",
+      "proposedDraftSha256": "b5da1b3f1fae58f97ff1696c75f598fc2674b5bd343dae972c5c53a8d125b9d8",
+      "textHash": "6bc80314",
+      "reconstructedSourceSha256": "492beb85e32cb7a6257d48d9f9bdc77bbb940533803bd81f33ff259def0b0d45",
+      "words": 473,
+      "rangeCount": 36,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: reversed deposit order, successor agents, court appointment variants, chain authority, specific messenger, delayed delivery, reconciliation concern.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "הא דאבא דקטנותא היא",
+          "proposedNote": "Mar bar Rav Ashi rejects his father’s earlier view; the discussion distinguishes first agent’s death from sender’s death.",
+          "heSha256": "3d160b34c392848b5a1453dded41d913fd7314f8c86b46f92c6074fda34a6d85",
+          "enSha256": "06ca94c5a85c939f4090627e38c28a00c5ef3dcc6f5b30855d7ba891078bc9a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "איכא דאמרי",
+          "proposedNote": "The competing reports reverse Rava’s assessment of Rav Safra; retain both and avoid deciding which is historical.",
+          "heSha256": "13ce3bf3cf67b6c707c166eeb16a960665abe82fdf5d48ce9987105eb55b8179",
+          "enSha256": "82af12cfe8ffdc310a894f4b895c01355b07dde74c4e6a1cc05275d59b86bca2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נאמנת עלי לומר שלא באתי",
+          "proposedNote": "The explicit authorization concerns her report of his nonarrival within the stated condition, rather than all conceivable objections.",
+          "heSha256": "fd163025b3153fba93badd06dd44d8a4ca2b874e72cf7511c9bc512ab1936536",
+          "enSha256": "9753002de738d259689676608e65945d348710011e621ccf65060565693cebfb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
