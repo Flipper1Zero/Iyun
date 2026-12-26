@@ -1,0 +1,551 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "14a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0e5e1c62aba457719bd7f4bc59e78684b358993b9e819609a7595574774bb5c9",
+      "proposedDraftSha256": "0776e03320e7ac4fbd65e0e237c2b9184d908bb893ad85008310ec49411040d5",
+      "textHash": "e7489e9a",
+      "reconstructedSourceSha256": "6773c3c08a1a43d7594c5f6bf81551f2e62a36d73f8b712a46b0070ead0361d5",
+      "words": 227,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Eleven pairs: all three Shmuel rulings reconciled, two water-based criteria, onions/cowpeas distinction, Shevat and rainy season, Rabbi Akiva picking.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "scope-of-exception",
+          "status": "draft-correction",
+          "heAnchor": "לכל אין בילה",
+          "before": "wine, oil, and other liquids",
+          "after": "wine and oil",
+          "heSha256": "700e6c07512e02660c3bb2be95a2722b48cccfc5b0dace2366ee1c414bcca0e6",
+          "enSha256": "ba734e97517dcf799062ad50410466294ccecf9d9c5999ec6f2185a665f2344b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "scope-of-exception",
+          "status": "draft-correction",
+          "heAnchor": "לכל אין בילה",
+          "before": "except liquids",
+          "after": "except wine and oil",
+          "heSha256": "9712e46183e7829dad587660163a506314b013eb304c1c75f3520fef879ed09e",
+          "enSha256": "e70b1672ccc3a9beaa0f69a7b630265312a41def20a85f7efba2d3893de6634d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "scope-of-exception",
+          "status": "draft-correction",
+          "heAnchor": "ליין ושמן",
+          "before": "wine, oil, and other liquids",
+          "after": "wine and oil",
+          "heSha256": "211f09fca8c6d7c71a621b3bb909ede84c41b835354bc0c8f998649aca22c291",
+          "enSha256": "1b53dcdd809450d91e36ee14c24c7fa3e15ad89f73486f94b978409e9a2ff4aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "annual-boundary",
+          "status": "draft-correction",
+          "heAnchor": "יצאו רוב גשמי שנה",
+          "before": "anything that grows from then on",
+          "after": "tree fruit that forms from that boundary onward",
+          "heSha256": "3dde704179b84e5697945c811353d4d3716c7918ab5fe3f18818ded633ae8df7",
+          "enSha256": "cc817109107e638e4ad5b6d2424811a9ee36a3ef0f52036a866b31ae0d4ab0f7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "14b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "397bb744336758eee92c5f154d419cf5a1c7407468ee265e2afcc4cfa1275936",
+      "proposedDraftSha256": "788a92c6dbf3d71ea48e2c195eaa920d8f450fcdad7ff819afd765606bd28567",
+      "textHash": "c1567538",
+      "reconstructedSourceSha256": "172e35954cdd5dbb380816f10dcf103716fd4f1d15cd8cad853a90ac8ddc6c01",
+      "words": 262,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Eleven pairs: two readings of Rabbi Akiva’s tithe, etrog classification, consistency and uncertainty, previous-year fruit or alternative date, corrected Tishrei proposal.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "legal-context",
+          "status": "note-not-correction",
+          "heEvidence": "מחומרי ב״ש ומחומרי ב״ה",
+          "proposedNote": "The baraita concerns inconsistent selection between rival opinions; the next reply allows precaution due to uncertain transmission of a single opinion.",
+          "heSha256": "d3c38201eb1ead7689ec576c7a2f4e9cb2e5f761a66e6ef65e701449d21bb17b",
+          "enSha256": "1cc4b2b12a0e30417b53e81b2b2431a62e2db1b9b4cf3d36da8820d340cc1ecf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "באחד בשבט כבית שמאי נהג בה",
+          "proposedNote": "The premise that formation and picking occurred within a single tree year is challenged by the next answer; do not mistake it for a fact about the incident.",
+          "heSha256": "6af4a60c4417fbfd816ba5b4333ea48d4d6229087b1ec1d8d487a22356623f5e",
+          "enSha256": "5456eea2915440e5f1ab628682f97c61eb9e01ab6be44a64ee05a5f1cf747d83",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "witness-status",
+          "status": "note-not-correction",
+          "heEvidence": "כרוך ותני",
+          "proposedNote": "Ravina offers an alternative version of the baraita’s incident, not an independently verified historical correction.",
+          "heSha256": "8fe44bb61ad1bc2120d3a8f734a2b918a5cbe000b269c07751ee788df6d93b48",
+          "enSha256": "5e16b158e3cb9b0ba40d88ffb46c05c851235da5b836564382dc4e6832f477cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ef49c873084f26f1aab146f004d8dac7a3a6c81c9cd18ba55cf9146e5e28bf60",
+      "proposedDraftSha256": "8397f7e38bdb60de921716a491bbddf12c7739816eef0880edf4c7e3abcdbae8",
+      "textHash": "c39dd0d0",
+      "reconstructedSourceSha256": "7eca13965ab602b15f9b12c9b2914dd3e64f1c8462bb3cb941e2dbea6c60b325",
+      "words": 260,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Fourteen pairs: Shevat not Tishrei, agricultural example, lunar and intercalated date, etrog cross-year tithes and biur, ownerlessness, tannaitic dispute.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "source-precision",
+          "status": "draft-correction",
+          "heAnchor": "לא טעין פרי",
+          "before": "the tree does not bear fruit that is fit for eating",
+          "after": "the tree does not bear fruit",
+          "heSha256": "2d21f4ce23c20d99a3fde63641b3b6db612e7f1f7cfcfa445fc0d37c01597695",
+          "enSha256": "53dbc37de97917ed51458b1e0cfe9ff0561332ba73db74965760fe1ced68dfa8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "ancient-agriculture",
+          "status": "note-not-correction",
+          "heEvidence": "קשיא ליה ידא",
+          "proposedNote": "The three-year effect is the biological premise of this Talmudic explanation, not a universal modern horticultural claim.",
+          "heSha256": "2d21f4ce23c20d99a3fde63641b3b6db612e7f1f7cfcfa445fc0d37c01597695",
+          "enSha256": "53dbc37de97917ed51458b1e0cfe9ff0561332ba73db74965760fe1ced68dfa8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "ritual-term",
+          "status": "note-not-correction",
+          "heEvidence": "הביעור",
+          "proposedNote": "Biur here means removing Sabbatical produce when that species is no longer available in the field; the details and whether destruction is required vary by halakhic interpretation.",
+          "heSha256": "b8b2e24e0a26109f12ff0209f232ffe35ac192e46dd1ef700131921acfefd824",
+          "enSha256": "41755af4cb2aaa165578c855a0ce997016c840ef511970df8de0554639c985a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "opinion-scope",
+          "status": "note-not-correction",
+          "heEvidence": "שאין לך דבר שחייב",
+          "proposedNote": "The requirements for both growth and picking are the specific position transmitted in Rabbi Shimon’s name, disputed by the other authorities.",
+          "heSha256": "eda182094102dc5429b42ddfd618ca980d4d18a7cb142f4968ebb34870c98df0",
+          "enSha256": "2ff7e9e854a7ff86818f4191847a3b11be3a39532cdbc7a38e2b9bc7ec86d88b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "109a77e3718071919fb0ae242ed75700d6cbe69695e97238436dcc46d2b37037",
+      "proposedDraftSha256": "63b717f4376da0da83e20475871074c9da43740675f5b3fcc221e515e527e930",
+      "textHash": "02bb6df1",
+      "reconstructedSourceSha256": "d2709cfa3925290fb8a5b2590a22fc81158594cc281739b225e9c8f3b87cfa53",
+      "words": 209,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Twelve pairs: completed baraita, etrog tabal, tree fruit formation vs two crops, carob practice, white figs’ Sheviit status, possible replies and uncertain silence.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "boundary-precision",
+          "status": "draft-correction",
+          "heAnchor": "אחר ט״ו בשבט",
+          "before": "after the fifteenth of Shevat",
+          "after": "from the fifteenth of Shevat onward",
+          "heSha256": "96d2566b951ef2a0be9bfc6b4a03a9aa755356fb61763255ae2fdbb44efa9a1c",
+          "enSha256": "3404df74a3be422677752c96d8fe5d7e657a8584571f2514b68b6a66aed95485",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "legal-category",
+          "status": "draft-correction",
+          "heAnchor": "שביעית שלהן שניה",
+          "before": "the tithe follows the time of the formation of the fruit",
+          "after": "the Sabbatical status follows the time of the formation of the fruit",
+          "heSha256": "77fec852bcc0b85eb4e13b9028c738915fdc02368e1be415c17038ddd5aeaa7f",
+          "enSha256": "4f62307b2c1bf6c39a0543a458747c2fdd4fe8ecc9d88eb2a537453cd9a5fffd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "legal-opinion",
+          "status": "draft-correction",
+          "heAnchor": "מעשר חרובין דרבנן",
+          "before": "as by Torah law all fruits apart from grapes and olives are exempt from tithing",
+          "after": "in the legal view assumed by this argument",
+          "heSha256": "c5539a4e9f87b25efb6f5fbeed6c996647578b9d2afe7cb562b3967acab5cbef",
+          "enSha256": "b15dc7fafd651cf203937073e4a943bf91bd9f9353cef775ccd8e94198b7b6a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "ולימא ליה",
+          "before": "This being an irrefutable argument",
+          "after": "With this possible response available",
+          "heSha256": "c5539a4e9f87b25efb6f5fbeed6c996647578b9d2afe7cb562b3967acab5cbef",
+          "enSha256": "b15dc7fafd651cf203937073e4a943bf91bd9f9353cef775ccd8e94198b7b6a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "297b5986951f67f81f68df07f368d5fd08bd00982391ab24bbc908e572ee76fc",
+      "proposedDraftSha256": "b06e99c33705b02fa9d07fa8d0c11cb76f3ac72f0a6d6786401ca5c32809084f",
+      "textHash": "e447d154",
+      "reconstructedSourceSha256": "d8118eeac6a20dbab4edeb7d58b6631737651291f5455890413f5085e6466079",
+      "words": 499,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Seventeen pairs: four judgment seasons, double crop judgment, five tannaitic positions, daily judgment verse, king and public, prayer and offering symbolism, question about repeated shofar.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "interpretive-variant",
+          "status": "draft-correction",
+          "heAnchor": "כבני מרון",
+          "before": "like sheep [benei maron]",
+          "after": "as benei maron (one interpretation: sheep passing individually)",
+          "heSha256": "96b5a1aa323d64a30ab762eb235f2295747ed390f39cf9e210f6745f638dec27",
+          "enSha256": "d9aa90f605a82e941161f14a980b87a63fa79c03275f731d8ba1e5327c2b5c6c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "אלא תבואה דמזדרעא",
+          "before": "the mishna must be referring",
+          "after": "the Gemara initially proposes that the mishna refers",
+          "heSha256": "e87bc0126bbe6f28918201d209c4bcfd7384f72aef2923327872655eddde102a",
+          "enSha256": "b7d59c079236b2d23dd83c18c15af90c742495ac69aa8bfc23af2c437ab3ec46",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "verse-scope",
+          "status": "draft-correction",
+          "heAnchor": "משפט עבדו ומשפט עמו ישראל",
+          "before": "the entire world is judged every day",
+          "after": "judgment of the servant and of Israel occurs day by day, supporting Rabbi Yosei’s view",
+          "heSha256": "c740b3e0701d350ddf3da8b76b1a97fda2fde6907d1d94ec8af8a9466d4a8fb2",
+          "enSha256": "4034629a4e0a77496ccf9d083bd79bd9265bfc5296bbb42a28a7f10902bb94aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "attributed-teaching",
+          "status": "note-not-correction",
+          "heEvidence": "יפה צעקה לאדם",
+          "proposedNote": "The text provides a theological basis for praying for the ill; it does not substitute prayer for medical care or guarantee recovery.",
+          "heSha256": "f396e55d74afb9b36b4d0713ff1ab241554bb333b13737929ba15445299bed42",
+          "enSha256": "f064112527b3758564c242daae2cb678df3a7c6f8e25fdcd80c9eab47f00211c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5fbec73eeb84829c812a5766281429f17add4f27cd1d7e491da47481cf2f3114",
+      "proposedDraftSha256": "baeb9ea12185078ea1c6ce0572b254920dccb5dc59157a7cb9272bd6b90ff70d",
+      "textHash": "ad27dca8",
+      "reconstructedSourceSha256": "c14f91377ee40fc0487940227c2181ea29147d10d84b7f08360ed9f4d2625cc5",
+      "words": 485,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Fifteen pairs: repeated shofar, wordplay, present deeds, three reminders of sin and four decree-changing actions, location dispute, teacher visits and purity, three books and final judgment.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "attributed-teaching",
+          "status": "note-not-correction",
+          "heEvidence": "כל שנה שאין תוקעין לה",
+          "proposedNote": "This is a homily about a mishap preventing shofar blasts, not a prediction of disaster or a rejection of the permitted Shabbat omission.",
+          "heSha256": "e6e46a36bf1c68762ed755a4fe91a647033e48f188d33fe433283fbdf0883748",
+          "enSha256": "218b15eaa979c8a1f27872f60678d8d9af88a828fc11368cb418f094586320cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "unwarranted-generalization",
+          "status": "draft-correction",
+          "heAnchor": "לפי מעשיו של אותה שעה",
+          "before": "Although Ishmael and his descendants would act wickedly in the future",
+          "after": "Although future misconduct is contemplated in the traditional interpretation",
+          "heSha256": "65165e42c5b8275c1275f995611f9f5cae1effd488611e7038f28ae662b69e3e",
+          "enSha256": "3bd7a1012c346d41e58b361632a03722626dafba629257d545e8434b876efa8a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "attributed-homily",
+          "status": "draft-correction",
+          "heAnchor": "הוא נענש תחלה",
+          "before": "and therefore she was punished and died first",
+          "after": "Rabbi Avin reads the later account of her death in light of that appeal",
+          "heSha256": "7fbeb47904d6a7a2da9e6d29208c8c15a0fd14ed7131a83b4617fc502cbf7655",
+          "enSha256": "804cebaaebb8763663778e623a087f4401c2bb1a9556ff8c3c078e798b6b3aeb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "typographical",
+          "status": "draft-correction",
+          "heAnchor": "מארצך",
+          "before": "out of your county",
+          "after": "out of your country",
+          "heSha256": "756e071b91238a6a69e94da0accc28db819f4cc81bf29a3aea5039974cfef569",
+          "enSha256": "d2f67c113ec3cf227d2aebf6e68004a8ef90602f0af04d29a7e1360b95a2a2c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "interpretive-scope",
+          "status": "draft-correction",
+          "heAnchor": "לא חדש ולא שבת",
+          "before": "which in this context means a Festival that is a day of rest",
+          "after": "which Rabbi Yitzhak uses as a basis for festival visits",
+          "heSha256": "90fbcd8513dfaf687c730a59d51e81d34d3c305cc2bf812c592610b7ab1ed018",
+          "enSha256": "697aba7ccaa4f075b4532dd090c17033915201613fb179accfea8899abfcb7d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "theological-scope",
+          "status": "note-not-correction",
+          "heEvidence": "לחיים ... למיתה",
+          "proposedNote": "The three books are an attributed theological teaching; traditions debate the meaning of life and death, and this does not classify actual individuals based on outcomes.",
+          "heSha256": "2c54504ad70409d1159ef5802eadabace4183f4fd55aab460f4dc44b842cad43",
+          "enSha256": "7adb2c1c06319241b52e31d088839a7053bc038255746a88f2c1c2e607995307",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "185ec97c402aab9a0e0f4f838a727e5c32c48d7e19fb0d0ee1f9790c70806ae4",
+      "proposedDraftSha256": "eb9ccb4b8e0a0dfea751b850f99a3842c217694088640b0de8a21708f52f6f7e",
+      "textHash": "78fe395e",
+      "reconstructedSourceSha256": "9137b57bbea33adb1414fb3c2c48a91e9728a8719bb3ca892d349b2d15105191",
+      "words": 535,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Sixteen pairs: final-judgment groups and definitions, Beit Hillel exception, fear imposed by leaders, three metaphors of mercy, Rava’s interpersonal virtue and Rav Huna story, remnant qualification.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "attributed-theology",
+          "status": "note-not-correction",
+          "heEvidence": "נידונין בה לדורי דורות",
+          "proposedNote": "This is a baraita’s theological classification with historical legal terms; do not infer the fate or classification of actual modern persons or groups.",
+          "heSha256": "9bba87ba06b9ef465f830eee663ff5109d290c3ede58ce6cdc00512d249e095d",
+          "enSha256": "a356159533541b87c53f30934e1fee498a6de212db01bb1d000fdf33884ad09c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "scope-of-satire",
+          "status": "draft-correction",
+          "heAnchor": "משפירי שפירי בני מחוזא",
+          "before": "as Rava thought that even the most upstanding people of the city of Meḥoza were wicked",
+          "after": "a pointed contrast between outward distinction and the conduct criticized in this teaching",
+          "heSha256": "0651bd8489b9e9dff40b267ca30a0f3f48821edfcd2d1d9354a17c64a609786d",
+          "enSha256": "6fcadcb80b5d51af17a0ae173829b82f6dbd906b6da89d2d13bb253e9c474b73",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "logical-polarity",
+          "status": "draft-correction",
+          "heAnchor": "לא סגיא ליה דלאו",
+          "before": "It is not sufficient that they not be subject to the verse",
+          "after": "They cannot avoid being subject to the verse",
+          "heSha256": "890bf8818657ccd489af1c4b18f8ef8b46badf6f1d34ed1df8a5190dd2ea1bb1",
+          "enSha256": "b8a4b56c25f5ff766b196a6981957a221d65bc6a75a09ff22059c8242647c319",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "interpretive-variant",
+          "status": "note-not-correction",
+          "heEvidence": "קרקפתא דלא מנח תפלין",
+          "proposedNote": "Never wearing tefillin is one interpretation; commentators distinguish neglect from contempt or refusal and discuss the precise scope.",
+          "heSha256": "4e1286177f7a9506a59e192d47c6d8d52f813e9849632d1a88525f0aab119276",
+          "enSha256": "d79fc0328b4f7b55338084ae2c3c67015567f0c1e887b78841205b9b3efee09a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "ethical-scope",
+          "status": "note-not-correction",
+          "heEvidence": "המעביר על מדותיו",
+          "proposedNote": "Forgoing resentment is the virtue praised in this passage, not an obligation to tolerate harm or waive protection.",
+          "heSha256": "d5494f8adaa792bdc38b22affcae2d5aa01c5babb7db05f2c7bdac09a017e1b0",
+          "enSha256": "06d921ee9ce0f244bfa5f378036f9b286e4f3beb592b59a8b271144be1789685",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "name-precision",
+          "status": "draft-correction",
+          "heAnchor": "רבי אחא בר חנינא",
+          "before": "Rav Aḥa bar Ḥanina",
+          "after": "Rabbi Aḥa bar Ḥanina",
+          "heSha256": "364862d1ab6f5d3c8fec71b4c0152a2b3bb2daf98226098ebed73c0e0026db32",
+          "enSha256": "4a2729e93ef591efc7c0a914bfa961b25573c28750aac6ba8a4a30b6577e6cbf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7332d292199aea26b037920e22d1a4d6bc76d5185800aa03df3b096c08f5b1b4",
+      "proposedDraftSha256": "0248511287d95e2c858e3417db4172e8634f54a167cf5558e1e3fd10744b9e62",
+      "textHash": "cf179064",
+      "reconstructedSourceSha256": "1fdb674f94d613f09c5ebe869842754c3f43cc678ae38fd4463340f057412fa5",
+      "words": 446,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Nineteen pairs: humility, justice and mercy, thirteen attributes, repentance and rain examples, sailors and community distinction, Beloreya’s question and creditor parable.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "ethical-scope",
+          "status": "draft-correction",
+          "heAnchor": "שמשים עצמו כשירים",
+          "before": "of only secondary importance",
+          "after": "humble rather than insisting on personal importance",
+          "heSha256": "7e97ba53c1fcb2dc3fa17d1f50c8a7d1ab25783bb6b5a890d135966d8314f9f4",
+          "enSha256": "2e982c75b3f4f393e983c603ec16bbe9fcbc40902f4c8022e7cf0cc11b5bdd57",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "literal-vs-interpretive",
+          "status": "note-not-correction",
+          "heEvidence": "יעשו לפני כסדר הזה",
+          "proposedNote": "The wording is to act according to this order; the public recitation and prayer-shawl explanation is interpretive, and some commentators also emphasize acting with the attributes.",
+          "heSha256": "1359898fa241125389ac46ee9b23478d0fde51c2deb5b7b26886997d98235562",
+          "enSha256": "c5ac6055ed577b0658a306cdcbf26d2d3ee563c326505fcbef730ef25f9dec6a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "theological-scope",
+          "status": "draft-correction",
+          "heAnchor": "שאינן חוזרות ריקם",
+          "before": "if one mentions them, he will certainly be answered",
+          "after": "the thirteen attributes are described as not returning empty-handed",
+          "heSha256": "9578ab0ce54cbf8d4585f7312e92e89660613507e9344ce17e377340ac73bd97",
+          "enSha256": "81d861dda1f0dc7f27d127713368ee6c6a8b7368cc228017996a253d1b063e28",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "הא ביחיד הא בצבור",
+          "proposedNote": "This individual/community distinction is tested in the following discussion and further refined on 18a, not a universal claim that repentance after Yom Kippur is futile.",
+          "heSha256": "a47091e0329e8a3c001c902ce1077743104e7bb71fc3edade848bc6e8c5308eb",
+          "enSha256": "5912f93c5c7ee297f4146c022a0382ca3fdc9e9fca1f0c2b698d44248e11c13a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "textual-markers",
+          "status": "note-not-correction",
+          "heEvidence": "עשה להן סימניות",
+          "proposedNote": "The baraita refers to limiting textual marks; their exact positions and appearance vary by textual tradition, so do not treat this explanatory placement as an exact witness statement.",
+          "heSha256": "8771eb76e4d5c57157adcf3e78d045b32749e6a081ddc397e0113f081ed86427",
+          "enSha256": "4d2f9caa8a8ef66ffad76e90a8adacd4507347dfbf73d966408efb029564be3b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
