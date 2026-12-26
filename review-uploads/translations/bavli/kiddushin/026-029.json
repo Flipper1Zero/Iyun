@@ -1,0 +1,423 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "26a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6d14681f8db93e9f497eeb82fba6bffdd722b70fdab799fec729b7e38fbc2e8a",
+      "proposedDraftSha256": "b80f8c90dbce533d947d4245ef196c2ea9c3f0b307ff238e4cdfce386de5e555",
+      "textHash": "411cd97c",
+      "reconstructedSourceSha256": "3233bebfcf2592444ef59d6969f4c1a309953de0a968c71ee8e924f7d1695cd0",
+      "words": 343,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: land and movable purchase, oath extension, money and document distinction, possession and agav source.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "נכסים שיש להם אחריות",
+          "proposedNote": "The classification distinguishes real property from movables in this context; guarantee refers to the property’s legal function, not a warranty.",
+          "heSha256": "f16ebadc2f4423f62bf4214f959e3807d1870c413490afded01d6e3da569daf5",
+          "enSha256": "9a6178657401da21bff863a837876a6b762443550da50c90dfa176f13c4babfb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ואי פריש פריש",
+          "proposedNote": "The local customary requirement of a document can be qualified by express terms in the described historical legal system.",
+          "heSha256": "b3a2054b1ac173cee7598a59543a516bd7fecfb805cec0162d2e6425c1fb26fa",
+          "enSha256": "0ad9467c9c09e2e4f94a977c3b772b73c509ef01e4a19771778b32640348e888",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "cross-side",
+          "heEvidence": "קרקע כל שהוא",
+          "proposedNote": "The list of uses of even a small plot continues on 26b; the physical-placement question remains unresolved at this side.",
+          "heSha256": "81d3b61c9c8db92f149d71151d928e036197f472b8a938706c9293fa2cbf315c",
+          "enSha256": "3182fc60e1d1f8d312b76e9fec14b3a8279a951aa0a9b94c388f7948ad0e99f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "26b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dba15d050f0e766743ef8c191eaee50c02cf5a685b195dbf899a66e159c4f31d",
+      "proposedDraftSha256": "95f46723c72fadd8769548a374f0e2c70b11ac68eab41e50d451db3e7e97bf7f",
+      "textHash": "3456a11c",
+      "reconstructedSourceSha256": "e70d3db7d2737f8c87947d4fc47d62c24b05823bccd0ce84d5cf7b2f10e25754",
+      "words": 264,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: tiny plots, two gift narratives, alternate transfer methods, unavailable recipient and trust issue.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בית סלע",
+          "proposedNote": "The initial interpretation as a tiny plot is challenged; the term may indicate hard rocky ground of considerable extent.",
+          "heSha256": "57858b574adf903d4c4ca6c351ea3ead9854a2f582b82a7954543a9663ddb235",
+          "enSha256": "b0f151215b6d2e4d10c0192c111f0cc1ec6410e91859c5906575f842e936fb9e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "טפח על טפח",
+          "proposedNote": "Distinguish the original area purchased from the single square handbreadth allotted as a gift.",
+          "heSha256": "33f51c263357046bc983bdc7e2df27b2a754c40df939be0b6de89890354641a9",
+          "enSha256": "63f7de2dec4ebe794fdee18709e26dfc363bac442b5b2810269c78e7bd4a78c9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דליתיה למקבל מתנה",
+          "proposedNote": "The recipient’s absence also undermines the proof that the objects were represented by money; both cases remain possible.",
+          "heSha256": "81535b96de947e97ddc4cddcb58a92321dd9815a1a3cdd724476aecdfe8ad44b",
+          "enSha256": "86e6b6bd7569abb505ba5131e1ea1b5ebbcb3a0ad456aec0cdeb7e7f48d6aa32",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8d3877b50a67cd8918b32450ebd16b7153fb6652f89e8cf48b2962356d3a1e37",
+      "proposedDraftSha256": "fc60b940823e18fa35b97049f7126623c90e827e032a25a1edf17bda89a82635",
+      "textHash": "54f013a1",
+      "reconstructedSourceSha256": "ae0a58eeb4575a144aa5836ac3e792e973573159b4fca587ee19b7415905ae33",
+      "words": 319,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: tithe allocations, three documents, agav conditions, differing recipients, partial payment and acquisition comparisons.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "direction",
+          "heAnchor": "נקנה שטר בכל מקום שהוא",
+          "before": "a document can effect acquisition wherever it is located",
+          "after": "the deed itself is acquired by possession of the land, wherever the deed is located",
+          "heSha256": "720e853de90f1c7b71a0a0e297d8097edda8878652a7c737f4732336888d4576",
+          "enSha256": "af6159ac94e19ff6cb307eebdb78c4eb8430e7a59a631a4b867735f5704e9a47",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "יד עניים הוה",
+          "proposedNote": "Both refutations mean this episode does not establish that land and movable gifts may be acquired by different recipients.",
+          "heSha256": "dcb80ec6c3cfc686268c63f0a817b2a25fd2a6289ee3dae7b7457fd3e52195a4",
+          "enSha256": "6148d44d9f3014c986a3ee9c8d54c2374576f3d3b23e68496af8f11de3ab9526",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ששניהם קונים בעבד עברי",
+          "proposedNote": "The comparison uses an ancient institution of servitude as a technical example, not modern guidance on ownership of people.",
+          "heSha256": "d264650e6cde745561130817b8b5ebe7fd3669d9005364d5591ec806c976b1ad",
+          "enSha256": "7cd891e473cd700e095fcea6a78871b55ddb50bcf0be761997a32089621d92ae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fe4da7bca074e54f26464394efccc8246b5ed6cefab67d7f5113093ed0be7251",
+      "proposedDraftSha256": "c0a0de7e7f6b5d3f3d2d756c8f41f3b023239b03282bca72bf8e40b1d4e608a4",
+      "textHash": "73fbdfeb",
+      "reconstructedSourceSha256": "6fce45417d8fceca23ca3a2f7d48d8962d916c513ae16b69577d13e4a2f9a534",
+      "words": 237,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: proportional purchase payment, animal analogy variants, extension of oath and direct ritual hypotheses.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "איכא דאמרי",
+          "proposedNote": "The alternative tradition presents Rav Aha’s argument with the opposite conclusion, which is itself challenged.",
+          "heSha256": "7cead8c54585f8eef413b0136a499b52d31e05fe867b1926665a43e0888161b2",
+          "enSha256": "ddfd70fc867127c98774a83b459f85d5cc722b2e1dfd2476987e33cc68362ba3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אמן על האלה אמן על השבועה",
+          "proposedNote": "This historical ritual discussion supplies the source for extension of an oath, not a modern test of sexual conduct or proof of guilt.",
+          "heSha256": "52738099515edc0db552daf52c6d437b3f0bafdcf2bd1aee47c75b0181b574d0",
+          "enSha256": "a77bf4cd16b9b235832a29d630107f40adbe5413ca22d5c35fd04c41c31f69e6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ונקה האיש מעון",
+          "proposedNote": "The direct betrothal-period ritual hypothesis is rejected; the ensuing conclusion concerns an extension of a separate valid oath.",
+          "heSha256": "085bbc7a0a2c26ffdfd545b7129cd4956e9b0822820dbfa866b577a11b8490b5",
+          "enSha256": "4b249e7d81315f12c300b9c0a52b62b6facff1de4b0319a0deb3e4f5342b0af4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2d7528d4e8f9f945949fd9022e3db3c5d64b20560e0bc3f5b0e85bc70a275668",
+      "proposedDraftSha256": "84ab061afa0e68b9643a200cc78fe943c4c38584472601a5a1ead5a3ab53a3fb",
+      "textHash": "bde6fbe8",
+      "reconstructedSourceSha256": "3a2276df577db962eb10c784cd3acf792fe33f95d69bbadc3a13d749041a7b3c",
+      "words": 170,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: monetary extension, uncertain claims, historical status and insult distinction, land publicity and barter opening.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עשה בה ספק כודאי",
+          "proposedNote": "The equivalence concerns adding uncertain claims to an existing oath, not a general assertion that uncertainty proves liability.",
+          "heSha256": "3e1b05092bc0a0ef65d052ed1853430a6cf4bf3ba66173801fef5802fb71a39b",
+          "enSha256": "e26ef8a9a455dcefb74149ba09581b1d1eb980ef8d253cf343a9f84b6797b19e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הקורא לחבירו עבד",
+          "proposedNote": "The attributed sanctions are historical legal penalties for insults, not permission to harass or harm anyone.",
+          "heSha256": "6d3cbf977dc3c8e7c6078fc789923f7106801bbaa2c59820211a9166facb9249",
+          "enSha256": "cc8cd0ce2cc19966f4c67b17d366a537826f1df16e86f71772448f46e8097377",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "agency",
+          "heAnchor": "אם איתא דזבין",
+          "before": "the plaintiff had sold it to him",
+          "after": "the defendant had sold the land to the plaintiff",
+          "heSha256": "e7804ac111024d7255e5ccb727ca898e3278ca20884df3fb5bb23985878953d1",
+          "enSha256": "3efe29e32c0c186c73384e6d1da0171c3b5aa28120dac0d6daa930cb33aaf023",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4946b5f977d2e776088463ad2a2a76fcbea4c914a02bf23c1cd7c3910cdfd590",
+      "proposedDraftSha256": "9f23b022bc732107bd7777d9a29592ddc18c8a1f7dc39943ebd525565f8d6727",
+      "textHash": "acf9ce1e",
+      "reconstructedSourceSha256": "021c0ff2c4f3e55a58c9a54c64ce1be9e6be8fa0b514ad7cd8452b39ebda4e81",
+      "words": 198,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: exchange vs monetary debt, common and uncommon transactions, opposing Torah-law theories, dedication and ordinary purchase.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דיקא נמי",
+          "proposedNote": "The animal examples support the proposed reading of exchangeable goods rather than money; the later discussion tests other readings.",
+          "heSha256": "41cd47afb0d9e1d16cfe99abe8d41481c349fd1927bd8775aaf24184de83b9bc",
+          "enSha256": "f2cc00975c03135fadf38953997654ec8bcaf1026a096a35a6a32d777ae13076",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "יש דמים שהן כחליפין",
+          "proposedNote": "This explanation treats repayment of an existing purchase-price obligation as the value exchanged and does not simply authorize symbolic exchange with produce.",
+          "heSha256": "bbe51ffb4b95f65fd0306db92137ea37099726d3ebe5059f3c77bdd843e0425c",
+          "enSha256": "d9aa457cd02ca3858c76d9c09a80b722da99dbb58cffffe3c1b37d7edbcd4c1c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ומטבע לא קני",
+          "proposedNote": "This is the difficulty within the proposed combination of Reish Lakish and Rav Nahman, not a universal rejection of money as a valid acquisition method.",
+          "heSha256": "7ed6876a1d12d9ee459f54e02f7893299592b7018d2a5de817b44ddb406ec0d7",
+          "enSha256": "e09225e09acc571ffdfa45783a2eaed665c39705227f2982ee94f124f2615f74",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "527aaf40373aa15d636639dfecc3d68e55c5eeb2c59f09921267c5981d985ee7",
+      "proposedDraftSha256": "e644fe0e915c0465e88eed99f8b34ee6f347d5cc1ef3c2e8eca798f90d9ec91e",
+      "textHash": "c5913676",
+      "reconstructedSourceSha256": "b15a49c8f987f1244c62804e18406895548ce0a94266df229f338480cc31bd3e",
+      "words": 463,
+      "rangeCount": 49,
+      "oldRangeCount": 49,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: four treasury pricing cases, repudiation, gendered duty mishna, parent obligations and firstborn redemption.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "לא יהא כח הדיוט חמור מהקדש",
+          "before": "the value of the item when he pulled it",
+          "after": "the higher value before the buyer performed a physical act of acquisition, since an ordinary seller might otherwise withdraw",
+          "heSha256": "a7cb6e857f81d55ee31546021e8d234b45da7d5502af5df3caf738d0907b6395",
+          "enSha256": "0b7625a4ee012537da4448d3d7f99605ada35d8d0c13284e5a56e6c631d31379",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מצות הבן על האב",
+          "proposedNote": "The ambiguous first two phrases are deliberately unpacked below; the first concerns obligations incumbent on the father for his son, not the reverse.",
+          "heSha256": "302f5950f6d7c959a5fc9cfff33a8980963778a45ae553b7edede5b41be4745b",
+          "enSha256": "4fcc69612ed6fd01b51f0e46a0ec5d7071186706c2a1fb4aa288931155669d58",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "cross-side",
+          "heEvidence": "הכל מודין",
+          "proposedNote": "The qualification on priority between father and son follows on 29b; the opening dispute must not be understood as applying to every funding situation.",
+          "heSha256": "41f04836408b8c24b00205eca2c75b279e5199572ebdfc4b93b6bc1782d3427e",
+          "enSha256": "282affb2e8740e4666ab2a994c3e1e4917f0506072b7acf2932613bc88598f40",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5d8b29a30724d76ef1e209cd5dac07568e8f303a67627e4cc057fc2509de9a84",
+      "proposedDraftSha256": "0d7f71cfbf84bba89d7ce33be74c4b17752788dcddffaf2d83cdaff70972136f",
+      "textHash": "84a1bd4e",
+      "reconstructedSourceSha256": "52bee61d4387a86386d6c683275fc670d3a895f971eee0ab7fb2a37aa2c10ad2",
+      "words": 471,
+      "rangeCount": 49,
+      "oldRangeCount": 49,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: priority under asset liens, festival and redemption, distinction from inheritance, education, competing priorities, narratives and marriage timing.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כל היכא דליכא אלא חמש סלעים",
+          "proposedNote": "The sages agree about priority when only five sela are available; the dispute concerns separate encumbered and free assets.",
+          "heSha256": "951e3a2f345d7f4ccb42435c0227baa13b29e53ef3f181aa7144e5d1b074f6aa",
+          "enSha256": "0cc16a8563fea0d93c38ac3154a2f025225bca656e8e5229947215483e6d188e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דלא הוה מיחדדין שמעתיה",
+          "proposedNote": "The narrative reports the assessment of the son’s studies, not a verified judgment about his inherent intelligence.",
+          "heSha256": "f226f45d1d1ea47cf14e025d509684007259b4871ae8eda27af833eb8caaed9c",
+          "enSha256": "81970a488b9a39c19cc3c23cfb65b11b4e333c7fb4252a39170ab70dae8ad168",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "genre",
+          "heEvidence": "אי לא איתרחיש ניסא סכינתין",
+          "proposedNote": "The supernatural account is a rabbinic narrative ending in a warning against exposing someone to danger, not a practical method.",
+          "heSha256": "5d23628232d06f4064a6b2e9772418919ee5daf56d243b8afdf70eb7d8ede57b",
+          "enSha256": "6f3fd8d5f3182070dff44e409338c9bdc8b8e53df0dfd52d500bc92c31faee14",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דנסיבנא בשיתסר",
+          "proposedNote": "The statement is an attributed historical account and rhetorical preference concerning early marriage, not a recommendation for child marriage or modern universal practice.",
+          "heSha256": "479550ed54729d5756f882f5f275e81c468f227daa7896e7856b7acbd9605c96",
+          "enSha256": "3acf2477dcb0617a9b075da513f04e4c82474536c2ebf457159120e748133cbb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
