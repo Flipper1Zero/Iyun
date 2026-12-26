@@ -1,0 +1,405 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "34a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b727ebed94d61bf3effaa77550f7de1a18e1e9bad560cd1556c62f7a37f7d8d3",
+      "proposedDraftSha256": "c9fb75863feaa6a031fa7d3e8b2d24cf50189a6a46b0f6c5d14a6fb21f9ec586",
+      "textHash": "e17c2cf8",
+      "reconstructedSourceSha256": "fb7bed637c240a3741954ca57fbabb3d039c4be9dcc7e5ffce36543703601114",
+      "words": 239,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 11 pairs and 12 ranges checked, including the indirect-causation prohibition, scriptural reading challenge and distinction of Mishnah/baraita.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical nonoperational context",
+          "status": "note-not-correction",
+          "proposedNote": "The example demonstrates an extension of the prohibition to indirect causation, not permission or guidance for harming an animal.",
+          "heSha256": "a6cf2049f41300be556e772fe7be6859067f0b101deac019309bbef09fa07cc0",
+          "enSha256": "08a2016e492fc17da4ebe844a4e4d5b2a48c554c54caf256781a90c605bb274e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "historical legal categories",
+          "status": "note-not-correction",
+          "proposedNote": "The scriptural wordplay concerns historical Hebrew servitude law. Preserve the two distinct readings without framing them as contemporary ethical norms.",
+          "heSha256": "73f28ef6fac2cdf6c59338d95e0d16d627dc6c9db05cebc3b07293d5ce56c145",
+          "enSha256": "3a7a5a621a8a22f6538fea74b636796ccae0df012fc99caf6d23797bd8b71afc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "ritual terminology",
+          "status": "draft-correction",
+          "proposedNote": "Use baheret, a ritual tzara'at mark, rather than identifying the biblical status with a modern diagnosis.",
+          "heSha256": "29841296de0fd7c18d15b249ea23e5f4ec0877aba8fead08d67dc0d63ce9668a",
+          "enSha256": "8aa9b50fcb2222105951393bec45723bc4cd626215cae0dc83e87f863a489c5c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "34b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9c436205b1bfce72bea94613a4ddd59acc1308a1f9069b74d79ccceef3f90225",
+      "proposedDraftSha256": "17d0de5140197bf308faa5047e874779d3c516b11303171eaa7e6820600d7eb8",
+      "textHash": "227596b6",
+      "reconstructedSourceSha256": "c5e8f5589713ea24b95113985415cf9f876fdbdec63857661ae26e8fec6ff5d8",
+      "words": 264,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 aligned units and 15 ranges checked, preserving unresolved textual question and distinct inheritance analogy.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "tentative text",
+          "status": "draft-correction",
+          "proposedNote": "Rabbi Eliezer's exact timing is questioned later through the yit'har versus veyit'har reading; avoid settling it prematurely here.",
+          "heSha256": "6397d1396bc8eeecb7e8ba51e2e990b12625df9be924dab921c6588bd2c9f4e3",
+          "enSha256": "34e9a470b4a4300b220b716ae950e0e1ab7e6eb9f91dd50670028f05686a0580",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "ritual classification",
+          "status": "note-not-correction",
+          "proposedNote": "The gris and spread criteria concern the ritual category of tzara'at, not a diagnosis or self-treatment method.",
+          "heSha256": "995f5117ce0b42b2d4079281813994c5b1744ba7ef73807e0c2703cca9e6faf5",
+          "enSha256": "b32803e9d5335b3bfc24f4cbf8a75c5b656a55f5c831a89d623f36a8693aa1e3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical servitude",
+          "status": "note-not-correction",
+          "proposedNote": "The historical slave-sale comparison is distinguished by an ongoing legal consequence and is not a present-day normative claim.",
+          "heSha256": "a40980c7b193b3aa069b53ed186494b3913b0e36e493f0d84ad953e59da630f7",
+          "enSha256": "328e51d9bcf5697c43b128dc43637d5bafbc53d3687609d1776fdcd99534f496",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "35a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f3430a010a62d02579240f60df805c32e476262b0b9ca7bb8b155d806e6494c5",
+      "proposedDraftSha256": "794ce96f1538a7c39fe251c4b96ac807d341688f565617d5e8b9335906dbaff6",
+      "textHash": "ce9bdd7f",
+      "reconstructedSourceSha256": "4cf9420a3bc83101ac5ff558836d252f697ccca69a392146deb58fd6b6e9cf45",
+      "words": 430,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 22 matched units and 27 ranges reviewed; historical narratives abstracted in revised labels, alternate versions and firstborn witness interests kept distinct.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "disputed intent classification",
+          "status": "note-not-correction",
+          "proposedNote": "This formulation is immediately challenged by Rava; retain the historical evidentiary distinction without actionable injury guidance.",
+          "heSha256": "cf7b68faf1344d27d1ee646eba4186dacb24de08a71466e9cee26537ab8f4b60",
+          "enSha256": "b145549af0e52268dcb07271922af70f1feca32d59f3c1a8794024feb6f969da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical legal scope",
+          "status": "note-not-correction",
+          "proposedNote": "The passage concerns when firstborn sanctity starts and alternate birth-sequence accounts; it should not be presented as practical advice for harming an animal.",
+          "heSha256": "92d0a3a5f23484c29e821d86baccc5693eec4472904be77a0286b43b1ce3d773",
+          "enSha256": "d6eff31db05fb0746f3c772472c7c8b689acb862368c28cd2ae37413a5fe0c15",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "reciprocity qualification",
+          "status": "draft-correction",
+          "proposedNote": "The concern about reciprocal favors belongs to one proposed interpretation of the first tanna; the next position expressly rejects it.",
+          "heSha256": "bf8b01677ba6f35af515ec7e085f5435caec64fad568a78d589d5bafd65908ed",
+          "enSha256": "4d7722044fde43109db9c803cd0fdb39acd84b7688b810f4f68eb6568b27ca56",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "35b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9ae93091cc9b9d9d64ee8b190621fa420c766eef9b36d38b79097815d3940a85",
+      "proposedDraftSha256": "32eda1980bb84634b4803327d2ed55cbdc75beb3895024bcf300f4f8fae2784d",
+      "textHash": "ba978908",
+      "reconstructedSourceSha256": "853ec3246f6f1a024e31a11c20d534f0c5eb47782b88fc93046eec6427e29cdc",
+      "words": 298,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs and 16 ranges reviewed, especially divergent shepherd categories, witness scope and Rava's distinct cases.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "category": "argument sequence",
+          "status": "draft-correction",
+          "proposedNote": "The tithe proof is distinguished and replaced by the doubtful-firstborn proof; do not treat the initial inference as conclusive.",
+          "heSha256": "5e6e3f83c8c73ed81ec1c5f44ac59b9f3f0f28e0f76b9bc627cb8253a087afc6",
+          "enSha256": "296d481c08a8c2a6ab34e8e82d9e26d23f8b13196a0c065b2f249822273008e0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "historical legal category",
+          "status": "note-not-correction",
+          "proposedNote": "The wife-as-self description is the text's historical rule for this specific testimony setting, not a general claim about women's identity or contemporary legal norms.",
+          "heSha256": "9a51a63a3f194f1710ad36b5017c47cf8a27ae2daac3bc53615e9e5495cbb9bc",
+          "enSha256": "7ac6fb33fb666670ea2fbb09389ddd2703bdb984368703ec9f1633abd8e23f4f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "36a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c2f63b994559d4cf613986f190467eceb864adb2412cdbe6096c75c8f842ae2a",
+      "proposedDraftSha256": "57b229f97819c14d0d3e1a1d3fa9cee155eee87bbe48bdbb4cca7d5533dce59d",
+      "textHash": "702b66f4",
+      "reconstructedSourceSha256": "a34c547b7132cf0ceedc2f6327c314161c9e4db62e2d0a8e6d4d8f0fe57d352d",
+      "words": 481,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs and 21 ranges read, including hearsay, mouth-that-prohibited, alternative claim versus witnesses, public exchange, and credible-disclosure proofs.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "evidentiary premise",
+          "status": "note-not-correction",
+          "proposedNote": "The argument concerns an apparent necessity to disclose status; the next unit explains why that necessity does not establish a comparable eyewitness objection.",
+          "heSha256": "4f820d5159b361895e9499c358382fb51540c3e37daeb4603dafee8826def305",
+          "enSha256": "21c7d704f53f34c8374e69854115ddded6177296c7dd3cd3e434bb93c3c605e1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "term precision",
+          "status": "draft-correction",
+          "proposedNote": "Haver and am ha'aretz are status terms concerning trust in the historical observance context; they do not simply mean learned and ignorant.",
+          "heSha256": "a651e0203fb14556152463849ce25e44ea08eb6ac01b47d8bb2c9e68c5e2310e",
+          "enSha256": "94c04a2a48a6bd036b70bd2224df36052caf1f72028222b7a9063e1e49eb3eb6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "dialogue sequence",
+          "status": "draft-correction",
+          "proposedNote": "Preserve Rabbi Yehoshua's public denial before Rabban Gamliel confronts him with the earlier conflicting answer.",
+          "heSha256": "5d210510e55435d4b65489f1c7fe276c4260c65f0ad3efb83293a649698537c3",
+          "enSha256": "27e23a6bf2382cb62dfeebd92c92796c9a42582942863cc1f58a9cd87f940188",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "36b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0884cf6fbb65caa6c2a925020d93a46ee3a8fb7e300dba8de62719d8834fd49f",
+      "proposedDraftSha256": "7718c0518183a94c6289f80c325f71c3d47ad632ba52eda86bf139b339c870b0",
+      "textHash": "4215f1ae",
+      "reconstructedSourceSha256": "ab7af532f765b6db8d03c0934748a5c5a1624589fbf1e9c4e892ff0de502b211",
+      "words": 396,
+      "rangeCount": 36,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 22 aligned units and 36 ranges reviewed: disclosure challenge, two transmissions, exceptional false claim, alternative-claim proof, lay panel limitations.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "speaker attribution",
+          "status": "draft-correction",
+          "proposedNote": "Rabbi Yirmeya's corrected transmission is an Israelite's claim, distinct from Rav Yehuda's report about a priest.",
+          "heSha256": "be7497dfa173e6a09ea2a22b2d987babd6a20e076f10a7ab86bdc4509c3bd128",
+          "enSha256": "523254d1908c2dd8ebe90d86d98396684d5f80536c50073ed2ff4da4c77774dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical legal hypothetical",
+          "status": "note-not-correction",
+          "proposedNote": "The concern is the owner's incentive and knowledge of tithe status, not practical instruction about injuring livestock.",
+          "heSha256": "bf2a1db6804caa5ebf9ef5607aa83733cdb17206046abfa3cb755a76b369764e",
+          "enSha256": "1e7c99b5c078a05b4b61badeb32613a160cc72eae3458cc855dc7bca40bf4165",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "qualification",
+          "status": "draft-correction",
+          "proposedNote": "The examples of unambiguous blemishes are not merely chosen to illustrate Rabbi Yosei's dissent; Rava limits the lay panel to such cases.",
+          "heSha256": "f15c700d883c7cc2d52ec4a89a1aa347e3d4a37c2781af0729460f033c93456a",
+          "enSha256": "d7cc639d9a09d4872f460885c723ded5a9d398b3667b0b24547b96e88f5c8a10",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "37a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fee87c3f9f5784c2a326b95acc32ea1c03e6a4eb4e71b07f15a43058a767b17e",
+      "proposedDraftSha256": "d0c0a7e33c29d3a9e73f1624e722e37769bb398c6d080422f589813a37b12ccd",
+      "textHash": "c42e8350",
+      "reconstructedSourceSha256": "d8e27fefc80ef9e638884cb8b9faf5e61a375265982442cf70bd851a520c9a63",
+      "words": 423,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 aligned units and 31 ranges reviewed, plus independent verified raw colophon gap.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "unresolved attribution",
+          "status": "note-not-correction",
+          "proposedNote": "The initial inference attributing the earlier ruling to Shmuel does not settle the question; it is immediately rejected as insufficient.",
+          "heSha256": "c6519160152cc660e8bc73075888ce636a3162ac4d39c15350dbff40917a27fc",
+          "enSha256": "c3cf07c6fef6c67f5f7f7da035e867411df4d8f158a58ce41d73ef61fd47c3b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "attributed position",
+          "status": "draft-correction",
+          "proposedNote": "The appeal to Rabbi Yehuda explains a retrospective blemish examination in the firstborn refund case, not the separate produce and wine cases.",
+          "heSha256": "773f7156104b46711bcc8e02ac35a97b7b41de3ad2876f1fbc852ea9f3852aa4",
+          "enSha256": "5dc1c293e566082894f507cbf24bbe0c14d126b6208a6fe8a5c55df745acdc0e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical ritual classification",
+          "status": "note-not-correction",
+          "proposedNote": "The physical descriptions are ancient sacrificial-law categories; not a veterinary examination or injury protocol.",
+          "heSha256": "d95b3ebaeb9dd29570efc8f28b8a609f4f2ec2015bdf47b130b2c5a08402c313",
+          "enSha256": "eb1a611190b52cb869c4cf1007653394a456a3fb492563254bdc74c7b59bbb71",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": [
+        {
+          "rawIndex": 13,
+          "category": "blank-comparative-English-chapter-closer",
+          "status": "separate-unpaired-source-note",
+          "proposedIndependentCorrection": "We shall return to you, All disqualified consecrated animals.",
+          "evidence": "Raw array index 72; 20 H and 20 E raw, segment 13 is Hebrew הדרן עלך כל פסולי המוקדשין and E blank, 19 paired after filtering. The colophon is at the end of pinned g243–g269 after the preceding wine-mixture ruling.",
+          "hebrewRawSha256": "381111d283bf918cfd301bac672fd09bf6516ffd95a2c95fc8348f7b2217cbb4",
+          "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "pairStatus": "unpaired"
+        }
+      ]
+    },
+    "37b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a8e6e21eb5aeb2a267c917d2e688c0afe90bc6678dda30cd26321c73ef1ee344",
+      "proposedDraftSha256": "0bc9ad4b7eb9c4c8cc0550009f93562324729320a03bd7a7d9c44bd27e12d397",
+      "textHash": "c0d50de1",
+      "reconstructedSourceSha256": "3ece76235c106e7ba7e2905dfcde13b40d95f0f2000fd86b36175b63763a460d",
+      "words": 448,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 aligned units and 33 ranges read; legal classifications and historical examples preserved nonoperationally, with unresolved measurement analogy continuing.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "scope of physical classification",
+          "status": "note-not-correction",
+          "proposedNote": "The natural/human-caused distinction defines physical blemish classification, without superseding prior prohibitions and penalties for deliberately causing harm.",
+          "heSha256": "bb04b1b590245f72291bb21268c89625447c263c022b9ccadd8ec54950b4b628",
+          "enSha256": "98f2be23d171c7f0cbead23062d69a5247bfb18a0fb5dfaf66c7f4e3d6d2d3fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "attribution mismatch",
+          "status": "draft-correction",
+          "proposedNote": "The pinned words say 'Rabbi said, Yudan the Distinguished taught'; they do not name Rabbi Elazar.",
+          "heSha256": "18d035174ca465c451b5fd87d966ef33096358b360e3787c05a4d17c8ab75d06",
+          "enSha256": "0ff32bdba187896bd8a64762690df9344b8a0c9969dc0a1b2a8c34d52c7f4855",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "source category",
+          "status": "draft-correction",
+          "proposedNote": "Mantnita here denotes a tannaitic teaching, and the comparative edition identifies a baraita, not necessarily a Mishnah.",
+          "heSha256": "37d4b59fd87c852a07593f39598d212c555e3ef847dc2683e0a2f0480b7fa622",
+          "enSha256": "9334f6a7641e4c84153af31f7dd84d2e28d5774c4a6121c59798d609b77e9322",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "speaker and referent",
+          "status": "draft-correction",
+          "proposedNote": "Ben Avatiaḥ is the named person whose fist is the comparison, not described in the pinned source as a melon seller; Rabbi Yosei adds a comparison to a large human head.",
+          "heSha256": "bdae5ba6d825aa5d9a68a840ad40a766a645bc5e6db6cdfedd9d824c46431a2e",
+          "enSha256": "ce299966d34c7ea162d3f23c4500682565f8a8b2b15209c7801db6ecc768ed1f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
