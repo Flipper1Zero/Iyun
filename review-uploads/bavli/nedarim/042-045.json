@@ -1,38 +1,45 @@
 {
   "dapim": {
     "42a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "A general benefit vow bars field entry, but in shemitta the ownerless produce leaning outside may be eaten. A food-only vow does not bar field entry, and its restriction does not apply to the ownerless shemitta fruit.",
           "end": "m38",
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav and Shmuel address 'this property': if designated before shemitta, fruit stays forbidden once shemitta arrives; if designated during shemitta, leaning fruit was already ownerless and was not included.",
           "end": "g30",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Yochanan and Reish Lakish address 'my property': fruit meant by those words may be eaten from outside after shemitta begins, although entry is not allowed.",
           "end": "g59",
           "start": "g31"
         },
         {
-          "cat": "statement",
-          "en": "The Gemara suggests the dispute is whether a person can make an item he owns forbidden after it leaves his possession.",
+          "arg": "a1",
+          "cat": "question",
+          "en": "Do the two pairs dispute whether a vow can continue to prohibit property after it leaves its owner’s possession?",
           "end": "g83",
           "start": "g60"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "If the disagreement really were about the power to forbid property after transfer, Rabbi Yochanan and Reish Lakish should disagree even about the stronger wording 'this property,' not only 'my property.'",
           "end": "g100",
           "start": "g84"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The first attempted proof uses the inheritance mishna: a vow framed as the father's property normally ends with death, but the father can explicitly extend it to his death. The inference is tested on 42b.",
           "end": "g120",
@@ -42,71 +49,90 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "5d579aad",
-      "version": 2
+      "version": 4
     },
     "42b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
-          "cat": "answer",
-          "en": "The inheritance mishna proves persistence when the father explicitly includes lifetime and death. It does not settle whether a prohibition persists after transfer without such explicit extension.",
-          "end": "g11",
+          "arg": "a1",
+          "cat": "proof",
+          "en": "The inheritance is barred if the father explicitly includes his death.",
+          "end": "g3",
           "start": "g0"
         },
         {
-          "cat": "question",
-          "en": "The Gemara notes that the first difficulty remains unresolved.",
-          "end": "g12",
-          "start": "g12"
+          "arg": "a1",
+          "cat": "defense",
+          "en": "This precedent is distinguishable because the father expressly extended the ban beyond his lifetime.",
+          "end": "g9",
+          "start": "g4"
         },
         {
+          "arg": "a1",
+          "cat": "attack",
+          "en": "The earlier objection to the alleged dispute nevertheless remains.",
+          "end": "g12",
+          "start": "g10"
+        },
+        {
+          "arg": "a1",
           "cat": "statement",
           "en": "The next proposed account of the dispute takes all to agree on 'this property' and makes only 'my property' disputed. A separate mishna overturns that proposal.",
           "end": "g21",
           "start": "g13"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav and Shmuel hold that a vow over property persists after it leaves the owner's possession, while Rabbi Yoḥanan and Reish Lakish distinguish the wording.",
           "end": "g42",
           "start": "g22"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The challenge is precisely whether anyone can deny a distinction between 'this property' and 'my property.' The next source shows that the wording changes the result.",
           "end": "g50",
           "start": "g43"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "A mishna about vows regarding entering a house or buying a field is cited to show a distinction.",
           "end": "g80",
           "start": "g51"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rather, the amora'im addressed different wordings, so they do not actually disagree.",
           "end": "g94",
           "start": "g81"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna states that in the Sabbatical Year one may not enter the field.",
           "end": "g100",
           "start": "g95"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "The Gemara asks what is different about eating produce in the Sabbatical Year.",
           "end": "g105",
           "start": "g101"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "If ownerless fruit explains permission to eat it, the Torah also opens access to the field for picking. Why then does the mishna still bar entry?",
           "end": "g111",
           "start": "g106"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Ulla puts the trees at the borders, so entry is unnecessary. Rabbi Shimon ben Elyakim explains even an interior tree case by a decree against staying in the field longer than needed.",
           "end": "g126",
@@ -122,53 +148,62 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "4cb7b41c",
-      "version": 2
+      "version": 4
     },
     "43a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "The Gemara tests which party benefits in the paired transactions. Even borrowing money or buying a hard-to-sell thing can help the other party, but a borrowed object is simply returned, so the benefit is not obvious.",
           "end": "g30",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rabbi Yosei son of Rabbi Chanina supposes reciprocal vows. Abaye keeps only one vow and explains the restrictions in the other direction as safeguards against returning the favor.",
           "end": "g48",
           "start": "g31"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The disappointed borrower bars plowing his field with the cow. If he normally plows it himself, only he is barred; if others normally plow it for him, the vow bars everyone from plowing that field with it.",
           "end": "g81",
           "start": "g49"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The person whose benefit is barred tells the shopkeeper of the other's hunger without directly giving him food. The shopkeeper supplies it and collects from the person who approached him, not the hungry recipient.",
+          "en": "The person from whom benefit is barred tells the shopkeeper about the hungry vow-bound individual without commissioning food directly; the shopkeeper supplies food and collects payment from the speaker.",
           "end": "g107",
           "start": "g82"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The mishna permits laborers to be hired on behalf of a person under a vow who lacks funds.",
+          "en": "In the parallel building, fencing or harvesting case, the provider describes the problem to workers; they perform the work with the recipient and collect wages from the speaker.",
           "end": "g134",
           "start": "g108"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna gives a traveling case where food is gifted or declared ownerless, with Rabbi Yosei prohibiting the latter.",
           "end": "g171",
           "start": "g135"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Yoḥanan explains Rabbi Yosei's reasoning by analogy to the incomplete acquisition of a gift.",
           "end": "g194",
           "start": "g172"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rabbi Abba objects from a baraita in which Rabbi Yosei prohibits eating ownerless food.",
           "end": "g203",
@@ -184,29 +219,34 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "9f7a38b1",
-      "version": 2
+      "version": 4
     },
     "43b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "If the ownerless declaration predates the vow, the food would be permitted, which seems to undermine the explanation.",
           "end": "g24",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rabbi Abba answers his own objection: even if acquisition is pending, a later vow is not ordinarily intended to include property already declared ownerless.",
           "end": "g37",
           "start": "g25"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Rava's deathbed case treats the second gift as all remaining property even before the first gift is fully acquired. That challenges the analogy to a gift that Rabbi Yochanan used for Rabbi Yosei.",
+          "en": "Rava cites a deathbed distribution: the first partial recipient acquires but the second recipient of all the remainder does not when the donor recovers. The gift analogy is therefore challenged.",
           "end": "g48",
           "start": "g38"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rava instead reads Rabbi Yosei as imposing a rabbinic precaution against an apparent transfer used only to evade the vow, as in the gift at Beit Horon.",
           "end": "g60",
@@ -222,53 +262,62 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "6454cce0",
-      "version": 2
+      "version": 4
     },
     "44a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "For a fixed term from one day to a seven-year cycle, the declaration can be withdrawn until either the original owner or someone else acquires it; not after acquisition.",
           "end": "g35",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "The baraita looks split: the three-day opening treats ownerlessness as eventually irreversible without acquisition, like the Rabbis, while the fixed-term clause makes acquisition decisive, like Rabbi Yosei.",
-          "end": "g38",
+          "en": "The opening clause seems to follow the Rabbis, but the fixed-term clause makes acquisition decisive as in Rabbi Yosei’s view.",
+          "end": "g40",
           "start": "g36"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Ulla says the latter clause also follows the Rabbis.",
+          "en": "Ulla assigns the second clause to the Rabbis as well.",
           "end": "g46",
-          "start": "g39"
+          "start": "g41"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "The Gemara asks why, on the Rabbis' view, the baraita permits retraction at all.",
           "end": "g60",
           "start": "g47"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Ulla distinguishes the uncommon set-term declaration, such as a year or a seven-year cycle. The time limit suggests a reserved right to retract before someone takes possession.",
           "end": "g65",
           "start": "g61"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Reish Lakish assigns both clauses to Rabbi Yosei. The three-day cut-off is a rabbinic safeguard against people assuming an ownerless declaration can always be revoked, even after acquisition.",
+          "en": "Reish Lakish instead assigns both clauses to Rabbi Yosei; the first clause limits retraction after three days so the legal institution of relinquishment is not forgotten.",
           "end": "g81",
           "start": "g66"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "The Gemara asks why the Sages did not make the status take effect from the first day.",
           "end": "g89",
           "start": "g82"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rabba says the swindlers would declare fields ownerless to evade tithes and then reclaim them.",
           "end": "g96",
@@ -284,35 +333,41 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "158ee17e",
-      "version": 2
+      "version": 4
     },
     "44b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Different Torah and rabbinic treatments could lead to tithing produce that is obligated from something exempt, or the reverse.",
           "end": "g10",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The Gemara avoids mixing different obligations by directing the claimant to separate the tithe from that very produce.",
           "end": "g17",
           "start": "g11"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "The vineyard baraita retains the harvesting duties of peret, olelot, shikhecha and pe'ah, but exempts the grapes from tithe after the owner declared the vineyard ownerless and harvested it next morning.",
+          "en": "The vineyard baraita requires the four agricultural gifts to the poor but exempts the harvest from tithe after the owner relinquishes it and harvests the following morning.",
           "end": "g32",
           "start": "g18"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "The Gemara asks why, on Reish Lakish's view, the owner is exempt from tithing if ownerlessness takes effect only after three days.",
+          "en": "Ulla can explain this as the Rabbis’ Torah-law rule even though the earlier baraita includes a rabbinic restriction. Why would the exemption hold on Reish Lakish’s analysis?",
           "end": "g47",
           "start": "g33"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Reish Lakish applied his acquisition-based reading to Rabbi Yosei's baraita, but assigns this vineyard baraita to the Rabbis, who allow immediate departure from ownership.",
           "end": "g57",
@@ -322,9 +377,10 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "7f8e70e6",
-      "version": 2
+      "version": 4
     },
     "45a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
@@ -333,18 +389,21 @@
           "start": "g0"
         },
         {
-          "cat": "statement",
-          "en": "Rabbi Yoḥanan, citing Rabbi Shimon ben Yehotzadak, teaches that declaring ownerless before three people is effective, but before two is not.",
+          "arg": "a1",
+          "cat": "proof",
+          "en": "Rabbi Yoḥanan cites Rabbi Shimon ben Yehotzadak: relinquishment before three is effective, but before two is not. This supports the alternative reconciliation.",
           "end": "g28",
           "start": "g10"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Yehoshua ben Levi holds that even one person suffices under Torah law; the Sages specified three so one may acquire and the other two testify.",
           "end": "g49",
           "start": "g29"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The closing formula names the completed chapter, Ein Bein HaMuddar. The new chapter's partnership mishna starts on 45b.",
           "end": "g54",
@@ -354,19 +413,22 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "d50eb566",
-      "version": 2
+      "version": 4
     },
     "45b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The first opinion prohibits both partners from entering their common courtyard after reciprocal benefit vows, since each would use the other's property.",
+          "en": "The first opinion prohibits partners who vow against benefit from one another from entering the shared courtyard.",
           "end": "m6",
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rabbi Eliezer ben Yaakov permits them both to enter, treating each partner as entering his own portion.",
+          "en": "Rabbi Eliezer ben Yaakov permits each partner to enter what belongs to him.",
           "end": "m18",
           "start": "m7"
         }
@@ -374,7 +436,7 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "29c0c6d5",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
