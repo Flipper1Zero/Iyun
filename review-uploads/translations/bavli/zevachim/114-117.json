@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "114a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cde3aa39a257baad3795834511b37562307128f3af3730fdd6ac4f9a651bbc11",
+      "proposedDraftSha256": "4a461f38aaeb4e765f025431b648d0deaecc141bb81596281c2b20cff6b385ea",
+      "textHash": "4a00a10d",
+      "reconstructedSourceSha256": "321bf3ac1d98cb31687c3c7d2515ce74871af2282e81c6a30a94cb39af0b044e",
+      "words": 188,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: later ineligibility, ownership, offspring sanctity, necessity of three examples, derivation and impending challenge.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "בולדות קדשים",
+          "before": "could have occured",
+          "after": "could have occurred",
+          "heSha256": "4268c60cc48dce366af3eecdf4542df072558abbd51faa30e80e3af16bc024eb",
+          "enSha256": "034b8e21800c42e46cbe78c6c25f6d9ecc9f5ece78381be20b78f3ccc0e5da42",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בהוייתן הן קדושים",
+          "proposedNote": "The tanna’s view is that offspring acquire their own consecration at birth.",
+          "heSha256": "89d8c18eee3bd9bc58a1b560c4c2676f01e2e9176ddb7ff2eb4bbf4d4fe90133",
+          "enSha256": "2054114e7919c1c741cbdb7f35b6b3d3a060f14525119efb0db9b0e7aeafbf22",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "פסולא מעלמא קאתי לה",
+          "proposedNote": "The third case differs in that the impediment comes from an external event.",
+          "heSha256": "3539802dd4815499950644a966b3de5257db19f0c790be478e9709c03ab066bc",
+          "enSha256": "402df8ffcb5e4a68c7e11d0a16d97abec9c16f681fc2d5a3f8b2a38b92b9193c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "114b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ed6966c750412597a1f28a113a6e6e5b6868220638c232cdc69ba63a94a27815",
+      "proposedDraftSha256": "d4320ce2aaf82dd183788d7811212743800e610053e3f65792774092313dbf4e",
+      "textHash": "d73d117d",
+      "reconstructedSourceSha256": "d85e96fe6b24e1fb96efc0d6e6b36b6d8d669f53d4f792cf2c31bc270bec34df",
+      "words": 183,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: lashes argument, Gilgal comparison and alternative source, added owner cases and eligibility by designation.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בשעת היתר הבמות",
+          "proposedNote": "The possibility of private-altar eligibility is clarified and narrowed by the later answer.",
+          "heSha256": "c801b27e37807c063cdb1681c57062e4b790355b142defe1d532c3be162f6a00",
+          "enSha256": "eb97e565ba995e1037a8edf2c5d5dc34ee303c4320c87fdae2eb56195255f196",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "דזעירי קבעוה תנאי",
+          "proposedNote": "The earlier metzora addition is fixed in the teaching; the nazirite addition is not.",
+          "heSha256": "0e8061962d1354ce4cc1173bddb34e1050598ccd3985e0c2bbb254f03bceb869",
+          "enSha256": "58c78c13b043a3b71bf015aad485f4d8a3e07f90a78956807bb3ea5ba27d8a19",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "בעי עקירה",
+          "proposedNote": "Explicit change of designation is required, not merely theoretical fitness.",
+          "heSha256": "9720bab4ea3b8a5abf02a867619d911c469c91e82a00468f32a5e81199964570",
+          "enSha256": "dbae969d6ee0a6a298cb140a0bfc2a7ae95c41fed25d15a4e41352aa1c0ee61b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "115a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a7e15707af2950c359b28e58bc20849812131dd3f25bdf44e8b83fcacbf74195",
+      "proposedDraftSha256": "37bfdd511fea03350ce524c00cb0bf24b8d9c8742cf938bcb9501a8d6a70af41",
+      "textHash": "2315ac66",
+      "reconstructedSourceSha256": "a4eaa82aa456e99295f55add3fb03e30a897644c60a9f05dbce7d10d17ef5da4",
+      "words": 264,
+      "rangeCount": 18,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: Paschal counterexample, two tentative proofs, Rabbi Eliezer analogy, Rav Dimi and Rav Ashi contradictions, Rav Huna’s special case.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תנא טפל וה\"ה עיקר",
+          "proposedNote": "The first baraita names the secondary guilt-offering case, extending its result to the primary sin-offering case.",
+          "heSha256": "78718d074fe6c544873d07e199d259935d76dd11b552915a7c8b7562ab8c4066",
+          "enSha256": "a8f19fcc1698766f6fdb779dc4d26830f24039f4a908a0ab62569efd4a9c4896",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תנא עיקר וכל שכן לטפל",
+          "proposedNote": "The second baraita instead names the primary case and includes the secondary by implication.",
+          "heSha256": "be1d78484e205c28bb45556dcb67390e832781cb1b97779f55830f1d2d1206cf",
+          "enSha256": "f71d902212f1d3fee8734f8150327ee2a1be166f808d65831fb32660a2441ea1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שהפריש שתי אשמות לאחריות",
+          "proposedNote": "Rav Huna answers with a special safeguard pair rather than admitting a general rule.",
+          "heSha256": "43c403c15db61cd69a6f73c0a460abcc04b307458823ec4591b0886e0990c55a",
+          "enSha256": "04111ab2990c6fe6d9a2d3f03638c6d6be7c2bd6038020d4077e2a540b64fd34",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "115b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9a4bb73ff6aeab1b1d7e37b3ca859e184f980c5e17b522955874f950c924be1a",
+      "proposedDraftSha256": "b739aab14ea080ec7ad3711001020e56ac43cb232929d111fb37a6ac7c8904ff",
+      "textHash": "399afbb1",
+      "reconstructedSourceSha256": "c098d54aa3fc7aa7be6dfded94fb91aef190fd9b7a4250f49376ee50be65bac2",
+      "words": 420,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: consignment to grazing, concluding rites, dual baraita challenge, firstborn and burnt-offering tannaitic disputes, historical narrative.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "sequence",
+          "heAnchor": "אשם שניתק לרעיה",
+          "before": "prior to its being consigned",
+          "after": "after it had been consigned to grazing",
+          "heSha256": "71363117df08b237df8ba742a1131cc39a832d035e7fecc13a893f1672d0cb77",
+          "enSha256": "793b196d4b4fa151b7b0fa36db63b62d6f553d6635b172e4c5ce0e0d6c3110b8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "מבשר קדשים קלים",
+          "before": "all these are eaten by the priests and not sacrificed on the altar",
+          "after": "the portions listed are for consumption rather than altar burning",
+          "heSha256": "52254e1fdf6c30c794ab62688c5f6e4883b5c08c35377808f20d0a05423f5653",
+          "enSha256": "ba49e2f6ea8f8c20e29e621d924453e6067f9ced5354f8dfd34cf904bd992d20",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "כל שראויה להעלאה",
+          "before": "not sacrificed upon the altar but given to the priests",
+          "after": "not designated for altar burning",
+          "heSha256": "f8d95e43ab00dd6fa985aad1a31c204bd9d201a6e79cea464ab86f1abd4c14da",
+          "enSha256": "c49b31ecac0578c34d317267f5d7239aef959ffcf8a474b58e489851f4a7090f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "116a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8ed91f76580fa39d84ddeb50443281cccd33e928065999a2ed6221cae1bb93c3",
+      "proposedDraftSha256": "affe35808e7fc16a91a594276a6d7471b27a26d7c5ef03089c685cf690a606a5",
+      "textHash": "583ec219",
+      "reconstructedSourceSha256": "dbe45eac56881e1ad98759d7fcdecf3c57c2ebb75cf43f62bd36eb45ca77b351",
+      "words": 634,
+      "rangeCount": 32,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 27,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "27 pairs checked: pre-Tabernacle qualifications, Noah narrative, disputed peace offerings, Yitro chronology, aggadic traditions and source comparisons.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מאותן שלא נעבדה בהן עבירה",
+          "proposedNote": "The ancient narrative contrasts moral-ritual purity with the later species categories.",
+          "heSha256": "7871876b0e944c79d73d9e6ab0aac191a625bb86cccbc388d1f2d8ccdd383664",
+          "enSha256": "c1e4f731e7a62abd54ddd2ee470a831338e60a44d9648b3d57eb8d34eb6e772d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "מ\"ט דמ\"ד קרבו",
+          "proposedNote": "The interpretation of Abel’s fat is one side’s evidence, not a settled conclusion.",
+          "heSha256": "ee87659d036747e27de7e61b7847b5711422e7b4d875a7723c73d3affe622ebc",
+          "enSha256": "a40bbca1bf3357715747ac3ade95511a35dfdd134c4acb4303c16e0e04330829",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "בני ר׳ חייא",
+          "proposedNote": "The source attributes the disagreement to the sons of Rabbi Hiyya and Rabbi Yehoshua ben Levi, without specifying which said which.",
+          "heSha256": "8dfa07e9adb3ebed6b9daba9d3beaf951512ef0c24055c9b34c78976f0ed59c5",
+          "enSha256": "54f0727765f6a95b65138820bfce8b65d1d6870394c11a8321366a5f63cf7713",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "116b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7478f51402682862412b3a2c1c465fb8db02f02f9b6adc9a8f635bc79feec1fb",
+      "proposedDraftSha256": "a79cfaf55a5b7c78399570bb1f680789c24faf4ece5b5822f217bddd2ef6e484",
+      "textHash": "88516de6",
+      "reconstructedSourceSha256": "b1625994fead5dcea2b27d52fdeb99701bf08556bdb0dd8b30f9d081cf293979",
+      "words": 473,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: concluding Rahab tradition, private altar discussion, David’s purchase, camp boundary correction and Shiloh inquiry.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חבל חלון ופשתים",
+          "proposedNote": "Preserve the historical textual account without graphic embellishment.",
+          "heSha256": "6448fd26b02ba20819179de215e2f0c5313d47dcf78c998a7de989687242c38e",
+          "enSha256": "951efc6b254a5ad039299d3b6fda99480155f4fc6a0037a2df64e88edb5de315",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "כסף במשקל שש מאות זהב",
+          "proposedNote": "The interpretation concerns silver equivalent to the value of six hundred gold shekels.",
+          "heSha256": "82c1480f93cae165ff46c5a026e02a3eafd7502e87512e4c2d5eb0bb59d9ea40",
+          "enSha256": "433af8739658d362b9eec28dd3690249be520861daa80d7f55b91181812d9f81",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלא אימא בכל מקום מחנה ישראל",
+          "proposedNote": "Rav Huna’s initial formulation is corrected; camp status persists during travel.",
+          "heSha256": "2160b4bc658b802a69b4546d9c59f5d6ae88db2c94be246c16cf5f5d8e267fbc",
+          "enSha256": "1e519bff4dd5e6723d02d429c80800504a279dca1404893440c765add664a57a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "117a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2da04ef03653db3a3f9029cc47df3517b273427dcdf263b0f15b145b4c36a5bb",
+      "proposedDraftSha256": "eb54005fb5e005b3be9605820fd51623869cc40e09c957c882da52b6779514bb",
+      "textHash": "9d3a1cec",
+      "reconstructedSourceSha256": "f16d453d7d1d8822c5de53b2b329fa82c927bef2fd81821571ef8b9ff6c7e801",
+      "words": 226,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: three camp boundaries, refuge interpretation, four positions on offerings in Gilgal.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לקליטה",
+          "proposedNote": "The two-camp statement concerns refuge, not the impurity boundaries.",
+          "heSha256": "14f2f429851a7a315209365fb19dff924c3344183108d4d9b47497291ef32b47",
+          "enSha256": "eabb1a1cac1084acb6efe731269e44f5c59394f462b24bb2da60dbf5cebcd151",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עיר שקלטתו כבר",
+          "proposedNote": "The phrase identifies a city that had already received him.",
+          "heSha256": "43412d5e482f6b6bb306d014cd02f8495bdaf1ddcc68b44504872e61d611a006",
+          "enSha256": "209055a760fb509cc731588cda9d2c8d234c06eb1bcc2b8e05506570002c2ccc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "location",
+          "heEvidence": "כאן וכאן",
+          "proposedNote": "For the Rabbis, the two locations are the central and private altars in the Gilgal period.",
+          "heSha256": "6348980c79339d142b9ed5e2074d28b78ed99a3d9a5daa5d43d5161a5ac5f21e",
+          "enSha256": "b895c6d0aba79e5432bd2018113f41fd7bd1b3f25b167ee9be9533a085bb37f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "117b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "55d942f3592563d3f34d4993e4e7b3f76e211e780ded38396d29ed8c854f25be",
+      "proposedDraftSha256": "1b1683cfbbf901b8eaafd586a1179626d14fa0191d5e1e667330e934f4e0ebca",
+      "textHash": "2e8cad69",
+      "reconstructedSourceSha256": "718a62a705ad05eb2d7ac64e4f97f3773840ba538a763e916d0c5ff5ad3cc6f2",
+      "words": 143,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: Rabbi Meir’s source, disputed Nazirite offerings, reversed Shmuel formulation and individual/public distinction.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "version",
+          "heEvidence": "מחלוקת בחטאת ואשם",
+          "proposedNote": "The next objection overturns this first formulation of Shmuel.",
+          "heSha256": "dd06344427b64554e7a9b34083a6034cac021b7f411d59a37234cab948440799",
+          "enSha256": "d4e022b6596abd21e3b21fa6230f8bb22c860f016476e57b0cf64413e64eeb15",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דברי הכל חובות נינהו",
+          "proposedNote": "The corrected formulation excludes sin and guilt offerings according to both sides.",
+          "heSha256": "7601ac0c68998717172765a83bbaf87ff46be312d89e17fddfc7ddce11ba7c8a",
+          "enSha256": "493b7cbd80b6e2bc6ca729bf8f428e58de0d66bbcf8e3c8e22e7d863015ac1aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "reference",
+          "heEvidence": "איש הישר בעיניו יעשה",
+          "proposedNote": "Pinned reference marker points to Judges 17:6 while the English applies the contextual parallel from Deuteronomy 12:8. Preserve the variant and flag for citation review.",
+          "heSha256": "7dfc8405db6b6453aa46997b1679440aad06849c780258368ad724632a945f02",
+          "enSha256": "f915f22cda6f24eda5cf3f2bf79043ab63cdb355008e35d32ad082a0b03b3205",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
