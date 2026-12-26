@@ -1,0 +1,418 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "42a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f0fecdf78027595e477dd77071256f38a1acb49d9e50f79ab727122cb0bf8537",
+      "proposedDraftSha256": "41da0d9bc4aea540bd982e457e410dffb21220a9bbb9c24e8533138b5f84eef8",
+      "textHash": "63c1f17a",
+      "reconstructedSourceSha256": "c01bbdffbfd47ef8decff0141934ff41a5edf19da98b7d43c74f47d9239c5113",
+      "words": 337,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: two partners, complete disposition, conflicting baraitot and alternative reconciliations, descriptive labels, alternating earnings and liability.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ובכולו לא פליגי",
+          "proposedNote": "The challenge concerns the original owner disposing of his entire interest, not necessarily an immediately complete individual release.",
+          "heSha256": "a31890c8fcd16068e1c5ba28ab58506928ab3d9230636f3af945dd57f6f5f1c3",
+          "enSha256": "683de72d552dedee7ec580ec9a50e770593faa01ab6948091073927091d9d9e2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "reference",
+          "heAnchor": "דאי סלקא דעתך רישא",
+          "before": "Now that the mishna taught",
+          "after": "Now that the baraita taught",
+          "heSha256": "116d874db064be769d6249016d4102fc164b26989c9c836f09714222010e08cd",
+          "enSha256": "ed488c5c0eedda4c0d7a0b19560850838adbeaabd5169cf5a744896472168863",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "איסורא לא קאמרינן",
+          "proposedNote": "Alternating entitlements to earnings are not an alternating personal-status rule; the historical slaveholding context does not permit contemporary coercion.",
+          "heSha256": "68e4cc29451bc5513444c54a1eba90d64ade93db673df041a39570f5f1e71130",
+          "enSha256": "644508bd5e09398da1a955b2abdf4475c9d3fa0bdcea454a331c2a29da992a8b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "42b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1f1200cc67e0d9a089f6bccad1c84edee1d7fe57f4496930331c30edfbfca391",
+      "proposedDraftSha256": "426619e548fd32f53f60b8f4de1476a729a6d9a73bf3b2802b8f809123593c79",
+      "textHash": "b1a29082",
+      "reconstructedSourceSha256": "54ad8bda6c6dc8b4ee820f3352ecfbeecb76acceba3e6fe4a7f95f475531caec",
+      "words": 352,
+      "rangeCount": 27,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: temporary injury and competing damage measures, release document dilemmas, injury precedents, teruma analogy and future contingent payment.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "וסופה לחזור",
+          "proposedNote": "The hypothetical injury is distinguished by expected recovery for ancient compensation law, not a medical prognosis.",
+          "heSha256": "816ce4c05984ba5be7c75b5296aa2bb0604997c8c312426bc84f444222bc42ff",
+          "enSha256": "70236bfc48a9f5251a1bb256ee8e13cc8178a20e1a14dfc3d1b5e95259fb65e5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מדרש חכמים",
+          "proposedNote": "Distinguish scriptural exposition by the Sages from a penalty imposed solely by rabbinic enactment.",
+          "heSha256": "79f7e18c902824a438b59ccd77e2cc4e40865c88f0e74fc991dbc4600c2d400c",
+          "enSha256": "ca391502ed640fa718c990a790c65cd66bb8202e596005baf48c7061c23fac6b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הרי אלו אוכלין בתרומה",
+          "proposedNote": "This is a proposed analogy, rejected because the actual personal status of each mixed child is definite though unidentified.",
+          "heSha256": "79d57595f1f30c8c19964e7cc267bc4fa549ccee35f74ab85882a5f371df049d",
+          "enSha256": "abe24c50c192500ae27a41d80702dbc51ab82a8693098ea8de5a91a400d5cd65",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a8d6f1209bca8559b719cc3efd0ace64a7e9b6ce400f2355c0ceaaef8a72bb60",
+      "proposedDraftSha256": "0b2b2cb2afefb2064b9d3aec7455b261de14953764d3028fd8393a1f96ecd889",
+      "textHash": "fe75914a",
+      "reconstructedSourceSha256": "aec2adb7f7427b3a9e8d2110e8f397ea55f535213b30eaf992fbd7372aa8fa15",
+      "words": 458,
+      "rangeCount": 33,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: hypothetical future liability, scriptural categories, appraisal challenge, partial status betrothals, heirs proof rejected, retraction and Rav Hisda’s case.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שאינו שוה כלום",
+          "proposedNote": "The expression concerns assessment of monetary claims in the ancient slaveholding system, not human worth.",
+          "heSha256": "b94ddcbab3f69e207c0033ae7325f23f24004984682679742d9cb43ff1fa88f1",
+          "enSha256": "845c1cb7550ea7951ed8c0a4396b400e1660da95b3d460af4fa076a84475bdd8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "במנוול ומוכה שחין",
+          "before": "and therefore he is worthless",
+          "after": "and therefore the additional basis for monetary appraisal assumed by this argument is absent",
+          "heSha256": "9168ad09b5a24a27d2f739ed05f7e4d143e561fa3939cfad766dc1bae150c312",
+          "enSha256": "5ab6a82303b6126c081275f3a83086786c21d456b9c0e09a6281cef6749e79f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "הכא נמי מאי מאורסת מיוחדת",
+          "before": "what does it mean that the Canaanite maidservant is betrothed to a Hebrew slave?",
+          "after": "what does the term betrothed mean in the other baraita concerning the half-free maidservant?",
+          "heSha256": "75ff9a0d09b92e7e1e5e28a1fc7e75d7be664f2c93109708e64425880c2bdf25",
+          "enSha256": "7a8ab23de87da7be1f514ba6550c98abc01f40975a00ae1b05e4cc375b19cb62",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ef913a66ae7f1c75889d06bf5e79cdc5a857378805d9a699807f6ab4019de14d",
+      "proposedDraftSha256": "cd4b4fd80765f1f783e7cc195626a3dff65fcf1ba57824a153f5a5b93aa70871",
+      "textHash": "c8b51c7c",
+      "reconstructedSourceSha256": "b1b5ef0ae5a899291f7c8b00ddb5ecc8dbf0e55e1faee44ed25d6b42d33d867a",
+      "words": 286,
+      "rangeCount": 25,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: two betrothal reports, verse objection, protection of half-free woman, overseas sale, written release and collateral timing.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "איתמר",
+          "proposedNote": "The new case does not expressly identify Shimon’s kinship; its question concerns the status of the two betrothals.",
+          "heSha256": "bc5ba4e7a3b7b2e16d5e4e2cd4c69009645cbec2c7c180efdceec1b3415c1c87",
+          "enSha256": "bbea32a0fbc54a2eec9f293d2d64eae715b826eda358ea45f8b041830a7a6920",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מנהג הפקר נהגו בה",
+          "proposedNote": "The narrative addresses exploitation of a vulnerable enslaved woman; it does not blame her or authorize coerced marriage.",
+          "heSha256": "946a8467739e95554172e5360b29c9634736a7f14169c2ed8bddea0d95ee2aac",
+          "enSha256": "b803c2c18969901eabbc587ad37c422a9273eca4148222b863d7d7a49e273ba1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הא לגופא והא לפירא",
+          "proposedNote": "The final distinction on this page concerns the pledged subject itself versus rights to produce, not simply whether the deadline passed.",
+          "heSha256": "45b2c3e12c38366f3aab70b62394c2b4d2a929a1046a7e0bd36e2a8dc48218d8",
+          "enSha256": "30769f4f817798fdb2f13f004472200226f40f8ee2b72155ec39eda5347ddab0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6e784354256860a98caf081ff4a71db4949f8908df841aa88f8581452767f7af",
+      "proposedDraftSha256": "01897d33b8dd689de29c3026fb50ce054955ab2af08bc25f20be2451316dd69f",
+      "textHash": "53a427f1",
+      "reconstructedSourceSha256": "9c04670738be106303eb102d6eef965eda1f49cffff1664a334aa655a97377a2",
+      "words": 405,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: coercive seizure and sale distinction, unresolved temporary or reserved rights, classifications, ransom-like recovery, two penalty traditions and inheritance dilemma.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "אמרי לה כעובד כוכבים ואמרי לה כישראל",
+          "proposedNote": "The latter two classifications are disputed, not resolved as a single ruling.",
+          "heSha256": "4b51a57eaa9ec521a43f70c6eab13fcd1844e05f07c1dac09c34114808209267",
+          "enSha256": "328bb0c80c33b5874da9cbf25f744519f4f1cd6c75b116923684bfcec23068b7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "שהפיל עצמו לגייסות",
+          "before": "to serve as a solider",
+          "after": "placing himself under the authority of the troops",
+          "heSha256": "62a72c74ef2c97bb553fec13a2a03fddb90f82510a8faf0febb84a52b20be575",
+          "enSha256": "b21c10e17bcdd3114b5a06f7c4ca8c45b623381d4cb8ca47330d17052017d929",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ואיכא דאמרי",
+          "proposedNote": "The second version reverses the hundredfold and tenfold figures; preserve both reports.",
+          "heSha256": "23035b65a468c2ea81c64be2eda767a155bffa23d2fb21e7cda7b5fab0c6e49c",
+          "enSha256": "f13ff5ac493682c435e5742916ecfe31f51bc66bb18de13c74ecc6dd6c6128d8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6d875e8dc8a4be28919da3d9c084854524b45d0fa4dc25d01c377971d01d9803",
+      "proposedDraftSha256": "ca6524d9187f78ddb9ec81208e289482841ffb43869973078eb38d5123b15d55",
+      "textHash": "f44dd276",
+      "reconstructedSourceSha256": "aa3b1662be8f20937785f370c742af732fed13103d6aebbaed768e865edbb39b",
+      "words": 360,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: penalty inheritance, nonvisible loss, second master release, purchaser’s residence, marriage-property dilemma, Syria and refund discussion.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "משום דלא עבד איסורא",
+          "before": "because the son did not perform a prohibited act",
+          "after": "because the father had not actually performed the prohibited labor",
+          "heSha256": "63405501b126c9cf9f88e997413ab76518972149a949cea83d1488606950f97d",
+          "enSha256": "826339c9e5a08480474eedbfbaf2ca6fc43ccd0ce40f70e11a170fda3d302e42",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "דאית ליה ביתא",
+          "proposedNote": "The residence distinction concerns the purchaser from Antioch, not the enslaved person.",
+          "heSha256": "c00db97d4ad6c49744e162f467ee3c26b23879b49350b92493469ec005308247",
+          "enSha256": "6879433da3c3cacd832a5ae8567762f95d9ce9c512182f33f5fa59cb8d6021a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The marriage-property dilemma remains unresolved under both positions; do not infer an answer.",
+          "heSha256": "afcda6c549d57d46e9c64011d6787e1fa43f83538d287456c93a31b4df56a880",
+          "enSha256": "bf6c119f12adc9058ba27148945240f89198d1548ceca61a6f352387c4dbcbb4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1a030b59dad427fe88f5f8dc6c44fd6c9702b201043bf8f7f502c94400127237",
+      "proposedDraftSha256": "3c356a1f0f8b4cfaa7d95fb8d11fbf56c8c389fd96c726ce9d1db3da73e28792",
+      "textHash": "d13541a3",
+      "reconstructedSourceSha256": "66b71e9de39cd958a6a70cb9d6622312f78b1dddb186c4ffff416b495cbc1059",
+      "words": 571,
+      "rangeCount": 38,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: refunds, penalty party, runaway verse readings, donkey narrative, ransom and escape ordinances, captive story and sacred object transition.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "משום דמשמע להו קראי",
+          "proposedNote": "The choice of scriptural explanation is presented in terms of the recipients’ reading of the verse.",
+          "heSha256": "51f5875d29ee7ca5978aaa8a1b8de4e7e50bccd70e51cef23c75a7a4ecc3a32a",
+          "enSha256": "f3ca44776b92b86743c5f83fd62a04bc988db7bb8af8d41e550f6e9e9d0a49cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דילמא שלא ברצון חכמים עבד",
+          "proposedNote": "The ransom anecdote cannot establish the reason or scope of the ordinance because its approval is unknown.",
+          "heSha256": "0d142899842050328c69f18e072928366fc579a332e3de26164127c702711803",
+          "enSha256": "d512ee14afd7fe29bce36c7a20b1a42b95a1b9d3ce61d5af73e32fb01dc8322f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "draft-correction",
+          "category": "causality",
+          "heAnchor": "גרמא להו מילתא",
+          "before": "These words caused them to be taken captive, due to the evil eye",
+          "after": "the narrative connects this matter with their subsequent captivity",
+          "heSha256": "832121541b65cc2ededa548355e601068d9356aa092b16261b885c291e2a0e72",
+          "enSha256": "c8c2492796f553a25de329ec2f74f546e1bffa422df8ac549c9dbdb48000d1be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "358888fdb7c977a3c79677096f235f8619fc19d3a8b4aa6e3a133bd2b8463c74",
+      "proposedDraftSha256": "b8c70796cdcb817cf0b256ff7ff066f4dd339afa62ede285e21f689b584cfaca",
+      "textHash": "e12a7d6a",
+      "reconstructedSourceSha256": "2ad7a6713026fe3da4a71f4fb6a07c5cff1ce2ee8e3083321612942a4f6aa463",
+      "words": 347,
+      "rangeCount": 25,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: scroll possession versus authorship, three rulings, sacred intent, forced reversion, price allowance, Abaye narrative and divorce grounds.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "reference",
+          "heAnchor": "וקשרתם וכתבתם",
+          "before": "(Deuteronomy 6:8–9)",
+          "after": "(Deuteronomy 11:18–20; compare 6:8–9)",
+          "heSha256": "0fb20f7493eea06705b3c910812576cac8061c571897c53a8464b7cb6f262aba",
+          "enSha256": "bd16420e06907eb8c51ac29e048b66513b51262ea00d25ecbfae6614a17db494",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "agency",
+          "heAnchor": "שחוזר לסורו משום יראה",
+          "before": "it is permitted for him to read from the Torah scrolls that he writes",
+          "after": "the scrolls he writes in this case may be read from",
+          "heSha256": "6a10e70924b01b0704d59b841cd916cc0be3b7a6a2d5b69276b6ee37c5fa928d",
+          "enSha256": "f209b4363065ed0e5e6821e97e9530c9a6ebd5e950d73a81ef2d0e57ca684a80",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא אסרו זה אלא מפני זה",
+          "proposedNote": "Rabbi Elazar regards one vow category as restricted because of the other; the following discussion clarifies the rationale.",
+          "heSha256": "8a4be9bc523120d5d4e192814309e1c140fb2e7196b52454dddfde7cd90a0380",
+          "enSha256": "185fe70f7b528aacbb019303c6966f95523b8226c51ab283595134e54088ced1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
