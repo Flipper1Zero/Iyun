@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "6a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "01e916a511562d53fb3fe0b431bb10437ebc82fd8bfecd897aab92f973c6ce53",
+      "proposedDraftSha256": "070ab7fd54743612378e1d144d4a69745aba2d8a2c3ced0bebcc87f3e31ea351",
+      "textHash": "5f45ee13",
+      "reconstructedSourceSha256": "538be515b077ccd7db6ba18fbb04ca2e3943ce69e069184cb7d6c5cb40281457",
+      "words": 391,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs reviewed: valid formulas, uncertain wording, Judean usage, conversation context, alternative interpretation and expertise.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "האומר חרופה ביהודה",
+          "proposedNote": "The concluding interpretation is regional; earlier proposed universal readings should not be presented as the conclusion.",
+          "heSha256": "2a36241ccbf356a76006924e0d7c3cff966d5266d12265eb47fc5ddedef30d6d",
+          "enSha256": "57d0f1480f9b9ea71904274a7e0cc2df9cadf0c814c8e3d60015fda31fa10064",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לקידושי קאמר לה או דילמא למלאכה",
+          "proposedNote": "The question concerns ambiguous words after discussion, not whether silence itself necessarily signals lack of consent.",
+          "heSha256": "d1f9ebe01fdd96e7aa022f4a3ac67a1a94e23ac1025bc4833dbb3ba64d38127f",
+          "enSha256": "f3bd0d92cbba8816ed2a7734a96032bd16349600a4f3f7e3778cceb95b6afb8e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "cross-side",
+          "heEvidence": "פשיטא",
+          "proposedNote": "This introductory statement marks an obvious case, with the ineffective divorce formula completed at the next side.",
+          "heSha256": "367bbbf012bcce38f54551706be4f6b7195455c856182eaa1a4009c00c189398",
+          "enSha256": "27acdb7b6b26dae318c5b9b45ff22691b89b3feb89c0b8d2d69af434c6d2a84d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "6b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4bd8bf346a0a8cf5c2ee477fcb1c203627de90033695c1be4fc8253bb5b83910",
+      "proposedDraftSha256": "45889f5edcddd7d4891e9699f4591f5009e3c13f305956e66ba877b09b8575a2",
+      "textHash": "9c42de5e",
+      "reconstructedSourceSha256": "db7c3e0f46a55623cdece1ade0f56464c0bf47820e7a51f75ff0138d5e653eaf",
+      "words": 295,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs reviewed: release language, loan benefit, interest distinction, return-conditioned gifts and third-party payment opening.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ואמרי לה רב חנין מחוזאה",
+          "proposedNote": "Both Rav Nahman and Rav Hanin of Mehoza are preserved as alternative attributions.",
+          "heSha256": "2daca8f1b955a7877d928fff4b6b213d7b560c55e4a1f8f01101ee6e523ba3d8",
+          "enSha256": "0e157feab767b06e8c58dd8142e3d6bdb0aa75252f1ab05c60291792bff09be0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "במכר לא קנה",
+          "proposedNote": "The initial report is revised by Rav Ashi and confirmed in Rava’s name; do not mistake the opening ruling for the settled position.",
+          "heSha256": "6802a887716657a973736644afc65ee4e983ac4643787c0bfc4c195d276102ea",
+          "enSha256": "a780d773850d820f3772d1e3496bbef3e1bcf56ebb2fb26ebf05ac9914e97a5e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אשה דלא קני ליה גופה",
+          "proposedNote": "The analogy expressly denies a husband ownership of his wife’s body and reports ancient manumission law without endorsing slavery.",
+          "heSha256": "25e683cf7dfa1f692fb40201b190f711f39c5935c2433a46429c7ee75fd72f86",
+          "enSha256": "07686b4bf2b7283245a7dfdeba179720ca28cc9c5a47b9f39f9c96c8ea97b92d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ab63fdb2e8631175f8a3eff8bfb208856949f6fba6b4e8f24b9c3ee844c5e65b",
+      "proposedDraftSha256": "05fa70118f9883fdf1d2763e67b9789820f2277507a3aa1c7ca33394c7792add",
+      "textHash": "3ab9ceba",
+      "reconstructedSourceSha256": "69c2b048f692bbfaaa255eb863a0d5b060278a9e6cb0e683265ba5192053fac4",
+      "words": 410,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs reviewed: guarantor, third-party payment, combined analogy, gift acceptance, applying both cases, half-betrothal and consent distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ואקדש לך",
+          "proposedNote": "Explicit agreement to betrothal accompanies the direction to pay another recipient; later bare requests are distinguished from this case.",
+          "heSha256": "f79cee042b2e060bafbf5c44b7d12f42eb2063fcc5d59c8e2151553f4a5a5107",
+          "enSha256": "57dc2e5355b3692e7b1d673773e572341ba1df4e56e6197aa2f3628ae54043c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מי סברת דאמרה ליה אגב",
+          "proposedNote": "Agav is a technical acquisition mechanism linking movable assets to land; Mar Zutra distinguishes the benefit of acceptance from that mechanism.",
+          "heSha256": "71241a997eae852ae230b89bba8ef89bb7c61c2bb91f4d1ab6cbda753d3cc17a",
+          "enSha256": "332ea920d639b2d9342f6068370792fcd44a6972f30dbfc5b60b684337e47d3d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "טב למיתב טן דו",
+          "proposedNote": "The saying is an attributed historical generalization used in an argument, not a universal claim about women or their preferences.",
+          "heSha256": "eec981a640c4c104e88b55b77d9544a435d28368b8392deea4b6be052a0417e5",
+          "enSha256": "540f686dcd333d577d14fca3319111dcf4b4a19a870c81dbe2cd2024d50380e1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3ae88c1362782687ea0e5477774522df80dfd71547d241aac7f8fc03d81e5bb5",
+      "proposedDraftSha256": "f99d8ec17b57c1a247ce64070972c8fe8215235fece6f85e13174ded1e149911",
+      "textHash": "ee309890",
+      "reconstructedSourceSha256": "c3d946169715e2ada45ebe4b190a62412b3f54863665aaec356e363d1a0baa70",
+      "words": 251,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs reviewed: three offering conclusions, sequential versus divided payments, multiple recipients, combined acquisition and valuation variants.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "חצייך בפרוטה היום",
+          "proposedNote": "Each stated half is associated with one full peruta, not half a peruta; the dispute concerns temporal separation.",
+          "heSha256": "b3997f8fb86045481229022fdf2adaea1cb6c15f13aef191baee599d1d77b09f",
+          "enSha256": "8331c178be408ec2c7ef7ac5bfe4eb7f4c130676265dc4fb8b3b09af35b27a1c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The series remains unresolved; the hypothetical alternatives are not definitive rulings.",
+          "heSha256": "678b06b5ca35586e35b01afedfe357d8cb83d05693907fb202a264bdf1a16594",
+          "enSha256": "0ca073b393403cb75654a6cbf4f89a11710da2cada24c357b4da7619cf0fb2c5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ופרָתך במשיכה",
+          "proposedNote": "Both readings are alternatives in an unresolved question; the text does not settle the monetary effect on the animal.",
+          "heSha256": "1724181e24f6a2ba0d243542479d155c1cd4884c725ba28f50d238b9b307b329",
+          "enSha256": "649f827d874b217ad35608e6f437df051954ae6780a773094c9cac74012df917",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f727cdb51ca9e5ba934909ba5132f1eb84a5f8b681e160750076663086e68124",
+      "proposedDraftSha256": "d9c05fc4d8809d6cf8d204b1956ae09b1b078dc6a1fe3fb115ced1c147f6b2ac",
+      "textHash": "61bb3b57",
+      "reconstructedSourceSha256": "b06477e12249fca080750ea17a442696837194b7644c778caad06e7b1fed39ad",
+      "words": 474,
+      "rangeCount": 28,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs reviewed: valuation evidence, grain and vessels, personal value of cloth, installment versus specified sum, copper and worn coins, collateral.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "דאית בהו שוה פרוטה",
+          "before": "a Hebrew slave cannot be redeemed with them",
+          "after": "a Hebrew servant cannot be acquired with them",
+          "heSha256": "154adb4ff92b534e890bbab562381ba3c689051d92d47555b224852c64b012c5",
+          "enSha256": "5a43be49fc6a32ff79e45d3525ad79654cc15aa0eec70212b35561d708b02772",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "agency",
+          "heAnchor": "פירות לא עבדי חליפין",
+          "before": "grain can be acquired through the mode of exchange",
+          "after": "grain can serve as the instrument of symbolic exchange",
+          "heSha256": "0c91ee4ef94b25447788fcce8b5c0d86772532b0e1d849a9ff1e4f96f52b9fea",
+          "enSha256": "9a238434eb4679a4d17aac420f5834f5250554e013c55cd0e3fb02a195388d23",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "ביני זוזי",
+          "before": "one of them one was copper",
+          "after": "one of them was copper",
+          "heSha256": "6d16e3d39829a9f646fdc1ea5816eb1deb7eeb652cf146e067945005c9990dc6",
+          "enSha256": "20e82bedd0cf4b0afbd803c794cacc0374cb3ed82c84e0b837bb50c2269475c0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "38cacd4d1cbf1d7f06d9e50c45c58aaf969fea48a3fc64b4e3fd54f7cf8bdbe8",
+      "proposedDraftSha256": "048ed92c419f3e802027445063fea007d7d2825e1a9d99ad3a636762f5d6bf37",
+      "textHash": "b77abb03",
+      "reconstructedSourceSha256": "98fe50fcaaa8a22f94086456ad1e0b2593ee5ec9e103a891bc15d5610506a6aa",
+      "words": 319,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs reviewed: pledged assets, refusal, third-party receipt, charity, jointly owned rock and rescue dilemma.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "זבון ההיא אמתא",
+          "proposedNote": "The story illustrates nonpayment and collateral in the ancient law of enslavement, not a modern permissible transaction in persons.",
+          "heSha256": "842277d961a126bcb05dff881933de4c1e7d9ec22db9e6b20821b4e6d078dd2c",
+          "enSha256": "833037187aafdb34303203a49854feece43d564e836fc4dec4cea3d951520ca3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "קא משמע לן",
+          "proposedNote": "The proposed motive is a rejected inference; destruction of the money still does not indicate consent.",
+          "heSha256": "be672ea9f1637b7037d62715353dc0413d8cfe8c0f1cdc1b7707dfba4a8a00a7",
+          "enSha256": "103e1da496a963ff3e28f6793cbd49b2beab1c9fc53695e55328024a867aadbc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "חיובי מחייבת לאצולן",
+          "proposedNote": "Rescue is described as an independent obligation, and the hypothetical betrothal question remains unresolved; rescue does not imply consent.",
+          "heSha256": "f27163c537397d1dddb330a1d8d0848496c7edd8220b989180a06e75fbb8f2bc",
+          "enSha256": "b8db16b28850c2efb9ba63afddc1d2cb5b77810958186be9556aefebbeb0bc58",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "21169ab1f0b28a021b8906e1ec494ce8af640455ac95032915ec4f82b6e87e4c",
+      "proposedDraftSha256": "ccd8c7fc3c9f0457acc962e7b19471635af1e75037ec1a423cf2e951ad269913",
+      "textHash": "260475e2",
+      "reconstructedSourceSha256": "933cca9bfe987b1e4017aafc9907f2f483bfb4cca5b6b9754da1709129bff877",
+      "words": 355,
+      "rangeCount": 34,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs reviewed: refusal expressions, rulings, document material, sale versus betrothal writing, paternal versus personal consent and lishmah.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הבה מיהבה",
+          "proposedNote": "The text rejects construing the demand for the item as agreement to the added marriage proposal.",
+          "heSha256": "0a169951601d9e13fb2888e4a7dbedf5e8be3287b474ee480149ddf390fcca85",
+          "enSha256": "d1dcf6c157635da2ea154bf61942515c83b616d3da966b3948c31dadf18f2e5f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "קרי ביה יקנו",
+          "proposedNote": "The proposed vocalization is causative, meaning to convey or sell the property. It is subsequently challenged and is not the final sole basis.",
+          "heSha256": "7094790cca2aa0716991e5736987014545d0aea21a6b88db2afb8dbdfa9aa8ce",
+          "enSha256": "2d4a4966a26932fee6171136aecc8d010d385d4a8e845e44ec037554ce12bbc0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "והוא שלא בגרה",
+          "proposedNote": "The historical rule concerns paternal authority before the specific legal stage of majority, not contemporary permission for child marriage.",
+          "heSha256": "318caa5ac58a83207aa8c71903c3aae8ad8d4aec56c6bdc5f52cb0401011afb1",
+          "enSha256": "0995183018c461f0779d37c236ceebc5b6a900df345421d945a61844f6e2072f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4191abc3331c32123eff6aeb509962bce38018be4fc42d49e8f8162923876684",
+      "proposedDraftSha256": "fe3725eb57b3fc19b24ef953b1e7bec2d2d9d26648d675191a1d5ad5664b4bab",
+      "textHash": "4b43c94c",
+      "reconstructedSourceSha256": "5c63e836eb12158f941d3ea59a77c78bc6ca730acaac3de354ce9f8187b449a1",
+      "words": 461,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs reviewed: specific writing, prior awareness, financial agreements, competing scriptural derivations and ancient penal classifications without operational elaboration.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כתבו לשמה ושלא מדעתה",
+          "proposedNote": "The point of dispute is prior consent to writing; both formulations concern a document accepted later, not marriage without her consent.",
+          "heSha256": "1f6f6ea06e0777d54a19d023470fc2d7a4057d2dca02f32d0fd2d5d398c53c79",
+          "enSha256": "e5a9e4389a5d846be1f73ffd1d9c8b6f03d0538584bc71a7283799037c1c20ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כעורה זו ששנה רבי",
+          "proposedNote": "The question challenges the need for an alternative proof by invoking Rabbi’s apparently sufficient derivation; it is not a declaration that the previously cited proof is unacceptable.",
+          "heSha256": "0b38c9d86c401d80b689eb9c962f7c97f714ccb8f350dea918e4dcf54b003cd4",
+          "enSha256": "0b10fefc1ae3ea4daba1ea4a5d3010a15cdd6ea8689f75eca2c53d27621a9494",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כולם בסקילה",
+          "proposedNote": "This ancient penal-law discussion classifies responsibility for sexual acts against a betrothed young woman. Its legal categories are not clinical facts, consent standards, or contemporary instructions for punishment.",
+          "heSha256": "8e2fe65ce30082e0fcec8ae1abb25e3821ffa20f763724569000aca7fab1d064",
+          "enSha256": "e77fd441086409fa1cb33d2e7e33226a3977591cf08856e52a08046f9265a7f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
