@@ -1,0 +1,378 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "114a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c5a425b8fefa9debd7bdc13ab93ef46c25535feec79a2e37dabde93ed9382a56",
+      "proposedDraftSha256": "55b6703f62ca987f715abac5e38697b2c232129ef3483b608e2b92a1bc67e5cd",
+      "textHash": "7e0d5032",
+      "reconstructedSourceSha256": "30d4b0ee99b4c9e173bc18f5f1540e44b0a8ae78637f26d422929d6bdbf7f277",
+      "words": 359,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 19 pairs and 19 ranges; distinguish three disputed accounts, whey scope, repeated phrases, and the alternating proof.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "provisional-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The first account is one of three proposed solutions; absence of additional meat-in-milk lashes does not remove underlying forbidden-fat liability.",
+          "heSha256": "a356a36a6629564d13473e119c388e10a779ecf7954bce5d6b533b987586bf82",
+          "enSha256": "9e5c1b3e7daf48768b54420feee9cdb8af3f8cd3a015fdee6c9aece63a797049",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "ritual-meaning",
+          "status": "note-not-correction",
+          "proposedNote": "Susceptibility of produce to impurity is a ritual classification, not seed quality.",
+          "heSha256": "533cdd17d7c314b7b256e83907ec42c839d0750e6abc8b87d790a69764880766",
+          "enSha256": "c5ef3b43a6d84abc19be038df0fade16c2f4fd2a576e40880eaccafbf3ad8564",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "superseded-derivation",
+          "status": "note-not-correction",
+          "proposedNote": "The older-sister inclusion is ultimately derived from a common feature, allowing the repeated phrase to address the mother's own meat.",
+          "heSha256": "ee34480c08655e47c8c8d10891efd009f1764b0c371d9f4a7b7c61795a7f5df6",
+          "enSha256": "7aecce1fe2702000250b05149b0ac3962f340685cb1abdf945778a2a0e954002",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "114b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f41a77a03bfeb6b50ce47acbb82831eba13b2f83cf08d99b9830b5fcb3c1c71a",
+      "proposedDraftSha256": "de1800603d2f3b6eff325789aa6ef809f098486d1a9ab53d3573a3875b316703",
+      "textHash": "8f1c5831",
+      "reconstructedSourceSha256": "beadf644fa7783e2914ad7364ded63b914a27323c59043744de22f91a63720a8",
+      "words": 392,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 16 pairs and 15 ranges; all rejected counterexamples, surviving two-body distinction, consumption/benefit sources and Rabbi Meir/Yehuda difference checked.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "animal-reference",
+          "status": "draft-correction",
+          "proposedNote": "The counterexample concerns a horse and a mule sharing a mother, not explicitly a daughter horse; the determining distinction is paternity.",
+          "heSha256": "592cc43360e432e2b491ddfb8aa7d45a3c973ec55eb9988e9e0e77b17153677e",
+          "enSha256": "384965f990b2b0da3e25f35b04a340c0f000fef13f5a82c024c904d302098486",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "historical-legal-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The cited historical status analogy and its rejection concern the independent effect of manumission, not endorsement of exploitation or sexual conduct.",
+          "heSha256": "4dcfaa4bba21df48fe7196c5ace900a0f7940db7e3a39362ce44a34c5b93fa9a",
+          "enSha256": "52ce50101eb3c9165aca2507dc3925f662e6f8155dd410d571902defe27d8486",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "recipient-category",
+          "status": "note-not-correction",
+          "proposedNote": "Ger in this derivation is the resident alien, not an unspecified stranger or necessarily a convert.",
+          "heSha256": "7fefc90045fe0052cd2ad995e10111d6bfcda82e9844e0df6635f76d586579d1",
+          "enSha256": "ab3bf196c7f52028a9e4653a82cfeb18efc6b82849c5a311a5ca97dc8c4333e8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "115a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ebf7abc1bc58daffcde0ccfc13d567991ea7a8472e8c9fc9fa530572039e563e",
+      "proposedDraftSha256": "3bd729872e19368064edc376bce77d4112bc1df4609ffaf7a10d2944be55f1a8",
+      "textHash": "8173aa46",
+      "reconstructedSourceSha256": "81a418f4a09dbefc9fbbc137663b0cde290174d4b79a28f459a4de5171f2db8b",
+      "words": 180,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 11 pairs and 13 ranges: all exceptions to Rav Ashi’s rule and Reish Lakish's separate scriptural derivation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The question concerns Torah-level product status, not the permissibility of Shabbat labor or every subsequent use.",
+          "heSha256": "cefdd2d3fffd6d3e7093c5fca91d8349df4a80cd44495bb5874bde54c751a400",
+          "enSha256": "50046ca6d76752fa13ba74cd66e838b67698df95e8979c3eb9868c8fd569886a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "species-scope",
+          "status": "note-not-correction",
+          "proposedNote": "Ordinary use is not barred by the mixed-breeding prohibition itself; other species-based food restrictions remain.",
+          "heSha256": "a8c0f42f91cdae70e555b065237ae9415cbf3663465733d2201d68bf41372f38",
+          "enSha256": "3f117e6d6dc280fac5e39210259e554b4deaf26e0ad05ebcfd6abcc39e0a5b77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "115b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "81d4a8f040bdb2b7411e61f6a09535673caab20df786629aa1d6877b36d89042",
+      "proposedDraftSha256": "7a79de4cc1fa165835277b86a955053a360d9b30049deff6941655c31c472009",
+      "textHash": "987c4bb7",
+      "reconstructedSourceSha256": "87c100d0445b2bd7a1268e680cf5db3f8fbf594adacdeddf2a6a268ce5f02d71",
+      "words": 385,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 21 pairs and 17 ranges; tracked four alternative benefit derivations, the three-source argument and disputed inference rules.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "historical-terminology",
+          "status": "note-not-correction",
+          "proposedNote": "The historical translation uses a dated term for the scriptural category; the verbal analogy concerns benefit rather than eating and should not be generalized to modern identities.",
+          "heSha256": "4a9277b159c5e3a17fbf9402ca09f4fafb4032fa6eb96f41cf3857caaf0c8955",
+          "enSha256": "0528bab0e33f943ba5b315b992a2865b3e2d0d402a2bf1dee1ecf8628c975ed9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The cited practices are prohibited; their products are the issue, not permission to perform the practices.",
+          "heSha256": "cef94000ae62e2b213f91ec14adef252cb690131c1753e9b68034efab5c8508d",
+          "enSha256": "50f041e4329b41c0eab2056630f67f94f61de3275640d8d5a4c066a6fd1ba3ba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "proposedNote": "Objection remains open until revised distinction at 116a.",
+          "heSha256": "dc3262bda92f9b807fb32d984c2d9ed6b41a12a9c1d2fba789cc4ee29beae0d3",
+          "enSha256": "6c0142ef6999057c2670ac1e919bc761e2500d838600e5b46526d0554f16fe9c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "116a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3362d34647abcc48b4214ceb510ccc319ba8b6743e062ad3eaa870bfb70c8560",
+      "proposedDraftSha256": "bae45b636f02926ca0862648e8a587fda4235a27723e5665a92dc1abbdc658f3",
+      "textHash": "44b6d0f5",
+      "reconstructedSourceSha256": "680efbcc068d33ec4e032e3f86b59b9e346b459a4422364a3f27d883033852fb",
+      "words": 327,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 17 pairs and 18 ranges; revised three-source rule, rooting distinction, competing Rabbi Shimon and Rabbi Akiva views, local precedent and transition.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "source-structure",
+          "status": "note-not-correction",
+          "proposedNote": "These are two distinct expressions within Deuteronomy 22:9 rather than two separate biblical verses.",
+          "heSha256": "4802739643ad28e54be042b3aa284dfa21778e21399bbcb35902029d45bcfa9d",
+          "enSha256": "7cc089870b72f17de23e0cc77b663a1a513be9d2bb61c2467c0b663a93b08dd4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "legal-action",
+          "status": "note-not-correction",
+          "proposedNote": "The question refers to excommunication, stronger than ordinary rebuke; Levi's response is explicitly tentative.",
+          "heSha256": "671647ddb4cf3bf02fd65dadb08169d40b30e065eda781d1db6117324165418e",
+          "enSha256": "57e6d9c1a8aa9aac1e2d3cb3452187da01ecd8d345d5629601f790fec988f6c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "116b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "21fcf3bc139a1a6d5a4ca2c2598c483522c3068d25152fbb42e257698d2aa44b",
+      "proposedDraftSha256": "768249c0d1410782ebf2e7546e796dcd99a05620ae96376870d8fd8752b86860",
+      "textHash": "6a18cd66",
+      "reconstructedSourceSha256": "bb7e8b7ecc69d1c927807699ffdaf7ed14a06019452982793dc30051afbcda12",
+      "words": 330,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 17 pairs and 19 ranges; distinguished revised concern, two Shmuel statements, rejected appearance argument, conflicting transmissions and final rule.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The husbandry distinction is an ancient legal premise under specific dietary customs, not a modern group-wide behavioral claim.",
+          "heSha256": "047617f1fc09be0c54782e005748a6eee572e9175ad1a05db8f31faa9760b25c",
+          "enSha256": "cc928b31e0cd881d589bfbf16b00c13d5d190ae323cbcf449db6f654066bb637",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "disputed-opinion",
+          "status": "note-not-correction",
+          "proposedNote": "The presumption is Rabbi Eliezer's disputed position, explicitly rejected in the next transmission and final rule.",
+          "heSha256": "efe0c86911f9124cb45879fd88e1bb76c2824b8e87da212bb8aa6c5db4fd2568",
+          "enSha256": "0440a8a45cf202ca448032a35682fe3bd6927998f51d6cd0cd0f8db6bc5c1899",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The final classification distinguishes stomach contents from stomach tissue and supersedes the earlier restrictive formulation; it is not food-safety guidance.",
+          "heSha256": "074e8c53b29a075967155f67a7abd457152b882bc7429d8d32174a918dc21233",
+          "enSha256": "59fa2f74f3b045a8e58f58015d89aa7fbb29f914e4d171a9b9e646d99764d265",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "vocalization",
+          "status": "note-not-correction",
+          "proposedNote": "Here חֵלֶב means forbidden fat, not חָלָב milk.",
+          "heSha256": "6f54a11a7dd110069e7197d4959505b86a7a6f75ccde88406bd0b6bcc6c42212",
+          "enSha256": "b71438e01818b75aaa0a59aab407d645b0fd142d141a51c6f48772cca386d135",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "117a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "75eb3958037119cce24c8a4773c09ef1c2985ecb850867edf65ea11e4b80abfd",
+      "proposedDraftSha256": "a81a964f616d491927a8520eca2df2ac1b7aadc76b65bbc982f3b134ec3f0ccd",
+      "textHash": "2b429938",
+      "reconstructedSourceSha256": "83c8cc30215d8342999fe726095e3e983e5a04181987ac59147259598eaab783",
+      "words": 345,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 17 pairs and 21 ranges; checked both fat derivations and rejection of Rav Ashi, three blood phrases, and alternative paired exceptions.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "proposedNote": "Rav Ashi's lexical distinction fails; Rav Zevid's three-species comparison is retained.",
+          "heSha256": "4dfadce391311d484dcdbf4eb412f041e6fa26c7be0ecc05a5bcecfc69443bb4",
+          "enSha256": "0b6f72b96f1764e9a766d7888b34908ad097f0a1cea92dfc0f144629a2b44d92",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "historical-ritual",
+          "status": "note-not-correction",
+          "proposedNote": "The second exception is the heifer ritual associated with an unsolved homicide, not the red heifer or a recommended animal-harm procedure.",
+          "heSha256": "c54b978e71724cb7c82412a433b8b98664a2161450561a80c9e5579dbf9f8484",
+          "enSha256": "9c6248baebae980f7eccdf8f04c7b5ccdd2eff22d9960689748dacb56bfbcb7d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "117b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8722048c0ce5bd15b234d404003f6152d66086fdee94dd3e5908b9f3cddc09cf",
+      "proposedDraftSha256": "4d433e835c1ff80faaca3c56dd5bb7c933ddd467edb381100464e6bc1d1b97a3",
+      "textHash": "fdc4ba09",
+      "reconstructedSourceSha256": "375f248a877df7db54c1a742d7a232fceed78e8a3e88022f61741daa06cee5cc",
+      "words": 167,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 11 aligned pairs and 14 ranges plus separately verified raw4; identified the chapter boundary, three blood exclusions and piggul principle, food and carcass impurity distinctions.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "raw-filtered-boundary",
+          "status": "note-not-correction",
+          "proposedNote": "The new Mishna begins at raw index 5, filtered index 4, after the unpaired chapter closer. Its list remains aligned to its own comparator.",
+          "heSha256": "4df034fe1af2dbacbe146a617b0bb8c21046097ab9e7eb1ee6416569ee14f1df",
+          "enSha256": "2c812327903d8c883fd29b76ebdc52d09da3836be1b35b798e20c410e087fbd6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "historical-ritual",
+          "status": "note-not-correction",
+          "proposedNote": "The animal-death condition is a ritual impurity classification, not a procedure or modern safety claim.",
+          "heSha256": "47d745ebe33f84dbb9cb788196a81f79c3c127131776b5d48966d597ffad1a71",
+          "enSha256": "c2dd4c97078c1c3a6cdb58554ddd7fc8aa4e9b18765690242c2bc80803f7752e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": [
+        {
+          "rawIndex": 4,
+          "category": "blank-comparative-English-chapter-closer",
+          "status": "separate-unpaired-source-note",
+          "proposedIndependentCorrection": "May we return to you, Kol HaBasar (chapter All Meat).",
+          "evidence": "Raw source page 233 has 12 Hebrew and 12 English entries; raw Hebrew index4 is the marked chapter closure, English index4 is an empty string. Filtered pairs 0–3 map raw0–3, and pairs 4–10 map raw5–11; the new Mishna is not paired with the colophon.",
+          "hebrewRawSha256": "b8bac4e1fea7e6a1be96241631542c7c83eb617bf616c8cf79aba829001cc59f",
+          "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "pairStatus": "unpaired"
+        }
+      ]
+    }
+  }
+}
