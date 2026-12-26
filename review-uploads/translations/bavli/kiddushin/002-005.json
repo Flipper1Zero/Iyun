@@ -1,0 +1,391 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "2a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2715a1c74bb66578d771e44ed306f04bcd5079147a75aae995b681605ddad159",
+      "proposedDraftSha256": "2535237d341a0ae32cae4f84523f63b5925d7454ad0736022edafd6597b18be1",
+      "textHash": "4b82340e",
+      "reconstructedSourceSha256": "a9221c64883c308dac5bc80e1cdfd05cab09304cea692e44586bfe0f8297e058",
+      "words": 98,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: three modes, two release mechanisms, minimum coin, levirate release and verbal analogy.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "האשה נקנית",
+          "proposedNote": "The term acquisition identifies a historical legal change of marital status, not ownership of the woman; the next side expressly distinguishes consensual betrothal.",
+          "heSha256": "688c75c059273cfb110ee3b5b2c052aeda49d8dcfe1e39ca3cca23605aae0872",
+          "enSha256": "87bba15ba40f704d69453bdac3b4811cb1e314878bba3f9e162b0e5a554b4459",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "כי יקח איש אשה",
+          "proposedNote": "The pinned citation is Deuteronomy 22:13; the English witness cites 24:1, which also contains this phrase. Retain the pinned citation.",
+          "heSha256": "43da9169710adfa906268d92cfd37684754c83058842e575cc9a6d6bf1ba1ced",
+          "enSha256": "a3f17322e78ced3963bb4bae3ef42e485ffe38000265500810bce5085f178fe1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "2b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "534620e3c9c3d13923d1dcfa5a8d42b4744326bb7422361d9170c1740ff8fdb7",
+      "proposedDraftSha256": "064f109a265d18836c840b57f8cb992c1ce50ce6e87c8fa30b0b041db593f864",
+      "textHash": "7a5a836c",
+      "reconstructedSourceSha256": "0c798ea98e4e4f8436d72c2c281bbf35ea98d0d8762cd40ce8678a9185eb40e4",
+      "words": 365,
+      "rangeCount": 41,
+      "oldRangeCount": 40,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: terminology and consent, grammatical gender, ritual categories, derekh, lost-object parable and etrog comparison.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דמדעתה אין שלא מדעתה לא",
+          "proposedNote": "The text expressly requires agreement to ordinary betrothal. The historical acquisition terminology should not be understood as bodily ownership.",
+          "heSha256": "7be3acdeabc01ffed02904c5ce7e68a4814041a309015fafd10a9d4a5c666e03",
+          "enSha256": "5044d6d536f571c0098d145d17899fcef6f6636c8856be961d61446ecd574cff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אשה נמי באונס מיטמאה",
+          "proposedNote": "This comparison concerns ancient ritual categories and examination requirements, not medical diagnosis or contemporary care.",
+          "heSha256": "8076bedbfc989216a268c6a4016ffad773d270970de6cad3fb9226ef98d8e830",
+          "enSha256": "10e40b0b044e3d238bfbca967b890472fa5731f16785f26f52a9194c26da956b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דרכא דמיכלא יתירא",
+          "proposedNote": "The asserted causal relationships are historical explanations of ritual discharge, not modern medical facts.",
+          "heSha256": "05f11256187d3807932f493042b00ad772ffb473287dfc96bd9bbaca2696e627",
+          "enSha256": "8762eb3facd28015d936d23da63bcd3a0d43b9d96bb5563a9e61e616e17f095d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e4933b0535972c6d6b7686cf82dbf317c6bf1ce2f0c0f7cf72226a6661835512",
+      "proposedDraftSha256": "996b89ff7e07ff2fc20113cdca6a94c608dd7c8405d1e14d394461e8c537e97b",
+      "textHash": "ade13918",
+      "reconstructedSourceSha256": "e7a603c1a8a5278525ac20c068805b7ae866d9e2f19218e53a810e8d27c615e1",
+      "words": 148,
+      "rangeCount": 12,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: etrog harvest distinction, koy, parallels, meaning of ways, exact number and symbolic exchange.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "כל היכא דאיכא פלוגתא",
+          "proposedNote": "The contrast is between meaningful distinctions in legal treatment and an across-the-board rule, rather than necessarily a dispute among named sages.",
+          "heSha256": "195d1db60cdadf39a412838724463360de808443ebf3f82d7429f95771ce29f3",
+          "enSha256": "446137205e93b01d507375d8957910c6661523f356aa166697642b7ce98d0b2e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "cross-side",
+          "heEvidence": "ואשה בפחות משוה פרוטה",
+          "proposedNote": "The answer continues on 3b; the minimum-value distinction prevents extending the field analogy to symbolic exchange.",
+          "heSha256": "d3c83f05951a5d46913b98dd6a2545190fbdc1e1cd09ca0c6f77d79b8084f251",
+          "enSha256": "40876c9c0fa641329e6a5314c965aa6e49682352a7cdf232822445fb80e4f3ef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cd36f4bffd1430fa849bbdab3cfb779da771d55a1f37593bb2bac779c55b8d34",
+      "proposedDraftSha256": "d98c496feeb376410220c7ec99ab9e87ab6b73d86dfaf9b79de8fe8eaa08c6bd",
+      "textHash": "e0bd956d",
+      "reconstructedSourceSha256": "3debe6cc30221f2567414ea5d6f0327df718c7232843ec4f4e1880c81b96ae5e",
+      "words": 215,
+      "rangeCount": 24,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: release exclusions, paternal entitlement, minor versus youth, vow and monetary analogies and compensation.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ספר כריתות",
+          "proposedNote": "The pinned reference is Deuteronomy 24:1 whereas the English gloss cites 24:3, which repeats the expression.",
+          "heSha256": "da632a0435cde8f64921c0806c4e98e96fc59d3e7c1860fbe1773c29b351d505",
+          "enSha256": "e3f8b143f5102e2ca2af1da328af2b59f9e8444fcf8263349dd6bb91f2a57bc5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "קטנה דלית לה יד לקבל קידושין",
+          "proposedNote": "The passage describes ancient legal categories of paternal authority; it is not a modern assertion about a child’s competence or permission for child marriage.",
+          "heSha256": "371cb5946c66a6491f0a19d55f3b913ba43fd39bf16fa2bd219b3a9221b6f268",
+          "enSha256": "69aa850a4de5d43fa6ced7d4457ba3b335b70dd4d4c7a51d6d64e6fe810ee415",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בושת ופגם",
+          "proposedNote": "The historical allocation of damages is not a contemporary judgment of a survivor or their dignity; the proposed inference is rejected here.",
+          "heSha256": "3a02e3609e072aab2dff3bdc4a3504d7a4a234ce18abd02f9327331cac778cee",
+          "enSha256": "640fbffd3d78fc81523f480f427b3bd648592a4b7563b06742793d18a4f23f81",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ed54c5f70699a2a4534782e43e801867560a2f689b43868a3b6023db140234be",
+      "proposedDraftSha256": "fc67977c4234772a11d48e634b68a57c65f963631ed1c3584495189417fb53a2",
+      "textHash": "fb737add",
+      "reconstructedSourceSha256": "71795612535c144cdbc7b46ed0d0b0939f22843b7730f9c3fd93a4a5eb2f212b",
+      "words": 405,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: comparable departures, spelling derivations, earnings, paired verses, two legal subjects and adulthood of ailonit.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "זרע פסול",
+          "proposedNote": "This legal lineage term refers to the particular teruma eligibility rule, not a moral judgment of children.",
+          "heSha256": "2de2c45af2347ec7408acb4c8b1f11c7669b1870f9fba980474eae79513e8a1d",
+          "enSha256": "ed5873da8397dae71c3a4a45313ab1c41d99d8a7b6c61fd6fc1f3bf8e6260c3e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "קנוי קנין עולם",
+          "proposedNote": "The apparent permanent tenure is a historical servitude category ending at Jubilee, not endorsement of slavery.",
+          "heSha256": "1b747770a444d0be59d6ed576cc11f72ed77b8b0781567c955fccc3f03b0d7ef",
+          "enSha256": "4c4b0f2b041afc9d7963a7ed3c4f5680433c253bb0fa9c4f2fd867b022898158",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לבגר דאילונית",
+          "proposedNote": "Ailonit is an ancient rabbinic legal classification defining a direct transition to adulthood; the text is not a medical diagnosis.",
+          "heSha256": "baefddca10edf9502d27b4acd99aa7be74f3b945e539055a4bab8cc18a12203a",
+          "enSha256": "a3e3dc81f6c6707e373a62ea2a5585f276b7e88ee832d612e90cad851108d88b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3710afd2fe916511d26ed0728c94e083b37a0e226586ba2ef33e8494006fc983",
+      "proposedDraftSha256": "301b5b2f527122358c8d20f350a50b9ec99049d38a6535dbb9607d1537f450e3",
+      "textHash": "e6265c0a",
+      "reconstructedSourceSha256": "7ec35b30d96c296a558396e28fe6673513163eff6f36f86181e5da372b9bd65b",
+      "words": 271,
+      "rangeCount": 22,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: redundancy, money derivation, competing comparisons, direction and recipient, and intercourse analogy.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ויצאה חנם",
+          "proposedNote": "This is an ancient discussion of servitude and release, not current legal permission to purchase or control a person.",
+          "heSha256": "b74e8528ccaf460a6fdecae2fff87e38d71cf39d05e0b62326f120799b993b3a",
+          "enSha256": "6ae749a37ad9efce1629dff33c20ca98152136282c214168faa363c2e997b868",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כי יקח ולא כי תקח",
+          "proposedNote": "This derivation concerns direction of the monetary betrothal act, not a blanket assertion that a woman lacks the right to initiate a relationship.",
+          "heSha256": "3caf83ef33bea613461cd7030041aa33892ce548f22cff9cf9b704ca7f18f869",
+          "enSha256": "522317f1331730b4b09f1da5d255dcfce5ab6e804eca3f8031227948959b3e32",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "זקוקה ועומדת",
+          "proposedNote": "Rav Ashi distinguishes the prior levirate bond; the proposed analogy is rejected in favor of an explicit verse.",
+          "heSha256": "7413ad2626ab50031ec4bd68a5c4641cf4ebfe6d0c38a7fa7cafcf2c612cd008",
+          "enSha256": "6be2242cfeccc0d8fe2aba90871492a4b8c21bac2ba0c4d4b103ec1f5757193b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "715c91591b4f206ec108adeb9647bf4724d547bde6a32f022ac750b9d9f8327d",
+      "proposedDraftSha256": "fe0be66673aba69ea615ceef7cea97f05ad235f444a6fba3b54517e04e85ccab",
+      "textHash": "044813e6",
+      "reconstructedSourceSha256": "7592131614869120ab9f95562ea26d57227b47dda437f505c50e1ec761d446c8",
+      "words": 345,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: writing versus money, reciprocal derivation, severance, three irreducible modes, canopy and teruma.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "וכתב לה",
+          "proposedNote": "The pinned citation is Deuteronomy 24:1; the English gloss references 24:3, where the same wording occurs.",
+          "heSha256": "391dfd38e0e3738c772abd5b6f560026ff895facc7b74f9a35fc1fe0d49fcdf1",
+          "enSha256": "ca4575870b2b61d678cb9b54c0e48a567139552f80857aeb9f34a74d26f93aa1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שכן ישנן בע״כ",
+          "proposedNote": "The comparison analyzes ancient legal effects in distinct cases and is not permission for sexual coercion or forced marriage.",
+          "heSha256": "b2a61c65d727376c368b254448568231dad30857f95434911cb2200119c979e1",
+          "enSha256": "4a6632f23721cdb2875c73fdcc631831c4ce324242b54e7b21ab71069d5349c9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דבר תורה ארוסה בת ישראל",
+          "proposedNote": "The Torah-law eligibility of an Israelite betrothed to a priest rebuts the initial canopy argument; the next argument is based on completion instead.",
+          "heSha256": "f29ca9fe27182ba1a8f9bd9930668704d36359df11f64fcd429327057becdb57",
+          "enSha256": "f790f7e064a136d6b638a91ffec8844455fde93019eb79bf1511b94e21bc1d5c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d5f3f84eed6053b6a00a9de43910c86c7ebb1a6b32fd6da51f96ff31f203662c",
+      "proposedDraftSha256": "8d0736e85c8376bb403cbff7221dad2b1009275090d3a03fe6c4ce37dc2517c7",
+      "textHash": "2480a370",
+      "reconstructedSourceSha256": "c453e7826346ff7635a1230d4981f9ad3d28a6f9f64d73103e57d1b29fff5bc2",
+      "words": 428,
+      "rangeCount": 22,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: common-property arguments, Rava and Abaye, money and verbal formula, conflicting implications and ambiguous statements.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כסף מיהא באישות לא אשכחן בע״כ",
+          "proposedNote": "The historical legal comparison distinguishes forced effects from ordinary monetary betrothal; it does not override consent.",
+          "heSha256": "7138afc9d7baf76f4d21e7f52aeadc2420353a306ba388e7489263cc2dc81dd1",
+          "enSha256": "e05e60810e0322be21f9967bc3f258607c535c8ed7a9b6b51389f398f5d2bc99",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "argument-structure",
+          "heAnchor": "חדא",
+          "before": "One opinion is that",
+          "after": "The first objection is that",
+          "heSha256": "f0ae6622055fbee57eafec54de0fbc0e2235ce8f326b816b8594e0aa1a5e6ca7",
+          "enSha256": "403fbf14e5d90c57156c1aa10ff218c31636ca8e05dc5a9a38e86a46997f2e4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואב״א",
+          "proposedNote": "Two explanations are retained for the mixed case where he gives and she speaks; they differ on invalidity versus uncertainty.",
+          "heSha256": "166c7c17609b8283e293c54dcd3a22f8fab87ba443ceec37c41fd3d7f5061c22",
+          "enSha256": "1fd326c8967f9ab2b300579343d357f90870836de6a2e2076e2791acf150830c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
