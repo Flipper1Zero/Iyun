@@ -1,34 +1,40 @@
 {
   "dapim": {
     "10a": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Creeping animals typically expose liquid to drink, while covering exposed vessels is not their habit, so the baraita's cases are distinguished.",
+          "en": "The first explanation distinguishes creatures exposing a vessel from covering it; an alternative inference treats an unchanged cover as neither impurity nor ritual disqualification.",
           "end": "g29",
           "start": "g0"
         },
         {
-          "cat": "answer",
-          "en": "The Gemara reads an exposed-then-still-exposed flask as ritually acceptable where the contrary signs are absent, yet forbidden to drink because of exposure. It infers that danger is stricter than ritual prohibition.",
+          "arg": "a1",
+          "cat": "proof",
+          "en": "The ancient rule for uncertain exposed water differs from the purification-water rule; the Gemara explicitly concludes that danger is treated more stringently than prohibition.",
           "end": "g39",
           "start": "g30"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "A mishna states three liquids are forbidden when exposed, for the time a snake needs to come from nearby and drink.",
           "end": "g62",
           "start": "g40"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Yitzchak bar Rav Yehuda says nearby means a snake could come out from under the vessel handle and drink.",
           "end": "g73",
           "start": "g63"
         },
         {
-          "cat": "attack",
-          "en": "Merely allowing a snake time to emerge and drink would leave the purported drink visible. The measure includes time for its return to hiding.",
+          "arg": "a2",
+          "cat": "question",
+          "en": "The Gemara qualifies the historical exposure interval to account for the possibility of an unnoticed event.",
           "end": "g82",
           "start": "g74"
         },
@@ -106,7 +112,7 @@
         },
         {
           "cat": "attack",
-          "en": "A baraita on bird slaughter, with one siman cut and then displacement, is cited as an objection to Rav Ḥisda.",
+          "en": "A baraita contrasts the ritual status of a bird with a known prior versus subsequent disqualifying displacement.",
           "end": "g237",
           "start": "g223"
         },
@@ -129,172 +135,200 @@
           "start": "g270"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "c7c3dfeb",
-      "version": 2
+      "version": 4
     },
     "10b": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "What distinguishes uncertainty about interrupting or pressing the knife from uncertainty about a notch before or after slaughter?",
           "end": "g2",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "In the first case a flaw develops in the animal and the slaughter is invalid; in the notch case only the knife is flawed, so the slaughter stands.",
           "end": "g12",
           "start": "g3"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The ruling follows Rav Huna when no bone was broken and Rav Hisda when one was. The wording suggests Rav Hisda himself would permit even the former case.",
           "end": "g30",
           "start": "g13"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "If no bone was broken, where could the knife have been notched to make the slaughter valid under Rav Ḥisda?",
           "end": "g38",
           "start": "g31"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The notch may have occurred on the neck bone after the slaughter was completed.",
           "end": "g42",
           "start": "g39"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Yosef once declared thirteen animals tereifot after finding the knife notched following the last slaughter.",
           "end": "g50",
           "start": "g43"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Which opinion did Rav Yosef follow, given that he ruled even the first animal forbidden?",
+          "en": "The Gemara asks whether Rav Yosef sided with Rav Huna even for the first animal; it then tentatively attributes the result to Rav Hisda with the first excepted.",
           "end": "g60",
           "start": "g51"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The first explanation attributes Rav Yosef’s result to Rav Hisda with the first animal excepted. The alternative makes him follow Rav Huna, since Rav Hisda’s leniency could place the notch at the last animal’s neck bone.",
           "end": "g81",
           "start": "g61"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rav Aḥa bar Rava reports that Rav Kahana requires examining the knife between each slaughter.",
           "end": "g97",
           "start": "g82"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Does Rav Kahana follow Rav Huna, invalidating the first animal, or Rav Ḥisda, validating it?",
+          "en": "The Gemara proposes Rav Huna's retrospective purpose, then counters that Rav Hisda may require the check for the subsequent case rather than the preceding one.",
           "end": "g107",
           "start": "g98"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "On the before-next-slaughter reading, the slaughterer’s own credibility is sufficient for the interposed check. Rabbi Yohanan explains the initial consultation with a scholar as deference.",
           "end": "g135",
           "start": "g108"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "What is the source for the principle that a matter is established on its presumptive status?",
           "end": "g143",
           "start": "g136"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Rabbi Shmuel bar Nahmani cites Rabbi Yonatan: the priest leaves the afflicted house before quarantining it, so he must presume the mark persists out of sight.",
           "end": "g168",
           "start": "g144"
         },
         {
-          "cat": "question",
-          "en": "Perhaps the mark shrank as the priest left, so how could he quarantine based on it, unless the presumptive status governs?",
+          "arg": "a5",
+          "cat": "proof",
+          "en": "The suggested derivation assumes the mark may change unseen when the priest leaves; reliance on the previously established condition is inferred.",
           "end": "g180",
           "start": "g169"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Rav Aḥa bar Ya'akov objects that the priest may have left backward, so he still saw the mark when going out.",
           "end": "g196",
           "start": "g181"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Abaye refutes this: leaving backward is not leaving, and in a dark house one may not open windows to view the mark.",
           "end": "g230",
           "start": "g197"
         },
         {
+          "arg": "a5",
           "cat": "defense",
           "en": "Rava cites the High Priest’s backward exit to show that it can count as leaving. He distinguishes opening a window to discover a new mark from using light to recheck one already established.",
           "end": "g263",
           "start": "g231"
         },
         {
+          "arg": "a5",
           "cat": "defense",
           "en": "The window restriction applies only before the mark is established; once established, the priest may open a window to view it.",
           "end": "g272",
           "start": "g264"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "The baraita’s preferred position is outside the door frame, though quarantine also takes effect if declared from inside the afflicted house or the priest’s own house.",
           "end": "g335",
           "start": "g273"
         },
         {
+          "arg": "a5",
           "cat": "defense",
-          "en": "Rav Aha bar Yaakov can read recognition of the mark as continuous through a line of witnesses reporting to one another, completed on 11a.",
+          "en": "The Gemara introduces Rav Aha bar Yaakov's response to the cited baraita; the hypothetical chain of witnesses appears on 11a.",
           "end": "g339",
           "start": "g336"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "c5a75ae3",
-      "version": 2
+      "version": 4
     },
     "11a": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Continuing the example: a row of standing men each reporting that the leprous mark remains unchanged to the next.",
           "end": "g6",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "From where is the Sages' principle of following the majority derived?",
           "end": "g11",
           "start": "g7"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The Sages' principle: one follows the majority.",
           "end": "g14",
           "start": "g12"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "From where do we derive that rule?",
           "end": "g16",
           "start": "g15"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The verse Exodus 23:2 says to incline after the majority, which supports the rule.",
           "end": "g22",
           "start": "g17"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The explicit majority verse accounts for a majority present and countable, such as nine of ten shops. The question is about an ordinary statistical majority not all before us.",
           "end": "g33",
@@ -302,529 +336,612 @@
         },
         {
           "cat": "question",
-          "en": "For an unquantifiable majority, such as minor boys and girls, from where is the majority rule derived?",
+          "en": "The question is about a statistical majority not directly enumerated before the court, illustrated by the ancient legal example of minors.",
           "end": "g44",
           "start": "g34"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "A mnemonic lists the Sages who addressed this question, from Rabbi Elazar through Rav Ashi.",
+          "en": "Rabbi Elazar introduces the first answer; a mnemonic records the authorities in order.",
           "end": "g50",
           "start": "g45"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Rabbi Elazar reasons from the unsectioned head of the burnt offering: without examining the brain membrane, the ritual must rely on most animals not having a disqualifying perforation.",
+          "en": "Rabbi Elazar proposes a proof from the intact-part requirement for the burnt offering.",
           "end": "g67",
           "start": "g51"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Rabbi Elazar argues that the brain membrane may be perforated, so the majority of non-tereifa animals must be relied on.",
+          "en": "The suggested proof relies on the majority absence of a hidden disqualifying defect.",
           "end": "g80",
           "start": "g68"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "Perhaps the head may be opened for inspection while its halves remain attached; that weakens the proposed proof.",
+          "en": "The Gemara rejects the proposed proof because the intact-part requirement need not exclude all inspection.",
           "end": "g104",
           "start": "g81"
         },
         {
-          "cat": "statement",
-          "en": "Mar bar Ravina derives the rule from the Paschal bone-breaking prohibition, again relying on the majority of non-tereifa animals.",
+          "arg": "a5",
+          "cat": "proof",
+          "en": "Mar bar Ravina proposes the Paschal bone-breaking rule as a source for relying on the usual absence of a hidden defect.",
           "end": "g134",
           "start": "g105"
         },
         {
+          "arg": "a5",
           "cat": "attack",
-          "en": "Because burning the bone would not violate the prohibition on breaking it, the Paschal offering could in principle be examined by burning an opening.",
+          "en": "The objection notes that a form of inspection may not fall within the specific ritual bone-breaking prohibition.",
           "end": "g143",
           "start": "g135"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "A baraita holds that cutting sinews or burning bones of the Paschal offering does not violate the bone-breaking prohibition.",
           "end": "g153",
           "start": "g144"
         },
         {
-          "cat": "statement",
-          "en": "Rav Naḥman bar Yitzḥak derives the rule from the intact fat tail of the peace offering, relying on the majority of animals.",
+          "arg": "a6",
+          "cat": "proof",
+          "en": "Rav Nahman bar Yitzhak proposes proof from the intact-tail requirement for a peace offering, given the possibility of a hidden defect.",
           "end": "g179",
           "start": "g154"
         },
         {
+          "arg": "a6",
           "cat": "defense",
           "en": "The severance is at a potentially disqualifying part of the spine, not below it; the verse’s rump location defeats that initial objection, but inspection by splitting is still proposed.",
           "end": "g194",
           "start": "g180"
         },
         {
-          "cat": "question",
-          "en": "Perhaps the tail is split to examine the spine, so no proof can be drawn from it.",
+          "cat": "attack",
+          "en": "The Gemara challenges this proof: an item can retain its required wholeness while still admitting inspection.",
           "end": "g214",
           "start": "g195"
         },
         {
-          "cat": "statement",
-          "en": "Rav Sheshet bar Rav Idi derives the rule from the broken-neck heifer, which must remain whole apart from its neck.",
+          "arg": "a7",
+          "cat": "proof",
+          "en": "Rav Sheshet bar Rav Idi proposes the ritual-heifer wholeness requirement as a source for majority reliance.",
           "end": "g243",
           "start": "g215"
         },
         {
+          "arg": "a7",
           "cat": "defense",
           "en": "The school of Rabbi Yannai reads the term “atonement” to assimilate the broken-neck heifer to sacrifices in excluding a tereifa. That answers an objection to the proof rather than ending it.",
           "end": "g257",
           "start": "g244"
         },
         {
-          "cat": "statement",
-          "en": "Rabba bar Rav Sheila derives the rule from the red heifer, which must be slaughtered and burned while whole.",
+          "arg": "a8",
+          "cat": "proof",
+          "en": "Rabba bar Rav Sheila proposes the red-heifer wholeness rule as a source for majority reliance.",
           "end": "g291",
           "start": "g258"
         },
         {
+          "arg": "a8",
           "cat": "defense",
           "en": "The red heifer is called a hattat, so a tereifa is ruled out as for a sin offering. This rebuts the claim that physical fitness would be irrelevant because it is not eaten.",
           "end": "g299",
           "start": "g292"
         },
         {
-          "cat": "statement",
-          "en": "Rav Aḥa bar Ya'akov derives the rule from the two goats of the scapegoat, which must be equal.",
+          "cat": "proof",
+          "en": "Rav Aha bar Yaakov proposes the paired Yom Kippur goats as a source for majority reliance; the challenge continues on 11b.",
           "end": "g320",
           "start": "g300"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "1bb75198",
-      "version": 2
+      "version": 4
     },
     "11b": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Even if unequal goats are acceptable after the fact, the lot can designate an Azazel goat only from animals that are fit for the Lord’s offering. That is why a hidden defect still matters.",
+          "en": "The proposed proof continues: a hidden defect in either goat matters because the lot for Azazel takes effect only on an animal fit for the sacrificial role.",
           "end": "g30",
           "start": "g0"
         },
         {
-          "cat": "proof",
-          "en": "The cited Yoma mishna rules out a reliable post-fall inspection: the goat was already dismembered before it reached halfway down.",
+          "arg": "a1",
+          "cat": "defense",
+          "en": "The cited Mishnah establishes that reliable retrospective inspection is unavailable in the ritual case.",
           "end": "g40",
           "start": "g31"
         },
         {
-          "cat": "statement",
-          "en": "Rav Mari derives the rule from the verse on striking one's father or mother, relying on the majority of a married woman's relations.",
+          "arg": "a2",
+          "cat": "proof",
+          "en": "Rav Mari proposes the historical parental-assault law as evidence of a legal paternity presumption.",
           "end": "g69",
           "start": "g41"
         },
         {
-          "cat": "question",
-          "en": "Perhaps the father and mother were jailed together at conception, so paternity is certain and no majority is needed?",
+          "arg": "a2",
+          "cat": "attack",
+          "en": "A hypothetical of isolated parents is raised to challenge whether this legal case requires statistical inference.",
           "end": "g80",
           "start": "g70"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Even so, no guardian exists to restrain sexual immorality, so paternity is not certain.",
+          "en": "The reply rejects absolute certainty under that hypothetical; this is a particular ancient evidentiary argument, not an assessment of individuals.",
           "end": "g83",
           "start": "g81"
         },
         {
-          "cat": "statement",
-          "en": "Rav Kahana derives the rule from the law on killing a person, relying on the majority of people who are not tereifot.",
+          "arg": "a3",
+          "cat": "proof",
+          "en": "Rav Kahana proposes an ancient capital-law example in which a victim's prior legal status is presumptively established.",
           "end": "g104",
           "start": "g84"
         },
         {
+          "arg": "a3",
           "cat": "defense",
-          "en": "Checking a corpse would be degrading, and the fatal sword could have entered exactly where a prior perforation lay. Inspection thus cannot replace the majority inference.",
+          "en": "The reply notes dignity concerns and the inability of even retrospective examination to conclusively resolve the prior-condition uncertainty.",
           "end": "g124",
           "start": "g105"
         },
         {
-          "cat": "statement",
-          "en": "Ravina derives the rule from the law of conspiring witnesses, who are executed as they intended to cause death.",
+          "arg": "a4",
+          "cat": "proof",
+          "en": "Ravina proposes the ancient rule for conspiring witnesses, based on the punishment they intended for the accused.",
           "end": "g139",
           "start": "g125"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Perhaps the accused was a tereifa, so the witnesses should not be executed; rather the majority is relied on.",
+          "en": "The possible prior legal classification of the accused raises uncertainty; the proof proposes reliance on majority.",
           "end": "g153",
           "start": "g140"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "The baraita’s “as they conspired” limits execution of conspiring witnesses to when the defendant has not already been executed, so there is no defendant’s corpse to inspect.",
           "end": "g166",
           "start": "g154"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "Rav Ashi derives majority from slaughter itself: a cut at the throat could overlie a prior perforation, but ordinary slaughter still suffices.",
+          "en": "Rav Ashi proposes ordinary ritual slaughter as another proof: a hidden prior defect cannot always be excluded by observation. The alternate reports of the discussion follow.",
           "end": "g204",
           "start": "g167"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "The report appears in two transmitter versions: Rav Ashi before Rav Kahana, or Rav Kahana before Rav Shimi. The hearer distinguishes cases where one can examine from those where one cannot.",
+          "en": "The two transmitter variants share an objection: inability to examine may justify reliance on majority without establishing the rule for examinable cases.",
           "end": "g215",
           "start": "g205"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "If the majority is not followed, Rabbi Meir, who takes the minority into account, would forbid all slaughtered meat, which is absurd.",
+          "en": "A reductio tests the alternative: even Rabbi Meir's minority-sensitive position must contend with cases where examination is impossible; the argument continues on 12a.",
           "end": "g231",
           "start": "g216"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "53e1ca70",
-      "version": 2
+      "version": 4
     },
     "12a": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "What can be said about the Paschal offering and sacrificial meat, given the rule on examination?",
           "end": "g4",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Even Rabbi Meir, who gives weight to the minority, must rely on the majority where examination is impossible, as the compulsory Paschal and sacrificial meals illustrate.",
+          "en": "The compulsory sacrificial cases establish that even Rabbi Meir must distinguish examinable and nonexaminable cases; by analogy the proofs do not establish a general majority rule where one can examine.",
           "end": "g22",
           "start": "g5"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Naḥman cites Rav: if a person saw a slaughterer throughout the whole act, the meat is permitted; otherwise it is forbidden.",
           "end": "g42",
           "start": "g23"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Which case is meant: an onlooker who knows the slaughterer is expert, or one who does not know, in which case the majority of slaughterers are experts?",
           "end": "g70",
           "start": "g43"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "A baraita states that finding a slaughtered chicken in the market, or sent-agent slaughter found done, is presumed properly slaughtered.",
           "end": "g89",
           "start": "g71"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Apparently we rely on the majority of experts, so here too, when the slaughterer's knowledge is unknown, the majority should apply.",
           "end": "g105",
           "start": "g90"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rav’s requirement of uninterrupted observation applies to someone known to lack the laws: even after seeing one siman properly cut, one cannot infer the next was proper.",
+          "en": "Rav's statement concerns a person known to lack knowledge; an observed valid portion does not establish the validity of the unobserved portion.",
           "end": "g132",
           "start": "g106"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Rav Dimi bar Yosef asks Rav Naḥman about an agent sent to slaughter a chicken and found it already slaughtered.",
+          "en": "Rav Dimi asks about someone who instructed an agent and found the task completed, without identifying who performed it.",
           "end": "g148",
           "start": "g133"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rav Naḥman rules the presumption is that the chicken was slaughtered properly.",
           "end": "g152",
           "start": "g149"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Rav Dimi asks the same about an agent sent to separate teruma and found it already separated.",
           "end": "g160",
           "start": "g153"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Rav Naḥman rules there is no presumption that teruma was separated.",
+          "en": "Rav Nahman says the apparently separated produce does not carry a presumption of legally valid teruma separation.",
           "end": "g165",
           "start": "g161"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Rav Dimi objects: whichever way, the rulings conflict, since the agent presumption should cover both teruma and slaughter, or neither.",
           "end": "g185",
           "start": "g166"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "Rav Nahman invokes no presumption of an agent doing the task here. If someone else slaughtered, the majority of slaughterers are experts; if someone else separated teruma, authorization is indispensable.",
           "end": "g231",
           "start": "g186"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Perhaps the majority-of-experts rule is a tanna dispute, as the Gemara suggests.",
           "end": "g238",
           "start": "g232"
         },
         {
-          "cat": "proof",
-          "en": "A lost animal found slaughtered generates a dispute, proposed as possibly concerning professional competence. The exact location and dismissal of that inference follow.",
+          "arg": "a5",
+          "cat": "attack",
+          "en": "The dispute over recovered livestock is proposed as a challenge to agreement on the majority-of-experts rule.",
           "end": "g279",
           "start": "g239"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Is the disagreement not whether the majority of experts is relied on?",
           "end": "g301",
           "start": "g280"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rav Nahman bar Yitzhak says both accept the majority of qualified slaughterers. In a house refuse heap they disagree about whether someone would discard an unslaughtered carcass there.",
           "end": "g347",
           "start": "g302"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "What does the scrap heap in the baraita refer to, and what does the house refer to, given the rulings?",
           "end": "g401",
           "start": "g348"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "On the Gemara’s provisional reading of the locations, Rabbi seems to rule in opposing ways for the same house refuse heap; 12b rereads whose agreement each clause describes.",
           "end": "g404",
           "start": "g402"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "b10bd9d5",
-      "version": 2
+      "version": 4
     },
     "12b": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rabbi describes each tanna conceding to the other: Rabbi Hanina concedes prohibition in a public refuse heap, and Rabbi Yehuda concedes permission inside a house. The house refuse heap remains disputed.",
           "end": "g35",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "The mishna: anyone may slaughter validly, except a deaf-mute, imbecile or minor, lest they ruin the slaughter.",
+          "en": "The Mishnah uses three historical legal-capacity categories, including minors, to qualify initial entrustment of ritual slaughter. These categories do not express modern judgments of competence.",
           "end": "g43",
           "start": "g36"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rava infers from the prospective wording that one should not assign even non-sacred slaughter to the excluded classes initially, although supervised slaughter can be valid afterward.",
           "end": "g59",
           "start": "g44"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "The mishna continues: if others watch, the slaughter by such people is valid, even without their intent.",
+          "en": "The Mishnah nevertheless validates the acts retrospectively when independently supervised; the next question concerns whether ritual intent is indispensable.",
           "end": "g66",
           "start": "g60"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Which tanna holds that intent is not required for slaughter?",
           "end": "g72",
           "start": "g67"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rava identifies Rabbi Natan through Oshaya’s baraita on an act without intent to slaughter. Oshaya also cites the decision following Rabbi Natan.",
+          "en": "Rava cites Rabbi Natan's view on an unintended but otherwise valid act, in contrast with the Rabbis; Oshaya explicitly reports the decision following Rabbi Natan.",
           "end": "g103",
           "start": "g73"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "How can the thrown-knife slaughter be valid, since the knife must move back and forth across the throat?",
+          "en": "The Gemara asks whether the example meets the ordinary ritual-act form.",
           "end": "g107",
           "start": "g104"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "The knife cut the throat, rebounded off the wall, and cut again in the proper manner.",
+          "en": "The response understands the hypothetical as satisfying that form. Its legal purpose is to isolate intent from physical validity.",
           "end": "g110",
           "start": "g108"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Rabbi Hiyya bar Abba transmits Rabbi Yohanan’s dilemma about a minor’s effective thought. Rabbi Ami presses him to distinguish from a minor’s action, where the mishna is explicit.",
           "end": "g146",
           "start": "g111"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "When minors physically hollow shells or attach them to a scale, their action can fashion a utensil susceptible to impurity; designation by thought alone does not.",
+          "en": "The Mishnah's examples of minors fashioning objects show the legal effect of action rather than bare mental designation.",
           "end": "g168",
           "start": "g147"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "827d4576",
-      "version": 2
+      "version": 4
     },
     "13a": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
           "cat": "answer",
-          "en": "Rabbi Hiyya bar Abba narrows the first-version question to thought evident from action, not unexpressed designation.",
+          "en": "Continuing the prior quotation, bare thought is ineffective. Rabbi Hiyya distinguishes thought inferred from action as the disputed case in the first report.",
           "end": "g14",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Illustration: a burnt offering standing in the south is moved to the north and slaughtered there, so intent is shown through action.",
           "end": "g26",
           "start": "g15"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Moving the offering north can indicate intent to perform the required northern slaughter, or simply a search for room. The action does not uniquely reveal its purpose.",
           "end": "g39",
           "start": "g27"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Ami notes that Rabbi Yoḥanan already resolved this type of question once before.",
           "end": "g46",
           "start": "g40"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Mishna on produce dried on a roof: the intent of a deaf-mute, imbecile or minor for dew does not make the produce susceptible.",
           "end": "g84",
           "start": "g47"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Yohanan distinguishes merely placing the produce on the roof from turning it over, which shows the minor wanted it wetted.",
           "end": "g98",
           "start": "g85"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Is a minor's apparent intent effective by Torah law or only by rabbinic law?",
           "end": "g105",
           "start": "g99"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rav Naḥman bar Yitzḥak transmits the exchange differently, with Ḥiyya reporting Yoḥanan's dilemma about a minor's capacity to act.",
           "end": "g115",
           "start": "g106"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Does a minor have the capacity to perform an action that is halakhically effective, or not?",
+          "en": "The alternative version asks whether an act by a minor has legal effect under Torah or rabbinic law.",
           "end": "g126",
           "start": "g116"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Ami objects: why would Yoḥanan not raise the same dilemma about a minor's thought?",
           "end": "g140",
           "start": "g127"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "A mishna is cited: a minor has no effective thought but does have the capacity to perform an action.",
+          "en": "Ami cites the Mishnah's express contrast between ineffective bare thought and effective action; the next range narrows the remaining issue.",
           "end": "g153",
           "start": "g141"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Is a minor's effective action by Torah law or only by rabbinic law?",
           "end": "g160",
           "start": "g154"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "In the alternate report, a minor’s action is effective by Torah law; bare thought is ineffective even rabbinically; apparent thought derived from action is recognized only rabbinically.",
           "end": "g181",
           "start": "g161"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Shmuel asks Rav Huna where the disqualification of an unintentional slaughter of sacrifices is derived.",
           "end": "g192",
           "start": "g182"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Rav Huna derives the requirement of intent from the verse about slaughtering the young bull.",
+          "en": "Rav Huna cites a verse for knowing that one performs the sacrificial act, rather than acting unawares.",
           "end": "g204",
           "start": "g193"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Shmuel accepts that purposeful action is required initially; he asks where the omission is shown to invalidate an offering after the fact.",
           "end": "g210",
           "start": "g205"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Shmuel asks where the indispensability of intent after the fact is derived.",
           "end": "g214",
           "start": "g211"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "The verse about slaughtering according to one's will is brought to show intent is required even after the fact.",
           "end": "g219",
           "start": "g215"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "Mishna: slaughter by a gentile renders the animal an unslaughtered carcass that imparts impurity through carrying.",
+          "en": "The Mishnah establishes the historical ritual status of slaughter by a non-Jew as nevela, including impurity through carrying.",
           "end": "g226",
           "start": "g220"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Gemara: the slaughter makes the animal a carcass, but a carcass does not carry a prohibition on deriving benefit.",
           "end": "g231",
           "start": "g227"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Who is the tanna who taught the mishna?",
           "end": "g233",
           "start": "g232"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "Rabbi Hiyya bar Abba cites Rabbi Yohanan excluding Rabbi Eliezer as author: unlike the mishna, Rabbi Eliezer classifies unspecified gentile intent as directed to an idol.",
+          "en": "Rabbi Yohanan's proposed attribution excludes Rabbi Eliezer, whose stated position treats unspecified intent differently in this ancient ritual context.",
           "end": "g245",
           "start": "g234"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "Eliezer's view is quoted: a gentile's unspecified intent is directed to idol worship.",
           "end": "g251",
           "start": "g246"
         },
         {
+          "arg": "a7",
           "cat": "statement",
-          "en": "Rabbi Ami says carcass status in the mishna is distinct from the baraita’s rule deeming a heretic’s slaughter an act for idolatry.",
+          "en": "Rabbi Ami reads the Mishnah as distinguishing ordinary non-Jewish slaughter from the ancient category of min, to which the baraita assigns a separate legal status.",
           "end": "g264",
           "start": "g252"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "A baraita is cited teaching that a heretic's slaughter is for the sake of idol worship.",
           "end": "g271",
@@ -832,173 +949,199 @@
         },
         {
           "cat": "statement",
-          "en": "Baraita lists the heretic's items: bread like a Samaritan's, wine as libation wine, scrolls of sorcerers, and untithed produce.",
+          "en": "The baraita lists ancient legal classifications for items associated with the min category; an additional opinion begins here and continues on 13b.",
           "end": "g284",
           "start": "g272"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "d4fd79cb",
-      "version": 2
+      "version": 4
     },
     "13b": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The heretic's sons are mamzerim, since he is indifferent to his wife's adultery.",
+          "en": "The alternative opinion from the prior page assigns a historical lineage-status classification to the children of the min; the first tanna disputes it.",
           "end": "g1",
           "start": "g0"
         },
         {
-          "cat": "answer",
+          "arg": "a1",
+          "cat": "statement",
           "en": "Gemara explains why the first tanna omits this: in his view a heretic does not release his wife to adultery.",
           "end": "g5",
           "start": "g2"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Mishna: slaughter performed by a gentile renders the animal an unslaughtered carcass.",
           "end": "g11",
           "start": "g6"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Gemara challenges: perhaps the gentile slaughterer is a heretic, whose slaughter would be prohibited.",
           "end": "g15",
           "start": "g12"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rav Naḥman says in the name of Rabba bar Avuh that there are no heretics among the gentile nations.",
+          "en": "Rav Nahman reports Rabba bar Avuh's initial formulation denying the presence of the ancient min category among nations; the next objection qualifies it.",
           "end": "g27",
           "start": "g16"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Gemara objects: but we see that such heretics do exist.",
           "end": "g30",
           "start": "g28"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The first report narrows the statement to ordinary majority for assigning intent in slaughter, not to factual denial that members of the category exist.",
           "end": "g36",
           "start": "g31"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Rabba bar Avuh holds like Ḥiyya bar Abba citing Yoḥanan: gentiles outside Eretz Yisrael follow their ancestors' custom, not true idolatry.",
+          "en": "The rationale is attributed to Rabbi Yohanan's historical distinction between ancestral customary practice and the particular ritual category of idolatrous intent.",
           "end": "g59",
           "start": "g37"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rav Yosef bar Minyumi transmits a different legal statement from Rav Nahman: the question is whether the law gives such persons the same status, not how common they are.",
           "end": "g72",
           "start": "g60"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "With respect to what matter is this ruling made, slaughter or the halakha of lowering into a pit? Both readings are challenged.",
+          "en": "The Gemara tests and rejects two possible legal contexts for the alternate report, one concerning slaughter and one concerning an ancient punitive rule.",
           "end": "g92",
           "start": "g73"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rav Ukva bar Hama applies the legal statement to accepting offerings, rather than the suggested cases of slaughter or lowering into a pit.",
           "end": "g99",
           "start": "g93"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "A baraita on the verse Of you shows that offerings from gentiles are accepted and the verse excludes only Jewish transgressors.",
+          "en": "The baraita interprets 'of you' as a distinction specific to Jewish participants, not an equivalent exclusion among other nations.",
           "end": "g116",
           "start": "g100"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Gemara asks: perhaps the verse means accept only from righteous Jews, and never accept gentiles' offerings?",
           "end": "g126",
           "start": "g117"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "The exclusion in “of you” is not a ban on offerings from gentiles: the repeated ish in the other passage expressly includes gentile vows and donations.",
           "end": "g134",
           "start": "g127"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "A baraita on the repeated word ish includes gentiles, who may vow and donate offerings like Jews.",
           "end": "g147",
           "start": "g135"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Mishna: the carcass of a gentile-slaughtered animal imparts impurity through carrying.",
           "end": "g149",
           "start": "g148"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Gemara asks: isn't this obvious, since it is a carcass and imparts impurity through carrying?",
           "end": "g155",
           "start": "g150"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Rava’s first wording contrasts impurity by carrying for an ordinary carcass with impurity even under the same roof for an idolatrous offering, following Rabbi Yehuda ben Beteira.",
+          "en": "Rava's first version distinguishes ordinary nevela carrying impurity from the tent impurity attributed to idolatrous offerings under Rabbi Yehuda ben Beteira.",
           "end": "g178",
           "start": "g156"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "The alternate wording equates the two for carrying alone and rejects tent impurity in this case, so it is not Rabbi Yehuda ben Beteira.",
+          "en": "The alternate version denies tent impurity for such an offering and explicitly differs from Rabbi Yehuda ben Beteira.",
           "end": "g207",
           "start": "g179"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "A baraita of Rabbi Yehuda ben Beteira derives tent impurity of idolatrous offerings from Psalms 106:28, comparing them to a corpse.",
           "end": "g240",
           "start": "g208"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Mishna: slaughter by one who slaughters at night, or by a blind person, is valid.",
           "end": "g248",
           "start": "g241"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Gemara infers from the mishna's wording that such slaughter is valid after the fact but not ab initio.",
           "end": "g253",
           "start": "g249"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Gemara raises a contradiction: a baraita permits slaughter ab initio during the day and at night, on a rooftop or ship.",
           "end": "g266",
           "start": "g254"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Rav Pappa: the baraita refers to a case where a torch is placed opposite the slaughterer, making it permitted ab initio.",
           "end": "g269",
           "start": "g267"
         },
         {
+          "arg": "a6",
           "cat": "proof",
-          "en": "Rav Ashi supports Rav Pappa from the pairings: the baraita likens torchlit night to day, and the mishna likens unlit night to the blind slaughterer whose act only stands afterward.",
+          "en": "Rav Ashi confirms the night/day comparison versus the Mishnah's analogy to blindness; the issue is ritual visibility conditions, not a general judgment of blind people.",
           "end": "g282",
           "start": "g270"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "f263c117",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
