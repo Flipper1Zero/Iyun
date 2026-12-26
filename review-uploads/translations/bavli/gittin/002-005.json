@@ -1,0 +1,406 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "2a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4ac0445ac8afa977f8b5dcf960a2d9f2d69d116585638af693cca2bb0902ac4e",
+      "proposedDraftSha256": "d604a9a1c76c93a434baa9d7c2578eae93fdedea713fc1e31fdb145952900117",
+      "textHash": "5a13981a",
+      "reconstructedSourceSha256": "3e30317836cd16ca386c8ce8d92a8984a2af974187b5f8f2c8f271b0e76287ed",
+      "words": 95,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: agent declaration, border opinions, domestic delivery, authentication, opening question.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "המביא גט",
+          "proposedNote": "The aligned Hebrew starts with the bearer; the pinned Mishnah uses its own chapter-opening extraction. Retain exact token coverage.",
+          "heSha256": "5dce4615b7fcfc85501c52481a5fd69ab4f4788c1fdda9de153b1f427556ad69",
+          "enSha256": "8cd2097c62636d408a08dc410266dd2dccb785fbcda5a92af6c785db3650ad63",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עכו כארץ ישראל לגיטין",
+          "proposedNote": "This boundary classification explicitly concerns gittin; it does not establish modern borders.",
+          "heSha256": "21c8c7a8d9a12c4468774ca264b8b80bab8ec509386d596bfb78886db03c7883",
+          "enSha256": "ebab09d28c6a2fe7cd3cf62009b52040bbd1f3ed94d5a42a3e43bf450a7e656b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "2b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "82fda11d9258ef05d81005a9fa2600066c2aad4c941af5676732073e2aa0d4c1",
+      "proposedDraftSha256": "7ce931372ee8a08b577d84559bc9ff7f2ac2b2f14aec7c5956894bff09750943",
+      "textHash": "760f00b5",
+      "reconstructedSourceSha256": "5b6c1e8bacc6676c3563bf88d21716b2391f3d00a3098ace13985abd2a673c96",
+      "words": 94,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: paired rationales, three provisional distinctions, one-witness objection, trained scribes, rabbinic safeguard.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לפי שאין בקיאין לשמה",
+          "proposedNote": "The required intention is identified with this particular divorce, not mere document formatting.",
+          "heSha256": "8007ba7f02c64f28153f5802e90fc7585821fc9b263115619497c0100aea2d6b",
+          "enSha256": "8deff7f540bc8e5437609e41da15f0943aa31fc44d4e5353addc160b92e91704",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אין עדים מצויין לקיימו",
+          "before": "bars any subsequent objection on the part of the husband",
+          "after": "addresses the concern about a later challenge to the signatures",
+          "heSha256": "2dd9e2ebf062ca99bf0f40789dd667f04ca34872340663a0e917ae3aaf2b6522",
+          "enSha256": "da0b66ded5fb88ad744c862520446c1526ee6ac83debdb93f33d193b97f3ef2a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "עד אחד נאמן באיסורין",
+          "proposedNote": "This is the initial response, subsequently challenged because the marital status is already established.",
+          "heSha256": "a265cdadc72cd2c3453d6938ce9a45318c2e94fa50f12888671ea5152683234b",
+          "enSha256": "763c98c95c0bed9555f8454a8f002b92d79f1df5e4df3b63493edb36accd2c5d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4207727f7fbec9b780582db7ded5e63cbe9583657c7bd36a76e7ef89bfd1eddd",
+      "proposedDraftSha256": "4e24d093a5bdb780723b12230615d31075e6c420f32e7e1851b3d053f5b2951e",
+      "textHash": "c8a3e0ee",
+      "reconstructedSourceSha256": "55a0e1d2a1d689eab7ee55e6f4e3493c9ef7d4dfaa61e144faf74ccfa1fe7c5c",
+      "words": 307,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: agunah, public delivery, document ratification, repeated objections, competing rationale based on formula, authority question.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "משום עיגונא",
+          "proposedNote": "The concern is being left unable to remarry because of unresolved marital status; abandonment is not necessarily a literal event.",
+          "heSha256": "62a19f9c4c3bb016f5095e6b3cb3d677e09481b8c1b38aca26a250b268073adc",
+          "enSha256": "6ffcd1b6211afd42ed025c4219c38a82b3be4f3950d82ef0bfbc1fc75cbf08d8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חדא מתלת גאיז",
+          "proposedNote": "The count concerns terms of the verbal declaration, rather than the number of witnesses.",
+          "heSha256": "69f3874b56fd7cc8d8df98431e8229b5cf7f9f14740bfef9292a02b4295a115b",
+          "enSha256": "47622bcc43098a3d4fff8e9018e851bd63fd0844f1f732273bc9dbd261091072",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כי אמרי ידעינן מהימני",
+          "proposedNote": "This is Rava’s rejoinder on ordinary recognition-based authentication, not an assertion that the overseas formula can always be omitted.",
+          "heSha256": "4af68704114ee4d7e7c60c20703410a147bd16fc9ccf6de9723ca1fe0c984cab",
+          "enSha256": "0babbc33b9e6e721354901f2a1fc5b4e0b24809c2b4b48f0d151bdf6d1b5aaf5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3b96e32f17b142d2dddd2c1a9b22dbafe6ff99034467bef99ec24054ee16d1a8",
+      "proposedDraftSha256": "0a15786957eeba31f371ea9852969a81a479b049dc059acbc914ab877d0740c7",
+      "textHash": "abe2d27a",
+      "reconstructedSourceSha256": "a0fba13cf41227e41db5c342ef7531893d3fbb299d240d941bfe5589a06fe5d7",
+      "words": 148,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: Meir versus Elazar, attached surface, three defective documents, delivery witnesses, discarded-document challenge.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מדרבנן בעי",
+          "proposedNote": "The suggested rabbinic signing requirement is challenged, not the final result.",
+          "heSha256": "6be3aff0be303a561a0cc06bd1d7da3a9a69d6283560e019d3ed6918dcef40ca",
+          "enSha256": "f0ccb9f7e7fa66eef9fefb49649afc58434cddf4649f878827874331e8262704",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ואם ניסת הולד כשר",
+          "proposedNote": "This is the stated historical legal classification of offspring; it does not express the child’s worth.",
+          "heSha256": "c6b7213ae7f55c74b6ae7b16136a4c91125c2db054e2a5b2a8e86d528591eaff",
+          "enSha256": "e87ad0d5dcad730993be3e4c9e1d7db072b0703ca9ce993cc8b1d325f78c45bd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "19970dc58b40f5975b9530d0739c657eb8796da2f75bb1c6ed2349b59bc42e1f",
+      "proposedDraftSha256": "c3e198a6b1c3769a8da13b1eea82439f003277e4aea2ac49cbd80a70c3d504bb",
+      "textHash": "adb63847",
+      "reconstructedSourceSha256": "e3e7808b2c6a1ab646caa09ff0c013ac36485885bfb8c8e7e208837fa5ed4aa7",
+      "words": 271,
+      "rangeCount": 23,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: Elazar and Yehuda attributions, apparent source contradictions, adjacent/enclave distinctions, outbound inference.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "סמוכות ... ומובלעות",
+          "proposedNote": "The discussion distinguishes adjacent places from enclaves within the boundary; avoid collapsing them into one category.",
+          "heSha256": "17154a01fad184029f1cda805f246fe695c81faa3bbcb3b5927684f5d1ef0f21",
+          "enSha256": "df9e622c15df83c165c7d50bdde762f70660f02f66c7d9532da5c552af854679",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "הני לא צריך",
+          "before": "testify that the bill of divorce was written and signed for the woman’s sake",
+          "after": "make the prescribed declaration about witnessing its writing and signing",
+          "heSha256": "44989b43b54d422c041d4ae14053352e8ffd8c92bffd36d583681972695162cc",
+          "enSha256": "8d1023bcc482dfd23abafa8d0f5418603d35d8b5ec2788aa4226563b740459ca",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שלא תחלוק במדינת הים",
+          "proposedNote": "Rabbi Eliezer’s uniform rule does not require actual ignorance in each enclave.",
+          "heSha256": "c41eb20a0c8d831b49cfb8167bd675ada728d41fba2557a93f0b64f73c19c5d3",
+          "enSha256": "4a93ee492e0824ad8453ebb10d2ac6cada57d15ab53434621b5b67233b22646b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ea38d4409ae550a3e26136aae9e9f8d5a620263f38be8685ee93bba1e2210402",
+      "proposedDraftSha256": "6bb65c7fba641be47d7e040e48268b5b4028d95d9f56b9e3b115213a8533c961",
+      "textHash": "da8af9ec",
+      "reconstructedSourceSha256": "33c792313109925c03231ccd9735ef992a260f50c1193ec50cb7e08022905fd2",
+      "words": 293,
+      "rangeCount": 27,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: competing outbound structures, two versions of domestic inference, pilgrimage/courts, divided city, revised distinction, inability to declare.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "direction",
+          "heAnchor": "בגזירת מוליך אטו מביא",
+          "before": "one who delivers a bill of divorce to Eretz Yisrael due to the concern that it will be confused with the case of one who brings a bill of divorce from Eretz Yisrael",
+          "after": "one taking a get out of Eretz Yisrael as a safeguard against confusion with one bringing it in",
+          "heSha256": "bbd464310c22957b5d89c3c6869008430f54a0eb9cb3657d9898d6a74ebe2a0f",
+          "enSha256": "ec476e35997cef3cd91a3d236d2ddbb673b2bbb6af5e34e5399caf335cca5026",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "direction",
+          "heAnchor": "לא גזרינן מוליך אטו מביא",
+          "before": "although one who delivers a bill of divorce from overseas to Eretz Yisrael",
+          "after": "although one bringing a get into Eretz Yisrael from overseas",
+          "heSha256": "ec999858ddda786ebdc6d8e6c194103141a450ee3a3c916af3d3bd7a66333b39",
+          "enSha256": "12d6abea14c1c89e35e6eaae370aff34c24694caf2133786b4ac24dc132062d1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איכא בינייהו דאתיוה בי תרי",
+          "proposedNote": "This keeps the earlier theoretical distinction; the later generation exemption is discussed on 5a.",
+          "heSha256": "cdf70b997d09c75cf1f6df4f8ca72e191561cad58aae52bd4e95dda1bdbe75ef",
+          "enSha256": "bc5cb4d2f8b9145c947d514b873aa7897c9250786e0ecb46b2d93d8ac60e75b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "91ba77d350003f3e8210f951538b38bd4bbf6780d02d3fb8010e683871f9146c",
+      "proposedDraftSha256": "fb66739e8559f41105093d6fd8f60e35432e58e6afa752a0d0921d652384f79b",
+      "textHash": "5fa4d23c",
+      "reconstructedSourceSha256": "60b88c464388f34c3164df65246fbaf2e47d4bf893abe90188fe19328d4ed017",
+      "words": 347,
+      "rangeCount": 36,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: incapacity after delivery, learned-practice safeguard, woman agent, husband exception, two bearers, Tosefta and remarriage.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "חרש שוטה וקטן",
+          "proposedNote": "These are the passage’s historical legal capacity categories; disability is not a modern presumption of incompetence.",
+          "heSha256": "0c279134743d228e88f7cb22cc3ebc4da6c205701ec1529a77ec9276e8567b66",
+          "enSha256": "c47914790a172f6565560b087e5f852acd9db1208dc50f288e4591c3fe097550",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "ומה אילו יאמרו בפנינו גרשה",
+          "before": "they are deemed credible when they claim that the bill of divorce was written correctly",
+          "after": "the two bearers are not required to make the prescribed declaration",
+          "heSha256": "5f141df49ef4ab40715c0dbde915f30f79193694170cbab46bd35fb907482203",
+          "enSha256": "5d22489b0bf4019b3a0b202254590fee554b9d5b25ef1020f5a48c34049b85f8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כשניסת",
+          "proposedNote": "The exception described here assumes an existing later marriage and authenticated signatures.",
+          "heSha256": "37c2d63c9a4a43cc578287bfff1235deb6d5ffe68745f25ea579803bb90a2fcb",
+          "enSha256": "be15d25f0c68b1be6dc836913f8af7396260c794a049ef74ca3a7dea3949e2f6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7f12b3875bfb314f3caf2bcacb9ca1c9b18479b082b13a80e611f84ae8f97e25",
+      "proposedDraftSha256": "67f1095a76d424a13d3350633582450b5321019fd5e0c87697722f6d91bb5f5a",
+      "textHash": "22e22e10",
+      "reconstructedSourceSha256": "a0e28c49c74d3feaa7d89b6342e453cc665564125db449fb5a37bb29510bf602",
+      "words": 427,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: continued leniency, RYBL attribution, Rabbi Yohanan’s two-person ruling, tribunal composition, Meir/Rabbis baraita, observation of writing.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "משום כבודו דרבי שמעון",
+          "proposedNote": "The pinned wording gives respect as the reason for omission; the companion’s being unlearned is explanatory supplementation in the English witness.",
+          "heSha256": "52b69f8036495c3a47c44600134aebfc0714cdf0b285d630c47145e33746aa2f",
+          "enSha256": "373ba4d9d5ea8f81b2e2c83a62bae442ec1d9cc777c4d855809d39dd2bc69597",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "role",
+          "heAnchor": "בפני שלשה",
+          "before": "at least three witnesses",
+          "after": "three people before whom the agent makes the declaration",
+          "heSha256": "177feb34eced7cbebe1db8864a2ff17dce7eb70e5f2b5078de70ac93592c226c",
+          "enSha256": "85d254a0093b3304d697ecdbf7d5234db1bd4d5c618f83d4c87a830ea70308ba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "איתתא וסמכי עלה",
+          "proposedNote": "This is a historical disagreement about court composition and agency, not a universal statement about women’s ability or credibility.",
+          "heSha256": "1344ee75f313b05bc5008286f6f7c68a280f8ff1fa79f7599256fe6a627abda5",
+          "enSha256": "f83cc87723cd3c4cc6bf165d8763e04f23098a540c89374aa64665dac09f3386",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל המשנה ממטבע",
+          "proposedNote": "The severe lineage consequence is attributed to Rabbi Meir; the Rabbis expressly disagree above.",
+          "heSha256": "113584a6b3e44673b0122d1a1583b793987af4c31dfe78439a5f16a248ab035e",
+          "enSha256": "aec055213d288a92f87c89684255918a9ca574e5984bce9a2939cf8119a0cd80",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
