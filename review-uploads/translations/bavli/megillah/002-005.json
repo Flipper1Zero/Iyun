@@ -1,0 +1,468 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "2a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ea3c8e4d28bb5f62e8f2b7f0c09ade042793aeeedea4660bb6cbeefc0099c3a2",
+      "proposedDraftSha256": "8dca511700490c4951ea0a5eb96f1026f8b304940686e29ef0333c40e8cb6b9b",
+      "textHash": "696439e5",
+      "reconstructedSourceSha256": "fffdbe7a95444d0b9c49684c87989b1afe5edf031ebb8e7cb3b654584c0bee99",
+      "words": 480,
+      "rangeCount": 53,
+      "oldRangeCount": 53,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 aligned pairs: five reading dates, calendar examples, Great Assembly premise, plural and comparative derivations, two transmissions of Rabbi Yoḥanan and Rav Ashi’s unfinished contradiction.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "calendar-clarity",
+          "status": "draft-correction",
+          "heAnchor": "ומוקפות חומה למחר",
+          "before": "on the day after Purim",
+          "after": "on the following day",
+          "heSha256": "cdb6555f2beb3126d1e3dc90ac9b1e61a6764376e73a074ca6745db354d2fd6b",
+          "enSha256": "0ea3876c972fe8e52b5e04c4012e2766d65b213c90a6fac892d42b1ab7acb983",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "אלא בזמנה",
+          "before": "i.e., the fourteenth of Adar.",
+          "after": "that is, the fourteenth for unwalled towns and the fifteenth for qualifying walled cities.",
+          "heSha256": "3761edf7cea11f89b71834426bccf5514ab7591e1882bf747b5b708e8f3cf6a3",
+          "enSha256": "990f49f1d4cf555e1a45bb61a2424ab2d361bed8ae084c697fde9ca849723895",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "ישראל שרויין על אדמתן",
+          "before": "the Jewish people dwell securely in their own land",
+          "after": "Israel dwells on its land",
+          "heSha256": "be7ced652a9cc9628a92b740c698d22e4e1b5ea269c262b130c00da908d21d9d",
+          "enSha256": "2b6d653fad76f4a625f33b76914f3c46577672b6b8737831275c0e5e857a34dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "ישראל שרויין על אדמתן",
+          "before": "the Jewish people dwell securely in their own land",
+          "after": "Israel dwells on its land",
+          "heSha256": "3ef902b4805f601325a4361d09a86100a5973fa03c237c8615d0cb09f11f8659",
+          "enSha256": "ab76d0b3984ac52c9a597412b1daeb223d5b041632eac60cc7ca05b05de4c358",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "2b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5cae78f41e823adaa7b660731dbca9caf1feeb0e33c97c671d4d202b638c7323",
+      "proposedDraftSha256": "4b8c16fcf80196a349076ca62d2563a74364c153e1ae44f87247357afdb13940",
+      "textHash": "c2ed393f",
+      "reconstructedSourceSha256": "b39f7e73333d408c73f0a214a087ffa4386f47fef54785a30010d243368fa484",
+      "words": 537,
+      "rangeCount": 41,
+      "oldRangeCount": 42,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 aligned pairs: transmitted variants, Esther observance/reading, historical wall cutoff and Shushan exception, adjacent/visible localities and final-letter objections.",
+      "translationIssues": [
+        {
+          "index": 17,
+          "category": "date-precision",
+          "status": "draft-correction",
+          "heAnchor": "הואיל ונעשה בה נס",
+          "before": "the miracle occurred in it on the fifteenth of Adar",
+          "after": "the miracle took place there",
+          "heSha256": "bd18359b5b4c4fe1b554ccafcc7196231678c830eda4609eef21c04f4dc82023",
+          "enSha256": "8486c0245364c3fae7b38667b7d7ba19bb4161e4277a495a623215095acddaea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "כל הנראה עמו",
+          "proposedNote": "The wording is visibility together with the walled city; the detailed cases and relation to distance follow on 3b.",
+          "heSha256": "2f2a65032b7e4b079ba1a5aa4df9a6dc06936c6f41bcdb3e812c1bc622fbfbe3",
+          "enSha256": "f61676a66877b9ec3d04a087baa42150e661e59853f211289872da2803d4b9dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "biblical-context",
+          "status": "note-not-correction",
+          "heEvidence": "לבד מערי הפרזי",
+          "proposedNote": "Deuteronomy 3:5 refers to the fortified cities of the conquered territory in the Mosaic narrative. The link to Joshua’s era is the stated rabbinic analogy.",
+          "heSha256": "6b3bb26e000f7bbe6f9b920c3d6611b3001a5996c70fee0fdc04ed504ce4c8df",
+          "enSha256": "4ae4722c8be74b438eaed7887a1b11d1f317ed8b37e1bf0e2406eefdd50303f0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d9283b5f8729fa31c1972323830f74236d89bea6a3688e37b41d4d18cd44c86a",
+      "proposedDraftSha256": "6bbe5bce2026b2d19054811fd7cb13890d54166558a56c4e5c09f08673c05fb6",
+      "textHash": "22f0ae63",
+      "reconstructedSourceSha256": "9fe7ec144db5f179306ae90dbfe03a107b8a4a8ae001fb31a880e3764a8fb35b",
+      "words": 543,
+      "rangeCount": 43,
+      "oldRangeCount": 43,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 aligned pairs: final-letter restoration, Targum transmission, Nehemiah and Zechariah derivations, Daniel and mazal narrative, family proof and Temple/Torah precedence, Joshua rebuke.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "word-order",
+          "status": "draft-correction",
+          "heAnchor": "פתוחין באמצע תיבה",
+          "before": "are to used be",
+          "after": "are to be used",
+          "heSha256": "24c6f53a3b3fe9388d9991baa3037a57adc5453f6c743f99f8a408c5c6c83e2c",
+          "enSha256": "af15486b4ab3f3fb0344265d8fa97cbf9570abf03f8a67e08b1e5d3366271be3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "speaker-precision",
+          "status": "draft-correction",
+          "heAnchor": "אדנביאי אזדעזעה",
+          "before": "when he revealed the translation of the Prophets",
+          "after": "when Yonatan revealed the translation of the Prophets",
+          "heSha256": "492eec2cb28e3084d2c923943ed2b699a3495c5638f144b47bb34a9ae5b96c07",
+          "enSha256": "7eb01dd339ca98f94a542f8fe60f392d29ab30047633db3f5874227bd5d55163",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "interpretation-scope",
+          "status": "note-not-correction",
+          "heEvidence": "מזליה חזי",
+          "proposedNote": "Attribute this supernatural explanation and its suggested remedies to Ravina and the Gemara rather than presenting them as independently established protective or medical advice.",
+          "heSha256": "5bf8ebb3e606d44b6d44ea42a21a9493230709c9fccd5a118e4d6b2fa1cb2548",
+          "enSha256": "c2debfc7bc8748ab0921dd8a6ead137eb04d69daa51f9897bf69abb0f30a2730",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "citation-context",
+          "status": "note-not-correction",
+          "heEvidence": "וילן יהושע בלילה ההוא בתוך העמק",
+          "proposedNote": "The Talmud combines language from Joshua 8:9 and 8:13; preserve the textual conflation and the wordplay, not a single-verse literal quotation.",
+          "heSha256": "17f9b933471d725e18953b92ac2e5009d9d268d2b61f5a433f129f785c5a1c57",
+          "enSha256": "f68cf2407af56c1cbf7082df265b5b8045c98139bdf33c98d0072182d2dec129",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "81e95216c8afe856fe43cd881faa0db15193b447c98bfb14f2bcc593a335fc2a",
+      "proposedDraftSha256": "3ebd82ef0d9af8d7e24a79c293a80d0a2fccfce0480c87329f45d085cbfdd9d8",
+      "textHash": "9c28e6a7",
+      "reconstructedSourceSha256": "d887277dc858866fa46ae1ee4e6696d67eec3549032ec4319287e303b2b818bd",
+      "words": 366,
+      "rangeCount": 31,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 aligned pairs: communal versus individual learning, dignity versus study, priority of burial, adjoining/visible places, settlement-first wall exclusion, quorum interpretation of ruin.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "בראשי חדשים בחנוכה ובפורים",
+          "before": "which are not mandated by Torah law",
+          "after": "on which these mourning restrictions are less strict",
+          "heSha256": "a51c694ebd031bbf91a02c5c40235069a20623a284a325ac93037395cb03b894",
+          "enSha256": "2da31e46c4a4ec61ffca157c43014eb42bd6c56ef4ed3b1a688ba92308ec165b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "עשרה בטלנין",
+          "before": "individuals who do not work and are available to attend to communal needs",
+          "after": "ten regular attendees available for communal worship",
+          "heSha256": "3ee49ac04585915f361e26b35c42f45ec2cd4be50024674f87319f3d9e51accd",
+          "enSha256": "2308188b96598113f3d1d861a760f06a83e505eca5a2c7abc62bac1005190f2c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "גדול כבוד הבריות שדוחה את לא תעשה שבתורה",
+          "proposedNote": "The cited maxim establishes precedence here for the unattended burial; the limits of its application to prohibitions are not adjudicated in this passage.",
+          "heSha256": "fa7c945e2f7efff64683c1e6c96cceca65f8073ea9cfd3dbe033794d8c6e35d5",
+          "enSha256": "010be0f389e6d9ec49dd28a1b7979651d4575bf3abdc7ee7c53abc4caa74b682",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "30018a0625a5063a531c92444da5fad800f684920729d2758a1fadd35d483bfc",
+      "proposedDraftSha256": "270e457c785d35b411dd2fbe059cd1353307ff59d0d274ca6e7c9d78ccf1fc0f",
+      "textHash": "45dd2281",
+      "reconstructedSourceSha256": "d96f67fc4bfaa795ce4596a92ad408bc2c5225708aa394ea76d3026aaba6ec67",
+      "words": 251,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs: historical rebuilding and verse support, women’s obligation, Shabbat topical study vs reading, double reading, village rationale and correction on next side.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "interpretation-scope",
+          "status": "draft-correction",
+          "heAnchor": "שאף הן היו באותו הנס",
+          "before": "significant partners in that miracle",
+          "after": "included in that miracle",
+          "heSha256": "098afa7f297d4e83cacb4762ec60a5f0aac418f611828eab4f1e2dcf4771560a",
+          "enSha256": "99174a3c34ee1afd70ec7cda51aa6804f8c91e7276dce7588547a462bc031985",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "historical-attribution",
+          "status": "note-not-correction",
+          "heEvidence": "חרוב בימי פילגש בגבעה",
+          "proposedNote": "Attribute the reconstruction of the cities’ destruction and rebuilding to Rabbi Elazar; the war details in the explanation are contextual interpretation.",
+          "heSha256": "cc5f500f97d9bb1ce378c8118037a50b51badfa53917ad24c9a69daf4a472965",
+          "enSha256": "71d4d4cf9258da1becd1a65ca3d56b1db21c7271d1e5ecde1e1e0d37e32c02b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "כדי שיספקו מים ומזון",
+          "proposedNote": "This initial rationale is corrected at 4b: the ordinance benefits the villagers because they already supply the cities.",
+          "heSha256": "f83ee9511fca960bfea4af8dad089f6ad3c4bc9d9065c7fe2d14b35c4bbb40f1",
+          "enSha256": "c74323cad5e25db4e2cb17a395eae5716614755ef276146e16b6928b1ebc2e27",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5b694b97eceff492bbe4a73d419fb6a30ce04e9e4549b2bafe8bde7bd1fe87f0",
+      "proposedDraftSha256": "466dd1480475aedeab6d54a2be97bbcf0c773a18a1adee2acfffa195529aad90",
+      "textHash": "43c5567a",
+      "reconstructedSourceSha256": "011daf285ad88fe0347621ea71aa0c1921d1f35550297bf37fd5a47a290eb516",
+      "words": 557,
+      "rangeCount": 40,
+      "oldRangeCount": 40,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs: correction of village rationale, weekday ordering, two distinct Friday baraitot, Rabbi’s Friday/Shabbat distinction, Rav Huna correction, Rabba’s carrying concern and Rav Yosef’s gifts rationale.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "calendar-direction",
+          "status": "draft-correction",
+          "heAnchor": "לא ידחו עיירות ממקומן",
+          "before": "should not be deferred from their usual date",
+          "after": "should not be shifted earlier from their usual date",
+          "heSha256": "e9fa19e2a8a58bd20680d3593016ef5832451a55d4a2945bfcf399622bbe6e05",
+          "enSha256": "6d5063bbee1c15376139c7e77c6a5c6711eddb7f5da6883bb8945912660e5547",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "calendar-direction",
+          "status": "draft-correction",
+          "heAnchor": "אין עיירות נדחין ממקומן",
+          "before": "the readings in the large towns are not deferred from their usual date and they read on the fourteenth",
+          "after": "the large towns read on their ordinary date, the fourteenth",
+          "heSha256": "5170cd25e51f31294c075005b2b10d450a56e1217d097e3b54f6d6a887061198",
+          "enSha256": "3fe3ab2a6e0614befc68df0d178c69025029bfda6a055303b9132aab367417b0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "כל הנדחה ידחה ליום הכניסה",
+          "proposedNote": "The corrected quotation concerns readings displaced from the proper date, not the walled cities reading on their usual Sunday date.",
+          "heSha256": "fad3365ceb17498423e235db2a4d14ec833f231dec729d44244d8f604b1da162",
+          "enSha256": "7e310b388e6f0c112c057ec360895fcae87f8b93b20df6a88c949e94def9962b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "da40a1954bc89a42816521e3771a82e693dac20c63a6de7627a459f28185aee5",
+      "proposedDraftSha256": "dccb154d042faf32face4201042a3234dab6b2b72f9bc42c271f23d9c23e176d",
+      "textHash": "288eb32f",
+      "reconstructedSourceSha256": "39928ecda70a560a1de5ade3b5d0db2d3ba14a84f5585f93b342a4caa22c782a",
+      "words": 387,
+      "rangeCount": 40,
+      "oldRangeCount": 40,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs: Purim rejoicing and quorum, Rav’s Friday ruling, synagogue quorum and village definition, no delay of Megillah, calendrical units, postponed fast and offerings, Rabbi’s planting report.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "אלא בזמנה",
+          "before": "the fourteenth of Adar.",
+          "after": "the relevant community’s ordinary Purim date.",
+          "heSha256": "e88336967b45bcf427a8b81719c34d6e3e70b882783162f778b0d7ac4522eb34",
+          "enSha256": "5aebd8f7d7227d0c6f462eb346d47643dd718804e82c4220ab594b0f29a44c1e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "cross-reference",
+          "status": "draft-correction",
+          "heAnchor": "דערב שבת זמנם הוא",
+          "before": "as stated in the mishna.",
+          "after": "as distinguished from Rabbi’s position in the baraita on 4b.",
+          "heSha256": "6961f760ef25396f693aeee5fd946732ef4054e86a16b54618999b8fc103250d",
+          "enSha256": "64209ab73a7203fc0bb11e318c0a033e8259e6afbe4d9a3e234dc0aab02c9729",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "עשרה בטלנין שבבית הכנסת",
+          "before": "men who do not have professional responsibilities other than to sit in the synagogue and attend to communal religious needs",
+          "after": "ten people regularly available for communal synagogue worship",
+          "heSha256": "6c8a7c174cd2a6b85db34990c9d3929a6d9dd19163b37aab14ae8ad90dcb18dc",
+          "enSha256": "5ca574223aaf5826ebe6087968e2a1ca6e63eab1d3a6dd297028547fa9265852",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2e10cf2b0a09e2c0fbf3afb2b912b4d63a3cd26de4a7576d5eaaa8e8943ba9fe",
+      "proposedDraftSha256": "6ccf4972c47adcef72cd8496e6a65853ec3dd280cd5e8fccefaf2da86654e267",
+      "textHash": "a18593bb",
+      "reconstructedSourceSha256": "02e43bb8ee9c2d29dd8d64367b2a9ab92dd5c0107e700d0df4f414a81dce73eb",
+      "words": 474,
+      "rangeCount": 39,
+      "oldRangeCount": 40,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: corrected Tisha B’Av report, proposed contrasting Purim dates, rejected general work prohibition and local custom, festive planting, Tiberias lake status differentiated between house sales and Megillah, Huzal versions.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "interpretation-scope",
+          "status": "note-not-correction",
+          "heEvidence": "בקרונה של צפורי",
+          "proposedNote": "The public-market interpretation of kerona is contextual; preserve the original term if exact physical location is uncertain.",
+          "heSha256": "a2ef0d90995142636fd34b7795692988eb2e34cf3c8fb7ee4d58589986a76f4b",
+          "enSha256": "66f96c1ee2d6fe54823b44bd0def392d03529fdb3f9d7395962efe2df4e70470",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "narrative-attribution",
+          "status": "draft-correction",
+          "heAnchor": "ולא צמח כיתניה",
+          "before": "and the man’s flax never grew.",
+          "after": "and, the account says, his flax did not sprout.",
+          "heSha256": "89c0cee760bc1c22d6d960fb7076cd7f7135ed7a8eb00755dd080fcf1a378ad0",
+          "enSha256": "6e871bee58a11fb3e5507d2035c559a46ef01d38b4deadfb3ec51f5bc6f61af9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "internal-precision",
+          "status": "draft-correction",
+          "heAnchor": "דחד גיסא שורא דימא הות",
+          "before": "Although Tiberias was surrounded by a wall in the time of Joshua",
+          "after": "Although Tiberias was listed among fortified cities",
+          "heSha256": "ae9018908c627c111f70c764bba0c6bc4b72238e9e1b375bf266a56ff9c4cd20",
+          "enSha256": "c4f5723fdf37d5f32a43d8cde7fd15640ea91ba9318ee6d28ec61523044becdd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "פרט לטבריא שימה חומתה",
+          "before": "Consequently, Tiberias is not considered a walled city.",
+          "after": "For the law of selling houses in walled cities, this excludes Tiberias.",
+          "heSha256": "cb5b94f610f5897c3a1b6c599a0912a2cfdfe97d09dec5a2e9327f59f325d906",
+          "enSha256": "4e180ec02f86cbd855ff0482b171307645ed026e97c04e6835bc67d595e48ba4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "geographical-uncertainty",
+          "status": "note-not-correction",
+          "heEvidence": "הוצל דבית בנימין",
+          "proposedNote": "The second version explicitly names Huzal of Benjamin. Do not automatically identify both versions with the same site without further evidence.",
+          "heSha256": "b10b54063e1e8130b63fa0d652f0849a3113f889a378d1eb978c606a6c312326",
+          "enSha256": "b27f96c84f4f1646061ba9b6ffd62f7e9393f287fe5907d5affa19afd51e8d12",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
