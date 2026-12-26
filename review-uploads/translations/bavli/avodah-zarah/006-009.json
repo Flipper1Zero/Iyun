@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "6a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e404c82a84093403591ba035cdd0b034d207903f990cd85adb1b27fd60671e4d",
+      "proposedDraftSha256": "52aed01069c38dfcdacb0d1653f396f925972f7926cf55589263e3cb02deb812",
+      "textHash": "03c86fef",
+      "reconstructedSourceSha256": "b6c0c5bc457f699207f402bbd475193cc3df7267ae2be4c5aadb7b95010a3004",
+      "words": 301,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: ark exclusions, alternative interpretation, three-day count, multiple proofs, profit versus facilitation.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נח גופיה טריפה",
+          "proposedNote": "This is ancient exegesis about the eligibility of animals for the ark, not a medical conclusion about Noah or about reproductive capability.",
+          "heSha256": "baa93b6b3c7e3f8c8ed08222765159570b7e0ceb1df24dfdfc96061a2e75a6f7",
+          "enSha256": "d873cc5f863665b919e976ba6604b433509e4912a38f564edddb623ee3303103",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "יום א",
+          "proposedNote": "The pinned version says the first day of the week, while the merged witness explicitly names Christians. Preserve the variant and the attribution to Rabbi Yishmael’s specific position.",
+          "heSha256": "3072aa1eed137d437f2543e53b469bceb4a20bc55c5aa35b332f24b711de6ca4",
+          "enSha256": "9b08678e7f1ea252da9a44d977b0cfa21de3b5db1da4a8bbed9e40b4dc5570bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דאית ליה בהמה לדידיה",
+          "proposedNote": "The practical distinction is additional gain versus independent access, and the next passage tests the latter.",
+          "heSha256": "ef877b1a183106aa4c261a2005927fbdf0e19c106b2ec16c2d436067621fdb31",
+          "enSha256": "8aea4e51c845bc12cdfb84db8bd6a877877c72ed00e0947c7965c7be90dee1be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "6b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1ea0449e34109635eb1a7102cfbeb550b03853410ce269dce763dd9a662d91dd",
+      "proposedDraftSha256": "8da85e35aea771b1d28e2d106c51549c7fd01d267d0d86187cf17c2af4385e68",
+      "textHash": "cd1ed104",
+      "reconstructedSourceSha256": "9c31985fb20e189351b2047f1811f185cf33da17ec8219b72d868ba2ffba1e45",
+      "words": 485,
+      "rangeCount": 40,
+      "oldRangeCount": 39,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: facilitator access, profits after prohibited transactions, variant objections, perishable goods, gift anecdote, borrowing and repayment, two final rulings.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בתרי עברי נהרא",
+          "proposedNote": "The river image illustrates lack of independent access in this derivation, not a general resolution of all forms of assistance.",
+          "heSha256": "bb8a955d1a8f01912ba00471167d691dc851d12a063a95bd9aa01648199d5a4d",
+          "enSha256": "4fb2c8a251fb3d67d84091b3ea96df25354babfbf6b6ec4bcdb8306b80bdf420",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "אטו לפורען",
+          "before": "repay their debts",
+          "after": "repay debts owed to them.",
+          "heSha256": "559c31d8eecee0a56dff2bc16ab5d1e74363e8500de1bfd7da78b2071720f237",
+          "enSha256": "c9709d8ccae598f73870a413d343ef3bb0919229b1bee23a8792255fdbcc138a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אשה לא תסוד במועד",
+          "proposedNote": "The ancient cosmetic example illustrates temporary discomfort versus later holiday enjoyment, not a recommendation for applying a chemical to skin.",
+          "heSha256": "362557cf8f8a80379151545b88324bc0cb9e650d4cb0a14000120d811503bb8d",
+          "enSha256": "6d2496e888cd0f4326d397f1ebed6cbcadbe82ac7462b63c53f837288e4b54e2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2b8f17bebcc859b61489e6faf8e180536c77060d98b63a73cba980a41a495b82",
+      "proposedDraftSha256": "0c329571ea3cced718eddf7961fd78e4b663ec239bc592e2c2a771f1413b55ff",
+      "textHash": "97359968",
+      "reconstructedSourceSha256": "cd783809a9e67b8939af9d8cbc47a1aa943b03c195690324d9b5c14d299578cd",
+      "words": 265,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: dyeing dispute, mishna order, two reasons for Rav Yosef, Shabbat speech, conflicting authorities, repentance variants.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "אם השבח יתר על היציאה",
+          "proposedNote": "Rabbi Meir’s payment runs from dyer to owner; Rabbi Yehuda’s reimbursement runs from owner to dyer and is capped at the lesser value.",
+          "heSha256": "0f3fb336328264f3692d2ae312109f945d7fd8364238d9edc51d87f010e81767",
+          "enSha256": "75537433c67e34274d88cf62262bb4e34473a0d9eff01194507adcb261eb544e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כולה נזיקין חדא מסכתא",
+          "proposedNote": "Here Nezikin denotes the three Bavas treated as a single textual unit for this sequencing argument.",
+          "heSha256": "1abcaf96d463212ab7351a94faead51ec3d6a32ed2e9485ae50ecc29428e41d7",
+          "enSha256": "354c2a6b299167a79e57f32a159c5a7f9889f378b73b15fbf77ac57fff5fec47",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איכא דאמרי עשו דבריהם",
+          "proposedNote": "In the alternate transmission, public versus private describes the original wrongdoing, not the later repentance.",
+          "heSha256": "c9ba0e402596115d6dbb138395ca02d0f1c77827ce886b91b0f607a8307b31ef",
+          "enSha256": "f8369a60105fda7393646e8cdf21adf25ba56216ba4c740c0d573b8e7b8d146f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c6b7b03beb8fe38b7b94e34a55fd0add6d52e57faa3d1e722c8ab1dea9cc9062",
+      "proposedDraftSha256": "ce827716450ce64131bf95cadd4c819a9d15ae6f05467677165386af73783ba3",
+      "textHash": "9423b6db",
+      "reconstructedSourceSha256": "f837ecd6601cf187d95865f05ed9304df5dbbb52e71c0b80337afac0ec12fbc4",
+      "words": 437,
+      "rangeCount": 39,
+      "oldRangeCount": 39,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: accepted penitents, three-day disputes, four alternatives, Nahum’s three rejected proposals, accepted prayer teaching and competing verse readings.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "שובו בנים שובבים",
+          "proposedNote": "The pinned edition cites Jeremiah 3:14; the contextual witness expands the parallel wording of Jeremiah 3:22. Retain the pinned biblical reference.",
+          "heSha256": "611c136ca8d5df54ccd2f2f3f64992bd6f3d92d7e2c0c867eeb4de8a9dc23725",
+          "enSha256": "211ef28b612e01fd2aea5cfa548194ceaa4b23e7809daacc2c8389ef60166d12",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "יום א",
+          "proposedNote": "The pinned source refers to the weekly day, whereas the merged witness names Christians. This is attributed specifically to Rabbi Yishmael’s historical position.",
+          "heSha256": "9145f21ff24ea0adb40ece4f2aaf2671a6b5941019c323f6104b6b6eac128220",
+          "enSha256": "54611c0b639b08002eaad610e4dfe3dca8e6589093de6a8b085e1ad5ad103f39",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואיבעית אימא דשמואל",
+          "proposedNote": "Shmuel’s Diaspora limitation is only one of four alternative distinctions offered for the apparent redundancy.",
+          "heSha256": "3bb1294a51f711cad86e3042ddef104eb09c9e75116ba6a33ca6138461b8fe35",
+          "enSha256": "e902a002015a3cc0fea60375c39c087fa751bd0b49c46aedc5571ea67b4e8b98",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e7b8e71aa5bbd1eea93d7e63e59602ca035d2e268a3dbdde6806707e4a8d2e95",
+      "proposedDraftSha256": "ecc22b936829caebaf9ecaa414c77ccf718dc2f081ad3ce7f8783723d0707f8d",
+      "textHash": "66ba3128",
+      "reconstructedSourceSha256": "88f1042b74fdf7d4b6fc6d8d97c825b570be187374be3d4fd0c476d9734d483e",
+      "words": 589,
+      "rangeCount": 42,
+      "oldRangeCount": 42,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: prayer ruling and three qualifications, named and personal festivals, Adam solstice and sunset stories, actual worshippers, invitation discussion.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "משמיה דרב",
+          "proposedNote": "The qualification concerning requests suited to each blessing is reported in Rav’s name, distinct from Shmuel’s preceding ruling.",
+          "heSha256": "f3b30f83eceb4a0dd606f76efe463a9a123c590ec8d0d79e45721f18644e8609",
+          "enSha256": "7326c3c210a368173fbd74a2172ac46a5945c102c14375c64a7e32ee7f37819a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "הוא קבעם לשם שמים",
+          "proposedNote": "The Adam account is an aggadic explanation of the festival association, not an independently established historical origin of Roman holidays.",
+          "heSha256": "2637351480a0277f38f66636c83f351752f00ea3b4171fe72afce005ea2d4717",
+          "enSha256": "76e17db8340e4776a190f2a703178ffee3eaef04c666a97e383571656c3c7f1a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אותן עיירות אסורות או מותרות",
+          "proposedNote": "The dispute addresses subordinate towns in particular, not every person everywhere.",
+          "heSha256": "6b048005c34ee84e7e64bd1000390964c1a76363c3174665ed4dbec69dbffa3f",
+          "enSha256": "16b8113cb0d4b628465ae51234548f70788bcc106a968afd8c89293564d9eed9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e385774479ece57cc6e630d8e00912068337bb8914b0fa7594bb0707d7bbac6b",
+      "proposedDraftSha256": "d4a06aa1b09e7768438c0caf2384945b4cbd687f81db77193b1792a5462f426c",
+      "textHash": "34acd7de",
+      "reconstructedSourceSha256": "00c813a1e2fd26083031772d95586b7de4442129590575af2a676392801040f5",
+      "words": 515,
+      "rangeCount": 46,
+      "oldRangeCount": 45,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: wedding timing and exceptional guest, Kratesis traditions, Roman alliance narrative, chronology, ordination and jurisdiction correction.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שתי תפיסות תפסה רומי",
+          "proposedNote": "The festival identifications and Roman chronology are rabbinic historical traditions; do not present them as independently verified modern history.",
+          "heSha256": "a07895fcc81a0ab63ec8614e4f1ffbd64dc2538d76011f8dff040a14a3e12a76",
+          "enSha256": "4240f3189acc0c7e3ce239eee2de04c24f997f395a49b356a277945dc67ee660",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "typo",
+          "heAnchor": "איזו מהן יעשה בסיס",
+          "before": "should be serve",
+          "after": "should serve",
+          "heSha256": "514e3e7ed77d24b9c9c87fa4d0790dcd7f208f1b4c24b3544a1db2d87aa31570",
+          "enSha256": "65a728456a76d447501465bdb0fe036a0a516f72b2fc56b9b40a0c40c99bbee0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא תימא דיני קנסות אלא",
+          "proposedNote": "The ordination episode is used to reject the initial reading about fines; Rav Nahman bar Yitzhak substitutes capital jurisdiction.",
+          "heSha256": "ed89bf1d1eca823254c3c91479936280b449e962f1d866dee92b3bc10bf277b6",
+          "enSha256": "90f27145f208433e3b8b5c7f51a6319d7bd12b2e8c6285d0f197e37fe5a7fd5e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "edbdac270bd61d95cb365388a81e0796733944d43c3fa6b6b0705ac1f0fc47ab",
+      "proposedDraftSha256": "db6b6245794e9f50cc523a14d7ad4bd2464b0a0e4bb0c8e634910bae275089cc",
+      "textHash": "ace0151d",
+      "reconstructedSourceSha256": "0234e3ba6b205e24802467ea4c48f634553530c0c46a40ab18aa6e2cde7e4361",
+      "words": 231,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: four reigns and 206 versus 180, tanna/scribe dating, six millennia, Torah-period start, 448-year difference and mnemonic adjustment.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מלכות פרס בפני הבית",
+          "proposedNote": "The numbers belong to this rabbinic chronological scheme; they should not be equated without qualification with modern historical datings.",
+          "heSha256": "2624b6ce9b2d52d94afe01ff7ad085fce30ba489dbae9d080ecddd8a7bc27895",
+          "enSha256": "bfcc1f60b3f3a909e2c8815a5a22792ad459db747dcd2022d284f45d66093337",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "chronology",
+          "heAnchor": "פרטי כמה הוה",
+          "before": "beginning of the Greek rule, 380 years",
+          "after": "the scribal era used for dating documents, counted here as beginning 380 years before the destruction. This differs from the full Greek reign in the preceding tradition.",
+          "heSha256": "a2277b4a44cd03489901867fd64105b54d5e8d925ef5a7bfb7e0d231478e4913",
+          "enSha256": "390aa80f51ab7fcbb979f5e118aa158f2238104ef6efaef51f3f50015e5d1a5d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ארבעין ותמני",
+          "proposedNote": "The adjustment concerns missing date digits with the century taken into account, not a claim that the complete chronological systems differ by only forty-eight years.",
+          "heSha256": "c60f63445f940c920047cffad1592d2254726a794e3e7834257fdc81ad766940",
+          "enSha256": "e59360657248ff435788676f12814a223fecaece8ab03744be51966dfee616f0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9299876ff09a7fedc62fe5d1fe79d30f910d0e8d2b08bc9ee07239e23d3ec559",
+      "proposedDraftSha256": "2d215f3b770aeba02cc6c21165c3a48cb0f78a3f492ed32803b19e9dc2ddafd9",
+      "textHash": "1250667e",
+      "reconstructedSourceSha256": "91e832eb1a62b9072e0ca4ff4b890b77b6c05b5adc456441ba0d5a451329dd83",
+      "words": 131,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: reciprocal forty-eight adjustment, Sabbatical century arithmetic, competing field-purchase chronology and document continuation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ניטפי חד שתא",
+          "proposedNote": "The arithmetic begins from the count since the destruction and assumes the chronological convention discussed here.",
+          "heSha256": "8362ee3414a71469d9df64afde0637693c23627efd73d7d2ef4ebe15d161b5d5",
+          "enSha256": "fe43ee638ffdba2a78efa559b3e826587f2c82f91760c2ff504a839b4a84936f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "arithmetic",
+          "heEvidence": "ונשקול ממאה תרי",
+          "proposedNote": "Each century contributes two residual years after ninety-eight years are counted as two 49-year cycles.",
+          "heSha256": "d96cae4995d9a0bd5933640de3ef2ed7ff5dfa44068435bfa5eaa7f67a3dd9c7",
+          "enSha256": "490a08068ba4ee0d54119779ed114f8654d2bc3ce34f86762517473f7765e100",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אחר ארבע מאות לחורבן",
+          "proposedNote": "These are ancient messianic chronological expectations and associated illustrative property advice, not present-day investment guidance or a current prediction.",
+          "heSha256": "e6ed5389d6ff3c0699941c13eb392fbf03b4694c77aead465a292fc3c6bfac43",
+          "enSha256": "fd5fc58c190148848953633559830f38b0b6c701e20e74376e8dee1ed9c3c6bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
