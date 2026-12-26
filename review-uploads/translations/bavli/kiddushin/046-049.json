@@ -1,0 +1,415 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "46a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "85d3f40dacf7f053efc87a47453e1f69f0373c1f726ecfbe8eb399010be45a2b",
+      "proposedDraftSha256": "40382ad6a608a63b118b91306ca9081b2344f403c80985a265d8aa7109c5b03e",
+      "textHash": "b87a7776",
+      "reconstructedSourceSha256": "111d047d40e0fd97afe04b2f3e7c746963ce9a056e2e50554e0aa9d2dc70c127",
+      "words": 295,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: student and teacher positions, consent and refusal, fine, date formulations and loan deductions.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "נראין דברי תלמיד אמר רבא",
+          "proposedNote": "The previous side introduces Ulla’s objection; the favorable statement precedes Rava’s question rather than being attributed to Rava.",
+          "heSha256": "46212eb76aeca837f22654211f2265b911b3d4c621801451b7378fb4f24105a1",
+          "enSha256": "1327517819a27754b3054c5f34d968e915e683f4068b7199ab35ff1e734bea61",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שלא לשום אישות",
+          "proposedNote": "The ancient legal discussion of seduction, refusal and monetary liability is not permission for coercion or sexual activity with a minor.",
+          "heSha256": "c844783efbe89ef7261dd29529ec313d1badfd9aaa8f9d763ea494dbfa14647a",
+          "enSha256": "295250a8f8c33ce630562f67f137f729dcde174410e136ec00da31d150103c7c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "idiom",
+          "heAnchor": "ואין לנו לאכול",
+          "before": "we have nothing to eat",
+          "after": "The table, meat and knife are present, but we cannot eat: the pieces of the teaching are available yet its interpretation eludes us.",
+          "heSha256": "c8a3b26912a9c0f49bf34f30985d9c6ae1db55850ac3193cfcd359afd91a79ff",
+          "enSha256": "4c654a06e81ba94603e0ef4306c63e612e8c4d7a3fa48c0448d007c49b466249",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "46b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "60c811c17354003a1411721e6c2303829644e8d65023e3c6706131c947c4de87",
+      "proposedDraftSha256": "337581aa335a10e89885d03047b01864b87499dddc4b4e7d65893b310cbf99b2",
+      "textHash": "597183e7",
+      "reconstructedSourceSha256": "fb09b954607982515694b4f4d722a63e081caa179a62fad3fbc54f170b884ff2",
+      "words": 290,
+      "rangeCount": 22,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: invalid betrothal funds, deposit/gift, mistaken challah, two pot comparisons, quality of teruma and Rabbi Ilai.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דנפיק חורבה",
+          "proposedNote": "The concern is invalid ritual separation, not food spoilage or modern food-safety guidance.",
+          "heSha256": "6ef66746e0980341555b756e6f8ddac8350aff7eb3184dd5b221768a8138bfa2",
+          "enSha256": "89e3b1bc389bb1e28fc8c42d35b1fb9bfd2a916e0ec1a28d152c16e459abe21e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בתרי מני צאית",
+          "proposedNote": "The distinction concerns likely compliance with a corrective action, not the physical containers themselves as a universal legal determinant.",
+          "heSha256": "f95a443a5961395f5c9204d02c6d0c1efb215ddb96031e1ae17d93f7fa194c40",
+          "enSha256": "44930b31f0e9e1d20a4d89d391af9a6de0dcf2fa0b31d9fd2c882771aa363d83",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אם אינו קדוש נשיאות חטא למה",
+          "proposedNote": "The reasoning concerns this particular scriptural transgression; it is not a general rule that unsuccessful prohibited actions are permissible.",
+          "heSha256": "0735dd11408fc737da2881001de22c1e3d05fc0ba5b46e402d03426f160667e7",
+          "enSha256": "eae6b06a47b5a3e6c74a96e92ba807222d2dfda3033d277d5fc23de1675b50bb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "47a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5ba4088c36222e593f1ff1f6eea38927567e6bf2e51126b1743bb219c1da0d00",
+      "proposedDraftSha256": "e9f995805cabf23920005a31c063ddb1ecf38d57c96ae9fa36230948eaf8fdf0",
+      "textHash": "eeffc0ee",
+      "reconstructedSourceSha256": "22fceda120eb7638049a9571ae253cdd8f15758edbb2789edf11e4d4c7be132f",
+      "words": 398,
+      "rangeCount": 25,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: collective formula, alternatives, consumption, Rabbi Ami vs Rav/Shmuel, Rav’s loan rule, incomplete promised sum, deposit baraita.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "באלו",
+          "proposedNote": "Combined value of at least a peruta is still required; ownership on receipt is what distinguishes this wording.",
+          "heSha256": "d3a4940af147f6f0f990cec8705ac577d112018010b2b82e0f2bdc5a279e7ee3",
+          "enSha256": "56e644aa9ea3349e101b16a4c0b4a27d052ecea3d6c1b4c0e395e6c0456bd792",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "פרטא הוי",
+          "proposedNote": "Rabbi’s separate treatment of the phrases explains this baraita for Rav and Shmuel; the comparison does not decide every separate piggul question.",
+          "heSha256": "75a69f874f0d8f7f1a0d068c8c1b5afc8901babebc2e51401e408fe260d8b361",
+          "enSha256": "6eae98cb5bb697706b7b3bf5de9453e2da97f3c2db0b1459e3e53036220bf23f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מנה חסר תשעים ותשע",
+          "proposedNote": "The distinction is the parties’ presumed understanding of a large outstanding balance versus an almost-complete payment.",
+          "heSha256": "17b308a58c49199745d39a6bc67098a146884e0c21b1289122dcaba61d8396a0",
+          "enSha256": "9d4e08c5419b7a83954025e35ab039367c84f782845c6cd2b1f6531094cf3a86",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "47b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7678c250095c75139ff0c4fb17fbf670615f05a8254c635dac695feda7e32ea5",
+      "proposedDraftSha256": "facb35ac6d92e0711949302f60dca7d0948c92b7c38eac67e1c94639aec5136d",
+      "textHash": "8a2a5c7a",
+      "reconstructedSourceSha256": "8667593542991592bf0216694536f910be3d196c638f0e26899999ae936c2da4",
+      "words": 367,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: baraita correction, retraction vs loss, borrowing use, third-party debt, note transfer and alternate explanations.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ניפלוג וניתני בדידה",
+          "proposedNote": "Rava is arguing against the reading of the baraita, not adopting its proposed distinction as a final conclusion.",
+          "heSha256": "66b33912029ee75ce15586d427aeb3a9cab44a854418d3bd681f9b04eec989a2",
+          "enSha256": "e7e9bffcb1b07b3ae05d8182f8a6b86060cbdf9321e7ee07aba565527f5abce6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "ביקע בו קנאו",
+          "before": "acquired it and is responsible for it",
+          "after": "The relevant acquisition here is the borrowing right against retraction once the object has been used; the passage does not decide the full timing of accidental-loss liability here.",
+          "heSha256": "f56b50b1265d158b96943486cc4d904d22e2ced3a93a120eb10b4c0aaf7cc1b7",
+          "enSha256": "32b4030e3a157105fd22fe088a6a1e8b0c74b2d8fb355641ed78339e4a52927a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מר אית ליה דרב פפא",
+          "proposedNote": "This is one of several proposed explanations of the earlier tannaitic dispute, not a definitive attribution.",
+          "heSha256": "30c2d1e782b3985873b8470e0cf3118d29f4b6d0ba743fe322322ac387ed2c6b",
+          "enSha256": "e80fab1bf024ffba4b83e102eea66f3f416cb273cb9390e0ffdb0e0a6bffcc89",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ae9cfb749367def88b0f119ea54cfab4d389462921cef08559d316063497915e",
+      "proposedDraftSha256": "7e4813e30bb2382117ba24d18bf86bebbdac7258ec92483806258a73e06e65bf",
+      "textHash": "02d54f58",
+      "reconstructedSourceSha256": "8bbd11b2d98cc830170df253e498a23e84c729e34cd32cc8efe4952dac0a65f4",
+      "words": 374,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: debt forgiveness, three-party transfer, unsigned document, purpose and knowledge, wage debt in craftwork.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "שטר שאין עליו עדים",
+          "before": "had no witnesses to it",
+          "after": "The document bears no witnesses’ signatures. Rabbi Elazar’s position allows witnesses to the delivery itself.",
+          "heSha256": "89e14640e43df1af46d15caab8f0918b1d6883bf7c16efd9448aebd2dcd69687",
+          "enSha256": "184f2357bac8cbe899c12bd095136a91a7e93cc995551aa179b71275c5ec3583",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מספקא להו",
+          "proposedNote": "The stated uncertainty should be preserved, rather than presenting definitive invalidity of the document independent of its paper value.",
+          "heSha256": "e56147c6dcb216555f454a640e2693776b18261c8b0c51afe2f20ab76cacd96c",
+          "enSha256": "f567ada043094b1eeed176a7870b65b27a8b633d35872bd185750c59342005c4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "בממון אחר",
+          "before": "the other money, i.e., the payment she owes him",
+          "after": "The Rabbis’ other money is a separate item of value actually received, unlike the accrued wage obligation that Rabbi Meir is provisionally understood to accept.",
+          "heSha256": "ec6d26e48b5d1b01115763fe9fd1ff4dc513d4a51944fd634ac019068bfc9f43",
+          "enSha256": "e92c476132366c6e6a21fbe6ed220d343f9658e1fce2d7dcf42ef83538219f7c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c0259da53a195fcc6d08088ad2b4fdcf36c66a490a2a46e3b9a9707d2aae9f33",
+      "proposedDraftSha256": "9d0b1c5e9cf04120058679f74a08338ec780d3062361f07dd457e7b1b3597c9a",
+      "textHash": "1a2ab33e",
+      "reconstructedSourceSha256": "cd0d53670740063ecaafe5536ee8dad77f7757309ff52cdf17285fae82067b9b",
+      "words": 390,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: wage accrual, improvement, additional value, conditions, three cup teachings, silver vs gold and agency scope.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אומן קונה בשבח כלי",
+          "proposedNote": "The focus is proprietary interest in the improvement, not a blanket rule that all contract work is payable only on completion.",
+          "heSha256": "65be4762a77b469ae2db29baa802a39b2ba00ffb2673ebf8c1e289b0f7d35560",
+          "enSha256": "f96bf991415d0aed639efa2890b9f1dc1c906e86d13f5ceb0950de21c2c96fbd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "דעתיה אפרוטה",
+          "proposedNote": "The intention at issue is which part of the proposed consideration is relied on in the betrothal; compare the feminine wording on 46a.",
+          "heSha256": "1d08e9c069115286340fc72a44d089bafe76f9e28da98fd695016dbff52e82a1",
+          "enSha256": "a21013f86ba92ae81daf2c7aad5f9840ed20d15d488247245d69b9d8a6842054",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הלויני דינר של כסף",
+          "proposedNote": "This first reconstruction is rejected by the following wording objections; Rava’s alternative changes which party appointed the agent.",
+          "heSha256": "8c14796540b42f6f42d62eec5962ca40da5dfa46e85699e04c8cc0e2aede0b43",
+          "enSha256": "e1f2d9f951a132378f3f9269981b0fa5b2b5531b9998b9a6c27b3f0904c58b3d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "49a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9b856aa6e3faed314adf481eb56e0f410eab175c1b5203d72d9a6bafa9c7ecb3",
+      "proposedDraftSha256": "0f70f76b0485820719710f2003ec127bd027c1a3b7983e4f6f8a3a11958ec6a3",
+      "textHash": "4517552f",
+      "reconstructedSourceSha256": "ab4ad719b1acbdb7b2a831339727e3cbd92fee8db4741d857945c6d3ce864278",
+      "words": 344,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: ordinary/tied documents, local custom, indicated location, monetary vs lineage, hairdresser reading, reading and translation, study.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מגודלת גדלת",
+          "proposedNote": "The alternative interpretation concerns a hair braider, not simply an older daughter or servant.",
+          "heSha256": "744e9ce4ddad0a29adeb3d6452b1eb27811de3aa55b2eb6822c53a4d14c45b1c",
+          "enSha256": "03846bad24a8edf0a3265e58a1b469d253deabce1c1a1e230851467cbb5b7cca",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תרגום דידן",
+          "proposedNote": "The discussion specifies the accepted Targum in the ancient setting, not an unlimited condemnation of all modern translations.",
+          "heSha256": "3bc273f2f57013213a7a58f6aa025678bed9facfda1b66da1ef0565f5caa5239",
+          "enSha256": "b2e9f2dd0791a41f5b40682d9e1d5146507ea349fcf28d1a00eed8627594e46e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ורבי יוחנן אמר תורה",
+          "before": "i.e., the written Torah",
+          "after": "Rabbi Yohanan calls it Torah; the next side clarifies that he means scriptural exposition (midrash Torah).",
+          "heSha256": "a4e83036d3bc23985682cfffe8bc5f14ffd46b075cdd34caa2dcd65088827b7e",
+          "enSha256": "5988c716c4ecf3410730da90687b50f33e0f6f114bbaf189f5813368388d63d9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "49b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d8a3646ca6b8f1686cba386b7227c1207ff8357cb0ec5d09070050bb8983afa0",
+      "proposedDraftSha256": "157541c84584669f9601852ac6bc690e8734338da1acf4a19c3a7e295d13bfa7",
+      "textHash": "61c1dee8",
+      "reconstructedSourceSha256": "267aabe7a586cfb2f56cba17c0f251a8752413eb67cc1e4069f90e83de2a7cb2",
+      "words": 487,
+      "rangeCount": 15,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: Torah study, scholar and social descriptions, uncertain moral conditions, figurative aggadah and its objections, conditional betrothal, unspoken intent.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "certainty",
+          "heEvidence": "שמא הרהר",
+          "proposedNote": "The repeated perhaps indicates uncertainty about the inward condition rather than a definite factual judgment about the person.",
+          "heSha256": "f355e0b86c17c2324d3fc68aa3b40c73097adc8d723eaefa8e045ef49582012c",
+          "enSha256": "ad11bcc3a4639e012c8eb63efe78175bc5acfced65f44cade1b113f7482be8ef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עשרה קבים",
+          "proposedNote": "The text presents figurative ancient attributions, not facts about modern ethnic groups, health, or populations.",
+          "heSha256": "d2f0d9087992f3fc8f0a37f1ec27a591cf3755d16e37f5a56e3f9986b0f28f19",
+          "enSha256": "7faac4e8b357cfd49a2208dfc287bad44e0a6e5aa1b1e980195cad13e64ffafe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "תשעה נטלו",
+          "proposedNote": "The continuation of the aggadic catalog likewise uses broad literary generalizations; it should not be treated as empirical description of any gender or people.",
+          "heSha256": "2cfa46fd319d01c3152f13712a41bd05f687423a2955f5562738f5495edca2bc",
+          "enSha256": "8527cc65283e618f115c62817dbb63c1a6a1b9563077b345ea95fa0b3974877b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
