@@ -1,0 +1,423 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "86a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "24dfa7051c1ea7f96046b8ab43ed6e5cbe93e51464d122b2222391955ee1e904",
+      "proposedDraftSha256": "9f23ca9db4399d7a35acc30737f1935144af44caee1bc25858e3eaf84c89d098",
+      "textHash": "15cf2e10",
+      "reconstructedSourceSha256": "5fc43eafba3ccb2e449c8784ec7497a800a2eff6b3357d097eb0246f960966b4",
+      "words": 456,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 29,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "29 pairs checked: unripe oil variants, ritual quality, unresolved liability, three harvests and grades, text variant, partial agreement with Rabbi Yehuda, oil quality ranking.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "בעי רבה",
+          "before": "Rava asks:",
+          "after": "Rabba asks:",
+          "heSha256": "baa89c0b34f44b5968d34a571f530b9c0da2669d7565be35a0ed8118012e8ce6",
+          "enSha256": "5a6498dc2e6ec21ed291eb7471031a78098863ff53d344679fd03986a22421e4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ואם הביא פסול (והתניא ואם הביא כשר) מפני שהוא שרף",
+          "proposedNote": "The contrasting readings are preserved, including the parenthetic clause; avoid treating the sap rationale as unambiguously assigned to one ruling.",
+          "heSha256": "9c834622c59b8bd79a24596f37e5b77c54dde7d2a98e286927855de19e6b8004",
+          "enSha256": "55a06a272d1b75e6575c19e561e431fe8bb8600acac9c3872ff6aa6096a194bd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "למה סכין אותו שמשיר את השיער",
+          "proposedNote": "This describes a historical use of the substance; it is not modern skin-care or cosmetic advice.",
+          "heSha256": "b29d6d026c1fd3bba60b069ae0f0d479a58d07acb94f0946569eb0a7e76d7d72",
+          "enSha256": "0b65cff6c6e80cf2655cfd2ce3186d76cc14fc5d11f4f7910d68dff0adfa6da3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "86b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "567452f8ba24d1ea4b1316105de5741c8268a2074157ec2532b4fe3dcc9f0bd5",
+      "proposedDraftSha256": "1c6ab804f4c27440981d3d7d050b35871488c9f3df9f561aee27cb28f9de0da1",
+      "textHash": "5b21e163",
+      "reconstructedSourceSha256": "3d9b6132e17baaec20dcb4885d08b139c74973c05d7c8be1d9e81a7eb4baeed1",
+      "words": 294,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: equal oil grades, economy, divine testimony, western lamp, wine source and quality.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "וממנה היה מדליק",
+          "before": "i.e., he lit that westernmost lamp first",
+          "after": "using that lamp as the source of light for the other lamps",
+          "heSha256": "7aed7b87267630c4ea83c9a56291c8aea695e24485acea40ac1f3818b3db23d8",
+          "enSha256": "9c8028c6d424d5294c402fd81da85acf0583d5e3d6773bdf6fb5321c30c3101c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "שקופין [מבפנים] ואטומים [מבחוץ]",
+          "proposedNote": "The window orientation is preserved as the transmitted bracketed wording; the English gives the traditional interpretive geometry.",
+          "heSha256": "0fb4c668e97e0b3824b00065e9ae9da36d65a14b436aef30eac6bd629ef2fe5e",
+          "enSha256": "4fdd0c0b63001cf9772816a575b3c645e3f077fd1aa87a5a79b65a281598c53a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין מביאין הליסטיון ואם הביא כשר",
+          "proposedNote": "The distinction between sun-sweetened and intrinsically sweet wine is provisionally stated here and explicitly reconciled or emended on 87a.",
+          "heSha256": "155ece68568c4363c4c229bda1f77081ea5f31cca31adfc0d0bb524c2e0b9765",
+          "enSha256": "93208db20a350e9522b74390cbd7a4f21b0060fd7bbd2dd253e115e537626d71",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "87a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f0ce021ed3c0599cb4fb7520e4910c54848ca612dd77d5b2bc3ef0a2d7482199",
+      "proposedDraftSha256": "70621beaad809a6029846f86c334f5f78ff2f15998886330d342ad0f0be38b47",
+      "textHash": "8b3321e4",
+      "reconstructedSourceSha256": "487088bee217f1c0c909da7cb8c14a38b9130a94a6d3266f4ea7e099e07039e3",
+      "words": 464,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked plus untranslated colophon: wine scum, sweetness reconciliation, age analogy, cultivated vineyards, praise for Zion and dry measures.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "דדרי מיא על חד תרין",
+          "proposedNote": "The Aramaic states a one-to-two relationship; the witness interprets this relative to customary dilution. Avoid assuming a modern alcohol concentration.",
+          "heSha256": "31739d94497415711e2520c88d20e7b41cb11e9317734a43e36bc92edd001fb8",
+          "enSha256": "8d43f5dc1bdda1418158eda862da8a63598f57d89f11a925fc355ef701bdad16",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דיבור רע ליין",
+          "proposedNote": "The statement is Rabbi Yoḥanan’s ancient explanatory view, not an independent scientific claim about speech affecting wine.",
+          "heSha256": "6f7992ccafe80e5a734d88d5b0e8f8a0ff28eababb964fef6655f427eaa9eab9",
+          "enSha256": "362637f9dd0ce84f05fa3ddd811c242277bd8e78748d1fa5869263602043fbc3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מאן שמעת ליה דאמר לא יביא רבי",
+          "proposedNote": "Rabbi’s baraita validates older wine after the fact, which defeats the initial age analogy.",
+          "heSha256": "c796d2cce18349fdb82b882d7df685857ebfda0969c2b9fb841a0a607878090e",
+          "enSha256": "36c1faa2fc6ead65e9275c8bb34cb54aa3daa872ca66f2854670987302f02591",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Menachot 87a g373–g378",
+        "source": "הדרן עלך פרק כל קורבנות ציבור",
+        "translationDraft": "We shall return to you, chapter Kol Korbanot Tzibbur.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "acef8e916cf7daecc1c365ec01095c05c7711d176db65a7144f229a47c87a5e1"
+      }
+    },
+    "87b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4346e39c605071018a2d8d66bf5e85fabdc7313cde79b35b7c4393bddfae9d8f",
+      "proposedDraftSha256": "5b909b9210fd19a6d67703fea0d4e1ef90c4e9ccc539f4ab45110b99c5e83dc5",
+      "textHash": "01849bf4",
+      "reconstructedSourceSha256": "9d807177dbdec872934d1edbe60b22f407561165b61066ae6e3989c5656625b4",
+      "words": 415,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: vessel derivations, measuring versus division, leveling, weighing and shewbread-table status, seven liquid sizes.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "reference",
+          "heEvidence": "נקוד וי״ו ... יום טוב הראשון של חג",
+          "proposedNote": "The pinned editorial citation differs from Numbers 29:15, the passage actually concerning the first Sukkot day and the dotted word.",
+          "heSha256": "166d5dd64a508d86a37b3adc0e58f2a891f75fddd81dd022677d6ad4b6005add",
+          "enSha256": "a05e0521cd3e464e38a017d31f499be15583c2b80213fe18585834679d36b4c7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חצי עשרון נמי מחוק",
+          "proposedNote": "Rav Ḥisda’s inference applies to the leveled half-tenth for Rabbi Meir and both corresponding measures for the Rabbis.",
+          "heSha256": "9b1158181a61cfa7dd0e73d75dda7be4fe4c3da1928c7d74d98ad60cde98cb39",
+          "enSha256": "70261f37125b080d1e19a743957a11ab30f20207d07b633bd9bfeaea996e1cfe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "שולחן מקדש חמשה עשר טפח",
+          "proposedNote": "The height calculation concerns stacked showbread; the subsequent answer distinguishes consecration to permit sacrifice from consecration for disqualification.",
+          "heSha256": "5ddf6c300fce6784dc8b4e7d6990b8ea4c60ffe2731721764d7bed00b8102d3c",
+          "enSha256": "c042b5ca3f9195b3db5a7c40e8216d2b3161df244ee1b60d18fc4895d7ca109e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "88a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ffe5632bf4eda8913076cadc4fa5227703a803b38d4de28b9f61351ac232e949",
+      "proposedDraftSha256": "272e6c027dfc203bcee37f27223e1a19cc8240cafd6fba79076341be935e3954",
+      "textHash": "8c9e8a2a",
+      "reconstructedSourceSha256": "d35c7058a13b40a42240ef6cab831f99357642bb314bf53402ef0eb36b9161fc",
+      "words": 341,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: dedicated measure objections, overflow and precision alternatives, one-hin history, received seven count, distinct oil and water measures.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "ורביעית יהיב ליה רחמנא למשה",
+          "proposedNote": "The source names a quarter measure without specifying log or hin here. The witness adds hin, though the list starts with a quarter-log; retain uncertainty.",
+          "heSha256": "2059efc2d4848d5d794ba48fd2033d079c958e1e9a3d42427c7b6b6bd28c5b4c",
+          "enSha256": "a00ee9a1460857706674e9f06843fb8c3f8075123e527e99389749f0b57d589c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "רבי אלעזר ברבי צדוק",
+          "before": "Rabbi Eliezer, son of Rabbi Tzadok",
+          "after": "Rabbi Elazar, son of Rabbi Tzadok",
+          "heSha256": "5ee1fda9fb5bfc7bcbb68d065e7775b7637d76b6dbd1d4f0a3aa45aee6d0e4b0",
+          "enSha256": "75cf67952b627237ee1127c6497d7233475ab5c52f70bbc99411a94c6a43245c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איכא למימר נתקדשו ואיכא למימר לא נתקדשו",
+          "proposedNote": "Abaye’s alternative disconnects the vessel order from the overflow question; it does not settle overflow sanctity.",
+          "heSha256": "f3511adb5799a4baad1c710dea1ac621e463dd9703233d322f6a95cbe251d715",
+          "enSha256": "af0266b4e6db01d77644fbda1b3d792fc9112e3c89d41de0fbfa4210540af79d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "88b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cb186f5d9df65028c69fa0ee5d9cf96cddb544f03fc25d29741b9ef591150be8",
+      "proposedDraftSha256": "3e002ac921b35f466162793f652a92a3825d81e94503bd1105a449c38c473bd3",
+      "textHash": "f97e7f5b",
+      "reconstructedSourceSha256": "976c0cc35f03bad138e9a98613b86a9fa4012126573ee2172c3d12660492c99f",
+      "words": 449,
+      "rangeCount": 22,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: reasons for vessel consecration, extinguished lamp, transmitted refill ruling, movable sections and gold tal­ent dispute.",
+      "translationIssues": [
+        {
+          "index": 18,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ואין מלקחיה ומחתותיה ונרותיה באה מן הככר",
+          "before": "from which the Candelabrum and its lamps were",
+          "after": "from which the Candelabrum’s frame was fashioned",
+          "heSha256": "06de84e98b933ac5f543dc7815b783a54f28c1030be0bae19701ed6eab43aef4",
+          "enSha256": "19e2dfaa759125aec4f09271ad3ec3195443a4f623f04d44fa1c258e1c3c188b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ואמרי לה אמר רבי אבא",
+          "proposedNote": "Preserve both chains of transmission; the same original-quantity rule is reported in both.",
+          "heSha256": "211b0c0948309e69f8b51cd67e80d5dcd6e5b099ac46a02523c5d30e28d46266",
+          "enSha256": "37386f44e1fe90d9ca12e18ca266275818a1fc25ad4b12c4f524f275ef118b13",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "תרי תנאי ואליבא דרבי נחמיה",
+          "proposedNote": "The conflicting reports are both attributed to Rabbi Neḥemya through different tannaim; neither is silently eliminated.",
+          "heSha256": "3c13974e27909da5d4420f31312d53ce154637faccb3ead3aba4ba74ada9bfed",
+          "enSha256": "73762d8f5a85256b721cc5b5999a9a6b9d8f0ea72d0f3dd97c0f938d3bfd136b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "89a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1bfa2a0c463894b56a32096755b1f84513d2fc3c7eb8b4fada00b27e98ba58e8",
+      "proposedDraftSha256": "e54bd2733d28d5f4fae030bc4ed373cda8dbd4de016116fd7c698f2948419012",
+      "textHash": "ee71be06",
+      "reconstructedSourceSha256": "e791d5e4bab0b42f84e10afe0b88bee76ec1321ea883d2cbbd3b685949a67f42",
+      "words": 417,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: gold purity, thanksgiving oil derivation and tradition, one log versus per tenth, hin conversions, night lamp estimates and mixture opening.",
+      "translationIssues": [
+        {
+          "index": 15,
+          "status": "draft-correction",
+          "category": "reference",
+          "heAnchor": "וכתיב שמן משחת קדש יהיה זה",
+          "before": "afterward in the same verse",
+          "after": "later in Exodus 30:31",
+          "heSha256": "5168059cdffde5014d4f2b8b58e19b1fbd02e8f476e1c48870b178d578e2d27e",
+          "enSha256": "7c9ee50d04039a68226824f54576b669f74f0ef3b2800c428ad76f9e90909d2c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "נסכי כבשים בנסכי כבשים",
+          "proposedNote": "The three-log-per-tenth ratio for ordinary lamb accompaniments is consistent with the previous measures (one tenth and one quarter-hin); the doubled omer lamb differs on 89b.",
+          "heSha256": "2e36cae0e2cabcd981286df8f69d9e9b1772f4a8782a6fe0c0c381e87d293184",
+          "enSha256": "0f10c4ac3368d849b245cde2519b075444cac1d3a41f102dbb38a85b22447c38",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אחד עשר יום שבין נדה לנדה",
+          "proposedNote": "This concerns a historical ritual-status tradition and should not be presented as medical guidance.",
+          "heSha256": "979dff28578ba450c1d177ddcb060c15ba060a3528e5d5be0fc53430bcbbe57d",
+          "enSha256": "d586b4ecd55d01d69d9bc9bf3433f53931d7a7a1e07e077b717a54ceb850668a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "89b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ba5ab6fed81f7cf67e56bc068f079677ad1cd492f0ced85955da51ec969fa311",
+      "proposedDraftSha256": "644a3608d5295be18d39e252b3d396b9849d90da56cf727b5930d86c3f779592",
+      "textHash": "3a95da7c",
+      "reconstructedSourceSha256": "0322e4b979e3ee69153114f39358bd721d1a97bd4a7ded4a32284fcecbd30274",
+      "words": 315,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: wine and flour mixture distinctions, omer-lamb flour/oil quantity, feminine and masculine reading, special guilt offering and competing extensions.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אם נתערב סלתן ושמנן",
+          "proposedNote": "The mixing already occurred; the mishna can validate such mixtures when their original flour and oil were separately blended first, so avoid assuming they are necessarily invalid.",
+          "heSha256": "1149366e699a24fcc8bd79a10082f6f9afb7268bc906a116e46da372a02180b3",
+          "enSha256": "d92730c211f94f9b6ea595a557c4bb6d5517653966a4421b1acbcf8e78f4efbb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "לא היו נסכיו כפולים",
+          "proposedNote": "For the omer lamb the flour doubles, while oil and wine each stay at three logs. This is distinct from the ordinary lamb ratio.",
+          "heSha256": "2eafc813224e3410ea4c574b314722c0c0608b147ad1115620325352e1b9c251",
+          "enSha256": "d9f7946fa99347554b57141112f5245549261267f6ca58e1864747ebfa105f5f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "רבי אבא אמר בשלמא הנך עולות",
+          "proposedNote": "Rabbi Abba’s alternative begins here and continues on 90a; the prior universal extension is only Abaye’s view.",
+          "heSha256": "810bded358e69ff30d6d9d03020bc9ace30e6adeb5881728c2fdbb26e0613233",
+          "enSha256": "fda08d9fc212fa0350239cb7c64847cf7eaef5e0a326dca78790086409fc3313",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
