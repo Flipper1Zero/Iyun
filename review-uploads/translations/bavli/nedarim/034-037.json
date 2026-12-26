@@ -1,0 +1,415 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "34a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d493b880fdda6243615e103255d83717451317e1560a439bfaaa93816aabbce4",
+      "proposedDraftSha256": "94cdb6de2c4725f23fc2e4d445d5e4c8e03133ec01e76005a0230b14a882f7e5",
+      "textHash": "a7942b46",
+      "reconstructedSourceSha256": "0a6d9c5f23452f398831647ef65bca7582aa35e68e7a1818234fa7c109391416",
+      "words": 139,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: fee, exempting one direction, alternate transmission, owner/finder relationship and unresolved objection.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "direction",
+          "heAnchor": "אחדא קתני",
+          "before": "by allowing him to keep the compensation",
+          "after": "because the finder waives the fee and the owner would otherwise save that payment",
+          "heSha256": "97c4de551af9d5806981cdfdda6d90e164bcf71d7bdd59812aee5b2184e07706",
+          "enSha256": "6521d120c134c6756b5663f1590d35c91491f13a1b57150ef4b4760c53bd803a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "איכא דמתני לה בהאי לישנא",
+          "proposedNote": "The second version reverses the disputed direction. The text does not identify which named sage holds each view.",
+          "heSha256": "8f0c35b5da6a9bb189682828026d2d742c364743db191be1d58a5244c5e9a2ab",
+          "enSha256": "eb26777da116586399d4b5a0511974c08b1704a35b8ac882dcb6c3a23aa1efc2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "היכי מתרץ מקום קשיא",
+          "proposedNote": "The final difficulty is restricted to this alternate version and the fee clause.",
+          "heSha256": "f67133cea1180e29c221bece165aea647ba357ec6b814b3fcc9c90bcfa805663",
+          "enSha256": "06b09db12dbbb768ddce4930b1871876cb6dac15b4c0028726726ab750d97944",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "34b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "75d12975adec29f5366815f429f9712e26139880525a42123ba21ba8d7b82970",
+      "proposedDraftSha256": "2f365928b3b6836cb16493a1943b5c98170e989156bfa38d785ca618ddcf93db",
+      "textHash": "df1059a5",
+      "reconstructedSourceSha256": "340acbdf0bc866abda9024574e61eba2b8e2b09bea6ceea53cce7d26babb94a6",
+      "words": 80,
+      "rangeCount": 6,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 3,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "3 pairs checked: misuse valuation, direct gift dilemma, possessive exclusion and invitation distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מעל לפי טובת הנאה שבה",
+          "proposedNote": "The valuation is the indirect benefit accruing to the person who takes it for a bequest, distinct from full consumption value.",
+          "heSha256": "ff33c5f7c6dc249d66dea93686a3ba6f2e6f1c7c77c8b1f9122596bccf2137e8",
+          "enSha256": "b5c7bc35d8a8433a0327a147d1640398b7fd2d8071861c286c7e045ceab83101",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עילויה שויתיה הקדש",
+          "proposedNote": "This is a question whether personal prohibition survives direct transfer; it does not assert full public consecration.",
+          "heSha256": "0b788d91a20b38a21d515f2756c33ba33aca34fcee9f1d1dd43bcdc0b81f0cce",
+          "enSha256": "c2623084ec27f613cc80e6ffae4cc0c3c8465e73a326ea4d8dc3fce46d76e61e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לאפוקי דאי אזמניה עלה",
+          "proposedNote": "The invitation exception is limited to the earlier assigned portion; direct transfer after prohibition is separately ruled forbidden.",
+          "heSha256": "8759e824ecec39681aa98a289ea69c3d3df6bffa28f43d8af09b1a3d28b63f13",
+          "enSha256": "aa111d39d28e9b51537e9da2215a46488a42687d00105a72f4b8583e0b3c29ee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "15d7b2fb919b56eedf54b8d77c96e7fece38cec9206eb78cafd41e2a491ea477",
+      "proposedDraftSha256": "56ebf61297930df8077bd303d4e90dfd9c336aff4d25f50cb10e87c5d83be9f0",
+      "textHash": "683847b4",
+      "reconstructedSourceSha256": "2c79560fe4bbb41524420bc91320f2426462d3cbc1aad5b2044493cf2c6ea778",
+      "words": 200,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: cow/spade counterexample, third-party transfer, misuse debate, redemption distinction and recipient liability timing.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "נכסי עלי אם יש לי קרדום",
+          "proposedNote": "The second formula has upon me, unlike the first upon you, in the pinned text. Preserve the variation rather than silently harmonizing it.",
+          "heSha256": "ed5194b5ceac88fc54206f8ac7042eecff21193ecc8ddd9f7abcd77746c09052",
+          "enSha256": "138a10ed4239b29864ce1466d4c9a1f940c3579b7fa6f43527a53c3f0812b4f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "יש מעילה בקונמות",
+          "before": "the one who one vowed",
+          "after": "the individual to whom the item was made forbidden",
+          "heSha256": "1dfae4f1e2f0bfcb2841d999a7f0ae6c82c317070cdaccefac675c41591c0389",
+          "enSha256": "353ed8636d83270fead3fbb9b2e16ebcf7ed551744cd8a6485c8a1666c51b038",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מקבל מעל לכשיוציא",
+          "proposedNote": "Under the view imposing misuse liability, the recipient’s liability follows use rather than bare gift acceptance.",
+          "heSha256": "62cf839ea2d510af9e20c5d768bbaa9122df9145b7a1ad507c3a93374c637198",
+          "enSha256": "e60b118be6bea744b39d5741ac8647bbf76738432f5464d73ea564b1840fd527",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1c19e38c05f2026e8d601cf0334067c2e501b791ff1ee1229fba2e1ec074d0dd",
+      "proposedDraftSha256": "f9cd261faa244914236f76f1223d079e687b5cdff359a87d6ed294725146b31c",
+      "textHash": "246c795d",
+      "reconstructedSourceSha256": "061428d305c6552b949ff7803e6a3682553e5f16864b13609e10c2ed9163d0ae",
+      "words": 192,
+      "rangeCount": 16,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: tasks and teaching, priestly agency question, purification exception, childbirth verse and historic obligations.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אי אמרת שלוחי דידן קא מהני ליה",
+          "proposedNote": "The apparent evidence for heavenly agency is rejected by the distinction concerning offerings that complete purification.",
+          "heSha256": "094cc6c1e2ac33be0cf3b96e7aa3360d2e3f2b4fea5432b3b457d616b0347412",
+          "enSha256": "914dc3bbd88411dd9b0f958f0c14c36f2573e4b7f4cf7171c7ea2fd5f3a60570",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "זאת תורת היולדת (ויקרא יג, יב)",
+          "proposedNote": "The pinned parenthetical gives an inconsistent biblical locator, while the comparative witness cites Leviticus 12:7. Preserve the source markup and flag the difference. Historical reproductive-risk claims are not medical guidance.",
+          "heSha256": "dc44ded01b22fc80cad13b9e081f540cc97011eb3d8b0238bea7ea50e9d064fc",
+          "enSha256": "5e81e53b8ef9de465bb994472582670483d79a3d31e821f8d2fa0ee1ebbf3405",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "בין פיקחת בין שוטה",
+          "before": "a woman who is an imbecile",
+          "after": "a woman lacking the legal capacity described in the passage",
+          "heSha256": "9e5f5423176f442d4fe78430a5c7d46e604af81586d45c3e05420f41da3a55e1",
+          "enSha256": "bb7eb493bc1891369d075508cbe450cabb46e2d97a64be669f7d4d54c5387fba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "36a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f9ca5ae477f92889ad5fcddc148134da80a8fb749f81d89d91c8d1d44dce7844",
+      "proposedDraftSha256": "73fc495de1e2e58959570ddb09cbb7954d4c98bb704e8caa8a58bbf30586ec60",
+      "textHash": "30864bf6",
+      "reconstructedSourceSha256": "15085fb232423dbe48b685531620820879531ea1f1e9a1c71aeb6cf8ed7b40da",
+      "words": 276,
+      "rangeCount": 20,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: piggul agency, purification consent, capacity and rejected sacrifice analogies, household registration and motivational race.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "של מצורע",
+          "before": "blood of the sin-offering of a leper and blood of the guilt-offering of a leper",
+          "after": "blood of the sin offering and guilt offering of a person classified as a metzora (a historical ritual category) ",
+          "heSha256": "91fc69162dc2a5e92e7c0c21e5f09235c09e395b6dd6707a2d9ca03d1e2d4ad4",
+          "enSha256": "1058f8eec3a8aed62f315cb936c5c0b8794fa67728ecc0959032d08e1070ad1a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הואיל ונדחה ידחה",
+          "proposedNote": "The previously designated animal remains disqualified under the stated rule, despite recovery of legal capacity. It is not a claim about medical prognosis.",
+          "heSha256": "8c62864bdc5e76aa6dafc5ea7442d1ab172270a83511af9b25788b592eb6297c",
+          "enSha256": "27ba5e94ce0d3a9298c046114e248849a7b036c9fa22a135401566f49c86ee28",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שה לבית אבות לאו דאורייתא",
+          "proposedNote": "The discussion specifically concerns minors’ formal registration for the Passover offering, not the entire biblical household requirement.",
+          "heSha256": "f6fc7f4436fb68095f96ccdb8eb3c5d6c46df66b5c0a5f3aeef2b1fd8559c860",
+          "enSha256": "54402e9da62ae756cae0ca578a8a95af28995744a4c9c55c381471c25ef46351",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "36b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ef8c7da28c32e8e8dc5aa9aea3fbbce8809011f16ff72f6db6b1af5a5f7e0d52",
+      "proposedDraftSha256": "839ce5ae8b09d6083f9aad887d74276c5a2ef08f8634533bced6b84c7065974f",
+      "textHash": "a03f2c10",
+      "reconstructedSourceSha256": "74e1772ffd2b1958d79f10846647a349cfbf9690b4516bd1be9df1c6195660db",
+      "words": 262,
+      "rangeCount": 16,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: consent and agency, general invitation, choice of priest, competing proof and teaching fee distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מצוה דיליה היא וניחא ליה למיעבדיה",
+          "proposedNote": "The possibility that a person prefers to perform his own mitzvah prevents assuming unqualified consent.",
+          "heSha256": "747a26b669445c5628f36764eeeaecbf85d35afdfd475541393a7174c94260f8",
+          "enSha256": "cc89f19b6e0b39693232968716808e3e0d1c6f5b9d236415ebda32643604b06b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "את כל תבואת זרעך ונתת",
+          "proposedNote": "Rabbi Zeira’s inference is later answered by Rabbi Yochanan’s explicitly contrary rule for contributing one’s own produce.",
+          "heSha256": "0b4b4bfd7c5fbf39fa4bed3a3495bf0e3c5055817a0c667d75e79d8613791457",
+          "enSha256": "e24f3f3d3b1b6749e21e8b35d02b48992cc662a579a96467e703e2fb80b0cad6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "המקדיש מוסיף חומש ומתכפר עושה תמורה",
+          "proposedNote": "The three distinct roles determine redemption surcharge, substitution, and choice of priest; do not conflate them with ownership of all benefits.",
+          "heSha256": "fa4c4d620e8ebf272294ba54593af6ee4f62731eb129db63426a0192dfe3fb98",
+          "enSha256": "ce0ebebe38463cb5d9f39f9d26eaf2b781a31f86d8274947e950205170c92fcb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9f3b72059fece157be9bf65adf3ec8aa85e65685a948dcb95b055e1ba3d91cdc",
+      "proposedDraftSha256": "015383167ce4d3044ed918d8b5a6ca45cb1817553fed4b00fdd537fedd53a67a",
+      "textHash": "912d07dc",
+      "reconstructedSourceSha256": "cb20bddf9cfe566e99a1137d65d45918c2b9ff8b01068077b9fdda5452485a29",
+      "words": 184,
+      "rangeCount": 14,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: free Torah study, supervision/cantillation, adult versus minor reconstruction, rejected Shabbat pay explanation and bundled compensation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "מה אני בחנם אף אתם נמי בחנם",
+          "before": "God said: Just as I teach you for free",
+          "after": "the teaching draws an inference from Moses’ example: Just as I taught without payment",
+          "heSha256": "7105a3bf30f3b04a14bd3ad6365ce1cc9900a041c2025a7d00e4131a88c8a752",
+          "enSha256": "9bea1165517ff37d5ce3347c797975e072b26e80032d44cac8c0eb34176a6396",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "שכר פיסוק טעמים",
+          "proposedNote": "This refers to the received syntactic phrasing or cantillation divisions, not simply modern punctuation marks.",
+          "heSha256": "8586bc6ae7494ed1fe2e480ad709ad7ce173e03bf37324e3aab8d4f975917bb8",
+          "enSha256": "fa0695b38f833f33f9d8d9263fc3af42dafb909e1e07b2d4ace8158a24905f79",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הבלעה היא",
+          "proposedNote": "The current objection distinguishes separately paid Shabbat work from compensation incorporated within a longer period; it does not settle unrelated employment questions.",
+          "heSha256": "cb5635f25d8e0edba015c1cec6beed98681266c0ddd1fe3ebc4ed993909da5b3",
+          "enSha256": "5a2fb4be03e5b3f8ae9943dc3b9a0d8e74beacf0ea8392970f79ddd17e008b76",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a07e291dd7f51f065ac8be13323b9b3f1ce0eb9889ffa433f977488b975feadf",
+      "proposedDraftSha256": "67d60c411dc061345ea87b0ffed3fa925dec5ea6c2342f3b72b13fc3643fa713",
+      "textHash": "40b70735",
+      "reconstructedSourceSha256": "174f317f50d0a1c40aba322c593e0a648f6f6de4ae73f402d3f2bade311198ac",
+      "words": 243,
+      "rangeCount": 11,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: bundled wages and alternative teaching rationale, fee dispute, Nehemiah interpretation, scribal traditions and qere/ketiv lists.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שינוי וסת תחילת חולי מעיים",
+          "proposedNote": "A historical claim about changed routine explains an alternative teaching practice; it is not medical advice.",
+          "heSha256": "4848e683e0210adcc49f51fa329c20d1685bdb6d86bf76ff740a1cf339744d49",
+          "enSha256": "82663c08c58189703d97228788e48e578b135f2b08555f73ca02e9b8da1b399f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "אחר תלכו ... במדבר יב, יד",
+          "proposedNote": "Pinned plural telkhu and citation differ from the vocalized witness’s telekh and Numbers 31:2; preserve received text and flag variant locator.",
+          "heSha256": "9539f30a03f2007d4245c8d78acb269c96b731afe06bee2a5eac530981f921b5",
+          "enSha256": "2c51269b6f02cd84cfe34f2f2ea8cd149aa9e0c4568670b8b7b333da3bd0de8a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "באים דונבנתה (ירמיהו לא, לח)",
+          "proposedNote": "The pinned citation is Jeremiah 31:38 while the witness gives 31:37. Preserve both witness labels and do not silently normalize the discrepancy.",
+          "heSha256": "3e02f0b67a28c4dfcecfab73c8520dafcd0839a9aa7bbb24ecf507278af82886",
+          "enSha256": "3ed62138054bc818a27b9a04698eb94164bd5b47e27d9433f4e5454e7127635f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
