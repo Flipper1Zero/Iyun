@@ -1,0 +1,526 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2353c544310276045ae623b123bec1e342e916c7cef3d4ecda1be23c2f3c1633",
+      "proposedDraftSha256": "ddf499198fbdc5d5a82c535fe33f5bbe6cf37e22d5854bcf5ab53d717bb11e61",
+      "textHash": "2a6ef5f6",
+      "reconstructedSourceSha256": "ae5fbc44d5990a82e991e1329571d90bd44751d58d8eb7534a6d172f0489a0e2",
+      "words": 691,
+      "rangeCount": 64,
+      "oldRangeCount": 61,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 30,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "30 pairs: conclude Amidah ordering, restraint of praise, written and oral remembrance, Aramaic and Greek, Jacob homily, Greek exception, understanding and lexical anecdotes.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "number",
+          "status": "draft-correction",
+          "heAnchor": "את ידיו",
+          "before": "lifted up his hand",
+          "after": "raised his hands",
+          "heSha256": "f76b46df0601053093f8573f2f72d044e2a17fcd83eaff7a8d8f8c8514332b19",
+          "enSha256": "09c0047a1c2161e8de13df157606255ccc4baf788c88f965afebe75353ea7994",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "argument-scope",
+          "status": "draft-correction",
+          "heAnchor": "מיתיבי",
+          "before": "who said that one may read the Megilla in Greek but not in other foreign languages",
+          "after": "whose statement was initially understood to single out Greek",
+          "heSha256": "026d6964c9eedc063ff44d2180cb311a55428ea815a4ef996b404a5a400819a4",
+          "enSha256": "8bb59de67321a7ef9e4cf8618f84772a1a574c23db88d04c998251d5daaa8857",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "נשים ועמי הארץ",
+          "proposedNote": "This is an analogy to audiences presumed not to understand the reading in the textual context, not a claim about women’s inherent knowledge.",
+          "heSha256": "b8e9dc07ea48c040c6919aa4ce4c2b3cc3786a17ac40e98f4f05d586c82477bf",
+          "enSha256": "316c177d93cba4cba66474733e8c656c3f489cdf575a28d86aaee185cd2525a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "figurative",
+          "status": "note-not-correction",
+          "heEvidence": "סמא דכולה משתוקא",
+          "proposedNote": "Silence as a remedy is a maxim about praise and speech, not medical advice.",
+          "heSha256": "3dbd28d27b4f2452fcbafeaed186a8db76a55c08617f7b2f4f480f2641aaeb51",
+          "enSha256": "5e5356654c3b1c2636f01ca407595b7910743438bf115f4a4aff1eff63182b96",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "de7fdb345292268216f3ebf143795c9c96d2bcabd2169fa4197eab47b3c0006f",
+      "proposedDraftSha256": "0be839b79cef6eca666cec24c045f7cacae28ca54d0bbc8731bfae82032726f1",
+      "textHash": "37b392be",
+      "reconstructedSourceSha256": "c75212ed190af44e827ac1985382620cf4d68f1b96af74932e5159927f2ff111",
+      "words": 526,
+      "rangeCount": 37,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: breaks versus sequence, traditions on Rabbi Muna, omissions and damaged scrolls, drowsiness, copying and intentional reading, Rabbi Meir and emergency, tefillin/mezuzah exceptions, pigments.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "השמיט בה סופר",
+          "before": "Missing material in a Megilla and reading words or verses by heart do not invalidate the reading.",
+          "after": "The next exchange limits this allowance to a partial deficiency, not a wholly deficient scroll.",
+          "heSha256": "f3e02ce5794ec814976203a1d4167fd901b10d2654a9e75ac85a39717219546c",
+          "enSha256": "6193eee0b225354dcdf3dac493773e57e6524a5bcf4005f458c31496357f7107",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "לעבר שנה בעסיא",
+          "proposedNote": "The source names Asya; the geographical identification and motive involving persecution are explanatory additions, not express statements.",
+          "heSha256": "1c892aa83a2526273a60f0d69e6e6bb9bc4643b92b6b5ca09d4a22535e8c092a",
+          "enSha256": "bbae19b59e546c8d88d8be43fa0cfd642f15617d9f1896bfa76e73fa21e32f91",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "scope",
+          "status": "note-not-correction",
+          "heEvidence": "נים ולא נים",
+          "proposedNote": "The described condition is drowsiness within this reading rule, not a medical test or a rule that fully unconscious reading counts.",
+          "heSha256": "a6225a34849d401b844addd44985f811169e7e88e8a22a6c915e779008afc19c",
+          "enSha256": "0a78aa55e097544bef0fc82bd3dead2f3a0a100431221703f639c7c4db0b5e46",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1329ff06670a9bed2797c41b74280107cec0299c37c7c486fe1c73b939f559ce",
+      "proposedDraftSha256": "e056286d357749d1e805c287bbf264f09fa8742578a914763d87da37e5a27f72",
+      "textHash": "6f62df9d",
+      "reconstructedSourceSha256": "8f261feb8b9bc47bbbfc223608244096a4170c1ad553c0a9070f073d5aa421ea",
+      "words": 482,
+      "rangeCount": 30,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs: materials, writing analogy, local date status and villagers, emended baraita, four starting points and their two verse derivations, full written scroll, stitching and mixed scroll.",
+      "translationIssues": [
+        {
+          "index": 15,
+          "category": "incorrect-reference",
+          "status": "draft-correction",
+          "heAnchor": "מאיש יהודי",
+          "before": "from “There was a certain man,”",
+          "after": "from “There was a Jewish man,”",
+          "heSha256": "a1c05d32371a40a174de43ca09e685f723731ddc0e321d99cdb29f11e0e04822",
+          "enSha256": "7e0ff094e70190f2fbde3fb68ca827965b3f4f8d8a1a20d099c2e7292e8a2551",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "calendar-scope",
+          "status": "note-not-correction",
+          "heEvidence": "בלילי ארבעה עשר",
+          "proposedNote": "The specific night named is the fourteenth; the reverse walled-city case is inferred next, with its own applicable date. Do not turn this into a blanket modern travel rule.",
+          "heSha256": "fa3f60d5cc8b923f6782ce7a39f43fc4c42c4a559786c34802d985b00d4e0200",
+          "enSha256": "59702e108eec8dbe05e7c6250506abd90e36e21bc5cf34855443d1e10027eaba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "משולשין",
+          "before": "the stitches are made in three parts",
+          "after": "the three stitches are spaced in thirds",
+          "heSha256": "e89a04d5f57c11c41010a63986aafd4adda8f1e983c6ae3a5a9a1858ae6e3e2f",
+          "enSha256": "5861548c6692544714a4dd3005b330f60497c81ef567b8ff91b0402e807a74b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "בין הכתובים",
+          "proposedNote": "19b limits the prohibition to public reading; the exception for a visibly distinct scroll is stated here.",
+          "heSha256": "812a64d8a4bb74d9929cda089a3dc392503f41e03165fd0aa79a16a8c9db8744",
+          "enSha256": "88f4d0c3ed8a1911f5dc877d93b06be0a8b0c4511c9e5cc4314e8014e3e95db5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2d2aa2ca18ba6d212b3f19939d3b1dc7ccf61272b8ff203d3a8f90383e1437e7",
+      "proposedDraftSha256": "c27067e64772f8c74a26c2d4ccc9865637aaa9de49486c02da3c25330a61c41f",
+      "textHash": "9774228c",
+      "reconstructedSourceSha256": "c8ea1939fb741f6612b767660f5629424f01c505d96a4603123bb8bb288779b5",
+      "words": 336,
+      "rangeCount": 32,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs: combined scroll public restriction, stitching rationale, cave and Sinai homilies, mishna reader qualifications, successive competing arguments and reconstructed minor distinction, terumah and blessing contradiction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "בצבור שנו",
+          "before": "Only when it is read in public must it be from a Megilla that is a separate scroll.",
+          "after": "The prohibition on the combined scroll applies to congregational reading, subject to the earlier visible-distinction exception.",
+          "heSha256": "bcb27046ee6b7b415cd1d1a1c7a416135f71562aaaf6d787785a1541fd13d442",
+          "enSha256": "4907e000b5ec46080081a9319688fa8bb193f791efaee86093dde19461aa5d72",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "measurement",
+          "status": "draft-correction",
+          "heAnchor": "כמלא נקב מחט סדקית",
+          "before": "the size of small sewing needle",
+          "after": "the size of the eye of a fine needle",
+          "heSha256": "5faa5f4f7f21f40a3c83e363631ab5b057a47327c1b7ac3474c673089c398665",
+          "enSha256": "3158e042803d72309156feef5fce43ef3bdb825848e2a8ac8e7d0a017d9720ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "שוטה",
+          "before": "an imbecile",
+          "after": "a person classified as lacking legal competence in this context",
+          "heSha256": "5816c027af4dc61c23fa03ad23a2e8cf7823bfbdfec0867c75afd4fefe3b6383",
+          "enSha256": "54adfce03a3fddba77ca33b132475ac395fe53b9226421dada2a123dc414db96",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "terminology",
+          "status": "note-not-correction",
+          "heEvidence": "חרש דומיא דשוטה וקטן",
+          "proposedNote": "The technical categories are rules of this ritual discussion, not modern diagnoses or judgments about deaf people.",
+          "heSha256": "5b6222fddbc0ad88e5b0144b049938e500f3ed1c67d8611d3bf71356f910c317",
+          "enSha256": "df2abc63eecb2d5e32ea1ad059c27f6c1d2b167a26706ae4f259844dbd8475ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "scope",
+          "status": "note-not-correction",
+          "heEvidence": "בלבו",
+          "proposedNote": "The question concerns the audibility of recitation; do not silently equate this with complete absence of verbal expression.",
+          "heSha256": "1abc8664cbf737355d3fe35489beeafc29f4fb86883ac933e220c3e07bf0ec34",
+          "enSha256": "b2dce5ff3960d24389d2f9fec5b8a33c7a1e78d623f200b9919e84abf2a09205",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "db7c8b056c47a42ad34ee0641ff587086337896d2f8e737d879e7aff04ce7da5",
+      "proposedDraftSha256": "982b9ce0b1a8afeb74bcf9b0f5ca0c55247633eae74b22b5a1724c0d7217cdfa",
+      "textHash": "cdca9e3e",
+      "reconstructedSourceSha256": "dfe3ed144a7be787323bce655a4deb6abe97b7cbd0e53e77ff33c3c4e3ccdcf5",
+      "words": 312,
+      "rangeCount": 19,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs: two solutions to audibility opinions, testimony of minors and permissive authorities, sunrise/dawn boundary, daytime and nighttime Megillah, circumcision, sprinkling and proposed immersion analogy.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "ritual-terminology",
+          "status": "draft-correction",
+          "heAnchor": "זב",
+          "before": "a man who experiences a gonorrhea-like secretion",
+          "after": "a man with the discharge defined in Leviticus 15",
+          "heSha256": "b182e237ac08122560e13060d983424cec4850ed08711f1a02c2655e7319956f",
+          "enSha256": "2b4406a00575767f424f5b26a4a03c99e8f9611857569df20cf4b22026a223ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "ולא טובלין",
+          "proposedNote": "The immersion under discussion is the daytime ritual case associated with sprinkling and the specified count, not all immersions.",
+          "heSha256": "4e8063f44b27bf144d1bba4fd05034e8b2c9069f09f7257c841cfa986d2c9448",
+          "enSha256": "635dfa4af741eaa9b041fb80e372ba52668bb17095bcb81869664e97a76f82c2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "argument-scope",
+          "status": "draft-correction",
+          "heAnchor": "כי קתני אדיום",
+          "before": "the Megilla may be read only during the day?",
+          "after": "the daytime Megillah reading must take place during daytime?",
+          "heSha256": "2903cf262b0334427b9e237e415067441290e78fa8dd45cfd3be26270a40e68f",
+          "enSha256": "677be368fa0c59d9a17a209676c0fb7f16c3de2d6073f631d97dda3f86448f3d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "argument-scope",
+          "status": "note-not-correction",
+          "heEvidence": "אפילו תימא",
+          "proposedNote": "The second reconciliation is possible rather than a categorical rejection of the first.",
+          "heSha256": "26e09017cc7a75c4bce253ae95a7e196f9d4b599f466566fc5248d944beb3bd4",
+          "enSha256": "ea85c7c14165436f5022d6e75595ed036c51dcd30e7031aedafd4195e551852d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "27b2bea4593e434258aedc13c8b4647b5cf6ae90b2c9df17acf30ba4cdce4995",
+      "proposedDraftSha256": "b6a0d3e8d40707db5c99113c80bfe98c594ba49116bd7c83bdbfb8fc05c8fba5",
+      "textHash": "0f9aa9e8",
+      "reconstructedSourceSha256": "264121bee040220697a007e4ec0a80700bf69206535827442c7ead365ec6bfe0",
+      "words": 347,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: counting by day, rejected Genesis proof, Nehemiah proof with second verse, entire-day and night rules, separate derivations for Hallel, offerings, confessions and sotah.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "ritual-terminology",
+          "status": "draft-correction",
+          "heAnchor": "לטהרת המצורע",
+          "before": "the leper",
+          "after": "the metzora, a person in the ritual category of tzara’at",
+          "heSha256": "2a8811c1a30877b463d15e5a3d6ba423c5037edb3ab58626e6ce97d68715dcfb",
+          "enSha256": "a555aaf18bd99e7d50135785a517022e5974947c4a861b894bc0610499133db9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "citation",
+          "status": "note-not-correction",
+          "heEvidence": "וכפר בעדו ובעד ביתו",
+          "proposedNote": "The source explicitly cites Leviticus 16:6 in the unpointed reader, while the English cites 16:11, which repeats the same phrase. Preserve the witness distinction.",
+          "heSha256": "edca11a4bff625409041ff94f5b41c238ac66440435addb386b99c96a9458bb4",
+          "enSha256": "47a105ec91f83ada1fc995b4ad8f919ccc39b29a0069f4ca411b88813c649962",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "time-boundary",
+          "status": "note-not-correction",
+          "heEvidence": "עד צאת הכוכבים לאו לילה הוא",
+          "proposedNote": "This argument rejects equating the onset of darkness with full legal night; it does not resolve every twilight case.",
+          "heSha256": "5408c14a0dc46661f2cd61075f33445b6ef4720a31ae215a417fc067cfa8d310",
+          "enSha256": "68b1b3414d363883ed7a4e7586c90076d849b5d0498bf83f322109561d183935",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "clarity",
+          "status": "draft-correction",
+          "heAnchor": "וידוי פרים",
+          "before": "the Sanhedrin or by the High Priest to atone for mistakes they had made in their instruction to the people",
+          "after": "the communal court or the high priest for errors under the applicable sacrificial laws",
+          "heSha256": "a61a220f27a094062bdf7a7ab3c9e265cd95d984731159c5ff8e06bcd4faee33",
+          "enSha256": "9768fa04bbc7179729aad97edaea11617442fb5d189ec658752dab9e717b9402",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "efeea5c2afdc2bfba10876fad33eeaa335c0b2e7ea3381e7ef14bc1b7736e4d5",
+      "proposedDraftSha256": "4a1b690e41440905d321d1b8034d20a14d5aa9c86109945c3b7cdceb457e5208",
+      "textHash": "6d487dd4",
+      "reconstructedSourceSha256": "ed99bb85bd327cb66d6e79a68ca691bfdc4010846a745c36bbe79fd7500e59ee",
+      "words": 387,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs and separate colophon: daytime and nighttime general rules, showbread, Passover midnight dissent, new mishna reading posture, concurrent readers, Torah-reader counts, standing instruction and four Moses verse resolutions.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "ritual-terminology",
+          "status": "draft-correction",
+          "heAnchor": "לטהרת מצורע",
+          "before": "purifying the leper",
+          "after": "purifying the metzora, a person with ritual tzara’at",
+          "heSha256": "c013895ccfc83ba153c30660d27f3a33dbb120fe8b69d91e44cff3e6d00bccd5",
+          "enSha256": "3536f636c8301d4cafa1260279bb5e7d957593062da3399d425b8ceee8282cf0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "ritual-terminology",
+          "status": "draft-correction",
+          "heAnchor": "תורת המצורע ביום טהרתו",
+          "before": "the law of the leper",
+          "after": "the law of the metzora",
+          "heSha256": "c013895ccfc83ba153c30660d27f3a33dbb120fe8b69d91e44cff3e6d00bccd5",
+          "enSha256": "3536f636c8301d4cafa1260279bb5e7d957593062da3399d425b8ceee8282cf0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "מקום שנהגו לברך",
+          "before": "a blessing over the reading",
+          "after": "the post-reading blessing, as Abaye clarifies on 21b",
+          "heSha256": "1b3644a3f1c0aaecb57138ee9ef453d67a3d7437ebf7a4aaa821d3c11a0839fd",
+          "enSha256": "b1303aac4c349d890a5b67dd96fb20d0f37349a07eccf07eb0a170808c741a1a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "ירד חולי לעולם",
+          "proposedNote": "This is the baraita’s explanation of the change in study practice, not independently established medical chronology.",
+          "heSha256": "23f29ef6825d50cc7c9577ab68416a5483e6a7f3ea3c0cf44cf1f4bb7c8f249d",
+          "enSha256": "1868cb00242f19b4e0df5ec50f2045403d79257f560a5c33da913857384e5dd1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Megillah 21a chapter colophon g148–g151",
+        "source": "הדרן עלך הקורא למפרע",
+        "translationDraft": "We shall return to you, the chapter entitled “One who reads out of sequence.”",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "039e912139ee9195446df103eeb04983aed6ad2cf93d69f37fbf8298c08b3023"
+      }
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4943eac61d84e03d47a7db3b7e2be38ec971d4dfa96ea3606df80106766ef8b0",
+      "proposedDraftSha256": "1faf90ece20ec9d52ab6e01f640d4397f31e48ac951eb05aa7612acde957d8b5",
+      "textHash": "7ce208d1",
+      "reconstructedSourceSha256": "98eaa983319cb8e9e2cc54b55e073f802cfe5659b447680dfbd844ded15aecff",
+      "words": 475,
+      "rangeCount": 30,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: simultaneous readings, cherished mitzvot, prior and post blessings, three readers and ten verses, creation, first/middle/last superiority, later blessing reform and Rosh Chodesh eight/two/five verse partition.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "וידבר עולה מן המנין",
+          "before": "a generic verse, e.g., “And God spoke to Moses saying,”",
+          "after": "an introductory verse beginning “And He spoke,”",
+          "heSha256": "29ef8619fbf4ef4d00bb0273b07faa9b3138f13a892840e593e17e17eac3729e",
+          "enSha256": "c73b4337d9466e59fcbd05ca3ff5c4d792ebe669e000bb83aeb805b1979be453",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "עשרה בטלנין",
+          "before": "ten idlers that are in the synagogue",
+          "after": "the ten regular attendees of the synagogue",
+          "heSha256": "4a453fa491abb9863df60a0633dad7e85e8c44478602bf79177c3aead642a0e9",
+          "enSha256": "6902f96b8507bab06f60b115c639beb8e1e8a64f9a341a54d40e0214310e82da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "category": "interpretive-scope",
+          "status": "draft-correction",
+          "heAnchor": "ובנביא אחד קורא ושנים מתרגמין",
+          "before": "as the Prophets do not teach halakha",
+          "after": "as precise translation is treated differently in this context",
+          "heSha256": "52d7efe94662ff0dd9dca7c574e256b5e5cc80becc8b4a181b0e6713453ff9bc",
+          "enSha256": "7fa740e49a6b4ef388dfa1a36678a57d596f5a0669277a594b3052c9121ec28c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "subject-ambiguity",
+          "status": "note-not-correction",
+          "heEvidence": "רב פפא איקלע ... וקרא ראשון ארבעה ושבחיה רב פפא",
+          "proposedNote": "The final clause makes Rav Pappa the person praising; the first-reader subject need not be named independently.",
+          "heSha256": "de5295ab9a4a0290142ef3237cdbedefa362b1e93904f319dc34e06ca86f318c",
+          "enSha256": "820b71547cef2e6a803afb5131ff2bc233cbd9e8706b5a9fde34ab4ec008e6bb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "interpretation",
+          "status": "note-not-correction",
+          "heEvidence": "נר מערבי",
+          "proposedNote": "The identification with the middle lamp is an interpretive detail in the paired English; retain the western lamp wording and distinguish commentary from literal source.",
+          "heSha256": "a44dd6b2728a2601ebf4b3c25a1ddabb96d2c2e316ba78524c1aea23c5884bf1",
+          "enSha256": "66223326d6f013d45dde5e0438e1a8c9ca48d1886a5d47338a5b2ca1c8dc125b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
