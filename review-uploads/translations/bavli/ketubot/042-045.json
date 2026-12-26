@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "42a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c6be2425336b07a2699ac736bea775b813f8df13e53c7c98c485451ce10081b9",
+      "proposedDraftSha256": "8efa98096a9393132144ea88cf967f8ebec143bced11ad354ea7c07d7e813199",
+      "textHash": "657f9235",
+      "reconstructedSourceSha256": "73986de2757d33392cd5c42264fc122046963f4f2b092549e8dfe2577fe0bf2f",
+      "words": 233,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: assets before death, prior Mishnah, adjudication, compensatory versus fine amounts, oath offering and baraita.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מדעתה עבד",
+          "proposedNote": "The source’s historical distinction of statutory payments does not establish valid consent by a minor or negate harm.",
+          "heSha256": "84bc54eb8649de1e4834eb0289941836893c0b1a8cc4a3f2ecd9623bf40045c2",
+          "enSha256": "7e500ee053b979ebfc9eda5331202f5f6578dab174043058394c92ffe48cd757",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ממונא הוי",
+          "proposedNote": "Rabba’s initial answer concerning the oath offering is later qualified on 42b.",
+          "heSha256": "af2cef117f588439a58a7ea88b29ebc4368f9616a3dbd57c49534b52415556b8",
+          "enSha256": "67cb29e8fe13e2307d732bce329f120cfdd649915bd831bd2099b4e55b1c1db5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "יצאו אלו שהן קנס",
+          "proposedNote": "The verse excludes fines from this specific false-oath offering, not from all monetary liabilities or accountability.",
+          "heSha256": "e8dae7d236d51720f6459597d74281531fab2c409febbb98fe4ced45c2c16c95",
+          "enSha256": "5164dbbe8753a9e8c3ed6b2e9d9d649b4713f1fb4045cd2eeb41715f13a21cad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "42b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e813fe8c4e039d94a14e221411a1e4b7318ea5628a10c105e5af16fa8917bcab",
+      "proposedDraftSha256": "96619f76232d51b96c33c7b11798128f78ae62182a3b46ce869bddbeea325d5a",
+      "textHash": "e17e16c2",
+      "reconstructedSourceSha256": "96ec6ee7edebdc531d204929ef28d4dee5bc25b5d536c2cbf9d6b144c3c234b3",
+      "words": 315,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: chronology, rejected split, two authorities, offering exclusion, inheritance, special vesting, verb forms and dialogue on own premises.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "להורישו לבניו",
+          "proposedNote": "The example here is an intermediate explanation overturned by the ensuing special rule for the father’s receipt; inheritance of other awards remains distinct.",
+          "heSha256": "8c5af2bbc5aff2cea06dea41b4ce41dd2983f6a08475db9d832d911bd13b9270",
+          "enSha256": "6f61a703fef8d9f9968896bec65d44b9968deef4f47051764e90101422c9a474",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "wording",
+          "heEvidence": "יתן לחוד ונתן לחוד",
+          "proposedNote": "The Gemara distinguishes two Hebrew verb forms even though both can translate as shall give.",
+          "heSha256": "26a5a6fac39c6fcc1cece0bc06c366c322395d33a2309ea0e8227bac7b07e592",
+          "enSha256": "bcdf5f840ccb2f2874f690469bb829d89c12ae9f9b2301fe984bcca0e63d4302",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "legal-stage",
+          "heAnchor": "ובגרה ומתה",
+          "before": "she reached majority and subsequently died",
+          "after": "she attained the distinct legal stage of full maturity and subsequently died",
+          "heSha256": "d61b84837897440a283f4963b1b59c7de87e17735afb643cf4f0354c48b5a7f2",
+          "enSha256": "380883c6b835c9d9f1d6ca1b441b8f388d638bbc23ac4f31d1a7fb98532742c5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4eabf3a8d5c5ec25959af9024bdf3d66546809090d16181a193c69272f321fc8",
+      "proposedDraftSha256": "40a272322954476ce54a19f888e9338f1b5a4d96ae5535900afef8dfb7329964",
+      "textHash": "b22186cd",
+      "reconstructedSourceSha256": "4b9ff7b53e5110d7e3689d431e156676c18d02f9025d308b993a58f7aaac2074",
+      "words": 348,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: claim priority, daughter supported from estate, widow comparison, surplus distinction, earnings and found items, scriptural objection.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לענין זילותא",
+          "proposedNote": "The distinction between avoiding public humiliation and additional comfort concerns the proposed interpretation of limited-estate rules.",
+          "heSha256": "8015555050c8bf2ecb28b861ca77c5005521d106e14232175e9eb5641597139a",
+          "enSha256": "2b8d53c4d0a37536dde12cf941b3a5fbc253614b47acab604c29d7820b1fe7f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אבל עבד עברי",
+          "proposedNote": "The passage invokes historical servitude categories as a legal analogy; it is not an endorsement of enslavement.",
+          "heSha256": "8e432898429804c9a62e8794769731590225876a26e2dcdd77b350368e252142",
+          "enSha256": "365a9b02a63e43e0767fc2d86344a10c73765f3711de5a1aafc9eae5627d238b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין אדם מוריש זכות בתו לבנו",
+          "proposedNote": "The claim is specifically that the father’s personal entitlement to the daughter’s earnings does not pass to the sons; the next objection tests the text’s scope.",
+          "heSha256": "e52ce1ec644b053be528238612a201abb7a21f543f756ecccfa234f2df75b1ce",
+          "enSha256": "a374ddd998f4ad411d4e303b818dc7b503b27739eafbca48bc3707d3ceee2e58",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6d6fb714eec4eeaeceb35a6013ab2966e50df5f320564ef96af767202b3863ac",
+      "proposedDraftSha256": "83e2926268ebc10a5d6692e3a6e7aff504cc863a85e40f7c8a2190dcee5f2be6",
+      "textHash": "f9105461",
+      "reconstructedSourceSha256": "d706da4de69f3c967b3ad6f35370a7660c48fce89d9e81e3e6aa3c3031dcad05",
+      "words": 309,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: source attributions, earnings ruling, contract recipients, ancient widowhood presumption, writing versus betrothal date and two liens.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נתארמלה תרי זמני",
+          "proposedNote": "This is an attributed ancient presumption about repeat widowhood, not evidence that a woman causes a spouse’s death.",
+          "heSha256": "6b01127879d8143fd34c4baca25639fcf4b2581e8fa88a852739ddcc6ff233f9",
+          "enSha256": "17930a1c084b15116ca6e58bb9e58dd1e192ae9fe9971bf490d0bfe9366c1fec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "legal-stage",
+          "heAnchor": "ובגרה ואחר כך נשאת",
+          "before": "even if she married after she reached majority",
+          "after": "even if she married after reaching full legal maturity",
+          "heSha256": "c36109f120861749268f86caa4db731c66e2dc9756fac0c7c7092478c56a6d2d",
+          "enSha256": "315b4f05a0f84f035da45f52e526d3ea2101e57ff820902b79805398a31ebc3f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אי מזמן ראשון",
+          "proposedNote": "The two instruments give alternative collections and corresponding dates, rather than cumulative recovery.",
+          "heSha256": "48d7c63cd706de3b3dad51aba63f4bbf8cca8385f770484f8b72b7bfddb7841e",
+          "enSha256": "42cfe0bd21c4f9b6b35923a39a4dab2cea45b0fe7f93e566b367aca174d5c3ab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "22c5f7ede889b1ed9a7f9f6713fd59c51f1960c837a4ae919a8535d6e7e4117a",
+      "proposedDraftSha256": "23cdb4025b78efcda8cfef01ff11c2726d30b97118e2405d2e661eacbc29aa36",
+      "textHash": "93e2f473",
+      "reconstructedSourceSha256": "6160ab2ab986039e743b55ba40513a2c8bfce03dd84047e9879332b5bb570270",
+      "words": 262,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: documents with additions, mixed conveyance types, alternate reasons and consequences, final lien rule and Mishnah categories.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אחולי אחילתיה לשעבודא קמא",
+          "proposedNote": "The earlier priority is relinquished when electing the later amount; the preceding side does not remove the option of the earlier amount altogether.",
+          "heSha256": "49fef470de4371b0f03d162ede33548ad6c42414bbc60a7a183c2b15103a52c9",
+          "enSha256": "68e13ab04aa9f0eaac6af44b37daee12472e2f28de45e50ad70b86c7dade8200",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "משום רבי אלעזר ברבי שמעון",
+          "proposedNote": "The split-date view is transmitted through Shmuel in Rabbi Elazar son of Rabbi Shimon’s name; the final ruling follows the Rabbis instead.",
+          "heSha256": "c392bcb8052baa405a82d49dc8d6ada090836e8278680a17438c922ccdffb366",
+          "enSha256": "cffc5acfb08d7b21bff38a4b6736304c3b11a2874cbaea37181eb8ec18da85a0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הורתה שלא בקדושה",
+          "proposedNote": "The historical judicial classification distinguishes conversion timing in this particular law, and is not an assessment of a convert’s moral worth.",
+          "heSha256": "3260d9f2d02493ef3e9d0f120605199d9eb751bf87a15cdb9d8abc9e102a81aa",
+          "enSha256": "e3891bd9646b49bb1325215f47a986d2559065a6a86562388b29693c45ebf50c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "34a12288060f7b9e043f0320f411b7dab1a7170b5decc3bbc90783ef93c8f671",
+      "proposedDraftSha256": "19088aa9e055f7bc2e7c0fb17da36c41e078b6dd4b85abf7e70bed821c7b14da",
+      "textHash": "334a955f",
+      "reconstructedSourceSha256": "beb9429a1419d4da40a7176af0e45561f90940c9e450ed4575d8146243867dae",
+      "words": 230,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: conversion timing inclusion, orphan liability, alternate objection names, Reish Lakish and spelling contrast, Sheila’s opening.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "למיתה נתרבתה ולא לקנס",
+          "proposedNote": "The textual inclusion is specific to a historical judicial category and not the false-accusation fine.",
+          "heSha256": "fb7b609e88a304902d0aaf0c6b82ccb9c359604541e33421586f148c3e4fcf13",
+          "enSha256": "743b51b4fb6c0decd59a7ca10a807fb07459ae7b99af17fbf8f94c53338ebddc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "הוא מותיב לה והוא מפרק לה",
+          "proposedNote": "The text says the same person raises and answers the objection; retain both previously reported possible names.",
+          "heSha256": "34623f372f16c0d09b8d8432b3a9e13c2d3975ae1ec095e6c836df13215781c7",
+          "enSha256": "88e41692067bcbf05c533c79842aa7ffa7cbee9b267b4a3c684e0af96cdeb98a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נערה",
+          "proposedNote": "The argument distinguishes full and defective spellings and legal age categories; it does not treat minors as responsible for sexual abuse.",
+          "heSha256": "52a547d99a150e77a3fcd9357e94c3a3cef84c7015d35a943868121de4263c32",
+          "enSha256": "e28c784780e45b4db5a4b575cd3bd4765b94613d27c0750c9ded778f5bdb34d6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c16b171d81b0266b4dbd3a1c6f49528993ea38068d477aa2046a46581f235301",
+      "proposedDraftSha256": "bb2063dc29a930830730c39ee0ccf71a96e5ab38be36c322c7ee5265dab780fa",
+      "textHash": "65a8a2ec",
+      "reconstructedSourceSha256": "8b8661bb0c179298795bcbd504d9ce21abfbcdc82c9c1a738c17ab039e06bc48",
+      "words": 148,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: timing change, corrected conjunction, false allegation exception and challenge, offerings and status at appointment.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "היא וזוממיה",
+          "proposedNote": "The conjunction is the wording challenged immediately below; the accepted reading is disjunctive, not simultaneous punishment.",
+          "heSha256": "65f975a158c94a30fd65474fc87840a1eb141386f033e309d987726069969c64",
+          "enSha256": "ae7523cc74d106a5b6e7afbebe7978aa5687594f50bb0f6f81574167533f6aa8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מוציא שם רע דחידוש הוא",
+          "proposedNote": "The comparison concerns distinct ancient judicial categories and an accusation of adultery, not authorization to punish anyone outside a lawful court.",
+          "heSha256": "c90ba467ff7970c91d59de5fe2f8b197a74846fa46adf878ff4dc0206ceb5ffe",
+          "enSha256": "3d0c6849e21218370cd984d35966e78d5c911f54755ab563f6f43027f559ee74",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אם נודע להם",
+          "proposedNote": "Rabbi Shimon’s rule turns on knowledge at appointment as well as the prior act; the next side specifically challenges the proposed analogy.",
+          "heSha256": "f59c4f0b6d65521c4715e999f8dcb457a06e84995f2bc1fd33ca839e114716d9",
+          "enSha256": "71b883d25072e52b9d4b7cd2a0e129cf7256478161a1f3161f470f8226dac2fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f45a63ddb2566abd74d0935148ca37c41f289ea5bb3858224bbc4a87af83ac67",
+      "proposedDraftSha256": "d0d2a3b6e6db320dbc93252f9414319e7379a98b7b976f3d9615af468af94e99",
+      "textHash": "7d9ede85",
+      "reconstructedSourceSha256": "0d06098ba66ac882501ddc482ba813282ecbc75db1dd01a9252c95e107723503",
+      "words": 364,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: awareness versus act, alternate ruling, separate event timing, historical judicial textual analogy, false accusation penalties and rabbinic distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "דאזיל אף בתר ידיעה",
+          "proposedNote": "The argument distinguishes using awareness as an additional criterion from using awareness alone. The latter was not established.",
+          "heSha256": "223449e9f63fc8aa4ba67f36ac72af9fe7ee3783e262f75e612120e4c9c549fe",
+          "enSha256": "c4b8ff1077818b65582f9ca8d1b2e266cf0477303f2e3033cf4140bb8051dc83",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "רבי חנניא",
+          "before": "Rabbi Ḥanina said to Rabbi Ile’a",
+          "after": "Rabbi Hananya said to Rabbi Ile’a",
+          "heSha256": "f033a80bc44fda9ae853fff9af3b84d34d414ba33d319b2974d8c742202cb925",
+          "enSha256": "55dc51727f4991a84df1aaf6e6ed50b1b91aaa95d50bbae7069dc23b703574d6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מכת מרדות מדרבנן",
+          "proposedNote": "The reconciliation distinguishes ancient rabbinic discipline from Torah-prescribed lashes, rather than asserting that both reports prescribe the same sanction.",
+          "heSha256": "202944c7cda5ff88dcc7513ba6bc0b68b3cdf5e0c5798ebd33e1267cdbd0e379",
+          "enSha256": "a39a8ca5958a86e9121974b49e5276e15eb6f209a2e5246780a12570e908e52b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
