@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "26a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "193c6eae50f70f8a9e34e0ff864573243a6b94aa0d14d20f3e5ad2804ae341cf",
+      "proposedDraftSha256": "3b2aaadafe2b8eb9c9fcf3d2e91c194423af7d82b1d933256a97a673bfc9082d",
+      "textHash": "05789630",
+      "reconstructedSourceSha256": "1df4f35c1cf632302c1348bb1e83def4524ff624c8bfdca0f32b7271a2be6ab1",
+      "words": 113,
+      "rangeCount": 8,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: Rava’s competing account, schools’ interpretive rules, Rabbi Akiva chain and Rav Pappa challenge.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תפוס לשון ראשון",
+          "proposedNote": "Beit Shammai’s priority rule leaves the other people restricted while the intended exception excludes the father.",
+          "heSha256": "5dea3eed4ad0ee16b78cd6e9fb387dac8ebb3a4227d47e9427e5517eff3aa32d",
+          "enSha256": "6dbdb674317717c0e64fb9e301ca943547e5c15fc432c391f9e5dcf4f637037b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בגמר דבריו אדם נתפס",
+          "proposedNote": "The final words matter in Rabbi Yosei’s approach; the joint wording then creates the question of partial dissolution.",
+          "heSha256": "301890ceb1787efddc95abc90812b5618e39ae6d116dd71017a8f1b866c30543",
+          "enSha256": "0edf4897fded94f7471c51018085a19dddfe3a534e381b5317a2b76fef811651",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הותר הראשון הותרו כולם",
+          "proposedNote": "The different results for first and last are explained on the next side through linked prohibitions rather than an arbitrary order of independent people.",
+          "heSha256": "3387f6f70d023b512a2966579be1f9319c70102fdd2f30a1d5a17c11d88aee27",
+          "enSha256": "9c382d32b7b9d621d0987421024b5e1c82ed3663d177b0141d5346e519cd7021",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "26b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "47c4d24dc5e84017b02d7dcb7af25f606d0442f967ff229bcece8f726502cfde",
+      "proposedDraftSha256": "38d30fe14c71a522d05f617a77667b2c685d733d4af0c95f88f1e06c5b553d82",
+      "textHash": "75826543",
+      "reconstructedSourceSha256": "cae22ef838985bf6f606fe3cb851bd7bfd2ec92f9d227a3844ccf3706ca2fd57",
+      "words": 152,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: challenge to Rava and Rabba, dependencies, onion example and attribution, basket challenge.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "לזה ולזה",
+          "before": "I intended to prohibit eating figs to this one and to that one",
+          "after": "I meant to exclude myself from benefit from this person and that person",
+          "heSha256": "c0e500de7b9133f76c133c2316e22add7fde5ed1cc7a6990610406d4108a2e31",
+          "enSha256": "489d1210e7b2a7f4907ff5c00a5239ce891032aea425ffae9f567a9d967ca03e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "direction",
+          "heEvidence": "הימנו ולמטה מותרין ולמעלה אסורין",
+          "proposedNote": "The release travels from the released link toward the dependent later links, not backward toward independent earlier ones.",
+          "heSha256": "f08aca84034a80ad1e41eee0f1b256007bc6eeb9fcbbb0da5c0814183bc48ac8",
+          "enSha256": "e219a545e56061233600dd99710bd8add3398c353f843f3eb60401d15d94372d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הכופרי יפה ללב",
+          "proposedNote": "The quoted food/heart comparison is a historical premise of the vow example, not contemporary dietary or medical advice.",
+          "heSha256": "5b09d267a5224f9d947f8e38561a5751433c50e536cdfc14039b856fcaa69856",
+          "enSha256": "4497b3c0a535960ea97dca4042e75d25c933ff075c00da9de749cf7395f5eddc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dd3a943b346a074471cfd87aa3d5bad7cf38af7f4324d45bfc0355e27ddb89c4",
+      "proposedDraftSha256": "ff79cadf4a9b737e252dd9d8d194490fbd874b99d04d614ae69f46cf3f573ab4",
+      "textHash": "2c104a92",
+      "reconstructedSourceSha256": "58da6822734633c78d7a2eddd26dadeddb9c084dedb814b3cf7581922355717c",
+      "words": 217,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: basket and collective vows, dual attribution, unavoidable impediments, documents, verse and conditional divorce analogy.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ורבי עקיבא היא ופליגי רבנן",
+          "proposedNote": "The proposed individualized fig wording would challenge Rava; the response returns to the collective wording with an exception.",
+          "heSha256": "c85ab5941e8956c12435b5efc680364c9ee663b619231bfd84e2b59a4bd8231d",
+          "enSha256": "4dcb0561a889dc18385d483dec21c029fa7f3723954cc90b7062db83f506c3b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אי לרבה ... אי לרבא",
+          "proposedNote": "These are alternative accounts of which clause reflects agreement and which reflects the disputed rule.",
+          "heSha256": "e4c8588f474a29ea8cd80e62f3ddafc5651e4649e4178f65845b3ddf8c2c5077",
+          "enSha256": "2e0c4b0879acb58f9acb03af8b852a914b9e19a2db6ab4441b8218dd71ea7c2f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הרי זה גיטיך מעכשיו",
+          "proposedNote": "The timing of the conditional divorce is specifically from now; the next side distinguishes this intent from forfeiting documents.",
+          "heSha256": "39885366476dd3813fff95f9da70374bb3b70017781d9fd309fc5e40b875d228",
+          "enSha256": "a775b8dea18ba00828515fcd002c25b8207cf54f8270e42fb2ac5f7b5581fcc5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f301efc25d3cf8b4eca626b0aef0d5acd5b75eae6837ed624eb54a2f928b49ca",
+      "proposedDraftSha256": "ca60d4ec611403f87f8a5b2448ec5dcd247ba44bef3649912f0575fe4821f817",
+      "textHash": "2015ea5b",
+      "reconstructedSourceSha256": "140ce58ae71bec809fad3449af528fb78e61cdd39e30720968028622fcde64b0",
+      "words": 161,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: intent and foreseeability, deposit and forfeiture, debt note and asmakhta, court conditions and coercion Mishnah.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "negation",
+          "heAnchor": "אסמכתא היא ואסמכתא לא קניא",
+          "before": "and intended to actually give away his documents",
+          "after": "and did not intend actually to forfeit his documents",
+          "heSha256": "0e748900934a6e97fd2dc83f6bd8da8c3004c0b291f7d99fad021561031a5632",
+          "enSha256": "0f5d5f7fa0fda401f812a235fcfa899b68839f1f5c3d345e988f5c3a894cf99d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "רבי יוסי אומר יתן",
+          "before": "should give the document to the debtor",
+          "after": "should give the document to the creditor",
+          "heSha256": "87226c9f839b78609aeb347f548a3fb4d832898ad4372d8fe7658ac89f3f0c5a",
+          "enSha256": "b756a91ae8ec9e533fa692bca090c458866504f94338946785d9242030f597c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "והוא דלא אניס ... בבית דין חשוב",
+          "proposedNote": "Both conditions are explicit in this historical ruling; it is not a general statement of current secular contracts law.",
+          "heSha256": "69e47b8ef90dd38d431db9eef193598cb0ee220f85fa1f453aea1723a3bb2aa2",
+          "enSha256": "a23bb1cbf651dbd59897968e6f210749fe42d9e62e705f0cdcdb4c42024d6507",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cddcc6f4030c67877391b84771032f495a8660f2d26a1b8ee095b0b7a2a6b5da",
+      "proposedDraftSha256": "114f0102a9370ed645e36982cc8a1f966bdc6555e9cce2ba1779525511c05581",
+      "textHash": "431ee335",
+      "reconstructedSourceSha256": "7f26883e2c33bb46813f4cf3a8c863de85f4edb79907d0250e3eff0485a9231c",
+      "words": 306,
+      "rangeCount": 31,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: coercion limits, tax collector distinctions, historical duress and mental conditions, baraita reconciliation, two consecration forms.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מוכס שאין לו קצבה ... העומד מאליו",
+          "proposedNote": "The stated cases concern unauthorized or arbitrary exactions in the historical discussion, not permission to evade lawful taxation.",
+          "heSha256": "08c6033f38a8519d10040ccbf701adc2cc4fae474f4972afa07658db37565388",
+          "enSha256": "cc0dc0154be0f917e8f3474f4850dd45bd2d4bd91373871a5a5e9ee061f1d68b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא יפתח לו בשבועה",
+          "proposedNote": "The apparent permission implied by this formulation is challenged, and Rav Ashi supplies a different subject for the baraita.",
+          "heSha256": "e44f839513e646f858e34799ecb8771672ec02a8dd377d00c4a08c9a85ffa7fb",
+          "enSha256": "0e27cb61f80e57deeed871c59bc4cb216dd02ca7d6f4252b4da805abccf2f7fe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין שאלה בשבועה ... יש שאלה בשבועה",
+          "proposedNote": "Rav Ashi reads this as a dispute about seeking dissolution, distinct from initiation under coercion.",
+          "heSha256": "19ec53c2efdde0eed5e8e66432c01f2db10a85cdbc28baaef4aa253cf5e5d528",
+          "enSha256": "43738630a4a224f0afd3ee5610251508ab517a09e877a326bcb2e5b26eb0d53f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "37e1de244f910de6c834b3f9eed3bddb936e9ba9dc31e05a890e576b26e587e0",
+      "proposedDraftSha256": "f397acdfb4a65ec3553d6bbc9300e7b5e0241699298e49503edd1066d76e6444",
+      "textHash": "a01cac08",
+      "reconstructedSourceSha256": "7c55089c725c25ab575244c7641029a482f5554e01b96898776658ae62d77e7d",
+      "words": 104,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: redemption formula, same-day condition, wind/fire rationale, repeated consecration and cutting dispute.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין להם פדיון",
+          "proposedNote": "The phrase does not mean absence of consecration; subsequent discussion distinguishes repeated redemption before cutting from the disputed status afterward.",
+          "heSha256": "3133539edaecba67439ee614278e06f9204e9c5cb8b8292ab5c7e03e6b4ff585",
+          "enSha256": "32af34f50911dd76e7431b37ad84282e3704f6e5d95dd52e7c94392fb10da527",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דמסיק אדעתיה דלא מיתנצלן",
+          "proposedNote": "Expected destruction might suggest a nonserious commitment, but the Mishnah expressly treats the condition as effective.",
+          "heSha256": "eac5dfd7e36168a3312cc0882c9bf4d66bcba89935d75fb05c146d6969eb88ca",
+          "enSha256": "f678bf3a6fcedc939e5df6dc0dd8353b8942dc9952972d7e9a389e979dc7e307",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כיון שנקצצו שוב אין פודן",
+          "proposedNote": "Ulla and Bar Padda differ after cutting; both are separately attributed and not interchangeable.",
+          "heSha256": "0cee7f950d32b3c9eccecffc1a53cab2f106953f20302e74951d9103372e2852",
+          "enSha256": "04d7d24a364336eb7fbd28d255fb04e41f49914438317ded0150b0b1f71586cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "65a923e4d23e064c5fc8095f49e3c33b2bcf362c842f813b025e1f92de51dfdd",
+      "proposedDraftSha256": "b98f5ebef1b979a73c23f17b8427154e0f42b50ee7ed95b9c6751948147f1860",
+      "textHash": "f554484a",
+      "reconstructedSourceSha256": "a8b2f4451e128a60c818f5d796556d1b1d73fac3b4a3fd673668ae596e7a7418",
+      "words": 99,
+      "rangeCount": 7,
+      "oldRangeCount": 5,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: Ulla challenge, Rava distinction, ox baraita, value reading and reversed clause.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מי נפקא בלא גט",
+          "proposedNote": "The marriage analogy is a challenge raised by Rav Hamnuna, not proof of identical legal categories.",
+          "heSha256": "15d52526da25eb44964d2dbe1aa248912b490c930f94c439baea139938fd6d4f",
+          "enSha256": "3141c716aa395fabb65940f9a033374fbac520d80d7171ed89ee8b59ad1c8997",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "קדושת דמים ... קדושת הגוף",
+          "proposedNote": "The contrast is between dedication of monetary value and sanctity of the entity itself; it concerns conditional expiration in this discussion.",
+          "heSha256": "975dbd804d7d837ae4edde9b7031e702b806c5819b1434b4ff5705fe5bf178d1",
+          "enSha256": "fe2ac198653ddca79e56b04eda504ff2d0ffe42f17058b378a4cb405bed1cbbd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דאמר לדמי",
+          "proposedNote": "The proposed value-only reading is tested by the reverse sequence on the following side.",
+          "heSha256": "cadafd366594daa3069bd29463266ae9cdde8d899f5f19522187dade4115dbd2",
+          "enSha256": "ecfae703fec24b71704f3c5702bd563b9a4ec46376750d87a52c51c24a2e24c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b6c1567faf401c5fe5be341aa6b2aee84bb58ea427124a131f14f73767999a9e",
+      "proposedDraftSha256": "9f789b910fd63c2344ab824f6e38d817a2afe9a21a5f283cafc55b81624806ae",
+      "textHash": "520a3718",
+      "reconstructedSourceSha256": "9f61fa27332a0008fabcaee1766ef292ef46ff03815c37342068c457a3e8d116",
+      "words": 140,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: baraita redundancy, Bar Padda defense, delayed betrothal analogy, retraction and sacred declaration, next question.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אמטו להכי תנא תרתי",
+          "proposedNote": "This is a proposed justification of the baraita, not a final rejection of Bar Padda.",
+          "heSha256": "0a3b26dcae042b9afc71f65f7b1c7eec727a4b1814c7b7e13c3fb3868e155574",
+          "enSha256": "70c0ca9f83471037818e2d3b27cc2eebda6253541b86ee85c665a3d8ef1284c7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "נתעכלו המעות",
+          "before": "the money was squandered away",
+          "after": "the money had already been spent or was no longer extant",
+          "heSha256": "7b94ac7324812cbcb43e8591352fb004d4e5a7d4e611d91a6047e76d118b9ead",
+          "enSha256": "95f5765f70de5b1ac688708ae1c57f0b1a69e40ca0a4fcc5da494c26da882258",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אמירתו לגבוה כמסירתו להדיוט",
+          "proposedNote": "The statement equates the legal force of sacred-domain declaration with a transfer for the relevant enforceability question, not necessarily immediate activation of the deferred sanctity.",
+          "heSha256": "6bdebc53517cad672bee018bfe41ea9078433798204510fd02c1edb87227a8a3",
+          "enSha256": "e857f570e22e1c67899dfab6754fcf13edaa2564508547d908cbdbdc7a6689af",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
