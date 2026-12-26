@@ -1,0 +1,420 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "38a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1d8ea31d6df7e9e6b5aeea29ed8e16791432f478ec17a3a4982d435638a94d0f",
+      "proposedDraftSha256": "38783a544e12181a9d6ac50fa7774edcfe3e151fa5e026fbba42d70301849faa",
+      "textHash": "b480dab9",
+      "reconstructedSourceSha256": "c9ac6a04d683f61b195b7186ce2a0b1ec60b8c21a3a2446ea3c06180156c01f8",
+      "words": 147,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked plus untranslated colophon: dignity qualification, alternate encounter, new mishnah, independence and priority disagreement.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בלאו דלא תסור",
+          "proposedNote": "This narrows the earlier general expression; do not read the earlier statement in isolation.",
+          "heSha256": "5a812402a63412723dbeba826269cedb24c48b3d6ad5115571ac47ee4ec8f35a",
+          "enSha256": "0bc3527ef85c86c81ccea9dd7b93097730fa60136c9aa7195b07513618966beb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הכנף מין כנף",
+          "proposedNote": "The derivation concerns its kind, and the role of color is challenged below.",
+          "heSha256": "94f18d8abd2342e8732d88a096cddf01f9c15def7b1bec2e759071b7262fcb2c",
+          "enSha256": "095c68ab393b35bc672c6f34819ab77d589c12d3294be904ee7edf59f152ad06",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא נצרכא אלא לקדם",
+          "proposedNote": "The precedence reading is a proposed reconciliation with Rabbi Yehuda HaNasi, not the only account.",
+          "heSha256": "eb880686262a73d6e4dad36142f296bcd9af52c2e6134c7f2cb24373ac32a99f",
+          "enSha256": "a527e6d6aceb503511c66ad7c833863c00300ca07daa69c2bed17885da60f4eb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Menachot 38a g40–g42",
+        "source": "הדרן עלך הקומץ",
+        "translationDraft": "We shall return to you, chapter HaKomets.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "fda0d2a1d78ab133ab49434444d63de481c84fc58a8e1a110c538270d4b91442"
+      }
+    },
+    "38b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bd25d87a31e1f72f6153ff9f9d814c90d67cd008feb21522dad46b0b7d448a6c",
+      "proposedDraftSha256": "5b715b1fbdfe99f8aa786f36d18a0278056adf6dabc07686cd969e89d35b2ff3",
+      "textHash": "8dc66ac0",
+      "reconstructedSourceSha256": "2d1c73d9abd83891a86923c22d72f9c21439ba9a059139e0907b1ec57124f8f0",
+      "words": 285,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: preferred order, proposed color distinction, shortened strands, thickness, transmitted dissent and inference about knots.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "טלית שכולה תכלת",
+          "proposedNote": "The garment-color explanation is Rami bar Hama’s proposal, challenged by Rava.",
+          "heSha256": "2c77d48636f11b938fa5954b419df92c073920a1d86227fe96041ee141b015e1",
+          "enSha256": "b8823ce7b78adebf85a8c3adfb7be421f60e3de491ac7dcbbf291ba84eed7809",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "Whether the required remaining length is measured collectively or individually remains unresolved.",
+          "heSha256": "3ecac867a50ef38b43d88ae0160749708d03642b85c462c0c89c04f214e9359e",
+          "enSha256": "387e6a9b17a7e446e0637863fa9d12f611cff7cb6dc5f0de3bc2c2412de6fef6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "צריך לקשור על כל חוליא",
+          "proposedNote": "Rava’s inference about knots is challenged at the beginning of 39a.",
+          "heSha256": "f761fd9424488f3ce9e725c942db2343c97f26d8b93460f84712e0e15c45ae85",
+          "enSha256": "1492d31e0bd2b6235daa603048cb00f08f1ed7ed96cd863c16d4ab1263a33903",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "14b36b0d9501ea83668225c547d5e915ec6647da3ea68594625ab41b9fe71ddc",
+      "proposedDraftSha256": "a218f572a9a94cd06bf8db244335499507590f967f5704c666932294638fd8c1",
+      "textHash": "4205b054",
+      "reconstructedSourceSha256": "bc5efd3842a0fd6c4cd606d9f7ae0f09c5ef94e645601c696935961ce21e8c62",
+      "words": 289,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: rejected knot inference, upper knot, retained length, crossed attributions, winding count and proportions.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מאי לאו",
+          "proposedNote": "The proposed permission for wholly severed strands is rejected by the next reading.",
+          "heSha256": "4fe5757db2543dee7837ca2e9571840268a44d2e22449dcad3aab5f0c1227f1f",
+          "enSha256": "1c4d020a38bb439b0b43bc0adaf3a6980b35fdc85547171936523458ac6a4c59",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כדי לענבן",
+          "proposedNote": "The clarification retains a minimum remaining length; the preceding collective-versus-individual dilemma remains open.",
+          "heSha256": "5d738ff9f83c2a2f59f4ac231727a57da8bce197accf2b9e235915ae763b94d6",
+          "enSha256": "1c270428d912e73295615d69ac0080c4322ab5e05dc63cc453e310ba56c38d30",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רב אמרה ולא שמואל",
+          "proposedNote": "Rav Yosef corrects the speaker to Rav for this ruling, reversing the correction for the previous ruling.",
+          "heSha256": "89c8c70070afdedf6cc8ec4b6e871a90efd4de9694b9731e5d7f7e4fe6ffbdf4",
+          "enSha256": "4a330b1698ec478c4b742861b11136493b5c4020def0a4727e1469367279556b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c1533c3729728b907ff7b7ba2a2e817e9aa475723b73d50752590597f69ba0b1",
+      "proposedDraftSha256": "c144ef303aa524f688e650a70a6b3d05cc206a36b0d31d4eb2544aafb05864fd",
+      "textHash": "f57d32d9",
+      "reconstructedSourceSha256": "0b71e0b04bc3b36976b79ffb1694c524aa3d7114955255c21ff33e9204f8c903",
+      "words": 314,
+      "rangeCount": 23,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: windings versus loose thread, wool and linen combinations, silk obligation debate, garment classification.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "השיראין פטורין",
+          "before": "Shira’in are entirely exempt",
+          "after": "Shira’in are exempt under Torah law",
+          "heSha256": "9c36ce83d71f807059e0f2ec4c9f33ea314755fa16d8dde862a216ee7372660a",
+          "enSha256": "f70be3ba07dd17e3abf9aefb3012e0dd38f5f99665bcfaacf1c0df16f621c8ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "או צמר או פשתים",
+          "proposedNote": "The suggested reading allows either material separately on silk, not both together.",
+          "heSha256": "72b7a39b3cbb3d4bba15ebb4857dcce47cff8faa752e1064da46e596089fb365",
+          "enSha256": "af2cc9eedef92e3e6df2a3e5a75cf6158abb875a51c6513abe52c22817d2ea18",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "מפקא מאידך תנא",
+          "proposedNote": "Abaye distinguishes two teachings from the school of Rabbi Yishmael; they do not form one unified statement.",
+          "heSha256": "ab9640a4d3f4d8df3e928d1c0920a7bb20284448c9526f50450e5a91ba54d694",
+          "enSha256": "e044a1ba070cf20645f076fe0fdc24313e149eba94fe8dc575ec62b54ad0385b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b553f01d363025908fdb501d1150c4db95a5e6db15a1404e09172d6d1a60c559",
+      "proposedDraftSha256": "cba4686060bb961dfc49ef2b05af8b16ecaa88f0fe6582d3252205e9a3d759aa",
+      "textHash": "835c5378",
+      "reconstructedSourceSha256": "8ebb96cb4845637b455bfefa0dd947fcd397767ac78953999c12b8bf5bfef2d4",
+      "words": 104,
+      "rangeCount": 16,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: Jerusalem custom, legal permission versus decree, substitute dye concern, positive command override and letters challenge.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "גזירה משום קלא אילן",
+          "proposedNote": "The indigo concern is proposed here, then challenged and replaced by a testing concern.",
+          "heSha256": "6d0eab492fe98c62149d0dc66873cd4a40ef4f2cac3341f8110d9a58f0b2d3c0",
+          "enSha256": "cf288c59233f338c1dc456d9e9482a2689294f863d2d516370e3af01469cbeb0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כיון דאפשר במינן",
+          "proposedNote": "The white wool strings do not override the prohibition when matching linen strings could fulfill the positive commandment.",
+          "heSha256": "f601805459b652e0fe2d29db241db111ba9c4417b708b9507627d268ebc78977",
+          "enSha256": "142b3b5ffd22da1a4a5f6942993a30b2327b6cb8c48b65e86491e61f2f3eb5f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "אמר רבא השתא",
+          "proposedNote": "Rava’s response is incomplete until 40b; he disputes the objection to relying on written notices.",
+          "heSha256": "23536ac1138faace56f501bd26bea5929a6c166dfbaadea327d2ee9e1f63a05d",
+          "enSha256": "37c2d8bfca5004ca4673ff9efa6c28d2e9322e5788f7f406f451db0338513d22",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "938ae8bda31b24e4ca936eae5f422bb647fffa31093a0c86e9880678b4fd41b1",
+      "proposedDraftSha256": "c61f0aa4f5b442422ebf16bc9be5f8b5faa36b7acb64dddf5e3cda97419b3424",
+      "textHash": "71b3ce9a",
+      "reconstructedSourceSha256": "719d21ae2ae3c5fa20510802d4f66a46aa3ea7f0a342e68cecba5e6945f3838e",
+      "words": 192,
+      "rangeCount": 18,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: letters inference, two protective decrees, garment main part, attachment timing, pious practice, replacement and exempt garment question.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "גזירה נמי משום כסות לילה",
+          "proposedNote": "Night garments are an additional reason for the decree, not a replacement of the first reason.",
+          "heSha256": "97354488a577cbd07e80bb0f333ada9d7d5825c4fc2b688880816a514e2cf8b0",
+          "enSha256": "2ba7295d29720f200b55ace0462e3b00f5b1b8e431f99e8b11c03e32547d733b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "מעשה איכא",
+          "proposedNote": "Rav Pappa disputes the motive but still identifies an action; neither reasoning treats attachment as spontaneous.",
+          "heSha256": "1930af8ec748c0396b38155efc741d3e8b8617810ea08ea327c978ae16771700",
+          "enSha256": "4dd8d89a2e9e6d0e4f0d437f45ab2a65cd2b2fac0cc2c869560c090e5e7e57f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "ואפילו בטלית פטורה",
+          "proposedNote": "The apparently broad exception is narrowed to already-fringed garments on 41a.",
+          "heSha256": "8cb2c43fdd2ee49159aa036813c289f8f09dee4c9cd7fe645b8d99673539dc04",
+          "enSha256": "751f4d4f7a353bee64470d4881ddfffc303dbb74f21a36fc6d30ca88e2b4cc1b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0e3de6edcd4f480a05130e03b3d23817eb68db6ac13a66d9deeecc54360ee730",
+      "proposedDraftSha256": "ff3ad693a9e17600db450e7b2228a4c41f864be7f86974a4111264d2eb344d74",
+      "textHash": "2a3ee8b2",
+      "reconstructedSourceSha256": "0c0bdfc06e33f8e32e0c43214c4452ce83090e0c428bba60ae665234ed3059d8",
+      "words": 327,
+      "rangeCount": 30,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: size, second set, folded cloak, personal versus garment duty, angel narrative, storage and burial, tear repair and transfer.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אין עראי בכלאים",
+          "before": "There is no exemption with regard to the prohibition of diverse kinds for clothing that an adult would not wear even occasionally in public",
+          "after": "The prohibition of mixed wool and linen is not waived merely because a garment is worn temporarily",
+          "heSha256": "218bbf80d6bd9ee7406ddd619a58ca79c0b2c83e43ee4c00c9d99dc94a7d6faa",
+          "enSha256": "53aa99d93b382e4b394f62585971ead1c0025ccc1401a4949cb9e8542fe6f5cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שאני חסידים דמחמרי אנפשייהו",
+          "proposedNote": "The pious men’s behavior is an extra stringency, not proof of a universal garment obligation.",
+          "heSha256": "caaec5fcfd5ace3c973728f5e5c81b3f1dbce3cdb73ba57ebcabde479c3e4c68",
+          "enSha256": "0b74cff173a8d853fcb174d0ff065b1ccadb29e070e7ef62e57f2cd5bd055946",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "טצדקי למיפטר נפשך",
+          "proposedNote": "The angel’s criticism concerns seeking exemption, not a proof that a person wearing an exempt garment has violated a formal duty.",
+          "heSha256": "9fbf689968a643e731902e3a78068c859ae6bfda95b0545fc382fa69b57534f6",
+          "enSha256": "6f2247c4ca7c9c3fbbcae09a23b5481ed00479aaa45832126bb2e3d2c8ea3c69",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fd33cdfdb0923d061f95f98fa0fd6a8edcaa834d1d4a4649c52bd549817170d5",
+      "proposedDraftSha256": "6dafbb45ce2f17e1e195912c9c34649dcba0f3373fe6f78d2ff7029d5149b489",
+      "textHash": "8e5b78eb",
+      "reconstructedSourceSha256": "98e1e7e7939ef654ebd7137aaf7c725fc76d9288bda309b6b7d28c0defa17cd9",
+      "words": 265,
+      "rangeCount": 20,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: transfer restrictions, indigo confusion, three Rav/Shmuel disputes, laundering practices, thread and length measures.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "ארבעה חוטין ... שמונה חוטין",
+          "proposedNote": "The distinction is four versus eight actual strands in these cases; do not conflate this with the later discussion of doubled hanging ends.",
+          "heSha256": "2583ca8618029533248aedcc45b7c278a5a724aed25ee6bb508bb755dd987376",
+          "enSha256": "0cd99835a34c8595b629294d614730fc5af97d71a30cd1e4e76b8da6f0f97f0f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "כל מילי דמר",
+          "proposedNote": "Abaye describes the practice of his teacher Rabba, not an undifferentiated claim that everyone follows Shmuel.",
+          "heSha256": "88d4e18c722041e3ba5e227dfa08df33244f77617a820fac986fb55878ebb1f8",
+          "enSha256": "6d6c489160bd9c50f5639d092de6731223a0cf06fc2211c42df9ef02d89be2a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "לא",
+          "proposedNote": "The apparent conflict about dimensions is unresolved on this side and the answer continues on 42a.",
+          "heSha256": "6175b93ec8337ca05f80770a82e50dfe38fa94a5a9cadacde7346164f4ea7156",
+          "enSha256": "1c85d7d3940ae15a06fa7548abdb160fdd529e2662bfad01937fbe2da3ba7e6a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
