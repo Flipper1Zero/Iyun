@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "34a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f1ee549b22be3e54cc25dca5eaed11f36047865ecc2909b040c5ca4bd21065a4",
+      "proposedDraftSha256": "3bc998dd4e4d8a70f6c2b2ef91ecc1dd6d1e6a2696eff2c4f8545aef1741bb80",
+      "textHash": "1cdc9d02",
+      "reconstructedSourceSha256": "c5e259b8472372d3ce88db743e5a9a83ffbeb99ac4bab48e261d5e402bfb4228",
+      "words": 202,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: hot/cold use, three questions at Ginzak, clothing, grape residue, benefit and consumption, lees and jugs.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "יין נסך דרבנן",
+          "before": "wine used for a libation is prohibited by rabbinic law",
+          "after": "the ordinary wine restriction under discussion is rabbinic",
+          "heSha256": "987614415e5f27c7680e107642b908b2001712242e0f5ba176672f9a5580b0d6",
+          "enSha256": "77e500d9bcc97a3789828c3a7c254b0e95847efd03f85de8359b921fa087465a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לחין כל שנים עשר חודש",
+          "proposedNote": "The twelve-month distinction is a legal classification, not simply a visual inspection of moisture.",
+          "heSha256": "f39627a83b81ab4c28abcdc58997df9810f4fa701e36bec9fd1df85f58fb2b8f",
+          "enSha256": "cc2b81a50bed84c5a17ed0454c11d543b73a11c420b177786b3bb4b37ebc5c13",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "דורדיא דחמרא",
+          "before": "these yeasts produced from the wine",
+          "after": "these lees remaining from the wine",
+          "heSha256": "b3b31fd18d7ed00972165f9ef9241ebda7113ff106ed9fdab38e910bec757b37",
+          "enSha256": "fdf854717f73418fe0a6b56441eac3b2ea0243ce54c9ebaa832e0ed1b68c3d1d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "34b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e5a1ba87b9e5ead04ea8651be2285b60be3c7b08eedd1627fd5fad2cdbfabaff",
+      "proposedDraftSha256": "07a937df010dc9864ecee397e98022a00bf79443eea0c1fa44d023648f4fb1f9",
+      "textHash": "332051ec",
+      "reconstructedSourceSha256": "a2376635ecdcbccf10498b9797472f263b658c4f7d4e3912956006c58e52bd3d",
+      "words": 345,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: twelve-month vessels, murayes, route and price, majority/minority, intention distinctions, two waste cases.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "amount",
+          "heEvidence": "בלומא ... בד׳ לומי",
+          "proposedNote": "The comparison is one unit for murayes versus four for wine; the economic premise underlies the absence of suspicion.",
+          "heSha256": "23f71070a79ba67e6c744a7a1aa69a53343f1021be372e84d518c709c58d8ca8",
+          "enSha256": "07798b7628aacb335c0a92d209efd6d71b7b8f579fab367768d348463c0162ae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מיעוטא דמיעוטא",
+          "proposedNote": "The distinction is a minority in the overall supply versus a minority within an already minority subgroup.",
+          "heSha256": "b2c8d294f7418f106403737b0e9846913c46b2c7b0d5d51a1a7a9eecab39a127",
+          "enSha256": "934ef671859781b268135ea33f60da6265d36a17eae5628468fb3a4beb6b1595",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לזרוק דמה לעבודת כוכבים",
+          "proposedNote": "Resh Lakish’s permission concerns intention for a later rite, not all slaughter done for worship; the next exchange makes this explicit.",
+          "heSha256": "b2ad0e4fded88fabfdfdf8c3af5f07b98b07d7b3e43c7af950f27e98039b80ac",
+          "enSha256": "a9e338a5146f56c43ac3521582283efaaa29e7f0f071c9d722e7432d62035f4f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "82a197ff89d244002d3a51b83ee802f1bf5ddf631b20f4559d421aad173f54cc",
+      "proposedDraftSha256": "9472e9c0761505be8b994e9a087a31d9a70676cce437f80cd6e1c3365c7d0395",
+      "textHash": "1e288081",
+      "reconstructedSourceSha256": "4f7716abe11de1948a78835eb303040390fa42239abf2cb7fa67f1b2941ca714",
+      "words": 243,
+      "rangeCount": 24,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: two inferences, cheese/stew distinction, Song of Songs, newly issued decree, puncture challenge, milk and stomach lining.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "שרו פרשייהו",
+          "before": "their excrement, which is the content of their stomach",
+          "after": "their waste, by analogy to the stomach contents",
+          "heSha256": "bca2e4cff2ea17a0bfa3a08628ca04c151ea3b5afd0fe0a561e79fbd03fbfef3",
+          "enSha256": "7d1735f36f3100df12c9d8cace388e1a6cc153b69e4fcd6d329ca36b70bda53b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דאוקמיה קא מוקים",
+          "proposedNote": "An ingredient responsible for forming the cheese is treated differently from a substance no longer independently discernible in stew.",
+          "heSha256": "127c062d24612f93c45e30a084acf29eb0f7d51f3f2154aa37728879ce26c97c",
+          "enSha256": "81a4f458a92cc1a2d7ee002694140d6f34de08985c9c846dc1338fd3e54db59c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין מניחו ליבש",
+          "proposedNote": "The drying and aging argument rests on historical venom assumptions, not modern food-safety evidence.",
+          "heSha256": "fb89782621800a2ed29f1b38255d7a48b44c1e197b48efe19e711d3dc2f9cc05",
+          "enSha256": "96437917da9bec053d0266e5211c19796e8ff8e01f92890a07d43fb580989d36",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "90fcf564e7b4632c6e45575884345fefc8f35ae6d80e2a46b04bbb9fc8b47281",
+      "proposedDraftSha256": "15d61a3d17a54e02abfa084c683e38d15a8feec8ed31704dbad7255b9208fb33",
+      "textHash": "c45cec38",
+      "reconstructedSourceSha256": "9994bed128733cc565ad61f82062581cdfeb92f90b481c04ac50a494e53c5389",
+      "words": 464,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: retraction, alternative curdling explanations, unresolved benefit difficulty, perfume homily, milk, bread narrative variants and oil.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "משנה לא זזה ממקומה",
+          "proposedNote": "The earlier wording is retained despite a later change in opinion; the two should not be normalized into one claim.",
+          "heSha256": "ac9c4350c25fb3b5f9b9ed15b0ac171e83b88bdf350a175c0ba5e5749f57b934",
+          "enSha256": "4e8f10908e5c7d276f3c93e4d67fce3a1f2a376b3f8a43b39293fea838287e2a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבי ובית דינו",
+          "proposedNote": "The later discussion names Rabbi Yehuda Nesia’s court. Preserve the generic title here rather than silently harmonizing it with Rabbi Yehuda HaNasi.",
+          "heSha256": "2ba67a5df2d648aaa4d36b423f023bc0536ecf4eff162da44184203ee11c41e7",
+          "enSha256": "7823f788c91067bce4eef1fe9e8652cc6b8f44a45e0e6e12d2efff2dc1332fa5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "טהור חיור טמא ירוק",
+          "proposedNote": "The descriptions of milk color and curdling are ancient assumptions, not a reliable test of animal species or food safety.",
+          "heSha256": "77b0ec0563d437004b235b5a2192bf0f32e09ed4f411d42af1971dd48068b4b0",
+          "enSha256": "6b4f2287cb7e11a6ce2ac90baa3eb1ee2331b5b0c3648ecefadd2edb3fcdceb1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "36a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "46c06fde82e221bebfbb1ce9a17fc870571be77f875225540fc4bb7fe66ec351",
+      "proposedDraftSha256": "9a92505e895ac5a462a7636d66a54434285469f710e164e411ab13c157a9f168",
+      "textHash": "00d83730",
+      "reconstructedSourceSha256": "39c99b004440e323b3ebcd999b58d220bf8800cb00f490a802797c019caeadc0",
+      "words": 315,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: prohibited vessels, spoiled flavor, Daniel, eighteen matters, city/field, invalidation and acceptance principle.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "כלים אסורין",
+          "proposedNote": "The correction distinguishes prohibited absorbed matter from ritual impurity, which is not an equivalent restriction.",
+          "heSha256": "4ab962395b99a49db03f71629ae80eee5414477f31d9818aec8bef82eaf5d008",
+          "enSha256": "ba672915244ab33e0c8992297e9b89f9c7f28e0da6d08fea221dba6534bfd527",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "גזר אפילו בשדה",
+          "proposedNote": "The answer preserves an earlier city restriction and a later extension to the field, rather than repeating an identical decree.",
+          "heSha256": "ed4e31657c5e973bbbe21dfa505ab8813fd6da6a9101330b1eab3ff8b6899b11",
+          "enSha256": "c660a1a37ea22ff29c61c164eed29ec0c49a8a72860e3d89b337bc15c2342ced",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "רוב צבור יכולין לעמוד בה",
+          "proposedNote": "The statement concerns a decree’s capacity for broad communal observance and actual spread; the oil case is distinguished on that basis.",
+          "heSha256": "8669b957e522f533d917bcacb27f92d44dbc541e189ebe440b7a771602bfa819",
+          "enSha256": "1ef9e17bf368c872c564082effcde90d35929c9e16e089f882668493ee743ff5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "36b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6f4869ebfdb1b9ad1a5a7b0e779cb8e054ea3f9b87ea137cfbf9a5cb606421e8",
+      "proposedDraftSha256": "322e963b104a2c406181d63ba23a5bc9bd59fa306373f80d4b9667e9d82dfa78",
+      "textHash": "f278e1ef",
+      "reconstructedSourceSha256": "76d557b33e1b03d00f46706eb23df9371ed873d6eb72cdc054ec15a14884ffee",
+      "words": 463,
+      "rangeCount": 38,
+      "oldRangeCount": 39,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: communal decree, sequence of restrictions and counterexamples, variant acronyms, seclusion, historical ritual status and differing age attributions.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אי איכא גוי כולו",
+          "proposedNote": "The preceding side states the practical threshold as a majority of the public; the verse’s collective language is the homiletic basis.",
+          "heSha256": "dbffcbf13e1985d3f51312773d9f09c8c11a9bd266fc04bca67584bb52cf9a7b",
+          "enSha256": "a034d9164ebbb62c91d9370064483094a52f2ffc868b6e2e51c13ffb508a21b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הלכה למשה מסיני",
+          "proposedNote": "This is a historical argument about the chronology of a legal restriction, not permission for personal violence.",
+          "heSha256": "59a06f4358b48bf4c4adc0334c1011ba594775895f31e5cfdacb0f5989f17925",
+          "enSha256": "a1e2a16c866d1dedc1f7ab617a75f1883af5e7406bc7217c5594e8f845208081",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ור״נ בן עמרם",
+          "proposedNote": "The pinned Hebrew contains an additional Rav Nahman ben Amram reference absent from the aligned vocalized English witness; retain the discrepancy rather than silently inserting a name.",
+          "heSha256": "74c7b3067721b300c586fa217871813403bbdd69241575c7f06be598ef64cc36",
+          "enSha256": "ec29c89399e16bbe77cb90ef008ae1a2fc78360ba9465fc5f804089b4affc8fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "edf39b367cea0d4de0dfecb2910e8b24245a4e97ffbc7b60401ac5576a458657",
+      "proposedDraftSha256": "190c45bb879b28218ae540a0edca39ea842474be1900af1a9437f0c42ab91463",
+      "textHash": "cbbf94cd",
+      "reconstructedSourceSha256": "7179cda1ecab639bacd0e15e8c5b685ae031ae2b21ca572eac83c54e992b2ddb",
+      "words": 404,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: historical impurity classification, court permissions, conditional divorce and date, time of effectiveness, locust identification.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מטמאה נמי בזיבה",
+          "proposedNote": "The historical ritual-status classification must never be read as approval of sexual activity with children or as a developmental or consent standard.",
+          "heSha256": "461f123e71329352eeaa37e8bdb0bbb4e39dd3785d10aa4e1f414f53283423c7",
+          "enSha256": "e9af2cdad94a2f8261f1043f12cefd00f8f095ee3f83d5c9df8f363d08376bfb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "כל שעתו ... כל סייעתו",
+          "proposedNote": "The two readings distinguish his entire lifetime from his entire following; both remain in the text.",
+          "heSha256": "3281994a19cce70593b7b400069ad6faff3a8546e275ac109d39d42f22d65b06",
+          "enSha256": "4a2930a105211a2b299ba4014e0c2c2de01c469efa0cf1ae59b06b762de8714d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא נחלקו אלא באם תצא",
+          "proposedNote": "The disagreement concerns unqualified conditional wording, not the other two expressions on which the authorities agree.",
+          "heSha256": "f9c281c4e0ae1bf8b38db28c4320b1a5d84c1eb2870c6ad7bb215df8143f6664",
+          "enSha256": "e4280929cb14276c178fbc7b1fa5ad882f1c4e1e4e8d82208d721b648fdceed7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0c275908f7aab9824456c8dc54854cecf6384e80150adb60316b12e055ed48f4",
+      "proposedDraftSha256": "027a45e535eaafa043ef160c6a52d94cf6685fc700cf97ff949f2b62de13ad0a",
+      "textHash": "7dff5062",
+      "reconstructedSourceSha256": "489fe85e457d80d62c3f2d97f4514eba25302e17ba3c25a5f8aca1a39e94b150",
+      "words": 403,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: locust majority, liquid impurity and transmission, corpse-contact alternatives, corrected attribution, public doubt and cooking proofs.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דיקרב בדיקרב טהור",
+          "proposedNote": "The first proposal is immediately challenged by Numbers 19:22, not the final rule.",
+          "heSha256": "3a2e5d3e4ef1c22ee1a29cba25fbca50e8fd8fc2f463bb073c92178a71ea4aad",
+          "enSha256": "7700705760e9e140598d01a663430e10dd6d1480a249e7dae6f2f1418c6a8ce5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "לא תתלו ביה בוקי סריקי",
+          "proposedNote": "Rava explicitly rejects the attribution of the preceding proposal to Rav Nahman and supplies a different explanation.",
+          "heSha256": "0f05e389d5bd669b8f53ab8a2cb226ace06667d7f08ffb8db0c0e0bfc4312165",
+          "enSha256": "679761f519bca4cb0d2a615c23bf2a4c00210c04eac1644d652756fafffc946b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מידי אור כתיב",
+          "proposedNote": "The proposed fire-based distinction is challenged by the absence of fire from the source verse; the conclusion follows on the next side.",
+          "heSha256": "4e4fa551f9cdd9aa7046281acbf0638fc4c467ce9a4cee002900567ec2ccad03",
+          "enSha256": "fd680494acae4db4fae5cf273b4ef85bba81fdbdbb34bf9c9b4803528c53b6d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
