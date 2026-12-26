@@ -1,0 +1,419 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6671aecc3776dc9942347de93fc43d8af68140d50366fba94c3c24aaecd788f2",
+      "proposedDraftSha256": "80a98db2f023937d2984a5efe44de0c42548f8998cafbbd6235db1823f55d295",
+      "textHash": "e7cdd768",
+      "reconstructedSourceSha256": "1bdb55cfe6304f2e9aaf57c558e15a5fcb3c41e99fb7bff5731f33158a72c955",
+      "words": 185,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: prior opinions, floor/roof distinction, three majority cases, fixed versus separated stores, other impurity, river challenge.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "source",
+          "heEvidence": "חתיכה דתנן",
+          "proposedNote": "The displayed text uses a Mishnah citation formula while the comparison witness calls this a baraita; preserve that discrepancy.",
+          "heSha256": "925eecaa9344ea81a739a31c588fc6dfe7a70d01990ee1478767028cea283511",
+          "enSha256": "1aed8e514deed264b3eb1e81e75d51580cac40fcab9875c1f0eee065f9c92340",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "תשע חנויות",
+          "before": "majority.In this case",
+          "after": "majority. In this case",
+          "heSha256": "bfda563c940958d66f0215c972b249e616f660a489fe4514fd81c6556c66e922",
+          "enSha256": "1290875633b87d535f653ba36b9cafb77f7c2db2893231d6413dbf1bfeb3130b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "עברה בנהר",
+          "proposedNote": "The challenge is completed by the next side’s ruling.",
+          "heSha256": "2fdcc9a16758ba3a6c28a56afabb24d6a59672c0c6d6f986b49136d9152641cb",
+          "enSha256": "a93db806279f5daa678e3d8b2acf86d8c07eaf719e40479281686cf31e6af17b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6447bf29847c0ed80e1c3d6385ff5ab4d1ac40bf8c8dd355ca7c1f86be9fdb36",
+      "proposedDraftSha256": "1bc5101d749f7c3c34e20319d0c240bac32782b62ac10e33d8320aee7c0b29be",
+      "textHash": "cfcd2bfa",
+      "reconstructedSourceSha256": "922d87865804aa4e5d703879d0ab37873e22bc03b5513e5cffacdc3165b5bcdb",
+      "words": 199,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: amoraic versus tannaitic examples, Ravin uncertainty, dough and presumption, excluded case, Rabbi Yehuda and Shmuel/Yohanan.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מביאה קרבן ונאכל",
+          "proposedNote": "The ancient offering distinction concerns uncertainty in ritual classification, not pregnancy-loss management or animal-harm guidance.",
+          "heSha256": "0ff8f1597e76fa4e84f4b7c27a72b69a4c291707b8380cad70c8464df2b92f65",
+          "enSha256": "1dd02fb2153e2e98e3695c69bdba8b8bd3836953cdc85d2dacccd4fecce1dc86",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "meaning",
+          "heEvidence": "ובצק בידו",
+          "proposedNote": "The Hebrew simply describes dough beside the child and in the child’s hand; distinctions about risen dough are explanatory additions.",
+          "heSha256": "8b4f342b5c0c091b97db721c7211d2824c3ee7fe736e60f37e8d8864ff17fc60",
+          "enSha256": "3795ced1df0c391bc1e3dd4e0b743035989695f1cb2b70e3734deee55c5611e5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "לא נחלקו אלא כשהפילה",
+          "proposedNote": "Rabbi Yohanan’s description of the disputed unknown case concludes on 19a.",
+          "heSha256": "9bc610596b834efed7482d87c00014aa71e4b947238bc3fb2d47ee549403735f",
+          "enSha256": "c7a8cf988365e7c7d0c56609f8d261bf0cdf99e47251a155d2ec52df186dde66",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "15a18afcac8cee0793f5aed905aa87eae0a2ddba0003607e846421e9baa2c2c1",
+      "proposedDraftSha256": "af663053a465ba2e292f0270bcdac1c3c556ddfc617412c06be71fdea35ac5b4",
+      "textHash": "5ad49388",
+      "reconstructedSourceSha256": "5fbea28afe487c2ea931b78ea1c02e00ebdc620d0ec3b0f4126947004f659303",
+      "words": 448,
+      "rangeCount": 32,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "25 pairs checked: excluded majority, five shades, green and susceptibility, textual distinction and three mark disputes, four versus five, Beit Shammai alternatives, next distinction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "חמשה דמים טמאים",
+          "proposedNote": "The listed shades are historical ritual-law categories, not a medical classification of normal or abnormal bleeding.",
+          "heSha256": "ee8e2db004d205884bed90c87d50b0338c2e80d2a2282c04ce004b156bb25775",
+          "enSha256": "63c2d6a92b986e9a053cfc843dd50eb20a7ff6b5073e9b6a4dfc42376eb467b9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "איכא לאפלוגי",
+          "proposedNote": "The aligned comparison includes an explicit bracketed reference to the rebellious elder and Sages that is absent from the displayed Hebrew.",
+          "heSha256": "0e78d789b0a431e2878f69ce6cb4fd819cf4e482ad6d4d06ed7d084b9f6621bc",
+          "enSha256": "4989afc552471c6ce584008c0d9bb4d43ddb333a1765296883c6249b4ee467fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שחור אדום הוא אלא שלקה",
+          "proposedNote": "This attributed explanation reconciles four textual categories with five named shades; it is not a diagnostic rule.",
+          "heSha256": "489afab8b7281531e3e0f38ae80a295b9bef09706b1e02bb4df635dae2a68070",
+          "enSha256": "5e22c19a673781b0aba8b300bf71638a9b9d27b3a2748ad6176220801079d796",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2471dc46c83fa28445388043a06e8fc9f75a8ee886bf66cb79a2cc4557c772f9",
+      "proposedDraftSha256": "20e2358cdf8643e11397b7e6ff5c91828f502680d2c5e0525d1393257ff177a6",
+      "textHash": "05f66b06",
+      "reconstructedSourceSha256": "981a584dd31b59f4105cfc7e2fc5b450cd1580c5cc9d4ab56e0ae1390c032032",
+      "words": 346,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: suspension versus purity, Akavya, three Meir interpretations, verbal analogy, attribution, historical shade comparisons and unresolved objection.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ירד ר״מ לשיטת עקביא",
+          "proposedNote": "This is an initial attempt to explain Rabbi Meir; the expression concerning liquid leads to its rejection and further interpretations.",
+          "heSha256": "12bd1538d09895520031104251ecbd03acb3261db01a4e62d9087640c9cc2a4c",
+          "enSha256": "55e76bff6133b68ab1c45df414073c1ddd662b5cab419cc19ac5d2de7eea4988",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין אדם דן גזרה שוה מעצמו",
+          "proposedNote": "The objection specifically distinguishes the transmission required for a verbal analogy from independent a fortiori reasoning.",
+          "heSha256": "eabef1f1e50ba5c927eeca6357214881004a9ce156768510a12c59e7fc570649",
+          "enSha256": "536672fb4aff8bace6bfbeecf802f75adf1a36aebc3713d8b64d48b474cc0ce6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "תיקו",
+          "proposedNote": "The historical color comparison and its unresolved ambiguity are not instructions to injure animals or a medical color test.",
+          "heSha256": "baac420556bbaaab3f814b80046a8eaa1031b53335920ca1744787d3d03120c8",
+          "enSha256": "43bc07d072e823601fe7601de5b9965e92413a20c58ab5e5ead7b3f6505e4a1a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4d9910d0d8042c1650233ccb7c4ec81f0cf841548e3532c1d0cb660717ce939a",
+      "proposedDraftSha256": "1ab66d8ba985ca2b719bd4a1c4329122a2698cbb4cf88f8a6e575f9b13c19723",
+      "textHash": "0f9ce7d6",
+      "reconstructedSourceSha256": "eee89396c975914d3fc0782886bab8505dad169bc016734a6656fae272d6e1b0",
+      "words": 559,
+      "rangeCount": 38,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 26,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "26 pairs checked: shade reference anecdote, expertise, ink and cloth, Ulla and competing accounts, Bar Kappara, saffron and soil comparisons, unresolved question.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לא מבעי לי למחזי דמא",
+          "proposedNote": "Rav Ashi’s conclusion concerns competence in ritual adjudication. The historical bloodletting setting is not medical advice.",
+          "heSha256": "ec47ccdf5da41495992c5bd3243596875fb0c747f9dad0f7d6d7fa6720528dd5",
+          "enSha256": "937f3a0ecfe1c3eebe5c2a412f5f54875b39dc64056488533863ef703e47d7ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "רמי בר אבא",
+          "proposedNote": "The alternate report names Rami bar Abba and reverses the deviation rule; preserve it separately from Rabbi Ami bar Abba.",
+          "heSha256": "b9e964f1fc3647aa68210e1fdf1765e4877401f0817a072abeb25a4b6bcb1979",
+          "enSha256": "b9a23480465a524db78a3ea7bfad2342e48bb7e9bf3917d72ea259d8b44fef0d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 24,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בדיקה בכוס עכירה במאי תיקו",
+          "proposedNote": "The final question is expressly unresolved; the vessel requirement does not settle the other condition.",
+          "heSha256": "03647dcf93af6629b14557dbb6c5e3de56074f3d578b57860a40210f4de6bbbe",
+          "enSha256": "7cc7bd545960f40137ee548608803fbab07facc2d80e984e3c15658c36fd979a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1d05c0ebd7a9ca02a2589a82da5c817e22f26276125105382c6a2eb7072f0322",
+      "proposedDraftSha256": "0b54893ade4975b219457e99a1e6a95938289d3132312ca69547851be1c0fdf1",
+      "textHash": "08126c9e",
+      "reconstructedSourceSha256": "270a3463f97ff4f72fe2464be26086c095005315d78f8654afebab5f259ac35c",
+      "words": 506,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: expertise and humility, narratives, Rav Yehuda’s distinction, Yalta and testimony, Rabbi’s changing observations, visual conditions.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דם חימוד",
+          "proposedNote": "The narrative credits Rabbi Elazar’s unusual discernment, not a validated clinical explanation of bleeding or a test to reproduce.",
+          "heSha256": "be423abfa41d04ba86f18a6e4a8c84c0d4092a55ed451c81811a5b3c98131048",
+          "enSha256": "67a44d05807ab5d31c1bd967d13595f0c036e58bb9a213ef529f6491325a0859",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלמא מהימנא לה",
+          "proposedNote": "This apparent inference from Yalta’s account is immediately rejected as proof; the source instead attributes Rav Yitzhak’s ruling to his learning.",
+          "heSha256": "6ac0267fd2f9623d472f0dc7a19dd6777329fcad061f9eec466a82bc1d54c1a2",
+          "enSha256": "c41371f1615f68144814777d32695acd5585602e79609e1608242e142c6c9a8c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "חזר וטימא",
+          "proposedNote": "The description of why Rabbi changed his view is an initial assumption under challenge, replaced by the three-observation explanation.",
+          "heSha256": "608fd80135cfe5f7c8de8b7655446e9d18125c6655ba2f6556dcb43b4346e0c6",
+          "enSha256": "fb6038a3f7f2048945c362629b6ddccc0328e8ece9cd2c1e6b8a0d6741a366aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d9dc99ca307ab93408f4eaabe0096514723c76080b7772074cbda53ca67f3eb7",
+      "proposedDraftSha256": "8f3e419bc353229ad2e3ec27ea6df4fade438ac34f75e18afcffdf57b142f716",
+      "textHash": "0acc19f2",
+      "reconstructedSourceSha256": "8348b4f1f8b352bec9603eeaf39523ffe98dd379e8401c0555f70b062e1429e7",
+      "words": 380,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: concluding wine reference, cup, chapter transition, tissue classifications, color hypotheses, rejected restrictions, final alternative and tannaitic parallel. Exact raw equal counts; English index 2 blank for traditional Hebrew colophon.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "meaning",
+          "heEvidence": "ואיידי דקליש",
+          "proposedNote": "The relevant feature of the reference cup is relative thinness; the comparison edition’s weak material is an interpretive gloss.",
+          "heSha256": "6bc4c8a63f69bd64fc7f42fec6483739bd45981fdad61a6abc3d799d006a176c",
+          "enSha256": "f39559439fd85809ad0adb6bafe3f327ad3f2af5eacccb1a4eac5bd76e29ba6d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אם נמוחו",
+          "proposedNote": "The historical ritual distinction is not a medical test or instructions for handling tissue after pregnancy loss.",
+          "heSha256": "c77feb9f999e74a923a8c9d494c95662efc453fc86ca3ff847dc1fbd4ec2d482",
+          "enSha256": "83ef2ee7054b556cbab4e0c69a41a9ef1d711b5cb181108b5e9036c67b238918",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "ואינה יודעת מה הפילה",
+          "proposedNote": "The cited source’s two positions are given at the top of the next side.",
+          "heSha256": "bbfb32a9e057e6cc567ccfdd17c88bdbaa91a9b4a111fa5b63afe34d0c1c4922",
+          "enSha256": "765d9fcccd8627dc98cb4136fa241746329033a1b20d83c453b4aae01e18a16e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Niddah 21a g55–g58",
+        "source": "הדרן עלך כל היד",
+        "translationDraft": "We shall return to you, chapter Kol Hayad.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "3fce598643606edb468288e7bf39a995b499cdd766c95322a587e5bbebc28e4d"
+      }
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "01493f1a50450b5f204186a790cc7477bb8fd3275b742240f2c7b9ee2eef2ba8",
+      "proposedDraftSha256": "fb27367f3b55dd082bb34804321e9e22b8ad23c52d83464f4609b7e274153a59",
+      "textHash": "412d8957",
+      "reconstructedSourceSha256": "d44ffecd8d98256afe529aa4bbda120e74994c12f8bd752e935f5f0cbe76e102",
+      "words": 497,
+      "rangeCount": 36,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "25 pairs checked: offering uncertainty, alternate report, competing historical tissue criteria, textual derivation, disputed distinction and Abaye’s rejection.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אלא אמר רב יהודה",
+          "proposedNote": "The alternate report names Rav Yehuda for the explanation; the earlier report named Rav Nahman bar Yitzhak.",
+          "heSha256": "0162e457c9be721c0b15caf0f157ac92e5cca8d4da24269b4408bb261ede3423",
+          "enSha256": "474ca4c653b875c5f50f3e07716f86e0d718a0a43b1574b64d99695b4562c512",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אם יש בה עצם",
+          "proposedNote": "The ancient classification debate is not a medical assessment of pregnancy loss or directions for handling tissue.",
+          "heSha256": "4c332a2aa62fdf9357a43d5a0ddad5ca3313c49e52e1dcad71789cc7a4bb7fc0",
+          "enSha256": "2a504d8df42f9fe8d8e2a805789b882ec7ee585445357d735fadd5169c13d503",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "source",
+          "heEvidence": "בבשרה",
+          "proposedNote": "The quoted phrase is identified in the comparison witness as Leviticus 15:19, while the pinned display labels it 15:7. Preserve the source and flag the citation discrepancy.",
+          "heSha256": "5910116330f648559b89f92d57caae53984102ccffe133914f1841e061ccaea5",
+          "enSha256": "6cf3c730c154dbb74f432ed0f2705dda5416c26920cb4910a2dbbf5c9f38b35a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
