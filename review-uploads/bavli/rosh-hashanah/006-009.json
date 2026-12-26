@@ -1,6 +1,7 @@
 {
   "dapim": {
     "6a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "attack",
@@ -16,15 +17,21 @@
         },
         {
           "cat": "answer",
-          "en": "“Sin in you” is instead read to exclude sin in one’s wife.",
+          "en": "The phrase in you is instead read to exclude liability of the spouse for delay.",
           "end": "g43",
           "start": "g38"
         },
         {
           "cat": "proof",
-          "en": "Rabbi Yohanan, alternatively Rabbi Elazar, offers the saying about unpaid debt that explains why ‘in you’ is needed to exclude consequences attributed to the spouse in this case.",
-          "end": "g83",
+          "en": "The Gemara cites an attributed homiletic saying about debt and interprets the loss of a bed in Proverbs.",
+          "end": "g74",
           "start": "g44"
+        },
+        {
+          "cat": "answer",
+          "en": "The verse rules out extending that saying to the vow-delay transgression.",
+          "end": "g83",
+          "start": "g75"
         },
         {
           "cat": "proof",
@@ -82,15 +89,15 @@
         },
         {
           "cat": "attack",
-          "en": "A gift-offering appears in the verse, yet a mishna defines it by designation of a particular animal.",
-          "end": "g260",
+          "en": "If the verse addresses a promise without designation, how does it also refer to a gift-offering?",
+          "end": "g244",
           "start": "g236"
         },
         {
           "cat": "proof",
-          "en": "The mishna distinguishes responsibility for replacement in vows and designated gifts.",
+          "en": "The Mishna defines a vow as a personal obligation and a gift as a designated animal, with differing replacement responsibilities.",
           "end": "g277",
-          "start": "g261"
+          "start": "g245"
         },
         {
           "cat": "answer",
@@ -99,54 +106,63 @@
           "start": "g278"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rava says a charity pledge becomes due immediately when poor recipients are present, not after the festivals that govern offerings.",
           "end": "g300",
           "start": "g292"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Poor recipients are already available.",
           "end": "g304",
           "start": "g301"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Why must that immediate deadline be stated?",
           "end": "g305",
           "start": "g305"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Its placement among offerings might suggest waiting for three festivals.",
           "end": "g318",
           "start": "g306"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The festival timetable applies to Temple offerings, while charity recipients are present.",
           "end": "g329",
           "start": "g319"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rava says one festival without bringing a vowed offering already breaches a positive command.",
           "end": "g338",
           "start": "g330"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "A mishna describes a peace-offering cow eaten at Passover but its offspring only at Sukkot.",
           "end": "g366",
           "start": "g339"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Even if too young at Passover, why was the offspring not offered at Shavuot?",
           "end": "g383",
           "start": "g367"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Zevid begins a qualifying case in Rava’s name; it continues on 6b.",
           "end": "g389",
@@ -156,199 +172,239 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "dd53edbf",
-      "version": 2
+      "version": 4
     },
     "6b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The peace-offering offspring was ill at Shavuot and could not be brought then.",
           "end": "g2",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Ashi instead reads “the festival” in the story as Shavuot itself.",
           "end": "g13",
           "start": "g3"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The other view objects that this source calls Shavuot “Atzeret” after naming Passover.",
           "end": "g20",
           "start": "g14"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rava says every day after the three-festival deadline brings another violation.",
           "end": "g33",
           "start": "g21"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "A baraita mentions an overdue year or festivals but says nothing about daily violations.",
           "end": "g51",
           "start": "g34"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why is that baraita an objection?",
           "end": "g54",
           "start": "g52"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Kahana says its list of liabilities should have included each additional day.",
           "end": "g75",
           "start": "g55"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Rava says it defines when the prohibition starts, not every later violation.",
           "end": "g86",
           "start": "g76"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The baraita’s independent year and festival deadlines are restated.",
           "end": "g104",
           "start": "g87"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "How can a year pass without the requisite festivals passing?",
           "end": "g117",
           "start": "g105"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "An ordered-festival view readily allows that case, but an unordered view needs an example.",
           "end": "g132",
           "start": "g118"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Rabbi Yehuda HaNasi defines a full year for this purpose as 365 days.",
           "end": "g155",
           "start": "g133"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "The Sages count by calendar months, date to corresponding date, so a leap month extends the period to thirteen months.",
           "end": "g166",
           "start": "g156"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "On the 365-day count, a leap year can finish before the third festival.",
           "end": "g183",
           "start": "g167"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "How can it happen on the Rabbis’ calendar count?",
           "end": "g188",
           "start": "g184"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rav Shemaya’s varying Shavuot date can put the date-to-date anniversary before the third intervening festival: two long months put the first Shavuot on 5 Sivan, two short ones put the next on 7 Sivan.",
           "end": "g211",
           "start": "g189"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Aḥerim give the shift in weekday from one Shavuot or Rosh Hashanah to the next as four days, or five in a leap year, in contrast to Rav Shemaya.",
           "end": "g239",
           "start": "g212"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Does an heir inherit the prohibition against delaying a parent’s vow?",
           "end": "g246",
           "start": "g240"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "The vow verse addresses the person who made the vow, not the heir.",
           "end": "g257",
           "start": "g247"
         },
         {
+          "arg": "a5",
           "cat": "defense",
           "en": "The command to come and bring offerings could include the heir.",
           "end": "g269",
           "start": "g258"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rabbi Chiyya reads “from you” as excluding an heir.",
           "end": "g278",
           "start": "g270"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "That same phrase was used for poor people’s field gifts.",
           "end": "g286",
           "start": "g279"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "The two readings of the word yield both lessons.",
           "end": "g292",
           "start": "g287"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Is a woman subject to the vow-delay prohibition?",
           "end": "g300",
           "start": "g293"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "She is exempt from the festival appearance duty.",
           "end": "g306",
           "start": "g301"
         },
         {
+          "arg": "a6",
           "cat": "defense",
           "en": "She participates in the festival rejoicing obligation.",
           "end": "g311",
           "start": "g307"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Abaye points to rejoicing as the relevant connection.",
           "end": "g318",
           "start": "g312"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Yet Abaye elsewhere assigns her festival joy to her husband.",
           "end": "g327",
           "start": "g319"
         },
         {
+          "arg": "a6",
           "cat": "defense",
           "en": "He is answering within Rabbi Zeira’s premise.",
           "end": "g331",
           "start": "g328"
         },
         {
+          "arg": "a7",
           "cat": "question",
-          "en": "When does the year for a firstborn animal begin?",
+          "en": "When does the firstborn’s year begin?",
           "end": "g338",
           "start": "g332"
         },
         {
-          "cat": "answer",
-          "en": "Abaye counts from birth in the blemished case; Rav Aha bar Yaakov counts from fitness for offering in the unblemished case. The distinction is completed at 7a.",
-          "end": "g350",
+          "arg": "a7",
+          "cat": "statement",
+          "en": "Abaye counts from the time of birth.",
+          "end": "g342",
           "start": "g339"
         },
         {
-          "cat": "defense",
-          "en": "The text says their cases differ, with the distinction continuing on 7a.",
+          "arg": "a7",
+          "cat": "statement",
+          "en": "Rav Aha bar Yaakov counts from the time fit for presentation.",
+          "end": "g350",
+          "start": "g343"
+        },
+        {
+          "arg": "a7",
+          "cat": "answer",
+          "en": "They address different cases; the first distinction is the unblemished animal.",
           "end": "g354",
           "start": "g351"
         }
@@ -356,9 +412,10 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "909a38d4",
-      "version": 2
+      "version": 4
     },
     "7a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
@@ -367,12 +424,14 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Can such an animal be eaten immediately after birth?",
           "end": "g8",
           "start": "g3"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Its full gestation is known, establishing that it is viable.",
           "end": "g14",
@@ -523,10 +582,16 @@
           "start": "g282"
         },
         {
-          "cat": "attack",
-          "en": "A baraita allows leap-year declaration after Rosh Hashanah and adds only Adar, challenging a Nisan start.",
-          "end": "g315",
+          "cat": "question",
+          "en": "How can Nisan be the new year for intercalation?",
+          "end": "g292",
           "start": "g289"
+        },
+        {
+          "cat": "attack",
+          "en": "The baraita dates possible declaration immediately after Rosh Hashanah, although only Adar is added.",
+          "end": "g315",
+          "start": "g293"
         },
         {
           "cat": "answer",
@@ -536,19 +601,19 @@
         },
         {
           "cat": "proof",
-          "en": "A mishna permits declaration throughout Adar against an earlier Purim cutoff.",
+          "en": "The cited testimony allows intercalation all Adar, against the previous Purim deadline.",
           "end": "g335",
           "start": "g325"
         },
         {
-          "cat": "proof",
-          "en": "The early cutoff protects Passover observance after its thirty-day study period begins.",
+          "cat": "question",
+          "en": "Why was Purim suggested? The concern is belittling the already-studied Passover laws.",
           "end": "g353",
           "start": "g336"
         },
         {
-          "cat": "defense",
-          "en": "The later-cutoff view trusts people to understand a delayed calendrical calculation.",
+          "cat": "answer",
+          "en": "The opposing view trusts people to understand that the calculations could finish late.",
           "end": "g370",
           "start": "g354"
         },
@@ -559,42 +624,49 @@
           "start": "g371"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "What establishes Nisan for the shekel contribution?",
           "end": "g380",
           "start": "g378"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The monthly-offering verse calls for renewal, and its year is linked to Nisan’s first-month year.",
           "end": "g413",
           "start": "g381"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Why not derive the year from Tishrei instead?",
           "end": "g423",
           "start": "g414"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The Nisan verse, like the offering verse, speaks of both year and months.",
           "end": "g442",
           "start": "g424"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Yehuda reports Shmuel: use the new fund for communal offerings in Nisan if possible; old contributions suffice but miss the preferred practice.",
           "end": "g464",
           "start": "g443"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "A baraita repeats that rule and permits a private gift transferred to the community.",
           "end": "g489",
           "start": "g465"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Why teach the apparently obvious permission for a private gift? The concern continues on 7b.",
           "end": "g494",
@@ -604,91 +676,97 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "16b422a3",
-      "version": 2
+      "version": 4
     },
     "7b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The baraita assures that a private donor can fully transfer an offering to the community.",
           "end": "g7",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The mishna omits the shekel date because offerings from old funds still count.",
           "end": "g17",
           "start": "g8"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The optional Nisan new year for house rentals is recalled.",
           "end": "g22",
           "start": "g18"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "A lease ‘for a year’ runs twelve months; under this opinion ‘for this year’ can end at 1 Nisan even when it starts on 1 Adar.",
           "end": "g52",
           "start": "g23"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "The short final period still must reach thirty days because renters do not normally contract for less.",
           "end": "g70",
           "start": "g53"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Why not start rental years at Tishrei?",
           "end": "g72",
           "start": "g71"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "An unspecified rental is understood to cover the entire rainy season.",
           "end": "g81",
           "start": "g73"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Why do other tannaim omit this rental new year?",
           "end": "g86",
           "start": "g82"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rain may still occur in Nisan, so that date is not necessarily the intended endpoint.",
           "end": "g91",
           "start": "g87"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The mishna’s Elul date for animal tithes is recalled.",
           "end": "g96",
           "start": "g92"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "That position is attributed to Rabbi Meir.",
+          "en": "Rabbi Meir is the source for the first of Elul animal-tithe boundary.",
           "end": "g109",
           "start": "g97"
         },
         {
-          "cat": "question",
-          "en": "Whose view makes Nisan first for the festival cycle?",
-          "end": "g114",
+          "cat": "attack",
+          "en": "The festival sequence follows Rabbi Shimon, who is also named in the dissent about animal tithes; how can the anonymous middle follow Rabbi Meir?",
+          "end": "g127",
           "start": "g110"
         },
         {
-          "cat": "attack",
-          "en": "Rabbi Shimon fits that clause and the final dissent, while Rabbi Meir fits the middle clause.",
-          "end": "g127",
-          "start": "g115"
-        },
-        {
           "cat": "answer",
-          "en": "Rav Yosef says Rabbi Yehuda HaNasi adopted positions from both tannaim.",
+          "en": "Rav Yosef says Rabbi Yehuda HaNasi selects different tannaim’s positions for different clauses.",
           "end": "g145",
           "start": "g128"
         },
@@ -774,109 +852,127 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "ee3e076c",
-      "version": 2
+      "version": 4
     },
     "8a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Jubilee seems to depend on an act, yet the mishna counts it.",
           "end": "g1",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rabbi Yishmael holds that Jubilee starts at Rosh Hashanah even before the shofar blast.",
           "end": "g10",
           "start": "g2"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Ashi reads the mishna as listing four new years that fall on new moons.",
           "end": "g21",
           "start": "g11"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The first of Shevat is only Beit Shammai’s date, not the accepted date for trees.",
           "end": "g24",
           "start": "g22"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rav Ashi's count refers to three dates expressed as first-of-month that all agree to and a fourth first-of-month date, 1 Shevat, which is disputed.",
           "end": "g33",
           "start": "g25"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Elazar and Rabbi Shimon place the animal-tithe new year in Tishrei.",
           "end": "g39",
           "start": "g34"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rabbi Yoḥanan traces both views to different readings of the same verse about flocks and grain.",
           "end": "g58",
           "start": "g40"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rabbi Meir links breeding with grain in Adar, births in Av, and the new year in Elul.",
           "end": "g80",
           "start": "g59"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rabbi Elazar and Rabbi Shimon link breeding with grain singing in Nisan, births in Elul, and the new year in Tishrei.",
           "end": "g104",
           "start": "g81"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The verse also mentions grain singing, which seems to support the later breeding season.",
           "end": "g111",
           "start": "g105"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Rabbi Meir treats those as late-breeding animals.",
           "end": "g115",
           "start": "g112"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The verse also mentions grain-covered valleys in Adar.",
           "end": "g121",
           "start": "g116"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Rabbi Elazar and Rabbi Shimon treat those as early-breeding animals.",
           "end": "g125",
           "start": "g122"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The verse’s order suits Rabbi Meir’s reading, but would be reversed under Rabbi Elazar and Rabbi Shimon.",
           "end": "g159",
           "start": "g126"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rava replaces the earlier account of a dispute over typical breeding dates: everyone reads the flock in Adar, and they disagree about the relation of animal and grain tithes in Deuteronomy 14:22.",
+          "en": "Rava rejects the proposed seasonal disagreement: both interpret flocks as conceiving in Adar, and the dispute turns on the link between animal and grain tithes.",
           "end": "g190",
           "start": "g160"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Rabbi Meir compares when each tithe is separated to the completion of its produce.",
+          "en": "Rabbi Meir compares separating the tithe near the completion of the produce.",
           "end": "g209",
           "start": "g191"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Rabbi Elazar and Rabbi Shimon compare their new-year dates, putting both in Tishrei.",
+          "en": "Rabbi Elazar and Rabbi Shimon instead compare the calendar cutoff itself.",
           "end": "g230",
           "start": "g210"
         },
@@ -968,185 +1064,216 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "b068ee5d",
-      "version": 2
+      "version": 4
     },
     "8b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The festival when the new moon is hidden is Rosh Hashanah.",
           "end": "g6",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The next verse calls that festival a day of divine judgment.",
           "end": "g17",
           "start": "g7"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "The first baraita reads Psalm 81:5 to say the heavenly judges do not sit until the earthly court sanctifies the month; the second baraita asks which people enter first.",
+          "en": "The first baraita interprets the verse to say the heavenly court assembles only after the earthly court sanctifies the month.",
           "end": "g39",
           "start": "g18"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Another baraita first derives a day of judgment for Israel.",
           "end": "g49",
           "start": "g40"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "What includes the other nations in that judgment?",
           "end": "g52",
           "start": "g50"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The verse’s reference to divine judgment includes them.",
           "end": "g56",
           "start": "g53"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Why then specify a statute for Israel?",
           "end": "g62",
           "start": "g57"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Israel enters judgment first.",
           "end": "g67",
           "start": "g63"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rav Ḥisda cites a king judged before his people as a parallel for Israel’s priority.",
           "end": "g87",
           "start": "g68"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Why is the king judged first?",
           "end": "g89",
           "start": "g88"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "One reason is that a king should not be kept waiting outside.",
           "end": "g98",
           "start": "g90"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Another is that he is judged before divine anger mounts over the community.",
           "end": "g104",
           "start": "g99"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna also dates Sabbatical years from Tishrei.",
           "end": "g105",
           "start": "g105"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "What is the source for that date?",
           "end": "g106",
           "start": "g106"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The Sabbatical-year verse is linked to the verse about the beginning of the year in Tishrei.",
           "end": "g126",
           "start": "g107"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The same word “year” could instead be linked to the verse beginning the months in Nisan.",
           "end": "g139",
           "start": "g127"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "The comparison uses verses where “year” appears without an accompanying mention of months.",
           "end": "g158",
           "start": "g140"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The mishna also dates Jubilee from Tishrei.",
           "end": "g159",
           "start": "g159"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Does Jubilee actually begin on the first of Tishrei rather than Yom Kippur?",
           "end": "g167",
           "start": "g160"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "The Torah specifies its shofar blast on Yom Kippur, the tenth of Tishrei.",
           "end": "g175",
           "start": "g168"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The mishna follows Rabbi Yishmael son of Rabbi Yoḥanan ben Beroka.",
           "end": "g186",
           "start": "g176"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Why command sanctification of the fiftieth year if the shofar is sounded on Yom Kippur?",
           "end": "g207",
           "start": "g187"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "The verse teaches that Jubilee takes effect from the year’s beginning.",
           "end": "g216",
           "start": "g208"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rabbi Yishmael son of Rabbi Yohanan ben Beroka says slaves stop serving from Rosh Hashanah but do not yet go home; they celebrate until the court’s Yom Kippur shofar marks release and return of fields.",
+          "en": "According to Rabbi Yishmael, the people subject to servitude cease work from Rosh Hashanah but do not yet return home; they celebrate.",
           "end": "g243",
           "start": "g217"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "The Yom Kippur shofar releases the slaves and returns fields to their owners.",
+          "en": "At the court’s Yom Kippur shofar blast they are released and property returns to original owners.",
           "end": "g255",
           "start": "g244"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "How do the other Sages read the sanctification verse?",
           "end": "g256",
           "start": "g256"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "They require proclamation of years but not of months.",
           "end": "g263",
           "start": "g257"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Why does a second verse specify that this is Jubilee?",
           "end": "g270",
           "start": "g264"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Sanctification from the beginning might also extend into the next year, as sacred time is often extended.",
           "end": "g292",
           "start": "g271"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "“It is a Jubilee, the fiftieth year” confines the sanctification to year fifty.",
           "end": "g311",
@@ -1156,9 +1283,10 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "520877fb",
-      "version": 2
+      "version": 4
     },
     "9a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
@@ -1167,116 +1295,135 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "What is the source for extending sacred time into ordinary time?",
           "end": "g28",
           "start": "g24"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rabbi Akiva reads the command to rest from plowing and harvesting beyond ordinary seventh-year fieldwork.",
           "end": "g54",
           "start": "g29"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rabbi Akiva reads the verse for plowing before Sabbatical that benefits its crops and harvesting Sabbatical produce after that year.",
           "end": "g67",
           "start": "g55"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Rabbi Yishmael instead exempts the mandatory omer harvest from the ban on voluntary harvesting.",
+          "en": "Rabbi Yishmael reads the plowing and harvesting rest verse as excluding mandatory omer harvesting from the restriction on voluntary harvesting.",
           "end": "g81",
           "start": "g68"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Where does Rabbi Yishmael derive extension of sacred time?",
           "end": "g88",
           "start": "g82"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "He turns to a baraita on the Yom Kippur fast.",
           "end": "g94",
           "start": "g89"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "“On the ninth” could imply a fast lasting throughout the ninth, but the verse also says evening.",
           "end": "g103",
           "start": "g95"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "“In the evening” could imply beginning only after dark, but the verse also says ninth.",
           "end": "g109",
           "start": "g104"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The fast starts before sunset, adding ordinary daytime to sacred time.",
           "end": "g120",
           "start": "g110"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "How is an extension at the end of Yom Kippur derived?",
           "end": "g126",
           "start": "g121"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "“From evening to evening” extends its observance at the end too.",
           "end": "g133",
           "start": "g127"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "How is the same rule derived for Shabbat?",
           "end": "g139",
           "start": "g134"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The verse’s word for resting alludes to Shabbat.",
           "end": "g141",
           "start": "g140"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "How is it derived for festivals?",
           "end": "g144",
           "start": "g142"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The verse’s wording includes every day requiring rest, extending its sacred time.",
           "end": "g157",
           "start": "g145"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "How does Rabbi Akiva interpret the ninth-day Yom Kippur verse?",
           "end": "g166",
           "start": "g158"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rabbi Akiva instead uses Hiyya bar Rav of Difti’s teaching that one who eats and drinks on the ninth is credited as if fasting both that day and the tenth; its completion is 9b g0–3.",
+          "en": "Rabbi Akiva reads the verse by way of the teaching attributed to Hiyya bar Rav of Difti.",
           "end": "g182",
           "start": "g167"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Why does the verse speak of fasting on the ninth when the fast is on the tenth?",
+          "en": "Why mention the ninth, when the fast is on the tenth?",
           "end": "g188",
           "start": "g183"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "It credits eating and drinking on the ninth as part of the commanded observance; the sentence continues on the next daf.",
+          "en": "Eating and drinking on the ninth is credited as explained on the next side.",
           "end": "g198",
           "start": "g189"
         }
@@ -1284,9 +1431,10 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "339d8f75",
-      "version": 2
+      "version": 4
     },
     "9b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
@@ -1295,150 +1443,189 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rabbi Yehuda says neither return of fields nor sounding the shofar prevents Jubilee, but failing to release slaves does.",
-          "end": "g24",
+          "en": "Rabbi Yehuda permits Jubilee status despite failure to restore fields or sound the shofar.",
+          "end": "g15",
           "start": "g4"
         },
         {
+          "arg": "a1",
+          "cat": "answer",
+          "en": "His restrictive reading makes emancipation indispensable.",
+          "end": "g24",
+          "start": "g16"
+        },
+        {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rabbi Yosei says neither return of fields nor releasing slaves prevents Jubilee, but failing to sound the shofar does.",
-          "end": "g41",
+          "en": "Rabbi Yosei permits Jubilee status despite failure to restore fields or release slaves.",
+          "end": "g35",
           "start": "g25"
         },
         {
+          "arg": "a1",
+          "cat": "answer",
+          "en": "He instead makes sounding the shofar indispensable.",
+          "end": "g41",
+          "start": "g36"
+        },
+        {
+          "arg": "a1",
           "cat": "question",
           "en": "With one verse inclusive and another restrictive, why make the shofar indispensable rather than emancipation?",
           "end": "g62",
           "start": "g42"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "A year may have no slaves to free, but a shofar can always be sounded.",
           "end": "g74",
           "start": "g63"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Also, sounding the shofar is entrusted to the court, unlike each owner’s release of slaves.",
           "end": "g84",
           "start": "g75"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why is that second reason needed?",
           "end": "g87",
           "start": "g85"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Even if one supposes a slaveholder can always be found somewhere, the blast is the act entrusted to the court, unlike emancipation.",
           "end": "g104",
           "start": "g88"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Rabbi Yosei’s reason is clear; what supports Rabbi Yehuda’s view?",
           "end": "g113",
           "start": "g105"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "The restrictive phrase is read against the immediately preceding command to proclaim freedom.",
           "end": "g128",
           "start": "g114"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "All sides take deror to mean liberty.",
           "end": "g133",
           "start": "g129"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "How is that meaning established?",
           "end": "g135",
           "start": "g134"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "A baraita links deror with freedom to live and trade anywhere.",
           "end": "g153",
           "start": "g136"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Hiyya bar Abba reports Rabbi Yohanan: the Sages differ from both Rabbi Yehuda and Rabbi Yosei and require all three acts.",
           "end": "g172",
           "start": "g154"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "They read the restrictive phrase against all nearby clauses.",
           "end": "g179",
           "start": "g173"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Does the inclusive phrase “Jubilee” not weaken that restriction?",
           "end": "g181",
           "start": "g180"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "It extends Jubilee law beyond the Land of Israel.",
           "end": "g185",
           "start": "g182"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "But the verse also specifies the land.",
           "end": "g187",
           "start": "g186"
         },
         {
+          "arg": "a5",
           "cat": "defense",
           "en": "Jubilee applies abroad only when liberation applies in the Land of Israel.",
           "end": "g203",
           "start": "g188"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "The discussion turns to the new year for planting.",
           "end": "g204",
           "start": "g204"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "What is its scriptural source?",
           "end": "g205",
           "start": "g205"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "The orla verses count planting years from Tishrei by comparison with the verse about the year’s beginning.",
           "end": "g228",
           "start": "g206"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "The planting year might instead be compared to the verse beginning months in Nisan.",
           "end": "g241",
           "start": "g229"
         },
         {
+          "arg": "a6",
           "cat": "defense",
           "en": "The comparison uses verses that mention “year” without also mentioning months.",
           "end": "g260",
           "start": "g242"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "A baraita counts a year for a plant established thirty days before Rosh Hashanah and permits keeping it in the Sabbatical year.",
           "end": "g280",
           "start": "g261"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "With fewer than thirty days, no year is counted and it may not be kept in the Sabbatical year.",
           "end": "g293",
@@ -1448,7 +1635,7 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "97cf79a3",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
