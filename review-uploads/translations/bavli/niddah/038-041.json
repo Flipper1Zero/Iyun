@@ -1,0 +1,423 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "38a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "291fc38b7332ad8c9fa7439f4820514b60c5f38b4b59c60699a0c3d56dfebbfa",
+      "proposedDraftSha256": "67a92c317cc1de64482ab25a63348d28eb557c223ad9fb729053df05f1d3dbd9",
+      "textHash": "3dd3fa7c",
+      "reconstructedSourceSha256": "20af43482111bb734a4833f062567fa2c4a2949e370a7679126ed4d8ab92f21e",
+      "words": 302,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: Rav/Levi alternatives, hypothetical counts, majority restriction, Rabbi Yehuda/Tarfon and calendar argument.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "meaning",
+          "heAnchor": "ימי וכל ימי",
+          "before": "“Days” and “many days”",
+          "after": "“Days” and “all the days”",
+          "heSha256": "c6c8cbb71a46db02e172ebfdf5d9870b96d5edc88fa8773be86f1fa985c76cc7",
+          "enSha256": "1af4e2a825d31a10de2d754ed1cd5d81946b5ac777164af62cfe86a1dd810e18",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לישנא אחרינא",
+          "proposedNote": "The alternate report concerns greater versus lesser ziva, not the first reported dispute about counting days.",
+          "heSha256": "6ae8c9e1b6c5f13c3d252fab1c03093a29c37ce95dd9d6e5be95b8e02c5e46bb",
+          "enSha256": "6c295e70a484a73e87c94a0fa53b3db8c7d8438ac5168fb8a18bff2480e2f1ba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שיפורא גרים",
+          "proposedNote": "The calendar and gestational figures are historical ritual-law arguments, not medical predictions or advice.",
+          "heSha256": "20455da416081075406d0fa67278f0902708ecf1bfe0fd37847fcf84fdf524e4",
+          "enSha256": "e4089c4f2a8ef48951325e23af29fbc69e91273721f4a6a53babd7cf03604066",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "38b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6c10d9bdf95a7e4349515fada7c306f724a300dab132caa0c3f74d849f420c68",
+      "proposedDraftSha256": "2bdaf55a29ca010f341ed2d9dd99346f0ce91aa8435e5fa2fbe4738ca7c125f3",
+      "textHash": "f6efdebf",
+      "reconstructedSourceSha256": "5a225706d01aebc9e8dc9f1cda4220e213e7d30b39f22b3cf05007cc5a4b7088",
+      "words": 389,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: historical numerical reading, legal interval, reconstructed baraita, dayyo alternatives and Rava’s proof.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "ברביעי ותו לא",
+          "before": "after conception either.",
+          "after": "after conception.",
+          "heSha256": "f91e2828f17f1d3b8551e88ecca243bfb4b79bece07174387b69ea1fbbb9034e",
+          "enSha256": "cd894ba140aad3ab585f6258377747037d2df9dd0f438ea0db8591ffdb895891",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין קושי יותר",
+          "proposedNote": "The limit concerns the ritual-law classification, not a clinical maximum duration of labor.",
+          "heSha256": "d8f7ed5cc5662edf057732410d0a92bab869c9f284f884cf9f0194fc4ac6e056",
+          "enSha256": "551e57dc1a9edea3c38493a82b47ff211510d19ca2165852671349ad5e07c40f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "meaning",
+          "heAnchor": "וטהרה ממקור דמיה",
+          "before": "pure from ziva, but not blood",
+          "after": "covered by the purity rule, excluding blood",
+          "heSha256": "b324b22951fcd36829de89dd697d013bfb852f70866fd4d8d64200b6fd049358",
+          "enSha256": "298cfc5f9b7baa5c7e4ff9bef46388186968684ce526d20bfbcfaf9367cff95c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7d3fa7139b9c56723ea18d499cb9a9706795bcf10b3d6af2db690341c585cad0",
+      "proposedDraftSha256": "6d158e1d02da40ad562f6a5d5bbe6adcf7708075c2e24854a84cef8aff3f0249",
+      "textHash": "8168509d",
+      "reconstructedSourceSha256": "71c2d09bf43be908cd6923fec7b587f09b095f8d1c53f8015d62206167c7df8a",
+      "words": 355,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: presumption, competing readings, rejected retroactivity, fixed-cycle scope, remembered teaching and Rav Pappa’s pending inquiry.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "הזב והזבה",
+          "before": "these women have a presumptive status",
+          "after": "these persons have a presumptive status",
+          "heSha256": "a548c2c73f8346bb8c119f93cb7db2ec58c522b42ed9692c1926a0e5042fff4b",
+          "enSha256": "e9db89e57141e8e072279bd7e88f8fd46caa785219dd481c599769abd9e58062",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שחרדה מסלקת את הדמים",
+          "proposedNote": "The premise is attributed to Rabbi Meir as historical ritual argument, not a medical guarantee about stress or bleeding.",
+          "heSha256": "92199d33d32294a6d376beee55f0e1cecc5a5562c27bc9baaad585961b64d87f",
+          "enSha256": "82adaafa304ef3d9fdef00ebcdadff1ef0cfdd27a74ff2acd6134871b7cdfbb5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ט״ו לטבילתה",
+          "proposedNote": "Distinguish the fifteen days measured from immersion from the fifteen days measured from the prior sighting, since the legal window changes.",
+          "heSha256": "989a4b542a8bb55c3ae262aef69bc8bcaf552a9878ba0c2c0ed962d55dd58b17",
+          "enSha256": "330223ccc5cc16477deab47aa7b04b1444b1d9bde277d403b0382245203351e7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f67dbde17cce5931a0fbf7297053aa5774a9f88dd9cecb5aeac28aff185f733b",
+      "proposedDraftSha256": "9abc7c2a9d5e46705342acbb77ab08e62db43edb5885996d1d5945b68a6df4b8",
+      "textHash": "62d22677",
+      "reconstructedSourceSha256": "c5e5809041c04712337c249a0a94a59ab79a30b865b18072a7d0f1d35b586452",
+      "words": 208,
+      "rangeCount": 10,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: competing reckoning, hen analogy, Reish Lakish and Yohanan, alternate reconstruction and corroboration. Raw H12/E11; last H entry is traditional colophon, missing comparative English; no invented alignment.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלמא דחיישינן לה",
+          "proposedNote": "This is Rav Pappa’s proposed inference and not a settled ruling. Rav Huna’s alternative reckoning defeats that proof.",
+          "heSha256": "ecc103c8e67619ddafab7c8ff9df909765e2aa44288cf2e713da127e9fe3c5be",
+          "enSha256": "a690a70808b91d3af31f46e9e6cc60b0f6d8a6272b6b6d4b732efdd4feebefd6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כדלקמיה נקטה",
+          "proposedNote": "The animal analogy illustrates restarting a previously disrupted regular interval for the legal argument; it is not a clinical rule about menstrual cycles.",
+          "heSha256": "0f92d1efc88ca6a20501c729e71a5efae6b091d206cfc513a1d2e3a3e43a0dd8",
+          "enSha256": "611a3d277cabfe49d07f782caafde63d87e24934abbea2697f398bad57ce65ed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דמי יתירי הוא דאתוספו בה",
+          "proposedNote": "The exception is an additional sighting that does not supplant the monthly sequence in Rabbi Yohanan’s account, not a general reason to dismiss bleeding.",
+          "heSha256": "b6d5e7ae42b711ad4d76e1ca48918165f92d7cbaf584bafcf0bd57e520ad5915",
+          "enSha256": "5580589ead8b483c1f5bfb2dc1d0adf8f6fde45430e86ddc7063399a59dcdafd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Niddah 39b g204–g207",
+        "source": "הדרן עלך בנות כותים",
+        "translationDraft": "We shall return to you, chapter Benot Kutim (Daughters of the Samaritans).",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "3171d11b5972cc6e165d58886b33433b93b945f34ba66d104ce9989a1609849f"
+      }
+    },
+    "40a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "98862bf2986f34bf971369bf4042d6d06f5070d345458183622ea85cc9c8bc78",
+      "proposedDraftSha256": "94296577bb7017b9f7ebc403f4295e440f70e334c556c2118601799930d38947",
+      "textHash": "3810525a",
+      "reconstructedSourceSha256": "0265d917c2a54ef4132e0e18a84ebbd215528fef9a3ae282301b38382e891c41",
+      "words": 340,
+      "rangeCount": 24,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: incision birth, threshold, separate textual inclusions, multiple offering obligation, competing analogies and citation of Rabbi Yehuda.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source",
+          "heEvidence": "דופן",
+          "proposedNote": "The annotation token stream begins with דופן because יוצא is the separately stored chapter-opening word. Preserve both the source and its established token offsets.",
+          "heSha256": "622d41001a2f34bb8d63f16cd04ae5274eceea74cc1e8468414a8fbb707fc819",
+          "enSha256": "8183be16069a56adc3fdb279154d7a7ac109f0c7325cf3f2d1f03a37a356aabb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "היה אוכל בתרומה",
+          "proposedNote": "This historical ritual scenario concerns the threshold of impurity and teruma consumption, not practical bodily instructions.",
+          "heSha256": "40b74dc4203febb7fc95d0acf3babf1c56f834e67fb15820f191d8c2a31383a0",
+          "enSha256": "39447cc8c2f41629b7ddb1b05ab0fa2b0bc8433df83357fed8c91fc0e8337622",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הנך נפישן",
+          "proposedNote": "The argument explicitly recognizes competing shared characteristics and prefers the larger set; it is not a claim that only one analogy has any support.",
+          "heSha256": "8877cf053d3e521466ec993f804c9357b2b2df20061a4844c2193bb5060cb764",
+          "enSha256": "1e68a0d665d753b02a0cdbf3004d4ed97804ed647ad5b6e8ed1fb645de818fb6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dd3e62bbb0ad2fc69389247e0efec91c4f8926abc5be3a24bf899944f65e2bbd",
+      "proposedDraftSha256": "e6dc4cac2f9971155c16c4e7bf412cab507361e3fe4cc753b20b1d94a74fe282",
+      "textHash": "6f43d67e",
+      "reconstructedSourceSha256": "6be08b5e6e02f211b04900e74daa3bee12e5438aa1bc20817e351e50a5655f36",
+      "words": 107,
+      "rangeCount": 7,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: Rabbi Yehuda’s exclusions, Rabbi Shimon’s broader rule, rejected extension, and distinguishing question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "הלן ... הנותר",
+          "proposedNote": "The two terms refer to distinct time-related disqualifications; the comparison uses similar English expressions, but they should not be collapsed.",
+          "heSha256": "eba70bbcc5adbd933a1850ad9d692f8a20ce99cf30a17f927f5c1435849f4c17",
+          "enSha256": "6fb0e3aeffd8b06438e29cad3b3637bf0e9f7b39ec343aec0b919818a2c848b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שאם עלו לא ירדו",
+          "proposedNote": "This is a rule about the disposition of items already elevated, not authorization to perform an invalid service.",
+          "heSha256": "1428f006e93093fac90e0e6f2e50a7fae7bba02a38e151cc40a765cd24c37182",
+          "enSha256": "546d34dcca9583aa018fcb9d48a29847a6179910b393c59949969996b4243aee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "יכול שאני מרבה",
+          "proposedNote": "The list concerns ancient exclusions from sacrificial status, including abuse-associated cases, not any permission or method to harm an animal.",
+          "heSha256": "5a4160f2aa7061699b6c8b2bf8ede31330731dd0f0489209802064577d1b9de8",
+          "enSha256": "1efd1220f9d5fa64eaf6186166ad24373f7c995681a676c8f6cb480d651c78d9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f54e9c26754c3c32971e19d379a42c6934c7ed8c7e22b8093f1e9361071dd72a",
+      "proposedDraftSha256": "c04d7cfaa2957bc99653133524c8d16f5795ccefa96cf72acd931735afbd0241",
+      "textHash": "23893e55",
+      "reconstructedSourceSha256": "945768bc35a85e7b0ca4d5db35ec918546e497205306c6ee838ce7dd08eec373",
+      "words": 203,
+      "rangeCount": 16,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: two derivations, parallel eligibility exclusions, sanctity versus altar eligibility, birth-status disagreement and unfinished answer.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "meaning",
+          "heEvidence": "פסולן בקדש",
+          "proposedNote": "The distinction concerns the context in which ineligibility arose, not merely the physical location of an animal.",
+          "heSha256": "b352eca5bfaef04b155052373b4680022d0e2d0b50d59bd9bdd9dd12abc753c4",
+          "enSha256": "996a2625afe78be78e9fe33a0c852185a067d1156d390801cc13f42fef432950",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "שור פרט לכלאים",
+          "before": "offering, The phrase",
+          "after": "offering. The phrase",
+          "heSha256": "a8cdd20a0e67bebf068bb75c76b40cb3df0116346cd10dd570acf196d70c71a9",
+          "enSha256": "641bb598ec1cc45172ee4d5242bef7e14bfb06b79bbf1f11c7ade47f8db20bea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דרך דופן",
+          "proposedNote": "The ancient classification of births concerns ritual obligations rather than medical judgments about mode of delivery.",
+          "heSha256": "f6a943ba6d8015f30ab57e17f27f660191a88e56f6b0d30e6df896e2dd8276ff",
+          "enSha256": "7917a9cddf3ade2d01f8942c4f20f6abd43e4460487c49c5c35722aa9ad88a05",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7cbccf799658953033c88cdb097f9cf97c4b5246c1a4d579fb291cfe6b2c5c85",
+      "proposedDraftSha256": "eda5880ec16ab390fa0852a0ed33912ecff8062578d3d48d0b9b338eb0d51266",
+      "textHash": "b216c9f4",
+      "reconstructedSourceSha256": "878d1315360d2e5f1a6e1bf78fdabceb738092dc5480945a2b085987b3982141",
+      "words": 376,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: rejected incision case, two independent ritual statuses, lesser impurity, historical boundary dispute, source derivations and unresolved next objection.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין אשה טמאה",
+          "proposedNote": "Rabbi Yohanan excludes the particular seven-day menstruation status, not necessarily every form of contact-related ritual impurity.",
+          "heSha256": "059d8a0d5122a6846bfdcc7e9424558c12cc9c179716796157bc6226070ad6e4",
+          "enSha256": "9103a1967155ab28e887a960f636cff13386d86c4dd5835ac8fbf0ae2c9c4613",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כל שתינוקת יושבת ונראת",
+          "proposedNote": "An ancient textual definition of a ritual boundary is challenged immediately. It provides no clinical instruction or permission for intimate examination of a minor.",
+          "heSha256": "0d2e8cc585e31a17951c9862d8c2564894bab710c7d90d3851fa3b4783e35236",
+          "enSha256": "eb67649de6b29054ad2920c3803ba2a29124af080e37216afbea85d7ca8edd1f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כאן במשמשת כאן בפולטת",
+          "proposedNote": "The distinction is between the scriptural exception for the original event and the separate rule for a later discharge.",
+          "heSha256": "b771ab3a296a79a2da4d5b0851981e31f0babe0256cc81d9db3713612bd271c9",
+          "enSha256": "3c5a576a0e80bcb38cc5353a18be82fd1c73f7d3baee0b886a508976a884ff5f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
