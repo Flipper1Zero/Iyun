@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "86a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "20e7114434266d98b4cd7291b93dd672061cacab3eaaaddafa3fc1ec62e3d148",
+      "proposedDraftSha256": "ab9206feb1339eea32b7f1569131e575b5baf1676a3d96c1a6b327ce095448a1",
+      "textHash": "52b86b29",
+      "reconstructedSourceSha256": "4b28248faa35bfbc330d59538eb1a7f854f041c1347aa3e4cf8d68a74bf56ad0",
+      "words": 129,
+      "rangeCount": 7,
+      "oldRangeCount": 5,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: sale before and after transfer, pledge, redemption control, ten-year pledge, fixed-end objection.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "גבי אשה מי פסיקא מילתא",
+          "proposedNote": "The analogy explicitly distinguishes a person’s retained bodily autonomy from the historical legal right to her labor.",
+          "heSha256": "04b2edf7443e7d141708549b3802ce0939e4c505e4609bf20c59872945c14ffd",
+          "enSha256": "cb0716cafcd36dec643226962546035b256f8ba808522c5524c396ca7c0741bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לעשר שנים",
+          "proposedNote": "The ten-year analogy is a proposed solution, rejected immediately because the end of a marriage is not fixed.",
+          "heSha256": "f3f188a0c221564cc4676119db946ff9b9cc36cacc87ee5bd501d2c28c703533",
+          "enSha256": "eea3929a7e4201655fa1d7dce7c7aed84020cc06b97febb9d04a2467bccf5ae0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "86b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f0b05a5dda3e12fbcf35b410d885a0364e2d40430329ba787b3703b352863a14",
+      "proposedDraftSha256": "cd6ee6e35f7d8bd89cfb40b0327c7edcb18fbbbd181637e6867821c2215e46c1",
+      "textHash": "d5eac780",
+      "reconstructedSourceSha256": "809fd242aeacfaac81db3dec1ca1d0aedc077bc25177e243b89b0c9e36325c57",
+      "words": 72,
+      "rangeCount": 6,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: konam and lien, Rava’s examples, further divorce concern, mistaken annulment identities and precise verse.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דכי קדושת הגוף דמי",
+          "proposedNote": "The analogy to inherent sanctity explains how a konam can override a lien; it does not mean any vow can never be dissolved by the recognized procedure.",
+          "heSha256": "01c6a6cc5f966a1af12b80a50f796d44c342fc989c932e27683e04f2979895ac",
+          "enSha256": "0f7e464ef68b53e61d6ebe066971a63dbfe59b550854bf7153e641fb61e5dd0b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "מפקיעין מידי שעבוד",
+          "before": "the debtor loses his ownership of the liened property",
+          "after": "the lienholder’s claim against the property is displaced",
+          "heSha256": "363bee9766661d0d460f1588dc9cc77ea14245b4788876ff13f5a2e5fefa0e27",
+          "enSha256": "1b7526b600e8c1d066eba0311153c57f52e0b7346fc4710ea7740c2bb14beeee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תני ועוד שמא יגרשנה",
+          "proposedNote": "The additional divorce concern explains annulment even on the alternative approach where the marital lien remains effective for now.",
+          "heSha256": "e6f6d0aecc7ff4e0d3def4cb2752ac513c96147252af9d98990b562f22ff5654",
+          "enSha256": "1687ad52c5124eb12baf52766339e6939a43bf28534936a479edca78a0db2b18",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "87a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "790ef26e8e52f03ee3b9961fb8c60d64ab0d45190873e3af48fab40f757c99e4",
+      "proposedDraftSha256": "83d3d4c060987c58d936402dcda8df139ff10052166e7fe69291d158de483560",
+      "textHash": "8c519c0a",
+      "reconstructedSourceSha256": "a797701ab2b1d7ea0a0365b34ebc25284a66011e083a016828741a23525ef27b",
+      "words": 208,
+      "rangeCount": 13,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: mourning garment contradiction, specific and vague reports, short speech interval, exceptions, combined and distinct vows, Rabbi Yishmael.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "יצא ידי קריעה",
+          "proposedNote": "The baraita initially appears to validate a mistaken identification; the two reconciliations distinguish specificity of report or immediacy of correction.",
+          "heSha256": "7fdb0b09b7e3f4bdc2607324655ef05c29916f21560a774d8b64fa5d200bf5e6",
+          "enSha256": "447e95735ac33c507d914824d4d44bbc221bb1ecf3bce2ec02efb7520202431b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "וכמדומה שמת",
+          "proposedNote": "This historical mourning example concerns a mistaken assumption, not a clinical standard for determining death.",
+          "heSha256": "9cfa99590b76fcbb1f65e5ff62fe51c1ed1cdf8b4ef18e4efd2a9d48f582fef7",
+          "enSha256": "56217cc73c7f09b14395029a47f37056ace32a963751f27247dc9a882c55a483",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הרי אלו שני נדרים",
+          "proposedNote": "Repeat of the tasting expression creates two vows, unlike affirmation or annulment of one shared formulation.",
+          "heSha256": "9ea232f23343933bd38d9bdbedaeaa1c85d30689766577d75904fe5031216048",
+          "enSha256": "5bf679e11b993427a66d247a54c615027fbf9a9ae45df02222b3fa620628155d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "87b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "24a53ce2ecace8ed174144a6a21fe6f43205e059fa0e8a2277e93e6052108fb3",
+      "proposedDraftSha256": "baa03c90268493454c4f247d2eaa240bc2c6cbd7c08ba55a0d193925093472c3",
+      "textHash": "cad07ad8",
+      "reconstructedSourceSha256": "f40e15ec588fb2504e90dd662ccfe15adc0a6059c8c61cd8b2c55421d8f5fdc8",
+      "words": 135,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: tannaitic wordplay, partial confirmation, repeated formula, ignorance of power versus vow existence, exile comparison.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מה יקימנו ממנו אף יפרנו ממנו",
+          "proposedNote": "Rabbi Akiva equates the scope of the two verb forms through juxtaposition; Rabbi Yishmael rejects the comparison.",
+          "heSha256": "034be0af6b276a34dd39ee12841e41529767d5fbaa59f01116dc1593cc55ad95",
+          "enSha256": "4c07183940844add13ef58d9c15419bf05bcd198948c00d1340d568e5241733b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מה שקיים קיים",
+          "proposedNote": "The Rabbis distinguish the part actually confirmed from the rest of the vow; Rabbi Yishmael and Rabbi Akiva agree only that confirmation of a part confirms the whole.",
+          "heSha256": "907197b8384878f54e46036e08264de166cfc337a4a87737d95cce50b2b165d2",
+          "enSha256": "3437ca2d56363c44bcfc2589b71c7c833888df61350615aebb9e684a9788ccfd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "פרט לסומא",
+          "proposedNote": "The dispute addresses scriptural interpretation and historical exile liability, not general claims about the abilities or responsibility of blind individuals.",
+          "heSha256": "d0a964ab6c61e3fd2c9adedfea968b8e0ce286878b44853a2a1dffd2d1322e7c",
+          "enSha256": "d221b87a6c798caa9a6b7cb12278670b0f6ffdcf23d2f0701957d5bb36f9c2b0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "88a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "db7d8d02dad43532201c182e7670e3da06b4ba713a9a69db4b4658229f14661a",
+      "proposedDraftSha256": "7f1019ba6bbc89f737f8e0e48a7499817e744f38f665b531212dff8eedb5877d",
+      "textHash": "687e7c08",
+      "reconstructedSourceSha256": "845a13318b8cea3b96d7a129aaf2916045942269f5d86a65d468b47a91b8e933",
+      "words": 145,
+      "rangeCount": 7,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 4,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "4 pairs checked: distinct verse contexts, both inclusion/exclusion arguments, gift restriction, Rav/Shmuel dispute and objection.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "סומא לאו בר מידע הוא",
+          "proposedNote": "Rabbi Meir’s argument concerns visual knowledge in the specific historical case; it does not assert that a blind individual cannot know where others are by other means.",
+          "heSha256": "fd14ffce6d3da4b8fb855bcec0f4c2a9147569dc5890b0fc16e9bf2c88ca9b10",
+          "enSha256": "1c45cfda97732767f2a4c2dcf732fed769a5d312f09978e586ed60e4499c7e0e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שלא יהא לבעליך רשות בהן",
+          "proposedNote": "This is a historical dispute over acquisition under a gift restriction, not a blanket modern rule concerning marital property rights.",
+          "heSha256": "5918ec2aeb4af47b4de7a8814a0b8123bfd45c8bbc128b203eea226c4b78eab2",
+          "enSha256": "0b9635d0b7d18a944ec3e32b929ae2e317df0a83cb30a7c42ab5ecfd00ac48c6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מה שתרצי עשי",
+          "proposedNote": "Rav and Shmuel disagree on the sufficiency of granting unrestricted use after excluding the husband’s rights.",
+          "heSha256": "f52a8fd1c996d1edc192f9496a39b8c6039d7290e803eda48f50a6d01229845d",
+          "enSha256": "3ef43b353b86620c07890e2ba03ba47431f57ca304aee4b75cf0711bca4004f2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "88b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cf2c51e0ad4f78467c537ecd8718c14ebaca72cf4e621d8423d6bf9143089365",
+      "proposedDraftSha256": "81df64e9d3b40cf1450d3dc2edbfa7e6dad94be2cde73bed3fcb2b0fb8d782b6",
+      "textHash": "fa05cb6d",
+      "reconstructedSourceSha256": "f0a1eaf1c34576a4986e6015172b807c3387b1e138eca3c76d8b065d36eaae94",
+      "words": 140,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: Rav’s attribution, eiruv contradiction, acquiring for others, baraita and courtyard solution, prior vows.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "יד אשה כיד בעלה",
+          "proposedNote": "The comparison concerns acquisition under the specified historical legal category; it should not be generalized into ownership of a person.",
+          "heSha256": "8cd5f41b9a651935762a6324958eb9b2d9bd0ffddf521028db7cdb20e3dbdac1",
+          "enSha256": "d170cbbc68e9ce28d91aac803b3f5fe96b1067063ebef9c152dffaf43d858f3c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "[על ידי]",
+          "proposedNote": "Preserve the bracketed source wording and the unusual address from Ravina to Rav Ashi; do not silently reassign it to Rava.",
+          "heSha256": "c823c7d6d149a64522c49d1c31624c697f5f9f21c4e4a75ad032b8e25f9785a2",
+          "enSha256": "26dca3a75e5520749fbf1711dc419666e96dba7658f72c5b5fc2634428ee0124",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מגו דזכיא לנפשה",
+          "proposedNote": "The answer limits the earlier Mishnah to a woman holding a courtyard in the same alley, allowing acquisition both for herself and for fellow residents.",
+          "heSha256": "b9857d944fe18b19bdc6fbd1c04228163388686164f2b8c027bf37a424f555d6",
+          "enSha256": "8b8dffe1c4a9c50680b44f69f9dbe42eceb2b989b40e764d5da34c9814fa658c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "89a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "548ecd4471938b86002cd3cbde20d59948d18b6f02e743cef4526d201b85f0d5",
+      "proposedDraftSha256": "86a572fde4488b5e39ede587dbfbbf2069c646f89f83962ba68d56d30dedcf05",
+      "textHash": "294cd0b1",
+      "reconstructedSourceSha256": "c7713e2b886ff9a39aab7ccc6642d7db898504821c39716496e3e368355e3470",
+      "words": 204,
+      "rangeCount": 9,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: delayed vows, interrupted jurisdiction, marriage-triggered contrast, Rav Hisda and Abaye, two general rules and list beginning.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שעה אחת",
+          "proposedNote": "Even a brief departure into her own jurisdiction breaks the previous authority; an exact clock hour is not the essential distinction.",
+          "heSha256": "96ee7552430b1dc73cc6eacf514b92af673c7b6d50a713cfaa366cadc7055ac9",
+          "enSha256": "3c8a00339f84c238c3ce20717af9b586012fc83dfa8f809fbed251cb245c07e0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "וסימנא ילל\"י",
+          "proposedNote": "The mnemonic preserves the two authorities’ reversed positions for marriage-triggered and divorce-triggered vows.",
+          "heSha256": "381a66518c52de97970e315aecc256cb86cfb9e88c7ebc9a1c85059fae14147d",
+          "enSha256": "d28cb4e647355885b2f2b1748946a7de95c0720016e6efd7a93885ad0e51457b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שלמו יומי ולא נתגרשה",
+          "proposedNote": "The date-triggered case is distinct because marital transition need not occur by that date.",
+          "heSha256": "76124326270c31ba06e106466c83a490cd8c132b5210823f6f7213ccdd330d88",
+          "enSha256": "eaf4be50deaa14a5c006a884645ae348130a55ad838cff6ff817cf8980cb6adc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "89b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "abb57602617a1d4b72ec359d1223f24e4c55d83a5e615d1672c8eaa99e435be4",
+      "proposedDraftSha256": "60486b96daa5396d95f7dccb88bbaa34daebc66f1e248ff4dc489d633a9dbd59",
+      "textHash": "5e4a0cbc",
+      "reconstructedSourceSha256": "c69d6bb8040c03dbc35fc1ada47c84f152c3827341b82b8026465fb53c9668d1",
+      "words": 146,
+      "rangeCount": 8,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: nine categories and three grouped types, conditional benefit, conditional intimacy in historical legal context, narrative continued.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "יתומה בחיי האב",
+          "proposedNote": "Orphan during the father’s lifetime is a legal metaphor for termination of the former authority, not literal bereavement.",
+          "heSha256": "030c33a3754f67c61342470f8c3187b137eddbc38d3b0b8d227c1ee2e71aba09",
+          "enSha256": "336988f8c13aa9212abab4e3bccd2a6ee2b2a8e9f50b2456fa245a42fbe36867",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אם אני עושה לפיך",
+          "proposedNote": "Rabbi Natan opposes annulment before the condition activates the vow; the Rabbis permit it.",
+          "heSha256": "4dddf7020d695f57a5e6a2282120bc6bb5e5b8f2118935b101799061834a992a",
+          "enSha256": "2cb93d06f79fe37cf5152391d0e502e07c2058375c1765d98faa68815e416fc2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אם משמשתך",
+          "before": "Rather, she must engage in sexual intercourse with her husband, as she is obligated to do so by virtue of their marriage, and she will be forbidden to all other Jews.",
+          "after": "If the stated condition occurs, the restriction concerning other Jews takes effect. The discussion concerns historical annulment authority and does not imply permission to disregard consent.",
+          "heSha256": "fca9e603cfdf9c88ff693da9b3ed1c403d032e459bbe9858727ca75ba229960a",
+          "enSha256": "de0bee5d87cb9a64662273fdeede3e942a286d190d80dc587dfb87f792aef191",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ושבשיה ואינסיב איתתא",
+          "proposedNote": "The narrative says Rav Aha misled him into marriage, triggering the vow; the sequel must be read on 90a and is not inferred here.",
+          "heSha256": "2b987b7eb6a2f7890006999d52bf7474a94ff049290d9c3bf3272f996769e3b8",
+          "enSha256": "b1608416c61c9ffcd84e11163fa6f2403c2f0d27c0ceb12d0b8cc3e44f75fcb2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
