@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "62a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8afab83b88cf717e1d01e2df8fbb29d5c22ba21fe18b31593761ed9fa73ff680",
+      "proposedDraftSha256": "f170b8bd1b4539a2635f08a76fa8ba967cc1c8169893e13f459efc1d87425889",
+      "textHash": "a4501daa",
+      "reconstructedSourceSha256": "b2d42006199e1cecdc4af4d9387d62d9a563c5a18370851929dbf39582f089fa",
+      "words": 361,
+      "rangeCount": 18,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: double conditions, ritual examples, mistaken assumptions, future status, produce and control.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "קשים לגוף כחרבות",
+          "proposedNote": "This is a traditional figurative interpretation of Isaiah, not medical or nutritional advice.",
+          "heSha256": "890eb14508c1998d21de752299e926d9472f3001c912fec9f06ca448d8668103",
+          "enSha256": "abc26eecce1412d3d6e43ebddd768d23fc2060e4be40b1a8843ec9d24531bf2c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שלישי ובשמיני",
+          "proposedNote": "The passage excludes moving the second sprinkling to day eight even with a longer interval; it analyzes ancient ritual timing.",
+          "heSha256": "68093cf7395d943b912c292711688993ce74967632e450d392884cce33be320a",
+          "enSha256": "6eb7575a6b181749697963c9cd85ac07961e388e590bbb6edb7ea5c2de2adccf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הוכר עוברה",
+          "proposedNote": "This is an ancient disputed legal case about future status, not validation of child marriage or current guidance.",
+          "heSha256": "f6fb9faabe8dca007103b7f30ab7be9d9b40fe6275c46f1513c82de0b9a41a44",
+          "enSha256": "2c793b6691981e6e05f6438e4e6949178463f75c3490373ff2f06c5a8b99c98e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "62b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "095c3300cf61f7c6b1b62bbf244c1869555f0582b3762ed85f69b83b345f1b5b",
+      "proposedDraftSha256": "62338584403030b00167ee8db3ab9d1bcfcaa81d7984bedf8a6dc7ec6eff2b21",
+      "textHash": "f2f4bb20",
+      "reconstructedSourceSha256": "d820bf0f156e3b7a59fd0056fe114a3f710fca1ed87226bf146009fd076e5fbd",
+      "words": 352,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: conversion court, emancipation and consent, deferred teruma and growth variants, Rabbi Hanina and Abaye.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מעיקרא בהמה השתא דעת אחרת",
+          "proposedNote": "The wording reflects the dehumanizing classification of enslaved persons in an ancient legal argument; it is not an assertion about their humanity.",
+          "heSha256": "f66d2553a945d5e4adf78f15a292f995168ce8a8a1ad4f73733f96cdd280d672",
+          "enSha256": "b5a868a1f2c3ef20110b9f3908cfb83a905d76a986ab42ca57f5a88d10a9daab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "שחת דבי כיבשא",
+          "before": "which is not watered",
+          "after": "Fodder in a field that depends on rain rather than artificial irrigation.",
+          "heSha256": "5c0e52a61056e9c12557d9390490c6fcd2839d0194f1a0ff415af10a1f06c8f6",
+          "enSha256": "4d214ae14aa40b87ce46d80dcbe7f5f3292b00363956f26fe069ed988e86e857",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כשהוכר עוברה",
+          "proposedNote": "The second version confines the analogy to observable growth or pregnancy; the discussion of future betrothal is historical, not an approval of child marriage.",
+          "heSha256": "ea2cdeebb2b393c761c5acca7db9d5dacef0018b03ef9f4db40909f38e21f118",
+          "enSha256": "d90105494c6e13000c31ad220fb3eaac76f5c35fd8e22a7da07c11f9c6bfd319",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "af1d3e308b04f8e23fc76f2fd99bce2be33a5b3cc19b1295bcbb3b7274e591f5",
+      "proposedDraftSha256": "46cb8a04aad9bd97b1687642c8d2de811a7edd30cd477cb1fd79c6e3b7112b1c",
+      "textHash": "d4189ea8",
+      "reconstructedSourceSha256": "7cc584bced0788ce7c2893e820a3408cb61fbbaca07ae8eb390f77f34c2d9236",
+      "words": 337,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: future transfers, existing hands, wages and separate conditions, father’s approval.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "על מנת לשחררו",
+          "proposedNote": "The historical emancipation case illustrates future legal effect; it does not legitimize enslavement.",
+          "heSha256": "8baf714f9cecbcbf2d387f7fca5108583b0cad94a9224c0065190bac272de17e",
+          "enSha256": "be36045c41854fdfe6bb8bff371ca662dcd323fc832fade0e3346bf29e0d2ede",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "היינו רבי היינו ר יהודה הנשיא",
+          "before": "Rabbi Yehuda HaNasi is the same as Rabbi Yehuda HaNasi",
+          "after": "The title Rabbi and the name Rabbi Yehuda HaNasi designate the same person.",
+          "heSha256": "e1046e7bcd1fd2d21e3ecb5287a393931741eace0323d8e5a6cbecf6feab5fe6",
+          "enSha256": "baffdbe892e8b2b7cc26baec3deb6d8e737fce3cc5f1add105612c6422df3f7a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "בשכר שהרכבתיך",
+          "before": "she has already done the action",
+          "after": "He has already provided the promised transport, so its wage is now an existing debt rather than fresh consideration.",
+          "heSha256": "88a0e0384f3863bf105efae02a86d2f31a5bfda5114a39b2a4f30d9e48b62cff",
+          "enSha256": "72d65f4a70f76f0cf7563f65d067959acaf0fcb4a29e198168ac88730f2372f8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4ba1199e7bbbc4d7d3202d797a4571fdf09ad8f66289a613de15b4ecaeffbbab",
+      "proposedDraftSha256": "6b12ff95e3fd0b4db7e4026a278def29f08ba328781e4902da59bff2e28a7c68",
+      "textHash": "18a80daf",
+      "reconstructedSourceSha256": "f59af80115e041439e812e2c102266880204ac4e35d84bd1dcdcc2f1e784a0ee",
+      "words": 353,
+      "rangeCount": 26,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: approval silence, contested betrothal, credibility, punishment thresholds and Rav Hisda.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בתרי טעמא ואליבא דחד תנא",
+          "proposedNote": "The preference is attributed to Rabbi Yannai, not a universal rule for every mishnah.",
+          "heSha256": "90ba9b72b6aa960ed3ebb53821f251909c40cb2c222b7c59fd919195719fb310",
+          "enSha256": "7078db1f0734e243102d158cdaf94cf9f731f568e288fe49213cf489d1ea49c6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "קדשתי את בתי",
+          "proposedNote": "The ancient father-mediated betrothal rules are studied as historical legal material, not permission for child marriage.",
+          "heSha256": "d23c9931c1a3909e301c662816051780892456ef46643ac62e5c4813499f8a61",
+          "enSha256": "d27af824fa1e50b6d73f757d01285fd8c2c9772a3b87adf175a4b0d00f6f7e31",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נאמן לקרבן אבל לא למכות ולא לעונשין",
+          "proposedNote": "The topic is evidentiary limits in ancient legal categories involving minors; it does not authorize sexual conduct or punishment.",
+          "heSha256": "eb56ad9c95681927e7fe2081623b6a006518a0a2b1a4746d4c059a50b6f5e7bc",
+          "enSha256": "e8ae0f9ceb3c7c7a83c1e0e9ebdcfc0242fa0cc0c1ab9d1c7b5a12dd3b4cedb6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "64a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "266c8cec5bcc1d7bbaabb31382f1a898fc8c1a8ce677b6ac60badfda2add5df0",
+      "proposedDraftSha256": "31eb73074cc4318433907194c2ee0f1db118134b818670888579b255644352bf",
+      "textHash": "3e0c1458",
+      "reconstructedSourceSha256": "6e0f6f892c6b5858591582cbac966cafd730f82fd659a0d946ce2706d51243d2",
+      "words": 368,
+      "rangeCount": 17,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: father’s evidence, priestly eligibility, rejected control rationale, marriage versus captivity, deathbed reports.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כשהיא קטנה",
+          "proposedNote": "This ancient rule distinguishes evidentiary status at different ages; it is not current advice regarding minors’ marriage.",
+          "heSha256": "f5808bbd2c3791d938ef6df7898fcfb7e3d3ba3b02b589880d1272ae83a1f030",
+          "enSha256": "5f888634d7f7d0befbcca9fa0f9df9ab4993e7d6a094be8f5bc3d020f967ec4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "לא יקח ולא יחלל",
+          "proposedNote": "The pinned annotation’s parenthesized references differ from the comparative witness’s Leviticus 21:14–15. Preserve the source wording and flag the reference discrepancy.",
+          "heSha256": "665ef028ddcec8e53d0d46c8c5f76705211b631f582747cde7d1fee81b0227ba",
+          "enSha256": "f3132f0f2b99c4fe0ac5a5981ad9032ceeb82bf3940edee1e04558ad08892d7d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בשבויה לא הימניה",
+          "proposedNote": "The special parental credibility is limited to the specified marital report, not a report of captivity.",
+          "heSha256": "1c5e678cc735128f7f8404fa522f40c84e43b059fe68e2829fe355d11b7304ef",
+          "enSha256": "911ae0cd7677882fd68bdc6695340673ba4a6c34e2c47b01a7d3f8a7576213bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "64b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5b0a76699728821ca0a852145f6ad705ee762bd1976d3866a95536fcc937f0e1",
+      "proposedDraftSha256": "e9d6bddc57c438a1a42ab0d1ea2259be7285622acaf91bed27bde2fb3d018c6e",
+      "textHash": "43c5cbf3",
+      "reconstructedSourceSha256": "ddb08c2cf45f1bd9f50764b51d9b4ae67db9998506f9de27af050ed4ff853c45",
+      "words": 367,
+      "rangeCount": 22,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: presumptions, ambiguous daughter references, agency, two groups and Passover terminology.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מה לי לשקר",
+          "proposedNote": "The dispute is the evidentiary weight of a credibility inference against an existing presumption, not whether lying is allowed.",
+          "heSha256": "ab6b2fedfc35011c88ab62e3dbdf4a969e577b741c9e0b2240ecd943303a3c48",
+          "enSha256": "2329fd38b75d0bf4a5acfec5f092bfd2f5bef8988c9290b1cfe3387bc90bada1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מצוה דרמיא עליה",
+          "proposedNote": "The ancient patriarchal duty is the text’s legal premise, not modern permission for child marriage.",
+          "heSha256": "df28cfcb2b6023c194691224ceca53b6bdc7b62ad80f6f8c8814ed640e1aa031",
+          "enSha256": "6f3e1585a04921532b3bfae3c131e8a33f50d743c0b90e7f249858ae6e137c07",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "מוחלפת השיטה",
+          "proposedNote": "Keep the original Nedarim attribution distinct from Rav’s proposed reversal and supporting baraita.",
+          "heSha256": "e111904545091eae163bec3ac09827b5bd6dfa05cbff7aab92234c3780158455",
+          "enSha256": "2d6de6d52cd0e562cef8da6bd5ddf43ea5ca49688311cd418481cdf54fbbee24",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "800c63e67a83e8fa4f74e506a3462a22f18b6a4631db8e5c011f9dfdb2d1c61e",
+      "proposedDraftSha256": "e9ad634c5e1e75db07fd0f379e9b793953887a504f71548e5ece99f0cf90585f",
+      "textHash": "0962621a",
+      "reconstructedSourceSha256": "ca7be853ec1e24ccd90a46dd921f6d197bc1ec9aa9a21d5586bae45643e672dd",
+      "words": 474,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: middle daughter omission, Passover wording, conflicting assertions, get and ketuba, single witness and seclusion.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "אלא גדולה וקטנה",
+          "before": "an adult woman and a minor girl",
+          "after": "An older and a younger daughter in the second group; the issue is relative age, not attainment of legal adulthood.",
+          "heSha256": "8ee27051405875d842e270d1f828192f57f66621b4762772c44b4733f1e1b3a2",
+          "enSha256": "199873b698b7d3ca0323bcf3727091ce5214279e127daad2c6d4a5c82b5b3c5d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ותיתסר ברתה בדיבורה",
+          "proposedNote": "The proposed extension of credibility to the mother by rabbinic law is explicitly rejected.",
+          "heSha256": "72cd4df71d1832457409751cbcf27157f91c4a89f52dba897108424f43db75b5",
+          "enSha256": "51ca70a29a591ec3b0d2575ebc4e968e8fee651c7231bb333a3d491a7a82a1cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ורפיא בידיה",
+          "proposedNote": "Rav Yehuda’s hesitation is separate from the decisive report of Shmuel through Rav Nahman.",
+          "heSha256": "f7d8e338d3ad304a439928ab65c7f7f236f36a5bbbd53cbde21bad0b365e7a4d",
+          "enSha256": "6f1acb4a01d48a562f91acc0ce299a300848ed9ca6616612547e372b1083828a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5e6f8741f2e6deab7eb7514cd7ad34bac5d4a0fda75990d7e3417e34921fbce2",
+      "proposedDraftSha256": "ed0e482a5375ffd5b02c9d49713c66f589b32c022edbb7b26541b70020acc75d",
+      "textHash": "96a5db93",
+      "reconstructedSourceSha256": "15a72c9b2c5dc6b2910ddcd574042bfe37ab8f40f8d9b27d6e0c8c4d577afa46",
+      "words": 370,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: witness inference, two reports of Great Court, disputed bundle, admissions, property witnesses, silence and ritual evidence.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "בי דינא רבה",
+          "proposedNote": "The two reports identify the Great Court differently; neither should be silently substituted for the other.",
+          "heSha256": "a697b2b7ad87d51d75391f58a7913561810561ca80c377c4fcb4b1fb15b134d0",
+          "enSha256": "77cf04b2d2b43fcefcbdbccffee87b188cf10de941ce08da17f95ab13276c779",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "וזה עבדי",
+          "proposedNote": "The rival claims of ownership over persons belong to an ancient hypothetical and are not accepted as legitimate contemporary claims.",
+          "heSha256": "8771b61f1b54932ad3a405249b9f7f8531ddab2e77a6b2bee98c221a6ecc401a",
+          "enSha256": "b64b515966218df7d624ef9d98d2fb97ec14567ef7ad1392f73e9c2615a27deb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "למישרי לעלמא",
+          "proposedNote": "The proposed need for two divorces is narrowed to property collection rather than evidence that either marriage exists.",
+          "heSha256": "9e481bd8d8f917eff46184d9a4c257a318aaa05115ee79a86605a068d7be46cc",
+          "enSha256": "cc9084069395646e7ce69b12b516d4d22e39acf23d5ff98daa2c38698038d88f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
