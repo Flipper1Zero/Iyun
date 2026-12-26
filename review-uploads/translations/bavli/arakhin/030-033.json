@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Arakhin",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceProvenance": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/arakhin/build-review-source.mjs; not live reader readback. Loop i=2..65, cwd adaptation and stdout-only map SHA256 56b6861e0628b6ae3f24a517f839dd30d554f2a5fb299400573acc01e26420aa. Input SHA256 Hebrew 1a25d9524ec1d35eee64749794e158a24bfa10177bc9c6db56b4fca6adbc9ed4; Davidson English b578acdff2fb375387393da1a17ed0474dbd4cd1555a4357300439d218d2c139; merged Hebrew 9b39eff71aae736aecb994f03ed3dad4d55b19fe27b4525c667956766ae9b25a. Davidson CC-BY-NC contextual compare only; independently worded corrections, preserve attribution.",
+  "witnessSha256": "56b6861e0628b6ae3f24a517f839dd30d554f2a5fb299400573acc01e26420aa",
+  "reviewed": [
+    {
+      "daf": "30a",
+      "segments": 20,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "30b",
+      "segments": 23,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "31a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "31b",
+      "segments": 19,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "32a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "32b",
+      "segments": 18,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "33a",
+      "segments": 21,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "33b",
+      "segments": 24,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "30a",
+      "kind": "cross-reference-precision",
+      "proposedIndependentCorrectionOrNote": "The comparative witness locates the cited baraita at 29a, but exact earlier discussion is 29b ending with the restitution determination.",
+      "status": "draft",
+      "translationIndex": 1,
+      "hebrewWitnessSha256": "82779563c59d304cf59b6e758ae06c196d9e77f6f62a049b617f15102e492592",
+      "englishWitnessSha256": "59c5efa297c568fbdaa93d6b527fc86f99b051a2350e661fb39a06e8808d4a77",
+      "independentCorrection": "Abaye’s question concerns the baraita cited at the end of 29b."
+    },
+    {
+      "daf": "30a",
+      "kind": "formatting",
+      "proposedIndependentCorrectionOrNote": "The comparative witness lacks a space at the sentence boundary following its question; no semantic loss.",
+      "status": "draft",
+      "translationIndex": 11,
+      "hebrewWitnessSha256": "312c4f5291ab2a406dd5d454ebeb872c6895075b835d00c82c1e6a4838afe3b8",
+      "englishWitnessSha256": "f27e0352648a1109c5df88693d0e095f2fa40c840f8214906a66c4cba796a6a2",
+      "independentCorrection": "Separate the question about the original sale price from the proof that follows."
+    },
+    {
+      "daf": "30b",
+      "kind": "scope-precision",
+      "proposedIndependentCorrectionOrNote": "The source explicit produce phrase is פירות שביעית; the comparative reference to Jubilee produce is contextual extrapolation from the quoted verse.",
+      "status": "draft",
+      "translationIndex": 3,
+      "hebrewWitnessSha256": "b64aa2b207a4120ed41a615eef60dc1f30c4407b2921c4ba3679408ba6642865",
+      "englishWitnessSha256": "f0f187535312f657ef4917db072a8992fd1bce043d5d443fbf201c503778d69f",
+      "independentCorrection": "Rabbi Yosei describes commerce in Sabbatical-year produce; the adjoining Jubilee and sale verses supply the exegetical link."
+    },
+    {
+      "daf": "31a",
+      "kind": "calendar-precision",
+      "proposedIndependentCorrectionOrNote": "The witness describes Rabbi's own use of תמימה as adding the intercalary month, although the next side expressly distinguishes his 365-day measure from the Rabbis' lunar month count with actual intercalation.",
+      "status": "draft",
+      "translationIndex": 8,
+      "hebrewWitnessSha256": "6e465ea0ad5ded998185f8ef2f8e3579fc219204e9d87f2808c99674ca5d69f3",
+      "englishWitnessSha256": "fca5083586accf247f4f4995de184d89759168295616573cab81445d5e110c57",
+      "independentCorrection": "Rabbi needs ‘full’ for his own year-plus-addition interpretation, so he derives both date and hour from the completion-of-sale-year phrase. See 31b for the distinct calendrical measures."
+    },
+    {
+      "daf": "31b",
+      "kind": "actor-precision",
+      "proposedIndependentCorrectionOrNote": "One comparative sentence says the buyer cannot redeem from his son. The context and mishna concern redemption by the seller from the deceased buyer's son.",
+      "status": "draft",
+      "translationIndex": 2,
+      "hebrewWitnessSha256": "391a5915bfd49bab3ad0c34f06da2372a87ba5e4cf980f556da91f93ba9e7958",
+      "englishWitnessSha256": "3760f2d0166442d846adc3b7cf00fe494f586e7ae3870d7406080ae70d01a7be",
+      "independentCorrection": "One might have thought the seller could not redeem from the purchaser's son, who did not himself purchase the house."
+    },
+    {
+      "daf": "31b",
+      "kind": "object-precision",
+      "proposedIndependentCorrectionOrNote": "The witness says rights to the field even though the subject is a house in a walled city.",
+      "status": "draft",
+      "translationIndex": 4,
+      "hebrewWitnessSha256": "75aa280ca1357b582f40e18608e263e14cddd3150ff70be9836d2f5dcb8fb644",
+      "englishWitnessSha256": "b833b8c957eb1f1f71a7e999f990442d1ce8ccdb08a6d29419e6dceece9741a8",
+      "independentCorrection": "The first purchaser transferred to the second any right in the house that would accrue to him."
+    },
+    {
+      "daf": "32a",
+      "kind": "literal-scope",
+      "proposedIndependentCorrectionOrNote": "The witness adds that fields contain no items, a rationale not stated here. The Hebrew derivation is the contrast between בית and אשר בעיר.",
+      "status": "draft",
+      "translationIndex": 5,
+      "hebrewWitnessSha256": "aa1a81d41dd1a9067a7014cc17c9a97d19b8791b144f58d4ec415bdef8661ca9",
+      "englishWitnessSha256": "4b23052a1938945c28974bb0e1995358f7e12d1174ac4931e52161d41c5d04e1",
+      "independentCorrection": "Rabbi Yehuda uses the in-city phrase to include the listed structures, and ‘house’ to exclude fields."
+    },
+    {
+      "daf": "32b",
+      "kind": "numerical-error",
+      "proposedIndependentCorrectionOrNote": "The Hebrew cites Ezra's congregation as ארבע רבוא אלפים ושש מאות וששים = 42,660, rather than the witness's 42,360.",
+      "status": "draft",
+      "translationIndex": 14,
+      "hebrewWitnessSha256": "f7759d0491fc229ce96376275760ac3ca88ea0b42379c008b297d13fef46aae3",
+      "englishWitnessSha256": "5ab852a729ec31aa6eb06212bd5adf472a86ac40dba9240fe97cbfe9c1af5b83",
+      "independentCorrection": "The entire congregation numbered 42,660."
+    },
+    {
+      "daf": "32b",
+      "kind": "formatting",
+      "proposedIndependentCorrectionOrNote": "The witness misspells arrangement. Meaning is intact.",
+      "status": "draft",
+      "translationIndex": 16,
+      "hebrewWitnessSha256": "61ec4fb5a448092e936cf1a70b02ccba213243428afb6f03d95be86197f0e426",
+      "englishWitnessSha256": "e710e327fe69066f3333fbc3108a8af7cf1962325bca48881441081450842805",
+      "independentCorrection": "Use ‘arrangement’ in the English explanatory sentence."
+    },
+    {
+      "daf": "33a",
+      "kind": "location-precision",
+      "proposedIndependentCorrectionOrNote": "Rabbi Oshaya’s contrast concerns property already redeemed from sacred ownership; the field transfers at Jubilee from the redeemer, not the Temple treasury.",
+      "status": "draft",
+      "translationIndex": 17,
+      "hebrewWitnessSha256": "f86590ed2f089a8d15040a19c09ba7899c0ad6c09ccb90ee59b340371eb86672",
+      "englishWitnessSha256": "2bb12e42b976dcbbfc0cbeaa20f0840a03181bf79c6d60f20a5710e022e08161",
+      "independentCorrection": "Only the ancestral field is specified as transferring to priests at Jubilee despite redemption; the other redeemed assets stay with the redeemer."
+    },
+    {
+      "daf": "33b",
+      "kind": "textual-variant",
+      "proposedIndependentCorrectionOrNote": "The fixed Vilna range includes ולא in parentheses after field-to-open-space, while vocalized comparative export has it unparenthesized. Preserve source apparatus; comparative reading reflects the directional restriction.",
+      "status": "draft",
+      "translationIndex": 12,
+      "hebrewWitnessSha256": "af20f24b3bdc565095b5bd162b1d756281ce3d4573a82452ea3d8b051843762e",
+      "englishWitnessSha256": "167fde31ee4467cce72837fee402e1a535796f36dfa172c44813fc0f33da3d25",
+      "independentCorrection": "In Israelite cities, Rabbi Elazar permits field-to-open-space and open-space-to-city, but not the reverse, in the reading adopted here; retain the printed variant."
+    }
+  ],
+  "untouchedGaps": [],
+  "humanSignoff": false,
+  "method": "Reconstituted exact Hebrew source and compared the licensed English export, independent corrections only; live shard unavailable."
+}
