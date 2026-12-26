@@ -1,0 +1,405 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "78a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f196bffede6fe994f32e9ce6760aca8ab6dbd5c8464213d00eafccb2db0457ec",
+      "proposedDraftSha256": "2f076ae1fb02ea175d1d21e86562072b273821471de8204d5e5c0dc14b1e154e",
+      "textHash": "322ad753",
+      "reconstructedSourceSha256": "57e12dc65b8d81dea1500b1cee672c2c37108ed0363fc7d7b37c9de30c39cdc2",
+      "words": 285,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 18 aligned pairs, separate chapter closer and 8 spans; distinguish the chapter boundary and the liability matrix.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical-agricultural-context",
+          "status": "note-not-correction",
+          "proposedNote": "The tree explanation is an ancient rationale, not an established modern agricultural prescription.",
+          "heSha256": "34617af22315cc9da92f156c9f08427758dcb32f60f1a4235f29295452e25b81",
+          "enSha256": "f57738e7fde667736b89a208da5a420fdf9633318660226661aa5fd25ccfe724",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "historical-ritual-term",
+          "status": "note-not-correction",
+          "proposedNote": "The verse concerns the biblical ritual affliction category, not a confident modern leprosy diagnosis or a general instruction to disclose personal health information.",
+          "heSha256": "71ae4fcf97a384bdbbd6a1129010543813884b62ea7b701a812ad3cd78b6bb31",
+          "enSha256": "56e7724b0b93fed4993604ec5413ab91b6ed2a0ceb584631d6a0280c43bcaf0a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "legal-status-precision",
+          "status": "draft-correction",
+          "proposedNote": "Non-sacred animals in the courtyard are disqualified in the relevant dietary/benefit classification, not simply ineligible as sacrificial animals.",
+          "heSha256": "199dda50ac6f92548474417a04dba5cb640737d13ef2b36d2057c230c98dd53a",
+          "enSha256": "afcb5464ddaf86acc97a1c2f594b429ca93837fd76c71b7dec1b9b79bd65c393",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "technical-species",
+          "status": "note-not-correction",
+          "proposedNote": "Koy is a traditional classification whose identity is disputed on 80a, not a verified modern hybrid species.",
+          "heSha256": "1bb45562180eb41a1ada505b5b0f500645bb409fec08e20a837eb58506b6efec",
+          "enSha256": "76aef2be1079e5f500d1f7eb2bf6c89aa889ed0eb4f0e6d0dec5948893320ebe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": [
+        {
+          "rawIndex": 3,
+          "category": "blank-comparative-English-chapter-closer",
+          "status": "separate-unpaired-source-note",
+          "proposedIndependentCorrection": "We shall return to the chapter Behema HaMaksheh.",
+          "evidence": "Raw page index154 H19/E19; raw3 is הדרן עלך בהמה המקשה, E3 empty string; filtered pairs 0–2 map raw0–2, filtered3–17 map raw4–18. No invented pairing.",
+          "hebrewRawSha256": "99d77bcf50607d9beaf9bd61d3e94ee5d6ae45e3e2b333707d291ac759c48af3",
+          "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "pairStatus": "unpaired"
+        }
+      ]
+    },
+    "78b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7740b2955e0de7b2b9859f8de60d02b4492d4e8667c9b1d6e3e07848c3da9452",
+      "proposedDraftSha256": "922914722690a77cbc80bc4c98385a2964e5b5e958f963e3a41ed295a5f7e2ec",
+      "textHash": "ca56e540",
+      "reconstructedSourceSha256": "7995393a73bf8c2b987cdf73b3c66abe12c12cacf25e1e37b6243d8b55c6966c",
+      "words": 288,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 12 pairs and 23 ranges; distinguish both separate-liability questions and alternate parent derivations.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "historical-liability-context",
+          "status": "note-not-correction",
+          "proposedNote": "This is a historical scriptural liability analysis, not advice to enforce punishment.",
+          "heSha256": "0e8739253f67ada6876a29eff85731bf666f0773ac51dc01e564b5f2f7e69a32",
+          "enSha256": "74786cbf47adaa05b3e475d875ec15edb6a3e87b2bb0ba156ecb29e88d959e7d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "derivation-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The one-parent and mother-bird reasoning reflects the Rabbis' position; Ḥananya disagrees.",
+          "heSha256": "c1a73e30080625e190398a72014529c8ee2eb03f880ee63d1aa5e8d80056db6a",
+          "enSha256": "95d6b225fea11974e271aa3dd2826d4003b84b2f8e9be07661f01f102bad4014",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "79a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "82bbfccf8e34dd30f6ccca533e42af5f1412028e4d8fc71b2cf671ced3b9cbb0",
+      "proposedDraftSha256": "12dadad9d6ca942f168168817212c64e59b9aacd5e02f34437a325d4fbfba0f6",
+      "textHash": "05bc61fd",
+      "reconstructedSourceSha256": "8c472317cf36f145682bb8daeb9f94ef5277d898aac46f14167011b8efd3c0d4",
+      "words": 330,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 13 pairs and 25 ranges; trace rejected proofs and the accepted uncertainty conclusion.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "provisional-reading",
+          "status": "draft-correction",
+          "proposedNote": "The mixed-father interpretation of the first mishna is a proposed reading explicitly rejected later; do not present it as settled.",
+          "heSha256": "9a8057f2eb900e995ce4d6403d520c80983b3a1fa2c9de38a2761a476cab1d3a",
+          "enSha256": "82e393f925df33f5e2825c1ef8ce6ef19c432132938665712864d9327cf5ed24",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "historical-zoological-context",
+          "status": "note-not-correction",
+          "proposedNote": "The identifying features are traditional legal signs, not definitive modern genetics or breeding advice.",
+          "heSha256": "9c12bfd2d6f2a15b4108ba5f59cc60ffee138286e7dfc5b2271dd073bd269d15",
+          "enSha256": "ec92d9b3670e35dcc5648bbc45d49453e4aec03a75737d06e008e1d1f8e18d2e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The practice is evidence regarding the legal pairing context, not a statement about biological paternity.",
+          "heSha256": "531f1fb8258a3778843811f0db2f24764e82791daacb32a798a95cdd9cf6ba2a",
+          "enSha256": "fc2df634ef96e5b00e4862e9d17dcdcafd511542f8c39fdd5f32180547f91636",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "79b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "67b0cc5950e6d5c5602a74ed1f4115d1e3f2c8b08aeae545a85751018810a886",
+      "proposedDraftSha256": "5b214750c0eb9dd9f420b129491e90fcbf46ad4f135ee2c6044bd2c570d33365",
+      "textHash": "284bd701",
+      "reconstructedSourceSha256": "6a9e2c0be69806fa1fc42fe5ca3c1712d0c286e92789ee1d8391f3d6356bcf3b",
+      "words": 341,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 18 pairs and 25 ranges; distinguish parentage, liability, Festival uncertainty and evidentiary burden.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "legal-status-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The statement concerns exemption from the specified lashes, not automatic permission in every related situation.",
+          "heSha256": "150760dc24f67dbc8bd729f48ba9ffcf4800263dac61bbb7324552d7ee63f2a4",
+          "enSha256": "a70a9961573cbd4a7d4ffd3b6a760f1c67e5f6ac5caf70496e58abcf21aba485",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "provisional-position",
+          "status": "note-not-correction",
+          "proposedNote": "The polarity of their paternity views is provisional and replaced by the conclusion that both are uncertain.",
+          "heSha256": "d4eb25ebf21ba0f76a5790ae47de84946a2f2847126f687348dc4805b06e37e9",
+          "enSha256": "fff766f1e163e0e40c8ccbe654e4f29bc661a2ed85059a52ffd997e5a1c64e92",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "legal-subject",
+          "status": "draft-correction",
+          "proposedNote": "In context the exemption is for the koy category, not necessarily a further hybrid descended from a koy.",
+          "heSha256": "4d2f25c4479b5809f09b12b46723c092ad7433de16b978d4286d49ad37ed053f",
+          "enSha256": "5df9f82625c01dca7d9269ecc76f872cd10c72b8afcb32a90f85eb430d21a608",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "80a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c082f9ae6722f35dff5dc29df46716b27c3dfb897103fe0b1b36fada7fb7a4e1",
+      "proposedDraftSha256": "0100d7ea399fa1c366ef3c98668e06a0957e0da7d77d2939b381ddf84b4bcbe7",
+      "textHash": "475b193b",
+      "reconstructedSourceSha256": "4ce0dd6f83c02b6ee277289bc51ac9eaf68b3353a0409e6c3b16b1af2a29603c",
+      "words": 465,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 21 pairs and 31 ranges; trace both uncertain-parentage outcomes and competing forest goat identifications.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "legal-context",
+          "status": "note-not-correction",
+          "proposedNote": "The uncertainty over blood covering applies differently on a Festival and an ordinary day; do not flatten the distinction.",
+          "heSha256": "266fa5f3711f4e74b8907a9677ec537b74691ed4ec2b91d1561386971734e028",
+          "enSha256": "6280e8ac92ae5e6376f80938a087a8cfea4d013f0a63d252440af0ca9a7c52da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-liability-context",
+          "status": "note-not-correction",
+          "proposedNote": "Definite warning is a condition in this historical legal classification, not advice on administering penalties.",
+          "heSha256": "65d0561e44944c7d9c296117b4333c98dba8247bde4a8ffe2565e87487c3bba8",
+          "enSha256": "853f513612a211c3085a25654ee6f3d215dd97282150936005f655ca0404da74",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "technical-species",
+          "status": "note-not-correction",
+          "proposedNote": "Preserve the multiple traditional identifications of koy.",
+          "heSha256": "dda1f1ef2e07ebe2d7bacb217af7df96e0463fe4a682e430061e8c7efba49473",
+          "enSha256": "0ef05d9e77abc0a601ee6bc2520ad5df9073d1bc6fc62f0659b52e6837e27181",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "provisional-classification",
+          "status": "note-not-correction",
+          "proposedNote": "The proposed consensus about forest goats is immediately challenged and should not be represented as the final classification.",
+          "heSha256": "576d476199f442b72670d4723c70186fa603d9e2c9141616f5f05abbf213478c",
+          "enSha256": "ae8efccd9b48d3edbaa352c10171dc4b3d3fe5b1c4ae202e95c781c90ecc6f64",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "80b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b929ef19cbbfd1563278874d41452743bfe80082997c96e74804c871656f7959",
+      "proposedDraftSha256": "0b76983b32cd477ef4753a3aa78a37eccb2b02a02569e294c548409f0864ab5c",
+      "textHash": "b50c0afa",
+      "reconstructedSourceSha256": "7210ecaad4c5f3dfc807e2975070c84ee01513991d8d307f4a29b6de882e83b7",
+      "words": 224,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 12 pairs and 16 ranges; preserve three distinct objections and editorial-versus-substantive alternatives.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "historical-ritual-context",
+          "status": "note-not-correction",
+          "proposedNote": "The distinction is ritual legal effectiveness, not instructions for causing animal injury.",
+          "heSha256": "1360309b18cb2dfa2addccc6973f6151a38119c360cea10a897dc13c69ed18eb",
+          "enSha256": "bb229cb4ae184233270f9d2df85308adf3dcf5d53f570a90fbae73b4fe3eb3a0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "alternative-explanation",
+          "status": "note-not-correction",
+          "proposedNote": "The editorial omission explanation is not the sole response; Rabbi Zeira offers a different substantive rule.",
+          "heSha256": "8941c9b7cfdb856ff1fef9b4707e68bfbf76ee9a660f88ca82da337668393ed3",
+          "enSha256": "f3aff6ae686d6cca015bcbc6c97efa0c37825d73f65bbf8a4bfe07e6411efdc1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "81a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "67b1fa4240b21ab96b1246129202fd3919b5012d5f5340c67adcfec4e37a0932",
+      "proposedDraftSha256": "cc9773dd5a8856450895ba20eeebf56e357cd84268dd40cd9e471ea8796d1858",
+      "textHash": "61801d10",
+      "reconstructedSourceSha256": "e80fc9299aa6d02b86a3ff32ab04e7ed90f4cd913cb13360d10cfc230c27a1bf",
+      "words": 300,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 15 pairs and 27 ranges; preserve corrected case matrix and prohibition-versus-liability.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "ritual-status-precision",
+          "status": "note-not-correction",
+          "proposedNote": "The first proposed implication of nighttime eligibility is resolved by distinction between consecration and acceptance.",
+          "heSha256": "dd7d5db88f4f73c1fc9b56fa696cd188c30420488c65c5bfc893fa49b390b09e",
+          "enSha256": "1dc3d71a304a8f99789727aa97a8248de5b518e9e9be8b184bbc4e648b861bf6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "provisional-formulation",
+          "status": "draft-correction",
+          "proposedNote": "The apparent exclusion of the prohibition itself is challenged and revised to exclusion of lashes.",
+          "heSha256": "f48c7e415670851bfa4e2a4c04e16ab37aef049b28c9a784ad7e488d909572ae",
+          "enSha256": "5241b8926cca5e0e21d355bada6a012a476460a59c137544a009c792db43cbf0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "historical-liability-context",
+          "status": "note-not-correction",
+          "proposedNote": "The discussion concerns evidence and warning in a historical judicial classification, not enforcement guidance.",
+          "heSha256": "0349218746fa62aeee8a0d6f54a7bf4d4fd3e723fe799c32b4691ee317c94234",
+          "enSha256": "809c2c5b09efca6d1e732c62ca3ab5a1d15bea02e5fc470074107e37d8a33d5a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "81b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b29e36c888e99a56ca1c87273d99c5f068d88101743245bc4452c7f9e090bf86",
+      "proposedDraftSha256": "2f299e451c3053c0b20a566cb67bb54ee09de71d55bc2391fb3ed638d1befb6e",
+      "textHash": "9cac4b99",
+      "reconstructedSourceSha256": "4cbd457280a45015a723f2bc9a43655d7c3f5d775254b10f05563587b82c771c",
+      "words": 250,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 13 pairs and 17 ranges; distinguish actual and potential liability, warnings, and ritual fitness.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "historical-medical-context",
+          "status": "note-not-correction",
+          "proposedNote": "The twelve-month characterization is a traditional legal definition, not contemporary animal prognosis.",
+          "heSha256": "7076288c746c11c9b862b9c537509f6670d39f1890ac74cf4628b1bb3572dbed",
+          "enSha256": "d788217d13b8b7d9fc19831694904628dce083fceddf882519e8ee900f702298",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "source-explicitness",
+          "status": "draft-correction",
+          "proposedNote": "The Hebrew refers to unwitting severe offenses and another matter; it does not explicitly require a warning for monetary payment.",
+          "heSha256": "d101a9139699ccb58b92da343fb4f6d9c83b85729b9a0be46aea3c514fceae8e",
+          "enSha256": "61c32c59e5d2cca15349947e9aef128dc58832fc1239a1f4513ce9641078221f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "ritual-status-precision",
+          "status": "note-not-correction",
+          "proposedNote": "Food impurity due to a prior fitness period is the basis of the challenge, not already proof of the final dietary classification.",
+          "heSha256": "d82da11a5fc516daef57be56a8dacba2aca43a0807f7bccf90036094027dd090",
+          "enSha256": "51eaa70249b0bfa1abffff44e3115d0fba38bbd917a1ce8652da8a03c68ce9a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
