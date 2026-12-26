@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "34a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "38c3b80e2285738db8fb77702cc6a0778e75c92d780be884907f49f3b7a21845",
+      "proposedDraftSha256": "8b59c0e4bb1e33ba688fd77a009e3e72f40fc9f775a1cbfdbb765d6ed10757c1",
+      "textHash": "9fb7a0da",
+      "reconstructedSourceSha256": "d987ce85fdadeeaf69dcd8388862dbc165fc928c942a6e5438241472d81e4be9",
+      "words": 458,
+      "rangeCount": 37,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: gatehouse conclusion, multiple entries, single-post dispute, right-side derivations, writing analogies, tefillin lettering.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "והילכתא כרב ושמואל לחומרא",
+          "proposedNote": "The final ruling follows the stricter account, not the earlier practice of Abaye and Rava.",
+          "heSha256": "59ccbf834076d76f221512cc81eaefaa90c99808d492915051d6a94cf09d6b63",
+          "enSha256": "3979b841b50a1095edce13fdccf8d17d416d5ab2a8eaeb35936984c435d17582",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "משמאל מי אמר",
+          "before": "if the entrance is to the left",
+          "after": "if its sole doorpost is on the left",
+          "heSha256": "da902c6e312cdb4605ff439c1513e66e394fdac54b678bd25d2ffa9bf9d2a42a",
+          "enSha256": "83a3c72f8b76543aa8ded4e85598d3d7be5309113e990436c6bce014f416f21c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "ליכתבא אאבנא וליקבעה אסיפא",
+          "proposedNote": "The verbal analogy excludes detachable stone writing even after the sequence of writing before affixing is established.",
+          "heSha256": "5c51a4bc1a0c8854137cda4733a6102c0fb7c797ccfaa9ba1c39b3913ad76d27",
+          "enSha256": "7c7f829c977a13405139d110cc5d3c662a516a09aa811235a4aa5fa0fe54838d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "34b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9ba67b5e03d20526810572d141c39388702fc741ae7009194db1903bcdbf64e0",
+      "proposedDraftSha256": "553803a00c23f956976f65a5836f1c59b761003cbbbdc1d807d758e6b75c04f2",
+      "textHash": "185c4d37",
+      "reconstructedSourceSha256": "2c90bc0cfaab85b687bd3b62cc441c99774f4393bbd762df5ae9d91e494c8a9a",
+      "words": 255,
+      "rangeCount": 18,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: compartment counts, head versus arm construction, conversion and sanctity, perspective and order.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "transliteration",
+          "heAnchor": "טט בכתפי",
+          "before": "The word tot",
+          "after": "The expression tat",
+          "heSha256": "87b5a516900cd23eacf1517e5b0fb3d27b361faa6dd42365d54cbfb3050c0aba",
+          "enSha256": "ba44902b445fa6a341115047ab067376292b3fa37d8789fc7366079c25f07459",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דאתני עלייהו מעיקרא",
+          "proposedNote": "The qualification concerns new tefillin and the view that designation alone has effect.",
+          "heSha256": "6886500d085a4517147eb5de95e68cfce4b58af5aedfe58495bcd16445562ea6",
+          "enSha256": "b680ccc0ade28de5ec718a1a7755ae495e8fae0d261a113b4585793f371d59db",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "perspective",
+          "heEvidence": "מימינו של קורא ... מימינו של מניח",
+          "proposedNote": "The two orientations describe opposite viewpoints, not two incompatible passage orders.",
+          "heSha256": "7e24cfac7d262ac283508586ddec74a7b7340af2ed72281ed679196bab5c8d3e",
+          "enSha256": "060e6cbb79e0811eb14e27eeaa2f4a864f6caf872a9476187580299867c7ea13",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7bdcc568a2da49e9ddcc334d05a09d3456c60a8c86475e516c220438b7030800",
+      "proposedDraftSha256": "92ebd329acab0bce97487e0443ebf0849de589ec4cfe0b92d94db0192196ce4e",
+      "textHash": "15e893c3",
+      "reconstructedSourceSha256": "cbff235935262a40c0e670e466e0b6723102f0234dfa58c2ad1b34ebafafb724",
+      "words": 346,
+      "rangeCount": 29,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: order challenge, base, strap passage, furrows, examination, color distinction, square shape, split compartment walls.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלא לא שנא",
+          "proposedNote": "Rava rejects Abaye’s initial proposed exception to the required order.",
+          "heSha256": "a16a8afdaea9d3f83bff2293250e0ceb46208706a0c41674d524887e2a613bea",
+          "enSha256": "13640cf75200b88d7e8d708081ab06722eb3790f3b104c976381fb3771f854c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "כיון דמנכר",
+          "proposedNote": "The recognizable feature here is the compartment furrow, not merely the letter shin.",
+          "heSha256": "8e7e5bc82b55c20108a548663fb99596252c9b204fb4ea383dae5dbdd040f167",
+          "enSha256": "f798d1d7e8f2feff9ff568b679f03720c01cab2bdac5ba00f30d708247ee4c1d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דעבידא כי אמגוזא",
+          "proposedNote": "The round-shape mishnah is not sufficient proof of the specific seam and diagonal requirement.",
+          "heSha256": "0031a4898e1bfda0bcbcece469a3aa62bbdfd34764c2d7142413c2a1987d3845",
+          "enSha256": "e9085c491302e0ae29b2cf5759bb0ec9aae647982d0a4a6adf761a5f5de82f77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dee79502b7c3c16aeb2757b4e6d48a0f2593769f0023f3b5d4e9a14dca9e132c",
+      "proposedDraftSha256": "7537511c5039a2deba21bf4807056d8c3e3c85b31ed803035527fac00d14a73e",
+      "textHash": "4b60f1f9",
+      "reconstructedSourceSha256": "78bf22042ca6f75c17c41095c78b567c93501bf43ab5c10a697983ae55e51383",
+      "words": 285,
+      "rangeCount": 26,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: alternate age test, torn straps, remnants, measures, knot and decorative side, scriptural symbolism and blessing timing.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ולאו מילתא היא",
+          "proposedNote": "Rav Pappa’s permission for strap remnants is explicitly rejected, in contrast with the cited ritual articles.",
+          "heSha256": "dd8066de0c5e3ff87b84e854debcb8031554952bc7e48bf174a3bd87f82fcaa5",
+          "enSha256": "0a086ca5524c5cff1001966a6d259525009fc4fc00f88a88f7acbad529b7dea3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "אצבע צרדה",
+          "proposedNote": "The terse technical measure is illustrated by different demonstrations; the English concretization is interpretive.",
+          "heSha256": "ee54377ddde95858cb7cea8afded8b6e47d0e3cf6825660ed9ae87b0f148c9d3",
+          "enSha256": "fe8f48ab6aa538f36b91722dacf3ea9cad38e3f8120bd34bf4c9982992cd6074",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ואמרי לה",
+          "proposedNote": "This is transmitted through three alternative chains; the later reconciliation is attributed jointly to Abaye and Rava.",
+          "heSha256": "ae7097eb1c34ee5e4d108871a2b97bd69e51cb44a5139237dd40981268034dd0",
+          "enSha256": "eb7d65f84cbe36f88752ebe4a3c88d415e3f36bff4c3243cc985ff40a02ca958",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "36a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c5d637c31c0b155f922611c5766d9f7d60d0e536a0637dd5c938f06542d75d5d",
+      "proposedDraftSha256": "8ed2ab2a52208a7fab6d38a7234925b2bd64894989156392d4c0f16869b97bff",
+      "textHash": "f2c9afed",
+      "reconstructedSourceSha256": "49ea4774a3d9cab40c5fddadfaba50b2f46ca6bd28c894f92056cf09a693cecf",
+      "words": 226,
+      "rangeCount": 15,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: interruption, blessing dispute, donning and removal order, early travelers, permissible times and alternate decision.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא סח מברך אחת",
+          "proposedNote": "This explains the talmudic reconciliation; later customary differences should not be inferred from this passage alone.",
+          "heSha256": "855d3cda6cf4de74000ce3381b148872be2e51364d4c603268475ebae1800a06",
+          "enSha256": "062ada57fc925ca8bfc928f4ea16657ebe4869814e289b4402e03f50d9ef130c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "כל זמן שבין עיניך יהו שתים",
+          "proposedNote": "The plural requires both whenever the head tefillin are worn, explaining the reverse removal order.",
+          "heSha256": "16cdfa88812d3a653f9b2a7f59f98ef0a5bc6f8b21f20f1450675b2c9b182a9e",
+          "enSha256": "7f38da46c3ec3d74bc2203b223437a3d5e48381da481ead04e9dc2181034326f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "איכא דאמרי אין הלכה",
+          "proposedNote": "Both transmitted conclusions of Rav Nahman are preserved.",
+          "heSha256": "bc41b5d12b7b6d8daf536ec299e508abbea9b13bf56d2ef41428073df80789ce",
+          "enSha256": "d3d4b09de32ac7c61902dca23d6de2583b3b11d4e6fae6dc0dcf1945778b5640",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "36b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cd34a0d96096f71416aec62837aa969aa6939944dae2160c7dfdc44ec6e06bc9",
+      "proposedDraftSha256": "d250d144d0143b353764c87b51000255c7f1f700fcc20907431016f75684757d",
+      "textHash": "6923669f",
+      "reconstructedSourceSha256": "4257d2c0aa295590e664827d97276f0616d747a489d81af70d3c0002df0b5772",
+      "words": 343,
+      "rangeCount": 20,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: Shabbat versus night, two scriptural exclusions, positive and negative classifications, safeguarding, attention and left-arm proof.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "reference",
+          "heAnchor": "והיה לאות על ידך ולטוטפת בין עיניך",
+          "before": "“And it shall be for a sign for you on your arm, and for a remembrance between your eyes, so that God’s law shall be in your mouth; for with a strong arm God brought you out of Egypt” (Exodus 13:9)",
+          "after": "the sign upon the arm and frontlets between the eyes in Exodus 13:16",
+          "heSha256": "a40a0dca08a21cd6e1db5bc443c991412a2cd6923a41d523620616075353a9c8",
+          "enSha256": "156028179f44f318df5b44c651eec25dfabf076b0cd5d8686b51b7106946481e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "הלכה ואין מורין כן",
+          "proposedNote": "Ravina describes Rav Ashi’s own view as distinct from the public instruction, not a public practical ruling.",
+          "heSha256": "040209c49c567dc07a0cee74d73344c9fef485774a6f9d323a7f36ddeda86692",
+          "enSha256": "d4612e1d35cb3196dd74f0fd67cd78f5c2a5c6d2897d85a6b36d12d94bc44183",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "(תסיח) [יסיח]",
+          "proposedNote": "The pinned witness records a grammatical variant; the argument concerns awareness of sanctity.",
+          "heSha256": "fec2408941096d8d1258f2c3e04765f216eea9c403e6cb05ed02cfabd472b02b",
+          "enSha256": "268fcc0be83cb6bb714e7a270a15cf5e7ac89e2bb0eb34360808ecd320f9fcd4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7b15c0a81fbb22cd33d237b6e4ae3f883b90c607c8f4da81171b2e3f37c43a0b",
+      "proposedDraftSha256": "f526290c1c0552ad535ea22ded66c027e0eb9dcae56249524aa61a615672b5a5",
+      "textHash": "1da42e61",
+      "reconstructedSourceSha256": "9cdc63a9cc370664651bcead2986f4d0366101857b5334d8bdfb9c1c726ee738",
+      "words": 223,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: arm terminology, alternate derivations, limb and handedness distinctions, head placement, unusual firstborn legal question.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "בה\"י כהה",
+          "proposedNote": "The wordplay distinguishes the final heh from the sound of het and its association with strength.",
+          "heSha256": "fb23877d25b88a17584fc1f3b4afb7feb8ca894b784cd4fa2cee3f3f6b50762a",
+          "enSha256": "a9689781f63a3c72f8585dc1228b12208f312db75d8d6a0adf92d6e388a58d86",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לרבות את הגידם",
+          "proposedNote": "The compact Hebrew admits interpretations about limb difference; the English supplies specific anatomy not explicit in the source.",
+          "heSha256": "908be73461f7403f56b9d6d75017ae439bf0b7953197c9fac302e4698a4be681",
+          "enSha256": "3123061972cec6922bdd14e7413394c729f3f7cfd27661a1753b134f2c070254",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נטרף בתוך ל׳",
+          "proposedNote": "This ancient legal category is discussed as a redemption question, not a modern medical prognosis.",
+          "heSha256": "54fe4e096d090b0882a343fef880b9417f34a144b01d5c1a0ce07ca5fb449818",
+          "enSha256": "a73e2418b2cca164cd6b8e93788d8557e9a9403187a66f9f86b4585eac4a509c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4aee009a933473aa7ceb8ae0edb8bd0ebef709bd7fa651e26e021fe910264994",
+      "proposedDraftSha256": "cbb806298c8f6786f208f6c2bf6bfdd15185f417506e0c791d4745ccf2f9068f",
+      "textHash": "157758b7",
+      "reconstructedSourceSha256": "eaf61fd33d1c317ae6fc5ac66b30293455df0a2dfe4bdd4684496dca5907d343",
+      "words": 397,
+      "rangeCount": 35,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: firstborn qualification, arm/head locations, fringe obligations, garment modifications, contrary halakhic ruling and dignity question.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שאני הכא דבגולגולת תלא רחמנא",
+          "proposedNote": "The rationale is the ancient textual legal distinction; the witness’s claim of certain non-survival is not a modern medical fact.",
+          "heSha256": "44689be6b352408b10b7ceba9c18dc95c79fa815d038f4f295a1753629495ed3",
+          "enSha256": "6a8a0f3558f9da9db329eddef73b8ba4b4cac3ea9c07a42df7db428271d0268d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "רבי חייא ורב אחא",
+          "before": "the placement of his phylacteries",
+          "after": "the placement of their phylacteries",
+          "heSha256": "86ed1437bf9131940da460c7b7e586dda4b4146c6bfe82db69ee1bc1fd49244a",
+          "enSha256": "a25120e203ca3846cdc3c452085d557c7e6656de9ef3f2dfe5c69569f53aec62",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "גדול כבוד הבריות",
+          "proposedNote": "The apparent scope of the dignity exception is challenged and qualified next; the current side does not settle public-domain carrying.",
+          "heSha256": "ebe5b9c820640559426346b83f9f02e81b755689151299e87db466526bdd56df",
+          "enSha256": "a161f4177b633b8f6c99394a416d9d19a871c169e7d825d0f02ae7f7d835ad36",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
