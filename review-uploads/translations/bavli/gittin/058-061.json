@@ -1,0 +1,424 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "58a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5345ede7ccf6422c0119bdda5b906e04ac751cf8b25f0b3d6bd4ad8695fa8a71",
+      "proposedDraftSha256": "74c3bcadf08aabf2433c98d6091f3392ee3809a3116eed4a40ff927d3a7c6e02",
+      "textHash": "e2d09a24",
+      "reconstructedSourceSha256": "c02a471ed0985f62c6fb7802535ff86379263a59cdd1bf9b0cd17cbfb0822b0b",
+      "words": 715,
+      "rangeCount": 36,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: Beitar lament, scriptural dialogue, ransom of Rabbi Yishmael, captivity narratives, injustice of apprentice and return to property law.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "cross-side",
+          "heEvidence": "קצוצי תפילין",
+          "proposedNote": "The English sentence starts on 57b; its opening quantity belongs to the preceding page, not an unexplained omission on this page.",
+          "heSha256": "b5d83b3531db2af3aa09dd58737b48679238ac475ef67f087657d2f6e302dc33",
+          "enSha256": "46b6477a1ee05def29f77a117b0f73014184fa466bf2dc1762f6ccb05356d239",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ארבע מאות בתי כנסיות",
+          "proposedNote": "The large figures belong to an attributed traditional lament of Beitar, not verified demographic statistics.",
+          "heSha256": "f6740ab3e0156eec6d4a0f2e7e26c03c2ad29fa10d29268fc416772e68c73185",
+          "enSha256": "86c22ae6cc82ce3e52194fd9a14368c5a0d88fd2156b2289490c5b425849f79b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "שמך (הגבור) [הגדול]",
+          "proposedNote": "Preserve the variant mighty/great in her appeal; the English witness follows mighty.",
+          "heSha256": "4b9a508df1345e3a54e8f250d2995a4376182be00e10246fce1eceb77e70a17a",
+          "enSha256": "5a4c0c8f4a9a3321d332b074898372567e9e58352e93e82665a08c9be43eca00",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ושמעתי",
+          "proposedNote": "This accusation is the apprentice’s reported claim in an account condemning abuse and injustice; it is not confirmed by the narrator.",
+          "heSha256": "c7a9f477ab4fb057f412203d412c56b23da32178d12179833bc3d3639791a596",
+          "enSha256": "92afb7980cd310809e19ff61c38acecfee4d2097040becd0589a814733ee2e90",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "58b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f2aba90d0e24a201cd6c72a335ad8f2090622d9e7cf6de2d09ba8df57e88d39b",
+      "proposedDraftSha256": "5ec791504133392a21e9a5b366db5dc801d204b5c50065d4717954a9eeb06b0e",
+      "textHash": "91572a55",
+      "reconstructedSourceSha256": "275220c7a846bc76ff2b5574b4cd4ae381802e5c17e3251290d2830d5ad87aa9",
+      "words": 328,
+      "rangeCount": 24,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: Shmuel and Rav documentation, presumptions for subsequent buyers, unjust seizures and tax, competing restitution fractions.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אין דין אנפרות בבבל",
+          "proposedNote": "The initial apparent claim that unjust seizure does not occur is corrected to a statement about application of a legal doctrine.",
+          "heSha256": "9ed192fff0a9cdd2a030cde7773f6826fcb3ac93ca9d3ae5b4d39fc2196e53f1",
+          "enSha256": "10ae3b72d9d4b0d43b0a08179978147f05ee9689b794557878198a005d17a502",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "רביע בקרקע שהן שליש במעות",
+          "proposedNote": "The two ratios refer to different denominators, full underlying value versus discounted purchase price.",
+          "heSha256": "9e159e32e77c9b3c6979d8bd9f37152c8742960f1aa4b0198dfcde78bf7c393c",
+          "enSha256": "6fda82da3c88604060a6e5687f8cd351076e9071d804135c6038a9725defb28b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ויד בעלים על העליונה",
+          "proposedNote": "The baraita gives the prior owner the choice of form of compensation; distinguish this from the earlier amoraic paraphrase.",
+          "heSha256": "f74c8483b5ddbe0fc0b03132094d96d879276256b84c9f1631b15933f1e7aa93",
+          "enSha256": "2f86387b711ff50a80d0790f322d475c6cbe0d1ea7c93b9aa723bd7d526b7a62",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "59a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3b6820d6b8d4a4d0593d1086b09a334b2a05a6fe0ed3f64644c2785c5fc44e26",
+      "proposedDraftSha256": "031e2a3bc50a4026e9fd1c14709e3784bbb1e6cff261c2319491cb07e69ce93b",
+      "textHash": "6c48d7aa",
+      "reconstructedSourceSha256": "9119ab47391d8df28a763dfb8f5f51faf58f5e4d93e40dd47f4e857f330ab42d",
+      "words": 413,
+      "rangeCount": 48,
+      "oldRangeCount": 48,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: judicial voting, exemplary leadership, gesture and lip-movement dispute, children’s transactions, fabrics, pricing and gifts.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כולהו שני בעינן",
+          "proposedNote": "The criterion is continuous preeminence across the entire period of leadership, not merely a period without a peer.",
+          "heSha256": "f128c1fdb69b9a1295b04e9010d5d991be19d97f5f90fd77c2ea82aea8e77657",
+          "enSha256": "71ff45acb5d9c0c0be411c46eb459fee6ae3711a37faf1802118b751caaf329e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "איכא דאמרי",
+          "proposedNote": "The alternative tradition of Rav Nahman extends the dispute to divorce; do not collapse the two mutually distinct versions.",
+          "heSha256": "25da849704178ba635470f108b2a017d3d879081af17f499f8d231d0acdbe041",
+          "enSha256": "40d9e7b80281f189bc9ccd584675070fb8352a49822888924a7e00dd85c12972",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "עד שתות כגדול",
+          "proposedNote": "The explicit text gives the one-sixth adult benchmark; finer compensation rules are explanatory and not restated here.",
+          "heSha256": "749abc44ddc0621f8264d872b68dd81c441ba8257ce84fa113bc2127db9bf5b1",
+          "enSha256": "d461ccf0aae072dea54cfd41d9b3dbaf55340048298ee73c50c64884c57d2f0b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "59b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3274af49e0ad37a3519c76d433de1749b1ef921a86779b6e60a8d9cd72bab77d",
+      "proposedDraftSha256": "bb2aaae6dc1fdaa9f89cf7ed3496573890d49d4e57cb0759ae01e86c69d980dd",
+      "textHash": "55e8d95c",
+      "reconstructedSourceSha256": "63e2256ce194c4487c93236f4cef6777854f4c4f92c688605f016f6cace0777c",
+      "words": 406,
+      "rangeCount": 28,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: peace ordinances, priest precedence proofs, meal analogy, weekday qualification and status concerns.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "שוטה",
+          "before": "an imbecile",
+          "after": "a person classified as lacking legal capacity under the ancient law",
+          "heSha256": "49c7be95d8c0dae00a90714fde2dee6865823c12b78390d1435a370f04db3988",
+          "enSha256": "4d9bc183d97fe26996a8684ea390f5f718194b5ff2ee3f2aae9ddfd57bdc9719",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ונגשו הכהנים בני לוי",
+          "before": "the Torah was first given to the priests and afterward to the other Levites",
+          "after": "the wording places the priests first and then the other Levites",
+          "heSha256": "b81b4ce503139fbd9f6805446650648a6c84eab0629437d24991ae1b06c6c441",
+          "enSha256": "c6132c78b6ff9f5dad56cbfca624ac4edc1d16ae7c7416b3f10c5c1c3532c59c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אבל בבית הכנסת לא",
+          "proposedNote": "The stated synagogue restriction is given to prevent quarrels; the next passage qualifies it and discusses an exceptional scholar.",
+          "heSha256": "c6bb912194c6ebb0fd7b77c961a10708a8eda774bede92a4c8f42ccf417df32a",
+          "enSha256": "904704de8f9778711a51e83fe33b90f2cb9c5aa9bc7c643d95809cc384265c63",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "60a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "580768d688c22619edac029a4588d80ae3082578d194ccc4f56ad226314b2f7a",
+      "proposedDraftSha256": "a13aeb2785f8f5f1afddbded01707b77fe10000bb38effefef17299ed92c7b55",
+      "textHash": "9e86f996",
+      "reconstructedSourceSha256": "45ca3b5aac7a0e1149165326aecbfe7079e3bb2b3b6345e32f95394d75b39c75",
+      "words": 416,
+      "rangeCount": 38,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: public reading, haftara, preservation of oral teachings, study scrolls, tablet objections and Torah composition.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הכא לא מחסר במילתיה",
+          "proposedNote": "The missing-sheet analogy fails; the independent reason for not reading complete single-book scrolls is congregational dignity.",
+          "heSha256": "5fce275955529fcb7e9dbcf61c16238ce953260f012b0e6f13e80b23adcf4714",
+          "enSha256": "9f1344832ea71fe265f26c64626eb04e3e942e4637e8eff0c27452ead1d703c0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כיון דלא אפשר",
+          "proposedNote": "The exception is justified by necessity; the next question about educational scrolls is separately disputed.",
+          "heSha256": "f1d136978f4fa550ce0e78b8525c475310b593788512c7aabfb5d8d74299eff8",
+          "enSha256": "207b8ab99c24d747adc4da9a59ffb4741b6c51f8d25b615a48017e5c7075b762",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בסירוגין",
+          "proposedNote": "The alternation explains why some complete words appeared on a tablet not containing an entire continuous section.",
+          "heSha256": "e8b325b00f07bc8d7e8b75c6af1a0697220e0544ce94a424a977ae4f0a0877c6",
+          "enSha256": "7c306293a3b501ff63b6c473146460301a3d90584cf0ccc79b7fba3f3a0fd828",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "60b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4da4862f4e79bce2cb008b952506e6077eb9995766045b88b52735f9bc02900c",
+      "proposedDraftSha256": "307ffe7f4d4034f31cc03c2a77c5f37a466088304e498495da38b252200a671c",
+      "textHash": "57a304bd",
+      "reconstructedSourceSha256": "593056220b167b249d6a969e210642b289269127fada49e47ed4faaec15e3525",
+      "words": 411,
+      "rangeCount": 38,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: Torah transmission, covenant, eruv custody, water priority, competing claims, diversion and traps.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דברים שבעל פה",
+          "proposedNote": "The stated limits on oral and written transmission should be read alongside the preceding necessity exception, not as an unqualified modern rule.",
+          "heSha256": "53566d4bb32558c2a47254f71ebf346f0c91c20c7b9619f934abe3abe294e7c1",
+          "enSha256": "38478432a5a7328f56e5ced7d9ee5d17cd9686921c2b65c891967222095122e3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כל דאלים גבר",
+          "proposedNote": "This is a historical procedural doctrine for an undecided claim, not encouragement to settle modern disputes by force.",
+          "heSha256": "e860b81637c6b1628f4abc602cad1f6c73ca2cc6c1cc288a5adcea6b32aec286",
+          "enSha256": "0f37e54a9ce08628315cd9fc012a481b7dd1102198c6095dd1829ea48eefd661",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כבי תרי עבדת לי",
+          "proposedNote": "Abaye rejects the benefit obtained by reliance on mutually contradictory positions; the narrative is not an endorsement.",
+          "heSha256": "1c3d945afeaa2e45aea0936c9fb516ca0b7f501993e90280eccae15accbfa9a4",
+          "enSha256": "d623153e0e5b784611618902d889a76006d81d0ec0256c5542519f4ca107129d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "61a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f9aa1460c6b16fe99001c6a5f191b8681151f0234cf805fe276e2acc00ad2ec6",
+      "proposedDraftSha256": "d99f0c3e30ceeeaa82329d3b5f55c773b12bd9f8101aeb9856da7ede609c0fce",
+      "textHash": "e49bd09e",
+      "reconstructedSourceSha256": "bbe0fdf7cd30bded661940198ee6ccd4825e71b453ce3e1b3671926ec8e88d39",
+      "words": 236,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: acquisition and enforceability, gleaners, communal support, lending utensils, purity/tithe distinction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "שוטה",
+          "before": "an imbecile",
+          "after": "a person classified as lacking legal capacity under the ancient law",
+          "heSha256": "9cca64783454c91d6eada365434f6ac2f2c24eefb251a2601f0b0b7cc2913f49",
+          "enSha256": "1dcffa8913c6482844f2c6a7b9800f4f8c1d257ce20af28f14f085d08701a111",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מחזיקין ידי",
+          "proposedNote": "The precise scope of supporting non-Jewish labor is explained later; avoid reading this phrase as unrestricted physical assistance.",
+          "heSha256": "bf800b805d26d0ef20190a1ef50270814204f18a5785381d0ff0c6e09538fa60",
+          "enSha256": "a8143f1089aae3fc7b095fccf2a9afa1f180c709fe439fe7129949bcde18e70a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "רישא בטומאת חולין וסיפא בטומאת חלה",
+          "proposedNote": "Rava’s explanation involves two purity cases within the second Mishnah clause, not a replacement of the explicit Sabbatical-year opening.",
+          "heSha256": "73556c30369500e9ae225d7e0e7125a311e079250634bd2fdd1eb0e5ab8bbfef",
+          "enSha256": "056cdaeda5c40fab8bd4cce0699104cef1e7ee1a07a9bf6e1154cddd91337537",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "61b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1bccdff42d8a1efa00cfeed8a88b750fc8df86a107323903906cda3440dbe434",
+      "proposedDraftSha256": "65f45b9c1da2dba7886d4d5fd8b8d91d5ee70b5fdb912b36a09c199889cec89f",
+      "textHash": "c04ff071",
+      "reconstructedSourceSha256": "62e088b143473cc2fd6cf9488c90267f35f33b9355469c63d4a520a7be81d34c",
+      "words": 206,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: suspect priest, deposits, sealed vessel objection, susceptibility, exchange presumptions and further grinding contradiction.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "בכהן החשוד לאכול תרומה בטומאה",
+          "before": "in a state of ritual purity",
+          "after": "in a state of ritual impurity",
+          "heSha256": "f5d3cb9f6de13ce9a68c5826dcf21337620ed0f3135c44ac341013d1d609a159",
+          "enSha256": "c6e00c9c35175d101fd298610fbbcfe6e809e0351bd0be75e176299cfd4f6186",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלא אמר רבי ירמיה",
+          "proposedNote": "The sealed-vessel proposal is displaced by the distinction between produce susceptible and not susceptible to impurity.",
+          "heSha256": "82701a186e6c923d52a1c47292ac0e96945dad3569dc756247647c4e7cc717f4",
+          "enSha256": "1d5c8f4140c9ccad57c99f93d36c5009f01ea180a1238b9ad911b88fa404f047",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "cross-side",
+          "heEvidence": "מפני שחברתה",
+          "proposedNote": "The objection is incomplete here; the following side supplies Rabbi Shimon ben Elazar’s explanation.",
+          "heSha256": "028915df1af8375c176f8fb553c631d829fac06531f313fb07a677a03f8bd864",
+          "enSha256": "75305f2bb5a1781c8fbd6cc6def2e2441c9ada066f332e621b370f3d4a1002d5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
