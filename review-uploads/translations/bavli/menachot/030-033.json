@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "30a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a72196302b9c6ff26e1f245050bb75f86e59406ed224f499344471f2121ddb6d",
+      "proposedDraftSha256": "4fc409a6a5d496b00367d872daf6da513af11031a3521e635ef2378108b773fc",
+      "textHash": "750acc9d",
+      "reconstructedSourceSha256": "458e8be1290a6e6bc4c7f597c6ff20048abb197bb036d7c7b53fa94cd3d3acf3",
+      "words": 400,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: scroll endings, final eight verses, two authorship positions, writing credit, sheet and spacing conventions.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "reference",
+          "heAnchor": "שמנה פסוקים שבתורה",
+          "before": "Deuteronomy 32:5–12",
+          "after": "Deuteronomy 34:5–12",
+          "heSha256": "c8b7ba426fc83458f1651502f2102dab899613cbf787488d653f81222e7f7a6a",
+          "enSha256": "678d20e45de3b9cd34d988ec1b0f416d620ecfbe4ddc2f4fcf108f4b478220d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "temporal-logic",
+          "heAnchor": "אפשר משה חי וכתב",
+          "before": "Is it possible that after Moses died, he himself wrote:",
+          "after": "Could Moses, while still alive, have written:",
+          "heSha256": "97c5b132eaadcb9b819755cd5f577cd17d1c0091efce4a02a50a2fba93b9e07b",
+          "enSha256": "9eb5059711e6b24eb7985316ecd8eb4818c8349609bfc6a079e74d33b3d4ce7c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אפילו תימא רבי שמעון",
+          "proposedNote": "The special reading rule can follow either account of Torah authorship.",
+          "heSha256": "3e299bfc10d8328c4489bbd10504abd0d2de65cf4a5a4f6d026a07756256f098",
+          "enSha256": "ddb67f11081d02f5e41de6764ce38f73ef17f0deff7bba628721e7d30bbb3674",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "30b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d4b09f28aa1a9cfcfad89d92c0de6044c6bbe11bc08858a7626673ba15126008",
+      "proposedDraftSha256": "6efd613774777bd9694a0a6afb62ab9a4a9626bb1f05c6229f9568550a5e3233",
+      "textHash": "731bd79a",
+      "reconstructedSourceSha256": "a31780684f8574f19dd88b4fa80badadf54f073cde471c7fe9dfd7fa6a7c53ea",
+      "words": 369,
+      "rangeCount": 18,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: final column layout, divine-name omission and competing repairs, broad ruling, rejected candidate contexts.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל השם כולו תולין מקצתו אין תולין",
+          "proposedNote": "Shezuri permits suspending the complete divine name but not part of it; Rabbi Meir’s reported rule is more restrictive.",
+          "heSha256": "a7330a3e7518ca7037a19bd9b493bc4a35b59134d699047d76efe3ed37085830",
+          "enSha256": "fd5706b8330a757c318958a8b04f90d5aa9305abda136165b379b10cd7cbeacb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "משום דאפכי להו",
+          "proposedNote": "Attributions alone cannot identify the ruling because some transmitters interchange the tannaitic opinions.",
+          "heSha256": "1bda5974a20bf8a6afce9a326d1656380fa52ddd89bbaf2b3c0d5291e4c1ca19",
+          "enSha256": "b5f4183fcce3c1063b94e5cd6a11140556f30eff067e72340e1198ea2ab5faa7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "אשידה ... איין",
+          "proposedNote": "The two candidates are developed on 31a and are not part of the preceding cowpea discussion.",
+          "heSha256": "b831e17b548edab3beaaa2511d39c0c351a9f6beb5528a58523565844e6adfe0",
+          "enSha256": "c860eaf7dfb6a673784f36f0beca91d2c7e10330c8df23de128d2fcc71d8f856",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "59e8b10bddb418f564a8e494952653bb14315e6215a1779bda6cc755cadc256b",
+      "proposedDraftSha256": "689b4387166a63916ee301f793c32d8da1740f33f3388a7496c921da88882b09",
+      "textHash": "6ee0a9f0",
+      "reconstructedSourceSha256": "5a807277176f95a4b6508f478fe0718228143d700d0783af67e06627b58e341f",
+      "words": 229,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: chest measurement, classification of liquids, two versions of tithing advice and baraita inclusion.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אימא רבי שמעון שזורי אומר יין",
+          "proposedNote": "The category at issue is the ritual impurity classification of a liquid, not its physical state.",
+          "heSha256": "d6ddc26e713bcb687885104218876e9ff63146bca08ee7a0e939ddc14ae5e48a",
+          "enSha256": "8fee30387988a8fd353fb04ee56d5b4e602d61f5bdd2151270b39088fc8f9e03",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אין קנין",
+          "proposedNote": "This land-status view is attached to the first reported version of Rabbi Tarfon’s advice.",
+          "heSha256": "62e6e23613a443a95dc252cbff21be4c7ebbbd7901ed2c99d4c450c3b0fee3dd",
+          "enSha256": "589efcc3f61cae3cae00495945e380f4c9872049517406b91fbe7568ba4c45ec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "אין רוב עמי הארץ מעשרין",
+          "proposedNote": "The second report reverses both assumptions from the first; do not collapse them.",
+          "heSha256": "46a9664dd487d17f909d4640a3265160d90ccfea3206d78e45a9d92cecf894e8",
+          "enSha256": "f04a9e452a65aff16bb57f38bca008341691f4aec6da5d01114cfbc27ccbc807",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "608b5f53f38401bd5586001f1c6a360f7ddc8f76b6317987fdfcde73abf4fbae",
+      "proposedDraftSha256": "0e58e5614c8507e7b878b5be1297c9a67e02c1ac2e242a856f5a067102e0955c",
+      "textHash": "d967611b",
+      "reconstructedSourceSha256": "583c09e1659a19984b71a65dd45693cebf5aaa29739196670a374ea848f96f86",
+      "words": 211,
+      "rangeCount": 16,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: general rule scope, tear repair distinctions, uneven mezuzah lines, final line, rolling and passage divisions.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "דלא אפיצן ... דאפיצן",
+          "proposedNote": "Old and new are technical names for differently processed sheets, not their chronological age.",
+          "heSha256": "a5962edb3d478c6f69729d6d788b3eaa95a8916755672d599d585a8f9deefa9f",
+          "enSha256": "d04158aa3b2da718420a7e862fec0b6cf4fda04f6ade5a4638e8290e23b806cb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The tears between columns or lines are unresolved, despite the preceding repair rule.",
+          "heSha256": "18c6f0e0284c6a0bef74563851bf00aa3b165ee9612c6fb4f37d1e17b81d5cbe",
+          "enSha256": "fac0a8b2b7cc14154658ff4c6946ef719112fa9e6d67a8774d8b8c6d87cef79e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ואמרי לה אמר רב אחא",
+          "proposedNote": "The alternate transmitter is retained alongside Rabba bar bar Hana.",
+          "heSha256": "da3dfe2d93c3c21b4501a310408da03581e95b1c0b620f660eb7484e96891f96",
+          "enSha256": "b0529967e6e79406c6218a3270be00cfb659635356cd533c659f4e61bfa35986",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "32a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "969a03d2463ccacf9cb75bb776368e90f35a480399144b67dddb3fe876be4235",
+      "proposedDraftSha256": "b2ef7da9b905d1adf4d3f58c2f8b2e8ab48548d9a575fcb1d7c72ed6b465e54e",
+      "textHash": "6359ae6a",
+      "reconstructedSourceSha256": "b6b26af31f9da8fef139131b01330a0459790af978c042f51645ae53dbc7121c",
+      "words": 226,
+      "rangeCount": 26,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: space and section form, established custom, alternate transmissions, prior sanctity, material and writing-side objections.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שכבר נהגו העם בסנדל",
+          "proposedNote": "Custom concerns the sandal in both transmitted versions; the distinction is the status of the shoe.",
+          "heSha256": "76d1081c9cccd58dc2185a5ecc8df074a4ebdcf83b72385a23c53c27681155fd",
+          "enSha256": "3032392f6aed2bb8b8c396e2d3f0704c54906bac71a09c01ea124f5217bca543",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "אף פתוחות",
+          "proposedNote": "Open passages are an additional valid form, while closed passages are the preferred form under this view.",
+          "heSha256": "21b5bec4b589984d3722ada63ca1e172b6f8c3037221bbff4b038b7290327e73",
+          "enSha256": "365692cb4a6b967872f17d7dcc639d3baa9c3fc96b42369496a50f7e046a28c0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דלמא להשלים",
+          "proposedNote": "The proposed proof is deflected by distinguishing reuse of a fragment from making a whole mezuza.",
+          "heSha256": "577586bdf10f5ea242fe832c7889c2fb62382154b4566f0f0fba8b2e6b26fef4",
+          "enSha256": "73a4e0ad0c73a66d2558caaf34e8013c91a923eb74c89d56698e91f95fc68fcd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "32b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "540620185df7e3f69797dfba49b16f2a69972543a4ee66017bee49db05e98aed",
+      "proposedDraftSha256": "abb8d83c810b9cdfba9a92371d76253df9b1f391d7805ce482761aad559202e2",
+      "textHash": "987908b7",
+      "reconstructedSourceSha256": "d801dd48f3b071c6e5c3440a3981e44135c75f3b44f6c435006a4dc4d853a966",
+      "words": 249,
+      "rangeCount": 24,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: material variants, scoring, memory writing, Torah scroll respect, placement and cross-page airspace question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "[אחא מכשיר משום רבי]",
+          "proposedNote": "The pinned reading marks these words as an insertion and includes two attribution possibilities.",
+          "heSha256": "e745da9f1d7379384a0d171a4e54a8db96fb75b95fb7e9e31fb2bcb6b73c953a",
+          "enSha256": "21b643b208ff1205c0dacabf2746a6e396ab3372e47d68f7babc81e88fbed070",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "והילכתא תפילין לא בעי שרטוט ומזוזה בעיא",
+          "proposedNote": "The final halakha distinguishes scoring requirements but permits both familiar texts without a written exemplar.",
+          "heSha256": "2e6d36213f824666d994cc392883cc94e3a8489d4515bdbdd60dca93fd0ddb6e",
+          "enSha256": "73863e8d7adbc81ad765b92063a7110d516d468dda871223e224594ff6a8e45f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "על גבי מיטה שס\"ת מונח עליה",
+          "proposedNote": "The dispute concerns sitting on the same bed as the scroll, not literally sitting on the scroll.",
+          "heSha256": "e762d338a0fd63ff3ff672c3f454bb5ab43b9984735a1dd844fc49e4a3e7fa58",
+          "enSha256": "f259c81d1996161f447d8b388bc91f335f850dd58899920e5730e99db868629a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "33a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "125b5b9e6b8c282f76c08ddd539fc5d737a4b91d989922ba92e839a0d9a131ab",
+      "proposedDraftSha256": "2b41a8cdcf0295ae829f871456b06726442867cf6ff7df818baa9c87ae4929f3",
+      "textHash": "d8b8cf4f",
+      "reconstructedSourceSha256": "3100b822bbc6d4c1c7357b3355d13be74af46773482cebf6f386f6f94ac4fbf6",
+      "words": 232,
+      "rangeCount": 27,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: airspace, sheets, hinge, doors, bolt distinction, usual access, upper-third dispute.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ראויה לשני סיפין",
+          "proposedNote": "The baraita does not establish validity merely because two sheets were attached to one post; separability is the relevant issue.",
+          "heSha256": "f10a70a9524f6fb6020d0e7ef33dcc00781c1e77140b639dfb424f84df0bea2d",
+          "enSha256": "3e4fa77484875299b412bc2839a69daa39d10a9800c7c6569b84c10f1ee4869d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "כסיכתא ... כאיסתוירא",
+          "proposedNote": "The peg/ankle contrast is preserved; the horizontal/vertical explanation is the witness’s interpretation.",
+          "heSha256": "3c2d0334e2937b640f842d42245e6510c14b89aa4e4616eb773af06e669aadf4",
+          "enSha256": "f6d8306d94f773b4d9f5af99b3dbbc748b9e5fe9641be7e8fcbbc91594d260ee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "מגביה מן הקרקע טפח ומרחיק מן הקורה טפח",
+          "before": "One raises the mezuza a handbreadth from the ground, or one distances it from the cross beam",
+          "after": "One leaves a margin of a handbreadth above the ground and a margin below the cross beam",
+          "heSha256": "0296b33df4d0914830de633e0b2ddff11826421871677eb0f3e641998bdb3b81",
+          "enSha256": "267466a4758b9b98c11dd06abc4e7f4d734b4cf1a84102e4f3f8a42f929ffc41",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "33b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "452c56638e8bf8a6aece0626aa3ecbb12567aa45a6f18d5e516b3709cb458d6b",
+      "proposedDraftSha256": "2de7b3b614dcd898d0f5e693736e5226c0a6800395036f206338509bc6126553",
+      "textHash": "59199bff",
+      "reconstructedSourceSha256": "8288108f86ee25ac38fee8d263bda2f695ddefa53f8b64cd7f50aa5243847fee",
+      "words": 369,
+      "rangeCount": 41,
+      "oldRangeCount": 39,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: upper third, placement reasons, recess and adjacent doorway distinction, structural openings and opposing gatehouse readings.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בטפח הסמוך לרשות הרבים",
+          "proposedNote": "This concerns the outside-adjacent handbreadth within the entrance, not permission to affix it outside its airspace.",
+          "heSha256": "03f5db6f37ade74a56974631c3fc602a21b3ea29f731797d28060f2d9aae6e37",
+          "enSha256": "0f4f71a35da1bc15f03fb0f28780796293642fe4df9244797a2865ab1e8549de",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "תעשה ולא מן העשוי",
+          "proposedNote": "The issue is the sequence relative to when the framework becomes an obligated doorway, not a ban on prefabricated materials.",
+          "heSha256": "9abd177708adf1e2bed541705f7dafd6288dd67dfa88d303e70ea548796f7b15",
+          "enSha256": "6b3356df046e048518db51800d0b011a692bd7d5c683782ae77a9f4a709832d9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "ומר סבר כולה",
+          "proposedNote": "The second interpretation is incomplete until the following side.",
+          "heSha256": "f49460c5b8e8731e21f3af9d4ba3356873b1be9964ab238d29a2533f81ae5751",
+          "enSha256": "920ed922f65826fd99cf4b26dbb3273ecefd13c915acfc2f94853f422bd485d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
