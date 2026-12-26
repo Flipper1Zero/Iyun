@@ -1,0 +1,424 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "74a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c1d0d3876aa0d989f3a08f3854be015d7bb6ab90d6ab7113edf30b3177ea28fa",
+      "proposedDraftSha256": "37f30cd22e2aaf2efd8da904bc631ffbd0b74867cda263289b8c060c7ae6c256",
+      "textHash": "e8298814",
+      "reconstructedSourceSha256": "0b06bc85cfc715de9603c4398dad8238acc3852f65ad16c1facfccb963b19fc0",
+      "words": 368,
+      "rangeCount": 24,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: priest offering comparison, self-service sources, deliberate false oath, ash disposal, two verse readings, whole-burning analogy.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דבר שאין בא על חטא",
+          "proposedNote": "The initial distinction is offerings not brought for sin versus those brought for sin, rather than simply voluntary versus all obligatory offerings.",
+          "heSha256": "6dcafbc0e8fafef5de1cf5b3d9bd01cb10df5172384741481d7ec886b4cad098",
+          "enSha256": "f55c30bb98410b4f96ae2fc59003d59376134268d2ad8a2d6d3e846813596a9d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "לאכילה הקשתיה ולא לדבר אחר",
+          "proposedNote": "This interpretation supports Rabbi Elazar son of Rabbi Shimon’s disposal of the remainder, not his father’s separate burning.",
+          "heSha256": "28e9bd7977de79e708a570ce3d3ce86569ac79b2c21d8941cfcc93c7baaa17c7",
+          "enSha256": "468f6a98c6463958fb5e243a8c5625a3025135d0ffd5f34300ce4b687e6edacc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "בכליל תקטר ... לא תעשה על אכילתו",
+          "proposedNote": "The requirement of full burning and the negative command concerning eating are distinct legal categories.",
+          "heSha256": "223612f12154403da31939f4d27eff33173d47ebdd09df0337ef12db3803349d",
+          "enSha256": "ecc4a7b8ecc335f0d9e4f9bd4382aa3465df691ffdf044296aee8c26f8daf859",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "74b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b17c442a35e186d19eae2c24b27e423f6490d4316c77c7d7fe6d50e7c350859c",
+      "proposedDraftSha256": "2b556d18d306a47e93eb6c452d3d579a6d3b7e5f59bcec0eb22737b3d67bca44",
+      "textHash": "65f6228b",
+      "reconstructedSourceSha256": "a0cd194b9ec506d027285e14f12bc551d59b09d63a8d6c16a679320bc2c79e0d",
+      "words": 215,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: sacrificial portions, altar/priests allocation, donated wine and oil, disputed independent loaves, vessel oil and mixing.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל שהוא בכליל תהיה",
+          "proposedNote": "The prohibition extends to parts assigned wholly to burning, not only entire offerings.",
+          "heSha256": "8dafc62809057fce9d9cf0f57ba44c432f9552c5bca78ac46a18d278de41bd28",
+          "enSha256": "91e39960f96948af574eb411ab8d359c0d0382bfd35c3c0a1bafdc22dcb43b1b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שתי הלחם הבאות בפני עצמן",
+          "proposedNote": "The contrast addresses the disputed loaves presented without their accompanying lambs.",
+          "heSha256": "a626f461077b4d355b6ce8ca926ab9bdb4a0e01a2e2f695b4565f2be085aebc5",
+          "enSha256": "bacd747552b8a0a0f4f366b8990caf18dca24da46dbc1cfc185c2ac686dfb4b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "חלות בוללן ... סולת",
+          "proposedNote": "The Greek chi description concerns smearing wafers, distinct from the dispute about when loaves are mixed.",
+          "heSha256": "96b35d53e3da46cee87d908835c930461c9026d00b6a14fd0088d28f09d96e02",
+          "enSha256": "a137c0bd816275c8cf99d5e60af8b984daeee2d730c9ad2b9d0259a75856e283",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "75a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9880cad3a66a0ab421a579bb9bdd4ba4067662c8ae6c133260772aa9d992759f",
+      "proposedDraftSha256": "29c1fbe58837b90e13657c4838c5bf061816082edaacc6b75761c1d460a1b1b8",
+      "textHash": "05d2c06e",
+      "reconstructedSourceSha256": "c4470fb8f8dabca8b021a774a85d004d5ca6146b8c00170fe6f94cf18ab89b13",
+      "words": 376,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: two-way analogy, oil timing, quarter-log objection, smearing and mixing distinctions, mixed types and breaking/pouring exclusions.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "נותן שמן בכלי קודם לעשייתן",
+          "before": "the procedure of mixing the oven-baked meal offerings",
+          "after": "the procedure of mixing the vessel-prepared meal offerings",
+          "heSha256": "7543a37a9d6faa8174cdab241d2c4bf2a9c4349f6f8d739d2adeff02b588c897",
+          "enSha256": "a25edff38dee5394cc73465ae60b043c3c859a9b4c819623a7d557454ba9858b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "רביעית שמן היא",
+          "proposedNote": "The quarter-log question concerns the thanksgiving loaves used as the Rabbis’ counterexample, not the oil quantity of all offerings.",
+          "heSha256": "b9f5aab4a88c55d1bdafd99fe81fd5c7d7b93ba21805330dc20319c40413ad47",
+          "enSha256": "4f5cb1d43187b5c61a5cb7e729d86b653d7456bf72ca28079cbfec84c821a9a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "מחצה חלות ומחצה רקיקין",
+          "proposedNote": "The mixed form reflects Rabbi Shimon’s allowance; the two oil-allocation positions are further distinct.",
+          "heSha256": "bb2a8fc13d4a152dcba09cdff24305882758c6e7090ccc380db5587944d45153",
+          "enSha256": "f7c518691268242971639d9d7b188e6faef23e6ae66c7874abceba72135372d8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "75b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6e806b88bc43d74d2dc7a4543771e25a0cc0c5d04085cd25ae3b8adaa95d9d8e",
+      "proposedDraftSha256": "de576e4609a8bcbdb779949db8353f384d5904cb507b228a01918bcdb31f37b3",
+      "textHash": "23fb5877",
+      "reconstructedSourceSha256": "d1fde1062644fdc6d98363b7f8fe5508e81e32776e30151a302b66a80a51ea72",
+      "words": 260,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: dual exclusions, folding differences, olive-size pieces, bread blessing, crumbs, rejected pressed-mass explanation and bread appearance.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אינו מקפלה לארבעה אבל מקפלה לשנים",
+          "proposedNote": "The twofold interpretation resolves the anointed priest’s griddle cake specifically; the ordinary priest’s offering retains its fourfold language in the mishnah.",
+          "heSha256": "58433f4ae4c96f8d0650c70363cdb28e693f8e4e3128ef2c857c27a083e3a279",
+          "enSha256": "e4430793861f203f8fde19576d0617a6019828f44e0299179b591c55d3132f1e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "היה עומד ומקריב מנחות בירושלים",
+          "proposedNote": "The distinction between first-time offerer and priest consuming the remainder is explanatory context supplied by the witness.",
+          "heSha256": "d731ab3097de254309cf8680b8f2bc2d13e9f9b0094bc2f4d3f1c67fb8ea7ec2",
+          "enSha256": "4900f24682937fb130f0ac5c6fc602beeec27669bef1a2d1fc030591317fa0ac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "והוא דאיכא תוריתא דנהמא",
+          "proposedNote": "The final qualification is that the crumbs still have the appearance of bread; do not present Rav Yosef’s initial size distinction as the final result.",
+          "heSha256": "352a231596628148d98db14f5e4fd975216bd7aae48107d3bb632a4bfd702927",
+          "enSha256": "3af9551cb93143e460529b9286c1b0d5a07f13352ba450b37d187a055b28065b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "76a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d7b68fe9c8099d62c0775b7888969b60286359f5a33778653a26ebbf5aeab951",
+      "proposedDraftSha256": "c0ba5df5002e9c403e8bc612fa1d2e9ca0bde23c0f40f21c873e1bda816d881c",
+      "textHash": "1c04241d",
+      "reconstructedSourceSha256": "ff2f68f8a31e98f7e954e3f3a23821a1c7d1c9597c8f29840e2cc9df30b26a20",
+      "words": 354,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: rubs and strikes, unresolved count unit, ten/twelve comparisons, comparison priorities, thanks and nazir peace loaves, four-loaf challenge.",
+      "translationIssues": [
+        {
+          "index": 18,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "שלמיו לרבות שלמי נזיר",
+          "before": "guilt offering of naziriteship",
+          "after": "peace offering of the nazirite",
+          "heSha256": "4ff1decc35b663a9dbd0bd164471179698d07df24a4851b8a2372d0784160e47",
+          "enSha256": "09a9a4eea41baf04d44ccfd338302a00ddacd12c3a5d82a8f25f591d0a7520cb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "לחמי תודה ונזירות",
+          "before": "guilt offering of naziriteship",
+          "after": "peace offering of the nazirite",
+          "heSha256": "66c08e2abde1e64ab34d926918b9fbde3a6101d55f159b71dcfbc54887a43232",
+          "enSha256": "635c358e27fff69424379dae7513d20dc8cc0ca4d55fefea82a8457115f420fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "חצאין",
+          "proposedNote": "The listed term is halves, with the comparison understood through contrast with the twice-daily griddle cakes.",
+          "heSha256": "eca4a828ccfb282dca7203b0e6a93623e5d58bdf15cb9a33fdc716cf7a62fdcd",
+          "enSha256": "cb5a6a669583555a74e0630c6b2fef4345068d50f70a2175a223742052a6d8f2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "76b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "29c6c7172ed11e2e0a83ec6e4356d578000f8de84d9578defdfc2907c60903c0",
+      "proposedDraftSha256": "08bc197884bac52030482c56b1a6d6ebeaded194bd69b27e800f104f2bf6fe68",
+      "textHash": "e2ac93de",
+      "reconstructedSourceSha256": "d3ba55c9163e23421a3c675953c78f0d4fe5748e51756f380de0876cfc4f64b6",
+      "words": 324,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked plus untranslated colophon: loaf sizes, single-loaf dispute, grain yield, flour quantity, sieve counts, shewbread procurement and thanksgiving measure.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "לחמי תודה ונזירות",
+          "before": "guilt offering of naziriteship",
+          "after": "peace offering of the nazirite",
+          "heSha256": "be23ab69621d6ae353ec4cb0351ec7e03626b3b3de42c2741a925d8b88e42749",
+          "enSha256": "9d29b694f091f67ed0b6aa020b7069b795fc9a7944a60563d42f94c282ce5559",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "מדת עשרונן ... מדת סאין",
+          "proposedNote": "The precise flour quantity is indispensable, unlike the initial raw grain quantity.",
+          "heSha256": "7420c114d887e66b017b6f8047e5c296f3dcfff5936ae5437f9df8ab0eb759de",
+          "enSha256": "ef8622cd5f3f911c4d6780fd420cb25b67feaf3c9d18c1d3acb6067df571bd45",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "רבי שמעון אומר לא היה להן קצבה",
+          "proposedNote": "The number of sieves is disputed; the first tanna’s figures should not be generalized to Rabbi Shimon.",
+          "heSha256": "c57fb8e756cce12bc8a9baaa0721e667c20a9dfe4ff49a1e1ef2989eae685bd6",
+          "enSha256": "8a711af1aae735121e69a1e3c3c50d60230309724a32f4c1a43be8beb133974c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Menachot 76b g297–g302",
+        "source": "הדרן עלך פרק אלו מנחות נקמצות",
+        "translationDraft": "We shall return to you, chapter Elu Menachot Nikmatzot.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "acd98bb00647496efd5b340b2d4a68b8d58e3d9a7eeb9e7c80ebe33761916390"
+      }
+    },
+    "77a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9e5d6c7ed9e79fccd152486e16f52bb7ec7c1ab14fc903e753240b6f06f41c37",
+      "proposedDraftSha256": "40546cb40fc556fb550ec41cb1ba5649c0dc369e70ebb882bf17a13d28b9d61b",
+      "textHash": "2f7a739e",
+      "reconstructedSourceSha256": "04241aff02142558e2c71873cff61d7bc00d9d7fe5f368b9de306b6c0f21f228",
+      "words": 280,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: grain division in both measure systems, bat/ephah correspondence, three rejected rationales, sacred maneh and external sixth.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "ולא על המטבע יותר משתות",
+          "before": "one-sixth of its previous value",
+          "after": "one-sixth, with the denominator clarified below for the measure increase",
+          "heSha256": "b8982c0dca4efab3f517560fde5a147e8a35fc46f0ae229bd5514e8cc27cdefc",
+          "enSha256": "06ba65ca1528b4057d04e3c8093830028fada7cd083ddae07a6d94812ecf37a0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "שתותא מלבר",
+          "proposedNote": "An old 200 becomes 240; the increment is one-sixth of 240, or one-fifth of 200.",
+          "heSha256": "65ee43254bcb98cb398f9593b04553dc138cdaa56187a1a1f5171d54651bd90f",
+          "enSha256": "9480dab477d85bf2e21b75d7d4d25c01e5fedf54dc3fef55985fe3b84d4bb523",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "רוחא לא בעי",
+          "proposedNote": "The merchant-profit explanation is challenged because merely avoiding losses does not assure a profit; the text turns to a scriptural basis.",
+          "heSha256": "26bd2be1856816d099847ca710986005046f85bddc39e1be20c5458aa6e70b2d",
+          "enSha256": "600eb731311468ed701e15782d983ba00510902aa9dd6179ddecfba077509ee1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "77b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "763fdc8b3c261b8dd4bbda68f1d3948c73f14a5ecf638d08678ee996a4451893",
+      "proposedDraftSha256": "918517527c19f386f04296b5a763cf66c2a70036cf81afe502341ac74d370edf",
+      "textHash": "cbc4abf4",
+      "reconstructedSourceSha256": "2d93bf2752a621fe0e51aafbeead6eeb82691818e6d8a806539cf3bdded52c69",
+      "words": 546,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "25 pairs checked: priestly allotment, one-in-ten analogy, competing loaf quantities, equal chametz and matza flour, forty loaves, connected portions, Midian and ḥalla objections, unresolved liability.",
+      "translationIssues": [
+        {
+          "index": 15,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "עשרה שבמצה",
+          "before": "one brings ten loaves of matza",
+          "after": "one uses the ten tenths of flour assigned to matza",
+          "heSha256": "c6ca18b725c2b23d6d475800c2787a6fbe5a0aef8502cdd4cb1cdd1e688235ac",
+          "enSha256": "a059063be8e7c459b4d8276d592e78d266af4b886b7284b93a13907161534f34",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "reference",
+          "heEvidence": "נאמר בתרומת מעשר תרומה",
+          "proposedNote": "The pinned editorial reference differs from the exact tithe-of-the-tithe phrase cited by the comparative witness; the ratio is unchanged.",
+          "heSha256": "ab1c7251f07aab6bd961e4a47b99c850875e791ef272b25940a734a4a66dd66b",
+          "enSha256": "2d532e51770184f00ab76fee5ae66106cd2953c9cc8841827f653cd3fc6e49aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 23,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מדמעת או אינה מדמעת תיקו",
+          "proposedNote": "The unresolved conclusion governs both the special penalty question and the mixture question, not the already established one-in-ten ratio.",
+          "heSha256": "110241493c140726388e558183482e4f90b7e00cdc56287604da7551030a78ec",
+          "enSha256": "507627f8f5c2b3cc7d17692dbea4fd8ea4ba18bfdc8c24c027af903d2a69a2fa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
