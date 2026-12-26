@@ -1,0 +1,424 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4f9496498b99107f49765d60ffa1d8c7f166696301ab80b4ebb084f6328d5f79",
+      "proposedDraftSha256": "fce9b5b63b65c4fb20f1653e652ec028bfa54808ec21ee0b27f480b8022e4cb3",
+      "textHash": "4356c191",
+      "reconstructedSourceSha256": "57699678369f9241020b3649e84a139a7fa718b75b8cfea1df1f2e44c9abcc5c",
+      "words": 318,
+      "rangeCount": 24,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: delayed get dates, count from writing versus giving, debt remission, court enactment, timing qualification.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לגט ישן אין חוששין",
+          "proposedNote": "This particular case excludes intervening seclusion; the date alone does not resolve every stale-document issue.",
+          "heSha256": "c02af9c0d9422b80a735d5120458130febb9a8bbad0620d1bcfeb5b5d67a50f5",
+          "enSha256": "13fa9cb4556a2b95fa8493840ebf70f0483a622dce49500c792d9bd8956f2d6b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אונס וקנס ופיתוי",
+          "proposedNote": "These are historical categories of damages and fines; the topic is debt remission, not condoning sexual violence.",
+          "heSha256": "0887e92f9c735bf1bcc1f998c66ee6aff1500878e4545c1fad6498222a7f00de",
+          "enSha256": "b0ab55c9ceb11ae30a38cccc90f637ee8c2731159f03b6fb2f361d5d7f4a12ad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "ולא אמר להו ולא מידי",
+          "before": "This indicates that Rav agrees with the ruling of Shmuel",
+          "after": "This raises the possibility that Rav agrees with Shmuel",
+          "heSha256": "50e65c005b4256c5840bf1bab440c937a9ab9e7324f5d8cb272d8e3e865e2137",
+          "enSha256": "1ab02aeab0a54f7c68ebc50a60a2190c7d3546122734d2dd803472c2764de598",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e336ec65638bd109c33b60edb97a7c6e34c297ffdde8cbfa7bbcd75758103afa",
+      "proposedDraftSha256": "f85199ff42c63eb95225e6bade235b7a043cc8adf19a6fcb053a6e1564d83fbd",
+      "textHash": "f2b80509",
+      "reconstructedSourceSha256": "c97c322f1a102a26aa7b5bf1aae535a9702b8e1a4431f3c3452a8dd068e56bc6",
+      "words": 153,
+      "rangeCount": 9,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: reconciliation, all ten signing, practical differences in timing and qualification, variant reports, precedent.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שמא פייס",
+          "proposedNote": "The source raises a concern about reconciliation; the English witness elaborates its implications.",
+          "heSha256": "74552179442d59c81be800203320e18ea12abb0f9041fd9bb3784d79e58c4722",
+          "enSha256": "cd49f8cc8375b02a3b24c946c00fac1fd14b4194dff3b70e096e485809a70f0e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שנים משום עדים וכולם משום תנאי",
+          "proposedNote": "The apparent unrestricted instruction is qualified immediately as explicitly involving all of them.",
+          "heSha256": "420ae91b4dcafc7fe783bc35e7b864f31f1a6b9214f4d9096160103547c996ed",
+          "enSha256": "0724c65d57df1c62b758a7735e24141a14c0f1c74a70d5352132e6477c8967e7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אמרי לה כשר ואמרי לה פסול",
+          "proposedNote": "Two reports remain for an ineligible person signing first under the stipulation view.",
+          "heSha256": "4f07aeb9a5cecaf028e027d1eb8465beeae9ddb01659d28a3a756d3b7b2a7004",
+          "enSha256": "bc282888ac4846acc9346cb694dbb26187f5a5f1d6c6fa6719761822e93a8b43",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7a4da2ef41306d734d86a872d9bb87a4fe7bfd36606bd0b262b9555f80636c9a",
+      "proposedDraftSha256": "7fbc48e3f9e34fe9fbf67cefc6c94fadec7ecf46aac1de2e3adf7fe024d81834",
+      "textHash": "f3bec9bb",
+      "reconstructedSourceSha256": "11c7ca9f72fc2740df3cd5225b42598aa11cc06874e96f15dcbd91459e67e236",
+      "words": 327,
+      "rangeCount": 24,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: exigency, timing versus witness status, writing materials, Shabbat analogy, reading/signing assistance and restriction.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "על יד של עבד",
+          "proposedNote": "The Mishnah records a historical slavery-related documentary classification, opposed by Rabbi Yosei HaGelili for living things; it does not authorize marking people.",
+          "heSha256": "281df81ce62b902971deaba2703d2c543ff5d177dbd162687ea0cc8a52d61191",
+          "enSha256": "53a848ca8c992c64954b82b1da16c59fd0ea6be78aaa263249fe3d6b6944097f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "סם סמא",
+          "proposedNote": "Historical pigment terms have interpretive identifications in the witness; do not treat the passage as guidance for using hazardous materials.",
+          "heSha256": "233ab95a2cd05c384ae7dd85c745f7b51535060dc0b9592d735bffe7c70f4c14",
+          "enSha256": "dece489ab2e72bc07bd7d8a1508d77f00ad7a27646e08843a797389ff14cf513",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "וכי מפני שאנו מדמין נעשה מעשה",
+          "proposedNote": "Rabbi Yohanan rejects using the Shabbat analogy alone to permit actual documentary practice.",
+          "heSha256": "d7c6a017feb50d63ef6b0619a8aa20279e38f28aeeab400d4004a8bf7977be34",
+          "enSha256": "a440fdf633633c275792a99209ec4f8d8903123a1bc755bc4f2895fd1f26d863",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d3a9762c29d37abdfe31b9199f4620af2bf3fbf5b3d6451845da717761cf0abe",
+      "proposedDraftSha256": "bc8b5522c0623d1560bb95eef564d0a0c0565d3a22ba8f2d6248c5f85a15ddb4",
+      "textHash": "043266c8",
+      "reconstructedSourceSha256": "a49246dacf6791e9c1e082cb0ca13cd09925ad83416e4afd259146d642f24e2e",
+      "words": 470,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: literacy accommodation, separate readings, foreign-language deed, apparent blank sheet uncertainty, reading by delivery witnesses, misplaced document.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "שלא יהו בנות ישראל עגונות",
+          "before": "so that the daughters of Israel should not be deserted",
+          "after": "so that Jewish women are not left unable to remarry",
+          "heSha256": "b6ec8511482065867611b4f5e80faa71d9d8dd756c0e5444a12fb54cf4748d47",
+          "enSha256": "09ab0f4019693e8106ca3896ef53a6a3ed9543a7b1b1e435e88debbc8e916260",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "חיישינן",
+          "proposedNote": "The final discussion clarifies this is doubt about the status rather than a conclusive divorce.",
+          "heSha256": "8786e5be0f6a6596b8ea1cd9e7f321e79c4aecc3f1f5d2c01707ac397135a749",
+          "enSha256": "2b809fbd0d0f67fa0be24ad8aed8dec36a691af7a15e5eae195a1344bbc7e3d9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "draft-correction",
+          "category": "certainty",
+          "heAnchor": "אי פליט פליט",
+          "before": "then it expels it and it is a valid bill of divorce",
+          "after": "then the possibility of a get is considered, subject to the next objection",
+          "heSha256": "bd42d130ee69f6fbc3509261688cf03e2f8dcd9ec1c900d4ccd2850320540139",
+          "enSha256": "b4b2b918884f3a143d76e8b22541aeff4f233af56eb7102b3e1b9852da4c6295",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "צריכי למיקרייה",
+          "proposedNote": "The two persons are delivery witnesses, whose need to read is distinct from the prior signatory accommodations.",
+          "heSha256": "68b8216d8efef4f8d7bd14cafb8874e5a9b887a91cd485d5af3687730c18fea4",
+          "enSha256": "1ef4dcc2897939c7f500e4ee9f18b6be52985ddf7758e5feefc4ec2e9d5ff5e9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6686215b28df2e150b9cb39ae6d663e6b6fdb51661d81af7d84b21d69740c5b5",
+      "proposedDraftSha256": "2188e3ee71dc42a561a745d78916f97114898cf9b822bc4581acaee5e6f46965",
+      "textHash": "62b84f7a",
+      "reconstructedSourceSha256": "0bd0e27834f14e51ab1994d0966660d769291accca5611b8b9493ca5c8a9e7af",
+      "words": 313,
+      "rangeCount": 27,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: Torah scroll, retracing intentions, commissioning/ownership, no monetary value requirement, engraved versus directly formed strokes.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "שינה שמו ושמה",
+          "proposedNote": "The passage cites the changed-names rule to infer required identifying details, not a separate direct instruction.",
+          "heSha256": "400363ae7170264ccec18f09beb5fe20369311c579e9158a6c20f88380da1bf2",
+          "enSha256": "f715fde83d87cb24e5fdb0960c35d605d2d7ab12b43ed5117138586e1db39220",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דילמא לא היא",
+          "proposedNote": "Rav Aha challenges the analogy by suggesting that the Rabbis’ reservation is specific to the aesthetic standard of sacred writing.",
+          "heSha256": "b513f28b3d772cf3fec831a40364db4ad2b128acd60aa3d20a4e6884fba33675",
+          "enSha256": "8c1e5161c3689e8764662165f6225b426b6dda704e9612aa29dbbd487a210cb3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "לכולי גיטי דעלמא",
+          "before": "Most bills of divorce are written in a way that they could be declared invalid",
+          "after": "Rav Hisda makes a sweeping claim that is immediately challenged",
+          "heSha256": "8080bf79e0b221e25676e0eb522d5a0e2e8aeccc2ce512d222e5943eccacae25",
+          "enSha256": "bf0e401a9fbb2455e7a3dec60f79c21bd2e295ee14a49af4d2cdf639afb400fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f4330873923579ca4e30adbc619c33eac837a67a77949255b40dd653a7c6d906",
+      "proposedDraftSha256": "30138974d35c61855e105667970fe2867393a452d4996ab6825295e6e6c59039",
+      "textHash": "73dc081a",
+      "reconstructedSourceSha256": "0996cde4dfee0c67b54bbb8302fd929576772ce025421987ff3547abf779cfb0",
+      "words": 297,
+      "rangeCount": 30,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: frontplate, gold plate and margins, retained paper, connected text, possession versus conveyance, village lender analogy.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אי אמר לה אין אי לא לא",
+          "proposedNote": "The excess material is not automatically a marriage settlement payment without express designation.",
+          "heSha256": "48a075401f35391e541c227d50ec2bad86b416cf2dc018cc0e4e3a4114520095",
+          "enSha256": "8a2567d702c8a59101f0541da843da91a2c2c1f4190145fd7408b3375ca126f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כתובת קעקע",
+          "proposedNote": "The example concerns documentary permanence under historical slavery classifications; it is not a recommendation to mark or harm a person.",
+          "heSha256": "c4b80988451e4af618719ec75d97aa8e7d63fbfc6f48bcefdbf41a3eb1e66b04",
+          "enSha256": "d99d82ace53cacc8325fd79d734f3fa6e588de4f923d9f125b497c6bb64130f2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לא ידעה לאקנויי",
+          "proposedNote": "This is an ancient proposed explanation of transfer intent under particular legal circumstances, challenged by the next evidence, not a general statement about women.",
+          "heSha256": "544b7ee2836c14b85fa1e684f1e0aade5b10fcc419c68fa2be8dcf2164dcc4c2",
+          "enSha256": "c3787384c956ffb952e7dea001b97c84518b68f10ca42216bcf1bc92a8a345dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "14d915c2aed13edc2e45dfe893f78ddd687697fa5a63dff453fdf465e4259b95",
+      "proposedDraftSha256": "f57f7ea3b8ad1a28d75568c3d5092d8a59b2f71004a5c29a29da9c2f1b569dde",
+      "textHash": "e50ef9ef",
+      "reconstructedSourceSha256": "a8a0df9f3e6af28d5c4eb723a79b3cb4bca7a47cc5e28e2fbf3456a87641e7d3",
+      "words": 212,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: document transfer proof, immobility and courtyard analogy, agency scriptural derivation and limitations.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "גברא שאני",
+          "proposedNote": "The suggested distinction is a historical assumption about legal knowledge; Rav Ashi cites the wife writing her own get as counterevidence.",
+          "heSha256": "38e974b659989c6d190fb9b446bd40c18d26b4a8dc8753862ed5d7ea634576c5",
+          "enSha256": "7dfa574d4aea1236d39299b9f80417262c20a57a231b3fdc39e45fa88f839b0b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "והלכתא בכפות",
+          "proposedNote": "This ancient legal category is not permission to restrain a person.",
+          "heSha256": "4897ed9f7eb6f08126192808f0678a4a44121e825b0f6a9a1ef409bf6ee930ec",
+          "enSha256": "a6781c2a5f4784f473974cd4eb8755313e3c02f35be233454ec95200b0537d95",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בעל כורחה",
+          "proposedNote": "The contrast between historical receipt of a divorce document and accepting a gift does not supply contemporary permission for coercion.",
+          "heSha256": "ee74418af76865f73551356efe0c796640523a77bdf46577fe45507733b3473e",
+          "enSha256": "54f6947b90467ab7c757861add3d3b9fc8f562b44bce57a34e74ce87d837b938",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9d0de445997eb367a32d826f6a56e227a0cf4a27d793ab8459d57c28a3e9a98b",
+      "proposedDraftSha256": "a5d497d69cf771b8125c16b645613ea72c55c1b23eb19748447a1af651813b15",
+      "textHash": "c93a5849",
+      "reconstructedSourceSha256": "ecc7072c9f1a027238c33b58259ecc3482bd01f78ece072b2c7e7ed9f8f4f667",
+      "words": 322,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: material and complete severance, attached writing, essential terms versus signatures, pot and leaf dispute.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לא אפשר למקצייה",
+          "proposedNote": "The first hypothetical expressly rejects severing a person’s hand; the following animal example is a legal discussion of attached writing, not a practical suggestion to injure an animal.",
+          "heSha256": "59a25f20c7082cdac35b7115d3b7e4d99fac20bdf77398a3cc3502d1e73bd151",
+          "enSha256": "2e524cbd01af3978f34f6bcb175517b5c749ff7cedeaf53624d7afc1b10fe2e1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דבר הכורת בינו לבינה",
+          "proposedNote": "The comparison distinguishes ongoing versus time-limited conditions within this historical text; no modern advice to impose coercive conditions.",
+          "heSha256": "5c4835bf791aabe7471cea7591cba1cacbeec1811c27301be185446d7b478eb5",
+          "enSha256": "744aa4d86fdc31fc01c8c9d9f99ae0794423991302251fd0f1dee6ca3a993f2a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "חתמו שנינו",
+          "proposedNote": "Reish Lakish’s Rabbi Meir interpretation differs from the prior Rabbi Elazar interpretation, specifically over what stage must follow detachment.",
+          "heSha256": "d514bc83f1e8a5760f3df950ab5011962096a236014002bb4ad9f9b8e0b785ee",
+          "enSha256": "48cedc4489fb2d4ba900d5dbcfa005a3b59c72f2befd514151f4a7c8ae1a3c59",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
