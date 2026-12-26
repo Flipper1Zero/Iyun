@@ -1,0 +1,402 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "58a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "aeb934017934b5a26d7f0db9b54f5bea788157c9b72b227d269bf752fb128069",
+      "proposedDraftSha256": "ac332c2a0b2056ad8c5e15d7ad72dcf1c5702790404946c9ada1a52c314a0bbb",
+      "textHash": "1ba5f644",
+      "reconstructedSourceSha256": "c6033d63b04af4654feab099f68254acc1eade948e02e0f4dfbe5b7b0f49f13c",
+      "words": 285,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked through the distinct location and altar-surface claims, competing reasons for the verse, ground interpretation, and opening of the Tamid proof.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "citation-variant",
+          "heEvidence": "וזבחת עליו את עולותיך ואת שלמיך",
+          "proposedNote": "Exodus 20:20 in Jewish verse numbering versus 20:21 in the comparative witness; the quoted verse is the same.",
+          "heSha256": "089eceba5f1cb483e87b2230d10e4f6338aaa5fa0945e381fe845367c398d0d8",
+          "enSha256": "dec170741be01af18d519e16b8469c1833be664f251e289a22de73fd2d58a3ad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "שיהא מחובר מאדמה",
+          "proposedNote": "The unpointed main reading uses מן; the pointed witness presents a corrected ב reading. Preserve the variant while conveying attachment to earth.",
+          "heSha256": "c3a26691578aa0d61210aec9c4f347caca3d7b862c5a4574dc61d47b3ad7a598",
+          "enSha256": "af76438d94350994fe53b6b24dd6fdc050c5854e09e7361e028007c529966a85",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ומאי סימנא רבי יוסי היא",
+          "proposedNote": "The Tamid evidence is an attempted proof for the northern-location view, not an uncontested final determination.",
+          "heSha256": "e8758b6a98874a6dbd6848bb2c2ec87c0b0b6cb1b93d63820b7696e6d4ef7999",
+          "enSha256": "01f9aabf6adcad10ae4a472c87fad829e220a70657de77c33c671506c2292fb8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "58b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "73bb373d637d514a1841c7903ef770ee1353c6ac88829136dd3652888feca148",
+      "proposedDraftSha256": "22e901d8b9dea92ff33be7e83168a3dd1d0df1e395b6e146e64452b1cca3e5a8",
+      "textHash": "deaab2ce",
+      "reconstructedSourceSha256": "5e7b1671dea52b816239e6c4c97691df6c0018a2edead46fb2b9c398ce3a5d6c",
+      "words": 295,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: two general rules and their distinct source cases, location hypotheses with offsets, centered-altar counterexample, and Rabbi Yosei HaGelili alternative.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלא לאו משום",
+          "proposedNote": "A proposed inference rather than certainty; Rav Adda challenges it below.",
+          "heSha256": "6bad08056519a7e86c032bbfe43b19526df748f4bad0744a50db761270550272",
+          "enSha256": "4ef1faf31192bd95bfa3a2975115e0d4461f88a3ddc631a7ed2970ce4fb52a3f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "geometry",
+          "heEvidence": "עשר אמות כנגד פתחו של היכל",
+          "proposedNote": "The central opening is explicitly ten cubits here; the two eleven-cubit sides account for the full thirty-two.",
+          "heSha256": "15b8d3101d1e17e88304cd9ae2103a74b46d19527ae4a6fe057dd01b5d42b1af",
+          "enSha256": "b13dd23cf66acc30882156201d55ce8be221d81e1bd9e5179c3fbb858f769c88",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ארבע אמות בר מאמה יסוד ואמה סובב",
+          "proposedNote": "The four-cubit distance is counted differently under Rav Adda’s alternative, not a contradiction of the earlier arithmetic.",
+          "heSha256": "60667aab1485d8b7472229803cc1fcb0e6550b7a287f442a405493f22adff868",
+          "enSha256": "4e8a7daa83e9b15046db0d22c35cb85135121708983db4989b8e1aa64ef71c56",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "59a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e21b4282a69124b8688d4480ce296bf6b695f5b20b6aee592412d9393a5b31aa",
+      "proposedDraftSha256": "77160902eee10cfb0e1c190839181bc1213d292bb585a9eefe7a0d3d2c1327c1",
+      "textHash": "41cf6d8b",
+      "reconstructedSourceSha256": "fedc25c94ea0550851047d9bfd15993e916fec469bfd84a6834c67d9eb01e016",
+      "words": 311,
+      "rangeCount": 28,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked, including geometric alternatives, disagreement over north being clear, Rav’s forgotten verse, initially deferred vs later damaged cases, disputed emendation and opening Solomon passage.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "numerical-inconsistency",
+          "heAnchor": "חציו בצפון וחציו בדרום",
+          "before": "the entrance to the Sanctuary was five cubits wide",
+          "after": "the entrance to the Sanctuary spanned ten cubits in this centered-altar calculation",
+          "heSha256": "955883693f45fade19b6b70e6608fa1e17244525af5e388ef14640519aae5fec",
+          "enSha256": "bfda1b4a6bff5e14795b41c8fc7267fb7c971d473ac80ce6ca8ea86a85b8e112",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "citation-variant",
+          "heEvidence": "וזבחת עליו את עולותיך ואת שלמיך",
+          "proposedNote": "Main margin gives 20:24 while comparative witness gives 20:21; same quoted phrase, editorial reference discrepancy to review.",
+          "heSha256": "411318be5b35ad828f19e5ee5fe1d8ce161d8d931e00e5a60f2639dad7d95992",
+          "enSha256": "2076ef14330297d9eb59a3e6fdb7bcf1ef4e8dbca4568b2bf43d8f6fc54d4a6e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אימא שנשחטו",
+          "proposedNote": "The final suggested wording identifies slaughtered animals, without expressly stating all timing details in those two words; it does not establish permanent deferral of living animals.",
+          "heSha256": "304e339e2d08bc857e97d2e2f7ad4a0749aa7393c60453ea890471d5423e19bc",
+          "enSha256": "25bcbed43dc698fb9ed9dca1ed13781cdf2a5512a1dde0f11d81a9e3c30fadb4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "59b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "570c250482c21e9d5cc5e5661f8fed87313a8c7774b5472c01d60daa59a83658",
+      "proposedDraftSha256": "e11810bd1184910d9b6453bd1cbc2cf29ec2c67ba413a1e073dad592955f88c0",
+      "textHash": "a74b9503",
+      "reconstructedSourceSha256": "00e5a19d3157d6c57a0f2434319a1bcb989b988d46ca1a62a75ce4a171930f65",
+      "words": 246,
+      "rangeCount": 15,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: capacity comparison, alternative copper-altar interpretation, different width and height analogies, and courtyard-screen objection.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פלוני ננס הוא ופסול לעבודה",
+          "proposedNote": "An analogy drawn from ancient ritual-service eligibility, not a general assessment of a person’s worth or abilities.",
+          "heSha256": "a2cbe82ab27cdec6f168f738189dfd5ce6c4c40c8075be4a844c295a9870fd6e",
+          "enSha256": "deea9908b03e6277f651196c1039730d686344fd1cde0a7e41d0915ba6f10051",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "measurement",
+          "heEvidence": "שתים עשרה אמה לכל רוח",
+          "proposedNote": "The derivation distinguishes measurement from the center from an entire side length; it does not simply restate the verse’s width.",
+          "heSha256": "15bfbdf080872426f5030404de205250118a0f188ed9f7211682336c3e80d7a9",
+          "enSha256": "cf75bd76b3e7f802987f10442f7ee1f312a6aa34c97047719223b561c5a1ce8f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מה משכן י׳ אמות",
+          "proposedNote": "This is Rabbi Yosei’s height argument; the curtain verse continues on 60a.",
+          "heSha256": "af94d05477a01dfbdb178178a12b0bc16937c54cf8c8c789e7b50b9b1a7a0c7b",
+          "enSha256": "77ba8f0a0fea1c92c22a2d7d4d3587eb1028ff47a858b78c76cd6ed455b839c4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "60a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3db555de72b6daec708f86a8b28a5fca68301734c4c02e6c738ac7c42a6fd71a",
+      "proposedDraftSha256": "0c27254598112a85bb484dec309f8c1d53a170b8528f5703718120a2445468d3",
+      "textHash": "b58018b1",
+      "reconstructedSourceSha256": "bf63ee4a52f6cc9b1a49ef8c3ecfc3e07694af885c47f489ba3a7feb80870225",
+      "words": 222,
+      "rangeCount": 24,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: relative curtain dimensions, two altar readings, basis for analogy, Rava’s contested proof, and extension to sacred consumption categories.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מאי קטן",
+          "proposedNote": "Rabbi Yosei’s preceding interpretation treats the Mosaic altar as no longer ritually eligible, not simply too small; the present answer distinguishes Rabbi Yehuda’s physical-size reading.",
+          "heSha256": "849187a97d892b5f64a9ca4e3ca7270f3175f4022af266250bc46491412884a9",
+          "enSha256": "b65d8367c627f8c095b783bb4fd9e02cc7d23e26e89124a9b966c814c605399e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מצוה מן המובחר",
+          "proposedNote": "This challenge leaves the offered proof for Rava’s concession inconclusive; it does not itself settle the underlying law.",
+          "heSha256": "771634886efd0a9066fdde7638814067210561776cd00b3d3fdd44c52df59ecd",
+          "enSha256": "29768bea4b01a781f8a84c48a0d88e64a74ca6a7295958ff6515a16ea37ed5d6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בזמן שהוא שלם",
+          "proposedNote": "A ritual dependency on the altar’s integrity, not a present-day food safety statement.",
+          "heSha256": "2dd520cdfcd9bb8d56efe595126c98478e172159f33d3c0041d5ab47b06ca927",
+          "enSha256": "52e4d6f55e3893706afbefb76814fad190680a26e931946781306e17a64f8124",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "60b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e3e490101e722d76551806bde1b4a3b13eaffb538da55f902e32145571854018",
+      "proposedDraftSha256": "9bed690f14669882987781a811edaca76d9b27c6d1f8008698a518f7f3836977",
+      "textHash": "a036d40c",
+      "reconstructedSourceSha256": "3aaaa881d528070e8f1f52fc23d948b8d436aad2f48fb3081325f619a1a29654",
+      "words": 236,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked through Rabbi Yishmael’s firstfruits counterexample, scope of permanent sanctification and chained inference, attributed criticism, and competing journey baraitot.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מעשר דגן חולין הוא",
+          "proposedNote": "Non-sacred here is relative to sacrificial inference rules; second tithe still has its own legal sanctity.",
+          "heSha256": "fbb04ac21750f1912f8ac61e9d5daca598c9617077c62926a4f853e06cf99f4f",
+          "enSha256": "805e180c6df8337e416cf9d47f72da348839706166f6f9b8dd49e99c8813dd5b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "וזבים ומצורעים",
+          "proposedNote": "Zav and metzora are biblical ritual classifications and should not be equated with modern medical diagnoses.",
+          "heSha256": "beaae09db62f7e508809426c77f045da5e0d6e46854c3429959c924473e53f76",
+          "enSha256": "390faa6b94df3e4d8bfa855e2bf00af6fdd006a167195cdb89429920d253df43",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "בבלאי טפשאי",
+          "proposedNote": "The polemical epithet is an attributed historical quotation from Rabbi Yirmeya, not an assessment of people today.",
+          "heSha256": "beaae09db62f7e508809426c77f045da5e0d6e46854c3429959c924473e53f76",
+          "enSha256": "390faa6b94df3e4d8bfa855e2bf00af6fdd006a167195cdb89429920d253df43",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "61a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "968998a74c5ecba348f58b136128a75f9080b3006c88c8c0e9e4f93031b05084",
+      "proposedDraftSha256": "9fa874cffb0caaba33e2c04e9ad1f619541a73a637470ff3ef10bf0507ec441e",
+      "textHash": "b6b46e5e",
+      "reconstructedSourceSha256": "a2809ab96e3f7a00a354d646c7635d59a49350652f77a78077b542aa1ffec05f",
+      "words": 19,
+      "rangeCount": 2,
+      "oldRangeCount": 2,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 2,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Both pairs checked; alternate explanations distinguished, exact page boundary preserved.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הא רבי ישמעאל הא רבנן",
+          "proposedNote": "The first reconciliation assigns the sources to different opinions.",
+          "heSha256": "a13481db6bc478114ec70f128ad2df0995e526065eda7521af425c03463d9d63",
+          "enSha256": "f3c4f3d933ec5eac29c1a9c759c95a73805df84acbffcd6a3271e08e52c4c757",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "קודם שיעמידו לוים את המשכן",
+          "proposedNote": "The second reconciliation assigns both to one category, and the two stages span the page break.",
+          "heSha256": "704628854d4b58a63323635f659023a3199b1ebbd9e5fef6c8c646ba71fee795",
+          "enSha256": "89a66d33359faf9ec09db087e1ee8af2caffd7782b3e897bfa8171322834ab10",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "61b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9aa5ab416b9679aed87fdd255e19402ee0c2e0b276e3f08eec5d092ef510d5a6",
+      "proposedDraftSha256": "294bb1317d17640820a978dabddf9bde069dc426cd9b90487251d14d02bd72ee",
+      "textHash": "15f3ab58",
+      "reconstructedSourceSha256": "404356f13c862cab3513e242d528d83d1a113b8920f3d0fbc38fe4a8df0b5fa8",
+      "words": 258,
+      "rangeCount": 19,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: continuation of both reconciliations, stone/copper interpretations, alternate traditional fire explanations, competing expansion explanations and earth-altar wording.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "citation-variant",
+          "heEvidence": "אבנים שלש פעמים",
+          "proposedNote": "Main marginal references differ from the pointed comparative source; both make three stone-altar references, and Nov/Gibeon is one stage.",
+          "heSha256": "3bc2254a3254f29e39d0e1e9ef520040ca1eb5ca42f08cc8aab407586f64abef",
+          "enSha256": "a4f8e6ca00bb92cb8d90cb648956fd996f1430aa328f4097e62cff4fd56dde74",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "citation",
+          "heAnchor": "תנן התם וכשעלו בני הגולה",
+          "before": "Middot 35b",
+          "after": "Middot 3:1",
+          "heSha256": "6e5f53624d00683c01ba3e4b570db2e86827d7ec96510f67af6aaf12baf10885",
+          "enSha256": "2a3f66e9c6e420b68a72c69cc7b83c1f58496042b45c42cc9470ae996606898c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אש של שמים מסייעתן",
+          "proposedNote": "This is Rav Yosef’s traditional explanation of a capacity difference; retain attribution, rather than presenting it as a verified physical measurement.",
+          "heSha256": "4d002ae5848aa9a1f6b2a20c833a4479219a7ea1f2c198d3208b6f8d89653330",
+          "enSha256": "4686cd83887c1fc3a50af136d6000f3c0a9db9dca01fa06faf8ba8f26a5de298",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
