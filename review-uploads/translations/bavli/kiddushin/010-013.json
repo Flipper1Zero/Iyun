@@ -1,0 +1,422 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "10a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4949e084985d67b6e65d2a417fcaca030ba5e865e0eca1c837d9cc92d7f1e342",
+      "proposedDraftSha256": "aa2cacd13f8021ae05260325f7953a9d61ff1548c16761dfee63706594ef9b47",
+      "textHash": "31206712",
+      "reconstructedSourceSha256": "5b2c5e9947de12965c1b7b92e0236a3d20ffe484bfb887cdd901a721490e5f99",
+      "words": 210,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: fine and capital liability, scriptural terminology, timing of legal status, marriage versus betrothal and Abaye/Rava’s proofs.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מודה רבי לענין קנס",
+          "proposedNote": "The agreement concerns the monetary penalty, not the separate capital-law analysis.",
+          "heSha256": "997b41ee552f7a830824336bddfa0fd1c04e58b7c602dbc75d895d3bb901c756",
+          "enSha256": "4251f68cbdba21a3367025f1b50da053e2a011eef23e4369dd698de08ae86fa7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "להפר נדריה",
+          "proposedNote": "The distinction is independent annulment of vows rather than any involvement in annulment.",
+          "heSha256": "9f7e49576790cb5543ebbd0759e7ce9d3894c4b643c39a2d83ed9fc9c007a81e",
+          "enSha256": "ac58fdeb1d369545b94d3d0735c304e7350133ad171a554b16fdd5051d9e6ff0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בת שלש שנים ויום אחד",
+          "proposedNote": "This is a historical discussion of legal status and liability involving a child, not permission or guidance for sexual conduct or child marriage.",
+          "heSha256": "68a2fafaac2549e97a650a5dc633e072021da25c9a562ba5c5803ffcc8ba81f9",
+          "enSha256": "46ec474ad1ff514850cf75221e18545427f7f5a5681dca86fcd59da96b75544b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "10b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9dca952f40429a6f0f39a5c749ef6635e869154606c1d4b7a15460cf3cdcda48",
+      "proposedDraftSha256": "e6f2406256fb829c09112ca96fa9a055d16102474fe909cd23c68fdcc40229f0",
+      "textHash": "6d13f483",
+      "reconstructedSourceSha256": "2ad12bd611c5605c0542c7e312ebe07c18a25cf7a464c04b0c78bb4501bc3d07",
+      "words": 355,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: continuation of baraita, alternative marriage reading, correspondence, canopy differences, Ravina’s distinction and simfon.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "והיא פטורה",
+          "proposedNote": "The child is exempt from liability in this historical legal classification; the passage does not legitimate abuse.",
+          "heSha256": "7ca81ec726b72a845851bbac4ee02e6524a391d8c2efddc5793ad1a102ba01d4",
+          "enSha256": "01121028b4a3fd4bdb47a184b6cf118ef2e2a5cc9909f33765ba67c1c256d8ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שפחה כנענית",
+          "proposedNote": "The comparison uses ancient laws of enslavement and priestly food entitlement, not modern rights or ownership of human beings.",
+          "heSha256": "f9974619725660d170e1a5e49e318245c723f62c84f58f7c6596eaac2ee7b237",
+          "enSha256": "284a14e4c0bf1cc71e172f2f0d46f784e1309e6734019cd7950620de7e6d9b83",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "draft-correction",
+          "category": "agency",
+          "heAnchor": "כספה מאכילתה בתרומה",
+          "before": "her receiving purchase money",
+          "after": "the priest’s monetary acquisition of the enslaved woman makes her eligible for teruma in the historical rule",
+          "heSha256": "a3cbb3d1028492b42c89e7d8ee889f490c957a1054344141aa5200f3c17611a8",
+          "enSha256": "2a7519a1ea4ada3e4f02f03af8a1b4243335a8f43cf6b4f3ab9b30aa67192370",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "83fe741e09da6768f6db5f2a7695320928adbc07b0d4b5edcdb45f22d84d45e0",
+      "proposedDraftSha256": "0782455a05f9b9ed807709fc99f6222be8048e84136eae9364e5095c15e2673b",
+      "textHash": "84d779fa",
+      "reconstructedSourceSha256": "d321895ed2d9dc94d8d165b6101aa5340d6beab2241cabfce6412c34a4b0495b",
+      "words": 175,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: annulment factor, disputes about priestly food, dignity and consent, alternative coinage explanation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "סימפון בעבדים",
+          "proposedNote": "The comparison reports ancient slavery law rather than endorsing the buying or ownership of people.",
+          "heSha256": "d1f163a38c85710d8e96ab9fdfaa4940e3c431b6bdb6a547a167b744cfb2abc1",
+          "enSha256": "be697f5ae3b9f3cbf24b911b9aa123e96a9e964ee5611429d59f65ef2cc601fd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "קיבל מסר והלך",
+          "proposedNote": "The last two cases concern the transfer or shared journey of the father’s and husband’s representatives, not necessarily the father traveling personally.",
+          "heSha256": "ad8736ac2579c3daa83b108238a5599e78b0942c1d0776c59557e92309daaa33",
+          "enSha256": "53dbb416f80102411e9390baeb2c20fa9aa4e71992cf0f2a9546cda73d5e01e5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כל כסף האמור בתורה",
+          "proposedNote": "The apparently universal rule is challenged and narrowed to specified sums on the next side.",
+          "heSha256": "cd8da091e7b12cbca46b863dfe1f83f13a38c2b7d0415dde394319eff877d423",
+          "enSha256": "d1a663d7d4c594696dc4d225e32e3ede39e706b9fe44bed5c60b076c925506a3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0e9599e111af6c0f818475c40c618a32077cf90e9f2cdf2bce8ddff9352df107",
+      "proposedDraftSha256": "256ff4867f60a58e46d2b955c4ac0fb38e0b39e38350ea3041ab2ba2622821f3",
+      "textHash": "7618b58e",
+      "reconstructedSourceSha256": "fdd28843be3e7c01951a79731c132e77dc7943a011fa11b4a29e75f122c1b052",
+      "words": 251,
+      "rangeCount": 14,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: objections from oath, tithe, consecration and betrothal, revised coin rule, rabbinic penalty and redemption analogy.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מחולל",
+          "proposedNote": "The statement concerns legal effectiveness of a redemption, not necessarily how the redemption should initially be carried out.",
+          "heSha256": "c4846eb2837edeed4a3872572632f1fdc59ccc030054af4a75ad1e7df7b1dced",
+          "enSha256": "a3a24dbbf94ce833324368a074258be5d3f7638ae285afe725c5af5e0385288d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "כולם בשקל הקודש במנה צורי",
+          "before": "the sacred shekel, which is one hundred dinars",
+          "after": "all measured in sacred shekels according to the Tyrian monetary standard",
+          "heSha256": "434e3bd408659c1a53a28f0e33f105ec6477358d641426d58ffff29099038432",
+          "enSha256": "87cfea187930a674405ab89014760247c70355a630ce12ee0e7b70eed962be3a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שמגרעת מפדיונה ויוצאה",
+          "proposedNote": "The historical law of an enslaved Hebrew girl is analyzed as a source for the monetary threshold; it is not a recommendation or endorsement of enslavement.",
+          "heSha256": "9745834b8ecd150c96b1332dace26a221d3fbb031bae85e4c91ee1ebbfbfe9f0",
+          "enSha256": "b45dda441906034d5bac85c8ae4828f3ac812d6092690d112d878ca47df42eaa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0fe913b57ea0b982ea31bf1eefc6cba77c9aff9c206cbb4876478c58ddf9141c",
+      "proposedDraftSha256": "6f198689473c840ac36f0f880891d92156f30b18e2fa30bfef49704e26b10748",
+      "textHash": "c3a9f454",
+      "reconstructedSourceSha256": "2718999114788b09c9cbef624fbd893be4e7a07b96ac231ea5262fa68b8f1176",
+      "words": 454,
+      "rangeCount": 29,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: minimum sum rationale, coin calculations, uncertainty of distant value and three valuation narratives.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דומיא דייעוד",
+          "proposedNote": "The passage analyzes historical sale and designation rules as conditions of legal validity, not modern practices.",
+          "heSha256": "e696a222357ee6ccc63e708297a1b28b785d286a4d454822f06ddccd5488e445",
+          "enSha256": "1e5981b0685e8a848b9433d339eb9ec41f6492bec2c5feb9eecc6d053c699cb4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "עשרים וארבע בזוזא תלתין ותרין בזוזא",
+          "proposedNote": "The exchange values vary from 24 to 32 issar per dinar, while the implied peruta count remains 192 in either case.",
+          "heSha256": "31d9c4e318d814b4acf7da5dfe7420b04ea40724731eaeeaaf6df81987e2cd4e",
+          "enSha256": "3352f6f257edc904490cc299ef4607c354c7e10b9fce411a22641d682ebf6b6e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "חיישינן שמא שוה פרוטה במדי",
+          "proposedNote": "The next segment clarifies that Shmuel’s ruling expresses uncertainty, not definite betrothal.",
+          "heSha256": "7e6b21aac96ec3f80743f473a3b994cacd561b1a092acd32f1e1de9fed6da9c9",
+          "enSha256": "3b16425d567cf9dafa5752802eee485ace86c42e1b5f1225d4fd7f9c6df90d76",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "74c40281727d4cd909575a877a611fedb1ed56e1e9fdbbb4944eac8e1763be28",
+      "proposedDraftSha256": "96177d3dcd845c443715cc748dd8afdb0b78898c707daadff95260412ebbf8b7",
+      "textHash": "9d50014d",
+      "reconstructedSourceSha256": "b66d5981d84eb354775d51e7442c0fbf87cdc45a28b6facffc31e7a1e12b61eb",
+      "words": 274,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: unsupported assertions, distant witnesses, competing decisions, sanctions and deposit/silence argument.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אמרה לי אם קיבל ביך אבוך",
+          "proposedNote": "Yehudit reports her mother’s assertion; the original claim is not independently verified.",
+          "heSha256": "56caa281bf827e9c583d4cce4844645bc1d883c541a3b372ef57b8a3292a9e90",
+          "enSha256": "a7433932fb38332b6ecd554539e02347672bc649746225c6fa9e7183848afb0f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אם הקילו בשבויה",
+          "proposedNote": "An ancient evidentiary distinction concerning captivity and sexual violation is reported, not a factual guarantee of safety or behavioral advice.",
+          "heSha256": "ba51bc235195f366be9a81e64e71de3f5953cb3830636d0792434a022d46b8fc",
+          "enSha256": "cbdb2405cea0064b7840b13254cffbe8a5b964b1f2f515bc079c7a01c670dfb1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דמבטיל גיטא ודמסר מודעא אגיטא",
+          "proposedNote": "These are distinct historical legal acts, not duplicate descriptions of the same act.",
+          "heSha256": "ce73e7200dd37ec74f5d575731d865b23b4851e76a4b053388e91b8d6cf7db9a",
+          "enSha256": "ef0e9b74220ce40e3dce30395218b8abf10a0b6aae67be05a35b4782e0d53429",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f121a49cf17f1322edf41eba6b276feaa5ce060ce5a4b630a956d1d19eaac053",
+      "proposedDraftSha256": "eb832198436ddc06b7a59a85e1d66f4ab0443542f7f6c600e6e609ec1cbe22f3",
+      "textHash": "77a8a4e8",
+      "reconstructedSourceSha256": "78c8277e8afacca1e786f3abd1f612fcc40fd9f00187a3e9d8d4c8627fd3674b",
+      "words": 438,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: refusal, silence and property possession, debt distinction, symbolic exchange, expertise and prophetic proof.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שתיקה דלאחר מתן מעות",
+          "proposedNote": "The argument rejects silence after delivery as sufficient assent, rather than treating all silence in all circumstances identically.",
+          "heSha256": "841e901894a9ca24fb43f33ed7190870dc3dc38335f013bab35773c7b2427467",
+          "enSha256": "31ff12f1f3f556713b2bf5073ab21e515edc7730bad4e176eb0bbba5c05ff712",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "התם בדשדיך",
+          "proposedNote": "The ancient dispute evaluates evidence after a prior arrangement; it does not justify coercion or replace contemporary consent.",
+          "heSha256": "309585a18fe0698e89bd82783ba5d30b9d8e4920d06e765a9b3ee3bd4739b3a7",
+          "enSha256": "ed1dcd598dd02058cae9cc553e20eaac320858e7f79304f372c411a34697a8ed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "שאני חייב ליכי",
+          "proposedNote": "This coin represents an existing debt owed to her, not the deposit in the preceding baraita.",
+          "heSha256": "88b4548ceebff9b9d3a6be4a498eb7b0c6c06448155d7d3bf545fbea67785cbb",
+          "enSha256": "935faa1e5380e672d96487be07a98c71e55591b6c487542063295b7e76785dcb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מולדין בנין מנשי חבריהון",
+          "proposedNote": "The passage attributes misconduct to adults and uses ancient lineage categories; no moral blame falls on children.",
+          "heSha256": "46fd73e637d7db9ddf57ff743c57e72b4d0f563e4de6c3ca8a5cea98e680f379",
+          "enSha256": "5bdc4cc06f10662ccd8c1e28bc2bd88e57c7a23001b9345c2f507bc03e09a2eb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "681c00f334629326a86517181922c9619a169d909f87e4b45f7213fddf4c460b",
+      "proposedDraftSha256": "590d35d70a072312e817e5c160ef1a5a32805248c6d12da2303bc0b5af90f8ee",
+      "textHash": "958461cf",
+      "reconstructedSourceSha256": "31bc2b6efeb6e0ebe5453e513d219521cf4f439b58bf917d1faa4c92a1c9d279",
+      "words": 339,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: prophetic conclusion, inherited obligations and liens, widow release arguments, redeemed offerings analogy and opening yevama derivation.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "גובה מן היורשין ואינו גובה מן הלקוחות",
+          "proposedNote": "Rav Pappa’s ruling distinguishes heirs from purchasers because of notice; it is not identical to either earlier reported position.",
+          "heSha256": "4d976b05e1dd22eaf15113eaaa8ea95902abec218c1c60a8d9b2389406955fcb",
+          "enSha256": "7c5fd307b06d942f2d00b50bf725f4c28847ad3d7ebbadb6e3704188c7c0d187",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אפיקתה ממיתה ואוקימתה על עשה",
+          "proposedNote": "The proposed residual prohibition after death is a hypothetical challenge, not the eventual conclusion.",
+          "heSha256": "514721a89b03636791fb9fbe9dd07036423c49434f122b821cca00484895b334",
+          "enSha256": "8e085fe232ab60bfe2e0b5c1dfe86f8264cdcc9c413a7d849cb4bdf1bc8b49a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואיתקש מיתה לגירושין",
+          "proposedNote": "The conclusion derives release by death from its scriptural juxtaposition with divorce, within the ancient legal framework.",
+          "heSha256": "f145eb8a0dabf590e6ed672be01518ea877f60d101674fd4c71aa2dbf6f51a67",
+          "enSha256": "b61ec5b4dea48bb283d16c32d219c82208285b8665ae498257f7c2d500c89aec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
