@@ -1,0 +1,428 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "58a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e26ca2593ede6e6d5d1942001aecb5253eae305bc782c2c7fa7c32dcbc91fe1e",
+      "proposedDraftSha256": "94adcd48d91ae19a6191cea28824f7d5c61b832b559ec49c55a9d5144be631be",
+      "textHash": "1c9e9705",
+      "reconstructedSourceSha256": "e5b8786305c0df242b3fb5ddf8499fb52c2b19d2affc8e8828e52815fb39d461",
+      "words": 329,
+      "rangeCount": 25,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: competing Shmuel readings, stain transfer, boundary, unresolved shapes, repeated evidence, garment cases.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "טהור",
+          "proposedNote": "On Rav Yirmeya’s interpretation, this is Torah-level purity only; Rav Ashi separately explains rabbinic purity in the ground case.",
+          "heSha256": "b16a900d916575a88bc15c02310642e55bbd745a9999cf74e1c01fdc131b79bf",
+          "enSha256": "01b91c61cac0583029658925716e3a984e1069b69edb7cdcce3fd03f66cf2f46",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "punctuation",
+          "heAnchor": "דכולה עבידא דנגעה",
+          "before": "vagina,as",
+          "after": "vagina, as",
+          "heSha256": "2dadb9246113abd18998bb6f502bd7d3a9bbf214475ace598f7ac53005324aaf",
+          "enSha256": "f57769ada06fe0ebd394c8ab3f96261bbabfd3a0415e8f7024becb3d309d687e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "legal-scope",
+          "heEvidence": "ולענין דינא",
+          "proposedNote": "Rav Sheshet confines the borrower’s competing attribution to a monetary dispute, not the ritual finding itself.",
+          "heSha256": "0c2c2f6f27869bfe4e092681022e3054309cada9bfc96ef0d84a3c4aa36d4646",
+          "enSha256": "1cfa181d171734450bd1eb6b9c949979a00e53aa58d6a479670429b93b4b69d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "58b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f834e420a7cdfc2d0f3af198ec42b8c0ff0c6bb088fe2204c16806e5121ed8d7",
+      "proposedDraftSha256": "4b6a486ef4c26c4b6b99021cd28da974c87cbb94b7a8be7cc245245f53d2ce8a",
+      "textHash": "ef01793a",
+      "reconstructedSourceSha256": "3e2e7ff21272b35f2bc77b6d53af70401b07d4f64279658128daeefd1efa90be",
+      "words": 524,
+      "rangeCount": 32,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: aggregate amount, layers, alternative sources, authority dispute, bounded measure, lexical reasoning and alternate transmission.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "סלע יתירה",
+          "proposedNote": "The excess is aggregate: two sela-sized stains versus a single sela of available source blood.",
+          "heSha256": "1f5e1200737b97c622270cf0ed4670a756547a512e5b1ea2f3be1a34885c2994",
+          "enSha256": "32b040940a24062a0928369ccb258a864585b524c0cae3774400cd047c22fafd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "להחמיר אלא להקל",
+          "before": "they instituted this impurity in order to be lenient",
+          "after": "they allowed lenient attribution within this rabbinic stain rule",
+          "heSha256": "8a206af963856fd86d2dff0a261eebf4bbed971e8b27491aba41c4066adce906",
+          "enSha256": "024093608479a13de34f98f02da839c8b76c3cca5c0454d049c40d1a8dc99658",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "measure",
+          "heEvidence": "כגריס",
+          "proposedNote": "The disagreement is at exactly the gris measure: Rav Huna excludes it from attribution; Rav Ḥisda includes it.",
+          "heSha256": "98ba5aba64f9367939c20248cfac2fd6b1b7da03541d0a47b42ccc202ee4be17",
+          "enSha256": "5a9e5dca4f7eebaebb08cf5a995018a14e8c54bf899487b7fa53b9d6b5bb6f99",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "59a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5f05d003a99a5f5e4fa819a39e58b0239421f36670a81b9559680cf5d057271d",
+      "proposedDraftSha256": "f9e23deae517017aff560a5bb9559bde7ffca7ff6d2ef6fc65c4d11395924810",
+      "textHash": "26e03559",
+      "reconstructedSourceSha256": "536d093e0aeaf1d267bf587ef38175ac8e9f683c10086941ad03544aedec7cdc",
+      "words": 337,
+      "rangeCount": 27,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 aligned pairs plus missing final English colophon (H17/E16) checked: exact threshold, known exposure, unresolved dilemma, color alternatives, rabbinic rule and combined stains.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "מלמטה מלמעלה",
+          "proposedNote": "The text itself distinguishes lower and upper drops; a reading in terms of small and large is explanatory and must not erase the spatial language.",
+          "heSha256": "ef79f465f752754eb39ff1e0d23205d82c8010c095639c85a1e6ca42ab88f7c2",
+          "enSha256": "7d9a17e5da05604d1c1fc96985a8db2c3f40642b2d85747c98f36c501186d7b9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "source-scope",
+          "heAnchor": "דלא נתעסקה",
+          "before": "where she was not occupied with a louse",
+          "after": "where she had no known external staining exposure",
+          "heSha256": "39225ff4f0d633414ee67e86b4c3239936f8ec6f1a1519534effbde095da3a6d",
+          "enSha256": "5e821a37732703b68749ac5c1631f1fe0e59cd2ee8ca25df263199a38f377fe3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "וכתמים עצמן דרבנן",
+          "proposedNote": "Ravina reconciles two formulations: the enactment is stricter than the Torah baseline, its internal attribution rule allows leniency.",
+          "heSha256": "d280d36a0ffe718877b1647b5a83d76005253007bee586f83bec9e61a56ece50",
+          "enSha256": "1ea8d126aa2e29c8582ad72cf2856aa601626904ff3b5d0ded08d4fdf6305cff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Niddah 59a g333–g336",
+        "source": "הדרן עלך הרואה כתם",
+        "translationDraft": "We shall return to you, chapter HaRo’ah Ketem.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "c56fe2328646ce903847e6a6fbcc06323306a989a5fbfdbeade3c7d89e065b23"
+      }
+    },
+    "59b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1219156890ea379ae6bde80019498778928decdab28b5e767cc907af9e3f9cbc",
+      "proposedDraftSha256": "c7afc48bedae62a7256420194bc92c220479a13d408d9423f45b3c3152d03ed0",
+      "textHash": "a6236746",
+      "reconstructedSourceSha256": "95166901e50d77eb0a89c0efb42bc597fe8a1f78ccadf99d6166dc09485b44bf",
+      "words": 417,
+      "rangeCount": 25,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: historical attribution distinctions, alternative report, single versus compound uncertainty, Rabbi Shimon and the new shared-surface mishna.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "אם עומדת טמאה ואם יושבת טהורה",
+          "proposedNote": "These disputed historical ritual categories cannot diagnose the cause of blood in urine.",
+          "heSha256": "c8947469a3a6b80fda532538b439faff7be38237fa336b001885873f5e2dd526",
+          "enSha256": "c6d0c4dc157ea0f3334c21c649faa6e751cdd0765887d49b09b3f861d7f639ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ואיידי דסליק מרבי יוסי",
+          "proposedNote": "Rabbi Yoḥanan explains why Rabbi Meir can agree despite the omission of his name; the subsequent baraita supports this.",
+          "heSha256": "f8efde72c922a8d900f37de1af562545209a0832ffedcde207e7d97de253d6a2",
+          "enSha256": "a3988d3894896bf2df18dce536230dda8b98df30f2cfe298463d26696ae6fbe5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "בספק ספקא מיבעיא",
+          "before": "teach his opinion a case of a compound uncertainty",
+          "after": "teach his opinion in a case of compound uncertainty",
+          "heSha256": "9b102732275f7b303e25384cd9b80247534ab4a10b48e7c4bbb733e4e4ee07c7",
+          "enSha256": "695d3514551e97be634abb12da6bfc1690ae67a36b958614e32ed411f1192a5e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "60a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "34de64f6119caab233dbc10a4e057670e1d2deba0d3fd5eee743b643e038e94b",
+      "proposedDraftSha256": "26c192973cbc31acf89819bab642fd8714c1743ae4ad09602f3e3e583eeb34cf",
+      "textHash": "8edceaa5",
+      "reconstructedSourceSha256": "2e8c4c2a0f170655b231203a905bcb7b97a2515eb0a51aca7b668f600e918b34",
+      "words": 316,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: Rav’s qualification, two baraitot, borrower cases, disputed analogy, unanimous two-path qualification and attribution contradiction.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "רבי מאיר אומר בנכרית הראויה לראות",
+          "proposedNote": "The initial interpretation is challenged and reconstructed in the opposite direction by Rava; avoid treating it as final.",
+          "heSha256": "eb648684b026d10b8416beb4e64e2fe3f3ad38d9592331c43935e41fb63a7bd9",
+          "enSha256": "30f64b34725b31735ac4b69a023c7f5e15c5118ec4141d1f2a18a9fd1b0316be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "legal-scope",
+          "heEvidence": "בראשון שלה",
+          "proposedNote": "The agreement concerns a case where the attribution does not extend the borrower’s established ritual status.",
+          "heSha256": "0161f20db72230f20a765e4636aa0e63e2c5bac15d94d42df7e87f787a13e62f",
+          "enSha256": "e8bc1784bf5d276a8a56fe9fe077c2758365e51a2c3a6fdc995d1ebbe65a81e4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "source-scope",
+          "heEvidence": "לפי שאין תולין",
+          "proposedNote": "The text gives a terse repeated answer, while the reason involving a possible external cause belongs to the surrounding explanatory argument.",
+          "heSha256": "463014cf7bcb110369ab4aaee7a46e430bb6a11be0435a6e9b1faf67a7f010e9",
+          "enSha256": "390ff9bbcb0e68fcff919177ee63585860bd04434b9c0d289a7a84c645083eb3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "60b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b0e83f73e4232ccbddaef3de062fe7c670e763d5633a11410bbc69fa365c8ffe",
+      "proposedDraftSha256": "87ea78aceeea5c854565e2443d5ac12a218c09a9ad9b5309d98a79598af1581f",
+      "textHash": "833d9cf1",
+      "reconstructedSourceSha256": "e7ccd83970203bb1468f9777db05bf87fba177871f677da29096e02cda1f659e",
+      "words": 378,
+      "rangeCount": 21,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: attribution rereading, Neḥemya surface categories and competing decisions, shared bed, evidentiary timing, parables and differential likelihood.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "כאן להבא",
+          "before": "attribute the stain to woman who had already",
+          "after": "attribute the stain to the woman who had already",
+          "heSha256": "2bcaf1d4f9d834045b9a58cc04d8bd40901e8138f994609311465878258fb276",
+          "enSha256": "2766ea54686b98c0cb05ab1b13d8025068a53738907bef543be28155a97dda22",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "באחורי כלי חרס",
+          "before": "the exterior of an inverted earthenware vessel",
+          "after": "the exterior of an earthenware vessel",
+          "heSha256": "3b714bcf202bf52664c1270242cbd19d4b4756c0861bd63188d32fb862afb9f1",
+          "enSha256": "1193e4623110badf88919c8a049e67ffad62eae2a79a2788c061ab7b4eb9ce69",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "בשיעור וסת",
+          "proposedNote": "The phrase concerns the specific short evidentiary interval in this discussion, not the woman’s ordinary cycle date.",
+          "heSha256": "1e2a126a8c5c65168e2c4ff2f3a53aa36e1294a74c6d3d0fbb6bc77e89f9e9ed",
+          "enSha256": "b38fcad6ecda81d1a2cd5c8e87ed29e5935c99e4be52f655ad1cf5e783d06874",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "61a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d612f38729c4bc214c22c88e00529879e0f12d58194a74be0d177a151b7a266e",
+      "proposedDraftSha256": "2135411fe4ba96f6c1963a5d37a3d456e79d9e6edc2ff1f50f8ff7b57d8fa43f",
+      "textHash": "1e13d56b",
+      "reconstructedSourceSha256": "873bf97c5b3143190b083e72b98c435bd41875c4689536960d1dbd294a7f0b02",
+      "words": 487,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: shared bed and search presumption, competing accounts, Jeremiah exposition, rumor and caution, Moses and Og, lost stain.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "מקום טהרה יבש מקום טומאה לח",
+          "before": "the ground remained dry, and in every place of ritual impurity the ground became moist",
+          "after": "the covering dried, while over the suspected area it remained damp",
+          "heSha256": "4efe470dcb4417963a95624edb0f63eae83f1b360ac8e8e20d5f03bf37667029",
+          "enSha256": "08a864007a894bf8238d04f73d2bfccd6fa8f639bd4c2a56b735cfa95b7d0bba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כאילו הרגן",
+          "proposedNote": "The exposition assigns moral responsibility for ignoring a warning, while explicitly identifying the actual killer separately.",
+          "heSha256": "cb93f46446a317c96247bab66e66970e175e6b1598a124133d82ba6ef103857d",
+          "enSha256": "613b2b0cbd7ccc8871a218489c4032bd76693239469ac53660939b44a8512f5e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מיחש ליה מבעי",
+          "proposedNote": "The story illustrates caution without treating an allegation as established fact; it is not an operational recommendation for evasion.",
+          "heSha256": "7e3f46ea6e19044a0d087651980b4812b6930b1ee0ac9bb84ef48e4ffb156948",
+          "enSha256": "c99239c9a7a14f08b040e44a03f3a6f497acb6e4571fdd3a61c25d94f8496a41",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "61b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cc32905b18802d9e33b291a55b0bf001612bef36728eba8bc2b2357aa4b23cda",
+      "proposedDraftSha256": "51ba9cc19393a3809e76c09106b6f32388be462bcb62025d10c8ca8bc19bf702",
+      "textHash": "13f34800",
+      "reconstructedSourceSha256": "cb16044598ddb85d67c55435b9142251660cbaa41f5b8c9cbaab749ed9eb43ab",
+      "words": 283,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: examination sections, mixed fibers, future mitzvot discussion, dye evidence, uncertain removal and historical decree.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "אין שכונה פחותה משלש אצבעות",
+          "before": "The section mentioned need not be less than",
+          "after": "A section is no smaller than",
+          "heSha256": "04122430fc6bdb432a6db1a698f546a18dc6507ebd22327fdf8bd94a1f9c055a",
+          "enSha256": "d37645c15f1c225eb68c07c4478f33f7cfab0ec7fa4bcf2b5d9ece69f41cc4bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "action",
+          "heAnchor": "ונתקיה ולא ידע",
+          "before": "it fell out, but he does not know whether it all fell out or whether it did not all fall out",
+          "after": "he pulled at it but is uncertain whether he detached it",
+          "heSha256": "b0c921205955839676a8be75303cd80fe59e6a74217b9c86a48c338bf5c8083c",
+          "enSha256": "d87727ba83cae89b9ae894545c31a7f13435bf17546405aba0c29ab129290209",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "action",
+          "heAnchor": "אי נתקיה",
+          "before": "he does not know if it all fell out",
+          "after": "he does not know whether he detached the thread",
+          "heSha256": "9f41d9e87766a1718e739996e2e2fbc04fe5543d55cfc7006e33db41749bf30f",
+          "enSha256": "0b4c5867b6b6adedd73f06f2109e8ddeec53c7fe5b2dcdcc5fcc137560077268",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
