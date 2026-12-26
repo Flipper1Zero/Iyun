@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "74a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bf1d5586aefca0e95d19d82fc7af74f123182258d9c5116333d4b4ee45bccd4d",
+      "proposedDraftSha256": "245c0a8856006ba013e5a09f697b7b5aa3a174985a39258aacfd68b3b8e1c299",
+      "textHash": "1cd413ce",
+      "reconstructedSourceSha256": "71168a832da5dfb9d827e921735b14d145012d107f70a6984e1a101a1ee6dd9d",
+      "words": 188,
+      "rangeCount": 12,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: three views concerning waiting yevama, competing claims, single-brother challenge, bond and selection, maamar acquisition and maintenance alternative.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שיש לאחרים בה רשות",
+          "proposedNote": "The argument is the existence of competing legal claims, not that Rabbi Akiva actually grants each brother unilateral annulment authority.",
+          "heSha256": "7c84653039ffe5697aeddaa57ec0c865903bb7a918cac24db5ac5c2054e3dcbf",
+          "enSha256": "773e3a8f93f7db89e2d67611f4bc8755c77826690c8691c0900415686c5411ef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ולר׳ אליעזר",
+          "proposedNote": "The pinned source names Rabbi Eliezer; the vocalized English witness supplies Rabbi Elazar as a bracketed alternative. Preserve both distinctly.",
+          "heSha256": "66b18dd65dcf63f92a30f09b80fd3dec26725b3bf6867bc9836923abc9f024db",
+          "enSha256": "e9f08e0ec6ef989d1f801a7d46932e6a8648dfdd2812dfd355d95f7f11ae2f5f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דעמד בדין ואיתחייב לה מזונות",
+          "proposedNote": "This is a specific classical judicial maintenance framework; the attributed rationale should not be read as a modern rule governing another person’s consent.",
+          "heSha256": "dcd68e765927705f44da681af3231fd763282c5677b3a12e30440e43bae0d338",
+          "enSha256": "2df451e2a6a268d0a5b6695e6cd8cd8f6eda0ca31513b02f5b108c70bf93cf9c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "74b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f128687bc6157ad6ba1bcbc93e820dfaeefdff4fa0f4c48a502fc874d1382463",
+      "proposedDraftSha256": "539f2c96e5724b875259f0cd3a61a71de1be72f9c4d06018842b76805213b5c9",
+      "textHash": "f882c68b",
+      "reconstructedSourceSha256": "34b04538a6d94d8f4656252bcaabe308446c9172d42755ce474997e2081cd2a1",
+      "words": 211,
+      "rangeCount": 11,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: personally performed act versus prior bond, betrothal/marriage dilemma, alternative partnership interpretation, supporting baraita and Rabbi Akiva response.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "שקנה לעצמו ע״י שמים",
+          "proposedNote": "The text distinguishes the prior levirate relation from the act of levirate betrothal, not ordinary bodily acquisition.",
+          "heSha256": "0e84b2a59501c8ff556e02e58a973bdba040b6a58b39c202a78f9733da7c5aa6",
+          "enSha256": "1ccf13a9ce64f2602815766c47a1696ccd3cdc7d958398e95ec5aa8eb7da96f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "יפר בשותפות",
+          "proposedNote": "The reply prevents the original analogy from deciding whether levirate betrothal effects full marriage.",
+          "heSha256": "f9d1a9bcd8286e6c520aadea41d64a52ae1d49c00e1fd26ab44565db0bdc85bc",
+          "enSha256": "8063c83b0dcd61e77ac1fb052a3464fc5bd1e1d831b74791f1ccc6cab19ac99b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "משבאת לרשותו נגמרה לו",
+          "before": "she is fully under his authority for the nullification of her vows",
+          "after": "she has the corresponding recognized marital status for annulment, subject to the applicable rules",
+          "heSha256": "698ae6aae2651727999dd240b73f4d862a27e276478519c6f4c0b4ff92293cb5",
+          "enSha256": "2cb2463f8b9a5de2ce3e0678149bd3654038b181f82b88c4cb31f007e864c17c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "75a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7f69e0931bce5f881230051dce9ee5decc58bc66f48f5a5ad38145782a5f9aca",
+      "proposedDraftSha256": "a2c149e5753005f6fcd797e96631e8b43dcaa2c91ab17cf86c9c9e8cdd3fd5ef",
+      "textHash": "183f8aa2",
+      "reconstructedSourceSha256": "5b2905fdea5e3e1272ecab8605baef55b8e281509246728e4177f5e7ee39f307",
+      "words": 147,
+      "rangeCount": 9,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: two proofs for Rabbi Ami, legal category comparison, anticipatory affirmation/annulment, opposing derivations and transient-effect dilemma.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שאין חייבין סקילה כנערה המאורסה",
+          "proposedNote": "This is a comparison of historical legal categories and their associated penalties, not contemporary punishment guidance.",
+          "heSha256": "b257f4ead335b9b7f1f2932274744dc60db7ba68fcd153360075b6072ebc8a63",
+          "enSha256": "62fffb8b3ce24df611b8e5f6a15bc418c2d4c72f14c249cf28581f258ca2381d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל הנדרים שתדורי",
+          "proposedNote": "The dispute is about anticipatory annulment, whereas anticipatory ratification is described as ineffective.",
+          "heSha256": "5d4a35b699d22852ceebdec6ca50638a5c811768b86ccf5625a65c8846b4b02f",
+          "enSha256": "142b14823b29d33d143ebedbb3c77c6aa8ce787a84bbc23660b89482c5eb7006",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מיחל חלין ובטלין או דלמא לא חלין כלל",
+          "proposedNote": "The question distinguishes transient legal effect from no initial effect; the practical difference is supplied on the following side.",
+          "heSha256": "6f7703c89313f43e49cb4d66deca790affc743b082962b6e071879ce5a5d1a03",
+          "enSha256": "8680d5e6b3b4ad8b2b5889831e5e59d4e4970c8c35ef4c3180ea52c95a2f7e79",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "75b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "31de0c03a8146d46d74d9d61bb759c1060eca643220b46a9c1c117f14092ab2f",
+      "proposedDraftSha256": "029a0d34c0417b52ce6212420e7b352b986e2d049d7beb888e24fdd645adb91d",
+      "textHash": "2be057ea",
+      "reconstructedSourceSha256": "59e4bbe5f35fc0971616af92dfffcdc5e49388d7618846931f21d0f772459c24",
+      "words": 131,
+      "rangeCount": 8,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: linked vow practical consequence, wording inference and rejection, self-vow analogy, bath analogy and provisional prevention theory.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "שלא באו ... עדיין לא באו",
+          "proposedNote": "Have not yet taken effect is not equivalent to will never take effect.",
+          "heSha256": "893b1bcbf779ced4389ce9dc3496746a45e8f90746e80641cb83fbf73981c5bd",
+          "enSha256": "7a9934d9314aa79fcca3cc90a2709780c87aa4be137e0eda32da8939d5e01660",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "מה [הוא] דלא חיילין",
+          "proposedNote": "Retain the bracketed pronoun supplied in the transmitted source.",
+          "heSha256": "6ba104fc6f422a32f428ad19cb227bc5233f63eb820947a539e91832d2f0e889",
+          "enSha256": "ae8b60872208fd5516ef67513f887ab31b5910c8dc0f28c3f7e10d476f48a054",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שמע מינה לא חיילין",
+          "proposedNote": "The inferred prevention mechanism is provisional because the next side produces the opposite inference from the latter clause.",
+          "heSha256": "7953cb19d6b9b981a3542d0e412de3378e670d5138b268247fa9f795ebabcadb",
+          "enSha256": "cca123a43d1460afafb42e3f3b985d2b63967ec44a6bce55ea222a9f7f88305f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "76a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c26f831d9d17d59dd105728e401f8bd80c9400328557f969bbe06a8dc123c19b",
+      "proposedDraftSha256": "b7e71d3769794bf82a26cec68bd54eca09479820880af3f3cf0daa630d5a3748",
+      "textHash": "8af49f28",
+      "reconstructedSourceSha256": "f092607da5350cd36966a1cfcfd929628931096625a8a86cd94ed776c858f503",
+      "words": 89,
+      "rangeCount": 5,
+      "oldRangeCount": 4,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 4,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "4 pairs checked: contrary vessel inference, dual objections, rooted-seed proof and challenge to the Rabbis’ acceptance of this a fortiori form.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שמע מינה חיילין",
+          "proposedNote": "This inference conflicts with the preceding side and is not a final conclusion.",
+          "heSha256": "89b3dd39e32131efc9a86ed61c1fb54bb1ec173f3b78cdb5773a1ec621a74cf8",
+          "enSha256": "cec9c93233e14a642f2651d785faa7d2018d9080d8c781570562e6fed9a1157a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "זרועין ועומדים לא כל שכן",
+          "proposedNote": "Rabbi Eliezer’s own analogy, rather than the alternatives proposed by the Rabbis, supports the no-initial-effect account.",
+          "heSha256": "7d633c324a702a36564149ddf1c562ed485dc8a9f3aefc237b543a9e979d71ad",
+          "enSha256": "3e20d0464054bda3b94504141de859a79b878d84544fd04a0057294bbab27f07",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "יכול ימכור אדם את בתו כשהיא נערה",
+          "proposedNote": "The example belongs to the classical maidservant legal category and is cited for a restriction on entry to that category; not modern guidance or endorsement.",
+          "heSha256": "75d08c66b02adaceb25177642776108bb7367a3d662b8bcec7468a1a210f82fe",
+          "enSha256": "839763069033f1df8da3ed96783750d080316957decb71c0d0727893ea86c2a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "76b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "488fc83a3eeabccdb123e6b61a366a984dbb1e31c70c60f73c7a7a10f2447c94",
+      "proposedDraftSha256": "07bbb901abae8ba83d99b9e915c017fd5852c5e652773a727cd15de250253e4c",
+      "textHash": "ff170d18",
+      "reconstructedSourceSha256": "d2d9c8d1c3add6228bcc29f53adfabeebd442950086965e2ce0d2445ed055d97",
+      "words": 180,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: explicit scriptural restriction, calendar-day versus rolling-day dispute, both textual qualifications, recorded ruling and examination accounts.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "reference",
+          "heEvidence": "(במדבר ל, ו) ביום שמעו",
+          "proposedNote": "The pinned verse reference is Numbers 30:6; the English witness expands from the analogous clause in 30:13.",
+          "heSha256": "1fe8824257ba86c6ce2a88f18c4ef462fbb795825a276bcd63b056f37a8f1685",
+          "enSha256": "9d9084e1e48440c4cda6dd3d752eb5dec9293264497e6d20d3b719429d12b974",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "ר״א בר׳ שמעון",
+          "before": "Rabbi Eliezer, son of Rabbi Shimon",
+          "after": "Rabbi Elazar, son of Rabbi Shimon",
+          "heSha256": "3384e79e0071f34bcae03e3adda8df3f37e6078335add3c82262cd34effbc335",
+          "enSha256": "076fa1b3840466675f4ff68de47421c1f80b91bcb223c80e9ebb91ec6746375b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שדי גירא ובדיק ... יתיב וקאים",
+          "proposedNote": "The narrative describes circumstances of examination; do not infer that evidence or examination is unnecessary.",
+          "heSha256": "a5ae1c7c9b4673e5a031addd03f290cd4b661c1bf206e500b34879bf50f9af10",
+          "enSha256": "f46daf2b621450c7d981e4395d7547e93d11fd7c1666d4fad22ec785242857ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "77a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0121df26d6fe035725e133864ef0330c61083b0eee3f94793c7ea9fb265dbac5",
+      "proposedDraftSha256": "81a00405fecbe0305015521d54cdd2fc5da5cea0c41cafffc1cd1b98a01fb5b4",
+      "textHash": "7b10a99d",
+      "reconstructedSourceSha256": "1893bbea3a608f171faff85ac21930fe25a689d25a2f8a8013179c9b40f7ddd7",
+      "words": 221,
+      "rangeCount": 15,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: Shabbat annulment purpose, two time windows, prior opportunity to request dissolution, standing/relatives/night procedures and independent precedent.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מפירין ... ונשאלין",
+          "proposedNote": "Distinguish family annulment from dissolution sought from a sage; Shabbat-purpose restrictions are analyzed separately.",
+          "heSha256": "0c846c6302d2bdf22241738ca928c683b3a98d05d2a77d1bfe2118a536b6e7e7",
+          "enSha256": "048071cd9fb29f250cd096a063c7a77d1581799839a04bfd14d39cc7d2828d7d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "למ״ד כל היום ... מעת לעת",
+          "proposedNote": "The newly stated disagreement on Shabbat depends on which expiration rule applies.",
+          "heSha256": "dae7555edafea2167d177c7f6ae795e3e7081bfb0746ac836eeb0a8bf07dd7c9",
+          "enSha256": "482168bf06843c2d51b222615334dc9231d55728cf51ae02be07f31dc7dbc82c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אישתיק קא אמרת או שתי",
+          "proposedNote": "Silence may not establish agreement where the authority is otherwise occupied; the next report supplies an actual precedent.",
+          "heSha256": "35c8c2672b5ae182f0a9c562df0e43e41a32d5bd09cdf82841b2575b36f9f483",
+          "enSha256": "330c5cb2f60808be4664dd6bd81f28bb37c2cd5d2b54ae7ff5e1db118a899429",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "77b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "db2bbc4f2e9f6c00e072a3e17208fa14a5d44541b177aeddbab2c9a4cddae68d",
+      "proposedDraftSha256": "9656b2a3d9a7010dd4262cdfaae18f2af13dc7608f047b065a1db2e577051bb0",
+      "textHash": "ec7153b7",
+      "reconstructedSourceSha256": "622bd6d50b97ed8f5a567e1cade16abaf665154ca76b00c9f1a9959508a97bfa",
+      "words": 228,
+      "rangeCount": 13,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: actual night precedent, Rav Nachman conditions, seated authority objection, regret distinction, vow disapproval, formula validity, inner annulment and distinct legal language.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ובשבת ... אפילו היה להן פנאי",
+          "proposedNote": "The Shabbat request context is for a Shabbat-related need as established on the preceding side.",
+          "heSha256": "c3db5a1c06e45e34c3f53687bf86f599abe07038724dcbeb126c604a8f2194e1",
+          "enSha256": "c07bff0d87e07a46563f49c23c70e4b323d3706dadd1680183d27f67de51d81d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "פותחין בחרטה ... אין פותחין בחרטה",
+          "proposedNote": "The historical procedural distinction is about the required form of opening; it does not show that no grounds are required.",
+          "heSha256": "08aaa789fff5b4ab964f55bf6e4c866ba09ca1466c493743d8fc9181058e199d",
+          "enSha256": "c32702e340813946084a0b05fee8ec73e8757196b701cbfda68d0499aad43c31",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חכם שאמר בלשון בעל ובעל שאמר בלשון חכם",
+          "proposedNote": "Dissolution and family annulment are distinct legal acts requiring their corresponding language in this source.",
+          "heSha256": "a8e1ebd0b4e4db964ca972877ab70ba5dc71119ddada3559030e885fb0b893c4",
+          "enSha256": "cf0eba678a78c449cf8bea0474fa116918ed8495f872e696d44d9ae1deda80fa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
