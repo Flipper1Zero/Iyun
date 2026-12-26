@@ -1,0 +1,419 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "46a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "eec6eb72a16902828d3b0f04944ec4f7c1106a4cad173fb8fd61409fe97c8866",
+      "proposedDraftSha256": "a34304b7d5a1b3bb50070c41a5975cf8e83fccc455c3e0a52d4f2011ea7e3788",
+      "textHash": "98d629cb",
+      "reconstructedSourceSha256": "c96cf2d2440eef6f758ee4ce0f8e758978600d87f57d034ecf9eebf6dadbc273",
+      "words": 224,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs: three readings of blood verse, inverse inference challenged by exceptions, alternate paired texts and limiting words, three distinct exclusions, piggul permitting-factor principle.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "עגלה ערופה",
+          "proposedNote": "The comparison establishes a shared prohibition of benefit, not necessarily identical formal misuse liability in both cases.",
+          "heSha256": "f0b83be44fbdaa4fe0c41bb3a114e96dbed7d06645815341f3a89f99ef5edd78",
+          "enSha256": "bc5aaa116224254fcb7301f1ec65708f4c1c9b8f560c834a6efd20bebc746d26",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תלתא קראי",
+          "proposedNote": "Three expressions in a single verse, not three separate biblical verses.",
+          "heSha256": "9f082b65ba2c754e1a704adbb1f2c4f554f47d2318f315a50619667f7bd15b82",
+          "enSha256": "443c4c412f0b805772c79d8ba692c03f367a2b7f125c35cf9e10fd6a23200104",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "למעוטי ממעילה מנותר ומטומאה",
+          "proposedNote": "Exclusion from these ancient sacrificial liabilities does not remove an independent prohibition of consuming blood.",
+          "heSha256": "d6dff01dd8f835610018e0ad2748386310cbcd9eb53af6e74e00470d68f8b0f6",
+          "enSha256": "df92df16757cfeeeef43a47b270dffe29394b00bbf470fe0c4459e69e6ed5991",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "46b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0b1affc9e68d18a5de9a2145073acb20d85cb9dbb295184119612315b82ea6e9",
+      "proposedDraftSha256": "2d00c0d5d559533489a1008c8999bcaee7852a01638b25bdb77109703900853d",
+      "textHash": "0e4537e5",
+      "reconstructedSourceSha256": "a2bcf56d52b5d35e1cd47a82c89698274b14354ee47f48127aa743b5f07db206",
+      "words": 367,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: Rabbi Shimon alternate inclusion, two versions of anonymous amoraic positions, Rava linked verses, six intentions and neutral intent stipulation, disqualification versus nonfulfillment and mistaken identity.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "speaker",
+          "heEvidence": "חד מהאי זוזא וחד מהאי זוזא",
+          "proposedNote": "Two pairs of amoraim transmit two views but the individual attribution is not fixed here.",
+          "heSha256": "b7c73f4f1402fc8e5b824c1edb3560b1034e4f10ec93bd3ea2d94db12ac7ea74",
+          "enSha256": "4d7790a1b46110e18404bd31b029cd3536599e819fccd5a4be5261f83177b056",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "לפוסלה בעלמא",
+          "proposedNote": "Different source endings preserve the same narrower disqualification reading; rabbinic status is explanatory interpretation.",
+          "heSha256": "bad483de3534522d2830b53a2b03a9e850d5bd64017eebee11bffadf34a73396",
+          "enSha256": "a79571859036021087d3c491b48d0dabf6c7d10d00a0e388109075d92fd9c9b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דלמא",
+          "proposedNote": "Abaye proposes a possibility distinguishing validity and acceptance, not a final independently established ruling.",
+          "heSha256": "e0df1004688be7a8e043dac56dfb3b124119b52181ccefa402c176918bfab65f",
+          "enSha256": "72be9ca222210b98fe3e8d0fe82b4c56f66792e836ad889271793c27b15a1cb4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "47a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "40ed1d4da5d08cf6aed0f56b58017843a58e9efe41e1b65ac793a4b9c9343c23",
+      "proposedDraftSha256": "05d3d750f80bdb0db6059423b12d2a9b1c9b7bebf3c6eae65233af4c5018df64",
+      "textHash": "f67857dc",
+      "reconstructedSourceSha256": "5f448e8418de74268158cee857d3489ab1aa80f7d12e7e57ee5e11f868cbf73b",
+      "words": 264,
+      "rangeCount": 18,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs plus explicit colophon: two sources for awareness, owner versus officiant, Abaye grouping and asymmetric implications, new chapter location classification.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מתעסק בקדשים",
+          "proposedNote": "Compare previous discussion of mistaken identity and deliberate but differently directed intention; this unawareness category is distinct.",
+          "heSha256": "84cffc9a6981b7ca55cd54c9ce6aaa0230b1a70048b3cfc5d92297bd8288a95b",
+          "enSha256": "03506c3547ce8e9acecff2196bd380324890ee4e2de9961c4a9f9dbd53f00887",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "השוחט לעובד כוכבים",
+          "proposedNote": "A contested ancient ritual classification, not an assumption about contemporary non-Jews.",
+          "heSha256": "76aac045784ad8430527979a5ef780c611c5912b12fe2f8db6639ab1ae6ebd7c",
+          "enSha256": "1f24abcd8963ca9082dfc9137c5c9bb586a5f9e346720058b1ca9c72bc3a71fd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דלמא בפנים",
+          "proposedNote": "The Gemara distinguishes a possible one-way implication rather than declaring all three opinions identical in every domain.",
+          "heSha256": "2af3b572137ea4700ea10f985cdcc11caaf69388b3325ea36a984a402914f86f",
+          "enSha256": "56ab1bcfc45af4d4b944aa42a63132a66d702c2166262f50a04f8e1b362f6f5a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Zevachim 47a g190–g193",
+        "source": "הדרן עלך בית שמאי",
+        "translationDraft": "We shall return to you, chapter Beit Shammai.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "633b33038bfb892057cb02e811709b3a81efbee5560532231cd96bbd476c3fd5"
+      }
+    },
+    "47b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "025045a48c96ef6d03bf1ec7079dca8ba0a9061374979c38b15dc29a902b1e02",
+      "proposedDraftSha256": "1a9a27b925d2489b41fbb2dd6f90a95c77373cc7a1e634325ea378c8c463d488",
+      "textHash": "72beabda",
+      "reconstructedSourceSha256": "b0d3119e1938e2ebd94fd68be6bbae64a020a11b5621aa3d31ef43d987617400",
+      "words": 138,
+      "rangeCount": 6,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Six pairs: exception to general opening category, later explicit vessel requirement, resolution requiring both collection categories, scriptural comparison. Historical description only.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בית הדשן",
+          "proposedNote": "Ancient geographical and ritual classification, not current disposal instructions.",
+          "heSha256": "5940fffa233ebb6697bb2a1ea7cf23a2585b173a0732542dc0e5cf8d8f678215",
+          "enSha256": "e8efa16b99c4996914c4eb079672fbf1a0822f08c3fa6a5fa03533e5970a2c0e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "logical-necessity",
+          "heAnchor": "כיון דלא סגי ליה אלא בכלי",
+          "before": "it is possible for one to collect some of the blood only in a service vessel",
+          "after": "a service vessel is also indispensable for part of that collection",
+          "heSha256": "a18bd099c06bd4d4b262131ec568e88f2012d1b318acb435e506e2b364303110",
+          "enSha256": "3034bfaf16105f0df4bee01541d00f0fa2b9b1ccc1adb8451666a5792206aba7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "citation",
+          "heEvidence": "ולקח ... ונתן",
+          "proposedNote": "Witness cites Leviticus 14:14, which contains these words; the unpointed source’s 14:4 marker is not the cited verse. Preserve the source marker as a separate citation issue.",
+          "heSha256": "f0c96369e0852ed4795c69f754c42e459298f13d34343d505f287dbae136276f",
+          "enSha256": "f6bd0db89d3ae68e714d62e04736bca60ff0f18af3e78a13428a43194b0bd014",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b62774c7e3a5706899fa8e383f6f1d25c6c4668ed54fb1ce4d927129f52a9911",
+      "proposedDraftSha256": "d39ab15242f72a276bdd4c22a5d9c03153777825aa8fb655acb924a0398c6199",
+      "textHash": "0e9c2da0",
+      "reconstructedSourceSha256": "64681b09291708c93b194f4be5ee473c07b66d11dbfaf701716b3e06345e8ded",
+      "words": 340,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs: Mishnah ordering, source for location, direction of textual derivation, analogy and value minimum, location and officiant distinction and additional text for indispensability.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תחתון הוא דגמר מעליון",
+          "proposedNote": "The direction of inference in this particular dispute is distinct from a general rejection of learning an earlier passage from a later one.",
+          "heSha256": "3602cc5cc334014f8985872ba28e8f5cc6ac72282c338391a08fe4c21948aa55",
+          "enSha256": "7a3fd7ddfc98e20481a664903c9b53e06a1ea88618397c6d0b12e11a149b43f6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אשם שפחה חרופה",
+          "proposedNote": "Ancient textual liability category involving an enslaved woman, not present-day guidance or endorsement.",
+          "heSha256": "479114aff1dcef085c1c05db2f36791b0f1173346636f5b80a618d02564d180d",
+          "enSha256": "f0526b4a99d50e6181bbf413719590a1d4bd9b5236f027a28fb7e9288a67d37f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "citation",
+          "heEvidence": "ולקח הכהן מדם החטאת",
+          "proposedNote": "The main marker points to 4:25 and the witness quotes 4:34, parallel passages. Keep the citation difference explicit rather than rewriting either source.",
+          "heSha256": "20f720841f66982011550bb749177447e355dbc9230d1818fe74fd1ce9447de6",
+          "enSha256": "482251b11974a6bcd27b4f390a4ae8e37536a6a413f853503abb0ecf8c363b71",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "70e573576c3d6c539ad5630552b1cbafa3fe1949199746734dce2eb4597b013d",
+      "proposedDraftSha256": "4e334b404b0a5717f28f5b05ed39a2b5967d50c6ddf467597c4af42c767e9b94",
+      "textHash": "97725fc3",
+      "reconstructedSourceSha256": "99be783463d205892693bd33069658a530356eed4e33823a8192a64e726c56d7",
+      "words": 437,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 28,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "28 pairs: repeated location text, competing exclusions and objections, return to officiant distinction, alternative proof and derivative-source hierarchy challenged.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "למאי דאיתרבי איתרבי",
+          "proposedNote": "Inclusion for one specified requirement does not automatically imply inclusion for another.",
+          "heSha256": "93603968e43277bff86e9241559db77f6762618d5375c9d13245dc8eaff83da9",
+          "enSha256": "55fec7423627a78746d62bfdaa615755ca92e31ff4cf548f36af7c969ea89adf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לעולם כדאמרן מעיקרא",
+          "proposedNote": "Return to the earlier proposed interpretation, with a narrower role that distinguishes the collector from the slaughterer.",
+          "heSha256": "930608acddaadae7166b5b63ee51fab624bc58ec1fc84f7c2c672b7b405a9378",
+          "enSha256": "cd6cef1cbbe304c2c2950ae4c5531510e4e3e42eb6dc7a3092109520c55315a3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 26,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "טפל חמור מן העיקר",
+          "proposedNote": "The principle is challenged immediately and tested in several examples on the next side.",
+          "heSha256": "b491aa70e102e565fb583dd1f0bc414c6c6031aead361d2f58118e5374bbdf15",
+          "enSha256": "b01b36d406d7400687425cccc8119e4f11758721649593e9a1d0adeeaac8ed84",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "49a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f587885675afd5bc9a8397f7d172d0370521440461c36991b0a33103c60bc638",
+      "proposedDraftSha256": "1e8a5fa13649bd6bf1cd575ea4b0dd3cf4c47e59026fe3ccfbd8d7932e227d2b",
+      "textHash": "c1b579f8",
+      "reconstructedSourceSha256": "dc8c919a2fe9c086147dddd0940553f689ebaf7e3cbadd03d607a09c644ebea4",
+      "words": 252,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: three counterexamples and responses, alternative direct proof, guilt offering location and separate verse, exceptional category and explicit restoration.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "citation",
+          "heEvidence": "הלקוח בכסף מעשר שנטמא יפדה",
+          "proposedNote": "The witness cites Maaser Sheni 10:10, but that tractate has only five chapters; preserve as a citation discrepancy requiring verification, not a source-word alteration.",
+          "heSha256": "544af9839def13fccbf78a731f5856e03fb161bf5e7ab8d68b17c5f9d44838b6",
+          "enSha256": "15ff4188b3ba16865fc1b60ce5e908c0b8ed37cea9cea385e7777e8165793417",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "פסח בשאר ימות השנה שלמים הוא",
+          "proposedNote": "The example is resolved by change of category, not by denying the additional requirements in the new category.",
+          "heSha256": "83c07ac3a91c35938c133b9b36f24655ac175c57c6b60a503902d66e98b38ed8",
+          "enSha256": "4354a919d8f625fc3907d6b074b36b5d4d7351779ef98f389996e82a01eb9129",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אשם מצורע",
+          "proposedNote": "The term refers to ancient tzaraat ritual, not medical treatment.",
+          "heSha256": "2f23926c64f86d85ff4a15c5e1581d6b4df80daf158972c8159624a30225f78d",
+          "enSha256": "4d819660b283406675d67f44bd278ea7a9d40b20f2a6b5c56e8338f6d94975ee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "49b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6e74900c367b36ad2da58b93d2bd97fe6a8a89e9fff30acd08da616e3c335f02",
+      "proposedDraftSha256": "4ae88117bdeb75b78816d61cee8686b1ea0760da7a1c59d03315c711ede1feb4",
+      "textHash": "8a1797c8",
+      "reconstructedSourceSha256": "190f20de9a2ec03bfeabd741a8877fe5fd90a083bb3f6bb473a40a1a59eb4df5",
+      "words": 387,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs: full restoration to general class, Ravina and Rava independent proofs, followed by a different inference category, proposed tzaraat precedent and sacred-matter restriction.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "להכי אקשיה לחטאת ואקשיה לעולה",
+          "proposedNote": "The paired texts establish the restriction on two successive juxtapositions in the sacred-matter discussion.",
+          "heSha256": "ad5823ac419015124ecec75fd8a53a4f01742ec53fbb80ce823c05c50b23181d",
+          "enSha256": "a1518ca1f31e356cf7285e8a5e2eae2f2286abe210a1a0ecc3a3e037d4d41d2a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לפריחה בבגדים שהיא טהורה",
+          "proposedNote": "Tzaraat in persons and garments is an ancient biblical ritual category, not a disease diagnosis or health recommendation.",
+          "heSha256": "2cfb47258e40c86db1d28f64b5a2449b9cb24c037c14994538e6bbbd7e1a4fc5",
+          "enSha256": "8a9dbc941602f17b3b9a0add22f8ee61102770b80266dae19594511a2b327672",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חוץ מן הקדשים",
+          "proposedNote": "Do not extend this restriction to all chained derivations; the following inquiry analyzes other combinations separately.",
+          "heSha256": "bf21696cff7fb042c5deb38a1f700e7f691169884fb5b5e1dd29943383e2a1f5",
+          "enSha256": "3f438551aabdc39b711e9d9b24e6d8fb2520537e37c7d6a961b1083db9ccd0fe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
