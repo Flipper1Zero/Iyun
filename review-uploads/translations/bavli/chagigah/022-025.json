@@ -1,0 +1,430 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "22a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "85d5fd5a4a79df55c991a69fddf7bbf2ddb717705b3444a28b2caf73ae60be67",
+      "proposedDraftSha256": "04fa4b49e6d1cbaf9f381f52854de2f59833fb57185109a7d4d90496acbcf12f",
+      "textHash": "338bf390",
+      "reconstructedSourceSha256": "a86663ca31e76ff4405a011bfd97a66fe631c6064938631e457603fb8456807f",
+      "words": 335,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs: precise connection measurement, eleven stringencies, wide basket distinction, pure vs impure outer vessel, communal inclusion, borrowing objection and sealed vessel dispute.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "measurement",
+          "status": "draft-correction",
+          "heAnchor": "וכחללה בשתי אצבעות",
+          "before": "wider than this measurement",
+          "after": "at least this measurement",
+          "heSha256": "d28eef789e01752d832a16e7cafad314e58883f4913a8113d46cdc5bb1a6b0d2",
+          "enSha256": "f69fd47cd12cad784ad293d809c1e27f67ea0e617b24f61b950130485dda58a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "כשפופרת הנוד",
+          "before": "the immersion of any vessel inside another vessel.",
+          "after": "nested immersion for the sacred-food standard, subject to the distinctions discussed below.",
+          "heSha256": "d28eef789e01752d832a16e7cafad314e58883f4913a8113d46cdc5bb1a6b0d2",
+          "enSha256": "f69fd47cd12cad784ad293d809c1e27f67ea0e617b24f61b950130485dda58a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "unsupported-generalization",
+          "status": "draft-correction",
+          "heAnchor": "מקבלינן האידנא סהדותא מע״ה",
+          "before": "their carelessness with regard to observance of halakha might also lead to personal untrustworthiness",
+          "after": "the earlier restrictions on relying upon their testimony",
+          "heSha256": "b982ee28f812744ed30f9feacccc6704d6f4d5a6b6c9b3acd5b4a386b8da69e0",
+          "enSha256": "96cb8e0eb0ba99be4fc14165af80d60910b7434f52a35d418be06e759a705883",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "scope",
+          "status": "note-not-correction",
+          "heEvidence": "לא מקבלינן מינייהו",
+          "proposedNote": "The statement addresses routine receipt in this purity context; the seasonal and sacred-content exceptions follow at 24b–25b.",
+          "heSha256": "94bd1a3a5a010dea71100f434939f1094cc7cde77e623e97589f567a47d73869",
+          "enSha256": "f5c70401d88a281c2f3b0bf3932606c095fedd668c1ac146fe4555e722c2b0a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "22b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fe432bab73dd36045c06adafd900fc69cc02806d649bdac3e131d78b78216135",
+      "proposedDraftSha256": "b5dabfa062ab01c3fd9d9d120c289472d7d1cf710cd937234727d0c5bb994f79",
+      "textHash": "de45d819",
+      "reconstructedSourceSha256": "951cc77ad65bdd339a06df47983c994f16d4d25c4bf54777fb5d0edbd43f11e5",
+      "words": 404,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs: Beit Shammai explanation and apology, borrowed vessels, corpse sprinkling, Abaye and Rava alternatives, vessel parts and non-sacred food to sacred standards, carrying decree story setup.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "פירות לא הוכשרו",
+          "before": "that it has never come into contact with water",
+          "after": "that it has not been made susceptible through the relevant intentional contact with liquid",
+          "heSha256": "d2f102fffe35147efd858437571638325539c063c1e44d639a9292f6348955c4",
+          "enSha256": "6975547fd98f25125681dbeb808b95a5e7689108700ccf848fff6cc4725eb364",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "category": "legal-status",
+          "status": "note-not-correction",
+          "heEvidence": "לעצמו טהרנו",
+          "proposedNote": "Beit Shammai’s distinction applies different practical rulings to borrowers and owners under a legal presumption, not different physical contamination.",
+          "heSha256": "abca65bf5b82c75f81b3f7e2217b7632ec5bd34e7fab8941d4478a8e1d3e3218",
+          "enSha256": "e29ae64242ad8953a026e570ff2d1e1c2a72ff9ee6b45e42acc2655ea01dab46",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "argument-scope",
+          "status": "note-not-correction",
+          "heEvidence": "ואגופו מי מהימן",
+          "proposedNote": "The objection concerns trusting the initial count before sprinkling; Abaye distinguishes this from terminal immersion.",
+          "heSha256": "104612eac607f7fc22ffa4b745d4ce5b27079b3aaf7b67faebdceb82eac03c05",
+          "enSha256": "2de9efa3df81c82a1d491b6997e948b82b487cff9731c077c687a6e83f385b8c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23a": {
+      "baselineVersion": 4,
+      "proposalVersion": 5,
+      "baselineDraftSha256": "2a4cd171b4a1aaca410ac3083c3fde27d30874affb2a7ad8bdb55b229849db36",
+      "proposedDraftSha256": "71701440aa707245aad9ff69183deb4807ec153dfbf784902bc5df03a0e192d9",
+      "textHash": "bad0e23e",
+      "reconstructedSourceSha256": "b5c6cad61e713e2bdb30b1fba141a83e58d15286b416c3a743dd0de3263c2eb8",
+      "words": 373,
+      "rangeCount": 25,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs: broken sandal strap and narrow decree, boat transport and unresolved first two questions, vessels completed in purity, spittle timing, red-heifer tube and sunset issue.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "scope",
+          "status": "note-not-correction",
+          "heEvidence": "לא אסרו אלא בירדן ובספינה",
+          "proposedNote": "The cited view is applied to a decree connected with a particular incident; it should not be turned into an unrestricted rule for all rabbinic decrees.",
+          "heSha256": "ad59aa4d2a53ce374115f97e065907f746abb53de364c7a9775701248778c739",
+          "enSha256": "51f0e4f9c83ab25179407a7cd65eb34b5af214ecfdb3d0c8e29a3dfe363d9705",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "argument-scope",
+          "status": "note-not-correction",
+          "heEvidence": "מתני דלא כר״א",
+          "proposedNote": "The exclusion of Rabbi Eliezer is the initial inference, which Rav’s response on 23b revises.",
+          "heSha256": "770e3e58ea7c228e1ea87482b2056f048ffd0fc1501307de57cf6e122a723c96",
+          "enSha256": "759aae648063332b5a427f3e600c5e6ac26eafe3c8d48882ed99f59444b2193b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b57f02e7ca2dca5df9aea5c8b441bef459b39bc96bd8533e2524aa3aeaa868cb",
+      "proposedDraftSha256": "ff09fc821c855df3c076cae081fb2a4ab8f8cc8c56f60ae02fee705ce13b1f02",
+      "textHash": "f9d0b648",
+      "reconstructedSourceSha256": "9d56fc1990da6b87f166848388852c33f2a7b5e1236b21be0864cc2481ff593d",
+      "words": 163,
+      "rangeCount": 15,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs: candidates for status of tube and final seventh-day model, spade excluded from seat impurity, vessel combination scriptural proof and objection.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "measurement",
+          "status": "note-not-correction",
+          "heEvidence": "תרקב",
+          "proposedNote": "Tarkav is a three-kav measure, half of a six-kav seah; the English volume equivalence is correct.",
+          "heSha256": "76ddd64c2b01035295ce97cdadc08ec818337dc27fff26cd8b7fd8ac5a82d76b",
+          "enSha256": "7cf095ad6fc6d0a01a952470afafdec0004c7232f6df21d9e8ddefdb7c7070f1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "referent",
+          "status": "draft-correction",
+          "heAnchor": "חותכה ומטבילה טעון טבילה",
+          "before": "immersion for the tube, yes, this is required",
+          "after": "the cutter’s immersion, yes, is required",
+          "heSha256": "4b3b61a45f661080b19a97ca25a936f768981f68900bee051f123724bd006241",
+          "enSha256": "6659290c9746bb0b36d669219ff8cb2dcd618eec4e870c7b04f167de427f34a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "argument-scope",
+          "status": "note-not-correction",
+          "heEvidence": "הוסיף רבי עקיבא",
+          "proposedNote": "Rabbi Akiva’s addition is invoked to object to the scriptural derivation; the reply distinguishes Torah-level and rabbinic cases on 24a.",
+          "heSha256": "848391bd65396fce0cef0fcab2455efc526dc2de1619670be885e24f3c96cafd",
+          "enSha256": "adb81b73936c8392d3ebaeb0e890f0f6144c249b1be0b46d00fb7e659ecd3bd3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8792d0a98e79bed0592859b0a0f5744bf9199d28ced3813f004a84feb937264c",
+      "proposedDraftSha256": "4a254e93cd6a9ac17f1195c441f2895a498ee54c3a32394da6eae4b2e6bd15b9",
+      "textHash": "808bfdea",
+      "reconstructedSourceSha256": "2647b62fc3f092cbbbdba8c03104010f7104db60d33370c3ebd9652564a1e828",
+      "words": 209,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs: vessel combining exceptions for leftover flour and flat surface, disagreement about source, fourth degree a fortiori, Rav Sheizevi’s limitation and dry-hand challenge.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "scope",
+          "status": "note-not-correction",
+          "heEvidence": "מעדותו של רבי עקיבא נשנית משנה זו",
+          "proposedNote": "The source identifies a disagreement about the origin of the rule. Keep attribution rather than universally declaring the combination rule either Torah or rabbinic.",
+          "heSha256": "9d196e1764ca35316ea4a9bcf7da04537ec62d49effd39fd255f25f1cf405621",
+          "enSha256": "56a324b08419ed01afc63dbeaaaffaa891aabf07c4d332d880d030838f538e65",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "argument-scope",
+          "status": "note-not-correction",
+          "heEvidence": "בחיבורין שנו",
+          "proposedNote": "Rav Sheizevi’s contact limitation is challenged immediately below; it is not a final uncontested ruling.",
+          "heSha256": "363179d89ae7bd1090812f4a5353cde67fbda903d8854c64fea3241a8ad897f3",
+          "enSha256": "7dcb81d82fbb41940b97e2d925c3cdfb09ae5dd517876af91d1df428d256a372",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "stylistic-precision",
+          "status": "draft-correction",
+          "heAnchor": "מאי רבותא דנגובה",
+          "before": "then what is the noteworthiness of stating that it applies in the case of a dry hand?",
+          "after": "what novelty remains in specifying that the impure hand is dry?",
+          "heSha256": "d846cd84f7303a09adc5aca90d93ece51143989fde950f0afee00f3b0dd33320",
+          "enSha256": "f895f81a91e0be7deb82b133819b2633232bfc64694df587e5d0115028c237da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "86c5cb9ac43d42cb56562dbcdb61bef54db37c0322ab0631dc6a147218c5c92b",
+      "proposedDraftSha256": "103f2c3ba89a370d2979e46d127b6aae80a144d5f6f79b123f824a54b4d0e1bc",
+      "textHash": "f6786eb5",
+      "reconstructedSourceSha256": "f2a112b3f277bac67a8825e46a93e7820400598c85a2d617741c3ff47a001f5a",
+      "words": 246,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs: hand-to-hand extent and retraction, disputed degree of transmission, ordinary dry food alongside sacred food, extra immersion for mourner and atonement, trust rules.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "referent",
+          "status": "draft-correction",
+          "heAnchor": "באותה היד לפסול אבל לא לטמא",
+          "before": "the impure hand affects the food it touches only to disqualify it, but not to render it impure",
+          "after": "the newly affected second hand disqualifies sacrificial food it touches without transmitting further impurity",
+          "heSha256": "833fb719d7bab2383ec2fe6438ebc4bc2eba0b8577ddb29f27c8b0b80f6015c6",
+          "enSha256": "1d513b49c7d7889ce90f5651c3686fbfbecb00c830a3a1a8edea5a0e82872834",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "referent",
+          "status": "draft-correction",
+          "heAnchor": "באותה היד לפסול אבל לא לטמא",
+          "before": "the impure hand affects the food it touches only to disqualify it, but not to render it impure",
+          "after": "the affected second hand can disqualify sacrificial food without transmitting further impurity",
+          "heSha256": "529333883c16cde171aa1e09207bce70c59f7425fed9512a95d9fc4864ef5111",
+          "enSha256": "d0b7d651bfefe0e807a7b991e553bc5a0269b84a62c7c7af4512394e42e264be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "argument-scope",
+          "status": "note-not-correction",
+          "heEvidence": "וכי יש נגובה לקדש",
+          "proposedNote": "The initial gloss describes dry food as not susceptible; the following explanation establishes that it is ordinary dry produce eaten alongside sacred food.",
+          "heSha256": "ce38daeb0ac69ea2636303fb790220da34940def1f6b72dfbca5ae25e047878d",
+          "enSha256": "de8c2bb4978a32e4e508cd6b5feed51ee26a1c221f219d433029097a720894ba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0d300ea64a29e4646b06f4b08981e96db71de634b6103d93b05af5e15f512b3f",
+      "proposedDraftSha256": "3bd5f65a82f9a140ebcc34866b65e8ee4dc794f92ad9bcbc1ac4fd6a440587f7",
+      "textHash": "535c0bd9",
+      "reconstructedSourceSha256": "b9df7f4388820c027b676bda1898d227a4fa90b3b92e1c85a380a6dc4cc0fbf3",
+      "words": 195,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs: Judea/Galilee transit, moving tent, sealed pottery and purification waters, Galilee future preparation, early/late olive pressing, unresolved Rav Sheshet question.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "season",
+          "status": "draft-correction",
+          "heAnchor": "כדשנין מעיקרא",
+          "before": "following the conclusion of the winepress",
+          "after": "following the regular olive-pressing season",
+          "heSha256": "b699bd5d1ec850153d73f965eb38b5b660117f1ba2781f7150488f1cd12418f0",
+          "enSha256": "79e881e111974976e423c1efbc94f5616b1da786e4bba9138c55ce57358be6b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "רצועה של כותים מפסקת ביניהן",
+          "proposedNote": "The passage concerns regional travel and an ancient rabbinic land-purity decree; this does not make a claim about modern Samaritan people or travel routes.",
+          "heSha256": "5cef4f21ff9155087132b8054d3ddec78ed9a86c85d1aa625bc8837efa84e950",
+          "enSha256": "1cbfca674d5eadd59f820b3dd4d7fc8973af3307c92187ff5ab69eed9ffbf982",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "argument-scope",
+          "status": "note-not-correction",
+          "heEvidence": "הגומר זיתיו",
+          "proposedNote": "The objection only appears to reject trust during the pressing season; Rab Nahman’s actual answer specifies pressing late.",
+          "heSha256": "9fec125c002b7034cf44a7c8c99357e6062b0f618609160b60d2776e58506520",
+          "enSha256": "89a54d5e62eb57eeaee70b92ec99f62530681393f2ab533392a7d08a7f2248dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ded142842f8d9df855b94b3332837fe508148f15acb1c8ee519eb971cb81cca7",
+      "proposedDraftSha256": "820ba1441fa15ee450819c901673b53bf78534c5f7cc3c135037f05c2bb7aa62",
+      "textHash": "8bcfb1df",
+      "reconstructedSourceSha256": "c37fd0531a85732d27609809e73102c2ebcff5ddfb5633281ab07526e2dd4346",
+      "words": 314,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: inherited property division and why proof fails, Pesach vs terumah field inspection, Ulla and Rabba disagreement, trust in contents and vessels, tevel/libations, 70 days and Modiim directions.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "שורף הלח",
+          "before": "as it has certainly been defiled",
+          "after": "because it is treated as impure under the applicable legal presumption",
+          "heSha256": "4f98add7d44beed134a9a7263c43813a0f4fb1edd5401e573494a7ebc9b35389",
+          "enSha256": "a8294bde3ea04a5d1378f071d5f1805f0110ea315e606566bd5414cd0f29ea4a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "scope",
+          "status": "note-not-correction",
+          "heEvidence": "מנפח אדם בית הפרס והולך",
+          "proposedNote": "The technique is an ancient ritual procedure allowed for the Passover offering, not a modern assurance of safe traversal or complete removal of bone material.",
+          "heSha256": "9ad4aa4044bad46639a7d6f38a6556b88efa49a77013a4701b1719947b3dcfcc",
+          "enSha256": "2d7b4d4ab023b494ff9be42793c9708cfcfff1527630219a7db533005083f191",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "argument-scope",
+          "status": "note-not-correction",
+          "heEvidence": "מדומעות דקדש",
+          "proposedNote": "The initial description of a physical admixture is clarified in the next segment as tevel guarded for future separation of libation wine.",
+          "heSha256": "8d2808ba47747cf3cec06bb8466040c2eab83edc73ad12753a050c25126cca82",
+          "enSha256": "9597b1e033d8c1cfbcaeb68f1e8c6cf1a7e8a31571bced46d2ca654f95c920a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "scope",
+          "status": "note-not-correction",
+          "heEvidence": "הוא הקדר והן הקדרות והן הלוקחין",
+          "proposedNote": "Identity of seller, pots and buyers is part of the rule; subsequent discussion clarifies modifications to the location and direction of travel.",
+          "heSha256": "67a1baf7b8ea1a30583c157f22c5dd81ceb72d0fecf64a7ba31384199a653f51",
+          "enSha256": "acaade76050691a2a54d77b32c1393a66b2cc465380d9f92444f06c7d37c5c9a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
