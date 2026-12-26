@@ -1,0 +1,381 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "82a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "db523027c06670131c1209f2175df1fa576a610f9bf60ca3f3bd7578b9c51914",
+      "proposedDraftSha256": "7057a53e755beefae17360ef18a1d04d7ea1fb8e89671cca0a5af51a44752809",
+      "textHash": "aef50fc9",
+      "reconstructedSourceSha256": "0a94924b7caa10f0455579e657fab72bf8cceb960dddbb41e55e047f3de36694",
+      "words": 154,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: restricted annulment, tannaitic attribution, Levi’s comparison, country/storekeeper objections, retraction.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "argument-polarity",
+          "heAnchor": "תנן פירות מדינה זו עלי",
+          "before": "Why, then, does Shmuel say that the husband cannot nullify it?",
+          "after": "Why then does the Mishnah deny annulment when Shmuel permits annulment of a restriction on benefit from another person?",
+          "heSha256": "b1c687dcc50fca2962ed267baea71fabf9e634bf79cd1a3f0fd88b0615931d93",
+          "enSha256": "d8629d192f25ee9f466496fa61b6063286d451576fbc4d27ee5633ce2d42b8b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לרבנן תבעי לך",
+          "proposedNote": "The Rabbis’ classification remains unresolved by this proof; Rav Huna’s attribution concerns Rabbi Yosei.",
+          "heSha256": "19f1f01c174901f4d87f6ba8e8b743046dd35cd2c581cd83b51db3ac12604400",
+          "enSha256": "e349227f1a143c996e06bc056d20c377e4e15528b13758d405a5bd0cc3237401",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "הנאתי על פלוני",
+          "proposedNote": "Preserve the opposite directions of benefit in Levi’s two cases.",
+          "heSha256": "3ee01ee74ee8890cfe2db8f3cb1311e6180e6fb8f12b9f7cdd4976cf089ade4a",
+          "enSha256": "eb05737afd8d00571e86d4c61b54a1338428669875f80252075278607ee36e27",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "82b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "22879a82420eced0689044c13a039d139b6a1dc84904baffa8077cb246c85195",
+      "proposedDraftSha256": "874022e00259217e26f0e89739b867f85341f44d88247c3fb280216a519e93ff",
+      "textHash": "9fe86702",
+      "reconstructedSourceSha256": "c8c39e432a28fbfd1b552394fbdd7c67e2400c3fd6227bd11e22dfb4b07b0e6f",
+      "words": 88,
+      "rangeCount": 7,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 4,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "4 pairs checked: Rabbi Yosei versus Rabbis, dual loaves, two reports of Rabbi Yohanan, nazirite objection continued.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אין יכול להפר משום עינוי נפש",
+          "proposedNote": "Rabbi Yosei does not deny annulment of all affliction vows; the particular ruling excludes annulment on affliction grounds while allowing marital-relationship annulment.",
+          "heSha256": "76746c92232cc456ec756d2afc9665f6843d665e38c78ef748d6903a65e36525",
+          "enSha256": "bbb2392c63d5e8dc8ec291cc94432bf77e44991f7b2205d1080a1acd93868469",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "באחת מתענה ובאחת אין מתענה",
+          "proposedNote": "The dispute concerns two parts of one vow, not automatically bundling unrelated vows.",
+          "heSha256": "855ea1a23444eb9ca30cf7ebdf427c1c5c2c258f6f4b44e89b573458742ad611",
+          "enSha256": "0b870261cf10aad8d01fab5ed345ae2efbadba9f9e641099fb455740cf6b395d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "83a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b5d4ddb74e96a29b67065efa5390aeb6169ac86da9e6c6055e1b9c8129c46fd7",
+      "proposedDraftSha256": "c45f15427bfdc5a6f92db1d16edda1f9286428f6f1a716ad6499b94b28873944",
+      "textHash": "aa036561",
+      "reconstructedSourceSha256": "c963d2407d730222ddd0955c73abc83e52812dcbb0ce90997f0fe681b6258413",
+      "words": 153,
+      "rangeCount": 9,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: historical nazirite liability, wine versus grape products, indivisible status, offerings, two exceptions and renewed objection.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "חטאת על הספק",
+          "proposedNote": "Do not infer a normal offering obligation for an incomplete term from the exceptional bird offering.",
+          "heSha256": "56d8efc758f85bec0b13b56084c6fdbf8bbacf108b2e04b135b8d3cbe5e833ed",
+          "enSha256": "ab0b0f3ecf7a42618d3cf98880ce2b56d80d75ce565a1e9103c8cabbf6836b35",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הא קרבן לחצי נזירות איכא",
+          "proposedNote": "Abaye challenges what the original formulation implies and expands it to exclude both partial status and regular offerings.",
+          "heSha256": "6b7b675e01e301e5a875b972127acac7defb27cc06157cda0b05b4ae868c68e0",
+          "enSha256": "bced7c498bef2777b0450507aa598b7313c550d1028bea0297990f0576ecda15",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "83b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "199dcfc8aaa3188b4ede392342e06fb5cd60b34ceabf733456305d95463ebd12",
+      "proposedDraftSha256": "7ee35cc158812d29b666be035e9acbb14e0845a76cf95dd585eb71cc25dc5ecc",
+      "textHash": "fd839087",
+      "reconstructedSourceSha256": "12c121c9e42e145b87f705e7715b827391a8ad3f561f6eb98801389e47efebc5",
+      "words": 159,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: funeral distress, proverb, agricultural gifts, meaning of people, Ulla, Rava, Rav Nahman.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "טומאת מת נמי אית לה צערא",
+          "proposedNote": "The distress arises from exclusion from funeral participation, not from a claim that ritual impurity itself is desirable.",
+          "heSha256": "09c5c02b99b39322c0576ac9a0817e81b46a39a035c3aaad4e749f19a1a9b1ab",
+          "enSha256": "b99f6e0c58c902d6593abd264c334d28ffc93ce37c5b33c0db26cae17564a0b4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלמא בעל בכלל בריות הוא",
+          "proposedNote": "The latter inference conflicts with the earlier inference; neither is yet established.",
+          "heSha256": "eac85de2671106047f3449e8e0a5b3fbdfaf88ab473b8a5ac9d5970430b4d883",
+          "enSha256": "6ec5bd974c52868baf584b5cc03b4ddf77d0c204bc36bd21b9d57d3b47cc24ed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נתגרשה",
+          "proposedNote": "Rav Nahman interprets the poor-gifts clause as a case after divorce.",
+          "heSha256": "6fc8deb6b0505f07dc75f72970fa1b465927fbd18a17551cd4866822c2c9b44c",
+          "enSha256": "5bffc82c887ea8f170a990b939d5ee8d47c0b1c593c6ce2b8b091a849de29dcd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "84a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1de984072a8f245d2aec38629034779cbe515e297a3244382b5202b07b3f63f3",
+      "proposedDraftSha256": "c2a307795db9de0a239b94f09edea920ba1cfddf3f1e04295754d2a8794248fc",
+      "textHash": "964ec160",
+      "reconstructedSourceSha256": "b284494d57b151ba1dc4df229f7286539e0c5909aab6dc22d2b7de97a9231cba",
+      "words": 81,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: Rava’s objection, special wording, absent tithe, baraita, demai attribution.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "על היתרא קאסרה נפשה",
+          "proposedNote": "The semantic distinction concerns what would otherwise be permitted under the source’s historical marital framework, not consent or a contemporary obligation.",
+          "heSha256": "20295a08843f6208416d6328735b4fd73a51cdbcfbe0f83920253b6bb63eb3cd",
+          "enSha256": "e74c5322a09a9d3c7b8664a2061730a2146f538f241291b89b3fc57632976b3b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הא רבי אליעזר הא רבנן",
+          "proposedNote": "Rav Yosef’s attribution is provisional and rejected as inconclusive by Abaye on 84b.",
+          "heSha256": "32b58e6007b7edcd62ea5ca8cfab44d8b858d5725119e64a985b297f08dbb2ed",
+          "enSha256": "1013615919665159f651e5a2cc1b75a5724c2912b7a837df8ff622a3dd1a19f6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "84b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4bd988d41b9099106415346f7210ab3be4a4be1b10cc87bca77dd14a35eb44d9",
+      "proposedDraftSha256": "9d73175a095a071139966f152bf481414680d6c0c13f20ac03e42257c08e00e2",
+      "textHash": "8494908b",
+      "reconstructedSourceSha256": "f59a20dbad13104368e3156b7419c900d3d5ff8f698c3a707e94894d20107e4f",
+      "words": 195,
+      "rangeCount": 15,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: demai designation, suspicion, location/discretion, named recipients, stolen tevel.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "[אינו] קורא שם",
+          "proposedNote": "The bracketed negation is preserved; the argument contrasts the two opinions on designation.",
+          "heSha256": "63fee03beb8bdb75933552a6a04b5b00d40426d37191b61c80131de4117e8ab7",
+          "enSha256": "1d013366705039ccc9c2872a852d9f68ae666d28bc18ec88a5e94f442f9f9119",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דכולי עלמא ספקו טובל",
+          "proposedNote": "Abaye distinguishes actual doubt from whether a given population is presumed to have neglected poor tithe.",
+          "heSha256": "47357983b0f38df8e01a697ad4b5ca762c52e1f2c3c861d07da51e2baf3bf4b5",
+          "enSha256": "ea91fefc6df182e719b16233617ec355540ead5ca3b4571de641877df949fa62",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דמי חולין שבו",
+          "proposedNote": "The compensation dispute concerns value of the non-sacred portion versus full untithed produce; monetary discretion remains only a proposed explanation.",
+          "heSha256": "19caa4e5f67ae9492dc93d447304c151e500ea4b0186de46949f702fbaed23dc",
+          "enSha256": "4fac84bf69e566dfe9a58d9aa620ec5f566b4ca606379093f4f631c19a1dc4bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "85a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b46a837d6ed531c4f74699d1a43ffcd5510d726eb1d0cb7862584cffe8ac8af2",
+      "proposedDraftSha256": "c45e1a18e34c79d7e0facbb8a8b50f8fde25849439aa8195bd20cc19577627b3",
+      "textHash": "34d2c302",
+      "reconstructedSourceSha256": "f5244ae4205e117ee0679a8c91aa12d7866fde99782b660718d14d4dd07d8b3f",
+      "words": 159,
+      "rangeCount": 11,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: competing compensation explanations, Rava’s resolution, work vow and surplus, future consecration contradiction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "במתנות שלא הורמו",
+          "proposedNote": "This second proposed explanation is itself immediately challenged.",
+          "heSha256": "18922e93b8ebf44d5817a922b9b2d7f559954fcbb901016672bf1c45406f32ca",
+          "enSha256": "87e0bdaba50592fee7af022648c4fbd9c6e17361cf1a142bd47042444bb1a82b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שויא עפרא בעלמא",
+          "proposedNote": "The all-recipient vow leaves the gift worthless to the owner, not literally dust; this allows Rava’s reconciliation.",
+          "heSha256": "e80db9c3d09917b577552930e01ccea493ff3cb08f25870302a29841106b7b2e",
+          "enSha256": "a11e8caf831a3ad1461d23ba779c9b243197176217795eabe4178046b2d47054",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אינו צריך להפר",
+          "proposedNote": "The historical marital labor ruling concerns legal entitlement to specified work; the next opinions address surplus or post-divorce work.",
+          "heSha256": "8f059708dbeec9ffce30398716e54864f1f20a96dc24b4620be5bd601e5de036",
+          "enSha256": "9ff285ea767545b1c77d13cc1310aaf069ce6274aa17bab3df1efe8fe3198c6e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "85b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2edd197ae9949a9f11a63d0ebdcc5eee4144e656f95dfdc3ae43cebdc108ee54",
+      "proposedDraftSha256": "d8e14743145eef273632656eeb0b02bc257becd46804ee0f93b28e1822ec03ac",
+      "textHash": "c1865ed0",
+      "reconstructedSourceSha256": "5da0c3c4a8604025b5b636cafed972f477bd3b20c1a948ef5146d57400a5ea51",
+      "words": 142,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: Ketubot surplus dispute, proposed harmonization, konam contrast, Abaye’s objection, existing hands and future condition.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "(אין) הלכה כרבי עקיבא",
+          "proposedNote": "The parenthetical negation is retained; interpret the proposed ruling in contrast to Rabbi Akiva’s position.",
+          "heSha256": "cf1cb0fe548108bfda4fde4d7e1694e5e62b4e6afef54f2f7d23f260f30e28ab",
+          "enSha256": "f045dcb531c621e0be11f2833c76cc1e5a0ac6e5b9d1d11fe08815a7669be3ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אוסר נמי דבר שלא בא לעולם עליו",
+          "proposedNote": "Rav Yosef’s proposed analogy is limited to a prohibition on oneself and therefore challenged as insufficient for this case.",
+          "heSha256": "15a91c92757c3b45b6161d4a82bddfecf3b772fc021af9c59b49bc2481709539",
+          "enSha256": "46bf39064d8b50f0ba8b58b846552b496540fead462a22946dfa78fd7368b7b8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "השתא מיהת לא מגרשה",
+          "proposedNote": "The source’s question remains unanswered until the next side; avoid implying the conditional declaration is already established.",
+          "heSha256": "8c69d78da3efab4aad0331dec27b2fe604eea547f4454ff197bc4b3e9ec61f05",
+          "enSha256": "f381a76a771c349f82033d810916f900e73ee8b6268da4bc37b285557a51e6b9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
