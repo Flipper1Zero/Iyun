@@ -1,0 +1,410 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8009d06be642f40f617d63674c93c1b406150b07de622a06a372bf38d3ad0345",
+      "proposedDraftSha256": "902d9c9e0c693629a0ede73182a98a40a2571524044e4ad3e3738f35c9418d5a",
+      "textHash": "b49be7ef",
+      "reconstructedSourceSha256": "61576c77bed35c8e6597d7c83d5bb4a418a62b07ee72c88fb2cc99df22e65209",
+      "words": 417,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 aligned segments: uncertain lineage and ritual status objections; three reasons for required uncertainty; Rabbi Meir analogy; Rabbi Eliezer and Bava ben Buta; two eaters and conditional offering continuation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ספק בן תשעה",
+          "proposedNote": "Ancient legal uncertainty about lineage and offering liability; neither a modern gestational diagnostic rule nor a statement about consent.",
+          "heSha256": "55e59cce753585ff11b5cc51f908f4f7a3acd4b0eabd20d42e1f06e311572fee",
+          "enSha256": "949e8bcf29329ce43ca2fc2ad2a5e11df84be09586cf36a5ea6afe3d6fc445c9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נמצא על שלה לאחר זמן",
+          "proposedNote": "This concerns ancient ritual status and offering liability, not a medical diagnosis.",
+          "heSha256": "e416ce68d6af10ae77d94d98349a115c20b5822251833a29bb7fa0aeb19da803",
+          "enSha256": "255336d430e004fb19f9ef57ca4ed9b2c2fa4e751870549081742ba400c07bbe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "באנו למחלוקת",
+          "proposedNote": "The following exchange narrows Rabbi Eliezer’s rule through Bava ben Buta’s formulation.",
+          "heSha256": "5fc86c120658696f11a84719e8093c68858f5da38c3e08152c3ab047e8ca7c0b",
+          "enSha256": "4f7451968528f0da08e3ee7985c43cea9349907467847004f22ec4a4132eebb9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "eed14f95ea99ba67c4472046f3ea90aea5878869049d51a8436d62535ac2c3fe",
+      "proposedDraftSha256": "3b5426f813605df1b6b83a9a574f55cb886bacbb8c0044b32154f964cc316f43",
+      "textHash": "446336fe",
+      "reconstructedSourceSha256": "c03d9da717d7fc69cce84a715792bf763fb5f588b9b0bc05ea2dd6109d8f38b4",
+      "words": 554,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs: first/second eater conditional declaration; uncertainty awareness dispute, two Yom Kippur analogies, mixed authorship, restitution threshold and two impure paths.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ידיעות ספק מחלקות לחטאות",
+          "proposedNote": "Knowledge concerns an earlier possible act between episodes, not knowledge of a future transgression.",
+          "heSha256": "3351d3931cf37aa2528751cc2d7a93d7a2dc18a0d97d344cdfd792d7483dca58",
+          "enSha256": "402b7b43856404bb1027bfb8810e603e73d4415145ac6804090e889851f8fde4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ויוה״כ במקום אשם תלוי קאי",
+          "proposedNote": "This is a proposed analogy in the objection, not a blanket equation of atonement mechanisms.",
+          "heSha256": "060b7d187b357784a2b553c43050b367f0fadfdd20176627e77073032d767b9e",
+          "enSha256": "342f669f999f1c9b405dfed50dc996f4551679d93c9bf93eb16e0863e8a7b65c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "על ממונא לא מכפר",
+          "proposedNote": "First response about sacred-property restitution, followed by an alternative threshold explanation.",
+          "heSha256": "246dc3797d57e1fdbf21a122ad76b31b01aed99ee376028c417052b96292fd4b",
+          "enSha256": "7552ba135d09092e25bf9874defee62c41e077119c71b6284a308278d94a0902",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "73d5ab2f56e510d9fc51a0d96db2917e372b59631663288e5c4700f6eefec9c1",
+      "proposedDraftSha256": "a8c5838326c42a4ec269669c62fb26d728d64574f45ab93adb9ea8f66c3ecb60",
+      "textHash": "c21666ae",
+      "reconstructedSourceSha256": "4191df6897dd69fae1c477961c69ef8c711894e175f82a9846e0eb564adf4a54",
+      "words": 434,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: impurity-path cases, partial awareness, Rabbi Yishmael derivation; mishna on known wrongdoing of unclear identity and competing uses of בה.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שגג באחת מהן",
+          "proposedNote": "This historical offering hypothetical does not establish consent or contemporary legal or ethical permission.",
+          "heSha256": "b710d5b62221aee17c5ec70776ab1080d672d99922d70fe002da33325ff59daa",
+          "enSha256": "b1729b74859d061f1a1369896a5538818447452966eea01b2440a9c6abfcfc2c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מקצת עשה היום",
+          "proposedNote": "Rabbi Yosei’s rationale is a disputed ancient ritual-liability analysis, not a modern rule defining twilight length.",
+          "heSha256": "79e6cde309e967e448b46676d47d1b0dde73046d3124a8e382a5fc9e4ccec289",
+          "enSha256": "dd7f54b13387f79cf99d9790b414eecef8cd9b1325b8e46d783c7e6a0837aa6b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8699467e92f850bc0efc650771e100ccb02533b834ed3796e27513d3cddff5e9",
+      "proposedDraftSha256": "4aa4baec745c91283f25ce1e759c5309c421764d5bfc6c72ec73ee7d9da35b5b",
+      "textHash": "b4ed2d0f",
+      "reconstructedSourceSha256": "409c838bd8434eae858b2f5e5cc76cae14bf15f40f6600f53661600fe9b169c2",
+      "words": 495,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs: unaware action versus intended act, lift at twilight and weaving variant, divergent reading of Leviticus 5:17, two objections and original/current intention distinction.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "argument-scope",
+          "status": "draft-correction",
+          "heAnchor": "דקדקתם אחרי",
+          "before": "and you found a refutation of my statement.",
+          "after": "The precise force of this remark is clarified below.",
+          "heSha256": "68f5d5c105ed6f8ac273f5dca78d4c57b6cca8fcb51189b218182b800884c979",
+          "enSha256": "a4392d55cbfc8903b4a29e7ccd837f9e241c01ebe637d7c1d49a949978217d6a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "typographical",
+          "status": "draft-correction",
+          "heAnchor": "הרי לא נעשתה כוונתו",
+          "before": "holds f his current intention",
+          "after": "holds that his current intention",
+          "heSha256": "202e759869c4f16f3d50a23b1a097aff1a7882d67debda21f3d29af8b2c9d417",
+          "enSha256": "0957d4a156d21e31cb657d608df47d4a91a6c1c07fbccaaec4dcdf1f721aa4f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שכן נהנה",
+          "proposedNote": "Ancient offering liability rationale concerning benefit; not a determination of consent, guilt, or contemporary law.",
+          "heSha256": "2b1269d450a1b5bb486af15baac1e25d09b0222902ab88e0c6986851bbd7bdea",
+          "enSha256": "14afc2b9e73703d77281ee9bc8e0250b5bddc776f6aa518c35b21bc2d8736e3c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מקלקל בחבורה",
+          "proposedNote": "Historical Shabbat liability exception, not permission to injure anyone.",
+          "heSha256": "8474c3d295b44386ce4aecbeb76ddde44553f4b6ddc5343fc11d8356edbfb33b",
+          "enSha256": "2e272418347930eebe19c316f1259d91a3770fecc36e0d16ffd5117bf464f873",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "39172b0de4c9fc9d64589c731de50763a7939c0506e597bd35d5f067d98254e9",
+      "proposedDraftSha256": "68b158e738e597d96c607c52dd05180e57fa198d1ae97ec71c3ca6fdbbc18149",
+      "textHash": "dd5db6cb",
+      "reconstructedSourceSha256": "0a5a675e635d9ff5489b0c0a34520d3066efde53434256aee0c6e7da3bd21053",
+      "words": 281,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs: Rav Oshaya challenge, displaced intention and category distinctions, sequence versus simultaneous action, coals dispute and smith explanation.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ליקדם איכא בינייהו",
+          "proposedNote": "Rava offers an alternative explanation of the tannaitic dispute; this is not a general standalone ruling.",
+          "heSha256": "3b7f827450d6058f2e1577154c9de961efba041d976582f33a63a9c0e68e3732",
+          "enSha256": "8fe3dd0f39d686116184f613f006c1569094173fa2ceac891c90c201b238e383",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בנפח שנו",
+          "proposedNote": "The smith case is a historical explanation of Sabbath categories, not a practical instruction for working with coals.",
+          "heSha256": "d603a4506f1ff7997a091a5b0830a7cf26d392d94ef3d241746f2390dc16c648",
+          "enSha256": "646a1b6d6ef0e49ada341d4b990e66d3473eb42efef474429327aaea8e2cfa5d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "39130dbe50fcb3e32a96b1729ec289c1a3204406bfc7f5f8c55e06501307521e",
+      "proposedDraftSha256": "ddff360900200ce9f5f1c11d43b83f447225164dfc6cc3508c3fa55776f17bc1",
+      "textHash": "db76fa96",
+      "reconstructedSourceSha256": "c3dfd46cbccb3fc828dbaa21fc1ae3f8d3bb41a7f912caca1351f1af5d847cac",
+      "words": 205,
+      "rangeCount": 6,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 aligned witness segments plus colophon: three alternate explanations, purpose-dependent labor, blood mishna and opening baraita exclusions.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אין חייבין עליו",
+          "proposedNote": "Exemption in this context concerns stated karet/sin-offering liability, not necessarily all prohibitions.",
+          "heSha256": "a2100a388f117d63fdc3e0313d68363f0a2ab0ed3546d3bb1c00a6985c7927df",
+          "enSha256": "62c3e4291974367746f4b82570b519d66f3875653c0c4225cc90e628a92dffb3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מלאכה שאינה צריכה לגופה",
+          "proposedNote": "Ancient dispute about Sabbath classification, not a real-world safety instruction.",
+          "heSha256": "6f25d7b228fcae349e9d2ce74a1039f4dedd54190495032758e27f61d19c73ed",
+          "enSha256": "c452e183f44eb3cda98a4f3ab531e17d9627812f379173c9168e176e62151b7b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אין בהם טומאה קלה",
+          "proposedNote": "The claim is subsequently qualified for the living person and corpse in 21a–b.",
+          "heSha256": "c754d258d46bbd3b1c89feca6d5c80efbbf549e0c2168eee4ac382c61d0bef0d",
+          "enSha256": "42016ca61ddfbc25bb4d664efa19f69df7b44e48e90f61d444f9f9ea992efbaf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Keritot 20b g97–g101",
+        "source": "הדרן עלך ספק אכל חלב",
+        "translationDraft": "We shall return to you, chapter “Uncertainty whether one ate forbidden fat.”",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "018106c2027ab870c0270203c7775a46419a1d7bf19d446b6d4b8f69cf59d939"
+      }
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3b7c860fe82511dbc300f8917e2d2bd4386f31aa798efe177aa4e58ae020a8ec",
+      "proposedDraftSha256": "ec390a6303671f824cc76d188096dab93b9fce24afaec085fe641cf7bb24e9c8",
+      "textHash": "07ecc6a4",
+      "reconstructedSourceSha256": "1121cc38a4fc2fa7b6d1b98f33aac7b642489178644b23526e62932214e6e153",
+      "words": 486,
+      "rangeCount": 37,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "25 aligned segments: verse qualifiers, general-detail-general with differing liabilities, koy, light/severe impurity distinctions and sub-threshold combination.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "בריה בפני עצמו",
+          "proposedNote": "Koy is an ancient taxonomic legal term; the discussion contrasts uncertainty with distinct category, not definitive modern species identification.",
+          "heSha256": "8c0d6d1ef094ad61ade99f4cd32fa741e8586fb1be866c13bfeb23a7921f809d",
+          "enSha256": "591fda58696368679820362a522a94278f944f6e6d759c1dc9a60eeeb9179e0a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scripture-variant",
+          "heEvidence": "מכל נבלה",
+          "proposedNote": "The printed derivational wording differs from the conventional wording of Deuteronomy 14:21; preserve source and mark citation as an editorial question.",
+          "heSha256": "1f8fa0d4f1c2e1e59b808d916fb9a132f8948e5dccd425e2a0ca41f41588439b",
+          "enSha256": "d7a514fd3d4877fccf93d6dd08a6109f72addaa07b5b4b82f504a6d34a914b1b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "החותך מן האדם",
+          "proposedNote": "Historical impurity hypothetical, not an instruction to harm a person.",
+          "heSha256": "438ef6d4c034133c1aed0305fdfc78370147c96cadeb4f9ce21700c01a835770",
+          "enSha256": "d899dc3a2717f0a9bd9912e0022071cf7d7148f698f84251b9b8a402836ab555",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d7d5d7a890fc81c0f290742582f3c0adc59fdab95909403e8e4e8475478b030f",
+      "proposedDraftSha256": "af4733dfdd53c2dfc27d5a6164405881f828adb83c76001e01c10543ecc1fe89",
+      "textHash": "e625878a",
+      "reconstructedSourceSha256": "9f0d1b6f60ac457a2527f55cbf779923d4ae79d85fb95ffbf36123180b5dbf68",
+      "words": 330,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: alternative covered-carcass explanation; impurity through carrying; slaughter category; feather/linen distinction; warning category for ancient lashes; collected fish blood and separated human blood.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דלא בעי שחיטה",
+          "proposedNote": "The absence of a slaughter requirement is the particular comparison here, not a claim that all species are edible.",
+          "heSha256": "e17d06c049f82180eb120f11776f25ff7c3f611632927e642980be4e378b0a1b",
+          "enSha256": "ccfe73634dfe7b6c3935a1391f6d2813ada500977e468cbf92f32fef35319de9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דם שרצים לוקין עליו",
+          "proposedNote": "Ancient judicial penalty discussion, not modern advice or authority to punish.",
+          "heSha256": "06aa845b3164dba05735e5f506de93b78dc720fdada4d05ba976b9264d8b359d",
+          "enSha256": "67a058a35a56896f2a08366903b2b0ee267184a18c26d224f0d7973d0f88db0b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כי תניא אסור",
+          "proposedNote": "The distinction between separated and unseparated blood continues on 22a; do not present the isolated opening as practical health guidance.",
+          "heSha256": "74f8f6dd91909abfe114634209814db9a8553b2ceb6e4366e7809d471c81167d",
+          "enSha256": "27002d5bedb0f76fc34c3446abcfa7107e90726cd94b159da394684119c04963",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
