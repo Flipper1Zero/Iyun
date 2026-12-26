@@ -1,86 +1,108 @@
 {
   "dapim": {
     "2a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The mishna opens by asking how witnesses become zomemim. The Gemara will explain why the cases that follow do not describe their usual punishment.",
           "end": "m3",
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "If discredited witnesses alleged that a kohen was the son of a divorcee or a woman who underwent ḥalitza, they are not given that lineage status; the mishna prescribes forty lashes.",
           "end": "m25",
           "start": "m4"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "If the testimony sought to send the accused into exile, the witnesses do not go into exile in his place; the mishna prescribes forty lashes.",
           "end": "m40",
           "start": "m26"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "The opening should seemingly ask when the ordinary zomemim consequence does not apply. The actual procedure for discrediting witnesses is taught later.",
           "end": "g10",
           "start": "g0"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The later mishna describes the second pair saying the first pair were with them elsewhere on the day in question; it identifies the first pair as zomemim.",
           "end": "g27",
           "start": "g11"
         },
         {
-          "cat": "proof",
-          "en": "Inference from that teaching: those are false witnesses, so others are by implication not.",
+          "arg": "a2",
+          "cat": "attack",
+          "en": "The later Mishnah’s wording seems to exclude the witnesses in our Mishnah from the category of zomemim, deepening the opening question.",
           "end": "g31",
           "start": "g28"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The tanna continues the earlier rule that zomemim receive the intended mode of execution, except the witnesses against a priest’s daughter and her partner, who face a different mode.",
           "end": "g51",
           "start": "g32"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The opening gives a further class: they are zomemim but do not receive the particular status or penalty they plotted; they are lashed instead.",
           "end": "g65",
           "start": "g52"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The Gemara restates the lineage-status case and its forty lashes as an example of the exceptional zomemim consequence.",
           "end": "g90",
           "start": "g66"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks from where the forty-lash rule derives.",
           "end": "g92",
           "start": "g91"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rabbi Yehoshua ben Levi gives the verse; the staged reading places attribution via Rabbi Shimon ben Lakish in parentheses.",
           "end": "g100",
           "start": "g93"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "‘To him’ excludes his children. Disqualifying the witness alone would not match the scheme to disqualify the accused’s lineage, so the ordinary talionic consequence cannot be imposed.",
-          "end": "g121",
+          "en": "The wording “to him” excludes his offspring.",
+          "end": "g110",
           "start": "g101"
         },
         {
+          "arg": "a3",
+          "cat": "answer",
+          "en": "Disqualifying the witness alone would fail to match the intended disqualification of the accused and his offspring.",
+          "end": "g121",
+          "start": "g111"
+        },
+        {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Bar Pada argues that a person who succeeds in causing a priestly disqualification does not thereby become disqualified; all the more so a witness whose attempt failed should not become disqualified.",
+          "en": "Bar Pada suggests a separate a fortiori argument, which Ravina rejects.",
           "end": "g139",
           "start": "g122"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Ravina objects: on that reasoning the law of false witnesses would be nullified.",
           "end": "g147",
@@ -90,9 +112,10 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "8f5f55a1",
-      "version": 2
+      "version": 4
     },
     "2b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "proof",
@@ -101,222 +124,265 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Restates the case: witnesses testify that a man is liable to exile.",
           "end": "g23",
           "start": "g16"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks from where these laws derive.",
           "end": "g26",
           "start": "g24"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "R' Lakish answers, introducing a verse as his source.",
           "end": "g29",
           "start": "g27"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Deuteronomy 19:5 says the killer flees to a city, not the witness, so witnesses are not exiled.",
           "end": "g41",
           "start": "g30"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "R' Yochanan's a fortiori: if an intentional killer is not exiled, witnesses who did no act should not be exiled.",
           "end": "g61",
           "start": "g42"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Counters that the a fortiori could be read the other way, cutting against the conclusion.",
           "end": "g66",
           "start": "g62"
         },
         {
-          "cat": "defense",
-          "en": "The opposite inference is possible: an intentional killer is denied exile as atonement, while witnesses who did not kill might use it for atonement. The Gemara instead retains Reish Lakish’s proof.",
+          "arg": "a1",
+          "cat": "attack",
+          "en": "The same facts allow the reverse a fortiori: an intentional killer may be denied the atonement of exile, while witnesses might receive it. The Gemara therefore returns to the verse.",
           "end": "g92",
           "start": "g67"
         },
         {
-          "cat": "question",
-          "en": "The opening finishes by retaining Reish Lakish’s proof. Ulla then asks where the Torah hints to the law of zomemim.",
-          "end": "g101",
+          "arg": "a1",
+          "cat": "answer",
+          "en": "Reish Lakish’s explanation stands.",
+          "end": "g93",
           "start": "g93"
         },
         {
+          "cat": "question",
+          "en": "Ulla asks for the Torah allusion to zomemim.",
+          "end": "g101",
+          "start": "g94"
+        },
+        {
+          "arg": "a2",
           "cat": "statement",
           "en": "Proposes that the Torah contains a hint about false witnesses.",
           "end": "g104",
           "start": "g102"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Objects that 'as he plotted' is explicit, so it is not merely a hint.",
           "end": "g113",
           "start": "g105"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Replies that the hint is to lashing: false witnesses are beaten under Torah law; asks for the source.",
           "end": "g121",
           "start": "g114"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Cites Deuteronomy 25:1-2 on justifying the righteous, condemning the wicked, and beating the guilty.",
           "end": "g139",
           "start": "g122"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The objection asks why merely vindicating the innocent and finding the guilty party liable would imply that the guilty party is to be lashed.",
           "end": "g151",
           "start": "g140"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "The proposed reading is that an initial pair incriminated an innocent person and a later pair vindicated that person by making the first pair the guilty ones who face lashes.",
           "end": "g171",
           "start": "g152"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks why the lashing is not derived from the verse prohibiting false testimony.",
           "end": "g178",
           "start": "g172"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Replies that this is a prohibition without an act, and such prohibitions carry no lashes.",
           "end": "g192",
           "start": "g179"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The baraita lists four exceptions: no equivalent priestly lineage disqualification, no exile, no ransom for a death caused by an ox, and no penal sale as a Hebrew servant. Rabbi Akiva adds that their own admission does not require payment.",
           "end": "g224",
           "start": "g193"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The first two exceptions follow from the previous discussion. Ransom is personal atonement for the owner whose ox killed; the witnesses did not require that atonement.",
           "end": "g248",
           "start": "g225"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks which Tanna holds that ransom is atonement.",
           "end": "g252",
           "start": "g249"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "R' Hisda names R' Yishmael son of R' Yochanan ben Broka as that Tanna.",
           "end": "g264",
           "start": "g253"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Baraita quotes Exodus 21:30, 'ransom for his life', reading it as the injured party's value.",
           "end": "g273",
           "start": "g265"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rabbi Yishmael son of Rabbi Yoḥanan ben Beroka gives the competing interpretation of the same verse: assess the value of the ox owner who caused the harm.",
           "end": "g284",
           "start": "g274"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Asks whether the dispute is that one view treats ransom as money and the other as atonement.",
           "end": "g297",
           "start": "g285"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "R' Papa replies that all agree ransom is atonement; they dispute whose value is assessed.",
           "end": "g317",
           "start": "g298"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Asks the reasoning of the Rabbis.",
           "end": "g320",
           "start": "g318"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "The Rabbis use the repeated term for imposing liability to compare the two cases: as the other case uses the injured party’s valuation, so does ransom here.",
           "end": "g332",
           "start": "g321"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "R' Yishmael's verse: scripture says ransom 'for his life', meaning the owner's life.",
           "end": "g338",
           "start": "g333"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Rabbis reply that the verse says 'his life', yet the value is still assessed by the victim.",
           "end": "g348",
           "start": "g339"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "Rav Hamnuna initially would exempt the witnesses from penal sale only where the accused had the resources to pay; otherwise he considers selling them even if they have resources.",
           "end": "g379",
           "start": "g349"
         },
         {
+          "arg": "a8",
           "cat": "attack",
           "en": "Rava objects that witnesses could argue they would not be sold, so the same exemption should apply.",
           "end": "g394",
           "start": "g380"
         },
         {
+          "arg": "a8",
           "cat": "defense",
           "en": "Rav Hamnuna’s proposal is revised: sale would apply only when neither accused nor witnesses have the resources to pay. Rava then rejects even this proposal.",
           "end": "g416",
           "start": "g395"
         },
         {
+          "arg": "a8",
           "cat": "proof",
           "en": "Rava cites Exodus 22:2, 'sold for his theft', meaning theft and not conspiracy.",
           "end": "g428",
           "start": "g417"
         },
         {
+          "arg": "a9",
           "cat": "statement",
           "en": "Baraita view attributed to R' Akiva.",
           "end": "g432",
           "start": "g429"
         },
         {
+          "arg": "a9",
           "cat": "question",
           "en": "Asks the reasoning of R' Akiva.",
           "end": "g434",
           "start": "g433"
         },
         {
+          "arg": "a9",
           "cat": "answer",
           "en": "R' Akiva holds the payment is a fine, and a fine is not paid on one's own confession.",
           "end": "g443",
           "start": "g435"
         },
         {
+          "arg": "a9",
           "cat": "proof",
-          "en": "Rabbah adduces that the witnesses incurred capital liability or payment without doing the underlying act, supporting the classification as a fine. The cached English spells the speaker differently.",
+          "en": "Rabba offers evidence for a fine because liability arises without the actual underlying act. The bracketed word refers to capital cases as well.",
           "end": "g452",
           "start": "g444"
         },
         {
+          "arg": "a9",
           "cat": "proof",
           "en": "Rav Naḥman illustrates the same point: they pay even though the original owners retained the money and no loss was carried out.",
           "end": "g461",
@@ -326,137 +392,166 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "348071cf",
-      "version": 2
+      "version": 4
     },
     "3a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks what 'no action' means, and whether it is simply Rabba's view.",
           "end": "g8",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Replies that yes, and R' Nachman also held this view.",
           "end": "g10",
           "start": "g9"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "R' Yehudah in Rav's name: a false witness pays proportionally to his share.",
           "end": "g24",
           "start": "g11"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Objects that reading it as each witness paying half would make the point already known.",
           "end": "g31",
           "start": "g25"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Cites a Mishnah: money is divided among witnesses, but lashes are not divided.",
           "end": "g37",
           "start": "g32"
         },
         {
-          "cat": "defense",
-          "en": "Reply: the case is one witness proven false, who pays his own half.",
+          "arg": "a2",
+          "cat": "answer",
+          "en": "A provisional suggestion is that only one witness was formally discredited and pays his own share; the next baraita rules out that reading.",
           "end": "g45",
           "start": "g38"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Asks whether he really pays, citing a baraita that seems to say otherwise.",
           "end": "g49",
           "start": "g46"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Baraita: a false witness pays money only if both witnesses are proven false.",
           "end": "g57",
           "start": "g50"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Rava probes a case where a witness admits having testified falsely. The Gemara objects that one cannot retract testimony after giving it.",
-          "end": "g71",
+          "en": "Rava proposes a witness who admits giving false testimony.",
+          "end": "g63",
           "start": "g58"
         },
         {
+          "arg": "a3",
+          "cat": "attack",
+          "en": "The Gemara rejects a unilateral change to prior testimony.",
+          "end": "g71",
+          "start": "g64"
+        },
+        {
+          "arg": "a3",
           "cat": "answer",
           "en": "The Gemara next proposes that the witness admits his set was formally discredited in another court. On its own that reading would exclude Rabbi Akiva.",
           "end": "g80",
           "start": "g72"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Objects: if this were R' Akiva's view, he holds no payment on self-confession, so the reading fails.",
           "end": "g89",
           "start": "g81"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The final answer is an admission that the set testified, was discredited and had payment imposed in a different court. The admission acknowledges an existing debt rather than incurring a fine by confession.",
           "end": "g97",
           "start": "g90"
         },
         {
-          "cat": "question",
-          "en": "One might have thought the admission cannot obligate the speaker because it cannot obligate the other witness. Rav’s rule teaches that he is liable for his own share.",
+          "cat": "answer",
+          "en": "The novelty is that admitting his own existing debt binds this witness even though his statement cannot bind his colleague.",
           "end": "g110",
           "start": "g98"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Mishnah: witnesses testify that a man divorced his wife without paying her ketubah.",
           "end": "g123",
           "start": "g111"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The question is the present value of the contingent ketubah right: the buyer might collect at divorce or widowhood, but the husband inherits the claim if the wife dies before him.",
           "end": "g148",
           "start": "g124"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks how the valuation is done.",
           "end": "g150",
           "start": "g149"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rav Hisda: the valuation is according to the husband.",
           "end": "g154",
           "start": "g151"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "R' Natan bar Oshaya: the valuation is according to the wife.",
           "end": "g160",
           "start": "g155"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "R' Papa: the valuation is according to the wife and her ketubah.",
           "end": "g165",
           "start": "g161"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The witnesses claim the thousand zuz is due in thirty days; the accused admits the amount but says the loan term is ten years.",
           "end": "g189",
           "start": "g166"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The measure is what someone would pay to retain use of a thousand zuz for ten years rather than having to repay within thirty days.",
           "end": "g210",
           "start": "g190"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rav Yehuda cites Shmuel in the first report: the Sabbatical year cancels a ten-year loan even before its maturity. The next side preserves a second report.",
           "end": "g222",
@@ -466,203 +561,237 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "c6f5c496",
-      "version": 2
+      "version": 4
     },
     "3b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The first report argues that current inability to demand payment does not remove the eventual loan from the rule against pressing a debtor.",
           "end": "g4",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The verse supplies the phrase ‘do not press’; the first report asks whether its eventual application is enough for the Sabbatical cancellation.",
           "end": "g14",
           "start": "g5"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "R' Kahana raises an objection against the view that the Sabbatical cancels such a loan.",
           "end": "g17",
           "start": "g15"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "If the ordinary long-term loan would be canceled in the interim, moving its due date to thirty days would threaten the whole principal, not simply the value of the time difference.",
           "end": "g47",
           "start": "g18"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rava: the Mishnah concerns collateral loans or documents deposited in court, which the Sabbatical does not cancel.",
           "end": "g65",
           "start": "g48"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Others report R' Yehudah in Shmuel's name: a ten-year loan is not cancelled, though it cannot be collected now.",
-          "end": "g90",
+          "en": "The alternative report in Shmuel’s name says a loan not yet due is not canceled: presently the prohibition against demanding payment cannot apply.",
+          "end": "g91",
           "start": "g66"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "R' Kahana restates that the same point is taught in our Mishnah.",
+          "en": "Rav Kahana proposes corroboration from the Mishnah.",
           "end": "g98",
-          "start": "g91"
+          "start": "g92"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Quotes the Mishnah's valuation rule again, reasoning that a Sabbatical cancellation would require witnesses to pay the full debt.",
           "end": "g125",
           "start": "g99"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rava repeats: the Mishnah refers to collateral loans and court-deposited documents, which the Sabbatical does not cancel.",
           "end": "g146",
           "start": "g126"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "R' Yehudah in Shmuel's name introduces a teaching on Sabbatical conditions.",
           "end": "g151",
           "start": "g147"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Case: a lender stipulates that the Sabbatical must not cancel his loan.",
           "end": "g159",
           "start": "g152"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks whether Shmuel holds that a condition contrary to the Torah is void.",
           "end": "g176",
           "start": "g160"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Objects that Rav and Shmuel dispute whether a no-fraud condition gives a refund, which seems to conflict with Shmuel.",
           "end": "g198",
           "start": "g177"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rav Anan cites Shmuel’s distinction between the other party waiving the claim for price overreaching and the seller representing that the transaction contains no overreaching.",
           "end": "g228",
           "start": "g199"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "The borrower can undertake not to apply the release to this debt; a stipulation that the Sabbatical year itself not cancel it tries to override the Torah’s rule and fails.",
           "end": "g243",
           "start": "g229"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "A Tanna teaches: an unspecified loan cannot be demanded back before thirty days.",
           "end": "g254",
           "start": "g244"
         },
         {
-          "cat": "answer",
-          "en": "Rabbah bar bar Hana explains before Rav: the rule applies to written loans, since no one writes a loan for under thirty days.",
+          "arg": "a4",
+          "cat": "statement",
+          "en": "Rabba bar bar Hana tentatively limits the rule to written loans, not oral ones.",
           "end": "g279",
           "start": "g255"
         },
         {
-          "cat": "attack",
-          "en": "Rav answers with his uncle’s ruling: the thirty-day minimum covers written and oral loans alike.",
+          "arg": "a4",
+          "cat": "answer",
+          "en": "Rav counters with his uncle’s teaching applying to both.",
           "end": "g292",
           "start": "g280"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "A baraita supports Rav: an unspecified loan, written or oral, cannot be demanded within thirty days.",
           "end": "g312",
           "start": "g293"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Shmuel asks Rav Mattana to remain standing until he identifies the source for the Rabbis’ thirty-day rule.",
           "end": "g330",
           "start": "g313"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The Rabbis' dictum restated: an unspecified loan, written or oral, cannot be demanded back within thirty days.",
           "end": "g347",
           "start": "g331"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Cites Deuteronomy 15:9: the extra word 'release' implies a second kind of release, the thirty-day rule.",
           "end": "g380",
           "start": "g348"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks which kind of release that is.",
           "end": "g382",
           "start": "g381"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Answer: a loan with no set date cannot be demanded before thirty days, since thirty days counts as a year.",
           "end": "g399",
           "start": "g383"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav Yehuda cites Rav: opening a manufactured garment’s closed neck on Shabbat incurs a sin offering.",
           "end": "g410",
           "start": "g400"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "R' Kahana objects: what is the difference between this and opening a barrel's stopper?",
           "end": "g420",
           "start": "g411"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Answer: the garment's neck is one connected whole, while the stopper is not connected.",
           "end": "g426",
           "start": "g421"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Rav: a kortob of wine in three logs of water that looks like wine does not disqualify a mikvah.",
           "end": "g446",
           "start": "g427"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "R' Kahana objects: what is the difference from coloured water, which does disqualify a mikvah?",
           "end": "g457",
           "start": "g447"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "Rabbi Yose states that three logs of dyed drawn water disqualify the ritual bath; the measure concerns the added drawn water, not the total size of the bath.",
           "end": "g467",
           "start": "g458"
         },
         {
+          "arg": "a8",
           "cat": "answer",
           "en": "Rava: coloured water is called so; here it is diluted wine, so the cases differ.",
           "end": "g477",
           "start": "g468"
         },
         {
+          "arg": "a8",
           "cat": "attack",
           "en": "Objects that a baraita by R' Chiya seems to contradict Rav's ruling.",
           "end": "g483",
           "start": "g478"
         },
         {
+          "arg": "a8",
           "cat": "answer",
           "en": "Rava: no contradiction; one teaching is R' Yochanan ben Nuri's view and the other is the Rabbis'.",
           "end": "g492",
@@ -678,107 +807,111 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "08c858a3",
-      "version": 2
+      "version": 4
     },
     "4a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The first view discusses two mixtures starting with three logs minus a kortov of water: wine producing a wine-like appearance, and milk leaving a water-like appearance. Neither mixture disqualifies the bath in these cases.",
           "end": "g29",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "R' Yochanan ben Nuri: the ruling depends entirely on how the mixture looks.",
           "end": "g38",
           "start": "g30"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Rav Pappa had asked what wording Rav used in the mishna and how Rav’s ruling then relates to its two opinions.",
           "end": "g47",
           "start": "g39"
         },
         {
-          "cat": "answer",
-          "en": "First possibility: Rav said ‘minus a kortov’ in the first clause, so under the first view a full three logs would disqualify, whereas Rabbi Yoḥanan ben Nuri follows appearance.",
-          "end": "g66",
+          "arg": "a1",
+          "cat": "statement",
+          "en": "First possibility: Rav’s Mishnah included a fractional shortfall in the wine case; Rav’s own ruling would follow Rabbi Yohanan ben Nuri.",
+          "end": "g72",
           "start": "g48"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav holds like R' Yochanan ben Nuri.",
-          "end": "g72",
-          "start": "g67"
-        },
-        {
-          "cat": "answer",
-          "en": "Second possibility: Rav did not say ‘minus a kortov’ in the first clause. Rabbi Yoḥanan ben Nuri then disputes the final, milk case only.",
-          "end": "g89",
+          "en": "Second possibility: Rav omitted the shortfall in the wine clause; the dispute concerns the milk clause alone, so Rav’s ruling fits both opinions.",
+          "end": "g93",
           "start": "g73"
         },
         {
-          "cat": "statement",
-          "en": "Rav instead follows the majority view.",
-          "end": "g93",
-          "start": "g90"
-        },
-        {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Pappa leaves the textual question open; Rava treats the matter as settled in his preceding explanation.",
           "end": "g100",
           "start": "g94"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "R' Yosef says he never heard this teaching.",
           "end": "g108",
           "start": "g101"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "Abaye reminds Rav Yosef of his own teaching: Rav omitted the shortfall in the first clause, Rabbi Yoḥanan ben Nuri disputes the second clause, and Rav’s ruling can fit all views.",
           "end": "g132",
           "start": "g109"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rav Yehuda cites Rav: immersion where a water barrel spilled in the Sea is not presumed valid, because three logs of drawn water may remain together. This concern is said of the standing sea, not a river.",
           "end": "g165",
           "start": "g133"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The supporting baraita presents a wine barrel and a terumah loaf at the same spot; the text describes a concern about three logs of drawn material and rules the loaf impure.",
           "end": "g195",
           "start": "g166"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks what 'likewise' adds, since one might think the person's status differs from the bread's.",
           "end": "g199",
           "start": "g196"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "One might have preserved the person’s prior impurity while preserving the bread’s prior purity. The baraita teaches that the bread too is ruled impure.",
           "end": "g208",
           "start": "g200"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Mishnah: false witnesses in a 200-zuz case are lashed and pay, per R' Meir; the Rabbis say one who pays is not lashed.",
           "end": "g237",
           "start": "g209"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "In the second case the first opinion sets eighty lashes for witnesses who sought to incur forty on the accused; the next lines give the two sources and name the dispute.",
           "end": "g250",
           "start": "g238"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Cites two verses, 'do not bear false witness' and 'do to him as he plotted', as the basis for the lashes.",
           "end": "g266",
@@ -794,47 +927,55 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "0bd4595c",
-      "version": 2
+      "version": 4
     },
     "4b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The Rabbis read ‘according to his wickedness’ as permitting one punishment for a single act of wickedness, not two distinct punishments for it.",
           "end": "g18",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks the reasoning behind R' Meir's view.",
           "end": "g22",
           "start": "g19"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Ulla derives Rabbi Meir’s combination of lashes and payment from the case of a husband who issues a defamatory accusation.",
+          "en": "Ulla invokes the false accusation of a wife, for which both lashes and payment apply, as Rabbi Meir’s precedent.",
           "end": "g38",
           "start": "g23"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Objects that the defamer case is a penalty, so the analogy to all offenders does not hold.",
+          "en": "That payment is a statutory fine, not routine damages.",
           "end": "g44",
           "start": "g39"
         },
         {
-          "cat": "answer",
-          "en": "R' Meir holds like R' Akiva that false witnesses fall under penalties, so the defamer analogy stands.",
+          "arg": "a1",
+          "cat": "defense",
+          "en": "Rabbi Meir follows Rabbi Akiva’s classification of zomemim payment as a fine.",
           "end": "g53",
           "start": "g45"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Some teach Ulah's point from a different baraita.",
           "end": "g58",
           "start": "g54"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The baraita cites the prohibition of leaving the Pesach offering until morning and the following requirement to burn the remainder.",
           "end": "g72",
@@ -913,8 +1054,8 @@
           "start": "g222"
         },
         {
-          "cat": "attack",
-          "en": "The final objection says both examples involve some exceptional stringency. The Gemara says Rabbi Yehuda does not treat the presence of such an unspecified stringency as a refutation.",
+          "cat": "defense",
+          "en": "The cases have distinct exceptional stringencies, but Rabbi Yehuda does not regard unspecified separate stringencies as a sufficient objection to a shared-feature inference.",
           "end": "g247",
           "start": "g232"
         },
@@ -931,18 +1072,21 @@
           "start": "g259"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks where R' Meir derives the warning for false witnesses.",
           "end": "g273",
           "start": "g267"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "R' Yirmiyah: Deuteronomy 19:20, 'those who remain shall hear and fear', supplies the warning.",
           "end": "g287",
           "start": "g274"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The Rabbis use that verse for a different purpose.",
           "end": "g291",
@@ -952,157 +1096,183 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "106a8701",
-      "version": 2
+      "version": 4
     },
     "5a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The Rabbis use the verse to require proclamation of the case. Rabbi Meir derives proclamation from ‘hear and fear,’ leaving the rest of the verse for the scriptural prohibition.",
           "end": "g6",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Mishnah: false witnesses share a money penalty but not lashes; in a lashes case each receives forty.",
           "end": "g37",
           "start": "g7"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks from where the rule that lashes cannot be divided is derived.",
           "end": "g39",
           "start": "g38"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Abaye: the word 'wicked' appears in both lashes and capital cases, and there is no half death penalty, so no half lashes.",
           "end": "g66",
           "start": "g40"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rava: the plotting clause requires full punishment; money can combine, but lashes cannot.",
           "end": "g86",
           "start": "g67"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna distinguishes direct discrediting of the witnesses by an alibi from merely contradicting the account of the event.",
           "end": "g95",
           "start": "g87"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Mishnah case: a second set says the first set's killer or victim was with them elsewhere, and the first set is not made false.",
+          "en": "Contradicting where the alleged killer or victim was establishes a conflict of testimony, not the specific status of zomemim.",
           "end": "g124",
           "start": "g96"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "If the second set says the first set was with them elsewhere, the first set becomes false and is executed on their words.",
+          "en": "Locating the actual witnesses elsewhere establishes zomemim status, with the legal consequence specified in the Mishnah.",
           "end": "g144",
           "start": "g125"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "If further sets give the same incriminating testimony and are likewise discredited, the first opinion applies the penalty even to a hundred sets. Rabbi Yehuda calls this a suspicious arrangement and says only the first set is executed; the qualification is tested next.",
           "end": "g166",
           "start": "g145"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks from where these rules derive.",
           "end": "g169",
           "start": "g167"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rav Adda reads the verse’s repeated reference to the false witness as focusing on the testimony’s source, the witnesses themselves.",
           "end": "g188",
           "start": "g170"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rabbi Yishmael’s school draws the same requirement from ‘perverse testimony’: the challenge must remove the witnesses themselves from the event, not just dispute what happened.",
           "end": "g203",
           "start": "g189"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rava tests whether the first pair could see the east side of the structure from the west side, where the second pair places them. Only a location from which they could not see makes them zomemim here.",
           "end": "g239",
           "start": "g204"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks whether the rule is obvious, and whether one might fear exceptional eyesight; Rava says it need not be feared.",
           "end": "g247",
           "start": "g240"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "The Hebrew says the first pair are not zomemim if travel from Sura in the morning to Nehardea by evening was possible; if it was impossible they are. The staged English reverses this outcome.",
+          "en": "Rava distinguishes feasible from impossible travel between Sura and Nehardea; if travel by evening was possible the first set is not zomemim, otherwise it is. Both aligned language witnesses support this.",
           "end": "g284",
           "start": "g248"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks whether the rule is obvious, and whether one might fear a fast flying camel; Rava says no.",
           "end": "g291",
           "start": "g285"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The second pair places the original witnesses elsewhere on Sunday and dates the actual act to Monday or even the prior Friday. The first pair faces the plotted penalty because the accused had not yet been condemned when they testified.",
           "end": "g336",
           "start": "g292"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks what new point Rava makes, since a Mishnah already teaches this.",
           "end": "g338",
           "start": "g337"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Mishnah: if one pair is found false, the accused and that pair are executed, and the second pair goes free.",
           "end": "g349",
           "start": "g339"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rava needs his statement for the latter part, which concerns verdicts, where a different rule applies.",
           "end": "g357",
           "start": "g350"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "If the second pair confirms that a condemnation already existed by the time of testimony, differing on the date of the court’s verdict does not make the initial pair liable to the plotted execution.",
           "end": "g401",
           "start": "g358"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "The same logic applies to fines.",
           "end": "g405",
           "start": "g402"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "A theft and slaughter or sale on a different date does not itself create the court-imposed fine the first pair sought. Without an existing adjudicated liability, the first pair pays the plotted amount.",
           "end": "g446",
           "start": "g406"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Where the accused was already adjudged liable to the fine when the first pair testified, a false date does not make them pay an additional plotted amount.",
           "end": "g494",
           "start": "g447"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "R' Yehudah: the second group is a plotting group, as stated before.",
+          "en": "The Mishnah’s Rabbi Yehuda position on repeated discrediting is taken up again; the precise interpretation is disputed on 5b.",
           "end": "g501",
           "start": "g495"
         }
@@ -1110,257 +1280,300 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "4850ba1e",
-      "version": 2
+      "version": 4
     },
     "5b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
-          "cat": "statement",
-          "en": "Opening position: if the second group were a plotting group, the first group also should not be executed.",
+          "arg": "a1",
+          "cat": "attack",
+          "en": "If Rabbi Yehuda treats the second set as suspicious, why would the first set be executed either?",
           "end": "g8",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "R' Abahu's view: the mishna's case concerns witnesses after the first group was already executed.",
           "end": "g13",
           "start": "g9"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks what can be done if the first group was already put to death.",
           "end": "g16",
           "start": "g14"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rava offers a reading under which a single set is executed but multiple sets are not. The wording ‘only the first set’ remains an objection rather than supporting that reading.",
           "end": "g35",
           "start": "g17"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Objects that this reading runs into a difficulty.",
           "end": "g36",
           "start": "g36"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "A woman brought two successive sets of discredited witnesses, then a third set whose testimony had not been discredited.",
           "end": "g50",
           "start": "g37"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Reish Lakish rules that she has been established as someone who brings false witnesses.",
           "end": "g55",
           "start": "g51"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rebbi Elazar objects: one woman's discredit should not discredit all of Israel's witnesses.",
           "end": "g65",
           "start": "g56"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The same kind of case recurs before Rebbi Yochanan, where the two rabbis were sitting.",
           "end": "g76",
           "start": "g66"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Reish Lakish repeats his ruling that she has been established as someone who brings false witnesses.",
           "end": "g81",
           "start": "g77"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Rebbi Yochanan raises the same objection that Rebbi Elazar raised.",
           "end": "g91",
           "start": "g82"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Reish Lakish looks sharply at Rabbi Elazar after Rabbi Yoḥanan repeats the objection Rabbi Elazar had raised.",
           "end": "g96",
           "start": "g92"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Reish Lakish asks Rabbi Elazar why he did not report the teaching in Rabbi Yoḥanan’s name, calling him the smith’s son.",
           "end": "g106",
           "start": "g97"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Proposes a conflict: Reish Lakish would follow Rebbi Yehudah while Rebbi Yochanan follows the Rabbis.",
           "end": "g116",
           "start": "g107"
         },
         {
+          "arg": "a4",
           "cat": "defense",
-          "en": "Reish Lakish replies that the Rabbis' rule applies only where no one seeks out the witnesses, as here.",
+          "en": "Reish Lakish argues that even the Rabbis could distinguish our Mishnah, where no litigant seeks successive sets, from this woman’s repeated search for witnesses.",
           "end": "g141",
           "start": "g117"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "Rabbi Yoḥanan says even Rabbi Yehuda could agree here. In the mishna it is suspicious that every pair could have been with the same discrediting witnesses; here, knowing an event and not knowing it can differ from one set to another.",
           "end": "g174",
           "start": "g142"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The Sages require the verdict against the accused to have been finalized before the zomemim can be executed, not that the verdict have been carried out.",
           "end": "g182",
           "start": "g175"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The Sadducees read ‘a life for a life’ as requiring that the accused actually have been executed before the witnesses face execution.",
           "end": "g194",
           "start": "g183"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "The Sages respond to the Sadducees with a counter-argument.",
           "end": "g197",
           "start": "g195"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Cites the verse that false witnesses are to be treated as they plotted to treat their brother, who is still alive.",
           "end": "g212",
           "start": "g198"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "The Sages apply ‘a life for a life’ to the interval between accepting testimony and finalizing the accused’s sentence: acceptance alone is not enough.",
           "end": "g235",
           "start": "g213"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Beribi says that once the conditions for liability have been met, the witnesses face execution if the condemned person has not been killed; they do not if the execution already happened.",
           "end": "g244",
           "start": "g236"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Beribi's father objects that this should follow by a fortiori reasoning, implying the opposite ruling.",
           "end": "g251",
           "start": "g245"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "The son replies: you taught us that punishment cannot be derived by a fortiori, and a beraisa shows this.",
           "end": "g260",
           "start": "g252"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "Quotes the verse about a man who takes his sister, the daughter of his father or of his mother.",
           "end": "g273",
           "start": "g261"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Asks: the verse seems to cover only half-sisters; from where is the full sister included?",
           "end": "g291",
           "start": "g274"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "The words 'the nakedness of your sister he uncovered' include the full sister.",
           "end": "g295",
           "start": "g292"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Without that verse one could argue a fortiori that the full sister is punished; the rule rejects that reasoning.",
           "end": "g327",
           "start": "g296"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Asks where the scriptural warning for the full sister is derived.",
           "end": "g331",
           "start": "g328"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Cites Leviticus 18:9, the verse from which the warning rule starts, as the basis for the answer.",
           "end": "g343",
           "start": "g332"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Again asks where the full sister comes from, given the half-sister limits found in the warning verse.",
           "end": "g361",
           "start": "g344"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Leviticus 18:11 teaches the full sister explicitly in its own words.",
           "end": "g374",
           "start": "g362"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "Without that verse one could argue a fortiori for warnings; the rule rejects warnings derived this way.",
           "end": "g408",
           "start": "g375"
         },
         {
+          "arg": "a7",
           "cat": "question",
-          "en": "Asks from where the rule about lashes for these witnesses is derived.",
+          "en": "How does the restriction on deriving punishment by a fortiori extend to lashes?",
           "end": "g411",
           "start": "g409"
         },
         {
-          "cat": "answer",
-          "en": "A gezerah shavah on the word wicked links the two cases.",
+          "arg": "a7",
+          "cat": "proof",
+          "en": "A verbal analogy using “wicked” extends the rule from capital cases to lashes.",
           "end": "g415",
           "start": "g412"
         },
         {
+          "arg": "a8",
           "cat": "question",
-          "en": "Asks from where the rule about exile is derived.",
+          "en": "How is the same restriction established for exile?",
           "end": "g418",
           "start": "g416"
         },
         {
-          "cat": "answer",
-          "en": "A gezerah shavah on the word murderer links the case to exile.",
+          "arg": "a8",
+          "cat": "proof",
+          "en": "The shared term rotzeah extends it to exile.",
           "end": "g421",
           "start": "g419"
         },
         {
+          "arg": "a9",
           "cat": "statement",
           "en": "Rabbi Yehuda ben Tabbai declares that he had executed a single witness to oppose the Sadducees. He is reporting an act, not vowing to do it in the future.",
           "end": "g447",
           "start": "g422"
         },
         {
+          "arg": "a9",
           "cat": "attack",
           "en": "Shimon ben Shataḥ counters that Yehuda ben Tabbai had shed innocent blood: the Sages require that both witnesses become zomemim.",
           "end": "g459",
           "start": "g448"
         },
         {
+          "arg": "a9",
           "cat": "proof",
           "en": "Shimon cites the Sages' ruling that witnesses are executed only after both are found false.",
           "end": "g474",
           "start": "g460"
         },
         {
+          "arg": "a10",
           "cat": "statement",
           "en": "Yehuda ben Tabbai undertakes to issue rulings only before Shimon ben Shataḥ, and thereafter cries at the executed witness’s grave. Listeners mistake his voice for the witness’s.",
           "end": "g512",
           "start": "g475"
         },
         {
+          "arg": "a10",
           "cat": "answer",
           "en": "He explains that the voice is his own, and proves it by noting that the voice will stop when he dies.",
           "end": "g523",
@@ -1373,78 +1586,91 @@
           "start": "g524"
         },
         {
+          "arg": "a11",
           "cat": "statement",
           "en": "Mishna cites Deuteronomy 17:6: death requires the testimony of two or three witnesses.",
           "end": "g552",
           "start": "g540"
         },
         {
+          "arg": "a11",
           "cat": "question",
           "en": "If two witnesses suffice, why does the Torah specify three?",
           "end": "g560",
           "start": "g553"
         },
         {
+          "arg": "a11",
           "cat": "answer",
           "en": "By juxtaposition: three witnesses can render two false, so two can render three false.",
           "end": "g574",
           "start": "g561"
         },
         {
+          "arg": "a12",
           "cat": "question",
           "en": "Asks from where this extends to even one hundred witnesses.",
           "end": "g577",
           "start": "g575"
         },
         {
+          "arg": "a12",
           "cat": "answer",
           "en": "The plural word witnesses extends the rule.",
           "end": "g579",
           "start": "g578"
         },
         {
+          "arg": "a13",
           "cat": "statement",
           "en": "Rebbi Shimon: two witnesses are not executed unless both are false, and likewise three.",
           "end": "g598",
           "start": "g580"
         },
         {
+          "arg": "a13",
           "cat": "question",
           "en": "Asks the same question about one hundred witnesses.",
           "end": "g601",
           "start": "g599"
         },
         {
+          "arg": "a13",
           "cat": "answer",
           "en": "The word witnesses again teaches that the rule extends to any number.",
           "end": "g603",
           "start": "g602"
         },
         {
+          "arg": "a14",
           "cat": "statement",
           "en": "Rebbi Akiva: the third witness is added to make the penalty harsher, not more lenient.",
           "end": "g617",
           "start": "g604"
         },
         {
+          "arg": "a14",
           "cat": "proof",
           "en": "Rabbi Akiva infers that if joining transgressors makes the participant liable like them, then joining the people who perform a mitzvah all the more earns reward like theirs.",
           "end": "g637",
           "start": "g618"
         },
         {
+          "arg": "a14",
           "cat": "proof",
           "en": "Analogy: as with two witnesses, if one is a relative or disqualified the whole testimony is void; likewise with three.",
           "end": "g657",
           "start": "g638"
         },
         {
+          "arg": "a14",
           "cat": "question",
           "en": "Asks where this extends to one hundred witnesses.",
           "end": "g660",
           "start": "g658"
         },
         {
+          "arg": "a14",
           "cat": "answer",
           "en": "The plural word witnesses teaches that it extends to any number.",
           "end": "g662",
@@ -1454,7 +1680,7 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "c82efa2e",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
