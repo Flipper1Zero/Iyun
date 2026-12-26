@@ -1,0 +1,423 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "102a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c68dc8a0773c30744a5d55b94ab1dfd33bd23ca897520a73bdab1246af285acf",
+      "proposedDraftSha256": "58c2acdaffb8f54ab5f20afa3fb3ea215aabc017b574363e6d0eba7921e83c0b",
+      "textHash": "041bc205",
+      "reconstructedSourceSha256": "f027fe9a1499f0aef6b1c6c406d2e1c9bfb0cf8a565cf757b34e3a70d2e0a2db",
+      "words": 160,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: verbal marriage undertakings, redemption note, guarantee after signature, reliance analogy, disputed comparison.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "source",
+          "heAnchor": "כתב לכהן",
+          "before": "This baraita apparently supports",
+          "after": "This Mishnah is offered in support of",
+          "heSha256": "3803449238f0ab1b5096c00267d50f1d9d3ed2edc742740f3a128335a59f34a6",
+          "enSha256": "fb9fb6c6b5706fab5a1b3ca62400bcc555d4165631190fddaf93a23010b5d1cc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שלא על אמונתו הלוהו",
+          "proposedNote": "The violent narrative is a historical analogy about reliance at the time of lending; it does not justify violence or coercive collection.",
+          "heSha256": "7f8fc6f4f52e561aa9d4129c98b0e419338bae99650c641e337b1cfcc5cbd568",
+          "enSha256": "fe9439bbcfd9a0014af9da3cd4a312cc862e020d2925b2670c6cb1b1aa0f2c82",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "אליבא דבן ננס",
+          "proposedNote": "The distinction concerning Rabbi Yishmael continues on the next side.",
+          "heSha256": "252b6effea4ea229541d4dfde9fc10698a7de0a8df12a8645fefd9cc92244f19",
+          "enSha256": "5a1c0641cbd648841de11343b9ffbf6f85bc3185133d14033a73a35379274d4b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "102b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "989cb85d6796e0e774a3d908a2c87daf982a7eaf002e707618c9c63508d1b702",
+      "proposedDraftSha256": "670a4423e6e1cdcf6f7b17e58f72ad8096531a0d96f97013879153b8e414c03d",
+      "textHash": "42275553",
+      "reconstructedSourceSha256": "c1fa243cfc4c5d99111c537a3ef149bd3a3272b30016884951aa6776762b71c9",
+      "words": 335,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: guarantee distinction, adult daughter and mutual benefit, document recording, disputed document formation, liened support, prior payment and child safety inference.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בבתו נערה",
+          "proposedNote": "The passage discusses an ancient financial institution and its historical age classifications, not endorsement of child marriage.",
+          "heSha256": "66c043b02ed036b428589747b68835e155772a20b06200be688a0943398a2f16",
+          "enSha256": "d4ab773c6d9c19ae50cf698a2a438f50e3ff4a93b146c682b936e37e5cfc2217",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כתבו לשמה ושלא מדעתה",
+          "proposedNote": "The dispute concerns the document’s writing before delivery, not a permission for marriage without consent.",
+          "heSha256": "893f5c5976e8d4b668372c48f6818b3f3868bcb27dace08b0339582c91645b31",
+          "enSha256": "dafb395b9d923d1e2bc2aa317cecd7efa56a889520a9ff409883cca1f0003108",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ראוי ליורשו",
+          "proposedNote": "The tragic narrative illustrates a historical concern for child safety and conflicting interests, not a modern custody rule.",
+          "heSha256": "6f7ac7c614099821cbefa64b1f9655edcbbf0082544672416b8fb125ec07b66b",
+          "enSha256": "c7d9778d30f456e191af8ba7b019dd255dd6eb06906483cadaf0d244876d6a75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "103a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b78a87dccae5e84c7f87ff54683c74d1600fac7302bb0031e9079ab97f20fc6e",
+      "proposedDraftSha256": "8de3530c90113387185ffff4222ddb1c53995367fc7eb8235d96d3b0e3848983",
+      "textHash": "9ea1879a",
+      "reconstructedSourceSha256": "7bead3337e71985cb7d9a19df6b43f7d239259a6cb9550c535dc0a2b7ced5b85",
+      "words": 557,
+      "rangeCount": 38,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 33,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "33 pairs checked: daughter residence, mill rental analogy and distinction, widow residence, property and repairs, household economies, historical healing context, Rabbi’s testament and aggadic reports.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בעבדים ושפחות",
+          "proposedNote": "The text describes household service within historical slavery law; it is not an endorsement of ownership or forced labor.",
+          "heSha256": "105ec07f30fc84763357b4e934e790f2fb5ebda8ddca0bdebe35971c20afd893",
+          "enSha256": "9f5a6d0852c68758ba77091468344b47ceb4dede4743e3509d09069ae1d3c6bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הכי נמי",
+          "proposedNote": "The conclusion preserves maintenance measured by shared household cost even in the other residence.",
+          "heSha256": "564d81ec76770024c99f64c64a1be6c31f0f65305e369b01b09800904e9501d5",
+          "enSha256": "9b02f2f38eca080df35a00f3a19ba12e42d78b0b5d8faf2b859a63e4e5c2f5d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 23,
+          "status": "draft-correction",
+          "category": "medical-context",
+          "heAnchor": "מרפא",
+          "before": "This comment of the Sages indicates that chewed wheat is beneficial for treating a wound.",
+          "after": "The comment reflects a historical belief about wound care, not evidence-based treatment; it should not be followed as medical advice.",
+          "heSha256": "edf4d6eb073b7d0fc75715a6348535211e4eb16d471297718146f54d9034c87e",
+          "enSha256": "36e340f12b4b29f1c2528cecfbb5bf37b9376ddce595eb7d2d6bcf5cbd2165e3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "103b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b6a84cfe5e9194f27db4f3aa6aece28b536d0b41cf30d8101c7f32cb6124d751",
+      "proposedDraftSha256": "e371b713957c4e056a118d02a1fc971097d1b9071320d829cfb9c233e5c67ad3",
+      "textHash": "acf63a88",
+      "reconstructedSourceSha256": "baad7ddad9aa0ef648d41cda950a363630a3a10261d031813ce49d8bc8b2edec",
+      "words": 679,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 26,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "26 pairs checked: funeral and study, grief narrative contextualized, leadership succession, Levi, competing chronology accounts, historical death omens, educational work, public authority and location.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אף ההוא כובס",
+          "proposedNote": "This is an aggadic account of grief and death, not a prescription for self-harm or a guarantee of spiritual reward from self-harm.",
+          "heSha256": "c71daad3332bd23c1913d97ebb094c6d31612e205860b3c244b41413f8fb5a14",
+          "enSha256": "db431641d7821d2b20f56970a0dba1be769a2e0aa215dad57a0c25d2a9f60d7a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "סימן יפה לו",
+          "proposedNote": "These traditional omens are not medically reliable or evidence of a dying person’s moral standing.",
+          "heSha256": "f0fa2faf1feeb4c67d7eae95db618cd125edd9c395333bf3cd7f77ed76f75e17",
+          "enSha256": "9c270a51ce97ec68b1a21c90b58bb81e6dda345931a9f65930c877ca53d56fd7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "לעולם לא תיפוך",
+          "proposedNote": "The final alternate explanation explicitly preserves the unreversed names in the prior reports.",
+          "heSha256": "1eaf0388a326b3d75a74f40082a75acb0230b63e2e804429db6015e30cf82706",
+          "enSha256": "3e7c84389055ccf78db10fa3c3240513a16cbd347e55cede9ab7a222c85769f0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "104a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "99b907282792ed8d5a0eb56d1ad6c5f1816f451bd9e62708f76e5609edc61caf",
+      "proposedDraftSha256": "ed3694e9f38db85b58950f645fb235216e22dd6ac542f4b9f7cc2c55d73be281",
+      "textHash": "9c8a1fcb",
+      "reconstructedSourceSha256": "6dfd10f15ea1ddee2fe52d566b9285777a144a3651262f6dd5f059ca3e4905fb",
+      "words": 550,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: Rabbi’s death narrative, spiritual interpretations, opposite residence-based periods, proportionality, fixed threshold, documents and two rejected objections.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ונח נפשיה דרבי",
+          "proposedNote": "This is an aggadic meditation on prayer, suffering and death, not instructions for ending life or withholding care.",
+          "heSha256": "f4e8c4d908a5d3f6e548bfa2f2e6dac8666af3abb0cac589efc6768424a741b3",
+          "enSha256": "0b2a68676cbcd8655f543a81d65be87a86f7bb8eb07c58a19a39372bbd32dc6b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "כל זמן שהיא בבית אביה",
+          "before": "and is being supported by her husband’s heirs, she may always collect",
+          "after": "she may always collect",
+          "heSha256": "ca66fa47db7e69c0334f78f9a4b0142b32bbad9102083e0ce3f3a47d349c43a6",
+          "enSha256": "900914834315d1f161ac246cbd9ad94459f76a84971c426578ff9b97529a866d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "uncertainty",
+          "heEvidence": "תיקו",
+          "proposedNote": "The proportional-reduction question remains unresolved.",
+          "heSha256": "9e98955f43c29d96464aec152d11cea335dddfbcab7ce30f0f540be10b873fdd",
+          "enSha256": "385d0fba480bfed86f23fae83e9e0bcd10c7dc395a2e286a5303914fcdad16aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "104b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "178f1dda1587ee0a7c43c74bcc849d69eb4cbf08feb58c560c5f0d4c9ced5f82",
+      "proposedDraftSha256": "24bf8a84b4370da3abf7f83a9282a008dc210f6092df718ff35c7c2c7d3b9ab6",
+      "textHash": "7f8822f7",
+      "reconstructedSourceSha256": "2c523b8bec0bbfc74437736341d622d8c48dc1cd37d122b1906f1afdba92a9fb",
+      "words": 408,
+      "rangeCount": 17,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 aligned pairs plus independently preserved blank chapter colophon: demand resets period, instrument, additional sum dispute, support case, defective authorization, chapter transition.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בשאין שטר כתובה",
+          "proposedNote": "The residence-based time limit governs the dispute when the instrument is absent.",
+          "heSha256": "558d40044647e0a70901340fd47540a59c3479bc25676531d460f6aa2ad89fbd",
+          "enSha256": "de11a37130c6f059d1ee678c4586ed85a59c2561a97663d2de328e30663c1752",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אישתיקן קאמינא",
+          "proposedNote": "Rabbi Abba explicitly indicates disagreement with the reported position.",
+          "heSha256": "3c77cad22cbc5cad24eebff16a834eade91484f7c13945c58732e46aa08904a3",
+          "enSha256": "10ce09e3473996f706867976cd67c8c9aea3d3771bcc78c369fe1d83aac62f80",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "contrast",
+          "heEvidence": "אפילו רבה בר שילא טעי",
+          "proposedNote": "The defect was a judicial misconception about which estate assets were liable, not an incidental copying omission.",
+          "heSha256": "b0a932afc433cfb3430d071b658e47362f6c904772c51a645f7766a1e3d7185f",
+          "enSha256": "cdfbc460dbe41824f49799b77b1671ecdd1c0a7ba7554a3605b3b022f9fe1a15",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Ketubot 104b g379–g381",
+        "source": "הדרן עלך הנושא",
+        "translationDraft": "We shall return to you, chapter HaNose.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "bc4a5b5a243366196033be6e8b0becc6660dfd40c51c00950d273ef55953bc01"
+      }
+    },
+    "105a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "42620e218bf91a8922a6ef5397bc3a2dcf76eb206ab9a67d25aedbf3b922c2e6",
+      "proposedDraftSha256": "ed222ce4b78d15b60c6b20f2f5eae1c87b9a71acc37d1fa1003fc911cb7113e8",
+      "textHash": "c77657d9",
+      "reconstructedSourceSha256": "c605ff6ced6dd48a07351972297fd3979794f50493bd610e424896bb18b6e80f",
+      "words": 462,
+      "rangeCount": 24,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: judicial counts and titles, prescribed wages, equal payments and rejected defense, actual lost work, ethical metaphor.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "שלש מאות ותשעים וארבעה",
+          "proposedNote": "The number refers to the reported courts and equal counts of the other institutions; only the subset issued decrees.",
+          "heSha256": "e2d2511b85cb1cc5d4ca8dbd282e2a6312b57b4e2aac4bdafadfc1ca6fc55f1c",
+          "enSha256": "e5c23bc0d8a754db5531d2f49174df3ad9caefe146318816e19ccd9159e9bb81",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "meaning",
+          "heEvidence": "אגר בטילא",
+          "proposedNote": "The distinction concerns compensation for identifiable foregone work, not unemployment benefits.",
+          "heSha256": "f7f40b0528bef9ef975bb5f3b28a6a40740d19f3e0e49fff26863a8b859cc0fc",
+          "enSha256": "5aa7895235a65c923720a63272d7f2e118fedf93e98fd0ad356c580e386fc0b7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "השוחד יעור",
+          "proposedNote": "The image of blindness is a moral analogy for impaired judgment, not a clinical claim about bribery causing visual disability.",
+          "heSha256": "8008448ed8317d7d631fa4630e690624bb38a7d14bda671495abe538e206caf5",
+          "enSha256": "06587c8bd98d0886cc0c7a372a7cad2a9c55818401c91eae50b5cc3bdff67081",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "105b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5fada2d1a3c1f73df44ced89741cb4813eaf1c89ce26ecf9d53c02f5a5cecd20",
+      "proposedDraftSha256": "2ff142492626150a02e40e59b5bd192ac5bb12043a44f4da3dc0385a2f25db3a",
+      "textHash": "d971aa9b",
+      "reconstructedSourceSha256": "a30c372da0609a877ed1c17c72492d99abeb1a1ef49933fdf635ba9b2da80239",
+      "words": 573,
+      "rangeCount": 22,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: judicial independence, favors, cognitive bias, contrasting stories of recusal, gift rationale and next case.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "meaning",
+          "heAnchor": "טירוף דעת",
+          "before": "becoming demented",
+          "after": "losing clarity of judgment",
+          "heSha256": "03a2e6073481cbd972c4224f6f42b65758d33c115c23e43c78861651c05408dd",
+          "enSha256": "d86fc7d5cbe38c14a08873ee9bf7e982f720406fd509971c8a71f1c805ee0b46",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שוחד דברים",
+          "proposedNote": "The following illustrations include physical favors, not merely speech or verbal persuasion.",
+          "heSha256": "a3ab577eaa2677aea55357d38c87b67871bbb2432acd3e52a4cb7dbc2fba0fb6",
+          "enSha256": "f3f62672a7df2978835b537ae42f5001a2a17b6bcb6a05e435d24aa0e07dd321",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "ואיש בא",
+          "before": "And there came a man came",
+          "after": "And a man came",
+          "heSha256": "4c3407b8bb736760b501af62c2b19218e38b7f3f1d9752048632c8e7464fa7c4",
+          "enSha256": "e09b8711286b290b2988e522eeefddc3a061c5294d956cb29b475461106a2eba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
