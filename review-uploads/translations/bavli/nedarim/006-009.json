@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "6a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c78d65ee92909cf71942cb1cd42c3cc9aeb1e9d71c1134fbb7f9bdb17e8e415a",
+      "proposedDraftSha256": "9d6e1bf64d7977f557caa5da9d89bb16096ca3e56cfecb306e6898f9362bcc78",
+      "textHash": "ce7092c0",
+      "reconstructedSourceSha256": "db72f0603d51a80dbfaf48be80271f95180cd5b385fd22c01d9c14a227b25a2a",
+      "words": 166,
+      "rangeCount": 11,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: contextual divorce distinction, two baraita challenges, alternative declaration possibilities, uncertain consecration, retraction and Rava’s continued alignment.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיובתא דאביי",
+          "proposedNote": "The stated refutation is followed by two defenses; it is not the conclusion of the discussion.",
+          "heSha256": "e1f1e51b5fe8f4cff6465e4935e61349f0d968a68d6abb0214677066c553636a",
+          "enSha256": "83be9cfe07ee2f0ca0d58bb82881bd0d8d89a877e1817ea46c79ad5d07191d59",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שניהם אסורין דדלמא הרי הוא הקדש",
+          "proposedNote": "The uncertainty concerns possible consecration, not an established universal prohibition implied by every abbreviated phrase.",
+          "heSha256": "eb629e5f5e178d1530214a1efc7400d58d514b3d95b1da287caab534cb5a64f8",
+          "enSha256": "3fcf21d7ea5912d02a90b39f6b0ef908ebda2752e95184a696cc50f1861908a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הדר ביה",
+          "proposedNote": "Abaye withdraws his claim of compatibility with Rabbi Yehuda; Rava separately maintains compatibility with the Rabbis.",
+          "heSha256": "a6ee42e136ecd5fc773725b153d285b4b3a6432ba38df9b6e8ed3bbd15ed1276",
+          "enSha256": "f96e31514fa343d4dd06c3625cdad1f6592984b033c5c6ddcfecbd3a9875fb05",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "6b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "12fad2965e46a2120077521e636693b17aa0897e5c8935ab3d98918ff734a951",
+      "proposedDraftSha256": "2d0613b4498033666741b1c2cc973e51a1f06cda308153ad0ca968aab2182011",
+      "textHash": "a10be6d2",
+      "reconstructedSourceSha256": "5c57dedf5e9449c3979e7d088f968afd2721df37b3d0a85d083ab215e5c9510c",
+      "words": 184,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: betrothal ambiguity, Shmuel premise, pe’ah designation, full-field proof and limits of juxtaposition.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "חדא מגו מאי דסבירא ליה לשמואל",
+          "before": "without expressing his own opinion that even obvious intimations are not valid with regard to betrothal",
+          "after": "without committing himself to a position on whether betrothal accepts intimations at all",
+          "heSha256": "1d4f60be345080565f0bcb491afca68f4ce6926212f11edd8c5b6afbcf5c5915",
+          "enSha256": "0bac27bc5da08bc3000934085a54aeccd78cee4c7a7ace67dc1f80ba0dd18134",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ואת חזאי",
+          "proposedNote": "The alternative means inviting the second woman to observe the first betrothal, not necessarily formally appointing her as a legal witness.",
+          "heSha256": "77057b722d01f25161f717340b121c20a54ce4d8993b14ea5133d40b8bf6c8f0",
+          "enSha256": "daf9086197e69f1445eb3f02bc2f9442a2ccbde3c034d7d4ebdb63ecf553be32",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לבל תאחר הוא דאיתקש",
+          "proposedNote": "The proposed analogy may apply only to delay; the general question of pe’ah intimations is unresolved here.",
+          "heSha256": "5f6e72170053c6bf9a17bab2baf865762cc2fc2df8104110cb7168ec67e8ecb0",
+          "enSha256": "547ec64bd6b6bf27060c792248143f386430d14345d2b6ae29aed5f1f390afbc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "09387cb9469d2bf004dce49c6539447060c49340d042a67eeff75a657bb7cf1b",
+      "proposedDraftSha256": "d441db406acc8ddaaccb5ea0232179be88a33d1b42f1af3c945abeb3a412a655",
+      "textHash": "9215048c",
+      "reconstructedSourceSha256": "1c44d0894788751418a91be90008e351b52de47dd73a9a8c8af38b34efe101ac",
+      "words": 251,
+      "rangeCount": 13,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: gleanings source, charity and ownerlessness, conditional designation questions, unresolved dilemma and ostracism language.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "או דלמא לבל תאחר הוא דאיתקש",
+          "proposedNote": "Juxtaposition may teach one specific duty rather than all rules; the charity question is not settled.",
+          "heSha256": "83dfbc3bfb15f58ce3da905e378ca36343bd2fcae3954f65a5872d9174ff6992",
+          "enSha256": "6c225f4c74939ec04bfbb7241362bb6603230d4942110ffe583b58593a59259f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הפקר בין לעניים בין לעשירים",
+          "proposedNote": "The conditional comparison distinguishes restricted charity recipients from unrestricted acquisition of ownerless property.",
+          "heSha256": "effaf17456e36b56140cdcee61060c84b30c2b54f70b4d6ec0565d89d165089b",
+          "enSha256": "332deb0e15c071ecc7830ff717e1e7c79442e5bfbcec222b4ae70122bc0ea00b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מודה ר״ע לענין מלקות שאינו לוקה",
+          "proposedNote": "The inference concerns lack of flogging under an uncertain vow formulation, not a reversal of Rabbi Akiva’s caution.",
+          "heSha256": "895aa2843c65b268236511a8fb74f430ea7029233d4280c0f62884bc5f40bb74",
+          "enSha256": "cd9b249fd90eb99377473f56982422c08d29cf628c43a3b1a6c18920a99d8810",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4f9d074c5c58d52607b53dfb1b27bccd14d1ecb72cb1d5891e2ddc570fd77895",
+      "proposedDraftSha256": "5f8f37ced055d75d6e3eebc20017f3fa57cf8291e082dc879bda478478560795",
+      "textHash": "e1acf1d6",
+      "reconstructedSourceSha256": "4f9832e23fbd57aec48d34866374515c3e8f423ba801db44ce58a2a558997bec",
+      "words": 208,
+      "rangeCount": 13,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: dispute terminology, Rav Hisda incident, presence and ban rules, poverty analogy, Rav Huna incident, self-imposed ban and cross-side attribution.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קסבר במשמתנא פליגי",
+          "proposedNote": "Rav Hisda understands the disagreement as including this expression; the evidence does not settle every imaginable synonym.",
+          "heSha256": "a305396eee88108e4df41253d5a323b60e12e93949c11b76f5ad300ce70d2e19",
+          "enSha256": "3d846bb77c8973a7d8d5892a5abc489ff315c847acb054877492d9cb0143fb47",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ועניות כמיתה",
+          "proposedNote": "The Dathan and Abiram explanation is an interpretive tradition, not a literal assertion in this verse that living people are dead.",
+          "heSha256": "d488b201854c97695ccc6067f3114ce438115bce080d11c4fd8a7ee1bec89b05",
+          "enSha256": "c66c85099d2ab39771f7961741bdd08ffb73122ef1a4bade65751f5db86c48ad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ואמר רב גידל א״ר",
+          "proposedNote": "The pinned side ends with an abbreviated attribution; the vocalized witness expands it as Rav Giddel citing Rav, with the teaching on 8a.",
+          "heSha256": "eb97f2d1f4c7701cd001beb468f28f0bb64a1b224bd015a18cacfad48dd5e96d",
+          "enSha256": "412d11e87895a9306e388e45eff2b185c8c73c8f9c43ac92221edf71cc7dbf6b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "575a1975c1d2b77618328b3b6406b85a60f67854567d6c0f9536b041bca4023b",
+      "proposedDraftSha256": "ee728b95d4bc56798e38f7b5b546782b7b0f082679b4a1dadfc5caececce44a9",
+      "textHash": "00cff8a3",
+      "reconstructedSourceSha256": "a76163459dcfe0fe8b8ecacf6f29ed82ea2e1028e5c7467c740feaa7f8ad9f0d",
+      "words": 195,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: mitzvah oath encouragement, specific study commitment, initiation of study, dream ban and qualifications, agent distinction, dream release comparison.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אי בעי פטר נפשיה בקרית שמע שחרית וערבית",
+          "proposedNote": "The passage contrasts an existing minimum obligation with a specific additional oath; it does not resolve every broader duty of Torah study.",
+          "heSha256": "a0630e1af6375de427712ea62a377df470fc53c16e729a5c7d9daa988d4f78a8",
+          "enSha256": "db680286ca3c351bf9142904cf0a4c6b241d5109058b2a35b4b155f93e8acb7b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ויאמר אלי (בן אדם)",
+          "proposedNote": "The pinned and vocalized witnesses preserve the parenthetical address; the supporting verse’s meaning remains unchanged.",
+          "heSha256": "bccf011875bea3015de9abe9552e961f323c54e34c666103b18016bbbd57a7ef",
+          "enSha256": "163748a62f222f6ac1d07ca9e014d204606407bfdb374c37eecaa804e81092fd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לשמותיה שויוה שליח למישרי ליה לא שויוה שליח",
+          "proposedNote": "The narrative distinguishes the authority to announce a ban in a dream from authority to release it within its religious framework.",
+          "heSha256": "cbe245b0e14c2f6e4cb36f1f0ebed03fec707a1a4920f3c81683a088fd9f9560",
+          "enSha256": "edd173245bb4ab4a148b99ca5c82167b0b9ea930b5d108e7216b8546e61f08ae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a8a8dfd26ff41b0fdc0e86111d784aec623a075fce9048370ea9d8d6fb160dbd",
+      "proposedDraftSha256": "00b66bfe970cd53b02cf9cc40c58f6f1fad18e0b7c8c5d74a74d1ccb29105ce7",
+      "textHash": "6f3f2975",
+      "reconstructedSourceSha256": "03542353b55657ebf95a6f6119e3b82cbcaed23891a3fd62df784fe1778c5baa",
+      "words": 176,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: dream release analogy, wife’s agency, three inferences, release of ban, transmission chain, competing eschatological interpretation.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "source-variant",
+          "heAnchor": "אמר רב יצחק בר טבלא",
+          "before": "Rabbi Yitzḥak bar Tavla",
+          "after": "Rav Yitzḥak bar Tavla (the pinned wording; vocalized witness has Rabbi)",
+          "heSha256": "7cc7029526382ddf6915762de36ff6b09c700771aa2cf79b7c59a23fdccb1d4f",
+          "enSha256": "e31212cdd31e96343cabf0e5a559d0dea620b78d633e3a82a29f08cd6827ef95",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "חירגא דיומא מסי",
+          "proposedNote": "The claim about sunlight and dust is attributed to Abaye in an aggadic interpretation; do not present it as medical guidance.",
+          "heSha256": "7cc7029526382ddf6915762de36ff6b09c700771aa2cf79b7c59a23fdccb1d4f",
+          "enSha256": "e31212cdd31e96343cabf0e5a559d0dea620b78d633e3a82a29f08cd6827ef95",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שליח לחרטת אשתו",
+          "proposedNote": "Agency to convey regret to an assembled panel is distinct from a husband’s historically defined separate annulment mechanism.",
+          "heSha256": "1b3562e0fb5552198b54bbe85d842111bb204e287cdf7e121bca11701127ef90",
+          "enSha256": "3a2f9e04f4981f5a64b0427e3f15a4b12fa33aa696a4649b18a241553acf1b5d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "615f1c620efccf93cb25720d8e5d1af87892cfae1a628298ba339c2b6e67967a",
+      "proposedDraftSha256": "6c6df275b85acba26d528bfe1a7100d4c79550b4152d39f9e763642a80b2e957",
+      "textHash": "7a59aa00",
+      "reconstructedSourceSha256": "42cb5e9aa1bebab60e92fbd49195fcbb63bbad8d59ba68f00895bc7bd0a9ba33",
+      "words": 129,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: wicked and virtuous formulas, Shmuel’s three formulations, contextual and lexical objections, tanna identity and provisional answer.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "כנדרי כשרים ... כנדבותם",
+          "proposedNote": "The contrast is between undertaking vows and voluntarily accepting gifts or naziriteship; the latter is not a blanket endorsement of oaths.",
+          "heSha256": "cb2ce23814cdaaad0775566638982029b22312f7e7c57f895b9b5c3a637b955d",
+          "enSha256": "1dadb6d41a6d94317461ff080fa7cfcae3fd8323678136a5d9e7676c71029f4f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הריני עלי והימנו",
+          "proposedNote": "These are alternative supplemental phrases; later objections establish the contextual requirements for each.",
+          "heSha256": "572d9d0b34f51a42e610a4663453508367dde23fc88e825411486c9902221007",
+          "enSha256": "c3377f9898961b6467211b3bc3552e05a5162df19b592222657b405f01a5c37d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "טוב מזה ומזה נודר ומשלם",
+          "proposedNote": "This initially appears to conflict with the Mishnah’s distinction, but 9b and 10a distinguish the scope of the opinions.",
+          "heSha256": "6b04f50211896fb263036819312aed062b8b2ca2f5877cb0d3daf2a04950b8a1",
+          "enSha256": "d9a141a4d83644abec55c443098172a3abdcdd7145e3b5dfd1ad8d6df99fd36f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8e51a232d2cc47600c1348141753bb6b2ee81700f8fc6f0c2f2ab769a2554bd3",
+      "proposedDraftSha256": "002d8996ad25259e4411c5d5520de417b1d1082d5fb468c97706fa75a0ac01fb",
+      "textHash": "298f847c",
+      "reconstructedSourceSha256": "c2c42e54740a180ae7d5cb9c9d983fb50bd9b5db4d2de9ca34d062588358d4cb",
+      "words": 231,
+      "rangeCount": 18,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: vow/gift distinction, Hillel’s practice, Shimon’s exceptional nazirite, speaker transition, Rabbi Mani and Rabbi Yona’s objection and defense.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "אמרתי לו רשע",
+          "before": "I said to myself",
+          "after": "I addressed my inclination",
+          "heSha256": "50bd599dbc92c6481321ea6921275094167300095d11718dacb634d5dd1e9f0c",
+          "enSha256": "4ef3a40b6dcd5fbb5569704ee6758e0bbef2918dab05d81e04b917dd35f1cfe1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "גוזרי נזירות בישראל",
+          "proposedNote": "Pinned text has those who decree naziriteship; the vocalized witness uses those who undertake it. Preserve the received Hebrew and the sense of the blessing.",
+          "heSha256": "4049ae00ab293da52c37ef681d790917d2f02778182f50d7e8076491bd9d39ac",
+          "enSha256": "d766dab700a83e92493252c10b7cec4f029ea87a2201be3e381d9a4b1e66baee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ונמצאו מביאין חולין לעזרה",
+          "proposedNote": "The response explains Shimon’s concern about regret; it is not an assertion that every impure nazirite’s offering is automatically unconsecrated.",
+          "heSha256": "f747e382fa56e0b7596fcdc2d8d84362aa7f13fab49f797674478c3bb5f26b1f",
+          "enSha256": "3e5e7c3a41f2d645ac893d3bb00b3e30b9d96f330720f8daf06bf5e6282f4983",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
