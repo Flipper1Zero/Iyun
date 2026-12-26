@@ -1,0 +1,443 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "2a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9d3e2ffa244116c53869d3865519875a7fe3d18df34ce3256ee09c8551e83986",
+      "proposedDraftSha256": "561a975394bdff09377a83c34920cd2a5dc23f5c7ccc1a369ff35e7aa71a7699",
+      "textHash": "8f5f55a1",
+      "reconstructedSourceSha256": "4707dbb51a3a99758bb48d29eaa1eb9384c3113250558a4402207c3265630095",
+      "words": 189,
+      "rangeCount": 15,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs: priestly status and exile exceptions, opening difficulties, prior Sanhedrin rule, offspring exclusion, Bar Pada’s rejected inference.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "בן גרושה או בן חלוצה",
+          "before": "due to flawed lineage",
+          "after": "under the specific priestly-status rules of this Mishnah",
+          "heSha256": "51625cdc8594e1da9f73852a29cb33c8f6330853ff5a38ac20eb632ecb35207d",
+          "enSha256": "d800551bd7adf43f7a0136df8f549ffb59cbee4444cc60c80d96e73a3896ed5c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "source-witness",
+          "status": "note-not-correction",
+          "heEvidence": "א״ר יהושע בן לוי (אמר ר״ש בן לקיש)",
+          "proposedNote": "Pinned wording marks the attribution via Rabbi Shimon ben Lakish parenthetically; the pointed and English witnesses retain it. Preserve that distinction.",
+          "heSha256": "f71bf38578bc8d41e14f84adae7cd6563689a4d4f845d5f2b82a861c4acf09b8",
+          "enSha256": "e49d8dfc21786af29f1405108ec201408bd6a35a43a7728f137c590c4fde4e01",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "scope",
+          "status": "note-not-correction",
+          "heEvidence": "אין העדים נעשים זוממין",
+          "proposedNote": "The suggested reading is raised as a difficulty, not a ruling that these witnesses are not zomemim; the answer retains that status with an alternative penalty.",
+          "heSha256": "eb4992155910e78486d956724aef14227f43fb8ab654d6a7ced18afec7b5591b",
+          "enSha256": "635c8cca0d6065d5ddc8270b79824c5c9f024e12bcf8ce9abf2aa5711d5e35b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "2b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9728066da1239d2de52a287387828bf27189632010889ec8d4654bc9ab365a34",
+      "proposedDraftSha256": "7e86cf8a1fe413a6c51a9404b2beebc6a079c680000aaa97f8d77f01d328c098",
+      "textHash": "348071cf",
+      "reconstructedSourceSha256": "a004584bbbe9bb60dd3772e510692c57b294f5e4028238e5c1273307e85274fb",
+      "words": 462,
+      "rangeCount": 39,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs: Bar Pada rebuttal, exile proof, lashes textual source, four exceptions and ransom dispute, two rejected sale proposals, fine and admission.",
+      "translationIssues": [
+        {
+          "index": 14,
+          "category": "citation",
+          "status": "draft-correction",
+          "heAnchor": "ונמכר בגנבתו",
+          "before": "(Exodus 21:30)",
+          "after": "(Exodus 22:2)",
+          "heSha256": "9a2ddad258dd00fcb745025cb93ef21694338e9145af26bcb573f269e1ee1364",
+          "enSha256": "9ca60ccb9f7f6736b00b7800817c06220e4da7e6673f2bb0e11652d5a259ba9b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "argument-scope",
+          "status": "note-not-correction",
+          "heEvidence": "אין משלמין על פי עצמן",
+          "proposedNote": "The initial admission example needs the distinction on 3a: merely becoming zomemim is not the same as admission of an already imposed monetary judgment.",
+          "heSha256": "602c5bc825d81839d673aa89ca4847487a59b857fe24027072e87bef91a1c6f3",
+          "enSha256": "d195ae4f1acf648a5f70b249ffeeb578c1b1f465013058fa4ad6c2148a24c8c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "legal-context",
+          "status": "note-not-correction",
+          "heEvidence": "מה להלן בדניזק",
+          "proposedNote": "The valuation is part of a historical biblical damage-law discussion, not an assertion of moral worth or a present legal valuation rule.",
+          "heSha256": "4878d2e810fc14808bc21d49bf06d0089cd7613a28f8e48fc02641b5c2a15d6e",
+          "enSha256": "7d42b42f12898aea29e2d6d80a8b287232ce8f9f5306aeb50b1c4f039cbc1f8d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3250646d81ee55fb78738566d03c525dec151d21279a3380e98d3c7e079e9998",
+      "proposedDraftSha256": "c57147d7ac8da43314d631883099c4928c87152992055e6f4512e14ca2394753",
+      "textHash": "c6f5c496",
+      "reconstructedSourceSha256": "eb4009ab20a7575604304b3f6e087e12ae63cf48619f6c9527031aa20c93d100",
+      "words": 223,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs: Rabba and Rav Nahman equivalent arguments, individual share and rejected admissions, adjudicated fine becomes debt, ketubah and loan valuation, first Sabbatical report.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "scope",
+          "status": "note-not-correction",
+          "heEvidence": "סופו ליתן לה כתובתה",
+          "proposedNote": "The future ketubah liability is contingent, not inevitable regardless of which spouse dies first.",
+          "heSha256": "b2f8fd5f7dfe0b528f353bb005a14ee0de530ce3952f2a684c2ef8fe3a0e2b5b",
+          "enSha256": "1a5a8837fdd6e7407e25f28a4d946a221bc60f993ecfebc4ca383661fc42cd62",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "valuation",
+          "status": "note-not-correction",
+          "heEvidence": "בבעל",
+          "proposedNote": "The competing valuation methods are terms in a legal discussion with explanatory glosses. Do not treat both as the same monetary figure.",
+          "heSha256": "d936070ba1a5e75ecee517c00e1f382bace2d87d4a009fd5ddcd7c76433101ce",
+          "enSha256": "d670b588e5dea8be8d10d130e7ef8b16979a0e91247e5b16f0a19d3b84db7a76",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9c96e366789d1213e44f1eb69cdd8aede40279901552c410dff4831175d0174a",
+      "proposedDraftSha256": "bc3b1ecb30611fafa1038af53cd7b37adea7069f6978e78ebeead0d49f5891eb",
+      "textHash": "08c858a3",
+      "reconstructedSourceSha256": "e757e77f057aa7e5038b8e2271fac62e0ead9be837afdc06ce79f84a405f7a98",
+      "words": 499,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: two versions of Shmuel, Rava neutralizes both proofs, contractual waiver and overreaching distinction, unspecified loan thirty-day rule, neck opening, water and wine mixture.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "legal-terminology",
+          "status": "draft-correction",
+          "heAnchor": "אונאה",
+          "before": "claim of exploitation against me if I charge you more than the item is worth",
+          "after": "claim for legally actionable price overreaching against me",
+          "heSha256": "6629ca2ea11d02929368113c3c5077ebab53ad35b39ed1237a49703f21497491",
+          "enSha256": "288bfce2b9f5b52c511a7691fd9d504d77f74e26a0b99df47e816f7566e84e47",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "legal-precision",
+          "status": "draft-correction",
+          "heAnchor": "שלא תשמטני בשביעית",
+          "before": "as the borrower is merely waiving money due him",
+          "after": "as the borrower waives the benefit of debt release",
+          "heSha256": "6c2c794aaf26aa170006f7cf62234ffc71eb2ec09fe91a5f6a249e829458b6c4",
+          "enSha256": "b58bba519e1ace49314b381c2d1be9cf8084487cace43506e3d9b2ce8b7d7d6c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "idiom",
+          "status": "draft-correction",
+          "heAnchor": "לא תיתיב אכרעיך",
+          "before": "You shall not sit on your feet",
+          "after": "Do not sit down",
+          "heSha256": "4372e748ae46f9a2e67311eced0b753e0bf02f8bcc7081b659fa7a42a491262d",
+          "enSha256": "156738ccdf986db7000408e697f7b69322a987cfbe49bd2cdc8373b4bfc829db",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "scope",
+          "status": "note-not-correction",
+          "heEvidence": "שלשים יום בשנה חשוב שנה",
+          "proposedNote": "The thirty-day reckoning is invoked for this legal interpretation, not a definition of a calendar year.",
+          "heSha256": "64db0491e50cb1399a56ebc8120d47a0da9fd5da8304adcc3683401bf9c50c2c",
+          "enSha256": "a3f6205edff0dce2f0435f3d06ce88fab1374d7b479e8f0a830e2315a485edb3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "463775a17e6feee448a067ff8b6b4b8f02f4a3fabf11ab7da206e7596010ca08",
+      "proposedDraftSha256": "a8c240f189a81cee2aad544bf9b850341bb65ef6ade2a49831397014c91b8550",
+      "textHash": "0bd4595c",
+      "reconstructedSourceSha256": "94cebbcd3a4dd332ae950373d5f428f5b47f982c8abb51b5fa3fd7db0bbaea0c",
+      "words": 276,
+      "rangeCount": 16,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs: water mixtures and two versions of Rav’s text, Rav Yosef recollection, water/wine in sea contrasted with river, monetary and lashing disputes.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "logical-reversal",
+          "status": "draft-correction",
+          "heAnchor": "חיישינן לשלשה לוגין שלא יהו במקום אחד",
+          "before": "we are concerned that three log of drawn water should not be collected in one place",
+          "after": "we are concerned that three log of drawn water might remain together in one spot",
+          "heSha256": "f274bc9e1ed4213dd491a9172a9a7400b4c5179419151030dae9ed686cfb1bd9",
+          "enSha256": "bb17556e2f41748b01178b027bc6c921432f2b74c43ede333b680cdcb6bb0e4b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "logical-reversal",
+          "status": "draft-correction",
+          "heAnchor": "חיישינן לשלשה לוגין שאובין שלא יהו במקום אחד",
+          "before": "we are concerned that three log of drawn wine that is unfit for immersion should not be collected in one place",
+          "after": "we are concerned that three log of the poured liquid might remain together at the point of immersion",
+          "heSha256": "fad3fbf58e44fbfdc0895bb0c39e6eebbd084a6b850c0cd6cc75a2616edcab25",
+          "enSha256": "79e8acef1e457af737d15245a37bd7d8922c665fd5e9bc76403b8a9e47ebffc5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "דקאי וקיימא",
+          "proposedNote": "The text contrasts the sea and a flowing river for this ritual concern; do not treat the statement as an oceanographic claim that the Mediterranean is stagnant.",
+          "heSha256": "f274bc9e1ed4213dd491a9172a9a7400b4c5179419151030dae9ed686cfb1bd9",
+          "enSha256": "bb17556e2f41748b01178b027bc6c921432f2b74c43ede333b680cdcb6bb0e4b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "lashes-count",
+          "status": "note-not-correction",
+          "heEvidence": "מלקות ארבעים",
+          "proposedNote": "The Mishnah uses the nominal forty/eighty count. Actual lashes are conventionally thirty-nine for each full set, as discussed later in the tractate.",
+          "heSha256": "91a39d55b9facca8736774b3eb887a98f6607cae474b158fdca6592c841b75ab",
+          "enSha256": "cae4c73f8b412df5dd50e85b5b5cf2cd7a2e10851dc6c36a04fd5d093c4c6e21",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a9f84c1b3254d38d9b9c3190e4f62429968bff8d187dcc441036188b4714e18c",
+      "proposedDraftSha256": "fe7e17e7237de25f2c1e660a92466a508acc4f84a74a603000b70d09d3ebede7",
+      "textHash": "106a8701",
+      "reconstructedSourceSha256": "69377c1cf50260bd73b201c5cd7b544815e4afdf0e0f1413c1db5b25a6779bd8",
+      "words": 292,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs: two penalties dispute, false accusation precedent, prohibition coupled to remedial command vs no act, shared-factor inference, scriptural prohibition and proclamation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "אף כל לוקה ומשלם",
+          "before": "so too, anyone who commits a transgression punishable with lashes and a monetary payment is flogged and pays",
+          "after": "so too, Rabbi Meir infers that in the case at issue both sanctions may be imposed",
+          "heSha256": "cb5ff4d8b2475b6ac1a95e177ea61d0d6bc6e948a777ce4d2501fca206a775f3",
+          "enSha256": "ae9a7cdf1793c47d78c3a2ba76654a04cf7c163d60d778c27359d62b1e0d9379",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "צד חמור לא פריך",
+          "proposedNote": "This is Rabbi Yehuda’s position about a logical refutation, not a universal rule applied by all authorities.",
+          "heSha256": "c93fdf9fe1056df84be322b987af22783967b2c2e1d5e8ed7f027e3625b6de6d",
+          "enSha256": "272716ed7ce304125f889f859e576e9b1b48f217cf11e16b0771c5fae1104b77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1fb7de1222679ae26036272d876db6ad48e0ea9880cea017c331c0eec9a325c2",
+      "proposedDraftSha256": "839045c5e97fe6cc6545aebfe421b1dc41fcd8598f4478a9893a8000273d3527",
+      "textHash": "4850ba1e",
+      "reconstructedSourceSha256": "09b6d63a904eb1b3b483ba781d86082912ce6ac042f2420492a4e91e8f852538",
+      "words": 502,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs: money shared and lashes not, alibi vs contradiction, repeated sets, sight and feasible travel (English correctly matches this source, unlike stale annotation claim), judgment timing and matching fine rule.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "lashes-count",
+          "status": "note-not-correction",
+          "heEvidence": "כל אחד ואחד לוקה ארבעים",
+          "proposedNote": "English alternates actual thirty-nine lashes and nominal forty. Distinguish the conventional count from the nominal expression or provide one explicit note.",
+          "heSha256": "eb88b6379f0f212374aaecde03b7af3a666377638e0bc6a8f1238c6b295454be",
+          "enSha256": "bb9a0ff91cd72131aa5ee22b1b49b781e62a21bdd89b1f87189d16caef52896e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "status-vs-penalty",
+          "status": "draft-correction",
+          "heAnchor": "אין משלמין",
+          "before": "therefore they are not conspiring witnesses",
+          "after": "therefore they do not incur the plotted monetary penalty in this case",
+          "heSha256": "616530064f117f874fad1350549a445f9b9281d4b854be87f76bb083f6c7048b",
+          "enSha256": "695b88a29428da6415acc84eb566b2113f4de1a06f768ca00cbbd196faff2c77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "בעידנא דקא מסהדי גברא לאו בר תשלומין",
+          "proposedNote": "The decisive consideration is whether the court had imposed the fine at the time the witnesses testified, not the date of the act alone.",
+          "heSha256": "1f70dfa5a5dba84cf88a6582f390ad7ae1bad3b6796abeff0b334e6e31a76c96",
+          "enSha256": "283799f6d8f45a314d81489bc67cf678fffbf2477c7e322d3fe4d404acc9fd29",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e3c0efcf6311075722e5631885a6674db10744078b6d869a72d20133456e14df",
+      "proposedDraftSha256": "bbd06b8eed1dcc31bf42d74a6aad6678906ea73703d9db03bb3c12fd88b1f561",
+      "textHash": "c82efa2e",
+      "reconstructedSourceSha256": "cc3a5c9cf5a6adccdc7c9c5a3641d9b0b50f2280aa6abbe49625b8967031d367",
+      "words": 663,
+      "rangeCount": 56,
+      "oldRangeCount": 56,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "25 pairs: Rabbi Yehuda’s unresolved wording, competing views on recurring litigant and witnesses, Sadducee timing disagreement, no punishment/warning by a fortiori, judicial error and regret, equivalent witness set size and disqualification.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "unsupported-gloss",
+          "status": "draft-correction",
+          "heAnchor": "דליכא דקא מהדר",
+          "before": "no one who is seeking to hire witnesses",
+          "after": "no one who is seeking out witnesses",
+          "heSha256": "7fd07b4a28046a2d95890eee1d146d3eb1780a77f3594e856eac7977ac0d9435",
+          "enSha256": "ae06791b81c82b4b17d608c4922b0d42c6390bf07b67a03cb2077de6d730a3ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "unsupported-gloss",
+          "status": "draft-correction",
+          "heAnchor": "איכא הא דקא מהדרא",
+          "before": "seeking to hire witnesses to testify on her behalf, which arouses suspicion that she hired them to lie on her behalf",
+          "after": "seeking out witnesses to testify on her behalf, which Reish Lakish regards as grounds for suspicion",
+          "heSha256": "7fd07b4a28046a2d95890eee1d146d3eb1780a77f3594e856eac7977ac0d9435",
+          "enSha256": "ae06791b81c82b4b17d608c4922b0d42c6390bf07b67a03cb2077de6d730a3ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "אתיא רוצח רוצח",
+          "before": "the term “murderer” written with regard to those who kill unwittingly",
+          "after": "the term rotzeah, meaning the person who killed, written with regard to unintentional killing",
+          "heSha256": "be5e09e3e95c1813d8a76f16de7496297ff5a6a30dd4c4234d2cbd29ff8f3e90",
+          "enSha256": "60b6bb6541ecae8bcbb25cea5417c6a0396432b0c453ebbca072482fb987bd71",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "proof-scope",
+          "status": "draft-correction",
+          "heAnchor": "הא למדת שאין עונשין מן הדין",
+          "before": "From the fact that the Torah explicitly prohibited intercourse in that case",
+          "after": "From the fact that the Torah explicitly stated the punishment in that case",
+          "heSha256": "3e9645f33f66c8e75ea7e1a4a6d001472c1d0156f7e92f7273c832bebcb833a7",
+          "enSha256": "00cdd32519f04bafe4c64cc44249d9bee106fb41b0a80a725d77f274f4e07983",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "aggadah",
+          "status": "note-not-correction",
+          "heEvidence": "דלמא בדינא קם בהדיה",
+          "proposedNote": "Rav Aha’s alternative explanations are possibilities within the narrative; the cessation of the voice proves neither independently.",
+          "heSha256": "47e4ac7f857aae2a1302a652bb9eab0446e34cb8241a8e9d5552d0b6f01bce36",
+          "enSha256": "f9670e9d222350eed47a41ef12fe92c7efe46ca3308eb7c0b6292dc7cd360ec4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
