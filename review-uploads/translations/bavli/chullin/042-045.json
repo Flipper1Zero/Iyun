@@ -1,0 +1,468 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "42a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "22373dde25671c747d485325e84265d807f67d225fcf2828b3a754678c89b1b0",
+      "proposedDraftSha256": "25eb48f5f1b9acdeac91bab2896e4b30795f0a61c34dd4dc5228ca11739755d5",
+      "textHash": "b4347d0f",
+      "reconstructedSourceSha256": "0536445f96466d4e5cd3b5d242a7f24e582d0b9755a5f62d6e4330f6d7e13e1a",
+      "words": 278,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed all 10 aligned pairs and 23 ranges; verified raw11H/11E with blank raw1. Chapter transition, technical survival predicate, rival scriptural arguments and mnemonic.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical-sensitive-context",
+          "status": "note-not-correction",
+          "proposedNote": "The discussion concerns a historical offering obligation and whether others know of a pregnancy loss; it is not medical guidance.",
+          "heSha256": "3d061d5c3a437b2e82fcd8615932883c779e1b133b07602d7f9aa852b16c63c6",
+          "enSha256": "c634bbdd8f6bf4a654a6cb3c90d11352b4b30767fd2c173b4a5d8c6a19df5a82",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "semantic-distinction",
+          "status": "note-not-correction",
+          "proposedNote": "Chaya here denotes ability to survive, not whether the creature belongs to the category of animals.",
+          "heSha256": "dca39df1fa87187d72ba572a3b86c38a515291822ee5811aca647dce003a0c9d",
+          "enSha256": "d4e1d07252cc71cb463daf5e3be886dd6bcd0cc1b9b49cdc98b016fc0fa7cfd9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "polarity",
+          "status": "draft-correction",
+          "proposedNote": "The second school-of-Rabbi-Yishmael derivation supports the view that tereifa can survive, since its verse speaks of a living creature that cannot be eaten.",
+          "heSha256": "98a355b7ceb3ba5fdfcf5335258377449cf14f978bc4c6f8c5dbf5000ff45c0e",
+          "enSha256": "e22144a1a0139509ea59a8e0adc0000f1f166ada24b12adde1d91e86c21b1820",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": [
+        {
+          "rawIndex": 1,
+          "category": "blank-comparative-English-chapter-closer",
+          "status": "separate-unpaired-source-note",
+          "proposedIndependentCorrection": "We shall return to you, HaShohet (the completed chapter).",
+          "evidence": "Raw page index82 contains 11 Hebrew and 11 English segments. Raw Hebrew1 is הדרן עלך השוחט, English1 is the empty string. Raw0 and raw2–10 align by subject; filtered0=raw0, filtered1–9=raw2–10. Preserve the closer separately without assigning a fabricated aligned pair.",
+          "hebrewRawSha256": "8ee96f2a8841d71020cba5d150a6c6febbe344d82e6ce2e76e921f77c6dea3d6",
+          "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "pairStatus": "unpaired"
+        }
+      ]
+    },
+    "42b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e916f3e8b26a3ebe47c84357d2c6f3663bbbe92906e7e57d66fe7509720e5d4f",
+      "proposedDraftSha256": "2850e1b18d5c4da53d0df9b7f719b0af7515fef0c7238f270542214e880ea4f5",
+      "textHash": "b4b670e3",
+      "reconstructedSourceSha256": "b3236448d4e8be46697844d817e4447e60f9eb66f828755df87293c5092744b5",
+      "words": 221,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 10 pairs and 21 ranges; disputed categories and reasons, seven further cases, inconsistent grouping challenge.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "reason-versus-result",
+          "status": "note-not-correction",
+          "proposedNote": "The school adopts Rabbi Shimon ben Elazar's outcome without needing to accept survival as its reason.",
+          "heSha256": "28955d10c09379c1c36a8dc141434e85dfbd1003beb0f80618dceb2de40a21d4",
+          "enSha256": "fa484c0950ea89e7ff4051aa77f34fd02aa318bbb1571238b0759f8d7ce6060c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "category-clarity",
+          "status": "draft-correction",
+          "proposedNote": "Geluda refers to the distinct stripped-hide category, not a generic wound.",
+          "heSha256": "e879897b5241932f887fe92a713839201edad18b8c38f95527d3a6aac3f2bd42",
+          "enSha256": "af0700e05850a51275fb21579be3fffe8c47a9f4ac48fdd6c87e45028a9efa69",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "provisional-accounting",
+          "status": "note-not-correction",
+          "proposedNote": "Exchanging the two entries is part of the attempt to preserve the count of eighteen; it is not the last word on the gallbladder rule.",
+          "heSha256": "daa6216f16503fbc9bdd19dd5a162f5f2778c719c096a4bdf6ce960bb6a32982",
+          "enSha256": "d7f14cad24e6dd869e0121df683145f8591a69ea8823153b230287b70b60f646",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "43a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ac8e9d9946502d8553f638f906a4488458c265119d741faf756f9735c695db91",
+      "proposedDraftSha256": "a9c0488e41f6c28f27c695b0495eab0fe7d978e152556d8dd625cb279f6f7747",
+      "textHash": "22f9c6c0",
+      "reconstructedSourceSha256": "289e0e348be4360141c48fd6aea334a2440a80b5396dff2de0bebcae42e664b9",
+      "words": 338,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 13 pairs and 29 ranges; grouped counts, gallbladder dispute, Job exegesis, conflicting reports, offset-defect reversal and final question.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "mnemonic",
+          "status": "note-not-correction",
+          "proposedNote": "This parenthesis is a mnemonic for subsequent teachings, not an independent legal ruling.",
+          "heSha256": "ecd7e767a3fd7aff9ed98650b569e9bd4b2c0c7ca3c0c9096ec0de6f357b4f34",
+          "enSha256": "89b75fc0f23691308f2691aa40380a923478a4aac54bed4bf91e9a6aa7409266",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "competing-transmissions",
+          "status": "note-not-correction",
+          "proposedNote": "The anonymous-mishna rule and the specified remnant are reconciled by different transmitters of Rabbi Yohanan.",
+          "heSha256": "836be5731ec083c0ab2201b9ebeda2128f422d493162fe086506d60ae3b8d11c",
+          "enSha256": "0f344b0ccdffe1a41689c7d435f3af977ec84d9472a56bb044828de520fd5d8d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "contextual-uncertainty",
+          "status": "draft-correction",
+          "proposedNote": "Rav Nahman's terse statement concerns one layer without the other; it serves as the immediate answer to the gizzard question before Rava's separate gullet statement.",
+          "heSha256": "4f6ce77867295a9019de3bc07301b5e7a9e7a35df3e228856815236b3a174394",
+          "enSha256": "146cd91c1c911c0c601b8f0acd942935857dd552cd8a8244b7f074e6b7503373",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "historical-not-clinical",
+          "status": "note-not-correction",
+          "proposedNote": "The ancient examination and healing categories are ritual-law classifications rather than modern veterinary guidance.",
+          "heSha256": "e42753ecdc02a90a38dd301749ea1cdba0488790bb7a6a854c2b3cda9de9ec16",
+          "enSha256": "42e7e479cc9d077c6f47975f602e2a052c2f0872e24a55a01675a526e07d1e7f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "43b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "851c924d5d6a19472a2a94a3d26a6756363dc0941149ab5e265a3def3d36c783",
+      "proposedDraftSha256": "09f50c7383c82f12c9759722d45c8efa206afa633affa9f2cc07762bd2532590",
+      "textHash": "6012fa42",
+      "reconstructedSourceSha256": "f988f3efc0ec549e02855793b13cd5b8278836bb6d711118946df6b239366f14",
+      "words": 334,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 15 pairs and 33 ranges; uncertainty analogies, lodged-versus-found polarity, different anatomical traditions and inconsistent-stringency argument.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "semantic-clarity",
+          "status": "draft-correction",
+          "proposedNote": "The rejected concern is that an earlier perforation healed, not that the animal might be healthy.",
+          "heSha256": "9755f5f12c37564949d088ccf9812f33d9f96099f9644c089172ebfc62b3ae10",
+          "enSha256": "c96e0db195573aeeb5fbbf83cca04f3aff73e2eff998237e66956af603256614",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "polarity",
+          "status": "draft-correction",
+          "proposedNote": "Rav Kahana explicitly says the lodged case was taught and the loosely found case did not require Ulla's statement.",
+          "heSha256": "972502183b75964507c2bb0091fe79cbbfd093a76dc11274e6d67a39f33bb9c6",
+          "enSha256": "24106d81c02eb82177e6ca08e30e8d6f027577f9db7c49c640f6fb27b0f4ddf4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "historical-legal-context",
+          "status": "note-not-correction",
+          "proposedNote": "These are competing textual descriptions of the legal anatomy, not practical dissection instructions.",
+          "heSha256": "e5d9365b11ee15f302ee3b62e9cde3f1bb5a549813c55bf0c29cd79b9daf20fb",
+          "enSha256": "7afe9da96ffd720752fdd06c7fc7c472fbf8b65f9605d3887883a50680d28fc5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "euphemism",
+          "status": "draft-correction",
+          "proposedNote": "The phrase 'enemies of Rava' is an indirect way of directing a refutation at Rava, not his opponents.",
+          "heSha256": "0bd006611628cefc70aa3abb71b56393d824f299525f6b279c36565f67fe2f43",
+          "enSha256": "c92c1b2623212fcba42e918d49d42e98f73c43fe70f9063830cb0a6463401390",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "44a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "82ea90b3adaf7f490e53c79942950ff4effbede2497fa1d5d9ef6e5094a96930",
+      "proposedDraftSha256": "db7a0e55872b961b5016e7d223ddf2f24d09fbf54b814d29fb8d05a1ed7f7d41",
+      "textHash": "dbfbd58b",
+      "reconstructedSourceSha256": "0301dba0262a12515f508cad712cfd733483569bd8ed841d5432600b07b3f3d7",
+      "words": 257,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 16 pairs and 23 ranges; both-stringencies rebuke, coherent corrected transmission, lexical corrections, qualified detachment dispute.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "polarity",
+          "status": "draft-correction",
+          "proposedNote": "The baraita here condemns combining both schools' stringencies, not one school's stringencies with the other's leniencies.",
+          "heSha256": "9eafc90780e0c8e1db103b6e52506e43582160eec02aad8749d7361d82b70ec4",
+          "enSha256": "4fbccecca1798ae88d4887815fcdfd28c58691818aa3bd28a18f11f6e859215a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "lexical-error",
+          "status": "draft-correction",
+          "proposedNote": "Yasha'ir denotes becoming hairy in the anatomical discussion, not bleeding.",
+          "heSha256": "0bf714321a613a4d1c335dadba10b9e47c83b394b5b2bb635444df3d0e148702",
+          "enSha256": "e29af5ce8c5942fa167bf54bfd5c1a4465add64b8982476046d3a1cda15d821b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "lexical-error",
+          "status": "draft-correction",
+          "proposedNote": "The alternative refers to a bull being especially hairy, not to sinking.",
+          "heSha256": "7ca3157fc6bcbf664c7a8c774faa255b1d4f836a6b5133562da07af8683fd549",
+          "enSha256": "1045c25cb06f329fb6a564451bcb5ff2874c35a895b9bab1ed5800322760d185",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "referent-and-scope",
+          "status": "draft-correction",
+          "proposedNote": "Simanim refers to the named organs, not teeth; the reply distinguishes two forms of partial detachment.",
+          "heSha256": "fc9dad703a432c683096349f846f52dfde88f6e8b5268f5789fa00e21d7a9430",
+          "enSha256": "e5162be5b21aa1b49573ddc18770d2b2405a7c9e80095cedbb58a38d1a328277",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "44b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a06f8d4e2732f619f864d83ae01634964698bfc55b261ffc1bbbb0d8ed59c26b",
+      "proposedDraftSha256": "7df48a97b00cadd1641c0f4ab38b29f5b5b0b7c419a202b94f2e1fdad35027ad",
+      "textHash": "8a321271",
+      "reconstructedSourceSha256": "0a4fecd4489700caffc2375ef2b30f2c4f370225bc10136a054f69b3c82073b8",
+      "words": 338,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 12 pairs and 24 ranges; unresolved prior rulings, ethics of purchase after judgment, received tradition, suspicion, gift-refusal stories.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "purchase-referent",
+          "status": "draft-correction",
+          "proposedNote": "The final words state the price in thirteen istera coins for meat, not that sellers hid or spread the meat.",
+          "heSha256": "5fe0416b147e5b49aac3ee092bdbb4d53f992d3794a1e37805d0b12d1e891434",
+          "enSha256": "85523d9d154f75329460c4b1c814ad4630de22db2b61ebcdee6a03ea51166643",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "ethics-distinction",
+          "status": "note-not-correction",
+          "proposedNote": "The baraita grants technical permission but warns against suspicious appearances; its application is distinguished in the response.",
+          "heSha256": "968e65ab9454cf1c26b9a797057cdd7830390e7164a0c2d4d141a478329d110f",
+          "enSha256": "f8c088c48e318272e3dd81f6dc6e8fd41da664f6f7865f9fe5ed9470dc70c9ab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "speaker",
+          "status": "draft-correction",
+          "proposedNote": "The claim about being sold a superior piece routinely is Rabba's answer to Rav Hisda's daughter, not Rav Hisda's statement.",
+          "heSha256": "9b2d217485d0258aa37d6932b68cac29adb0aeb197a2c39130a4f9dbfff60acd",
+          "enSha256": "4a5c843a634763f7e01763c280b1f1621ba418883f54b72c3af730a57b5909cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "speaker-and-continuation",
+          "status": "note-not-correction",
+          "proposedNote": "Rabbi Elazar's rhetorical question concerns his own life. Rabbi Zeira's different explanation is on the next side.",
+          "heSha256": "e22fcac1182725e35d16f75cc53a17379140981ccb12e368222da69a6f38120e",
+          "enSha256": "00900126f2963307f82bb1b3f5d0e7fdcf227f7f0a87b44a5735dabb8cdb866a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "45a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cafdc503f31dbcaebf6d945475bde4a79e4ae2da19ac5826428f899750a876dd",
+      "proposedDraftSha256": "fa1b4b03dadd7f098349c4e0960d7391b76d56856f4ff3e4ebd3e3fc98cee7a1",
+      "textHash": "e70d3497",
+      "reconstructedSourceSha256": "44197b249b7bafb340a40cbea8b1bd3924b39723416f2aad75e3ea33cfc73b9d",
+      "words": 371,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 15 pairs and 26 ranges; cross-side gift story, grouping of defect categories, sieve and ring terminology, unresolved extension and membrane analogy.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "cross-side-continuation",
+          "status": "note-not-correction",
+          "proposedNote": "This completes Rabbi Zeira's discussion about accepting invitations, not the new organ discussion.",
+          "heSha256": "da32beba6e57a69bf006eb710b33378b4bc0768fa18deb878b1a9edc3797f968",
+          "enSha256": "986f9372c9d923f3e00f371d3f43c849f0554a319baaa5a846a4a6aa1be05572",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "lexical-error",
+          "status": "draft-correction",
+          "proposedNote": "The expression here is like a sieve, referring to the windpipe, not a perforated wing.",
+          "heSha256": "72e66d92b365efa2f9846abc4e4325185fa798b9989d0dd259a12641c80aa712",
+          "enSha256": "b144a3c9e64b8327e06f42617b8834547818d7e53487a62af91367cb553e9ce3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "referent-error",
+          "status": "draft-correction",
+          "proposedNote": "Hulya denotes a windpipe segment in this passage, not a vertebra.",
+          "heSha256": "b2ffb7084d28d77ed3556d3466ca534f5bdb00730629360cbf78674f18faa173",
+          "enSha256": "62c54bac944b0b36e569258499283c33552cf724e087230e74ecb0a6f2361b31",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "lexical-error",
+          "status": "draft-correction",
+          "proposedNote": "Hayta denotes the enclosing bag or membrane in the mnemonic, not a creature.",
+          "heSha256": "6b5b2f372dc5b033a85decd96033bca8d16ffc32e56e239ce62ba696ebfb2cf5",
+          "enSha256": "8dbb9480785d6f2725510c55ade0a82a993e9525bd212f8657e793829e83439c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "45b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a8cf514f0455ffabfc1e64f10cbb186a10fe60a104d0ba7a6aff8284a7d4c416",
+      "proposedDraftSha256": "9f576c9dd70703a2b37751377e995a123f6f3caff72de1ef6a819c352a357864",
+      "textHash": "3b10659b",
+      "reconstructedSourceSha256": "f7709462b60c001824a455da41e8f7ddd54a1dcb18d9df1cbe4c3840877a2d3d",
+      "words": 430,
+      "rangeCount": 42,
+      "oldRangeCount": 42,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 22 pairs and 42 ranges; source landmarks, failed chamber analogy, rival duct and membrane rulings, explicit teiku, attribution of historical human-health remark and open boundary question.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "epistemic-status",
+          "status": "note-not-correction",
+          "proposedNote": "The precise landmark status is explicitly uncertain; the following inclination should not be labeled a definitive ruling.",
+          "heSha256": "b7fc188bb727c26049b7c6d2dad3d723f17e9b3d659bc8a40e0280c2433ecde8",
+          "enSha256": "2504f4985d2a559eb25b4067e3602452ecd2782d8d785aa3d40b343e7aa99766",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "historical-legal-not-clinical",
+          "status": "note-not-correction",
+          "proposedNote": "The source labels a tereifa category in law rather than asserting a medical prediction of fatality.",
+          "heSha256": "65cf1d2f196ac46dc32042a56441e1ba0b260bba61760fc703820903da20b21a",
+          "enSha256": "6f89e200bf216af0db682c227aa3cfc0f1cce8a7069f38b5c476e51172db5d20",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "threshold",
+          "status": "draft-correction",
+          "proposedNote": "Rav's reply specifies that a majority of the surrounding membrane remains intact, not necessarily all of it.",
+          "heSha256": "d3e912c0481a5dee909b16845c3ccfcb432aded75c1d259dba24285ca9bafd07",
+          "enSha256": "feb765d741255c9b2701f03ece1ae25df150d5377f4d6f147028883011fb651d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "medical-inference",
+          "status": "draft-correction",
+          "proposedNote": "Abaye's explanation is an attributed ancient interpretation of Levi's remark, not a supported modern clinical claim concerning head injury and fertility.",
+          "heSha256": "50cf4a422913ff8817165312a8ef8f860dde87a5ff9385bf3b95fec415c537fa",
+          "enSha256": "489fcafbae46f1bba2752b636a633c9db53a2d0084e7328ff54deea89ee83170",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "unresolved-distinction",
+          "status": "note-not-correction",
+          "proposedNote": "The intermediate landmark remains unresolved, unlike the outside categories.",
+          "heSha256": "78d10376b2173fd5bd6c24313652caa4f8c4bfb56bf960e1384e2ff4318e54d9",
+          "enSha256": "e68f242e3f4d67154ced1c7e9be569e300244ef5843d2719b518e96982e2c72f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
