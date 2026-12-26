@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "70a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "53d8d65432fa08ac364134d7351c919d7b13020306f84a9219a8454fa0877989",
+      "proposedDraftSha256": "1dd9915843e49430df52d14e60c5d94afab37b99f0d99692150e565ff8dd9989",
+      "textHash": "d763005d",
+      "reconstructedSourceSha256": "33394fefec7305e6cb32164b4b70cd8df7dbd8da7900a44b3ca15264e6f4b88b",
+      "words": 215,
+      "rangeCount": 11,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: next-day, one-hour and explicit delayed annulment scenarios, Nazir precedent and reply, asymmetrical transfer of authority, scriptural derivation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "את״ל הא לא אמר לה",
+          "proposedNote": "This is a sequence of conditional dilemmas, not a chain of independently established rulings.",
+          "heSha256": "4da54860014f4e15d21b8748946d2362eaee81cde8b21f522bba73b50c864064",
+          "enSha256": "41c0d2dd75648f5871c822b1d4d8e14fa417990506db7369492eeab869965955",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל ואני כמאן דאמר קיים ליכי לעולם דמי",
+          "proposedNote": "The exceptional formula And I expresses permanent affirmation in the cited interpretation; it does not settle delayed within-day annulment.",
+          "heSha256": "3a4ce5fd1145ece8b787861607e3ac5d3d29b0e146e90763dc8f3e40ff27452c",
+          "enSha256": "56be5ffa73599e50e8fcb4182d69e1f7656c1f9a803a9e872a4832d044761dcb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מת הבעל",
+          "proposedNote": "In this Mishnah the first clause concerns the death of the betrothed, not a fully married spouse; distinguish the subsequent adult-wife comparison.",
+          "heSha256": "e4a77d3b19ffa91e95756ef4dc27a7035a381428e636001ec180c7440cf7b271",
+          "enSha256": "5b58ad6c5db61fc8fea5a28fa27c166e0d3031e5de4331fd8d5bff30bcecff93",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "70b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4ed8e0041680fb78bfd5c9ff34aeaf47103363e79e41afe0b1bc9e67048c44aa",
+      "proposedDraftSha256": "b57e3b296645da7df415ab947fa8f741d67cce3fb35db738e6d88c7ae673a01c",
+      "textHash": "5816fba8",
+      "reconstructedSourceSha256": "3c16384780d870d45793d6022d749829ccbe459585a38f77b361bccb08d63a21",
+      "words": 139,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: renewed betrothal derivation, scope of disclosed vows, adulthood and death comparison, waiting-period correction and alternative redundancy explanations.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "קודמי הויה שניה",
+          "before": "after her first husband’s death but before her second betrothal",
+          "after": "after her first betrothed’s death but before her second betrothal",
+          "heSha256": "20b9c8c77a643ca02f47b0051f2e4cef5db525e4228861c1acceaeb0e9b0254a",
+          "enSha256": "0ba52140fc78c362377013d0cafae48be60d0972b85fdd85628ccf7193c49968",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שלא נראו לארוס ... שנראו לארוס",
+          "proposedNote": "The distinction is tested and rejected; the extra scriptural phrase has a function beyond vows not disclosed to the deceased partner.",
+          "heSha256": "7cb986e4faae184f946c3064c163990d7173efca06d744385066abaf01464fdb",
+          "enSha256": "514f2dfcac8a746b5c3d77a991f4bc75903deb828459e8d92a8fcb4d2688ee11",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תני בוגרת וששהתה י״ב חדש",
+          "proposedNote": "The corrective reading separates an adult woman’s thirty days and an otherwise described twelve-month period; retain the original wording on 73b alongside this explanation.",
+          "heSha256": "921861d8ad9bd201aac648d1fbb9104dd7269f13fe4dcaef5dc3576b5f857694",
+          "enSha256": "cf36842dba16914261cfa8165c62379556a0bab76931850f7e68b8a2b62974a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "71a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fb7ed5eb7ec0a0a678b5bac895f3b4b939f4a4e8cc5e8c0c0519db4ad8177d62",
+      "proposedDraftSha256": "a59427b9bc2dd4979a52c803e4cd9d1081c392cad4f593a552709d309a9e8194",
+      "textHash": "a00de612",
+      "reconstructedSourceSha256": "71e96146c27a0ef10f534aa6858ba758cc6b572df75eaeb7db59e18bda9a5eb8",
+      "words": 140,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: same-day succession, prior disclosed vows, scriptural proof, long baraita and divergence of the two schools.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל שלא יצאה לרשות עצמה שעה אחת",
+          "proposedNote": "Continuing status under the father is the stated principle, not the number of sequential betrothals itself.",
+          "heSha256": "9cc7baf8b23fef02040406d3701ab6c89fa3f95a7d7062a50d55d851a14bff90",
+          "enSha256": "da01cf1fba39e3dcd5137517a0b9610aa9dcee9434530625715d2b8c4f0dd42b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נדרים שנראו לארוס ראשון",
+          "proposedNote": "The question specifically addresses vows disclosed to the first betrothed and not irrevocably confirmed.",
+          "heSha256": "e4554fea927f1fd3bbefdf2034921bdc9f269060f833b751c38bf57fec2e1696",
+          "enSha256": "0521ca864a91bf55adac2b663459b6479c97afccfa5f1de643ced12b3de88acc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בית הלל אומרים אין יכול להפר",
+          "proposedNote": "The disagreement is elaborated on 71b through the severing versus weakening model and subsequent betrothed’s participation.",
+          "heSha256": "daeb3934ae01d1d3971f9224462dfed8224fe3a4033feeb0565afc7390ae58da",
+          "enSha256": "ace1944fbbd226d5ffaa2069cf5de52f09b596732bdf6d6caf97ebaf4dc562d5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "71b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "76d78b33e0c40e140e640c2f7681083651d4b1a4d9af48155aac2d23dfb0f0fc",
+      "proposedDraftSha256": "e1d2ee0629fbc748314e3d272015023161360987591e2716cf4938af16342acb",
+      "textHash": "5dea5259",
+      "reconstructedSourceSha256": "fc56f33082bf034fd26f7740c0633ec7b3fe9ca454988a96d620de0faf2bbbfc",
+      "words": 58,
+      "rangeCount": 3,
+      "oldRangeCount": 3,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 3,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "3 pairs checked: two schools’ theories, divorce as silence versus affirmation, practical same-day return case.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "שראוי לארוס",
+          "proposedNote": "The precise word in this witness means suitable or available to the betrothed; its contextual discussion concerns vows that had been disclosed.",
+          "heSha256": "f1e63ab0811b8f42eddc71ea15eaa96c752194007e93467042401def9ca325d2",
+          "enSha256": "e0ae2fb585ff86d32bc649334a9d496a066512c3f05d483000373a9d35e2da7e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "גירושין כשתיקה דמיא או כהקמה",
+          "proposedNote": "This question is not resolved by its practical example and remains open after the next side’s proofs.",
+          "heSha256": "bb35b949475b7925f0b189908f65bd8231e91b6aad37751d6df80a41b9623807",
+          "enSha256": "7682d3fbbbc60606c9ed2cffd6c9e71c705accbae9db665490106585f25d27c2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ואהדרה ביומיה",
+          "proposedNote": "The same-day return is essential to the hypothetical distinction; the case does not imply a former spouse retains authority after divorce.",
+          "heSha256": "8796502f691fe98395ab557b4f83b6401ada9a6a42f15e21a944eb227f1f85df",
+          "enSha256": "f7621487819d0f37ed62a2842b912c57728a4cd2216760a97aee00a2053ffccb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "72a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "daa22e330dc6d680d6b7c4e60dd68e3e0d1a4d9e2fb9f03435dbe846e5cbf605",
+      "proposedDraftSha256": "23bbcd5236d2b6b93eb0a0c9fa0f0660c2ec16cb51f29c16399d85c3d34ae416",
+      "textHash": "5fffafcc",
+      "reconstructedSourceSha256": "64fed409e42569e8466569a10c3b54ab745bcb2b3ade7b7257ad8ad1cb5b8a6b",
+      "words": 184,
+      "rangeCount": 9,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: opposing baraita inferences, stylistic rejection, successive-betrothal proof, father’s hearing window and rejection from full marriage.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מדלא תני הכי",
+          "proposedNote": "The inference from omitted divorce is provisional and receives an opposing inference from the next clause.",
+          "heSha256": "705838dece5fc93e74571366956cc03bb8824497504ed81121ceec5c775ac730",
+          "enSha256": "6c27f0d241fb052dd010e998e42817f5f942308b72e1febaf4fa6e70a697d7f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "מאי איריא בו ביום",
+          "before": "the divorce occurred on that day",
+          "after": "the succession of divorce and renewed betrothal took place on the same day",
+          "heSha256": "9d528ef33746eeb6cf49bb8fdfe200598b894601a23940b8e0c7b73506eeb37a",
+          "enSha256": "12981bc0b11cfb7d702663812672d0c3542e2c918bb0d09aa32a1d13ea181c00",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין הבעל מיפר בקודמין",
+          "proposedNote": "The earlier vow predates the renewed full marriage; this exception explains the case without deciding whether divorce is affirmation.",
+          "heSha256": "453d0128fe7e127d258815f120cad5497322bdb11ffbe2e4671bc3043d9f0ddd",
+          "enSha256": "7d272c978628efbd1da2c7aa875d01292e5488c0a903b7ddba89e294ffab819b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "72b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "8a6433d0e65d8d5046416eefd18ea1b4ea94c83091d965c82898606e897b6c33",
+      "proposedDraftSha256": "580c82069d32a137c78272a4e3a85279e7a2eb9a4ed30a3ea00ee3b967ec8444",
+      "textHash": "7ec3aaca",
+      "reconstructedSourceSha256": "4cd588c742671539b964cbe1ff3481b50a9a1023aac1ec165cfc7812c7d11764",
+      "words": 232,
+      "rangeCount": 16,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: scholars’ advance practice, hearing requirement and three rejected proofs, future conditional act, stewardship and agency objection.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "משתכנס לרשותו אינו יכול להפר",
+          "proposedNote": "The loss of authority refers to vows predating full marriage, not every subsequent vow.",
+          "heSha256": "ea964bd3df1d50d03c4cf9bc361db908ea0040031595ed51ca46ad923f8bba1a",
+          "enSha256": "d18065330901c2aeda3f3bf3d1acbd95531a314a1bf3dd0121f3fa8ae3f1fc50",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "והא לא שמע",
+          "proposedNote": "The proposed proof for unheard vows is rejected by supplying an explicit condition that the vow becomes annulled when heard.",
+          "heSha256": "e5ef1676392f25cbc45468db197909a00a9359638f0253d809d1ca58a07305fb",
+          "enSha256": "d45770f28263fbae55e03ac1f8e63db3a9515698fbbc04bd5dd146e66f2ed2e2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "והא לא שמיע ליה",
+          "before": "these vows were not heard by the steward",
+          "after": "the husband has not heard these vows",
+          "heSha256": "0885b67e5211123874bdce43da3f0e7b347a57ae85901dd23ee67d8e13d3447e",
+          "enSha256": "6e6fbdba3f56298b58830f26f87a2668fe5470739ca329dfa80ddd89d52d1585",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "73a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5ea630aeed55e685b9336e296e44ae77149a3d27eb731fe5b6a7dca038a5bf51",
+      "proposedDraftSha256": "54093b359f8def75dee349b19c9a4a59b1bcc160a704aa3f6cd5c4e4c1e4b5cd",
+      "textHash": "834d79b1",
+      "reconstructedSourceSha256": "25bbc8492014f8605035272e15655427058f4d88229e8b080abb566c5ee99a56",
+      "words": 120,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: hearing dilemma closure, incapacity-to-hear analogy and response, simultaneous annulment question and historical singular-language analogy.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לכי שמענא",
+          "proposedNote": "The agent precedent is rejected with the same future-hearing condition; the general question is still unresolved.",
+          "heSha256": "927f64ca0d1e8ad54408512e5154fb1edf2953051ab90b4554bd18fb2eaa5e6b",
+          "enSha256": "090b996c4770ecc2be6959c8ba051620d63de4db1f67ef115fc8311ae715ce75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פרט לאשת חרש",
+          "proposedNote": "The source derives a specific historical eligibility rule for this annulment procedure. It is not a general assertion about the legal capacity or dignity of deaf people.",
+          "heSha256": "be442798a90fe8168fe5ec7e0743b2d19c3f7008785c73aba95891a2349c7022",
+          "enSha256": "f21cdd38ae70c224f86b1c212154b7629f1b3e1ba223e7826f975c29b305bbe2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "reference",
+          "heEvidence": "(במדבר ה, כד) והשקה אותה",
+          "proposedNote": "The pinned citation is Numbers 5:24 while the English witness cites 5:27; preserve the pinned reference and record the textual discrepancy rather than silently replace it.",
+          "heSha256": "f48f5156af97ba376c86a351795a6101cfb23c2ad74153b995c7ca5342c9083c",
+          "enSha256": "5949c7990b03abeefb2db8a887c435f49d734332832e0ecd136d82e212922469",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "73b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1b01ff4293fd372ae9e90a06d12859ab57ac457d3df26235b03a4daf5d9a5ddb",
+      "proposedDraftSha256": "727c5cab84af3750621f802b20f1cd391e6e578159e163f0ba9a0cd4d0eda080",
+      "textHash": "9554433f",
+      "reconstructedSourceSha256": "37ebcd34881f2163f73d4185ba321177c7c1e8a3902ba9460310d448abcd9c48",
+      "words": 139,
+      "rangeCount": 6,
+      "oldRangeCount": 5,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: support-based versus marriage-based authority, earlier Ketubot rule, waiting under betrothed or yavam, later court and Abaye’s two-way rejection.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "cross-side",
+          "heEvidence": "בוגרת ששהתה י״ב חדש",
+          "proposedNote": "Preserve the printed form and the corrective interpretation on 70b separating the adult woman and the twelve-month case.",
+          "heSha256": "d38391fa368e0ce6f677ca794de044939770f1fbe25edf9b2f8efb29b86ca2a2",
+          "enSha256": "abb070dbbb3adc88ae339a93ade8c6cc422769d4bb312d61ab4f3cc53b7f6d30",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין האשה אוכלת בתרומה עד שתכנס לחופה",
+          "proposedNote": "The later court expressly delays teruma eligibility until entry into marriage; distinction from the initial version is central.",
+          "heSha256": "113d0781265f08ff64ab9af85f73abc65080aad1983184daf7dcef001462c5f9",
+          "enSha256": "2b200a5ff1f35ed3218e8c811d086f5134f9c40ed3c2ed8fb2d935a69bdaa622",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כל הנודרת על דעת בעלה היא נודרת",
+          "proposedNote": "This is an attributed rationale cited in Abaye’s proposed distinction, not an unrestricted modern assumption about a woman’s consent or agency.",
+          "heSha256": "e171c7ca7c689102aca5f1bd2f3eb8bb3f145181874968dc0f30f79c5ba9bee3",
+          "enSha256": "56bc791e3c7beafb33d03f2967114781b14eab2141f8efa9f18525f9f116b90f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
