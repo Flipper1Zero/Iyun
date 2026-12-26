@@ -1,0 +1,420 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "46a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "97c56e2ae3630104aa5f49227c846f9f6f4a31268f53688742769b83c6be9c76",
+      "proposedDraftSha256": "539942163a64de070c1201ce67aa427fd3f0bbfd81a5c18c4c7a20efd31dd3c3",
+      "textHash": "724064ea",
+      "reconstructedSourceSha256": "924dce64be36c46a2f2d8b7e47a2934cf549b4b60a32aa4c2abb8b37e66c32de",
+      "words": 375,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: naming, planted crops, boulders, common-feature inference, egg and brick, unresolved intent and altar stones.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "פני מלך פני כלב",
+          "proposedNote": "The vocalized witness has an extra example absent from the pinned text and from the English witness. Preserve this discrepancy.",
+          "heSha256": "e2c683b4aa24c2ab978020aa310f7eabcb2329554a9e6b8a5ee26884be6e9656",
+          "enSha256": "ef8b483b70c11a0525082614fc156874b28593354e699fc6a5d7fa29edf0e338",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ועובדיהן בסייף",
+          "proposedNote": "The baraita distinguishes the status of objects from an ancient capital-law classification; it is not a call to violence or modern legal guidance.",
+          "heSha256": "44ee22c3695a7951f3e3d4d9bd309f12efd3fd4bba80608e41174c17e7538c19",
+          "enSha256": "862f40a79cb153e0a50326af6252fac60b6e01021925b3e8d0de4f9d384a6cdd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The egg question is unresolved; it does not determine which named party permits detached stones.",
+          "heSha256": "a9a3b8026b5dc77c3d7851a7c6830e5b35fd5606372387a0da33840b823c3636",
+          "enSha256": "2c0b4c9c25bdd6987d3cebaf00ccd7c84c9a8342b2af03dba61fb5ed6b20479c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "46b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "983e1e3c6c217628971c360adc4a0360bd164dac606a81fcfbfcc326e83d557b",
+      "proposedDraftSha256": "6a19bd687f95221bf7efa8c5c4b3e84d1b392a2a292c43a8aec7eae3dc9a6254",
+      "textHash": "1cd021c4",
+      "reconstructedSourceSha256": "b8a0ad413b2b642892201debe9ef767d5f8d6c541758b94b0a473ed3c280628e",
+      "words": 262,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: altar material, competing a fortiori arguments, red heifer and plates, sprinkling, wheat and offspring.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תלוש להדיוט מחובר לגבוה",
+          "proposedNote": "The inference contrasts ordinary benefit with sacred use, not a uniform rule across both categories.",
+          "heSha256": "10114f15373389c7b9afab60de02bdbcfb58fdd57ca5eec2b59656b462aa54a1",
+          "enSha256": "1a268dfa1644d644f144eda78c0ab6ae8ff3baa952a86d67e2e57661d084a677",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "פרה שאינה באה לבית",
+          "proposedNote": "The red heifer rite took place outside the sanctuary; the expression does not itself describe an ordinary altar sacrifice.",
+          "heSha256": "c2aeae5e0b7159246e7d90aa02825e0e43fc163ac5e15999bc690affd119c0c6",
+          "enSha256": "4757306a24f96122c879b3bbc1ee707dac6ebf31c792a59e0dd048082f3b08bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ולדותיהן",
+          "proposedNote": "The cited Mishnah refers to offspring specifically, rather than all possible products; the analogy to flour is tested on 47a.",
+          "heSha256": "5b112a7b3b61f5a9b022293df558afe96fe10162ea9008295224cf060d2ee6df",
+          "enSha256": "dc04b65c8d08128b859a549f1040071b34dae7aab419294c5accf0f4f0188ca4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "47a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "11a8b98e1ca8473e108bb11afba247af1c8d4bfa6244775d6e999fdc76d2bc70",
+      "proposedDraftSha256": "acde929315ace876807971726e648f2d6fca581bf9aa7b40d280aff32b4dc327",
+      "textHash": "cd0fb164",
+      "reconstructedSourceSha256": "a58fd45d945b8324f63c40a6338aa98bdc8216b72a391ef90156ca0ea4b33103",
+      "words": 359,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: offspring analogy, lulav, deferral, blood-covering, tekhelet, song, flowing water and wall.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עיברו ולבסוף נרבעו",
+          "proposedNote": "This refers to an ancient disqualification rule involving an abusive act against an animal; the legal analogy does not condone that abuse.",
+          "heSha256": "b9c17e5796ecf56fbc142fad85ea1994fc40eb7ff603557f28318981ffcd9286",
+          "enSha256": "2cdc23c5d3b990fd8f5a5f04c43a358b4f0003839c5c8a316c7fad737e11b5b9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לחומרא אמרינן לקולא לא אמרינן תיקו",
+          "proposedNote": "The unresolved issue is whether Rav Pappa’s rule is certain or followed only when stringent.",
+          "heSha256": "8457a4838673717dc0c2f34d85fa381384a5a9e504cdd8afe44c9401d85cdae2",
+          "enSha256": "01b12fd005ac0e3991534a60e7ba87807f82ce14d78de6c06af85d6dd7efdd53",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "בעי רבה",
+          "before": "Rava raises a dilemma",
+          "after": "Rabba raises a dilemma (as in the pinned Hebrew)",
+          "heSha256": "a3e2fb9e12e56d9e76141a1b568241bcce62db1a803609f8054bde9fb2467e0d",
+          "enSha256": "c420533190c6e8edf10ce70d3abd01cd2fa127d686cc878027ec4ef2a2c78939",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "47b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b15ef1b46de1a275833f897820cf5f8646092ab9e09d6321d2ee3ae1ce522d0f",
+      "proposedDraftSha256": "ed1e0bf67a062fbb19a957537b54393611848134121771207398c39bbcbe5bd0",
+      "textHash": "0cc1b2e0",
+      "reconstructedSourceSha256": "5a3d1facf3bee9b9de2e3a09c6945c6c5d474a9f35c4504123f72d1520296d82",
+      "words": 242,
+      "rangeCount": 19,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: dividing wall, ritual impurities, setback, modesty, house categories and stone plaster.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מטמאה במשא",
+          "proposedNote": "This concerns a technical ritual impurity classification, not hygiene, disease or moral judgment.",
+          "heSha256": "8fa42d230eac8882649ab5795153bbda407268c06d9017e1d75c26140f8e51e5",
+          "enSha256": "480bfc08279893750b3e393c8280f132e551bc1a385b7a14b6f98a2e9f7dc645",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "והא קא מרווח",
+          "proposedNote": "The objection concerns practical enlargement of the adjoining site rather than the bare setback itself.",
+          "heSha256": "c613ea70c00990914d5fc287e637628dee320c26c2283a058de3a7d8aa05c2f4",
+          "enSha256": "642cff2ce00a3b1318c9b2579d9ebd13df6a3dc227c9513d2e2d01fbd5657f57",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לענין ביטול אתמר",
+          "proposedNote": "The final interpretation relocates Rabbi Ami’s qualification from initial prohibition to revocation.",
+          "heSha256": "4f7b12693d69f47750494ca7162f34d9093fd368ce7c62898e4e7fe76a37e666",
+          "enSha256": "66517da819697b4bb52abe5b8eb13e76b0bee8ddf8940914a4548c2567b09acf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "561ad67d2661ec0103a0784b29a5dbf560a45acddf02edb865b7c588bbac3968",
+      "proposedDraftSha256": "b073a2100003bdf14267f60bd987a703a2111581d6fe15cb7df1ddf828e762d5",
+      "textHash": "131c4967",
+      "reconstructedSourceSha256": "e6986fb1de3881c286d290af05b9d22469e4cd2a4b1d7df3f1111c8e4cdbd6e1",
+      "words": 404,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: tree categories, grafting, growth, rival verse readings, trimming intent, image beneath tree and identification.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לענין ביטול איתמר",
+          "proposedNote": "The corrected understanding concerns revocation even after substantial grafting, not a prerequisite for prohibition.",
+          "heSha256": "55b51d81210da34d90956d88396165ca56116364cc59eb8188aaf18863ae144c",
+          "enSha256": "adba712c7dd1a4554d572f1964fd158d7f5117906b599285471fd6ad06229ab9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איפוך רבנן",
+          "proposedNote": "This is a proposed reassignment of the earlier verse interpretations, with objections and responses below.",
+          "heSha256": "3360b6fa255219549791e4d2577e1433399ae80bfc03e30b9a0dada67115f5fd",
+          "enSha256": "744cba6b770c9f57a610703f0056ec98e4f9b9c341f03bb5c68e5df7bee7ad09",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שתים לדברי הכל",
+          "proposedNote": "Only the third type is disputed in the Gemara’s reconciliation of the two Mishnayot.",
+          "heSha256": "53c4f6abfb472e2bc5e8e951777eccbaaa4d00a9f08a272a3da6bd1b108b13b9",
+          "enSha256": "e1447c5cbeb0c377b5c0a2022fff1006a3a876aa959874cd48acd552b40faa33",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0b400fe841c3cb440c4310071d10e92952303c9cfe9fc73366d7c8d22ee7310a",
+      "proposedDraftSha256": "721b84f8bafd6504196330b204c4b10f70cad8cc067981254603015d7d6a03d4",
+      "textHash": "9c211d64",
+      "reconstructedSourceSha256": "a3f974658fd4a9319443b6ded36e44098b4fb2be9496534df47661ad40b348fc",
+      "words": 384,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: two shade readings, tent impurity, public thoroughfare, vegetables, joint causes, conflicting Mishnayot and orla.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "איכא דמתני לה אסיפא",
+          "proposedNote": "The alternate transmission attaches the discussion to the second clause; the resulting distinction is the same.",
+          "heSha256": "efdf1163ba297f819a91bbb5ded8bdcbe50b190032851048f1f0765f7d914b69",
+          "enSha256": "885d6d88ea182d6169b01447be5bd4d7317e06c32c18be36508020f0efdccfcf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אדם חשוב שאני",
+          "proposedNote": "The explanation is specifically about Rav Sheshet’s prominence in a case without an alternative path.",
+          "heSha256": "bece153afa3f8f8221b6a679d5aa768809f6f2564c72bd56f5889604d8edd8d2",
+          "enSha256": "57398df27c79429df0a3bde5bc42d9adb201416f91bc5e52dd69223f3ae4902f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איפוך",
+          "proposedNote": "Reversing the wording is one possible answer only; the subsequent answer maintains the transmitted positions.",
+          "heSha256": "ff5d2a2c67aa001c7c9f5e659d7c6767ea74277686f8bf683d09db97dd8df39e",
+          "enSha256": "00c96caabd416f871747be935a57241d73a89b9cdb7acb64ee370c136cb98266",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "49a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0e7aedfe40728ff04b7e424308f01e3f0c8266fcecab6560c832f21386acd7e2",
+      "proposedDraftSha256": "dd716e64b74644ffc887b37cfc7c8f12ab073036f61010de590baff168b90276",
+      "textHash": "b674c061",
+      "reconstructedSourceSha256": "5f2cf5dc0b27fdbc3ec520399b1ee7c2387415d3fb57af190a54be2790ee8b94",
+      "words": 277,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: joint causes, leaven, reduction and mixed bread, rival attributions, Rabbi Yosei’s actual view and garden ruling.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "זבל עבודת כוכבים",
+          "proposedNote": "The phrase specifies fertilizer associated with idolatry; the detailed origin is explanatory rather than explicit.",
+          "heSha256": "c463ab2bad704ed94d362fc98dfaa930fba45695f0aa52f97d946dce9da0e661",
+          "enSha256": "d4ffbd950f29f4b879af41857869822afa18dd759da5f0e5816995f9d70b88b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "רבנן דעצים",
+          "before": "both forbidden and permitted fuel",
+          "after": "forbidden fuel and a permitted oven",
+          "heSha256": "d6e75f92918acba4c645d10c00d96760e2c5fa308e1f118ab8e3700d1eb7e083",
+          "enSha256": "1e19c54effba5de31de05036faac5b82ee0898fa991f64ddb6f9b154b4544a2b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לדבריהם דרבנן",
+          "proposedNote": "Rabbi Yosei argues from the Rabbis’ premise in the Mishnah, not from his own general view.",
+          "heSha256": "2284bd2d4168449ac968e77ff915dfbf67a2efcd204e028c9dd1f15fa85e4ae6",
+          "enSha256": "9cdd537cc57493eee5d70ba8e96859cef9621f0a367413e5aa271925c744d752",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "49b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c2e0267df80cc89b653cf0c9d34a9f1679ebf4f13e8ba95c834b0a3bd88b30ca",
+      "proposedDraftSha256": "a4741462cba8519de9bc02dbd7c7be5c519790ead39cef5026eb86d12177e554",
+      "textHash": "0a925f78",
+      "reconstructedSourceSha256": "99520086af935b79c03d00f41e076d58972f9c2ef1a4c53bda41cc42e204126f",
+      "words": 435,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 paired segments checked: oven, weaving, monetary redemption, shavings, fragment dispute, chapter closure and Markulis stones.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "ששיפה עבודת כוכבים",
+          "proposedNote": "The supporting baraita speaks generally of an idol, whereas the Mishnah concerns a tree.",
+          "heSha256": "f6582258c3aee716ce1b7c1f6bb505dcf2c80d332791d7cb68e8652426119a17",
+          "enSha256": "c71af856a90cfba7533a5ef3dea08d4165c02146bf4307516ec6ad71696365d9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אין עבודת כוכבים צריכה לבטל אלא דרך גדילתה",
+          "proposedNote": "This corrected formulation reverses the implication of the initial report.",
+          "heSha256": "e8ec2c7def2669d75a801262b616f4e806ea3f28795f5a79672007be154ad55b",
+          "enSha256": "04c40cecb359b2178ad5c54f18b06c25bd85f737578ec185480865cfcb4c419e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דאיכא למימר מיניה נפל",
+          "proposedNote": "The Rabbis’ criterion is appearance of association with Markulis, not merely a fixed distance.",
+          "heSha256": "c8d116508d05a16847953267ad92039fd19e6e9daf03e6a77f87b713f6f9f428",
+          "enSha256": "1d649088e9bd1bac49b8ddeb9bc2000a69a688acca22b84e5da53ecf5a7b68fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Avodah Zarah 49b g271–g274",
+        "source": "הדרן עלך כל הצלמים",
+        "translationDraft": "We shall return to you, All the Images.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "c8737fa6eac44ecbbec9ab9747f1d5e4cc50ebca42b103ef15fd22b7ad7dc707"
+      }
+    }
+  }
+}
