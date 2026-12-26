@@ -1,0 +1,431 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "54a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f4e55b438419e0a82409123afbc75afe0894132542a5fbd95a1df38e4c4d1fbb",
+      "proposedDraftSha256": "5ebaadf8375ce1fe83a7c7fe5b9897443203f6133d6a577bc45a0dfb15c91e9b",
+      "textHash": "2813a213",
+      "reconstructedSourceSha256": "d517f3c72b2d3235c78fa1078c38b852771cd6b7ec604cfcbcb821edd4efad6f",
+      "words": 167,
+      "rangeCount": 12,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: editorial correction, numerical patterns, disputed nineteenth-day inference, fifteen-day count and new birth-day dilemma.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "וארבעה לילות",
+          "before": "twelfth, fourteen, and sixteenth",
+          "after": "twelfth, fourteenth, and sixteenth",
+          "heSha256": "7aeeb646c190d6554daa36d127c32fcfbeae823f8c519ffa5b1dff449627a517",
+          "enSha256": "0f69a36667f607119108a06dafc61a59145c0c7d7ba887be64fd6df4a6775935",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "עשירי מיהא בעי שימור",
+          "proposedNote": "Rav Ashi undercuts a proposed proof through a distinct tenth-day requirement; the first inference is not established.",
+          "heSha256": "3b47217385765ff816be9b762d1347657b4908bcdaaf8c1080f915b694cda91c",
+          "enSha256": "e0b0b58f12359b4dc6d88f4603506629397a37cf68a346e99073ba9fc11caef3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-law",
+          "heEvidence": "ושוב אינה משמשת לעולם",
+          "proposedNote": "The permanent-looking consequence is defined within the baraita’s assumed unchanging numerical pattern, not a prediction or individual medical recommendation.",
+          "heSha256": "5c9604e7030763142946c3c987bd9a90758c32036f45940dfb9b59296bedacc6",
+          "enSha256": "b7e84ef742021cc9c4d197d2431d871483c535e9b8314e1a580a3d394661de0b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "54b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "60d9755f8efe478f3a5f0978d22f056a648f951b4cb735ea5aeb4383af6f55fe",
+      "proposedDraftSha256": "0db50c048c2269fd3a8f26923c69619f9759b2d28f565177966bc7ed3891cc77",
+      "textHash": "ee3d30df",
+      "reconstructedSourceSha256": "e3be1e1a59563543940fdf866a517b35911fbb9951a3157438cfd7ae97efd4da",
+      "words": 338,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 aligned pairs checked plus blank-English colophon: childbirth doubt, alternating examples, wet/dry distinction, verse amplification and midras exclusion.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-law",
+          "heEvidence": "ספק זיבה ספק לידה",
+          "proposedNote": "The case addresses historical ritual and offering uncertainty after loss; it is not a medical classification.",
+          "heSha256": "6fcc2f5729ae1577899e29f68772952f894f5bb7fc346d80a0b128e07047960e",
+          "enSha256": "bd2a9d500a8912442b74568607165e29480ab2c40fc523d1feead4a8ba1588a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "הזוב",
+          "before": "gonorrhea-like discharge of a zav",
+          "after": "discharge in the ritual category of a zav",
+          "heSha256": "0d2414df91ba6225c817f7fad188377ff304d71914018ae455d8dad5125180fd",
+          "enSha256": "2dfca4229e366fffe262a8f447e080e9284d2aa263e05242902a8c951b98634c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "אשר היא יושבת עליו",
+          "before": "And he if is on the bed",
+          "after": "And if he is on the bed",
+          "heSha256": "84c212d7bcf27ae3bc0aebe482fbff113daf7a39898abbc61a75f6c7928a1db2",
+          "enSha256": "6b6a1f4cda22a6503a72d00b558baf59c5321f3505583ad6d47b52317bb2a2f8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Niddah 54b g111–g114",
+        "source": "הדרן עלך בא סימן",
+        "translationDraft": "We shall return to you, chapter Ba Siman.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "6c7bf2bb29dba580337662b7b0ecea4c127ac7e6068ac5724e799f6498c52f77"
+      }
+    },
+    "55a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "aad8210829d3929d81e431240e445bbe3324ed844eb6de65b36672a22dbbc052",
+      "proposedDraftSha256": "c86c87a7ab477b4ca6e34bd2eb8aff01850a8dca4947b59e49be6a23a8c665b6",
+      "textHash": "e11586f4",
+      "reconstructedSourceSha256": "05b20756d75daf90ac296054ee615858fa020577b84f4112f8a79b54ee5de36e",
+      "words": 359,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: heavy-stone exclusion, corpse flesh derivations, crumbling versus dust, competing skin reports, issue impurity and carrying.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דאפריך אפרוכי",
+          "proposedNote": "Distinguish crumbling from material entirely reduced to dust, which is the separate resolution.",
+          "heSha256": "5341ca3ad33f95a7f72775f6eea4c5d8929c084afac3e73c05746ef4c1f916e3",
+          "enSha256": "1a264dd6085bbf794df4a84c66a016abaa25934c3accf0b29e647b9b35b4805d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "שנברא עמו",
+          "proposedNote": "Formation and replenishment are the criteria of the historical ritual-law argument; not a modern description of tissue development.",
+          "heSha256": "69b94f14f9a2af3300ff885c8be4bf577339370aef2952c2b9cd2946d3c9246c",
+          "enSha256": "7c1a35d9e6224a59833c5573d138c06a1a3d139ccaf9e6f10247760b81c7c0a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "כי עבדו טהור",
+          "proposedNote": "The alternative report narrows Ulla’s Torah-level purity statement to processed skin; preserve the distinction from the preceding version.",
+          "heSha256": "82314ecf07d6df0619035827eb30eab2419403a80ec381950bea13afc357a45e",
+          "enSha256": "dc8cba13a04e71220b69ed210c2511d66cda85aeff9c990950fd93c52f6c184f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "55b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9e98d2d823b2e5b87071c59f29837b14c8f80764fad2384d55d8aceca0d172db",
+      "proposedDraftSha256": "8675b1bb150cb4af62b9b86b75292a9fcc1a3b0eaa19655868ba3abbb232d8bb",
+      "textHash": "b907c42e",
+      "reconstructedSourceSha256": "50b0b93f5e6b6d4c1432568982ae48d48b0a3f9da6f670125b02cae747cafdd4",
+      "words": 447,
+      "rangeCount": 25,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: contact/carrying and clothing, count derivation, saliva amplification, fluid-route dispute, nine-fluid categories and urine source.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "count",
+          "heEvidence": "זוב חד זובו תרתי",
+          "proposedNote": "The word count is offered as the possible other use of the verse; the final answer retains the additional analogy.",
+          "heSha256": "b41af78311784829b9ebf5c90e0d3c14773fbee59094c021fa39efa04f984904",
+          "enSha256": "022fa604918280a4a0d9279374a0eb04ca2abd04c7379c0986591f439269857b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ורב נחשוב נמי דמעת עינו",
+          "proposedNote": "The passage cites a historically situated warning as part of a ritual argument. It is not an instruction to harm oneself or a basis for present-day ethnic generalizations.",
+          "heSha256": "fe381f783cd8958a52a5f6bc81b95a3224025f983ed25496b8100de24cef6fd0",
+          "enSha256": "2fd0597646c276ed7263287fb6810871aed115c81e4932fd626ef5899de3df64",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "דמעתא גופא לא נפיק",
+          "proposedNote": "The response distinguishes the material mentioned in the warning from tears; it does not supply medical advice or a means of treating poisoning.",
+          "heSha256": "b493aaaef19e7c64138102ccdedc93305bbf91ce49901335cf4bb94d10712c6c",
+          "enSha256": "86bc052022802f99b510dd643a7c03f052d8e184292b457d4ed13ada4ebcd7bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "037700690eb90cd44d4235778c4fbe4b6ef614bf430c40203659c03471ba502b",
+      "proposedDraftSha256": "22401ffbcd07c61d08b0180bc0fffd788713a1172ed025b5f5c808e8206085d6",
+      "textHash": "e59351a3",
+      "reconstructedSourceSha256": "49ac19f3cbaf0e8c5b2e26bcf3577dab069cf287a52c2c1eb450ab3725949452",
+      "words": 504,
+      "rangeCount": 28,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: source inclusion/exclusion, comparative fluid criteria, intact skeleton versus partial, preparation dispute, decay impurity, retroactivity.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הוא טמא",
+          "proposedNote": "The exclusion concerns the severe zav-fluid category, not the denial of the ordinary liquid-impurity classification or health significance.",
+          "heSha256": "e8e9f17b718b55b8e0b53f56d5dca3d3524ada9921c1adc3a93adc5c499e8425",
+          "enSha256": "268d2f0f9dba65b1462de689e19b9f582e0570fcf1ef26e1ffd12ebfa26eb63f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "חוזר ונבלע",
+          "proposedNote": "The analogy states the ancient legal rationale and is not a physiological or clinical generalization.",
+          "heSha256": "bd47102b08c99139b947374766dbb939107b98f32d89b132a29483cd2b77219d",
+          "enSha256": "ac0a0db8049ef150301f896708ada446a305234d22e3f781773bbf64382f11c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "species",
+          "heEvidence": "זבוגי דמחוזא",
+          "proposedNote": "The named Meḥoza creatures establish the application of the intact-skeleton rule; precise modern taxonomic identification is not required by the source.",
+          "heSha256": "b7180e61cf9ab0bf11ae8542a6e4ec9d1f4e0799155372ba00ef4e8cb05395e9",
+          "enSha256": "691edd47e6307fb64dadbbac622bfc47c4943aba931bd27097c4ad462eed069b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f85f54f64b111d9874918576c896f0b3b6abac6883ba614c1b5aac0b8cd7b37e",
+      "proposedDraftSha256": "f78dd8a96d5b34a271406db4f96ce49d1c6eeed651edee2c2769eb8a93ab8180",
+      "textHash": "0cc3d361",
+      "reconstructedSourceSha256": "d6a6e035c93e88b878bedffa0545000ced036c978ea25d4a0bef64c47dfc9d6a",
+      "words": 448,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "25 pairs checked: examination versus removal, stain timing, moisture, Tarmod attribution, rejected and revised Samaritan readings, grave testimony categories.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "direction",
+          "heEvidence": "זה מקדיר וזה מגליד",
+          "proposedNote": "The order matters: the post-laundering stain is described first; the other is the one that survived laundering.",
+          "heSha256": "10704e12fb157f7bc43be63d77ead4cfb0b393d852df07832d932b465b89ca51",
+          "enSha256": "bfe5aa8fe4263ca6b99782d5dee3d085c0810e1737953b542a14eff7aadf175f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אין מקבלין גרים מתרמוד",
+          "proposedNote": "The local text does not state the historical reason; the Gemara here resolves contradictory transmissions, without adopting a general judgment about ancestry.",
+          "heSha256": "2c20181cd492bde4f059b29096f42b8b2663475c711a60bb0860594df0143bf1",
+          "enSha256": "46481f71ad4d0415163ef24b8322a13d10068b3ccca71f6b7b8df936f3f8336e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שלא נחשדו על כתמיהן",
+          "proposedNote": "The ancient dispute concerns a particular ritual evidentiary presumption for found garments, not personal worth or present-day group credibility.",
+          "heSha256": "6ca65dca7e3d3a4ec56eb3fc640a0732d56caac55d3b03588c12ac9f93eee7ce",
+          "enSha256": "1a7c664356bebca448f6476ab85cbd0ae69a7c129615fb96e5f576567fc7f288",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "57a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8fa468c11d2523b9f52693b8984bc58d64ddc6b41056a415d83ff60fec709625",
+      "proposedDraftSha256": "9832007ab713808c81f7f1b781eda0c9d3a977981a97004dfdaae7760459b151",
+      "textHash": "309ccd35",
+      "reconstructedSourceSha256": "ad0ef380c43c989a9e1291b522b754044a3d987631b677b44940e3c09965d78f",
+      "words": 261,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked plus raw missing-English colophon (H17/E16): burial verse and evidentiary conditions, animal prior birth, grave marking, field definitions and conditional testimony.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "נאמנים לומר קברנו",
+          "before": "and that place does not transmit ritual impurity",
+          "after": "with ritual status depending on which statement was made",
+          "heSha256": "800cfb5541f7f9d53c4218e3dd9a456ff976227cb18046ecab24b6308c7c3e65",
+          "enSha256": "e583220b589d6bbc6f503b509736a02c783f80ee775b27096a8692126037d08f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-scope",
+          "heEvidence": "לא בקיאי ביצירה",
+          "proposedNote": "The local text speaks of expertise in formation; the exact day threshold is explanation, not supplied in this line.",
+          "heSha256": "062526aeab694a5195c5ba9b6b576986c5dd3f387b77d7386002000d0bed9d38",
+          "enSha256": "2ee0acfc6f2b50e77eebea7c91b27adc772a236070707f92b1e4dbc7c86ac637",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "אמר רב יהודה אמר שמואל",
+          "before": "Rav Shmuel says",
+          "after": "Shmuel says",
+          "heSha256": "e8ef925f076da0c2d5ec41dbad49abd63ff47db7935e6789c1b63e14c2065387",
+          "enSha256": "75d128dd101fab72e1eca66e866f2f67db85c7d87774626e3b77cb3bf50fe173",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Niddah 57a g257–g260",
+        "source": "הדרן עלך דם הנדה",
+        "translationDraft": "We shall return to you, chapter Dam HaNiddah.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "39194c62026ecae60d4e19286c53e309a3dfbf6433a6bb43353efea88e6e8ad4"
+      }
+    },
+    "57b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d0421ad0b0c8683972aa93833ebae2cf72ed5f3a420f625e0df58edc29f3d7de",
+      "proposedDraftSha256": "6a6d8119ab600b9cca943a3efb8568cc8cb2408704858fd26a3d5b9a99e7c0d4",
+      "textHash": "788a6ca3",
+      "reconstructedSourceSha256": "72bf18279583a8e184790a405c8fde56dbcf01ee22f03a05361fdbdbe57d44d0",
+      "words": 466,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: stain-location mishna, three verse readings, four attempted proof cases and replies, majority, source alternatives and Torah/rabbinic distinction.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "הדור מי רגלים למקור",
+          "proposedNote": "The account is the Gemara’s historical explanation of attribution, not modern anatomy or advice regarding blood in urine.",
+          "heSha256": "b23491df794efa2b1d0c181e50bb80021fe8ba3d16fa4d13ea2048ba37125d44",
+          "enSha256": "6aaf5a0cebfee8b80c45d581cce31d9a275174c10b96c6fb3efa071952f44142",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-function",
+          "heEvidence": "תא שמע",
+          "proposedNote": "This stain-shape case is offered as a proof and then answered; it does not settle the sensation requirement independently.",
+          "heSha256": "782eb0d7ca84a71e5c35ad07464e9316bdc6e3a346c83a0a7279ba0fd3743e03",
+          "enSha256": "585c065e400091907aa7c3a57fd6a6b1bd36cf6bb9112e5280226d8f62db3306",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מודה שמואל",
+          "proposedNote": "The answer continuing on 58a distinguishes rabbinic stain impurity from the Torah-level sensation requirement, not universal purity in the absence of sensation.",
+          "heSha256": "85c89b2b1c96eeb6b2a49572f0e5b2769b3ecebd9b89cd7ee3322b013ef20edb",
+          "enSha256": "d71fe4b04f3b8199bd07951d36a6c4cb6837628381b461477bede5672cda68d6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
