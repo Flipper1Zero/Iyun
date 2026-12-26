@@ -1,0 +1,485 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Bava Kamma",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/b/bava-kamma-f0f11e.json",
+  "witnessSha256": "4a062ea9aab999b7125f4d53014b1b81e76654437f7ef13e6a8a97b902e6d1c4",
+  "readerURL": "https://orbitdodge.com/texts/daf/bava-kamma-f0f11e.json",
+  "readerSha256": "15d4f793aae80af0c395a65966193794734ae07a4d4b9fb055e56498316ed608",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi, Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "humanSignoff": false,
+  "reviewed": [
+    {
+      "daf": "46a",
+      "segments": 14,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "46b",
+      "segments": 15,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "47a",
+      "segments": 11,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "47b",
+      "segments": 21,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "48a",
+      "segments": 19,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "48b",
+      "segments": 23,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "49a",
+      "segments": 18,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "49b",
+      "segments": 17,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "ref": "46a:2",
+      "kind": "citation-drift",
+      "proposedIndependentCorrectionOrNote": "The pinned Vilna reference in the discourse line cites Exodus 21:29 for ולא ישמרנו, while the comparative witness cites Exodus 21:36, where this wording belongs. Leave the Hebrew source unchanged; the annotation avoids repeating the questionable citation.",
+      "referencedSegments": [
+        {
+          "daf": "46a",
+          "segment": 2,
+          "hebrewSha256": "2ebf9cd4567cc012c1ffad1b0786e1522049cc87afda5c1b6722f43a234b7670",
+          "englishSha256": "0afca2c1b20c5018736df0eee08ab05c314b82038dd00c97fdd5bb00beff0bc6"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "46a:7",
+      "kind": "annotation-temporal-scope",
+      "proposedIndependentCorrectionOrNote": "Uncertainty concerns whether birth occurred before or after goring, not whether the cow had been pregnant.",
+      "referencedSegments": [
+        {
+          "daf": "46a",
+          "segment": 7,
+          "hebrewSha256": "b4acd1aa2505c5bc3abdef7be88ea2fb7b0a24eb44f354d225fb9bfaa3ca53b3",
+          "englishSha256": "e68be22303808ada469675d080f7770861a2dabbc5a3c338e0bc5cbf0f33bd97"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "46a:8",
+      "kind": "annotation-payment-ceiling",
+      "proposedIndependentCorrectionOrNote": "The converse case concerns sources of collection from the two animals. Rava ultimately explains the quarter as an alternative when the cow is unavailable, not an added quarter above half.",
+      "referencedSegments": [
+        {
+          "daf": "46a",
+          "segment": 8,
+          "hebrewSha256": "8b50d3b5cc83d4a5df0d1a58e651ced91cb5e8ac097b7801412055da3fceb965",
+          "englishSha256": "710f4d1d54d73333c9511faed5631968e584f15997fb7f98ffe21c8d8529f71e"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "46a:12–13",
+      "kind": "annotation-idiom",
+      "proposedIndependentCorrectionOrNote": "רדיא refers to plowing, not ripeness; the debate examines normal purchase purpose and price.",
+      "referencedSegments": [
+        {
+          "daf": "46a",
+          "segment": 12,
+          "hebrewSha256": "7c3bdd7297ecfb0b314daa8060eb901dac6073cb9b9e22de0e573189fc5917aa",
+          "englishSha256": "ced1f5c1237199f7e6c4a2748f72df1a0e456cab6a78f5eec1316a1dbbf5ba22"
+        },
+        {
+          "daf": "46a",
+          "segment": 13,
+          "hebrewSha256": "13bf443c08d16309b75be5758b6e09e82eab45d1b8530ef28316b9178a8530b3",
+          "englishSha256": "a122df172b41dfba1f849ccf8ca3107c3ea34332794dfcc302ea7155160dd59a"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "46b:9",
+      "kind": "annotation-arithmetic",
+      "proposedIndependentCorrectionOrNote": "The objection is that half plus quarter equals three quarters, exceeding half damages, not that half itself is unexplained.",
+      "referencedSegments": [
+        {
+          "daf": "46b",
+          "segment": 9,
+          "hebrewSha256": "8b91429b863961cd1740885211c91226f6085a822415aae1a4b56ab7251d939f",
+          "englishSha256": "18613e8a27240b09792cc9d89fdf0965e079229e79b0769197497bcfddc6c258"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "46b:12",
+      "kind": "annotation-speaker",
+      "proposedIndependentCorrectionOrNote": "The injured claimant demands proof of a partner from the cow owner; the old summary reverses who bears the burden.",
+      "referencedSegments": [
+        {
+          "daf": "46b",
+          "segment": 12,
+          "hebrewSha256": "7b4e1e856198a271f57d5dd284290ee6a4003161c6fbce11c801625a38b837ce",
+          "englishSha256": "41d6202629ec79a0671c2fe3faa944c6a840d63745637bf1590b97618fe06ee2"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "47a:8",
+      "kind": "annotation-omission",
+      "proposedIndependentCorrectionOrNote": "פיטמא belongs to the owner of the cow; the dispute is over נפחא. Separate these categories.",
+      "referencedSegments": [
+        {
+          "daf": "47a",
+          "segment": 8,
+          "hebrewSha256": "2611ba5a9f2b5c9d886d57b7b7971d344c2a4e892fa342c7d93e513c02354f51",
+          "englishSha256": "40156c5bf2c28c3e0fa5187295ddd36ceaccd293ecc363b1d052334820038438"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "47a:9–10",
+      "kind": "annotation-polarity",
+      "proposedIndependentCorrectionOrNote": "The injured owner and payment obligation change according to permission and direction of damage; the old summary incorrectly says the goods owner pays with or without permission.",
+      "referencedSegments": [
+        {
+          "daf": "47a",
+          "segment": 9,
+          "hebrewSha256": "3fe26f6425a53d10e420e0c31806cc92a1a012ff1673189f169b14f4938eb266",
+          "englishSha256": "9dd747948843923412e4097f4c7b2435a4b3c0ce0aa45ce24ae3257eefb318f2"
+        },
+        {
+          "daf": "47a",
+          "segment": 10,
+          "hebrewSha256": "a9d2cb820a8de8a6e64ab16c46416a59a31d6b28243304efb0ec55d388b78675",
+          "englishSha256": "6ab556702d6eb38fb6e91085ca3b1eb51da010c40adadc783506852535a03554"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "47b:7",
+      "kind": "annotation-scope",
+      "proposedIndependentCorrectionOrNote": "Rava interprets the anonymous opening as consistent with the Rabbis, without extinguishing the explicitly named contrary view of Rabbi Yehuda HaNasi.",
+      "referencedSegments": [
+        {
+          "daf": "47b",
+          "segment": 7,
+          "hebrewSha256": "13c06f70e211130de4a72bf97c443b82d4823c7057253b8e1e076450cf9dc33d",
+          "englishSha256": "f8bb11c956725da64a9303bd9232a8bc5d85d5d207489589bb182fc79e524bab"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "47b:9–11",
+      "kind": "scholarly-context",
+      "proposedIndependentCorrectionOrNote": "This is an ancient civil versus divine-law liability discussion, not animal-care or food-safety guidance. The annotation preserves the inferential alternatives without reproducing hazardous details.",
+      "referencedSegments": [
+        {
+          "daf": "47b",
+          "segment": 9,
+          "hebrewSha256": "6624980800aead50763f652b1f117f09b5751e80c4b28289284c5bd49134a807",
+          "englishSha256": "30a9ab5ccf6f6af69bc1be54ffa89510172a2bd8a635c004d75ff6baff433db9"
+        },
+        {
+          "daf": "47b",
+          "segment": 10,
+          "hebrewSha256": "5f22743df364d895f5b0543988a50598429ef8673d29328a2b1bb02e549986ea",
+          "englishSha256": "2c177b8a60ef2907ce0f66e8cebb156ac5e6ed99e944efb91a400c9002dc5d93"
+        },
+        {
+          "daf": "47b",
+          "segment": 11,
+          "hebrewSha256": "ed3de6d772bb733f38b5c96aca277645009fe5be0128b1457928faf430cf209c",
+          "englishSha256": "8ba7b0e3fec18d3cb18e35d3980494f1956ca8807c25089b0933ba98db1b2e58"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "47b:14–15",
+      "kind": "annotation-argument",
+      "proposedIndependentCorrectionOrNote": "The questioner draws a linguistic distinction from the missing term בהן; the respondent rejects it. They should not be merged into a single assertion.",
+      "referencedSegments": [
+        {
+          "daf": "47b",
+          "segment": 14,
+          "hebrewSha256": "69f91bc8050f8172cb3bcbf91a923a8df9ce7217e0d1b33fc63ad2c1d82d4884",
+          "englishSha256": "c8ae543048247756ae9dc6f1a0d760657c88e913ca033494377ce790fbfe7563"
+        },
+        {
+          "daf": "47b",
+          "segment": 15,
+          "hebrewSha256": "591bc693384698094c1e36f976ed901e8a83c65c21ecf2eefd5afc01413d232c",
+          "englishSha256": "044ed527fd483d5fb735e7b1a2cc5737a9b61174a94f7acdc004b9b5d00a46f1"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "46a:6",
+      "kind": "Hebrew-only colophon",
+      "proposedIndependentCorrectionOrNote": "Ancient chapter-closing Hadran, comparative English blank and reader filters this leaf. Independent literal draft: We shall return to you, The Ox That Gored Four and Five Times.",
+      "referencedSegments": [
+        {
+          "daf": "46a",
+          "segment": 6,
+          "hebrewSha256": "e58e8b60a7612ba37ab077f090cde55c5559421cfab89b24b86dc46154750562",
+          "englishSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "independentHebrewOnlyDraft": "We shall return to you, The Ox That Gored Four and Five Times.",
+      "status": "fresh-draft-missing-witness"
+    },
+    {
+      "ref": "48a:9",
+      "kind": "annotation-polarity",
+      "proposedIndependentCorrectionOrNote": "In the cited baraita the householder is exempt if his animal eats the wheat; the woman is liable for injury without permission, implying exemption with permission. The old summary conflates the two clauses.",
+      "referencedSegments": [
+        {
+          "daf": "48a",
+          "segment": 9,
+          "hebrewSha256": "208d33fac4a6222c58163fc783d732ed73b62d486874ffd1327caf29e6bbc2bf",
+          "englishSha256": "5093a6c4559720dd1eccc1870de789f95c368af4ba94a16cef084416a4392862"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "48a:11",
+      "kind": "annotation-omission",
+      "proposedIndependentCorrectionOrNote": "Rava divides responsibility between the animal owner for courtyard damage and courtyard owner for damage arising from the remaining pit.",
+      "referencedSegments": [
+        {
+          "daf": "48a",
+          "segment": 11,
+          "hebrewSha256": "218677fc7386096809bce0d42b95d751358bafbeec1387aa6c4ce2aaf09a358e",
+          "englishSha256": "f8ae29b30872cb8a32451755266622a29ff8999e93873f950779637bbd0f41cc"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "48a:12",
+      "kind": "citation-drift",
+      "proposedIndependentCorrectionOrNote": "The comparative English labels the quoted verbal phrase “open a pit,” whereas the Hebrew quotes כי יכרה (dig a pit). Both occur in Exodus 21:33; correct the English citation phrase only.",
+      "referencedSegments": [
+        {
+          "daf": "48a",
+          "segment": 12,
+          "hebrewSha256": "f10f4c0b933a027fad4e6022e83c6a0363b8b838b81a8987beefeff44d1c0d75",
+          "englishSha256": "9f910f2eb0834cc2447fc44d03275971009db7514fef0fb6c30cc51989c93d44"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "48a:17–18",
+      "kind": "annotation-agent",
+      "proposedIndependentCorrectionOrNote": "The entrant is liable for injury to the resident, not for his own injury. The resident’s exemption is immediately qualified by Rav Pappa’s knowledge distinction, not a license to injure entrants.",
+      "referencedSegments": [
+        {
+          "daf": "48a",
+          "segment": 17,
+          "hebrewSha256": "1eaf210a7736d5e3131959a93a21c517486d1f4a4eda7985c11cc808ff9e23ab",
+          "englishSha256": "e0a10bbfc63a991658bebd100fde206cc1ae2ff8eb7435844d880722c2746f09"
+        },
+        {
+          "daf": "48a",
+          "segment": 18,
+          "hebrewSha256": "85fd85054f5a5ed907613e2b4ad39accbb3529cd8fce90051b1e2bda7fad836a",
+          "englishSha256": "58d84fb5743a2a5524948d9fce9197b9986a6a91eccd95c609e4a28b0684832e"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "48b:2",
+      "kind": "annotation-category",
+      "proposedIndependentCorrectionOrNote": "The animal is classified as Pit and water as utensils, not the carcass as utensils; clarify the initial transmission before its rejection.",
+      "referencedSegments": [
+        {
+          "daf": "48b",
+          "segment": 2,
+          "hebrewSha256": "928442dad89cc795ee3a9c27ca6b2da0a5f2761c84342057c1f613291c7397ab",
+          "englishSha256": "a614f2ff651225e7b5f5e32b6fb7ecd9e707307260681ec0c0ee2f7d6ed33e35"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "48b:13–17",
+      "kind": "annotation-rhetorical-structure",
+      "proposedIndependentCorrectionOrNote": "The alleged contradiction is between default implications of the first and latter clauses; the explicit instructions are not themselves contradictory.",
+      "referencedSegments": [
+        {
+          "daf": "48b",
+          "segment": 13,
+          "hebrewSha256": "95b92abbd4913c527ffcee08ab1315e5120e2572e23155380d6e3b4dd2fd7918",
+          "englishSha256": "5289d34ff00ab32a594cc8124d945e3e7bbfce458d25d6cb67d5d68747aa1625"
+        },
+        {
+          "daf": "48b",
+          "segment": 14,
+          "hebrewSha256": "d8be2cbdfdc9c4d260e4de2629a0763cd598ec236fa3c8f5e0e36ae6ad536dd8",
+          "englishSha256": "c1d40147b36878241ac0efbf89f88be1c37bd0a84ed53555cdbf08ab76644e1c"
+        },
+        {
+          "daf": "48b",
+          "segment": 15,
+          "hebrewSha256": "8e339af90c5cc51df812c6aa53ab3ba3523372e0fe0a87032a5037d343e1a31f",
+          "englishSha256": "87579dab7f6edeb7b7f266fade297528b9babdbdfd1bce78bf5e282e48ba58a0"
+        },
+        {
+          "daf": "48b",
+          "segment": 16,
+          "hebrewSha256": "676b0b87697155db3f738faedf0a31e743140cf4efffbb7d1c9197deef9d0b76",
+          "englishSha256": "92a0396116a5f80a92ffbc823189072da8bb58630e63c67a8d974d398d825745"
+        },
+        {
+          "daf": "48b",
+          "segment": 17,
+          "hebrewSha256": "3556c855ac39f06ef7c1f01e1d4222a5113d742f006d05feaac5e5267d80125d",
+          "englishSha256": "5c8ef73f352e69ed077da6e36b4482b88c4285b6c93b5200c6407dcecf423c5f"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "49a:2",
+      "kind": "annotation-scope",
+      "proposedIndependentCorrectionOrNote": "The exemption in context depends on the heirless husband and temporal circumstances, not the woman’s status alone.",
+      "referencedSegments": [
+        {
+          "daf": "49a",
+          "segment": 2,
+          "hebrewSha256": "0f4a61cc56c692e40495dbd959f0b634eaba0a94ad11d945b7dc2811ad5b0bea",
+          "englishSha256": "b8181c9a920e84f7f7b47a0a5b3125cf8731c96eef2423b2b44ee1448380c7e8"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "49a:5",
+      "kind": "scholarly-context",
+      "proposedIndependentCorrectionOrNote": "Rav Pappa’s reasoning relies on historical ownership categories in ancient slavery law. Preserve attribution and distinguish the ancient legal framework from any modern racial or human-worth claim.",
+      "referencedSegments": [
+        {
+          "daf": "49a",
+          "segment": 5,
+          "hebrewSha256": "7fa0413ca046d251afb1752d330a7f79e273338c5a4de6e2c8e4b184e4a20d7a",
+          "englishSha256": "023f47dbaa13c3954a725d1b363b8ddb5ed122515c29a3dfcad8e3fd752cba55"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "49a:9",
+      "kind": "annotation-polarity",
+      "proposedIndependentCorrectionOrNote": "The question challenges treating appreciation as belonging solely to the husband, rather than asserting that the wife receives none; the conclusion divides appreciation.",
+      "referencedSegments": [
+        {
+          "daf": "49a",
+          "segment": 9,
+          "hebrewSha256": "3f9ac54e0ec9aebce731596a860ef8c37d2eb5d8b68963adc3fe0594aa24f696",
+          "englishSha256": "775829cdb0f5b31fcc4964762559adce784fcfa2e11a5c8cf7ac42d22683926b"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "49a:12",
+      "kind": "scholarly-context",
+      "proposedIndependentCorrectionOrNote": "The two baraitot make historical valuation assumptions; this passage should not be presented as current medical guidance.",
+      "referencedSegments": [
+        {
+          "daf": "49a",
+          "segment": 12,
+          "hebrewSha256": "4a867910218f89c10f084d2a6b4444078a718adbb26fc40b74c2dd27b22567ff",
+          "englishSha256": "fc1b7601c2c5ef0201a2f6f466e939fb5e26b84a0092bc8ad917861c69a1dd7f"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "49a:14",
+      "kind": "scholarly-context",
+      "proposedIndependentCorrectionOrNote": "The verse is interpreted in relation to causation for compensation; preserve the ancient legal discussion and refrain from restating physical details as practical injury or medical guidance.",
+      "referencedSegments": [
+        {
+          "daf": "49a",
+          "segment": 14,
+          "hebrewSha256": "5b16517e3eda8ed06c71baec0635fc0c31732d8c58ee8589b3bd1bbf67159137",
+          "englishSha256": "d3e4a7ecdb5c82089fe13c24dace5a23a0141eb0446c54f6d8a96147b9a0d657"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "49a:15–17",
+      "kind": "annotation-recipient",
+      "proposedIndependentCorrectionOrNote": "Rabba distinguishes injury before and after the heirless husband’s death. Rav Hisda rejects the latter entitlement. The cited baraita pays the husband’s heirs, not the woman, for offspring compensation; the latter is central to the objection.",
+      "referencedSegments": [
+        {
+          "daf": "49a",
+          "segment": 15,
+          "hebrewSha256": "c079c1b0b162fecc6de59637576da309c55e13a9160be178c7efa4f62181f513",
+          "englishSha256": "c370febd49eec97a36982bd5d533d948b46b8519c6e97381a570c377e04e9410"
+        },
+        {
+          "daf": "49a",
+          "segment": 16,
+          "hebrewSha256": "2b111a9d84b630260e9be0b8524e27bc824ae18520a118f0cd0dc68290d98a43",
+          "englishSha256": "d5d196fb397553d65263439133c2bd0a55a19c8418b13a637cd46f4015d92224"
+        },
+        {
+          "daf": "49a",
+          "segment": 17,
+          "hebrewSha256": "25f3241002ab92b8ca206dfe4f9ccc1e165795af61ac658a41441fe36eaefa80",
+          "englishSha256": "916bf34945bf7d719503ca566393c093514a01a5e2a59bed1b245f522f4ea7d2"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "49b:11",
+      "kind": "annotation-agent",
+      "proposedIndependentCorrectionOrNote": "The debtor (the convert) dies, not the creditor holding collateral. The incumbent creditor retains value of the loan and the other acquirer receives the remainder.",
+      "referencedSegments": [
+        {
+          "daf": "49b",
+          "segment": 11,
+          "hebrewSha256": "1b3383bd0ec60c30c96375a5ad9c077911aea3d9e3f9d382569492da02123533",
+          "englishSha256": "6b967b4b1252bc202da3dda5ea2dc6199c5d438fdb1d18cf2853a4dbeb20a2b3"
+        }
+      ],
+      "status": "draft"
+    }
+  ],
+  "method": "Source-reviewed every aligned segment; independent notes, original attributed witness unchanged."
+}
