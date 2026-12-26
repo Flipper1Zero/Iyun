@@ -1,0 +1,434 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "2a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b3c73b9e4bdedad1c4633155a0b6bab296826551d40f252aa98f80873b96743f",
+      "proposedDraftSha256": "aa700e633e30eee1a9a7bc6b7976c57ab209d49cdb8ed3e540380bf248ae4310",
+      "textHash": "b678f7af",
+      "reconstructedSourceSha256": "ef1ddaaaf017e7da34652a60ab9e8429436337559ecf95acfefccb120fe0ecc8",
+      "words": 176,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs: anonymous validity vs fulfillment; Rabbi Eliezer, Yosei and Shimon exceptions; but wording and Rava’s subsequent intention rule.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כשרים אלא שלא עלו",
+          "proposedNote": "Distinguish ritual status of the offering from discharging the obligation; subsequent named tanna’im dispute parts of the initial formulation.",
+          "heSha256": "87e8b86db6b3d35db512f4ff1cba0cc12cc5e08001ad04c6252ced72cd833a44",
+          "enSha256": "469bc532e78da60eafade4fc64c099b092a10189cb404d221b5ceb87cafaa957",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שמעון אחי עזריה",
+          "proposedNote": "The hierarchy examples continue Shimon’s position, not the anonymous first tanna.",
+          "heSha256": "a89ca6d493655c2e9926cac7d722764f64c1e5c6ac99ea99596692ab8e202035",
+          "enSha256": "e13449dbaae9fa8946d3d51b13b3bf68d69dcfd74c4f5cc5c9b9cf5a1a28a743",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אסור לזרוק דמה שלא לשמה",
+          "proposedNote": "Ancient Temple ritual classification, not a procedure or instruction for current animal handling.",
+          "heSha256": "5aa21ea1cb6c265371f22af9559b43a34fe78675fe933240dc50767bae987ff1",
+          "enSha256": "58cf062f28e44fcb1061c9a64eec1de4d15ff29353cd7acd4e2acf36330891be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "2b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "167200fe276ffbf0928b270d6ee170e58346e5673f47c07668fb3a7153d7d3ae",
+      "proposedDraftSha256": "20d0bd5d67519a91e73317d3986b696cf5174bc34990c7ba001f50ebd2703083",
+      "textHash": "5c67ef19",
+      "reconstructedSourceSha256": "7c310cb77b94bc706c640cede28c4aec3d3d96b2f54f499fb3fe3372f7b3068e",
+      "words": 305,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs: gift vs vow, unspecified sacrifice contrasted with divorce, rejected initial and final intent inferences, accepted court stipulation proof and rejected scribal exercise.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אשה בסתמא לאו לגירושין עומדת",
+          "proposedNote": "An analogy about legal designation of a document, not a characterization of women or contemporary family law.",
+          "heSha256": "1c10d17d550283713fcc11f3cf227a9738fe4cc942fcd5a4cd7ec346fb856a46",
+          "enSha256": "a6520aa773ad75d367fa92180a1c901bd476ced1662216834f9e3e78f31d4c34",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "על דעת ראשונה",
+          "proposedNote": "Proposed alternative explanation for this one mishna, not an independently established blanket rule.",
+          "heSha256": "b5d89e5942ab4eb366756db6ffb32612ddfae0407e9e7860a1b499eeec73cb39",
+          "enSha256": "58dabf9efe0843493b3f1d3dca543ef50d15dd8bfede8627d84b467dd0b80b7e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לשם ששה דברים",
+          "proposedNote": "Ancient Temple categories, not performance instructions.",
+          "heSha256": "6ea487bad328957fa0c8ad376187bbd117de86a96e6fced93d4f57843e4b9f2d",
+          "enSha256": "3c8075f0080c631f0c88fe731bc3b9baa75e35513e0f609a5c91c5373df7ae40",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ea48e2b5b8019fe34d4976c08c62539e3ff55f629bb29fd40eb44cd1bace4604",
+      "proposedDraftSha256": "a36655c37af21112fd4f1f6b31feae56cab74887119c5f3a0f28411bb0148ea3",
+      "textHash": "e06ae4b7",
+      "reconstructedSourceSha256": "17caa41f0bc6ef4bde1de5efffcac27c4fa70905b91d1df7e028d40ba22e7568",
+      "words": 278,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: increasingly specific divorce forms and failed alternatives, blank operative clause proof, two Rav contradictions and partition/vessel comparison.",
+      "translationIssues": [
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "כוורת שהיא פחותה",
+          "proposedNote": "The precise object described by kaveret varies in interpretation (basket/hive-like container); witness calls it a round barrel. Avoid treating it as a modern technical specification.",
+          "heSha256": "4df07c2a5d3fc1816f7942ee1e6b736a1d29de39904f1da9161667b7d3a88408",
+          "enSha256": "5df8f0dcc712dafd963c4244e6857d5fae9a3235bcfde2f08a2c86ca3b2c9d1e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "גט דל גויה מיניה",
+          "proposedNote": "Ancient marital-document classification, not a statement about people’s worth or contemporary civil divorce.",
+          "heSha256": "06ca6f6cbdf06579f6df6b751b629b433f46687a775c3ad0cce0a20756b071ea",
+          "enSha256": "a24d21dd93927b3b33a6996ec4a8b4ab04448c790193de82c12d15afe5aa8359",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5c499ddd91d3f81e3de2bbd3f2d0a229afc41d2c65cec3d4f6da5058341cd458",
+      "proposedDraftSha256": "16b2c5d2654500ff9c5886be51bf7525aea5f671c7a919104f349a2388dd3c78",
+      "textHash": "063f8d23",
+      "reconstructedSourceSha256": "ffc7dfd4b7d41d1fd0fab6b8987f093eb8feaefc16a40daef3e34d5b045a3564",
+      "words": 263,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs: scriptural limitation of improper intent; clay case; type and owner deviation inverted, distinct verse proofs; four readings of interior.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "scripture-phrase",
+          "heAnchor": "וכפר עליו",
+          "before": "“And he shall be forgiven” (Leviticus 4:26)",
+          "after": "“And he shall make atonement for him” (Leviticus 4:26)",
+          "heSha256": "ab654b6635d9cea1cda561a670f368dce02be17ef472e66e1edf694c2924593e",
+          "enSha256": "19294f2bbda517ba997c6681910b3a2e2edb082582a7b6c9d300416ca0c6cc38",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "interpretation",
+          "heEvidence": "ארבעה תוכו כתיבי",
+          "proposedNote": "The four counted forms include scriptural word components as explained by the witness, not four standalone occurrences of the exact same printed token.",
+          "heSha256": "1c77b71b32e3ce8f8f9d02df570beff2f876eae8ae99b83eb6df8adca55d82a6",
+          "enSha256": "6057b848d7e3c3754d55cc7afd617d26dbb261d1c9224f536a06ace6ca5cdcdf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אוכלין שגיבלן בטיט",
+          "proposedNote": "Historical ritual-impurity hypothetical, not food handling advice.",
+          "heSha256": "779c51dc2398fef9c9aa684bf37f8ad7b138904e9d49a4ace778725b58232cfd",
+          "enSha256": "8893061612584686d7c1be1451c297af251b2aff49ec516f18dc2ed1d3877e67",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "522951416b23d17fe1a8bb34e882b401d8c5f725762bdc71a042020fa1dc9f14",
+      "proposedDraftSha256": "357243aaf967cdd178367c42c846ed081509107183f575fe5ba09e114c16570a",
+      "textHash": "0b45a397",
+      "reconstructedSourceSha256": "3ad74874339ce3afe607721331a4f6d86b84a4596b797af1440e38785c6d9ecf",
+      "words": 355,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 27,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "27 pairs: distinct derivations for four rites, scriptural reuse and thanksgiving comparison, owner-intent analogy and four distinctions challenged next.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פסולה בזר ואשה",
+          "proposedNote": "Ancient priestly eligibility classification, not a general judgment of ability or status.",
+          "heSha256": "037d13df26c87f486685f68e79334c72808af3cc97fa38686f0204d764e0470d",
+          "enSha256": "9d416c54874f44f22eea8a043152ed56c0a1f1172d5b429080b71edbd9271ec8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "חייב עליה זר מיתה",
+          "proposedNote": "This clause concerns ancient non-priestly service and heavenly liability, distinct from the outside-Temple liability discussed on 4b.",
+          "heSha256": "b2a68119e5104ba79a4320b45cdb78022f9eef947b9c1f0809bd47b93df63258",
+          "enSha256": "f4d3a18dddf479148296f034d308e89cf93f19f3553bd2fb0484ff2f900c0b22",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הולכה לא תפקה מכלל קבלה",
+          "proposedNote": "The derivation groups conveyance with receipt for the intent requirement; not a claim the two acts are identical in every respect.",
+          "heSha256": "005ead77191839fd31e75e27aad03193d064676b21e48110210da0cd08db5e3a",
+          "enSha256": "58107eb16cd4ae68861d8a857312e80d936d5bbcd0d9bd8778604f692af807c6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 25,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מה לשינוי קודש",
+          "proposedNote": "Four objections to analogy, two qualified on next side.",
+          "heSha256": "f92d6ee5cd4d0a7b6845feac466b94097afb549be69e7f518f113448958cd9ca",
+          "enSha256": "c300c9e9bc7b5e5fa348a1366f98b18a56d225c3e49ef7023a31e4840f959222",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1f0d41ab66562ba1f14a3b4f08695a80059a315b4c5fcabdf4c4564179ea36fa",
+      "proposedDraftSha256": "7167b8ec943ca1c13437b5a590824c2aec2055cd2598f9f68993d67cd926664b",
+      "textHash": "872fda10",
+      "reconstructedSourceSha256": "f8277e3e46e4a1a0e701c411c33b87406b0c6651e0cf29a3f9fcbdcd17936c8d",
+      "words": 468,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 28,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "28 pairs: distinctions reviewed, separate owner-intent sources, incomplete generalization discussion, competing similarity criteria and alternate unresolved version, extension to all offerings and need for two verses.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "liability-terminology",
+          "heAnchor": "שחייבין עליה בחוץ",
+          "before": "death at the hand of Heaven",
+          "after": "karet under the outside-Temple offering prohibition",
+          "heSha256": "abd0b72c8ce2238bef6363843485193e96ab93c882c3fb0533f9a13545486298",
+          "enSha256": "1c9537123654a27be8976b9fb236aec8132eaa121744ed57ded87b1e94ad47e1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "draft-correction",
+          "category": "liability-terminology",
+          "heAnchor": "וחייבין עליה בחוץ",
+          "before": "liable to be punished with death at the hand of Heaven for performing it outside the Temple, so too",
+          "after": "liable to karet for performing it outside the Temple, so too",
+          "heSha256": "d90adcce6c263313563da33d6e4c8cd1f3c3f3d089af8e18dd24deba3b8eaeaf",
+          "enSha256": "ab141ebc94cff967125538b5f7dbe878e3e7100613ce6f4b21d755638b6aa1a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "draft-correction",
+          "category": "liability-terminology",
+          "heAnchor": "וחייבין עליה בחוץ",
+          "before": "liable to be punished with death at the hand of Heaven for performing it outside the Temple is included",
+          "after": "liable to karet for performing it outside the Temple is included",
+          "heSha256": "d90adcce6c263313563da33d6e4c8cd1f3c3f3d089af8e18dd24deba3b8eaeaf",
+          "enSha256": "ab141ebc94cff967125538b5f7dbe878e3e7100613ce6f4b21d755638b6aa1a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו במילתא",
+          "proposedNote": "Preserve the alternate unresolved reading separately from the main reading including both rites.",
+          "heSha256": "34d6a60a381a70c858ba4b92f04b7faca77cbb505bbff5453318ae6de91ea509",
+          "enSha256": "5cc499ba2e8fe67751710a20382c02c3b911528f4a4f09d5c903967ee7cd2383",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 24,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "היקישן הכתוב לשלמים",
+          "proposedNote": "Historical Scriptural interpretation of Temple ritual categories, not practical instructions.",
+          "heSha256": "2bb7be2f261f9567b11b8097b539b23da47fd49f3967a49cac3b4dcb5fce2156",
+          "enSha256": "aa6f7a8902c05c0db6d4bbe55c364ab1913cdbcc2ce285a1905ab46ac4a78793",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d0d02f78714739ddd9307dd5063a9c761e6838863ec0b1e2a3a54e5a59ef2d14",
+      "proposedDraftSha256": "36167a0333430ba42e79948bf1884ca881c72394596af2dafbb73fb047f071c4",
+      "textHash": "acdab630",
+      "reconstructedSourceSha256": "6a2417925502fda42c1f4a35bcd5147ecbccacdfb71980d10e1e7baf0767222f",
+      "words": 281,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: two verse dependence, Reish Lakish and speaker variant, two students and Abaye, proposed shared features repeatedly challenged.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "speaker-variant",
+          "heEvidence": "רבי (אליעזר) [אלעזר]",
+          "proposedNote": "Pinned unpointed text reads Eliezer, corrected witness reads Elazar; later references also use Elazar. Preserve the variant explicitly.",
+          "heSha256": "bc6886c81b90f6d80062bbf77b01d24806f0897c2235f9c2899ed3185a0c6962",
+          "enSha256": "5f4e5639bc010073cf3e54e9609d40a4f3aaee3bb2378c040a248a83f51ef29e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "האשה שהביאה חטאתה ומתה",
+          "proposedNote": "Ancient ritual liability after childbirth and death, not contemporary medical or legal advice.",
+          "heSha256": "bc6886c81b90f6d80062bbf77b01d24806f0897c2235f9c2899ed3185a0c6962",
+          "enSha256": "5f4e5639bc010073cf3e54e9609d40a4f3aaee3bb2378c040a248a83f51ef29e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קל וחומר מעולה",
+          "proposedNote": "Proposed a fortiori inference subsequently challenged; not the final proof.",
+          "heSha256": "d98c68f6cdcf60ae1b58c9f31e125f27494ef6942a66035648a8d8c33d6eef5a",
+          "enSha256": "cbd2a5f5ffe475450c13624ca8f90e2c619feaefd7f6d0b1775ae914c97f3ce5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a06ecf3cdfc9a806d35b8944b79528c7389212621e98998b9f0e506dfa177237",
+      "proposedDraftSha256": "25fbe18fc4787cd3d209fc61840991cd0423e26600415cc78abb7ba10d891178",
+      "textHash": "dbc20145",
+      "reconstructedSourceSha256": "834d43151b0a4cd04838fdf6c863c3b5ad6cd1a60ec0b324957b64739f193189",
+      "words": 321,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs: shared-feature analogy rejected, Rava’s juxtaposition, leftover offering and pronoun distinction, consignment category, heirs and acquisition contradiction.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "textual-mnemonic",
+          "heEvidence": "הנ״ש בש״ר",
+          "proposedNote": "Mnemonic is not itself a legal proposition; retain as printed.",
+          "heSha256": "61473f27cac72ae7314ac6a71daeedc596bc49c059546b594690b90a50cf2b46",
+          "enSha256": "abdadd1bb5a59ed0e795dbf7c75a8cfc666cde046bcf2dd1be78ee80e62d61ae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "יולדת אם היא ילדה",
+          "proposedNote": "This argument is about who incurs an ancient ritual obligation; not a general claim about women or children.",
+          "heSha256": "70f291d2e8e5532d4cbe087c4e269fe90ace231a9bd2dea1789bdae3524c8a2b",
+          "enSha256": "4685abc35545b21335ff97a63c3f545f6abe37afea4ff275e25979622f15907f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אין בו שותפות",
+          "proposedNote": "The inheritance issue remains under discussion through next side; do not mistake either challenge for the conclusion.",
+          "heSha256": "6d9ea19c5a46f132c9fc3dbb9569ad1dafa08aad58ed33a5677468e74b266284",
+          "enSha256": "8f0ef960c13511051ec419d8f11bd5cbf623b3063de00636a61fee8d6b757350",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
