@@ -1,0 +1,421 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "86a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "84fa420b3be7dc215c792a112e19856e3fdd2c8061a837f6e16aecae3eded4b2",
+      "proposedDraftSha256": "7a5c126c0ac154bbeaea08749e26bc357ca1d4afefcc17f15ee8fa5d5e04168b",
+      "textHash": "801f6582",
+      "reconstructedSourceSha256": "4d0089d24f79128333415d6b33d9e4c3d10943ed0f7df8c4e49be58b83feda5c",
+      "words": 313,
+      "rangeCount": 25,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs: competing readings of separated portions, challenge to Rabbi Zeira, correction of baraita, Rabbi Elazar disagreement, midnight introduction.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואפילו פירשו",
+          "proposedNote": "The final words are an objection, not a declaration of Rabbi Zeira’s rule.",
+          "heSha256": "6e8efb0a968521a3dcf6e1da9f20da9f01ed200acfa7db72436454dd637d6901",
+          "enSha256": "32f1be40429cdd2b9e219670309f0929d91323175b359e40b8dbf5f24eb0adab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "source-reference",
+          "heEvidence": "לו יהיה בעולה",
+          "proposedNote": "The pinned inline citation repeats Leviticus 7:7; the burnt-offering phrase is found in 7:8, as the English witness correctly records.",
+          "heSha256": "6c4ce47c0d5919e3dc0e56abf635ca4d51bbb31a537dd6a810e9e3c4e96ffc2b",
+          "enSha256": "2981b6714d38e4f018f81d58eb1a6cbba60147cb6ca0d3a6c68191aaa8a0138e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא נהנין ולא מועלין",
+          "proposedNote": "Prohibition of benefit and liability for misuse are distinct legal classifications.",
+          "heSha256": "3c3d9852a75f8a009217a6cad43d8fe0e02f9324a2d971b1406c957ee6015998",
+          "enSha256": "2d2dfff0d3d08ab8b6ff2f389a4d4a7e5c7f7c6e5b8a9b4e556246355c8ad544",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "86b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f166b588d5e4fe5f6373db0181d2cfdc045a37d52ee50946c805191de2bcf09a",
+      "proposedDraftSha256": "97009c7adc7915714e8bb458263f1ee89bd9198ebc3c053d335ad23e3e991ea5",
+      "textHash": "46beb917",
+      "reconstructedSourceSha256": "d06da1838ee9e4d7d0d9d61b0d672ad2eb50d2638bc263be912810cd345ee3b0",
+      "words": 124,
+      "rangeCount": 10,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs: intermediate condition, competing verse readings, festival exception, revised morning interpretation, opening dispute.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "בשרירי",
+          "proposedNote": "This word resolves the preceding page’s physical-state question before a fresh question begins.",
+          "heSha256": "eba38c2d9546effdcd9fd6e9080648eaf20f8ce3988b30ca85ab6f6fd3a81bf7",
+          "enSha256": "1705e798990a7ed18f363686b2688344a1154735dc65b477be223ecface949a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "והיכי מאחרינן",
+          "proposedNote": "Rav Kahana’s objection concerns both earlier and later timing; Rav’s initial division is not retained unqualified.",
+          "heSha256": "4609ac82b18c0346345fc696580ab1868519e16f5129fdd962b7709f8cea80cb",
+          "enSha256": "88ca41b386ea4c2a3f3542dfd9db8d4c5464275c77bdffd3ac1dd1f048e6016c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "רבה אמר",
+          "proposedNote": "The statement is completed at the beginning of 87a.",
+          "heSha256": "56704debfbdba1d86f51403ba7c997ab7b3a451d9860407524e0f20a4d5f8e21",
+          "enSha256": "eeffdc78db25deacb7b42353b2253c9e9d6ff902f58a4cedddc0b7eba707e5b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "87a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ecae0d25b0dc2f683fcf108e02c3c75c6800536ea9d443d41b6cb796a9d2e0ef",
+      "proposedDraftSha256": "8f028f1ffaaba1d4979713b3b48d7e5641ff18e7f12d2a36aa8efa64e44f76fd",
+      "textHash": "9d2facdd",
+      "reconstructedSourceSha256": "356ac11bbeec626c9037afc3e5d48023c0a9d9c9587fc8d8804ef7ddb2bb28f4",
+      "words": 281,
+      "rangeCount": 28,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs: second midnight versus dawn, Rav Yosef’s location-independent position, fatty exception, overnight dispute, service-vessel question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "negation",
+          "heAnchor": "עמוד השחר שעושה לינה",
+          "before": "limbs that were not left off the altar until that time",
+          "after": "limbs that remained off the altar through that time",
+          "heSha256": "f3bdf9edd40143067a1734c43851c61f01e35578c84b9c0a5961f08a7a7178d8",
+          "enSha256": "91e121928e4795980db46d69ef0c28a837f2703c297d3c8424a3a3ec3b3910a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דאיתמר",
+          "proposedNote": "This is a transmitted amoraic statement, rather than a baraita.",
+          "heSha256": "752217f71eef3f0e919dace0e59927b27d1c22031da95316f8e7a9859e98b8e8",
+          "enSha256": "78499759d63ce9fe660592c75c48751de9dd97c26166094591983b81509646f1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "הא נמי תנינא",
+          "proposedNote": "Rabbi Yohanan gives the second Mishnah citation in reply to Reish Lakish.",
+          "heSha256": "3a715730717ebeed8ca7a1f276cfd5bcffca18cf08ded1726da89aee490abf02",
+          "enSha256": "3a55b9e25668b8e38575970d974481a2ab6ce088ef32bdae2bbb0c52a67d285a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "87b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8e0f8e4886fdb16efc36dda0f8c9d9303ea41e825fc438d6a2012226f1ffe425",
+      "proposedDraftSha256": "061da097131e23365a3de951db59f27e9e6102c2e2305865be2300bc9d3bfc3e",
+      "textHash": "ddd84cac",
+      "reconstructedSourceSha256": "75e62774427035d5b5c61a45e1e5b4517fcd32dff36e5222993f6816ed45da58",
+      "words": 176,
+      "rangeCount": 15,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs: alternative Mishnah reading, airspace question, continuity inference, response to intent challenge, still-pending proof.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אי נמי",
+          "proposedNote": "The two alternatives defeat the inference of initial eligibility; they do not themselves establish an independent universal rule.",
+          "heSha256": "7778b20141a241f5a17eb337f28be4f5a825ad7dd2e128c5f24646ccff4d14c9",
+          "enSha256": "6195ed615cfe470017753541434c1bfc61d2df586587ae3c6680a27464786027",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תיפשוט דיש חיבור",
+          "proposedNote": "The reply accepts the inference about connection without resolving the separate airspace question.",
+          "heSha256": "6aaa491d54bf0b339dd965a0275cd7973b108f111cc7fa89ce5d80d0fb35bcbf",
+          "enSha256": "f8e3d4766d4b21f9a8bf212c4d6d42ea7885db0040546973d7b0271574098c1c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "להך גיסא מיהא",
+          "proposedNote": "The new proposed inference is examined and restricted on 88a.",
+          "heSha256": "2d4673921d9c7dca0475c461acee7b2dabad408af684fcf2487da31752a71885",
+          "enSha256": "8d221e997fa798b93823cb03cddf2c234168103b78f2231468d084d1ad6d877b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "88a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "eeabf198efb503f4f1f54748ec2211dce549faa8cfb34ce52b313f64ca89340a",
+      "proposedDraftSha256": "dd5546add8e5bd2a82cf31cd037566f85b45bf12a968645a67832c0928b65081",
+      "textHash": "f0e8b93b",
+      "reconstructedSourceSha256": "63e5050eb088c66e0413923435ff35fb7c36d1ea8140d49295d0bfd9e132a2db",
+      "words": 327,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs: unfinished airspace proof and unresolved case, liquid/dry vessels, Shmuel’s variants, scope of sanctification, damaged vessels and vestments.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "דרך הזאה בכך",
+          "before": "disqualified bird burnt offering",
+          "after": "disqualified bird sin offering",
+          "heSha256": "a0845cb87ecbdfca9ed3ffefff7ef563455dd8e12fb88b1d28319407f30089eb",
+          "enSha256": "feb4999f2a28a4fd7a2134c6de477b343c9ab8aa187ce2643ca1dde526003cd9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דתלנהו בקניא מאי תיקו",
+          "proposedNote": "The unresolved case concerns independently suspended material; material held by a priest atop the altar is distinguished.",
+          "heSha256": "3e76fa50cf7d0deb0bea48390cef7ffab4ba013c485e980c2d1ef034230d2972",
+          "enSha256": "f0ef60db2ca17aef917e2202df97c270595395e7fe792192de904eed055fc356",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "wording",
+          "heEvidence": "מתוכן ובפנים",
+          "proposedNote": "The two formulations differ on the status of excess above the measure; preserve both expressions.",
+          "heSha256": "67b52721eeec5f7f89cf5ac41ff52bf0fabd7717012b274d8409020d0f4430b3",
+          "enSha256": "d425b990de3c843983a4a266680c2c5b08a6c5e32b36f2b732bc37ead88c61f7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "88b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7e7bdacc43bea1e5e8b63a544c9e34d2f527c79ea1c7d2b3fa0c12228729477d",
+      "proposedDraftSha256": "5adfc1163cb9f0cc21a32bfc71824dc7ba2142e2a2ec36b13cad31206126b79d",
+      "textHash": "43793300",
+      "reconstructedSourceSha256": "62b74c001e6851e3c8260ed26d2228fad704655af40f49e5558682b248785ee3",
+      "words": 367,
+      "rangeCount": 22,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs plus separate colophon: vestment laundering, competing bell counts, symbolic atonement, private/public speech distinction, ancient legal reconciliation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "wording",
+          "heAnchor": "מעיל כולו של תכלת",
+          "before": "sewn entirely of sky-blue wool",
+          "after": "woven entirely of sky-blue wool",
+          "heSha256": "fc2f2b6d455901167aa517e67929f37bc9b64848fe0e8c3f05ebb7829c8226cd",
+          "enSha256": "accb54624f9c27e0ae8077bfd4d34a78e154e30566ceefa365cb3a474bf9d496",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מראות נגעים",
+          "proposedNote": "Ritual categories of visible marks; not a diagnosis of modern leprosy.",
+          "heSha256": "046c94b0a85568e4108bbff42d7d25251ced76356b9b7377336261e71e2a5b0c",
+          "enSha256": "1e6e3e78a27b50db4461a45bf2dcd71ff98b75f440cf6620aca963306faa25af",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "במזיד ולא אתרו ביה",
+          "proposedNote": "Ancient court procedure in a textual reconciliation; not a statement about present-day criminal law.",
+          "heSha256": "702b0fd19a0c0f8cee8f341dc0c5238b5206210bee266538d26ca3dad905d333",
+          "enSha256": "b86fee1fac9d432b11204767eb8ef47aa2e1e97f2612c46318140d8fe2ee0526",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Zevachim 88b g363–g366",
+        "source": "הדרן עלך המזבח מקדש",
+        "translationDraft": "We shall return to you, chapter Hamizbe’ach Mekadesh.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "a474da118d0394ac0c434e4083d6f8a8f1bd08a988784416b7ea1dc20fb40d3c"
+      }
+    },
+    "89a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7a17c85cbb245e4d68cc6e03c4e52de6b71c2f514c4df6a99570986ec4e11f7a",
+      "proposedDraftSha256": "910399a0ce4cc21465e60a066cd963aa06c7d981d1f4b71af83937f3373d51d3",
+      "textHash": "482c77c1",
+      "reconstructedSourceSha256": "fb88261ad1f3bda1ef9248bf4aa6fc8d911e4269cb8633e40e555a29bdcf2eb6",
+      "words": 239,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs: frequency priority, competing derivations and rebuttals, precedence by sanctity and constituent rites.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלה כאלה",
+          "proposedNote": "Rabbi Ile’a makes the analogy between classes of additional offerings; Abaye later derives the principle directly.",
+          "heSha256": "cd4cf38158d004bf5a68e0bd3fd439174b227e2811e566c5af78bea4b9fa138b",
+          "enSha256": "33ec4c602f751cf594fc46faad6cf6ecd93024c8ab43d262afe32c44e5036dec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "(אין מידי אחרינא לא)",
+          "proposedNote": "The parenthesized wording is preserved in Hebrew without forcing a distinct extra English sentence.",
+          "heSha256": "b772158d254923edd389683ddb5d84f574786e883944f14bcaeb9b621aff911b",
+          "enSha256": "73105a9ca0f6b4636e1021366699a39bf9810dd7a6fa0587f0e1a942a3e0dc04",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ויש בו קודש קדשים דמו ואימוריו",
+          "proposedNote": "The heightened status applies to designated portions, not to the entire animal tithe offering.",
+          "heSha256": "16525161785071f8455b22a3633a4c518071208f1ad84bda485f42a97fdb51b5",
+          "enSha256": "50944e0cf7e5ead42e715b14f4f2abf169d59fdd29015d838a2fc8f57fd7a63b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "89b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "eab6d7fd7d8a590b5d6c1bca98cf6bc6b78f35cfee668a7f54a6ec4066be2bb8",
+      "proposedDraftSha256": "6357314e24e34834bd48ab87060fe6034dfe44adfe05c2cc04b3e1342f1c3ff4",
+      "textHash": "b1b06edd",
+      "reconstructedSourceSha256": "62d76bf21ddf2fa633077b8b6b7ed8ba2da238220021cf6de017a2f5e5cf1d45",
+      "words": 581,
+      "rangeCount": 43,
+      "oldRangeCount": 40,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 31,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "31 pairs: verse reconciliation, alternative reasons for priority, competing unresolved inferences, rules for thanks/ram, boundary rule proof and its rejected restriction.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מפני שמרצה",
+          "proposedNote": "Priority here concerns the sin offering’s specific atoning efficacy, not a blanket denial of any expiatory role for burnt offerings.",
+          "heSha256": "d943392d6ad66cdeb3cf050ba52b6d7044a6467c8126d3a09cc429b4b07d9679",
+          "enSha256": "c85885d4925625057397959bc2865c2cc96a2e1a16e0cdd638d1cd2dc599a09d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 25,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "אימורין ליתנהו בעופות",
+          "proposedNote": "The comparison concerns the distinct sacrificial portions category, not whether birds have flesh or fat.",
+          "heSha256": "70303b58abb8ed926182292df0e53fb1b460edeae98cf61fa46a9f2035bf8d38",
+          "enSha256": "7714720e4b58976c1e4dcaac7b9870bfa059a4e4548e294e4c7a7715a99290c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 30,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "רבי אליעזר אומר אין מועלין בהן",
+          "proposedNote": "The proposed tanna dispute and the consequences of misuse liability continue on 90a.",
+          "heSha256": "344c0134264c0a820bfc8fd9a783f51daac6b738f834fa22e66a7158972abfa4",
+          "enSha256": "d4c922bbe9097f35a61089deaebc4ae2e09a4263de5d2cfff499206960dfb224",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
