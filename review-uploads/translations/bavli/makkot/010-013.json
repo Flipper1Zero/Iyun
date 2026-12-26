@@ -1,0 +1,352 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "10a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9dd2b5446509e55a1959e0d9f0efd00753eac4563cf5a0ab865a33fe76b7354d",
+      "proposedDraftSha256": "3b02ccbbfffd7f3f2329f41bc6f4a0a54b5915245f2cf8bc0c63de0795a3e0fd",
+      "textHash": "cbfa0376",
+      "reconstructedSourceSha256": "fb3f95f48dfb31f202d6a9a32dd360b37225a38341ee37ae711d43a8ce27e670",
+      "words": 738,
+      "rangeCount": 81,
+      "oldRangeCount": 81,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed six versus forty-two cities, city qualifications, livelihood implications, student/teacher cases, competing meanings of Torah refuge, and distinct teaching homilies.",
+      "translationIssues": [
+        {
+          "index": 17,
+          "category": "interpretive-expansion",
+          "status": "note-not-correction",
+          "heEvidence": "כל האוהב למלמד בהמון לו תבואה",
+          "proposedNote": "The blessings of learned sons and their attribution to Rava are explanatory glosses; the source alludes to Rava without explicitly stating those details.",
+          "heSha256": "8039ee9e7ad73275e0fdc435d53e9c64fed4a86670a347df47bdbc6c3a0ec6af",
+          "enSha256": "893a7e9673ad24fda9b59a7234b06ab5e91eaa939095e088dfc9f86e9aae3c63",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "aggadic-narrative",
+          "status": "note-not-correction",
+          "heEvidence": "פקע ארזא",
+          "proposedNote": "The narrative describes a cedar breaking and an interruption in study; preserve the aligned English, which already does not claim Rav Hisda fell.",
+          "heSha256": "d5c072aa4fa1afc60fd4608abad3685786b2b6de03dfa85f6d77697d57516328",
+          "enSha256": "f37a31f676630d77c6e82258a7c8ec83c83074baa4622025759eead1e161f7b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "10b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bb0886716c4aa2c2fab8031d6996a5a647082f1dca9f6a2505da63e18c3b0726",
+      "proposedDraftSha256": "b364ad03e45fb3115ace4a5645ce0da274da981775d2a7ac7c2a0c6a48cfaaf9",
+      "textHash": "b5bb4507",
+      "reconstructedSourceSha256": "619fdd277f8cef3ae1f6770213f89dac6381b81b39d3d1e45b84124067ae01ad",
+      "words": 628,
+      "rangeCount": 53,
+      "oldRangeCount": 53,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed crossroads proof, introductory homilies, alternate interpretations of the avenger clause, rejected warning inference, separate court outcomes and three disputes about elders.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "category": "distinguish-adjudication-outcomes",
+          "status": "draft-correction",
+          "heAnchor": "מי שלא נתחייב פטרוהו",
+          "before": "one who was not found liable to receive the death penalty",
+          "after": "one found not liable to the sanctions under discussion",
+          "heSha256": "9f72cd66ae2586ca38a0c53d9fc1fde3efacfd0b8ecf52a3dd47a27165c0dd46",
+          "enSha256": "7158a51d7d8d9d9629dcff3d72d9910c81121f12fd0587d098a915753fc636e8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "disputed-ancient-rule",
+          "status": "note-not-correction",
+          "heEvidence": "פטור",
+          "proposedNote": "The specific exemption is Rav Huna’s disputed ancient judicial-liability reading, not general permission for violence.",
+          "heSha256": "aba8a8d75f623f2e1255ff81758a53a40c45f67707d6cc37c58d3877ef62974b",
+          "enSha256": "4edef2ab998d17c94274621e74257335989cf6ce472094b2f5700acebb06c0a5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "234828f8bd82749dd7c3c8545920886884cdab127a5555423c00275f37e9e10a",
+      "proposedDraftSha256": "fa9d0e517b856775f71a1a6516c7f01d9da6575c66eb69dc4e7788e10389eea5",
+      "textHash": "b07fcbe0",
+      "reconstructedSourceSha256": "8777a6dcb87e4d47403f375f6278517ad5035f41fa40efda5627f03614efe0e0",
+      "words": 565,
+      "rangeCount": 46,
+      "oldRangeCount": 45,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Checked root inflections, unattributed tannaitic alternatives, stitching and tefillin, multiple priest offices, both prayer variants, and aggadic examples.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "explanatory-gloss",
+          "status": "note-not-correction",
+          "heEvidence": "כדי שלא יתפללו",
+          "proposedNote": "The Mishnah gives the purpose of the gifts; the psychological account of comfort and urgency is a modern explanatory elaboration.",
+          "heSha256": "47deacb5f52e03cf84293875600618009b2086b57cc64e360af64bb66e524d8f",
+          "enSha256": "f3895e29f7a39d69d6f95388006f333de05492d249ef11c4fe1c1c539a8008e2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "attributed-proverb",
+          "status": "note-not-correction",
+          "heEvidence": "טוביה חטא וזיגוד מנגיד",
+          "proposedNote": "The idiom and its explanatory historical account are distinct from the Gemara’s immediate question.",
+          "heSha256": "518e95156f7c2b3671e56f198245d12b8fce0a5fd2df47e661a0fea252e82822",
+          "enSha256": "81a7dda9b50756844b938b639d8e4bab147e54f9011700c902cbfd4532fc748e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a99ce86874613037e61ac3d2ed49dc7be68cf3e4a36928f56bf7db43345fbb79",
+      "proposedDraftSha256": "acb2484afcdd2a46d88c8bbdcdf4f2a00b0df0e95107714dd5a11403799ff7fd",
+      "textHash": "c6332940",
+      "reconstructedSourceSha256": "e2e05e1fa28e4b0cdb325bfa9bbd62543a54983bd301e76884b94ae496a3ae68",
+      "words": 462,
+      "rangeCount": 45,
+      "oldRangeCount": 45,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed conditional ban and Judah homily, unresolved multiple-priest issue, release timing, successor priest, burial and retroactive disqualification.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "historical-judicial-context",
+          "status": "note-not-correction",
+          "heEvidence": "רשות ביד גואל הדם",
+          "proposedNote": "The passage presents conflicting ancient rules in a specific adjudication setting and subsequent qualifications, not actionable permission.",
+          "heSha256": "64a3c9d5300a4a431830b1c1f4e4ba57412e259d857ae4e67cf675013020a8ed",
+          "enSha256": "ff65a23d9280cd823e3b3afe1196c364813416f9bd5da783cba9eccd43351144",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "proposal-not-conclusion",
+          "status": "note-not-correction",
+          "heEvidence": "לימא בפלוגתא",
+          "proposedNote": "The proposed identification of the two disputes is tested and qualified on 12a.",
+          "heSha256": "85911d0f5cfe3aa0f2ba3470c659f7ed9e40cd2f6de3c3dea45d24d2fb458839",
+          "enSha256": "c756d407131f114768f0a1217a538b5a7efce7e0b93cd889be949fb2144f5880",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "359dc2f0a3383f028bfdb34a73dfc74ba9bfa4db41cf1447201b17f25470be36",
+      "proposedDraftSha256": "cfc49f68405b30aa64356bb9a37f3e83f8d70bf3cf2cf6f1cc0dbfcb8542696f",
+      "textHash": "4e3951a6",
+      "reconstructedSourceSha256": "8def09ace2f69c5e8273365d348f4bf60463a5da51d8ce34a0e71e71b5dd62ee",
+      "words": 627,
+      "rangeCount": 53,
+      "oldRangeCount": 53,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed retroactivity, aggadic altar and guardian examples, burial exception, protection versus residence, competing avenger interpretations, doubled verb, family relationship and tree boundary.",
+      "translationIssues": [
+        {
+          "index": 14,
+          "category": "concluding-referent",
+          "status": "note-not-correction",
+          "heEvidence": "מה תחלתו במזיד נהרג בשוגג גולה אף סופו במזיד נהרג בשוגג גולה",
+          "proposedNote": "The ellipsis permits different interpretive mappings of the compared events. Read the concluding phrase against the preceding baraita, which explicitly distinguishes liability of the person who kills one who left inadvertently. Do not treat the English’s expanded wording as literal or an independent rule.",
+          "heSha256": "3a22c5cc7311fd412b1b130de7da5b42a6adb19a0e0a21a775ae75479566bb9c",
+          "enSha256": "663be60ee998bc66af229fea28411ecf083b8906564ac66e5227446749028cf6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "general-rule-and-exception",
+          "status": "draft-correction",
+          "heAnchor": "ערי מקלט לא נתנו לקבורה",
+          "before": "Cities of refuge were not given for the purpose of burial of unintentional murderers within them",
+          "after": "The cities of refuge were not assigned for burial as a general rule",
+          "heSha256": "4d5741ee50cdf07008eb0f153bca1da5e71109d9604a51950b38acdb417dcd1f",
+          "enSha256": "1db017e0544b308466c9f437afb8cd1b8a7ee1f70a2102c93e6ff83cfd125503",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "stale-annotation",
+          "status": "note-not-correction",
+          "heEvidence": "שרו של רומי",
+          "proposedNote": "The aligned English correctly says angel of Rome; the earlier annotation’s claim that it calls him Satan is stale.",
+          "heSha256": "b5cc4e8bbff1a86fdc7118a9a3af081896b076f91586013e75ac2141c83924f2",
+          "enSha256": "e63602fb262c0eacebf6bcf24651ea9e1f71339454c95769f14135928293b94f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f1e2dc32161a4f58c7020113936753a86f9012bf57e6c41221064b2aa9457d53",
+      "proposedDraftSha256": "f9b68d4c7978c947a7ea4f0570a74fd6ea9efc04289d50d9596b1ebda22d88e6",
+      "textHash": "7c30fb17",
+      "reconstructedSourceSha256": "70cdf58f1b61c37723596ede15fb09a85f83bb76a19a2065a6b8ff3d7be735a8",
+      "words": 241,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed both stringency directions, protected interior location, dispute and alternative reading, neighborhood relocation, wilderness model, and disclosure before accepting honor.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "heEvidence": "עיקרו דרגא לנופו",
+          "proposedNote": "This is a narrow ancient boundary-classification dispute. Avoid treating the expanded physical scenario as guidance.",
+          "heSha256": "3fc7a4a028f516f0f4ff382b384c9fd73ce05e3c6cce19a0308370edd5f582f4",
+          "enSha256": "ff73a1a151342a563f66d497aa2292afa28840c47b1d6c81e5433a5d0fedb959",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "district-not-reentry",
+          "status": "note-not-correction",
+          "heEvidence": "ואם גלה לפלכו",
+          "proposedNote": "The clause concerns exile within one’s own district; it does not state that the Levite returns there from another district.",
+          "heSha256": "a32004f062a42df222d596aae781c5810371303811c1d839f7ad68c3294ee08d",
+          "enSha256": "9139d15b0ff093df50a6448da12ab112cf09f604cc9891fe04da6a6c9b312763",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d4da172ba0ad3abb5be5d5847109cb9565529bc8912dabdd95d97e398ae2c8b2",
+      "proposedDraftSha256": "3a446d16c0b8673f23470d8fd578e8ba2eb1c8ca6bc32c0089ceda399463bc00",
+      "textHash": "1e693f21",
+      "reconstructedSourceSha256": "c3501c2380a352b077f7da922c6c667def2f16aa4f775c8a68ed8acdcf92e426",
+      "words": 360,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed rent for six vs forty-two, ancestral office and verbal analogy, chapter colophon, scope of lashes listing and quantity dispute.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "category": "conjunctive-form",
+          "status": "note-not-correction",
+          "heEvidence": "והשוחט ומעלה בחוץ",
+          "proposedNote": "The list’s coordinated slaughter and offering are distinct ancient prohibitions, not necessarily one compound act.",
+          "heSha256": "b767e4a2b14c48fd98ff237c5b61cd37a00eb0fcfff29122a4555d25072afbbf",
+          "enSha256": "b94426bab0d52c338b6e4bc1fa62a6e9eb25f8c498affa0ea5edbe26b14bb0e7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "karet-gloss",
+          "status": "draft-correction",
+          "heAnchor": "חייבי כריתות",
+          "before": "excision from the World-to-Come [karet]",
+          "after": "karet (divinely imposed excision)",
+          "heSha256": "04859ad53f3a569ad74e8aea85a294a5cccdf0e384c10b2f43189c52a490cd90",
+          "enSha256": "d70c175366200e8a81c05db1123acb331005c99bd1637bd26e8383472e5ada29",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Makkot 13a chapter colophon g188–g192",
+        "source": "הדרן עלך אלו הן הגולין",
+        "translationDraft": "We shall return to you, chapter These Are the Exiles.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "e2639cdbeca8c23e1117ed2694269b7a6c1365434e9a5ca145b1d43fefd22584"
+      }
+    },
+    "13b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "55ef94f976e8256bb81ed0c0a459aaff0045ec0323915e56e55c3b6b38eee1b6",
+      "proposedDraftSha256": "2d61608d0dd10fa230ed71c3f7a2b8de04fde14bdf2729b3bfdf3f11f5c89d88",
+      "textHash": "75d526b0",
+      "reconstructedSourceSha256": "eae2e320ef5410785a7d58b85a96690450d951ea7e1a744b5d6eaa050c64a46d",
+      "words": 429,
+      "rangeCount": 38,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed three tannaitic views, negative action criterion, verbal analogy and objections, judicial versus heavenly sanctions, distinct warning and sacrifice questions, and Ravina’s unfinished alternative.",
+      "translationIssues": [
+        {
+          "index": 17,
+          "category": "scriptural-warning-versus-personal-warning",
+          "status": "draft-correction",
+          "heAnchor": "חייבי כריתות לא צריכי התראה",
+          "before": "Those liable to receive karet do not require forewarning",
+          "after": "The sanction of karet does not require a separate negative scriptural warning",
+          "heSha256": "e33142552b895bb2a30bde95abf43fb3eb17c0adb4ccc0907e0514ffe4f9a393",
+          "enSha256": "139868febde3fb11a57a399eb695f06e6eeda2a4cb6db94997229a03dcd3c07c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "affirmative-omission",
+          "status": "note-not-correction",
+          "heEvidence": "קום עשה",
+          "proposedNote": "The distinction is between prohibited acts and omitted positive obligations for the offering rule; it is not identical to whether a witness gives warning.",
+          "heSha256": "5c188e2af8f154be05f4018f2f1d98cc88d3a693dcc62a675676648788ea5e75",
+          "enSha256": "0fa81e53f917d8986f63b2ee8944c45a91e7de51a704412ad21342c05d68c7b8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
