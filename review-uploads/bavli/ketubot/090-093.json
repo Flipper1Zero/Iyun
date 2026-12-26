@@ -1,38 +1,45 @@
 {
   "dapim": {
     "90a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Given both divorce and death, the documents may prove two marriages only if the settlement postdates the divorce. Remarriage otherwise relies on the original instrument.",
           "end": "g23",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Mishnah: a minor's or convert's marriage contract stays valid after maturity or conversion, since he kept her as wife on those terms.",
+          "en": "The historical Mishnah preserves a settlement following maturity or conversion; this does not authorize child marriage.",
           "end": "g42",
           "start": "g24"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Huna limits the wife's claim to the main sum; Rav Yehuda holds she also collects the additional sum written in the contract.",
           "end": "g61",
           "start": "g43"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "A baraita is cited against Rav Yehuda: additional sums are collected only if the minor or convert introduced them.",
           "end": "g71",
           "start": "g62"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The Gemara argues the baraita refutes Rav Yehuda, since its continuation denies the additional sum, so his view is rejected.",
           "end": "g93",
           "start": "g72"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The mishna preserves the legal minimum from the former union, not automatically every additional promise.",
           "end": "g109",
@@ -40,59 +47,75 @@
         },
         {
           "cat": "statement",
-          "en": "Chapter-closing formula, then the start of the next Mishnah.",
-          "end": "g114",
+          "en": "Traditional closing formula of chapter HaKotev LeIshto.",
+          "end": "g113",
           "start": "g110"
         },
         {
+          "arg": "a2",
+          "cat": "statement",
+          "en": "Opening marker of the next Mishnah.",
+          "end": "g114",
+          "start": "g114"
+        },
+        {
+          "arg": "a2",
           "cat": "statement",
           "en": "Mishnah: when a husband with two wives dies, the first wife's claim, and her heirs', precedes the second's.",
           "end": "g141",
           "start": "g115"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "From the mishna's wording that the first wife precedes, one infers a second wife who seized property is not dispossessed.",
           "end": "g161",
           "start": "g142"
         },
         {
-          "cat": "statement",
-          "en": "The Gemara draws a rule: a later-dated creditor who collected first keeps what he collected.",
+          "arg": "a3",
+          "cat": "proof",
+          "en": "The first transmission proposes that collection by a junior creditor remains effective.",
           "end": "g171",
           "start": "g162"
         },
         {
-          "cat": "answer",
-          "en": "Rejecting that rule: a later creditor who collected has not truly collected, so the property must be restored.",
+          "arg": "a3",
+          "cat": "defense",
+          "en": "The response rejects the inference.",
           "end": "g178",
           "start": "g172"
         },
         {
-          "cat": "question",
-          "en": "Asks what the mishna means by the first wife preceding, and whether it grants her complete priority.",
+          "arg": "a4",
+          "cat": "answer",
+          "en": "Priority can mean complete precedence.",
           "end": "g182",
           "start": "g179"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "Supports complete priority from a mishna on son and daughter inheritance, where the son fully precedes her.",
+          "en": "A historical inheritance rule illustrates that usage.",
           "end": "g186",
           "start": "g183"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Other scholars infer from the mishna's silence that a second wife who seized property can be dispossessed.",
           "end": "g204",
           "start": "g187"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The Gemara states the opposite rule: a later creditor who collected has not collected, so it is taken back.",
           "end": "g215",
           "start": "g205"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "The alternate transmission again refuses to resolve later collection solely by inference from an incidental wording parallel.",
           "end": "g228",
@@ -102,139 +125,162 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "05222cbd",
-      "version": 2
+      "version": 4
     },
     "90b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The Gemara notes the tanna also taught the first clause, then quotes the mishna case of a man marrying a first wife.",
           "end": "g7",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The Gemara proposes three separate inferences about the sons’ collection, sufficient surplus, and recovery from encumbered property.",
+          "en": "The Gemara introduces three proposed conclusions, beginning with entitlement in the differently timed deaths.",
           "end": "g24",
           "start": "g8"
         },
         {
-          "cat": "question",
-          "en": "Asks the source for the first conclusion, and the Gemara responds that the wording of the mishna shows it.",
+          "arg": "a1",
+          "cat": "proof",
+          "en": "Priority wording suggests that a remaining estate can support the earlier wife’s sons.",
           "end": "g37",
           "start": "g25"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Second conclusion: one marriage contract becomes surplus for the other, so the biblical inheritance shares are fulfilled.",
           "end": "g43",
           "start": "g38"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks where the second conclusion comes from, answering from the mishna's omission of the surplus dinar.",
           "end": "g51",
           "start": "g44"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Third conclusion: the marriage contract for male children cannot take property that was liened by a sale.",
           "end": "g58",
           "start": "g52"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Reductio: if it could be repossessed from liened property, the first wife's sons could seize land the second's sons already hold.",
           "end": "g70",
           "start": "g59"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Rav Ashi objects to two of the three conclusions and offers an alternative reading of the word precedes.",
           "end": "g92",
           "start": "g71"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Objects to the alternative reading: the mishna would have no reason to mention the first wife's heirs unless it teaches something about them.",
           "end": "g106",
           "start": "g93"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rav Ashi permits the mishna to have an actual additional dinar; no rule treating one settlement as the surplus necessarily follows from the text.",
           "end": "g125",
           "start": "g107"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The case of one wife dying in his life and one after is a dispute between tanna'im, as the Gemara states.",
           "end": "g131",
           "start": "g126"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "A baraita is cited, with ben Nanas holding the first wife's sons may claim their mother's settlement.",
           "end": "g154",
           "start": "g132"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Akiva holds the inheritance already passed to the second wife's sons, so the first wife's sons cannot claim.",
           "end": "g167",
           "start": "g155"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "Asks whether the two Sages actually disagree about whether the settlement counts as surplus from a debt-fulfilling estate.",
+          "en": "Does ben Nanas accept and Rabbi Akiva reject the sons’ special entitlement when deaths occur at different times?",
           "end": "g194",
           "start": "g168"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rabba reports that the Sages of Rav's school agreed on the basic case and disagreed only about surplus questions.",
           "end": "g223",
           "start": "g195"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Lays out the two Sages' positions: ben Nanas says one contract is surplus for the other, Rabbi Akiva says it is not.",
           "end": "g244",
           "start": "g224"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rabba says everyone agrees a payment to a creditor counts as surplus, and the disagreement concerns marriage contracts.",
           "end": "g258",
           "start": "g245"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Rav Yosef objects: if so, the baraita should have said surplus of a dinar, since that is the real point of dispute.",
           "end": "g276",
           "start": "g259"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Rav Yosef reads the dispute as whether the special sons’ clause applies at all in the case of one wife dying before and one after.",
           "end": "g286",
           "start": "g277"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "Cites a parallel baraita of other tanna'im debating the same point, with Rabbi Shimon's view on surplus of a dinar.",
           "end": "g328",
           "start": "g287"
         },
         {
+          "arg": "a6",
           "cat": "question",
-          "en": "Asks whether these tanna'im likewise disagree about whether the first wife's sons may collect when one wife died earlier.",
+          "en": "The parallel dispute may concern the same entitlement.",
           "end": "g355",
           "start": "g329"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "Rejects that reading: all agree the sons of the first wife may collect their mother's marriage contract for male children.",
+          "en": "Another reconciliation gives both authorities the entitlement and leaves their distinction to the next page.",
           "end": "g366",
           "start": "g356"
         }
@@ -242,119 +288,139 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "371817d7",
-      "version": 2
+      "version": 4
     },
     "91a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
-          "cat": "statement",
-          "en": "The first tanna holds a dinar surplus must be real estate, while Rabbi Shimon accepts movable property as surplus too.",
+          "arg": "a1",
+          "cat": "answer",
+          "en": "The first proposal distinguishes land from movables.",
           "end": "g13",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "The cited mishna makes Rabbi Shimon require land worth an extra dinar, so the initial attribution of acceptance of movables cannot stand.",
+          "en": "Rabbi Shimon’s explicit Mishnah contradicts the initial allocation.",
           "end": "g41",
           "start": "g14"
         },
         {
-          "cat": "statement",
-          "en": "Alternative reading: the dispute concerns a dinar of liened property, which the first tanna rejects and Rabbi Shimon accepts.",
+          "arg": "a2",
+          "cat": "answer",
+          "en": "The second proposal concerns assets subject to liens.",
           "end": "g57",
           "start": "g42"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Objects that the baraita would have phrased Rabbi Shimon's view as since there is a surplus, not as if there is one.",
+          "en": "The conditional wording challenges the initial allocation of that proposal.",
           "end": "g73",
           "start": "g58"
         },
         {
-          "cat": "statement",
-          "en": "Another reading: the dispute concerns a surplus under a dinar, which the first tanna rejects and Rabbi Shimon accepts.",
+          "arg": "a3",
+          "cat": "answer",
+          "en": "The third proposal distinguishes a whole dinar from less.",
           "end": "g89",
           "start": "g74"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "Objects: Rabbi Shimon says a dinar surplus and not less, and reversing the first tanna would conflict with the mishna.",
+          "en": "Both explicit thresholds undermine that proposal.",
           "end": "g101",
           "start": "g90"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "The reconciliation returns to the earlier family of surpluses, but reverses the disputed attribution.",
+          "en": "Return to either earlier formulation with the authorities’ positions reversed.",
           "end": "g108",
           "start": "g102"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Mar Zutra, citing Rav Pappa, rules that the first wife's sons collect and that one marriage contract is surplus for the other.",
           "end": "g128",
           "start": "g109"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks why Mar Zutra needed to state both halakhot, since each alone would imply a different condition.",
           "end": "g156",
           "start": "g129"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Suggests that had he taught only the surplus point, the sons' claim would be understood from the same rule.",
           "end": "g174",
           "start": "g157"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Explains that each teaching is needed: one applies to a daughter with no inheritance share, the other to a son who could cause quarrels.",
           "end": "g214",
           "start": "g175"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Mishna: when two wives died and the husband followed, the estate divides equally unless a dinar surplus exists, then each collects.",
           "end": "g248",
           "start": "g215"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "The heirs cannot create a surplus by announcing an inflated valuation; the court appraises the property.",
           "end": "g277",
           "start": "g249"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rabbi Shimon says movables count for nothing, and a surplus of land exceeding both contracts by a dinar is required.",
           "end": "g300",
           "start": "g278"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "A baraita cites a case with contracts of one thousand and five hundred dinars, showing the same surplus rule.",
           "end": "g323",
           "start": "g301"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Asks what the halakha is when the estate depreciates after the death or appreciates after it, before the sons divide.",
           "end": "g333",
           "start": "g324"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "Brings a case from the house of bar Tzartzur, where the estate appreciated, as a possible answer to the question.",
           "end": "g351",
           "start": "g334"
         },
         {
+          "arg": "a7",
           "cat": "statement",
-          "en": "Rav Amram rules that the sons of the more valuable contract must appease the others, and threatens them when they refuse.",
+          "en": "Rav Amram threatens a judicial sanction after his advice is ignored; the idiom is explained as excommunication.",
           "end": "g363",
           "start": "g352"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Rav Nahman rules that just as the halakha holds for abundant property that depreciated, the same holds for property that appreciated.",
           "end": "g372",
@@ -364,107 +430,131 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "2e285d86",
-      "version": 2
+      "version": 4
     },
     "91b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The conclusion preserves the heirs' respective position whether the property was initially ample and declined or initially scant and increased.",
-          "end": "g18",
+          "en": "The ruling fixes rights at the time of death, both for initial abundance and initial insufficiency.",
+          "end": "g7",
           "start": "g0"
         },
         {
+          "cat": "statement",
+          "en": "Mnemonic introducing the subsequent property cases.",
+          "end": "g18",
+          "start": "g8"
+        },
+        {
+          "arg": "a1",
           "cat": "statement",
           "en": "Case: a creditor repossesses one of two mansions bought from a debtor, and the purchaser offers a thousand dinars to settle.",
           "end": "g64",
           "start": "g19"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rami bar Hama proposes the case matches the mishna about orphans inflating a property's value, and so the market value governs.",
           "end": "g82",
           "start": "g65"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rava objects: the orphans in the mishna would lose money by inflated valuation, but here the creditor loses nothing by accepting.",
           "end": "g100",
           "start": "g83"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks what amount the document authorizing repossession of liened property should state, given the purchaser paid half.",
           "end": "g103",
           "start": "g101"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The competing instruments state the offered amount or the value of the land actually lost. The ruling adopts the smaller amount here.",
           "end": "g114",
           "start": "g104"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Second case: a creditor repossesses one of two small tracts bought for fifty each, and the purchaser offers one hundred dinars.",
           "end": "g159",
           "start": "g115"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rav Yosef proposes this case matches the mishna about orphans inflating a property's value, so the court would not accept it.",
           "end": "g169",
           "start": "g160"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Abaye objects: the orphans in the mishna lose by inflation, whereas the creditor here loses nothing by taking the money.",
           "end": "g187",
           "start": "g170"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks what amount the authorization document should state for the second case, given the purchaser's payment.",
           "end": "g190",
           "start": "g188"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Ravina says one hundred, Rav Avira says fifty; the halakha follows Rav Avira, so the document states fifty dinars.",
           "end": "g199",
           "start": "g191"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Third case: a debtor's orphans pay part of the debt on a land tract, and the creditor repossesses it again for the remainder.",
           "end": "g228",
           "start": "g200"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Abaye rules that the orphans' payment was a mitzva but did not cancel the lien, so the creditor may repossess lawfully.",
           "end": "g248",
           "start": "g229"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "If the heirs identify the payment with the specific tract, the outcome differs from an unallocated partial payment.",
           "end": "g270",
           "start": "g249"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Fourth case: a man sells his right to his mother's marriage contract, promising not to object if she later contests the sale.",
           "end": "g293",
           "start": "g271"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Rami bar Hama proposes that the son stands in his mother's place as her proxy and so may object to the sale.",
           "end": "g302",
           "start": "g294"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Rava objects: though he did not guarantee against his mother's objection, he guaranteed against his own, so he cannot renege.",
           "end": "g315",
@@ -480,71 +570,83 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "1f893b70",
-      "version": 2
+      "version": 4
     },
     "92a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "When Reuven's creditor repossesses the field from the buyer, Shimon must compensate Reuven, since Shimon sold it with a guarantee.",
+          "en": "Rami bar Hama’s proposed warranty liability extends even to the purchaser’s creditor.",
           "end": "g12",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Rava distinguishes insurance against outside claimants from a buyer’s own creditors, which the resale warranty did not cover.",
+          "en": "Rava rejects that extension, distinguishing the purchaser’s personal liabilities from third-party claims.",
           "end": "g24",
           "start": "g13"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rava concedes to Rami bar Hama in a case where the field was inherited, sold without guarantee, and bought back with one.",
           "end": "g53",
           "start": "g25"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks the reason for this ruling.",
           "end": "g55",
           "start": "g54"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "A creditor of the earlier owner is outside the new purchaser’s personal liabilities and falls on the other side of the distinction.",
           "end": "g62",
           "start": "g56"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rami bar Hama's case: Shimon never paid for the field, set its value as a loan, and then appeased Reuven's creditor with money.",
           "end": "g85",
           "start": "g63"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Ruling: Reuven's sons may demand payment from Shimon, since orphans' movable property cannot be liened to a creditor.",
           "end": "g102",
           "start": "g86"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rava says Shimon, if clever, should pay the orphans with real estate, which then lets him recover from them, per Rav Nachman.",
+          "en": "Rava identifies the different legal consequences of land and cash in this ancient estate case.",
           "end": "g115",
           "start": "g103"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Rav Nachman, citing Rabba bar Avuh, holds that a creditor of the father may seize land the orphans collected for the debt.",
+          "en": "Rav Nahman’s rule concerns land that heirs receive in repayment of their father’s claim.",
           "end": "g135",
           "start": "g116"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabba's case: Reuven sold all his fields, Shimon sold one to Levi, and Reuven's creditor may collect from either buyer.",
           "end": "g158",
           "start": "g136"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The availability of equivalent intermediate land with the earlier purchaser affects whether the creditor can proceed against the later buyer.",
           "end": "g186",
@@ -554,29 +656,41 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "be166cf5",
-      "version": 2
+      "version": 4
     },
     "92b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "If Levi left similar intermediate land with Shimon, he can tell the creditor he left a place to collect, so the creditor goes to Shimon.",
           "end": "g10",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The seller has standing to intervene against the creditor when a warranty would make him ultimately bear the loss, not because the buyer has no rights.",
-          "end": "g46",
+          "en": "Abaye recognizes the original seller’s interest where the resale warranty would make him bear the loss.",
+          "end": "g31",
           "start": "g11"
         },
         {
+          "arg": "a1",
+          "cat": "answer",
+          "en": "The creditor cannot deny his standing because the loss ultimately returns to him.",
+          "end": "g46",
+          "start": "g32"
+        },
+        {
+          "arg": "a1",
           "cat": "statement",
           "en": "The alternate view recognizes the seller’s interest even without a warranty because the buyer would still blame him for the loss.",
           "end": "g62",
           "start": "g47"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Competing claims arise after a sale made without a warranty. The next side distinguishes whether possession was already taken.",
           "end": "g72",
@@ -586,89 +700,118 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "ce27f88e",
-      "version": 2
+      "version": 4
     },
     "93a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Before taking possession Shimon may renege on a no-guarantee purchase; after possession he cannot, since he accepted the risk.",
-          "end": "g26",
+          "en": "The purchaser’s ability to withdraw differs before and after possession in this historical land dispute.",
+          "end": "g21",
           "start": "g0"
         },
         {
+          "arg": "a1",
+          "cat": "answer",
+          "en": "The text identifies inspection of boundaries as the relevant possession threshold.",
+          "end": "g26",
+          "start": "g22"
+        },
+        {
+          "arg": "a1",
           "cat": "statement",
           "en": "A variant allows the seller to insist on awaiting an actual judicial eviction even when he gave a warranty.",
           "end": "g37",
           "start": "g27"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Mishna: three wives with contracts of one, two and three hundred share the estate equally if it is only one hundred dinars.",
           "end": "g61",
           "start": "g38"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Mishna continues with the amounts for estates of two and three hundred, and the same method for partners who pooled money.",
-          "end": "g104",
+          "en": "The Mishnah specifies the distribution at estate values of two hundred and three hundred.",
+          "end": "g91",
           "start": "g62"
         },
         {
+          "arg": "a1",
+          "cat": "statement",
+          "en": "It then supplies a parallel involving pooled funds.",
+          "end": "g104",
+          "start": "g92"
+        },
+        {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks why the one-hundred wife takes fifty of two hundred, since her claim covers only the first hundred shared three ways.",
           "end": "g114",
           "start": "g105"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Shmuel: the two-hundred wife writes that she has no dealings over the first hundred, leaving two claimants to share it equally.",
           "end": "g127",
           "start": "g115"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks why the three-hundred wife does not take one hundred, since the two-hundred wife withdrew from the first hundred.",
           "end": "g146",
           "start": "g128"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The waiver applies only in dealings with the first claimant; it does not waive the second claimant’s standing against the third.",
           "end": "g154",
           "start": "g147"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Mishna case of three hundred dinars: fifty, one hundred and one hundred fifty, the three shares of the estate.",
           "end": "g159",
           "start": "g155"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks why the two-hundred wife gets one hundred, not seventy-five, given her agreement not to litigate.",
           "end": "g167",
           "start": "g160"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Shmuel: the three-hundred wife writes that she has no dealings over the first hundred, so the two-hundred wife gets a full hundred.",
           "end": "g183",
           "start": "g168"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rav Yaakov of Nehar Pekod, citing Ravina, says the mishna concerns estate income paid in installments, not a waiver.",
           "end": "g196",
           "start": "g184"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Ravina’s transmitted explanation uses an initial batch of seventy-five and a later batch, distinguishing the two outcomes by the later amount.",
           "end": "g222",
           "start": "g197"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "A baraita gives Rabbi Natan's view on these women, and Rabbi Yehuda HaNasi disagrees, saying they divide the estate equally.",
           "end": "g240",
@@ -684,65 +827,83 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "6f95e52c",
-      "version": 2
+      "version": 4
     },
     "93b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabba: Shmuel's rule that earnings are split equally holds only when the ox was bought and used for plowing, not for slaughter.",
           "end": "g23",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Hamnuna treats later sale for slaughter like continued plowing for profit sharing, unlike Rabba.",
           "end": "g33",
           "start": "g24"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Objects from a tosefta that divides equally with unequal investments, which conclusively refutes Rabba unless it means plowing only.",
+          "en": "The Tosefta seemingly contradicts Rabba, but is initially read as a continuing productive-use case.",
           "end": "g56",
           "start": "g34"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Asks what the tosefta holds for an ox bought for plowing and used for slaughter, given its later clause on mixed oxen.",
+          "en": "Why use the separate-purchase comparison rather than distinguish directly between uses of the shared asset?",
           "end": "g86",
           "start": "g57"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The tosefta should distinguish the cases; indeed it does, since slaughter-use ox partnerships are treated like mixed oxen, divided by investment.",
+          "en": "The reply interprets separate purchases as a comparison illustrating proportional recovery of capital.",
           "end": "g136",
           "start": "g87"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Brings a proof from the mishna on three partners in a purse, dividing by investment after a loss or profit.",
           "end": "g147",
           "start": "g137"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Poses a difficulty for Shmuel: the mishna's loss and profit mean actual loss and profit, divided proportionally, not equally.",
           "end": "g155",
           "start": "g148"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The alternative reading of the mishna’s increase and loss is the replacement or deterioration of the coins themselves, not profit from the partners’ work.",
           "end": "g169",
           "start": "g156"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Sequential priority also affects when one claimant swears; indistinguishable dates can instead lead to shared recovery.",
-          "end": "g236",
+          "en": "The four settlement claims have sequential priority and competing views about the last claimant’s oath.",
+          "end": "g211",
           "start": "g170"
         },
         {
+          "arg": "a2",
+          "cat": "statement",
+          "en": "Within the same day the hour distinguishes priority; equal times yield equal distribution.",
+          "end": "g236",
+          "start": "g212"
+        },
+        {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks on what point the first tanna and ben Nanas disagree; Shmuel's answer then follows.",
           "end": "g240",
@@ -752,7 +913,7 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "d8c28f72",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
