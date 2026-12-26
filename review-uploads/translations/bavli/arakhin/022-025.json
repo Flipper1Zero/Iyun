@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Arakhin",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceProvenance": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/arakhin/build-review-source.mjs; not live reader readback. Loop i=2..65, cwd adaptation and stdout-only map SHA256 56b6861e0628b6ae3f24a517f839dd30d554f2a5fb299400573acc01e26420aa. Input SHA256 Hebrew 1a25d9524ec1d35eee64749794e158a24bfa10177bc9c6db56b4fca6adbc9ed4; Davidson English b578acdff2fb375387393da1a17ed0474dbd4cd1555a4357300439d218d2c139; merged Hebrew 9b39eff71aae736aecb994f03ed3dad4d55b19fe27b4525c667956766ae9b25a. Davidson CC-BY-NC contextual compare only; independently worded corrections, preserve attribution.",
+  "witnessSha256": "56b6861e0628b6ae3f24a517f839dd30d554f2a5fb299400573acc01e26420aa",
+  "reviewed": [
+    {
+      "daf": "22a",
+      "segments": 27,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "22b",
+      "segments": 13,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "23a",
+      "segments": 15,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "23b",
+      "segments": 15,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "24a",
+      "segments": 17,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "24b",
+      "segments": 12,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "25a",
+      "segments": 17,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "25b",
+      "segments": 22,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "22a",
+      "kind": "contextual-misdirection",
+      "proposedIndependentCorrectionOrNote": "The immediately preceding issue is acceptance of inferior land (זיבורית), not the announcement interval carried over in the comparative English gloss.",
+      "status": "draft",
+      "translationIndex": 16,
+      "hebrewWitnessSha256": "166bad038e405249b738f8885bb9506aab6a6c6ef6de3ba5aa7916de36c6e69a",
+      "englishWitnessSha256": "5a59335939911629aefd1c10a96c444b63b965847d80079bd9a6015fd5423ede",
+      "independentCorrection": "He accepted the rule of payment in lower-grade land, but did not agree to waive interest."
+    },
+    {
+      "daf": "23a",
+      "kind": "source-variant",
+      "proposedIndependentCorrectionOrNote": "Pinned text includes parenthesized (דאין); the comparative gloss follows the reading that all suspect collusion. Preserve the variant and avoid claiming unanimous no-collusion in this alternative.",
+      "status": "draft",
+      "translationIndex": 4,
+      "hebrewWitnessSha256": "b869458447d661663d03ed61aab8d923ca6cafea8d29150cf688f69d0515aad9",
+      "englishWitnessSha256": "39e0fbb6bce6324b93aa72213593deeaa904ee6f0972a254186ba793147ecb0e",
+      "independentCorrection": "An alternative transmission puts the dispute over the dissolution of a public vow; it treats the collusion question as agreed, with a textual variant in the clause specifying that agreement."
+    },
+    {
+      "daf": "23b",
+      "kind": "terminological-overreach",
+      "proposedIndependentCorrectionOrNote": "קבלן distinguishes a stronger undertaking; the very next question tests whether liability is conditional on debtor assets, so 'unconditional' can mislead.",
+      "status": "draft",
+      "translationIndex": 0,
+      "hebrewWitnessSha256": "71dfa936ab51b8d14ac43a64a851cc9dab9a18d15e4647454c93b2299b6518a1",
+      "englishWitnessSha256": "93bb38d130c913c260db09a4d8a5a456058bbfeed7ff5d386a03721ad45d4efc",
+      "independentCorrection": "He had undertaken liability as a direct guarantor (kablan); the discussion tests whether that undertaking binds him even if the primary obligor had no property."
+    },
+    {
+      "daf": "24a",
+      "kind": "missing-comparative-english-marker",
+      "proposedIndependentCorrectionOrNote": "Raw English is blank at the chapter conclusion הדרן עלך שום היתומים; excluded from nonempty comparator count.",
+      "status": "draft",
+      "rawSourceIndex": 10,
+      "hebrewRawSha256": "b36fed5f3dbf4b6bba5e758f68237d3bdb17570b60c5eda921797d6495e20549",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "We shall return to you, Appraisal of the Orphans' Property."
+    },
+    {
+      "daf": "24a",
+      "kind": "overstated-conclusion",
+      "proposedIndependentCorrectionOrNote": "The answer does not assert there is no factual concern about borrowing; it rejects mandatory purchase even given that possibility.",
+      "status": "draft",
+      "translationIndex": 4,
+      "hebrewWitnessSha256": "9bbede40ab3ddd70fe9d385a5b9e13d764f028801f8bd76a2500ab105d2499d6",
+      "englishWitnessSha256": "28fc764682906c7f93c993a386cc29f47f8763f53108d800ae3a96bb2e408a11",
+      "independentCorrection": "Although the former exchange arrangement might now be unavailable, the Mishnah does not require swapping surplus tools for a second tool of the scarce kind."
+    },
+    {
+      "daf": "24a",
+      "kind": "inference-precision",
+      "proposedIndependentCorrectionOrNote": "The preceding dispute is validity of consecration itself, and Shmuel says אינה קדושה כל עיקר, not merely that no redemption is required.",
+      "status": "draft",
+      "translationIndex": 16,
+      "hebrewWitnessSha256": "3baa6d5a72682839b1ec652e618e046af205a80714f6d8797216c4572ac39cc4",
+      "englishWitnessSha256": "0b287bbd26a5d735ccfd92632138015ee523baadbaecceb5efdddad32f68eb0f",
+      "independentCorrection": "Shmuel invokes the release to the priests without a payment under Rabbi Shimon as support for invalidity of consecration in Jubilee itself."
+    },
+    {
+      "daf": "25a",
+      "kind": "scope-precision",
+      "proposedIndependentCorrectionOrNote": "בשעת היובל describes the full statutory fifty-sela valuation; avoid suggesting every redemption in an era of Jubilee costs that amount regardless of remaining years.",
+      "status": "draft",
+      "translationIndex": 5,
+      "hebrewWitnessSha256": "d94965649923c4432aaad9ecf136ad5ae8a02fdfe2b81a4ec2d2451647217a3a",
+      "englishWitnessSha256": "9f1016a1c862b7e13cf1e46a62ec83dfae59d3057a198001e7726b92422e55d4",
+      "independentCorrection": "At the full Jubilee valuation, an ancestral field's rate is fifty silver shekels per area sown with a homer of barley; the Mishnah then specifies the reduced annual rate."
+    }
+  ],
+  "untouchedGaps": [
+    {
+      "daf": "24a",
+      "kind": "missing-comparative-english-marker",
+      "proposedIndependentCorrectionOrNote": "Raw English is blank at the chapter conclusion הדרן עלך שום היתומים; excluded from nonempty comparator count.",
+      "status": "draft",
+      "rawSourceIndex": 10,
+      "hebrewRawSha256": "b36fed5f3dbf4b6bba5e758f68237d3bdb17570b60c5eda921797d6495e20549",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "We shall return to you, Appraisal of the Orphans' Property."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reconstituted exact Hebrew source and compared the licensed English export, independent corrections only; live shard unavailable."
+}
