@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Temurah",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceProvenance": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/temurah/build-review-source.mjs, not live reader readback. Loop i=2..65, cwd adaptation, stdout-only map SHA256 540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90. Input SHA256 Hebrew 5e3336dff6155a38eb0f82473821bd06657651a70f902ea152c0092ecbcd0405; Davidson English 674d8050b3e655a67fe65731cda1388adc8cb30e38cde525f5ec03921ff08013; merged Hebrew eee11a114fb1fa73fe38721db2753888020c0b959cd9f6da12a2f5d407497718. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
+  "witnessSha256": "540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90",
+  "reviewed": [
+    {
+      "daf": "2a",
+      "segments": 11,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "2b",
+      "segments": 12,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "3a",
+      "segments": 19,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "3b",
+      "segments": 20,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "4a",
+      "segments": 9,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "4b",
+      "segments": 14,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "5a",
+      "segments": 17,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "5b",
+      "segments": 25,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "3a",
+      "kind": "recipient scope",
+      "proposedIndependentCorrectionOrNote": "והתורם משלו על של חבירו טובת הנאה שלו concerns teruma, ordinarily given to a priest; comparator adds Levite without source in this passage.",
+      "status": "draft",
+      "translationIndex": 0,
+      "hebrewWitnessSha256": "391c6b7e4840814f418a78a6d1008d18146d2fec2960134ef63aaa6c7ca78a90",
+      "englishWitnessSha256": "2822a91d2131472b1afb27a0441b6cf35a6d5d06473ce2ea816caf2b52d72402",
+      "independentCorrection": "The person who separates teruma from his own produce on another's behalf retains discretion over giving it to a qualified recipient."
+    },
+    {
+      "daf": "3a",
+      "kind": "beneficiary versus consecrator",
+      "proposedIndependentCorrectionOrNote": "מכח ישראל; precedent explicitly distinguishes מקדיש and מתכפר, not an offering on behalf of the Jew who consecrated it.",
+      "status": "draft",
+      "translationIndex": 1,
+      "hebrewWitnessSha256": "3a495d434d6f998d14cec44de207136042277feece02b671f1fdd82f34002ff0",
+      "englishWitnessSha256": "dbf2edfcac605e13c69af565802e453fe2a92f1f03f96d01983e88f57e2b3e3b",
+      "independentCorrection": "In Rabbi Yohanan's case a Jew initiates consecration and a Jew receives atonement; that does not answer the case of a non-Jewish consecrator for a Jewish beneficiary."
+    },
+    {
+      "daf": "3a",
+      "kind": "scriptural basis",
+      "proposedIndependentCorrectionOrNote": "Source cites לה׳ in Lev 22:18; non-Jewish vow inclusion previously derived from doubled איש איש; not solely identification of phrase 'strangers in Israel' with gentiles.",
+      "status": "draft",
+      "translationIndex": 10,
+      "hebrewWitnessSha256": "66408f2f36ea41aef2d2959dc9f529d2b3b824b6398863cf44ec46715a80f6f1",
+      "englishWitnessSha256": "989df6ecc4f43c406768351816a986c4d3b09a801a68387952ca791bf0e73f7c",
+      "independentCorrection": "Rabbi Yosei relies on the verse's description of vow offerings as brought to the Lord, extending the relevant sanctity by that phrase."
+    },
+    {
+      "daf": "3a",
+      "kind": "oath scope",
+      "proposedIndependentCorrectionOrNote": "נשבע is shorthand here for a punishable oath; 3b distinguishes vain/false oaths from truthful permitted oaths.",
+      "status": "draft",
+      "translationIndex": 18,
+      "hebrewWitnessSha256": "714ec6f4d5de1048545263aac043c28288abb78480454f82b800a87148670ea2",
+      "englishWitnessSha256": "3332619a06bd5ead99280755d40628fef0405a984b07c74ce83f2ec0606ef838",
+      "independentCorrection": "The Gemara asks for the source of lashes for a prohibited oath made without an additional physical act, before specifying the relevant kinds of oath."
+    },
+    {
+      "daf": "4a",
+      "kind": "provisional attribution",
+      "proposedIndependentCorrectionOrNote": "4b אפטורא קאי reverses the initially understood attribution of lashes to Rabbi Yosei bar Hanina.",
+      "status": "draft",
+      "translationIndex": 2,
+      "hebrewWitnessSha256": "b787659e69f8e9a7b6450aabbdfb25273084b52abba984b51586c95f2ef2d531",
+      "englishWitnessSha256": "618151dace2f018f70026dd228c62b2d74db654ae2bb05c51d9065ef969e2ace",
+      "independentCorrection": "The report that he adds teruma before first fruits is initially understood as adding liability for lashes; the next side explains it was adding an exemption."
+    },
+    {
+      "daf": "5a",
+      "kind": "source metadata conflict",
+      "proposedIndependentCorrectionOrNote": "Exact Hebrew marker reads דברים כב,יט; English correctly cites Deut 22:29 for אונס; 22:19 relates a distinct context.",
+      "status": "draft",
+      "translationIndex": 1,
+      "hebrewWitnessSha256": "edb4b190924c41cb8a3a0b6b1bf6c6f24ce0339ce397049f87d69145b0ac0795",
+      "englishWitnessSha256": "2d7219b619c4f66c2654a6c0df397aa2ea7ad81cef034bf4a64126d88c56ce8f",
+      "independentCorrection": "The cited words 'all his days' in this forced-marriage discussion belong to Deuteronomy 22:29. Preserve the pinned text while flagging its reference marker."
+    },
+    {
+      "daf": "5b",
+      "kind": "source metadata conflict",
+      "proposedIndependentCorrectionOrNote": "Exact Hebrew marker labels לא יגאל as Lev 27:20; correct animal tithe no-redemption verse Lev 27:33, as comparator states.",
+      "status": "draft",
+      "translationIndex": 0,
+      "hebrewWitnessSha256": "6ed2172b4044122fd9410335aa9b408304055aab634831b94b0148d3a4b58967",
+      "englishWitnessSha256": "75e1d1a700ebb7c19510dd12a33ea85759e2b3357d2f02d401b5248eabde7c56",
+      "independentCorrection": "The firstborn's no-redemption verse is Numbers 18:17; the animal tithe's no-redemption rule is Leviticus 27:33. Flag the mismatched pinned marker without altering the witness."
+    },
+    {
+      "daf": "5b",
+      "kind": "legal status",
+      "proposedIndependentCorrectionOrNote": "הולד הולך אחר הפגום refers to the offspring's challal priestly status, not simply any offspring being prohibited to marry a priest.",
+      "status": "draft",
+      "translationIndex": 18,
+      "hebrewWitnessSha256": "2cd36dbd76b51a7aad9ec9cb1bfeb8dca86adef35411d2f1930010131af2bbdf",
+      "englishWitnessSha256": "a37d43c3c7c714c8d885bc47ba83a8765593b66e9d330335a4cfce5335921f40",
+      "independentCorrection": "The offspring takes the disqualified lineage of this prohibited but legally effective union; the discussion concerns the resulting priestly disqualification."
+    }
+  ],
+  "untouchedGaps": [],
+  "humanSignoff": false,
+  "method": "Reconstituted exact Hebrew source and compared the licensed English export, independent corrections only; live shard unavailable."
+}
