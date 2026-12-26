@@ -1,0 +1,508 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "10a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ba2ba649a6890b46a28d36af2a03b7bd797b42e19fa9febd5daba8bf4c408004",
+      "proposedDraftSha256": "19b15d20ad08e4d257dc65fcbac187cbf05eafe95b51e6d6ea2c6eb466387937",
+      "textHash": "bc6b776a",
+      "reconstructedSourceSha256": "26b113e4052839d8eee0ce7d37be05e48e946be849a5bd6f3ab195824f47aa28",
+      "words": 139,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All seven pairs: Shevat cutoff, conjunctive verse, competing animal age rules, proposed end/start distinction and Rava’s analogy.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "attribution",
+          "status": "draft-correction",
+          "heAnchor": "ומטו בה משמיה",
+          "before": "some determined that it was stated",
+          "after": "some transmit it",
+          "heSha256": "e0201841a9cfbae04f0486ce578916fa4963b87b0353dca734db9bc2b72998f0",
+          "enSha256": "b73ed2d7693392edadf6c7c6c4d2b9daa4d20edbac2293b02f347a18df76360d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "animal-term",
+          "status": "draft-correction",
+          "heAnchor": "בן בקר",
+          "before": "a cow that is two years old",
+          "after": "an ox in its second year",
+          "heSha256": "a65dd6653f6a2de07684879e95b1b0cbb3f06d260662e1ac0655e74322bdf2cd",
+          "enSha256": "935492da41128629a51ff160cd365210f74f475129d5260ec8273dda9427aa5c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "animal-term",
+          "status": "draft-correction",
+          "heAnchor": "פר בן שלש",
+          "before": "a cow that is three years old",
+          "after": "a bull in its third year",
+          "heSha256": "a65dd6653f6a2de07684879e95b1b0cbb3f06d260662e1ac0655e74322bdf2cd",
+          "enSha256": "935492da41128629a51ff160cd365210f74f475129d5260ec8273dda9427aa5c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "בתחלת שנה לא אמר",
+          "proposedNote": "The end/start distinction is a provisional defense overturned by Rava, not the resolution.",
+          "heSha256": "f271df72d33a68815be27512edfd0534bcf9ed611f7af1777b2ae27484809266",
+          "enSha256": "4339f4a7c1b3e17d0d9491af27088bd751dea4085ed11961a93c93019efc3697",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "10b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c13c5cd0d4336ebdea67a0d951bc22d3aeb90144862e5f30d75af9603e371a18",
+      "proposedDraftSha256": "6666515c517bcc0128c74fe10a6f257d9db3e15809bdcef6717d0cbb6158483a",
+      "textHash": "6bd24b23",
+      "reconstructedSourceSha256": "8015cefa6003712947f2786db7b23435e60a0bbb588d721c036d6d5c70dbe02f",
+      "words": 234,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Ten pairs: thirty day rooting dispute, overlap day thirty, Genesis year and month reading, Nisan inference, introductory Tishrei chronology.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "witness-variant",
+          "status": "note-not-correction",
+          "heEvidence": "(דברי ר׳ אליעזר)",
+          "proposedNote": "Pinned unpointed text names Rabbi Eliezer parenthetically in the cited planting mishna; the pointed witness says Rabbi Elazar. Preserve both readings rather than silently standardizing the name.",
+          "heSha256": "27b9428706085afefd32b01b0b33c25e6a2af1404cffbf6e0b0683de8c099331",
+          "enSha256": "d466877a81754ba59943c07ecc5da21c672e8f1f0546d29d3e1ffc9b32c7f512",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "name-transliteration",
+          "status": "draft-correction",
+          "heAnchor": "רבה בר אבוה",
+          "before": "Rabba bar Avuh",
+          "after": "Rabba bar Avuha",
+          "heSha256": "d4342325a72d08459d2fc3951e3b2081d73b43558be106bc4206d361de418258",
+          "enSha256": "b23b3d8157c3cad71936045f28c261f7bf30c746111f82ebba3ff61b91f1e68e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "chronology-scope",
+          "status": "note-not-correction",
+          "heEvidence": "בתשרי נברא העולם",
+          "proposedNote": "The creation and birth chronology is the attributed rabbinic tradition. Remembering Sarah, Rachel and Hannah need not mean conception that same day.",
+          "heSha256": "589db66599ebb44e3567130a64b0b1a75ec1f75cb1a880c1c237576a9c6aa547",
+          "enSha256": "665539aa236cca131f68b5ddedd0b696ca6cc00d2ed1bdc9ac5d10f5bb14a8d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bf760bb8d16a94bdfc29882edfa999aada32b1475964ce598f4cfc2ce3cf4417",
+      "proposedDraftSha256": "1f3139cf4d2567c0b292a3e1c97af54f89936465a0314b013eef4c2a71f256e0",
+      "textHash": "49a05a95",
+      "reconstructedSourceSha256": "1b0d809d7ef2ca4e35b2dc0003f13c3ba1a8b52f3b6e75b257cf288078aa2193",
+      "words": 576,
+      "rangeCount": 43,
+      "oldRangeCount": 43,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs: two seasonal creation readings, wordplay on scriptural month names, righteous life span, festival timing and gestation, remembrance verbal analogies, Joseph verse.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "scope-of-remembering",
+          "status": "draft-correction",
+          "heAnchor": "נפקדה שרה רחל וחנה",
+          "before": "were remembered by God and conceived sons",
+          "after": "were remembered by God concerning the birth of children",
+          "heSha256": "e90c185854ab842491d1da47b5d24890a403a8d2569163656ba61540d25c952c",
+          "enSha256": "d694301cdb98f62fb9f2224b646ba17d2dbbcfef5425e16cf43390be4ebac074",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "interpretive-variant",
+          "status": "note-not-correction",
+          "heEvidence": "לדעתן נבראו לצביונן נבראו",
+          "proposedNote": "Traditionally also read as creation with consent and according to each creature’s chosen form; the capacity interpretation is not the only possibility.",
+          "heSha256": "100e7c6d11041880caa253cfc5c6a96d37b9cdfd80fd08309b66096db9af9eb1",
+          "enSha256": "ca847860d10221bfa37fe047b6b8299bff413b2ba55e73f2edab2568449a5d0e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "biblical-date-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "בחדש זיו",
+          "proposedNote": "Ziv is expressly the second month (Iyyar) in 1 Kings 6:1; the Talmudic wordplay associates the name with patriarchal radiance, not a literal identification of Ziv as Nisan.",
+          "heSha256": "08e8d35c9f36b2a22817bc5ca8363e0140c7d73862a3006c32fcad7e4c702ab3",
+          "enSha256": "41f023c1a19bc70274179df76cc692d85730e756accc27f8920b3908a9d23444",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "biblical-date-clarity",
+          "status": "draft-correction",
+          "heAnchor": "דאית ביה זיוא לאילני",
+          "before": "Nisan is the month in which there is radiance [ziv] for the trees",
+          "after": "the name Ziv alludes instead to the radiance of trees, illustrated by Rav Yehuda’s blessing in Nisan",
+          "heSha256": "9617ecbdf6d6ccde2091009555fc0084a16d6cab2594d7d89ca177fa62842a4b",
+          "enSha256": "41cec28031315735e6b82ea517801c7c2d5b89e55e4865a51671c7a0d035bce0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "ancient-medical-framework",
+          "status": "note-not-correction",
+          "heEvidence": "יולדת לשבעה יולדת למקוטעין",
+          "proposedNote": "This is an ancient gestational theory used for scriptural chronology, not a modern obstetric statement about viability.",
+          "heSha256": "f77dae94c9742d62e95fb6466f3a0a6812e8ea1030e1adcb48e4e8e65dbddba2",
+          "enSha256": "199a8f84602303363843abcd3e993ed59e4112d076b53298b50baeb99be29432",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "scope-of-remembering",
+          "status": "draft-correction",
+          "heAnchor": "נפקדה שרה רחל וחנה",
+          "before": "were revisited by God and conceived children",
+          "after": "received divine remembrance concerning children",
+          "heSha256": "3dcf882e323b528d6ceae42b5d06f7a608e944978a420b59f5580f22b340a0cf",
+          "enSha256": "0236df541c9b85ebdb3d123084c11dd2f6e94027613f1dfdf3c50c4b24b8545d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "16039c9435f7f696061fefe8dfe9bbe876aa7b51f4a7cf6065657ba80178f82f",
+      "proposedDraftSha256": "c8b289821e80267db6b86623e64a7b0c0969023d5372b8944ce8328ef99020d1",
+      "textHash": "ceb34b06",
+      "reconstructedSourceSha256": "8f857417b1ab721f812b866d8c43b2eee59f52812ef12d070c5b750c533506e2",
+      "words": 147,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Seven pairs: Joseph’s testimony, burden verbal analogy, Nisan Exodus, future redemption and shofar, guarded night rival reading, Flood dating through the two creation chronologies.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "attributed-tradition",
+          "status": "note-not-correction",
+          "heEvidence": "מן המזיקין",
+          "proposedNote": "The assertion of protection from destructive forces is Rabbi Eliezer’s theological reading.",
+          "heSha256": "f31abe368b9c4871c093d7a485e2bef2e1e4768dcf342a853cd53dd043b172cf",
+          "enSha256": "646e0abe0eb1d431afa36afc19c2d704f70b42d432637a73843e6de8efa161ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "ancient-cosmology",
+          "status": "note-not-correction",
+          "heEvidence": "ונטל שני כוכבים מכימה",
+          "proposedNote": "Kima, water, and the removal of stars are part of an attributed aggadic cosmology, not an astronomical explanation.",
+          "heSha256": "e44b59130daf37a30f5513fc1f86076b1c9f75c349f559d0ddd4585cd526d7c9",
+          "enSha256": "cee0496f9012f1d6731aa7fe51611616f14dc75737d4689842bbe1639f811788",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d284fa30578a467ee038508defb4524a13c26d93f3bba21952b490ac89a4cd2f",
+      "proposedDraftSha256": "dcc09a93d6275e5fade4cb693bc1be10a6f4f1d7f78706d63d2143b33cd98396",
+      "textHash": "efd35e92",
+      "reconstructedSourceSha256": "0fca92024e748f7724cccd7004d6c4b6a38c14f894056b547af7643c343ce219",
+      "words": 149,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Ten pairs: Flood seasonal discrepancy and heat homily, divergent reckonings, vegetable/animal/grain tithe categories, thresholds and sunset case.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "argument-specificity",
+          "status": "draft-correction",
+          "heAnchor": "היינו דשינה",
+          "before": "as rain does not usually fall in Iyyar",
+          "after": "as Kima was said to rise during the day instead of descending as usual in Iyyar",
+          "heSha256": "634ccffd4c478ad595a803b9e9a0f12b6a30583d2c1a0cd62872a3369b6cd05d",
+          "enSha256": "98cf7149739794188a1ad20dfcf99aeb42fd476297d253a1132d262d88728e23",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "ancient-cosmology",
+          "status": "note-not-correction",
+          "heEvidence": "ברותחין נידונו",
+          "proposedNote": "Rav Hisda presents a measure-for-measure homily and textual linkage, not a scientific account of floodwater temperature.",
+          "heSha256": "80ca46ee057c96d0028f8b0cb6e93925c3156b17a7adee8df1143b77713db206",
+          "enSha256": "7c2d713c6ef60061b33d549ac0ffaba885eb0ad69e9dab8ab76513baea213b7a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "reckoning-scope",
+          "status": "draft-correction",
+          "heAnchor": "לתקופה כר׳ יהושע",
+          "before": "cycles of the sun and the moon",
+          "after": "seasonal solar cycles",
+          "heSha256": "c1247e7e9ada3d9c8aba7fdf34a01426f85416fde0abed97aba0519a9ed31906",
+          "enSha256": "ce3ef527b10fb5a79145f4f2dca08089f727c8887fb27c8835b2a605d6c2b247",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "year-boundary",
+          "status": "draft-correction",
+          "heAnchor": "ולירקות",
+          "before": "vegetables picked after Rosh HaShana",
+          "after": "vegetables picked from the start of Rosh Hashanah onward",
+          "heSha256": "c93fce064b811012aa595050701e29597162b474cbade098ad6312b6f24b7fa5",
+          "enSha256": "9701615390353ac6e1e559e1b23bc70cb402a9dccb8dbec6dfd301fcd6859d5c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "tithe-stage",
+          "status": "note-not-correction",
+          "heEvidence": "משיאגד",
+          "proposedNote": "Bundling/filling the vessel is the stage completing preparation for tithe liability; the annual assignment for vegetables follows picking.",
+          "heSha256": "610d44df23de9b3d71478e651b274b0d2e8b35728c49d44c7bfaddbe64c10354",
+          "enSha256": "cfbf9185684d276e175283d53e4d0030408a145a9dc482b88de9aa5b7ae6a3ec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4b650e16bc3673de2f91968565725fef75819a498915015f1f9e4abc49a20469",
+      "proposedDraftSha256": "a6c6e698d401db96042a01078523cdef8bfbdd105fedf4678e977cb7739ee3bc",
+      "textHash": "08291e15",
+      "reconstructedSourceSha256": "c945c56f338e3333cc2c797c73a60793a6fd3306591539927251aeb1ef04647e",
+      "words": 322,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Thirteen pairs: second/third tithe year separation, two proofs preserving first tithe, vow language and dates, fenugreek seeds and one-third marker, Sukkot verse.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "tithe-scope",
+          "status": "draft-correction",
+          "heAnchor": "אין לו הפסק",
+          "before": "it is taken every year",
+          "after": "it continues without a break in the tithe-bearing years",
+          "heSha256": "74808cab78b2aa9870946bdf9d76c403cd22f755e97759de204637fde76c6ea7",
+          "enSha256": "2ec46e43b9a4e3ad3c7964fa196c6febcadadf38afc0df9bf3e84cf01a6606c7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "tithe-scope",
+          "status": "draft-correction",
+          "heAnchor": "כל זמן שבא תן לו",
+          "before": "every year you must give the Levite his tithe",
+          "after": "the Levite’s first tithe continues in the third year as in the other tithe-bearing years",
+          "heSha256": "46ce67aa205d12a2af6252c3d8edf96a37948236d35fef543e521baca046e401",
+          "enSha256": "e5b14794560a7829aa9b049842427cc20979ea4b259dc6afa17caac07f358b72",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "attribution",
+          "status": "draft-correction",
+          "heAnchor": "ומטו בה משמיה",
+          "before": "some determined that this statement was said",
+          "after": "some transmit it",
+          "heSha256": "4c72b7478dfd6beb0aaca9e85df104fb100f8f5356c18d63958da5bc634d8f6e",
+          "enSha256": "53a137767b514385e21ba33646b3d595024f99d4eab105295370eab70c27868c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "כל תבואה שהביאה שליש",
+          "proposedNote": "The growth threshold reading is challenged immediately on 13a; distinguish the rule from this provisional scriptural argument.",
+          "heSha256": "1315f91f5d39e7e27af44654c5269ac16ceedc42312e119509ff34bfcf786772",
+          "enSha256": "a61db0f3a105797907f0142af08d5ff76bf487a0ca83d4c8f7014d001553a2c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "405eef793c7b45b61433ceceaee263c19e5d88fb403d331760b1e639c8fdfdaf",
+      "proposedDraftSha256": "eaa753fa7eeebef7e2374dd9eaa52b3b670d4daa1f96564d3cf7a321be58e4ed",
+      "textHash": "347a6e7f",
+      "reconstructedSourceSha256": "26dd4cf21f086ba591bbf859a380b9ada629fa65e36f0b9dd4f1677b94f1c5da",
+      "words": 317,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Sixteen pairs: provisional Sukkot harvest derivation, exact legal measurements, omer ownership challenge and timing rebuttal, Rabbi Hanina’s alternate gathering meaning, new verse.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "אסיף קציר",
+          "proposedNote": "The harvest interpretation is a provisional proof, explicitly abandoned in the Rabbi Hanina objection later on the same side.",
+          "heSha256": "39a759d52296240c16b2c311bee31f8d26e81b8af07a508b6ea49441debf1ea4",
+          "enSha256": "b2811968226d649a947a99e174f15583c577a6ddd05fed878630128d2a24034f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "לא קים להו",
+          "before": "the Sages cannot discern with certainty",
+          "after": "the example would not show that the Sages can discern with certainty",
+          "heSha256": "6c6727db339bbbed5441905fb814f76616218789bfa441d5bada40bd0e7c597d",
+          "enSha256": "11677b33ef5e72f93b89264ad7c68fc31717b0cb500eb11f5219bbe86161804b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "attributed-homily",
+          "status": "note-not-correction",
+          "heEvidence": "ארץ צבי",
+          "proposedNote": "The land’s swift growth is an exegetical claim, not an asserted agricultural observation. Both hypothetical growth states are covered by the same response.",
+          "heSha256": "9b6468ab6a4da8d80b8b6b98d9e8b173e77842c6575f30692800917de6834e9c",
+          "enSha256": "8302e3cb16266cf60d274a0d1a1cd2cdf5a1bda235b8b5ea39aee84dbe082605",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3e482759d9d5f166c4beb4227523a0c91eea632c97dcf948b43ea22b2158264a",
+      "proposedDraftSha256": "5a95b92822e2c3060be44c4164cb1b19aba56ad1d0fce372d7a0a8db5dfa7ef7",
+      "textHash": "ee4b14b1",
+      "reconstructedSourceSha256": "a2e800c740c7ec5e0120ebdf76e3be96d10745cf29ffc379a7129e34feb628d1",
+      "words": 211,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Twelve pairs: one-third verse and plain reading, rooting rule for four crops, cowpea uniform-mixing proposal, disagreement over bila, Shmuel’s final ripening rule.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "overgeneralization",
+          "status": "draft-correction",
+          "heAnchor": "בתר השרשה",
+          "before": "which is the same for the entire field",
+          "after": "rather than the staggered picking dates",
+          "heSha256": "97b2e9a7e6c9c4192b7a0bae491a4b438ab2a6d38e62c457057934c5237d1f8d",
+          "enSha256": "b3d7722acdda78e3bff8df76e409756b101083bff45fe2ac00dbf59adde9a169",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "year-boundary",
+          "status": "draft-correction",
+          "heAnchor": "לאחר ראש השנה",
+          "before": "after Rosh HaShana",
+          "after": "in the incoming year",
+          "heSha256": "a5b88bb6c8e5a359c537e5379968101520bc09992a593e16e37e5c887668f42d",
+          "enSha256": "d497572c4452d4d5afed2646a60566a9e53aeb64020178aa655b67adb6339625",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "scope-of-exception",
+          "status": "draft-correction",
+          "heAnchor": "חוץ מיין ושמן",
+          "before": "wine, oil, and other liquids",
+          "after": "wine and oil",
+          "heSha256": "518781806aae0e9cc4b3eb9d1e4dc02cf21e756b117a01f57fe386ff29c80b97",
+          "enSha256": "7d751993cfd3ff5b61a34260c4fb69072140a596f5092eeffe81367e2c04182d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "argument-scope",
+          "status": "draft-correction",
+          "heAnchor": "גמר פרי",
+          "before": "all of the beans reach full ripening at the same time",
+          "after": "the relevant crop completes ripening in the same tithe year",
+          "heSha256": "bf294b760535f777bd4d02d38364d726e1336e90d91ead4307d15aa13f1ef848",
+          "enSha256": "6a7a05fcc84a99e76c2a8cb83bbab27302d4aa92d3d17a87c7f9150e8fcb22af",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "argument-scope",
+          "status": "note-not-correction",
+          "heEvidence": "הכל הולך אחר גמר פרי",
+          "proposedNote": "Shmuel’s result does not rely on reliable mixing; the scope and interaction of his two rulings continues on 14a.",
+          "heSha256": "bf294b760535f777bd4d02d38364d726e1336e90d91ead4307d15aa13f1ef848",
+          "enSha256": "6a7a05fcc84a99e76c2a8cb83bbab27302d4aa92d3d17a87c7f9150e8fcb22af",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
