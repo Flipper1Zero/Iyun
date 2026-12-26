@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Temurah",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceProvenance": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/temurah/build-review-source.mjs, not live reader readback. Loop i=2..65, cwd adaptation, stdout-only map SHA256 540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90. Input SHA256 Hebrew 5e3336dff6155a38eb0f82473821bd06657651a70f902ea152c0092ecbcd0405; Davidson English 674d8050b3e655a67fe65731cda1388adc8cb30e38cde525f5ec03921ff08013; merged Hebrew eee11a114fb1fa73fe38721db2753888020c0b959cd9f6da12a2f5d407497718. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
+  "witnessSha256": "540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90",
+  "reviewed": [
+    {
+      "daf": "6a",
+      "segments": 15,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "6b",
+      "segments": 23,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "7a",
+      "segments": 17,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "7b",
+      "segments": 16,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "8a",
+      "segments": 17,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "8b",
+      "segments": 14,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "9a",
+      "segments": 21,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "9b",
+      "segments": 19,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "6a",
+      "kind": "source lacuna marker",
+      "proposedIndependentCorrectionOrNote": "Between raw EN 7 and 8, pinned Hebrew has (חסר ל״א), a missing alternative-version note. No missing substantive words supplied.",
+      "status": "draft",
+      "translationIndex": 8,
+      "hebrewWitnessSha256": "0abbaebe19671f71ad1b51fa33ee5ca272d4a407cb0bd637bd7f9188ec2200e1",
+      "englishWitnessSha256": "313644e15777d7e9fc41768e8a8078c6544630e1538ce5fd8b3bb3e1f6f290e4",
+      "independentCorrection": "The source explicitly marks a missing alternative version here. Continue with the pe'a objection; do not invent the omitted version."
+    },
+    {
+      "daf": "6b",
+      "kind": "source reference discrepancy",
+      "proposedIndependentCorrectionOrNote": "Pinned Hebrew marker Leviticus 25:17; the quoted reasoning ויראת מאלהיך אני ה׳ is explained in interest context at 25:36–38 by comparator.",
+      "status": "draft",
+      "translationIndex": 2,
+      "hebrewWitnessSha256": "c4328f8348a1b116e01a90535c0876973684ab018795e880f3ca3454e5470df4",
+      "englishWitnessSha256": "cf22bc932882fedced4ade976489002e1848db24d3d2c8e2dc8b5494d2e629d9",
+      "independentCorrection": "The argument relies on the command to fear God in the interest passage; the source marker differs from the comparator citation. Preserve both as provenance, not an unmarked correction."
+    },
+    {
+      "daf": "6b",
+      "kind": "omitted exact phrase / witness discrepancy",
+      "proposedIndependentCorrectionOrNote": "Pinned answer בשינוי קונה explicitly mentions acquisition through change; English instead says no practical dispute and presents a theoretical principle.",
+      "status": "draft",
+      "translationIndex": 5,
+      "hebrewWitnessSha256": "f7285a208670814f5bbe1b7156831ef5335312aa8e2b5857f6e30e46bc0ffbb1",
+      "englishWitnessSha256": "cd010777a0b8dea6f9f7d5935454f778c535b97577ca9fd9360cf04be2e583bf",
+      "independentCorrection": "The pinned answer identifies acquisition by change. The contextual English witness reads the disagreement as the default legal efficacy of prohibited actions; these are not identical readings."
+    },
+    {
+      "daf": "6b",
+      "kind": "omitted exact phrase / witness discrepancy",
+      "proposedIndependentCorrectionOrNote": "Pinned conclusion אלא כי קא מיפלגי אביי ורבא בשינוי קונה; comparator repeats abstract theory without phrase.",
+      "status": "draft",
+      "translationIndex": 8,
+      "hebrewWitnessSha256": "17ec2204408e2aa27f292f4a2b6298d85b103042f0a7dc38ed6f917581e7112f",
+      "englishWitnessSha256": "4dcf3373eb051a1a71a7bdbd765ed447c5ad4f3bdd885d77c687f025a500f687",
+      "independentCorrection": "The pinned conclusion again identifies acquisition by change as the difference, after rejecting fixed interest. Do not replace it with the comparator's theoretical paraphrase."
+    },
+    {
+      "daf": "6b",
+      "kind": "provisional inference",
+      "proposedIndependentCorrectionOrNote": "Hanan's statement permits replacement after blood collection but next objection explicitly asks if another lottery might be required.",
+      "status": "draft",
+      "translationIndex": 19,
+      "hebrewWitnessSha256": "a24e8a2e32eba7e81f6ac83f8b4c9e584175021ef7b9e83a4db6fcc5659bb380",
+      "englishWitnessSha256": "dab49014b99fc99ebf51a9fb4e4b5137a0f0747ea7d687d6f6f20b8119ae043e",
+      "independentCorrection": "Rav Yosef initially invokes Hanan to suggest a replacement may be designated without a lottery; the next line challenges whether this follows from his actual statement."
+    },
+    {
+      "daf": "7b",
+      "kind": "property distinction",
+      "proposedIndependentCorrectionOrNote": "Rabbi Yohanan ben Nuri explicitly says priests acquire firstborn while alive; comparator categorically claims all listed animals not their property.",
+      "status": "draft",
+      "translationIndex": 11,
+      "hebrewWitnessSha256": "6a1b6172452bd98629171a5b530fd8d1b510a2ac135b2a29adce33b194982e0e",
+      "englishWitnessSha256": "a650a324218d6a25dc8132a0f37832d3ca5b1ef62e53f4dc50c904fce638ff0d",
+      "independentCorrection": "The rule denies priests the power of substitution over these received offerings; the ensuing discussion distinguishes acquisition during life of a firstborn from the original owner's temurah power."
+    },
+    {
+      "daf": "8b",
+      "kind": "historical medical belief",
+      "proposedIndependentCorrectionOrNote": "דמיברי משום דבוכרא הוא is the hosts' stated reason, in a narrative; not a modern medical fact.",
+      "status": "draft",
+      "translationIndex": 9,
+      "hebrewWitnessSha256": "c6338b57a0a7929b24ad858eb4c941444e91f262d44a30362d733c9b6bb1ccc0",
+      "englishWitnessSha256": "7568eef6e8abdb82cb86f07a5db8da6d0f7eb2147924bf79aa85b00cd358efb4",
+      "independentCorrection": "The hosts urge Mar Zutra to eat and describe the meat as healthful because it came from a firstborn; he questions how they obtained it."
+    },
+    {
+      "daf": "9b",
+      "kind": "source/comparator wording discrepancy",
+      "proposedIndependentCorrectionOrNote": "Pinned ג132–163 says בגוף אחד, while the comparator and argument's redemption case describe a different body. Preserve Hebrew and independent caveat.",
+      "status": "draft",
+      "translationIndex": 7,
+      "hebrewWitnessSha256": "5411b50b99194b928582bee27e2898936af1a6cbf7fc2d329e0e4998ba88e594",
+      "englishWitnessSha256": "cfcbe3eb7132e40e36e782a0dc0f6e11c0a576e9d91257da91003e07b9bd996d",
+      "independentCorrection": "The question concerns a replacement body retaining prior sanctity; the pinned wording literally has 'one body,' so the witness differs from this contextual interpretation."
+    },
+    {
+      "daf": "9b",
+      "kind": "source/comparator wording discrepancy",
+      "proposedIndependentCorrectionOrNote": "Pinned ג164–184 הדין גוף אחד; comparator describes this other body. The prior case is transfer to another body.",
+      "status": "draft",
+      "translationIndex": 8,
+      "hebrewWitnessSha256": "8d28d435d1a9984d650cdfd34800e3327c0271ce62dae6c1abf3233bb7ff2453",
+      "englishWitnessSha256": "a4459da90333f560458e7313f2e68fb05a0274cb34ab238d59326537b889def1",
+      "independentCorrection": "On the assumed answer that a replaced body with old sanctity cannot generate temurah, Rabbi Avin tests the same original body with a different sanctity. The source wording literally has 'one body' where the context speaks of the replacement."
+    },
+    {
+      "daf": "9b",
+      "kind": "source/comparator wording discrepancy",
+      "proposedIndependentCorrectionOrNote": "Pinned g397–412: בגוף אחד ... [אין] מוסיף חומש; comparator instead gives 'another body' and affirmative added fifth. Textual polarity and body discrepancy, not safe to harmonize silently.",
+      "status": "draft",
+      "translationIndex": 18,
+      "hebrewWitnessSha256": "aadab1379e6b01b24289154ffb24e5864901895689b120787ed0a869cd7cb05b",
+      "englishWitnessSha256": "8bad03b80b40fe967bf4df615e8ed3c67045bc6c03c5acc9864dc26e4b76cb29",
+      "independentCorrection": "The inquiry contrasts redemption of the original animal with redemption of its replacement having the same sanctity. The source's 'one body' and bracketed negative differ from the contextual English reading; leave the variant explicit."
+    }
+  ],
+  "untouchedGaps": [],
+  "humanSignoff": false,
+  "method": "Reconstituted exact Hebrew source and compared the licensed English export, independent corrections only; live shard unavailable."
+}
