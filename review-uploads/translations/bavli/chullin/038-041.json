@@ -1,0 +1,439 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "38a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8c84f3612f1b0af49d353b18397a1af693adcc9cb8d23642912c952fcd80eb55",
+      "proposedDraftSha256": "fb128f479f38bca448a9aee2b51770c4e24212e90d6999bb0d99bcb522ae4371",
+      "textHash": "cffa2dd8",
+      "reconstructedSourceSha256": "a077b3dec0cd8a715b709043cf8b658373bbfa113aeb302644348794f7c8123a",
+      "words": 320,
+      "rangeCount": 37,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 17 pairs and 37 ranges; Shmuel's polarity, distinct citations and identities, three positions on timing, and objections to sign hierarchy.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "polarity",
+          "status": "draft-correction",
+          "proposedNote": "Shmuel includes, rather than excludes, evidence of motion not attributable to death.",
+          "heSha256": "09de906cd8b2d652ece50353ca8c5f85168d5a1bc8a5e6736948896ae1cea21b",
+          "enSha256": "c6aa81cbcc52f6c87e124cb3d5d057e3f44091a10452bcfa1ce4cceab500712d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "source-kind",
+          "status": "note-not-correction",
+          "proposedNote": "The cited teaching is the preceding mishna, not a baraita.",
+          "heSha256": "0782863f3dd11318d125147eb8a786c7a5a9a4a60096766c006e16d1f634c496",
+          "enSha256": "1047dfa7d2dae531d2eae168c467f9d6d2a79aac0fce65a9e66b18efe134978e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "historical-legal-context",
+          "status": "note-not-correction",
+          "proposedNote": "These distinctions are historical ritual-law evidence categories, not animal-health or handling advice.",
+          "heSha256": "0ca2807861c3b4e5d1182f31d035c84a44c8f523b5b6a26e034735fafcf50dd3",
+          "enSha256": "9726f0553a3031f40e4623d9f80c36d0df7d4fc68368b0856ed19d1f07b2f24c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "name-and-referent",
+          "status": "draft-correction",
+          "proposedNote": "Rabbi Eliezer is cited, not Rabbi Akiva, and Shmuel interprets the walls in relation to the site of the act.",
+          "heSha256": "897801a68d4acde24c4e2d86cabab45d06374ed8d48af19f0c5b8313b8c55340",
+          "enSha256": "50356a1f74653cc62b678955ae438453ff61cef3843e5387037a0003d00678aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "38b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ef709f391743c9a1ae0ce0dd6ec73a91ad0405691401b466161c010eb17ba728",
+      "proposedDraftSha256": "b70c940a7bd5d84f3cb08b7eaa775d35258cab2a4b1ea16eacd5a50745560d1b",
+      "textHash": "b27ab7d7",
+      "reconstructedSourceSha256": "959cea183ab3bf7c8614ec938386f7a7407e9288a79bc0d731686d6fecd916d9",
+      "words": 297,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 11 pairs and 22 ranges; scriptural birth analogy, source type, bird referent, historical owner-intent dispute and alternate interpretation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "historical-medical-context",
+          "status": "note-not-correction",
+          "proposedNote": "This is a textual argument about eligibility for an ancient offering, not a general claim about birth or medical circumstances.",
+          "heSha256": "6ef4b9517933f92576ee81121d3acb6692fbd97ab4041eb9ed7d514b31991133",
+          "enSha256": "05393bbd8cc86fc384dc42c637aaf1d6971ea2b90d03dd74a5682fd0667d024d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "anatomical-referent",
+          "status": "draft-correction",
+          "proposedNote": "The bird category refers to its wing, not its eye; the legal distinction is the addition missing from the mishna.",
+          "heSha256": "15c4c9daacf3ff17b14b31318d07807d5d85c6a64abdbe43e691cf7b398c9dc9",
+          "enSha256": "0a6fb858f10abc23ae9300c8ae1982de7771e1ed3b9347661c9370b8706fb323",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "historical-attribution",
+          "status": "note-not-correction",
+          "proposedNote": "The presumption belongs specifically to Rabbi Eliezer's historical legal position and is disputed by the other tannaim.",
+          "heSha256": "7f15418e697b8319e6fcaa939d79121c1690d5573a6158c6509632674af985d5",
+          "enSha256": "722535a913159ffd17d2cf6ed5dfa1c2ff9207831b8fe66ddaabf6f0feeb3a08",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "cross-side-continuation",
+          "status": "note-not-correction",
+          "proposedNote": "The final clause continues on 39a.",
+          "heSha256": "db8c805f221f51e56e2bc468632cb2a19cb81ff9782bec950bc7be31f9cd06ea",
+          "enSha256": "9844ac452fd7f24cd90e5e6a7b6d5c2761e9c1686fa29f92a3d249107bb7df07",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "39a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2bd36e4c7a9d462950b837808ef19fdcea6059a71e62540d5228ce4cd0f5688a",
+      "proposedDraftSha256": "4d03aa761b833051cc8ff84ac810bac2dfbea1128e8791e13cd4342351e7ba5b",
+      "textHash": "fa120f7f",
+      "reconstructedSourceSha256": "c5fabd63623c2adba762428eddccaa960cd23d79afa3908f0e33a97152c8ef62",
+      "words": 283,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 14 pairs and 21 ranges; two amoraic disputes, need for both, tentative reconciliation and final revised interpretation.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "technical-term",
+          "status": "note-not-correction",
+          "proposedNote": "Piggul is the specialized sacrificial-intention category used as an analogy; the dispute concerns whether that rule extends to another improper intention.",
+          "heSha256": "0481fbc8327baeb6401401423761ef3eb5361142f38874182bd2c83809f6f8e7",
+          "enSha256": "66cb356323f3de5941abe2a0dbb05d91c72af0d6c62473f110cf75b44e884d17",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "actor-scope",
+          "status": "draft-correction",
+          "proposedNote": "The comparison attributes the relevant intention to the person performing the service, not exclusively to the slaughterer in the sacred context.",
+          "heSha256": "fd136effb9dc686d8718224a42b6d136a832f94959fe2be6fee93d2f87937175",
+          "enSha256": "0bed2440d4c8af6019c002acdec850ae7da1537a4551b177641abd4ab9a9489e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "The revised interpretation compares the number of affected rites rather than resolving whether intention passes between rites.",
+          "heSha256": "01fad2115b78ea94f3fd685dca6a0f75090f12892060251c574d7d7b16f36acc",
+          "enSha256": "718038b9c15a23012b3918950bdd47dbcaef78e4c866c276560c9f089d5fdeab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "39b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1e7742f9651210b414d4d64099e0152b1518729b574ddf8e13782242c936331b",
+      "proposedDraftSha256": "f5cd0201aad1c3bf22832c6cc80e6986adce773556923941c722cfae9c54f883",
+      "textHash": "6c030c87",
+      "reconstructedSourceSha256": "b6ca37845039031150302e7a5219c2887b1668b7c2ee08838674a4298ca9c2fc",
+      "words": 400,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 20 pairs and 31 ranges; concurrent versus subsequent intent, exceptional divorce precedent, alternative property-transfer analogy, final application.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "timing-distinction",
+          "status": "draft-correction",
+          "proposedNote": "The support for Rabbi Yohanan concerns intention present during the original act. The Caesarea case separately concerns later expressed intention with no ruling of permission or prohibition.",
+          "heSha256": "d274acac387cee810f88f3f4dfa57502011a9d4608cfeaa69c858a687c104c58",
+          "enSha256": "0ec7177a1caf44968dd77a3f573883822ffba8a7ca3bea56215328717da4fde6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "historical-attribution",
+          "status": "note-not-correction",
+          "proposedNote": "This is a candidate limitation on Rabbi Eliezer's own historical presumption, not a universal claim.",
+          "heSha256": "740687f06e2bd96e359193a15953879e6f44c3644c116dceff5a5f113085390b",
+          "enSha256": "0faaf72410a89ab2303d3289e50f511ce87a63b6aff87cb7d7db0f8e621d877d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "inference-overstatement",
+          "status": "draft-correction",
+          "proposedNote": "The initial explicit instruction distinguishes the divorce case because later evidence clarifies an existing statement; it does not itself establish a particular subsequent act.",
+          "heSha256": "18c29195638788246d22f118d85fff9f5fa0bd88cdece92f6e823ce6d8ec4fdf",
+          "enSha256": "95e4ebf30467215f091b9dcc8a32abe37e002a9886905b9aa95cd13bec8ef0b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "unexpressed-purpose",
+          "status": "draft-correction",
+          "proposedNote": "The suppliers allocated blood and fat to themselves and hide and meat to the butchers. The assumed idolatrous purpose is the legal context, not an explicit quoted statement in the Hebrew.",
+          "heSha256": "1ff2c8f62f772e3bcc45149c1f2c19399af915f9809b37439d57725e18fd77b2",
+          "enSha256": "1d02d4ad5d00557cbdef2e1e8856e8790e4f56be0f8668f7421af90f32e8a3cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "40a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "862a32adc8e7c81ff61f8cb521e7f80e93e9bf1df8833438bb06b7cf93976148",
+      "proposedDraftSha256": "5aebf256b10ac3df904d6ed8e82ee6eb74ff3b0167411f456095da2fc774bf3c",
+      "textHash": "a9541432",
+      "reconstructedSourceSha256": "9e618378eccebdddf6c21d1279a151c9edddc05308b4da0ec5f4e70aae550ee8",
+      "words": 128,
+      "rangeCount": 6,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 5 pairs and 6 ranges; legal distinction between benefit and invalidity, natural object versus associated spiritual entity, third-party property and simultaneous liability objection.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "category-distinction",
+          "status": "note-not-correction",
+          "proposedNote": "Invalidity of the act and the distinct prohibition of deriving benefit are separate legal consequences.",
+          "heSha256": "a4691ecdb771c18eb2c576b343356bb283dff7f6dec5d3cec7cd8abf197bbd8c",
+          "enSha256": "a3d70bc6f64ea2689da728248c3e57e53d82c96013780f5a4025dcf5175c92a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "historical-ritual-context",
+          "status": "note-not-correction",
+          "proposedNote": "The discussion concerns whether a minimum act can alter another person's property status, not animal-handling instructions.",
+          "heSha256": "58def9edec3fffe3003e527ee8695d2187b009b30bf4390694c4da3b474e4407",
+          "enSha256": "25cafc1711589cc71b223c745d03f6d26dc25f49b1b28306d1ab3cf46baff66f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "cross-side-continuation",
+          "status": "note-not-correction",
+          "proposedNote": "Rav Nahman's objection continues on 40b with the reason an already-disqualified offering cannot incur the same liability.",
+          "heSha256": "e17bd6058124a0e3e9d7ab8ddc8fc1ad343930adbd133f40d3315d60d35b20ff",
+          "enSha256": "d1a97e174519e757cab4107f69cc78140e123dff82c9de106675cf056d329cd6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "40b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a48a0688dfedad44c4edd1dde0410f428471eafe3fbc49c5e8db8bc13ea41c3c",
+      "proposedDraftSha256": "fec5413149815e4f71981bf957a00fc9e034725b1be0f119cbfdb567366d6418",
+      "textHash": "402533b1",
+      "reconstructedSourceSha256": "a1b391e7290d4f43e7fd351283eeb6d616fad180c25fd385291fa0b54ac57f76",
+      "words": 153,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 10 pairs and 16 ranges; simultaneous-liability alternatives, quantity mismatch, maaseh rabbah disambiguation and counterfactual ownership argument.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "quantity-inconsistency",
+          "status": "draft-correction",
+          "proposedNote": "The Hebrew describes half, not a minority, in the hypothetical pre-existing condition relevant to the timing of legal liability.",
+          "heSha256": "137272645ac90f164320c11172d1390994d40f4b33ba5ef4010d1d814f06948d",
+          "enSha256": "00cc9325d845c1165115d39bb2ed3b18af2d9d757c418ec307f8f5f2b56f9a40",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "term-disambiguation",
+          "status": "draft-correction",
+          "proposedNote": "Maaseh rabbah means a substantial act, not a narrative involving the sage Rabba.",
+          "heSha256": "dbc5bc0f04bbb63981cfc46bb03b4998949c5b9000e3f504a05137a308262f38",
+          "enSha256": "bc48b7c89cf2c4bfe322f5b15c2843bb73b27614d94c6ff7fb659dfff74d8428",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "counterfactual",
+          "status": "note-not-correction",
+          "proposedNote": "This ownership distinction is Rav Pappa's counterfactual explanation, not a settled finding that Rav Huna rejects his own rule.",
+          "heSha256": "1d22a8fd2fc225bd6ac25bdae58740bf981acff4a297ac28e5a74c13686eb543",
+          "enSha256": "e318a8600ae35292e4034705e2a2b7f8e002f9bab1a148f78d97eb51ad6b4b6a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "41a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d23c5530af6d7dfeb656b9f92f2159ab532b57fc92fa1d3bd4b84d1db09c7325",
+      "proposedDraftSha256": "805294d5f5285e15567162a1e6d75ce1708490843028d106c6e04d67edca18cc",
+      "textHash": "b076af86",
+      "reconstructedSourceSha256": "e60f5b1ee000d0b95a5adae452c209db51818cd2c63c3916ff9e2b2af3fe9bb4",
+      "words": 225,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 9 pairs and 19 ranges; competing ownership explanations, damage analogies, attributed intent and warning, new mishna.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "rival-explanation",
+          "status": "note-not-correction",
+          "proposedNote": "This response treats the offering as owned for atonement under the current alternative; it differs from Rav Pappa's earlier counterfactual.",
+          "heSha256": "84784fbee496edd325bc84aa209b3a0890d15662e398613208ccfc58f38f956c",
+          "enSha256": "f998877f2c50672effdecb8dc59c5a6c93c54982ddf5537223a55fa88c388aa1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "The damages ruling distinguishes deliberate and inadvertent action, and here is explained by shared ownership.",
+          "heSha256": "b8f87a48b7e815250ac0b0f97a5bcbb799b35b9902a0abffe24749cf099fb6c9",
+          "enSha256": "069d2862e8d8aed432769515e7fdf4b3f4906f4c182f513f25dbfb0d62139a4a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "historical-attribution",
+          "status": "note-not-correction",
+          "proposedNote": "This is an attributed historical argument about intent, not an assertion about current religious or ethnic groups.",
+          "heSha256": "fb1b0c6ce24c12dcb98971c19556a83e6d246aa49c428ed4764999f0a36da83d",
+          "enSha256": "8643e4d4492caaa0eb3e86133d766041463e877d8b672fa63232a3549dadade3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "historical-punitive-context",
+          "status": "note-not-correction",
+          "proposedNote": "The reply concerns how prior warning affects the ancient category of deliberate transgression, not any modern punitive instruction.",
+          "heSha256": "423ae123468f913765753395482138a2fffe4dc9f53f4addd23e1443356f01f0",
+          "enSha256": "fc4f8f9a7359b88e87bfaf28e7591399238ccd17eedfb90869fac7052008a77b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "41b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "36ba54d3ef4800bf48a0bfd9ab09c007dedd381ee1953ac13393e5bd22eacace",
+      "proposedDraftSha256": "91d0a86e6a2373bc72b3b0112ba70a44a9c7ebf74e8523a0b08378b871d6c40a",
+      "textHash": "75ae6af3",
+      "reconstructedSourceSha256": "b9e7e7feaad5867ed22b7b5aaedaa2770f8e3186478d5d71c199a502a533fe93",
+      "words": 396,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 19 pairs and 35 ranges; exact sect wording variant, appearance concerns without practical procedures, volunteer versus obligatory offerings, personal designation, final open question.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "edition-variant",
+          "status": "note-not-correction",
+          "proposedNote": "The pinned Hebrew specifies צדוקים, whereas the comparator has מינים. Retain the pinned wording as an edition difference.",
+          "heSha256": "baba4a88ebcdd2c94ac02ec290b915f0249419b10410d12ac1bd5bef16154071",
+          "enSha256": "07a07daa3ae488d8ca045197490782edfbc731e767de46eafa487b86ca5fff7e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "unsupported-elaboration",
+          "status": "draft-correction",
+          "proposedNote": "The comparator adds procedural details beyond the concise Hebrew shipboard example; keep the discourse note at the level of the appearance-based legal distinction.",
+          "heSha256": "cd1a58640cb579c555751e49770d2225c7d97b19e8e147d86513845804e26bdf",
+          "enSha256": "5e09cf0f5bd485f6ab571ed9d053b320eeb23bebb03493a46b77041de16fec1b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "perspective",
+          "status": "draft-correction",
+          "proposedNote": "The issue is whether a blemish can be unknown or hidden from relevant observers, not a blanket rule that blemished offerings qualify.",
+          "heSha256": "51727540f746d4bf43ee8ab3ea60a1c415e362e05ec8b5bc3c4fbefd8a21979b",
+          "enSha256": "52b6007a05fa6b4e63a75888ac801ef566cd18c944ee254cd6b65bcd1500a3d6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "cross-side-continuation",
+          "status": "note-not-correction",
+          "proposedNote": "The question remains open at the side boundary; do not label it an accepted conclusion.",
+          "heSha256": "af49171b22d039afbdf64c8625cc61d713ec39dca971bb0f160fbe892600a0b9",
+          "enSha256": "3530059ca965c854e40d173ace30424546f142d02f2f4ee26fade967236901ae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
