@@ -1,0 +1,416 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "14a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1627c61a8392fef92b2b8c7ad55826ed6d2a4c98dd632a2d0fd9cbb1d6cc4c4e",
+      "proposedDraftSha256": "a7a206d54a38883574a20c8f12e16579340edc78e6f6ff2b4bfef9b104677593",
+      "textHash": "2ec450aa",
+      "reconstructedSourceSha256": "ed7d241cac6ae304bb10898814aa57f14d55d4a80412e4b9e4aac6c4645bc27a",
+      "words": 517,
+      "rangeCount": 35,
+      "oldRangeCount": 40,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 paired segments checked: Moses burial, kindness, merit, chapter closure and meal-offering contrast; one blank colophon separately drafted.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "voice",
+          "heAnchor": "ויקבר אותו",
+          "before": "And he was buried in the valley in the land of Moab",
+          "after": "And He buried him in the valley in the land of Moab",
+          "heSha256": "123dea74137288e898664aba66a3ebcbe6f235e34a80c3b6c88e168cd3b25158",
+          "enSha256": "f99fa2458bcb7eb19a3096f84bc86ee59c68e73642c769f3789771ff03307e1d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "voice",
+          "heAnchor": "ויקבר אותו בגיא",
+          "before": "And he was buried in the valley in the land of Moab",
+          "after": "And He buried him in the valley in the land of Moab",
+          "heSha256": "c08dd9279b1c494911dfba4e2e804eea2cd190e2937e52d89accd1b5048559b7",
+          "enSha256": "5c326039056e7f79f5048fa7611848bda7cc1007c7178a516d6b24b2da8aa1ee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כדי ליגעה כדי שתחזור בה",
+          "proposedNote": "This is the text’s attributed rationale for a historical coercive religious procedure, not a modern recommendation or proof of guilt.",
+          "heSha256": "55cada844961697929d51ccf282d94a3966b8813b21b1d7b1906cb5b1d97bbc0",
+          "enSha256": "ca07762f2f0ee08e3309aacb9256f1320717e226493a12e1314f8cb01fdfeece",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Sotah 14a g405–g408",
+        "source": "הדרן עלך המקנא לאשתו",
+        "translationDraft": "We shall return to you, chapter One who warns his wife.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "c94cc47c2d9e7af634c3c8bd141a1fd0f37eebeaf6fa4c2c7e59dfb7bce013f7"
+      }
+    },
+    "14b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e48cefba2f9e616d3410180ea0c857a77f7bd19fb15c82ef5d1a1e23b1fc00f8",
+      "proposedDraftSha256": "14980befe119226816e2442cda85c7c5939ed1423952a72a0a829533866e8e80",
+      "textHash": "800a9649",
+      "reconstructedSourceSha256": "6659c521c71025f445f024a1d4eeb15468f0eca56e4d5dce4c049f2166723ecc",
+      "words": 485,
+      "rangeCount": 36,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: sequence argument, service vessels, intent, altar location, presentation, handful and second consecration.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "inference",
+          "heEvidence": "אימא נותנה בכלי שרת לקדשה",
+          "proposedNote": "This alternative reading rebuts the proposed inference from the wording; distinguish it from a separately established universal ruling.",
+          "heSha256": "9b562750d8ca731deafd31b76045fc0306232fcba3b26be9fdbe086d265b1b5b",
+          "enSha256": "20668de5d31342128bb83f2f08d85711770005d50b92511395827a286129ced1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "action",
+          "heAnchor": "יגישנה",
+          "before": "offers it up on the western side",
+          "after": "brings it near on the western side",
+          "heSha256": "09aecf4b5aad52f8e11298b5330f64083573a531b8227ff9ca2e38abb1753976",
+          "enSha256": "380e442e965cf06cbdff6cc6cca1f5ddaa63b535d7d74f599ce87320bb406fce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "צרור או גרגר מלח או קורט לבונה",
+          "before": "entirely fine flour",
+          "after": "the prescribed flour-and-oil mixture, without the listed extraneous material",
+          "heSha256": "32b3ebe5dd2a2fdd6d84a9377cf57b212da9895577d7e955cffc62c49c2e3e29",
+          "enSha256": "0fb435147f8626eb1f302a9e77383ac2820d331c8db1c01aab680fafe54a1bb2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5af37271eed81584dcc94b51a4f37fd6605d800b326c75536782df2c6b903249",
+      "proposedDraftSha256": "673b4f85221adbe2fb0cf94422cf19e0872921b68d96c89905a24731da596b54",
+      "textHash": "1cd4b468",
+      "reconstructedSourceSha256": "84d26e0d07925e9da0e219f57776d0e40ae3047f722b3af9ec94877d732af4d8",
+      "words": 309,
+      "rangeCount": 24,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: service-vessel interpretation, offering remainder timing, priestly portion, exceptions, Rabbi Shimon’s distinctions and nazirite offering.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "timing",
+          "heAnchor": "משתיצת האור ברובו",
+          "before": "the fire consumes most of the handful",
+          "after": "most of the handful has caught fire",
+          "heSha256": "ccbc520c5250d67897109e8d2b096e04a2f64a0451051ac05acc79ee6261134b",
+          "enSha256": "406b64ef5db989465ab49b7cb5fb77bbe4db2864268148fb55d3cdcf231478ed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "מנחת חוטא אף על פי שאינה טעונה",
+          "before": "All meal-offerings other than that of the sota require oil and frankincense",
+          "after": "The ordinary meal offerings require oil and frankincense",
+          "heSha256": "a2be577bef6b6bfa84d64b33310993d1a76d93dcedddac3659baebfb37b80e0c",
+          "enSha256": "19ab922b89d915e1d73080b72f86165c3f3dc26b9cea5ca1cc6c289e8ca760f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "על שבעה דברים נגעים באין",
+          "proposedNote": "Tzaraat is a biblical ritual category and the attributed moral explanation is not a medical diagnosis or cause of modern disease.",
+          "heSha256": "a2a9d69ed9c4e8ff5f77a770c6276ac87a83a79a97e2d632cddd51c83c1f9295",
+          "enSha256": "e8081c30f48931cfe143d41898ff29681a766019da17b2f6b3bc42c331f3db69",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ceb59e37c378eb0121637ffa5d625281e6b77b712569f3260cb49373c1631365",
+      "proposedDraftSha256": "54646c56b0ed1d28589ad6e18447909d8e42014ec3bab3ec07a118f03e73d238",
+      "textHash": "779ae899",
+      "reconstructedSourceSha256": "674fc4d407da7df62eb9d48438e0e352091fbc850cf9e0adf531c73851c8372b",
+      "words": 334,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: symbolic dispute, vessel and water disagreement, changed appearance dilemma, rightward turn and dust-source exegesis.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "התינח עשירה עניה",
+          "proposedNote": "The first explanation is explicitly challenged on economic grounds; neither allegory establishes wrongdoing in an individual case.",
+          "heSha256": "bc7200c190e4f56f5e8e5990d679e3c6c275baf85bca3893c2a8c35575e62dd6",
+          "enSha256": "134e58b1a80f8fc134d2454cdf14a58b20c8be503b7ed2e494f0a234c1a4d876",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "ritual-terminology",
+          "heEvidence": "שלא נעשתה בו מלאכה",
+          "proposedNote": "The analogy concerns ritual eligibility after prior use, not sanitation or actual water quality.",
+          "heSha256": "3f3d16686507fcc9d41b3d28c3b364f88c93a1aab608fd4bb3dd0c673463421b",
+          "enSha256": "f89293fb4112ffeb4de5434e0eda303beeb11ce0daa31b2ad47d7fb48443230a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "draft-correction",
+          "category": "source-scope",
+          "heAnchor": "ומן העפר אשר יהיה",
+          "before": "And of the dust that is on the floor",
+          "after": "And from the dust that will be there",
+          "heSha256": "86aa05d7366f09029097bb656776983545aeb1df2aa56aa25bcd90ca164cfc57",
+          "enSha256": "51e916331fd205f546909345766aa719d7f1ab5d5166d3cd4b9c4feb28886af3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "13cc65f04700da7db5e6130bce18a33e9ef801f094c16b0987285bd5d84586f0",
+      "proposedDraftSha256": "ea654838a341b0f3563cc744e51e687c1e8ed71c5924f663eab28e0f26ed4807",
+      "textHash": "0fc8dca8",
+      "reconstructedSourceSha256": "60097cb1ac8fb08b5978b78f6b679a9babe7c4576a61d99310016a8730289e67",
+      "words": 258,
+      "rangeCount": 16,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: Sanctuary locations, ashes dilemma, three exceptions, omitted case and three responses.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-law",
+          "heEvidence": "בטומאת אשת איש חמורה",
+          "proposedNote": "The comparison ranks historical legal categories, not personal worth or medical cleanliness.",
+          "heSha256": "df686a8e95a86a3f3e4ef50747aa4d1c978b0e7f9cb97bc1573ebc708c839e54",
+          "enSha256": "b706510d52b2108bee66603c50d8e1455e2712e4d2d8cf58c6d4ac069dbcdd31",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הלכה בכל דבר",
+          "proposedNote": "The phrase has different restrictive implications in each of the three examples; it does not mean that every material is suitable for every purpose.",
+          "heSha256": "92488836c289d6393215889f06532d6f8d26f98cf846b71fe3acfebaff15affe",
+          "enSha256": "bfda21995c3682a034a4583eb1e08d78a82e23495189c6edaab484b5858f9a43",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "הא עוקבת מדרבנן היא",
+          "proposedNote": "The distinction concerns the source of the interpretation being displaced, not a claim that the entire ritual law is rabbinic.",
+          "heSha256": "cfe7b292f6b6c2d2ac3f34553e49ca1f77b594e884a269ac6e0cc811a304f1ac",
+          "enSha256": "bffd9abd745eab276518769550a2a18213f6962b0bdc9ad0efee982b78d44a1a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "441d5ee82fa1aba2c992223ad7ac22572a163229a2c28e6c4b84960953a9cabd",
+      "proposedDraftSha256": "aa4dd1e12c3c5b5c53f70efb8bd1fa4d36f489afc1d9d71494621d7355c9144e",
+      "textHash": "b467cf8d",
+      "reconstructedSourceSha256": "83c54d8bb78d6e648f0fe477294842f4711bd437c72181870b295676b35b4c3f",
+      "words": 363,
+      "rangeCount": 27,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: competing hermeneutics, ashes distinction, visibility, Rabbi Yishmael’s proofs and Rabbi Shimon’s analogy.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "inference",
+          "heEvidence": "ולא היא",
+          "proposedNote": "The proof is rejected on the distinction between matter that becomes dust and ashes; the rejected inference must not be reported as acceptance.",
+          "heSha256": "47c808ee39a7b17c457312b569642ff92f98047ec4ad76c634b2504439abad44",
+          "enSha256": "f27a8d2760d6b4d7a1a045a061107a3f7c8d50eefa66a0ca4cfe82064b0a8c84",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "citation",
+          "heAnchor": "ושחט את הצפור האחת",
+          "before": "(Leviticus 14:50)",
+          "after": "(Leviticus 14:5)",
+          "heSha256": "029ca8d25cdb1b251e34585c2b629c7339f6ef9722eeb31c2888b572234f30fa",
+          "enSha256": "ce7d6d40394c0afb919ed2a53e27016661a5721f2b9abba4c229f5512e3ebd51",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-law",
+          "heEvidence": "רוק יבמה",
+          "proposedNote": "The example refers to the historical levirate-law dissolution ceremony; no conclusion about present marital obligations or coercion is implied.",
+          "heSha256": "0bb6f600c09371648c8fd27a8be759aafb63c608b217bf4d6551a0b05c65f455",
+          "enSha256": "b8d7336bb88a2c126794eaafb3939d4c1b1a7ab254100858f2a3263393cbc73b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "483630d13d90337b717e32d40f352efb6b8e01e4374bebb4862cad3dbaf1fd21",
+      "proposedDraftSha256": "b5229a2cdfa9687fd73231ef16ae008cb47e2a0f434835ba5cb05ed4ba06787a",
+      "textHash": "81c1b56b",
+      "reconstructedSourceSha256": "35d9f4ff3b3f7689b80b15a187d03f8edc285b51aea0a23180d82bfdb6af1294",
+      "words": 379,
+      "rangeCount": 38,
+      "oldRangeCount": 41,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "25 pairs checked: scroll passage debate, particles and inference, wordplay, Abraham traditions, tefillin and tekhelet, scroll surfaces.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "מכלל לאו אתה שומע הן",
+          "proposedNote": "The question concerns inferring the opposite case of an explicitly conditioned statement, not ordinary formal logical negation.",
+          "heSha256": "b3aaf6ae9518774cc22b14a66e0ab08c33f8829200881ad5be53fb2b51b9ed62",
+          "enSha256": "6766451d1caf821f6e99ffe70e84e1e23c137c5aa6d3fd3fb0d7bf9e6d760f32",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ודאשה עדיפא מדאיש",
+          "proposedNote": "The comparative statement is Rava’s attributed letter-based homily, not a factual proposition about women or an endorsement of harm.",
+          "heSha256": "514eeed89512e3e00dadcee2ab9942e3e5b2da84b41300c36c1897bb78b34a06",
+          "enSha256": "a1325ec487e63b90a7de0c68784ee3fc4a12a81d8008ee9456051a6a917067d4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "historical-theology",
+          "heEvidence": "זכתה יוצא ממנה בן כאברהם",
+          "proposedNote": "The attributed aggadic interpretation is neither a medical prediction nor a test of fidelity.",
+          "heSha256": "da49f8dc3c546c5a817161a415707e1029214b30ab8f54ed5921becb9b6d44a4",
+          "enSha256": "d2f14e559b8be234ccb6ade82d7aeed624630a9ef7e98a39246b4c4bcd266573",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0c60b103f15352ffb6c574ea692acabb8a46c0ae601868b70b9d948db781563e",
+      "proposedDraftSha256": "2f17fd4893ee5d33f5b1f94b350441f53703f5f8cc24120749400ae0ff81927c",
+      "textHash": "a367bfec",
+      "reconstructedSourceSha256": "bf888cfab16eedf85edb09af44994d80ae4529216cc1d815bbd707917846a16e",
+      "words": 98,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: scroll material, erasability, day analogy, order, oath acceptance and letter format.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "הדיפתרא אלא על המגילה",
+          "proposedNote": "The text distinguishes partially prepared hide from scroll material; the elaborated process is explanatory rather than a separate source clause.",
+          "heSha256": "a32055bcaed6d5c3c77fe2c88d0b9bafb68701b2070d637fecf129a535048a07",
+          "enSha256": "dcbee9a1b74dbd9acd7a5dcd6c3a1bcb8086e542b556ab919b7f220dafc18723",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-scope",
+          "heEvidence": "כתבה איגרת פסולה",
+          "proposedNote": "The literal contrast is a letter versus a scroll; the specification of scored lines is interpretive explanation.",
+          "heSha256": "299c9ac4aa1cec4c247b97a95c4e2864861fa30f4e5fbf4539fa1b970e555ef1",
+          "enSha256": "074ba86f7f19366f14ffb80821bca26c31a953f0d5a4435357aaca5d13fc7ed7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
