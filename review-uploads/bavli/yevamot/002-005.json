@@ -1,980 +1,1120 @@
 {
   "dapim": {
     "2a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The mishna exempts these prohibited relatives' co-wives, and successive co-wives, from both ḥalitza and levirate marriage. The opening number differs: this Hebrew witness reads ten, while the English witness and the later Hebrew baraita give fifteen.",
+          "en": "The Mishnah introduces exemptions from both levirate marriage and halitza, extending through successive co-wives. Both exact source layers state fifteen, corroborated by 3b; the prior note claiming ten is unsupported.",
           "end": "m12",
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The list begins with his daughter, his daughter's daughter, his son's daughter, and his wife's daughter.",
+          "en": "The opening list consists of one's daughter, grandchildren through both children, and wife's daughter.",
           "end": "m21",
           "start": "m13"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Continues the list with the daughter of the wife's son and the daughter of the wife's daughter.",
+          "en": "Two granddaughters through the wife complete the parallel downward relations.",
           "end": "m25",
           "start": "m22"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The ascending relations on his wife's side are his mother-in-law, her mother, and his father-in-law's mother.",
+          "en": "The list turns to three ascending relatives through one's wife.",
           "end": "m30",
           "start": "m26"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Next come his maternal half-sister, his mother's sister, his wife's sister, and a former wife of his maternal half-brother. The list continues on 2b.",
+          "en": "The next four cases comprise maternal sister, maternal aunt, wife's sister and maternal brother's wife.",
           "end": "m39",
           "start": "m31"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "af9d26b8",
-      "version": 2
+      "version": 4
     },
     "2b": {
       "ranges": [
         {
           "cat": "statement",
-          "en": "The list ends with the wife of a brother who died before this yavam was born and with his daughter-in-law. The exemption extends to successive co-wives.",
+          "en": "The final two cases are wife of a brother who died before one's birth and daughter-in-law; the Mishnah restates the extending exemption.",
           "end": "g18",
           "start": "g0"
         },
         {
           "cat": "statement",
-          "en": "Where the forbidden relative died or was divorced before the brother's death, effectively refused the marriage, or was found to be an aylonit in the mishna's case, her co-wife is not exempt on her account.",
+          "en": "If the prohibited relative was no longer in the applicable marriage when the brother died, the rival is eligible.",
           "end": "g30",
           "start": "g19"
         },
         {
           "cat": "statement",
-          "en": "The refusal and aylonit alternatives cannot apply to the three listed mothers or grandmothers, because the relationships themselves already depend on their having children.",
+          "en": "The mother-in-law and two grandmothers cannot fall into the latter two exceptions because these kinship statuses already entail descendants.",
           "end": "g43",
           "start": "g31"
         },
         {
           "cat": "statement",
-          "en": "Example: if the daughter was married to the brother, her rival is exempt, and the same holds for the other forbidden kin.",
+          "en": "A prohibited relative and her rival are both exempt when the deceased brother leaves them.",
           "end": "g66",
           "start": "g44"
         },
         {
           "cat": "statement",
-          "en": "If the first exempted co-wife marries another eligible brother who also has another wife, the second co-wife is likewise exempt when that brother dies, with respect to the original yavam.",
+          "en": "The exemption carries over to a subsequent brother's other wife in relation to the first surviving brother.",
           "end": "g83",
           "start": "g67"
         },
         {
           "cat": "statement",
-          "en": "Even if there are one hundred brothers, the same exemption principle applies down the chain of rivals.",
+          "en": "The chain has no fixed numerical limit.",
           "end": "g86",
           "start": "g84"
         },
         {
           "cat": "statement",
-          "en": "Example: if the forbidden relative died or divorced before the brother, her rival is permitted to him.",
+          "en": "If the prohibited relative dies or is divorced before the brother, her rival does not bear the exemption.",
           "end": "g112",
           "start": "g87"
         },
         {
           "cat": "statement",
-          "en": "If the prohibited relative could have ended her rabbinic minor marriage by refusal but did not, the other wife needs ḥalitza and cannot enter levirate marriage.",
+          "en": "An unresolved refusal-eligible marriage leaves the rival requiring halitza but not levirate marriage.",
           "end": "g121",
           "start": "g113"
         },
         {
           "cat": "question",
-          "en": "Gemara asks why the mishnah does not teach the wife's sister first, since all these cases are derived from her.",
+          "en": "Why begin with daughter rather than wife's sister, the derivational model?",
           "end": "g130",
           "start": "g122"
         },
         {
           "cat": "answer",
-          "en": "One proposal is that the tanna orders the cases by severity; the next lines test and reject this.",
+          "en": "The tentative explanation uses descending gravity.",
           "end": "g135",
           "start": "g131"
         },
         {
           "cat": "proof",
-          "en": "Supports the proposed answer by citing Rabbi Shimon's view that burning is a more severe penalty than stoning.",
+          "en": "Rabbi Shimon ranks the court penalties with burning ahead of stoning.",
           "end": "g140",
           "start": "g136"
         },
         {
           "cat": "attack",
-          "en": "Objection: if ordering by severity is the reason, the mishnah should have started with the mother-in-law.",
+          "en": "This explanation would put mother-in-law first.",
           "end": "g143",
           "start": "g141"
         },
         {
           "cat": "proof",
-          "en": "Burning is the penalty written in the Torah specifically for the mother-in-law case, showing she should come first.",
+          "en": "That case explicitly bears the more severe penalty.",
           "end": "g149",
           "start": "g144"
         },
         {
           "cat": "attack",
-          "en": "Further objection: the daughter-in-law should follow the mother-in-law, since stoning is the most severe after burning.",
+          "en": "The next case by that ordering would be daughter-in-law.",
           "end": "g158",
           "start": "g150"
         },
         {
           "cat": "answer",
-          "en": "The Gemara instead explains the opening with his daughter as favored because her underlying prohibition is itself derived.",
+          "en": "The alternative favors daughter because its underlying prohibition is itself inferred.",
           "end": "g165",
           "start": "g159"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "e674803f",
-      "version": 2
+      "version": 3
     },
     "3a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Objection: all the listed exemptions also come from a midrashic derivation, not explicit text, so the mishna's presentation seems unfounded.",
+          "en": "All the exclusions also depend on inference, so why privilege daughter?",
           "end": "g3",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "The levirate exclusions are derived for all of them, but most underlying prohibitions are explicit. The prohibition regarding his own daughter in the case discussed also needs derivation.",
+          "en": "The distinction lies between explicit underlying prohibitions and daughter, whose basic prohibition itself needs interpretation.",
           "end": "g17",
           "start": "g4"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Rava transmits Rav Yitzḥak bar Avdimi's comparison of hena in the two Leviticus passages, deriving the prohibition on one's daughter outside marriage.",
+          "en": "Rava reports Rav Yitzhak bar Avdimi's analogy between the two occurrences of hena.",
           "end": "g34",
           "start": "g18"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "A second verbal analogy, using zimah, supplies the traditional court penalty for that case.",
+          "en": "The second analogy, zimah, establishes the associated traditional penalty.",
           "end": "g43",
           "start": "g35"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Given that midrashic matters are favored, why not teach the wife's sister last, since her prohibition is the source?",
+          "en": "If inferred cases are favored, why not put the source case last?",
           "end": "g56",
           "start": "g44"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The tanna was discussing prohibitions on sisters, so he included the wife's sister alongside them.",
+          "en": "The sister group explains the placement of wife's sister.",
           "end": "g62",
           "start": "g57"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "If so, why not place this whole sisters section at the end, when the wife's sister is mentioned?",
+          "en": "Then why not put that entire group last?",
           "end": "g66",
           "start": "g63"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Alternative: the mishna orders relations by closeness, beginning with his own blood relatives: daughter, daughter's daughter, son's daughter.",
+          "en": "Instead the organizing principle starts with one's nearest own kin.",
           "end": "g79",
           "start": "g67"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "The tanna pairs the three descendant relations through his own line with three through his wife, and then lists the three ascending relations on her side.",
+          "en": "The three downward cases through oneself prompt the corresponding three through the wife, followed by three ascending cases.",
           "end": "g102",
           "start": "g80"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "The tanna then turns to his sister and mother's sister, both kin of his own; the sisters topic explains the following inclusion of his wife's sister.",
+          "en": "The grouping returns to maternal relatives and keeps sisters together.",
           "end": "g113",
           "start": "g103"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "The sibling theme keeps the case of a brother who did not coexist alongside the brother-related prohibitions before the concluding daughter-in-law case.",
+          "en": "The sibling theme also keeps brother-related cases together before daughter-in-law.",
           "end": "g144",
           "start": "g114"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Why does the mishna say they exempt their rivals rather than saying they forbid them?",
+          "en": "Why use the term exempt rather than prohibit?",
           "end": "g150",
           "start": "g145"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Had it said forbidden, one might think levirate is banned but ḥalitza is required, so 'exempt' teaches full exemption.",
+          "en": "Prohibition alone could have been understood as barring marriage while leaving halitza required.",
           "end": "g161",
           "start": "g151"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Could the mishna say 'forbidden to perform ḥalitza'? The first reply is that merely performing the physical act would accomplish nothing.",
+          "en": "Why not state that halitza is prohibited instead?",
           "end": "g166",
           "start": "g162"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Why not, then? Is there a real prohibition involved in the ḥalitza wording?",
+          "en": "The Gemara challenges the suggestion that the act would make no difference.",
           "end": "g168",
           "start": "g167"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "If ḥalitza were allowed, one might infer that the rival may also marry the yavam, so the wording must avoid this.",
+          "en": "Allowing halitza could imply eligibility for levirate marriage.",
           "end": "g173",
           "start": "g169"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "The co-wife is not intrinsically forbidden in every setting. The mishna says 'exempt' because the prohibition arises from this levirate relationship.",
+          "en": "The wording exempt is suitable because the co-wife restriction is specific to the levirate setting.",
           "end": "g187",
           "start": "g174"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "Why does the mishna list ḥalitza and levirate together, rather than saying only levirate?",
+          "en": "Why mention both halitza and levirate?",
           "end": "g198",
           "start": "g188"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Mentioning only levirate would suggest ḥalitza is required; the principle is that ḥalitza applies exactly where levirate applies.",
+          "en": "The two are linked, so the text excludes an inference that one remains required.",
           "end": "g222",
           "start": "g199"
         },
         {
+          "arg": "a6",
           "cat": "question",
-          "en": "Why not teach levirate first then ḥalitza, or ḥalitza alone, as alternative orderings?",
+          "en": "Why not reverse the sequence or state halitza alone?",
           "end": "g231",
           "start": "g223"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "The order follows Abba Shaul, who holds that the mitzva of ḥalitza takes precedence over levirate marriage.",
+          "en": "Abba Shaul prioritizes halitza.",
           "end": "g240",
           "start": "g232"
         },
         {
           "cat": "question",
-          "en": "What cases do the opening number and the later restrictive 'these' each leave out? The answer begins on 3b.",
+          "en": "What does each restrictive enumeration exclude?",
           "end": "g248",
           "start": "g241"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "467636c4",
-      "version": 2
+      "version": 4
     },
     "3b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
-          "en": "The two exclusions address Rav's addition, the co-wife of a sota, and Rav Asi's addition, the co-wife of an aylonit.",
+          "en": "The two enumerations exclude the additions attributed to Rav and Rav Asi.",
           "end": "g3",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Asks what the mishna's enumeration excludes according to the opinions of Rav and Rav Asi.",
+          "en": "What do those rabbis themselves exclude?",
           "end": "g8",
           "start": "g4"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "If Rav and Rav Asi agree with each other's additions, the extra wording excludes the co-wife of a minor who refused and the co-wife of a divorcée improperly taken back.",
+          "en": "If each accepts the other's case, the exclusions concern refusal and prohibited remarriage.",
           "end": "g21",
           "start": "g9"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "If they do not share each other's view, one enumeration excludes the other's case, and the other excludes one of the two cases.",
+          "en": "If they disagree, each excludes the other's case and one of the other two.",
           "end": "g38",
           "start": "g22"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "If so, why did the tanna not teach the additional cases that Rav and Rav Asi hold should be included?",
+          "en": "Why not list their additions expressly?",
           "end": "g42",
           "start": "g39"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "The added cases cannot generate a co-wife's co-wife through a second brother: their bar is not a familial prohibition limited to one brother.",
+          "en": "Their cases lack the successive co-wife pattern.",
           "end": "g46",
           "start": "g43"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "From where is this halakha derived, that a forbidden relative bars both her and her rival from levirate marriage?",
+          "en": "What is the textual basis?",
           "end": "g48",
           "start": "g47"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Leviticus 18:18 prohibits taking a wife's sister as a rival, which is the scriptural basis for the rule.",
+          "en": "The baraita cites the prohibition involving wife's sister and rival.",
           "end": "g62",
           "start": "g49"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "What does the apparently superfluous phrase 'with her' in that verse add?",
+          "en": "Why does the verse include aleha?",
           "end": "g64",
           "start": "g63"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Deuteronomy 25:5 would otherwise suggest levirate applies to all forbidden kin, so the verbal analogy from 'with her' limits it.",
+          "en": "The repeated term in the levirate passage enables a verbal analogy.",
           "end": "g88",
           "start": "g65"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "The analogy shows that the prohibition on forbidden kin remains in force even where levirate is a mitzva.",
+          "en": "The prohibition remains applicable in a levirate context.",
           "end": "g100",
           "start": "g89"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Having derived only that she is exempt, from where is it derived that her rival is also exempt?",
+          "en": "What extends the exclusion to the rival?",
           "end": "g106",
           "start": "g101"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "The word 'to be a rival' (litzror) teaches that the rival of the forbidden woman is exempt as well.",
+          "en": "The term litzror includes the rival.",
           "end": "g112",
           "start": "g107"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "The full spelling of 'litzror' with double reish indicates several successive rivals, so the rival of a rival is exempt too.",
+          "en": "Its expanded form extends to successive rivals.",
           "end": "g119",
           "start": "g113"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Having derived only the wife's sister, from where is it derived that other forbidden relatives are also exempt?",
+          "en": "What extends the restriction beyond wife's sister?",
           "end": "g127",
           "start": "g120"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Analogy: the wife's sister is forbidden with karet and sin-offering liability, so every such forbidden woman is likewise prohibited to the yavam.",
+          "en": "Other comparably prohibited kin are included by analogy to the legal liabilities of wife's sister.",
           "end": "g156",
           "start": "g128"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Having derived only these cases, from where is it derived that their rival wives are also exempt?",
+          "en": "What extends the analogous restrictions to their rivals?",
           "end": "g162",
           "start": "g157"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Analogy: the wife's sister's rival is prohibited, so every forbidden woman's rival is likewise prohibited to the yavam.",
+          "en": "The complete analogy includes the rival along with the prohibited relative.",
           "end": "g195",
           "start": "g163"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "The Sages therefore stated that fifteen women exempt their rivals and rivals of rivals from ḥalitza and levirate marriage forever.",
+          "en": "The baraita states the fifteen-case rule and its continuing exemptions.",
           "end": "g212",
           "start": "g196"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Could one include the six more severe forbidden relatives, whose rivals would then be prohibited to the yavam?",
+          "en": "Could the six more severe categories also be included?",
           "end": "g223",
           "start": "g213"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "The comparable relative must be forbidden to this yavam yet capable of being married to one of his brothers, like his wife's sister. The warning's ordinary liability alone is not enough.",
+          "en": "The analogy requires a prohibition relative to this surviving brother while marriage to another brother is legally possible.",
           "end": "g262",
           "start": "g224"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "The six stricter relatives cannot have the marriage to a brother required for this pattern. Therefore their other co-wives do not incur this levirate co-wife restriction.",
+          "en": "The six categories do not meet that condition, so their rivals are outside this particular exemption.",
           "end": "g278",
           "start": "g263"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "We have learned the warning against this prohibition; from where is the punishment derived?",
+          "en": "What establishes liability in addition to the warning?",
           "end": "g282",
           "start": "g279"
         },
         {
+          "arg": "a5",
           "cat": "proof",
-          "en": "Leviticus 18:29 says those who commit these abominations shall be cut off from their people, which supplies the punishment.",
+          "en": "The closing general liability in Leviticus supplies it.",
           "end": "g295",
           "start": "g283"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "The Gemara now asks why 'with her' was necessary: without it one might have allowed the levirate marriage to the wife's sister.",
+          "en": "Without aleha, the proposed reading could permit levirate in the source case.",
           "end": "g302",
           "start": "g296"
         },
         {
+          "arg": "a6",
           "cat": "question",
-          "en": "What is the reason one would have assumed that a wife's sister performs levirate?",
+          "en": "Why would that be assumed?",
           "end": "g308",
           "start": "g303"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "The provisional argument is that a positive command could override a prohibition. The Gemara immediately questions its scope.",
+          "en": "The tentative explanation invokes positive command overriding a prohibition.",
           "end": "g314",
           "start": "g309"
         },
         {
+          "arg": "a6",
           "cat": "attack",
-          "en": "Challenges the principle: perhaps a positive commandment overrides only certain negative commandments, not every one.",
+          "en": "The general override may cover ordinary prohibitions only.",
           "end": "g321",
           "start": "g315"
         },
         {
+          "arg": "a6",
           "cat": "question",
-          "en": "Does such an override extend to a prohibition carrying karet? And what is the source even for overriding an ordinary prohibition?",
+          "en": "Does it extend to karet cases, and what is the source of even the ordinary rule?",
           "end": "g337",
           "start": "g322"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "981e261e",
-      "version": 2
+      "version": 4
     },
     "4a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "The placement of the command for fringes immediately after the wool-and-linen prohibition supplies the case of a positive command overriding an ordinary prohibition.",
+          "en": "The juxtaposition of fringes and mixed fabric supplies the ordinary override precedent.",
           "end": "g9",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Where in the Torah is it derived that verses juxtaposed to one another may be interpreted homiletically?",
+          "en": "Rabbi Elazar asks for the scriptural basis of juxtaposition as an interpretive method.",
           "end": "g16",
           "start": "g10"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Psalm 111 describes God's commandments as juxtaposed forever, supporting inference from juxtaposed verses.",
+          "en": "He adduces the psalm describing God's commands as established together.",
           "end": "g26",
           "start": "g17"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav Sheshet transmits Rabbi Elazar's teaching in Rabbi Elazar ben Azarya's name: a widow need not be forced into levirate marriage with a man afflicted with boils.",
+          "en": "Rav Sheshet reports Rabbi Elazar in Rabbi Elazar ben Azarya's name concerning the widow's objection to levirate.",
           "end": "g46",
           "start": "g27"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "The juxtaposition of the ban on muzzling with the opening of the levirate passage is read not to silence her objection.",
+          "en": "The adjoining passages are read to forbid silencing her objection.",
           "end": "g60",
           "start": "g47"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rav Yosef: even Rabbi Yehuda, who generally does not derive from juxtaposition, does so in Deuteronomy.",
+          "en": "Rav Yosef identifies Deuteronomy as an exception even for Rabbi Yehuda.",
           "end": "g81",
           "start": "g61"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "From where do we know that Rabbi Yehuda generally does not derive interpretations from juxtaposed verses?",
+          "en": "Where is Rabbi Yehuda's ordinary resistance demonstrated?",
           "end": "g85",
           "start": "g82"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Ben Azzai's baraita: juxtaposed verses on sorcery and bestiality show that sorceresses are stoned like those who lie with beasts.",
+          "en": "Ben Azzai proposes deriving the traditional judicial classification from two adjacent prohibitions.",
           "end": "g114",
           "start": "g86"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "Rabbi Yehuda rejects imposing stoning on the strength of this juxtaposition and proposes a different source.",
+          "en": "Rabbi Yehuda challenges deriving such a penalty merely from adjacency.",
           "end": "g126",
           "start": "g115"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Rabbi Yehuda's own source: mediums and wizards are singled out for stoning, and this analogy extends it to sorceresses.",
+          "en": "His alternative uses separately specified categories as an analogy.",
           "end": "g144",
           "start": "g127"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "From where do we know that Rabbi Yehuda does derive interpretations in Deuteronomy?",
+          "en": "Where is his acceptance of adjacency in Deuteronomy demonstrated?",
           "end": "g148",
           "start": "g145"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "The first tanna permits marriage to someone raped or seduced by one's father or son. Rabbi Yehuda dissents regarding the father's case.",
+          "en": "A Mishnah records a disagreement about marriage eligibility after a prior intimate encounter involving a father or son, with Rabbi Yehuda stricter concerning the father.",
           "end": "g166",
           "start": "g149"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Rav Giddel, citing Rav: what is the reason behind Rabbi Yehuda's opinion?",
+          "en": "Rav Giddel cites Rav's source question about Rabbi Yehuda.",
           "end": "g174",
           "start": "g167"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "Deuteronomy 23:1: 'shall not uncover his father's skirt' refers to any woman his father has been with, including one raped by him.",
+          "en": "The father's garment clause is interpreted to extend the prohibited relationship category.",
           "end": "g193",
           "start": "g175"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "From where is it known that this verse is written about a woman raped by the father?",
+          "en": "Why connect that wording specifically to the coercion case?",
           "end": "g198",
           "start": "g194"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "The preceding verse about rape, Deuteronomy 22:29, is juxtaposed to 23:1, showing Rabbi Yehuda derives from juxtaposition in Deuteronomy.",
+          "en": "The preceding passage provides Rabbi Yehuda's proposed contextual linkage.",
           "end": "g216",
           "start": "g199"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "How do the Rabbis, who disagree with Rabbi Yehuda, respond to this juxtaposition argument?",
+          "en": "How do the Rabbis answer his proximity argument?",
           "end": "g223",
           "start": "g217"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "The Rabbis treat the father's-wife clause as interrupting the proximity. They read the remaining phrase as the woman awaiting levirate marriage to one's father, adding a second prohibition to the existing one.",
+          "en": "They find an intervening clause and read the garment phrase as concerning a woman awaiting levirate with the father, adding a second prohibition.",
           "end": "g242",
           "start": "g224"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "But if Rabbi Yehuda does not generally derive from juxtaposition, what is his reason for deriving it in Deuteronomy?",
+          "en": "Why does Rabbi Yehuda accept the Deuteronomy inference?",
           "end": "g247",
           "start": "g243"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Two alternatives explain deriving from adjacency here: the placement is visibly out of its natural context, or there is extra wording left free for interpretation.",
+          "en": "Two alternatives are offered: evident placement or surplus wording.",
           "end": "g262",
           "start": "g248"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "The first answer places the natural context among the forbidden relatives; the second asks why the verse repeats the restriction as uncovering the father's garment.",
+          "en": "Both are exemplified by the placement away from the usual kinship laws and by the repeated prohibition.",
           "end": "g285",
           "start": "g263"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "1b98c953",
-      "version": 2
+      "version": 4
     },
     "4b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The father's-garment phrase is available for inference. In the fringes case, too, one can argue either from evidently meaningful placement or surplus wording.",
+          "en": "The additional phrase supports the surplus-word explanation; the fringes example has corresponding alternatives.",
           "end": "g16",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "The obvious-placement argument asks why the verse is not with the Numbers fringes passage unless this adjacency is meant to teach.",
+          "en": "The first relies on the unexpected position away from the usual fringes passage.",
           "end": "g26",
           "start": "g17"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The second line of reasoning looks for a word or phrase free for the derivation.",
+          "en": "The second depends on surplus wording.",
           "end": "g30",
           "start": "g27"
         },
         {
           "cat": "question",
-          "en": "Since the verse on mixed garments already appears, why is the separate prohibition on wearing wool and linen mixed also needed?",
+          "en": "Why repeat a prohibition already stated elsewhere?",
           "end": "g45",
           "start": "g31"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Conclusion: the surplus phrase is free to support homiletic inference from juxtaposed verses.",
+          "en": "The proposed redundancy would license the inference.",
           "end": "g47",
           "start": "g46"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "If Scripture said only 'come upon you,' one might include even a clothing seller bearing goods on his own shoulders. 'Wear' limits the case to something akin to beneficial wearing.",
+          "en": "Objection: the first formulation alone could extend beyond ordinary beneficial wearing.",
           "end": "g76",
           "start": "g48"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "If Scripture said only 'wear,' one might leave out wrapping or draping that provides benefit. The second wording includes such use.",
+          "en": "Objection continued: the second formulation alone could exclude beneficial draping.",
           "end": "g94",
           "start": "g77"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Objects: part of the verse is superfluous, since 'wool and linen' seems unnecessary once the general prohibition is stated.",
+          "en": "The response identifies the material specification as a potential surplus.",
           "end": "g104",
           "start": "g95"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Rabbi Yishmael's school: the general term garments is specified as wool or linen by Leviticus 13:47, so the phrase 'wool and linen' teaches juxtaposition.",
+          "en": "Rabbi Yishmael's school already derives wool and linen as the specified materials from another passage.",
           "end": "g139",
           "start": "g105"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Perhaps explicit wool and linen are needed in the stronger case of wearing, since the earlier source concerns less-beneficial draping.",
+          "en": "But perhaps distinguishing the stronger wearing case from draping requires the material wording.",
           "end": "g160",
           "start": "g140"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Reply: let the verse omit wool and linen and derive the prohibition by verbal analogy, so the repetition must be teaching juxtaposition.",
+          "en": "A verbal analogy could yield that limitation without repetition.",
           "end": "g168",
           "start": "g161"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Does Rabbi Yishmael's school even need this inference for wool on linen? Numbers already requires fringes on Torah garments and a tekhelet thread.",
+          "en": "Why would the school need a special inference permitting mixed materials in fringes?",
           "end": "g195",
           "start": "g169"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "The school treats biblical garments as wool or linen. Tekhelet is wool, inferred here from the contrast with the linen strand in the priestly clothing.",
+          "en": "Its definition of biblical fabrics and the requirement of tekhelet already appear to supply that combination.",
           "end": "g221",
           "start": "g196"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Explains the necessity of the phrase: otherwise Rava would find a contradiction, so it must be read to resolve that contradiction.",
+          "en": "The reply invokes Rava's textual contrast.",
           "end": "g227",
           "start": "g222"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "Rava's contradiction: 'the corners' requires same-material fringes, yet 'wool and linen' seems to limit fringes to those materials.",
+          "en": "The corner language appears to call for matching material, yet the other passage names wool and linen.",
           "end": "g233",
           "start": "g228"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Resolution: wool and linen fringes fulfill the obligation regardless of garment material, while other materials must match the garment.",
+          "en": "Rava reconciles by allowing the named fabrics more broadly and requiring other materials to match.",
           "end": "g251",
           "start": "g234"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Rabbi Yishmael's school does not accept Rava's broader application to other fabrics, so the need for both terms still requires an explanation.",
+          "en": "The school does not adopt Rava's scope for other fabrics.",
           "end": "g259",
           "start": "g252"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "One could have required matching threads, with tekhelet only when wool is used on wool. The phrase teaches that wool on linen and linen on wool can also fulfill the fringes obligation.",
+          "en": "The material wording still resolves whether matching materials are mandatory in the school's own framework.",
           "end": "g295",
           "start": "g260"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "44032373",
-      "version": 2
+      "version": 4
     },
     "5a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "If the principle works for Rabbi Yishmael's school, from where do the Rabbis, who reject that reading, derive that a positive mitzva overrides?",
+          "en": "Where do the other Rabbis derive the ordinary override?",
           "end": "g7",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The first proposed proof is the extra mention of 'his head' in the shaving of a person with tzara’at, since rounding the corners would otherwise be barred.",
+          "en": "A first baraita reads the additional head reference as overriding the ordinary rounding restriction in the purification context.",
           "end": "g33",
           "start": "g8"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The verse allows the purification shaving notwithstanding rounding. This tanna considers shaving the whole head a form of rounding.",
+          "en": "That interpretation presupposes that whole-head shaving falls within rounding.",
           "end": "g45",
           "start": "g34"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "The rounding prohibition is not equally applicable to everyone, so it may not establish an override of a universally applicable prohibition.",
+          "en": "The restriction is not universal, so it is not a sufficient general precedent.",
           "end": "g55",
           "start": "g46"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rather, the principle is derived from the leper's 'his beard', which the baraita treats as a separate source.",
+          "en": "The next proposed source is the additional beard reference.",
           "end": "g58",
           "start": "g56"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "What does 'his beard' add, since a beard is already included in 'all his hair'?",
+          "en": "Why is the specification additional to the general hair reference?",
           "end": "g66",
           "start": "g59"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "The extra 'his beard' allows even a priest undergoing this purification to shave despite the priestly restriction on beard corners.",
+          "en": "The baraita applies it in the priestly purification case.",
           "end": "g83",
           "start": "g67"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "The proposed transfer depends on treating the priest's case as redundant for the nonuniversal rule already learned from 'his head.'",
+          "en": "The argument proposes transferring a seemingly redundant non-universal precedent to the universal category.",
           "end": "g95",
           "start": "g84"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "A priest has additional duties, so the permission for him is itself a new nonuniversal case; the phrase is not free for the proposed transfer.",
+          "en": "Priests' additional obligations mean this instance has an independent novelty.",
           "end": "g115",
           "start": "g96"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Rather, the principle is derived from a different tanna's reading of 'his head', as taught in a baraita.",
+          "en": "A different baraita instead reads the head reference against the nazirite restriction.",
           "end": "g122",
           "start": "g116"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "'His head' is needed because a nazirite's 'no razor shall come upon his head' would otherwise bar the leper's shaving, so the mitzva overrides.",
+          "en": "Its lesson is the precedence within that particular combination of obligations.",
           "end": "g142",
           "start": "g123"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "Unlike an ordinary prohibition, a nazirite obligation can be dissolved through a sage. If this case could prove generally, it might also overthrow the rule against overriding a positive duty and a prohibition together.",
+          "en": "A nazirite's vow is subject to dissolution; this distinguishes it from general prohibitions.",
           "end": "g163",
           "start": "g143"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Why not derive the opposite conclusion from the nazirite case, where the mitzva of shaving overrides the nazirite's growth mitzva?",
+          "en": "Otherwise that case could overturn even the established rule concerning a combined positive and negative requirement.",
           "end": "g170",
           "start": "g164"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "The same dissolution distinction prevents using the nazirite case as a general precedent in either direction.",
+          "en": "The same distinguishing feature defeats that inference as well.",
           "end": "g181",
           "start": "g171"
         },
         {
           "cat": "statement",
-          "en": "Concludes the Gemara must seek a different basis for the principle, introducing a further explanation.",
+          "en": "The discussion returns to another textual source.",
           "end": "g183",
           "start": "g182"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "ff6ba941",
-      "version": 2
+      "version": 4
     },
     "5b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Upholds the view that the phrase is free by arguing the verse would otherwise say only to make fringes.",
+          "en": "The first source is revived with the suggestion that the particular fringes term is surplus.",
           "end": "g13",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Gedil implies two strings and the plural four; folding at the middle gives eight ends. The word therefore has an independent function.",
+          "en": "The term serves an independent function concerning their required measure.",
           "end": "g25",
           "start": "g14"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "If the fringe wording is needed for the number, perhaps the extra wording 'wool and linen together' frees the juxtaposition instead.",
+          "en": "The material phrase is offered instead as the surplus.",
           "end": "g37",
           "start": "g26"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "The word 'together' is used to distinguish two connecting stitches from one.",
+          "en": "The phrase concerning togetherness also has an independent legal interpretation.",
           "end": "g48",
           "start": "g38"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Replies that the diverse-kinds phrase is then superfluous, so the phrase must be free.",
+          "en": "The mixed-fabric term is proposed as the remaining surplus.",
           "end": "g60",
           "start": "g49"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Sha’atnez also supplies the textile terms shua, tavui and noz, so the discussion must explain how the same term can support its inference.",
+          "en": "That term likewise bears a traditional interpretation concerning textile preparation.",
           "end": "g68",
           "start": "g61"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "The Gemara concludes that sha’atnez can supply the textile reading and still support the textual inference linking the passages.",
+          "en": "The conclusion derives the needed readings from the same expression.",
           "end": "g72",
           "start": "g69"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "States that a positive mitzva overrides a plain negative prohibition.",
+          "en": "The ordinary prohibition override has now received supporting evidence.",
           "end": "g79",
           "start": "g73"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Why would levirate marriage have been thought to override a prohibition carrying karet? The ordinary override case does not establish that.",
+          "en": "But no general precedent for overriding karet liability has yet been shown.",
           "end": "g90",
           "start": "g80"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Suggests deriving the principle by analogy from the mitzva of circumcision.",
+          "en": "A first possible analogy is circumcision.",
           "end": "g94",
           "start": "g91"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Rejects the circumcision analogy because circumcision is a severe mitzva with thirteen covenants.",
+          "en": "It is distinguished by the thirteen covenants.",
           "end": "g102",
           "start": "g95"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Suggests deriving the principle by analogy from the Paschal lamb.",
+          "en": "A second proposed precedent is Passover.",
           "end": "g105",
           "start": "g103"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Rejects the Paschal analogy because its neglect carries karet, unlike other mitzvot.",
+          "en": "It is distinguished by its own karet liability.",
           "end": "g107",
           "start": "g106"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Suggests deriving the principle from the daily offering, which overrides Shabbat.",
+          "en": "The daily offering is a third proposal.",
           "end": "g110",
           "start": "g108"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Rejects the daily-offering analogy because it is frequent, unlike occasional mitzvot.",
+          "en": "Its special frequency distinguishes it.",
           "end": "g112",
           "start": "g111"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Concludes the principle cannot come from one case, but may come from two combined.",
+          "en": "A combined analogy is therefore considered.",
           "end": "g117",
           "start": "g113"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Asks which two cases the principle can be derived from.",
+          "en": "Which pair can establish it?",
           "end": "g119",
           "start": "g118"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Circumcision and Passover share the special consequence of karet for neglect, while Passover and the daily offering share service of the altar.",
+          "en": "The first two share karet for neglect; Passover and daily offering share sanctuary service.",
           "end": "g128",
           "start": "g120"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Suggests deriving the principle from circumcision and the daily offering together.",
+          "en": "The remaining pair is circumcision and daily offering.",
           "end": "g131",
           "start": "g129"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "Circumcision and the daily offering can be distinguished as preceding revelation on the view that the desert burnt offering was the daily offering.",
+          "en": "They share pre-Sinaitic origin on the relevant account.",
           "end": "g136",
           "start": "g132"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Asserts the opinion that the desert burnt-offering was the daily offering.",
+          "en": "That is conditional on identifying the desert offering as the daily offering.",
           "end": "g143",
           "start": "g137"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "Rejects deriving from all three together because all were known before the revelation.",
+          "en": "All three would also share that distinguishing feature.",
           "end": "g149",
           "start": "g144"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "The Gemara next tests whether honoring parents could provide the missing precedent for a presumed stronger override.",
+          "en": "Honoring parents is introduced as a new proposed analogy.",
           "end": "g156",
           "start": "g150"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "Cites a baraita and verse showing honoring parents does not override Shabbat, since all owe honor to God.",
+          "en": "The baraita cites the joint obligation to honor parents and observe Shabbat, putting divine authority first.",
           "end": "g178",
           "start": "g157"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "The provisional inference assumes the parent's request involves full Shabbat labor, such as slaughtering or cooking.",
+          "en": "The provisional reading treats the parent's request as involving full forbidden labor.",
           "end": "g186",
           "start": "g179"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "On that assumption the explicit Sabbath wording would be needed to prevent the parental duty from overriding a prohibition carrying karet. The next line rejects the premise.",
+          "en": "On that reading the explicit exception would imply a stronger override absent the exception.",
           "end": "g195",
           "start": "g187"
         },
         {
+          "arg": "a5",
           "cat": "attack",
-          "en": "The Gemara answers 'no'; the alternative reading begins on 6a.",
+          "en": "The Gemara rejects that premise; the alternative follows on 6a.",
           "end": "g197",
           "start": "g196"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "6b277828",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
