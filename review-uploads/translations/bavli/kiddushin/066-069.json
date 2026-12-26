@@ -1,0 +1,420 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "66a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "81ef5e9207c57c7c1bcf971688186a5ed71c1111980d69807411f1655ee124bd",
+      "proposedDraftSha256": "e3057663a81369c23a04c1ed596100e30fd134e7bc5188fdac7d705490626363",
+      "textHash": "e04dda0f",
+      "reconstructedSourceSha256": "3d7256e510bacb6899ec10b5fb475814ae40311127c6ed66239a257a091686b6",
+      "words": 445,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: single report and silence, conflicting marital evidence, Shmuel narrative, Yannai and alternatives to Abaye’s inference.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "על פי עד אחד",
+          "proposedNote": "The question concerns sacrificial eligibility on a single report and silence, not a general license to impose criminal punishment.",
+          "heSha256": "117891df6528ef3bee55ea55f742971846a24fb35d056a773e7abb1642e6d835",
+          "enSha256": "aea7217c6a3c289cc5c58d205e8224a2b40746943ca4a73fca6bc743875d1366",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ויבדלו חכמי ישראל בזעם",
+          "before": "were expelled in the king’s rage",
+          "after": "The sages parted in anger; the Hebrew does not explicitly identify who expelled them or specify an expulsion.",
+          "heSha256": "724874b48a36d65a58aba036c1cd1cdcb2b76fff178dec43ce64791035ec44a6",
+          "enSha256": "59601f35cc11e8b934d741c99c486e7f81b3baf2f80f709420e23753352f9245",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שפחה הכניסו תחתיה",
+          "proposedNote": "This is Rabbi Yitzhak’s alternative account, not a verified outcome independent of the narrative.",
+          "heSha256": "2a6808a88917ddbb1c0fb5c569c4395bd884590ac01a6968963244879b8ade48",
+          "enSha256": "9272447460553edd09eb5da16e4207fde9536f27390481f9fe948385d38bc941",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "66b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9fc4469748d15440b507e43e6217255973ada5a71ab324ee89c4266692ec3194",
+      "proposedDraftSha256": "e3c4251d871204f2db3637038c00bad2dc5f9af1d965f1c8dbb0f55548614f1d",
+      "textHash": "1890f2d3",
+      "reconstructedSourceSha256": "063df1b1d4cf34e06acb33026fa0c5ed312fcbeec109429f76401c9f90d15dfe",
+      "words": 469,
+      "rangeCount": 34,
+      "oldRangeCount": 39,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: reservoir, presumptions, priestly eligibility, variant proof sources and mishnah’s four lineage classifications.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "כל טהרות שנעשו על גבה",
+          "before": "all immersions of ritual purification",
+          "after": "All items treated as ritually pure on the strength of that reservoir before the measurement; the dispute reaches the resulting purity status.",
+          "heSha256": "573d3db8175081ce334e06d6895a27843e84fde6e7c5489e7caf82cc6ef2a5e7",
+          "enSha256": "389b0f71f2c27d68385152fa2a207555f7b08b7d6d2e5ef1c2a6f3f043a01efe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כשר ונתחלל",
+          "proposedNote": "The text is about earlier service before discovery of the lineage disqualification, not later service after its discovery.",
+          "heSha256": "e8c1165832bbca6fdf78d6d0ab5d1533fb8d9cf9c53ea5d3bdcc64110de3acce",
+          "enSha256": "94a3a3a5dd8f46b0f09a7b53834800a7e657d25958dbe87e2fb0ff1a5af7dd1f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ולד שפחה ונכרית",
+          "proposedNote": "The ancient categories govern ritual kinship and betrothal status, not the human worth of any person or modern slavery rules.",
+          "heSha256": "a042339e132e864b32bc7d628b7d9b64bb4d492ef8c1372df59d3537757d228b",
+          "enSha256": "d9f14c35acf474d4c3657a5c7e2f333a4c37ec9fd479778bef7dde2d65bd4a6c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "67a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "231599d544091534765d983e924ca89a1414d1b8a5c0d688d612e4f1ea968393",
+      "proposedDraftSha256": "2355303e3065e50d8f5630b889c5dcc15db0e2fb00461c8ffc988dcb53b10907",
+      "textHash": "9180b392",
+      "reconstructedSourceSha256": "8640e613b04225c66f7467b966c827a9b3e8ef04f1bbe55cf84c309c4e5beed1",
+      "words": 205,
+      "rangeCount": 18,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: Rabbi Yosei and Yehuda attributions, halala, differing Egyptian generation reports and Ravin.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "מתניתין ר יהודה היא",
+          "proposedNote": "This is the first proposed attribution, not the final exclusive attribution of the mishnah.",
+          "heSha256": "89933f3dbb4cf9316fcafdc5306c9f87dfab8a832a60d06ebecd8089c99c33b0",
+          "enSha256": "5b1dcccfc2203dd6160e773f76c08dfe96b5b7e26d4f719fd0c807f12c8d0925",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ולרב דימי דאמר שני הוי",
+          "proposedNote": "Preserve the disagreement between second and third generation classification; neither view should be generalized to all converts.",
+          "heSha256": "76b3b2822b14793cd06c35c85c51e64b5ca9ef32fb923d6fe92423d39cd9faf2",
+          "enSha256": "87acc5cf33f78eef2f3e24630be48d96574605017e6c9cce85171dcc646b3875",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הפגום שבשניהם",
+          "proposedNote": "The term refers to a restrictive historical legal status in the lineage discussion, not personal inferiority.",
+          "heSha256": "4bcb3822ac2df1048f76c321a9bc2b890b1ad8dc8cb97ccc916bd1773e4d22b3",
+          "enSha256": "e48bf24d6a973b6fbe1bd6ae788c45ed25dc9894159e66304d95b78279938179",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "67b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "53e714d3a7c6cafc774212c8aa5dde92b3dd59f7ffcbdc8670a45529671a2603",
+      "proposedDraftSha256": "50338142a29eb7e08de8fa940cc12ca82d4133c42cc5e70896ee50b8e1c483ea",
+      "textHash": "01e415a8",
+      "reconstructedSourceSha256": "1783516d72c86e3fb62543a89e4cccc836535adbc88ba78b887cced948bf4791",
+      "words": 407,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: parallel phrasing, Ravin’s rule, historical nationality classification, sources for invalid betrothal, objections and collective verse.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איידי דתנא",
+          "proposedNote": "Stylistic parallelism supplies a reason the latter clause need not add a further unique case.",
+          "heSha256": "d7face6326e9058041276f9c637e51dfe3e379e865e40ddb5b7dc43fc6cda257",
+          "enSha256": "bbf52038769e13a495f843082dc8ab62956af41ed740a4bd52cdfe05d9692a83",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מהם תקנו",
+          "proposedNote": "The cited ancient slavery rule illustrates a historical classification; no contemporary acquisition, coercion or hierarchy of persons is endorsed.",
+          "heSha256": "76b7a321efcce84a0f969a148ce37848939f80153c1f9928284ef1dc1e073ce6",
+          "enSha256": "dc4115cab34ca3cd6334f4e7698065717b3784ed87fad39a3566a960634423ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אשת איש ואשת אח",
+          "proposedNote": "The counterexamples defeat simple analogical reasoning; the subsequent collective verse is the alternative basis.",
+          "heSha256": "0bd55bccd7c774e2765ed2655b51d96210ace2a4170bd54d80e6e582c2fb4ac3",
+          "enSha256": "775c8481f7b9b59686956be9c82ba8996aaf9926c34c69a76281d4a5dd223737",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "68a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c570aec8ff931aa8bff2e749940dea874f8128c4e6fc1d9a1b452f0ed6d050db",
+      "proposedDraftSha256": "210b382f21e440a51404df1d1abe2abfe9939496d9787442b523a97b27755f0a",
+      "textHash": "c4886717",
+      "reconstructedSourceSha256": "56f2fd0425e566bc7446faef4939f6f051a25049e1760eb3777d68bd4fe4459b",
+      "words": 287,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: menstruation and sota, yevama inference, two-wives verse, Rabbi Akiva variants and ancient slavery category.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תהא בה הויה",
+          "proposedNote": "The legal possibility of betrothal is distinguished from the separate prohibition involving intercourse during menstruation.",
+          "heSha256": "1d7e2f345b83403e34da94378d468e15347b6042c5bd11c6bc7adf8cf317a92f",
+          "enSha256": "0b6a5fb481767f3a6d58c652f6d7e2056b1f82007746b39081612593779fed35",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "לא יחלל",
+          "proposedNote": "The annotation’s parenthesized citation Leviticus 21:6 differs from the comparative witness’s 21:15; preserve pinned wording and flag the mismatch.",
+          "heSha256": "8273a57379869871a6fa26df06910c8f040bdc30a9da9fae1beadc1b612b05c9",
+          "enSha256": "0cff5baa1710766de2d832cb9fa38d6b165ebe026d032a37529e495656f39498",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עם הדומה לחמור",
+          "proposedNote": "The ancient dehumanizing comparison is a textual argument about a historical institution of bondage, not a statement of actual human worth.",
+          "heSha256": "5b9e0e47840e1c38d859091f025cd0e867c2336d79524abadefb3db708c12666",
+          "enSha256": "2687118144f7b212f62b9e78ce0895a7ae983716eb00ac1fc9338575c2d00bd8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "68b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e6c18f4e2b5801836845c56983d9818ebdb5ec6fccfe0ce052a35ea620892045",
+      "proposedDraftSha256": "7654ad0b1d754efeb5ad7188ea2b4bab55b16237ccbfa30b226cf967f666b33c",
+      "textHash": "5f0e4052",
+      "reconstructedSourceSha256": "45730fd233e80c9d595b144fe6dbba02b7ba0274a3bca32b684b555df8a359e7",
+      "words": 187,
+      "rangeCount": 18,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: maternal lineage, Ravina, other nations, Rabbis’ derivation and redundancy of Exodus verse.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא תתחתן בם",
+          "proposedNote": "The technical claim is that kiddushin does not take effect; it does not deny the existence of a civil marriage or personal relationship.",
+          "heSha256": "99f62e5777bae7677561a92b6281bdd169798d89fe74e1b6dabff9f7e3e71863",
+          "enSha256": "96ef8b7d7de9167bca767a0197bae46058db67eb2338a1a66185fc94516333bb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "פסול מיקרי",
+          "proposedNote": "The narrower ritual lineage qualification is distinct from mamzer status and is not a moral judgment on the child.",
+          "heSha256": "a096665937553af6e3c8e3fd695a6aa5ebb895c75e8e6148553c618188912cdb",
+          "enSha256": "1b6735d057d0951cdf8be8cef4ab7d8d146f428d62d908b583397eaabfe560a5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ואחר כן תבוא אליה",
+          "proposedNote": "The captive-woman source is a historical textual derivation, not consent or permission to coerce a person.",
+          "heSha256": "ecf3100017b0d3825fccb4f131f91c392ef4fdd7c924f4e6a6df153c7de8006d",
+          "enSha256": "1c566ff6b00e9b2451021ff7a7be6a6423f30045cb1402f664aa6b960223e57f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "69a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "97e9451f1d6d2705ddbf0614d3c6b8380b09a0173fa4914b0871cd64897cd954",
+      "proposedDraftSha256": "700ec09f800128fc221387c52f603f308873a430774db60275c64957efe473e1",
+      "textHash": "04f30d6a",
+      "reconstructedSourceSha256": "621c10e46ed87fca8bc12c46070c828886fe63b42960629e45a78b7812951831",
+      "words": 363,
+      "rangeCount": 36,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs and missing colophon checked: emancipation, Rabbi Tarfon and Eliezer, rejected hypothetical, chapter closing and ten categories.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עבד אין לו חייס",
+          "proposedNote": "The phrase denies legally recognized paternal lineage within the ancient slavery institution, not empathy, dignity or actual family connections.",
+          "heSha256": "155a9c0619100335703caf7787b251f79c1e7412e55c7a97cbf3a56f588bff01",
+          "enSha256": "132830228e0badd8f2d4632bbf790d6f0ec7147a7b4830bb8e90365c56134896",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "עבד עברי מי הוה",
+          "proposedNote": "The theft-and-bondage hypothetical is rejected because the institution is unavailable in that era; neither theft nor slavery is suggested as present-day conduct.",
+          "heSha256": "5b9cab391809ce057c48e1b5983ad1a5ea0f52706ae2b8718202cc7efbb1182a",
+          "enSha256": "7ac9d4578779387226c93e15fed7b3b4a078a084404ab0f90c961018f2749f80",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כולד במעי בהמה",
+          "proposedNote": "The dehumanizing analogy concerns an ancient legal status distinction; it is not accepted as a factual or ethical characterization of people.",
+          "heSha256": "706142a997dacc402cb7608d6b51cdaad9c61f1e1af5384ea1eec967003323a8",
+          "enSha256": "d37e78fa8215a15d7704ef0bd824bd7bcad941ca530a6e21d5d1f83361e10b54",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Kiddushin 69a g238–g240",
+        "source": "הדרן עלך האומר",
+        "translationDraft": "We shall return to you, chapter Ha-Omer.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "d78143a5961d6561e9d83ea1a4105680ed22631ff21eb18786afb0a29124a852"
+      }
+    },
+    "69b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f61f924bc1149036f5278a366a60623d142f9a5c5378878119cc8508e0b49d08",
+      "proposedDraftSha256": "aebb2b0345a3938d7ce59b0807e897bb1e48e30547fc58ceb22e7fa463b250a2",
+      "textHash": "2dae98a4",
+      "reconstructedSourceSha256": "34b59097ffafb2072f73b2cbe508b350f88ba4bd62b18fee413cf2d906a58e3a",
+      "words": 438,
+      "rangeCount": 32,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: ascent language, Ezra’s two accounts, proof of categories, presumptive priesthood and two teruma explanations.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "וקמת ועלית",
+          "proposedNote": "The elevation argument is scriptural and symbolic; it is not a geographic measurement claim.",
+          "heSha256": "9688e0a13eba9fa6d536b23f87d575e2676e485ff25a50011ad8c6d963470b11",
+          "enSha256": "4d54cc8a658036803352bad9bce7ef5bd343c3dc7b33714b6e20bbe3f092f14a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אפרושי אפרושינהו",
+          "proposedNote": "The passage preserves alternative ancient accounts of Ezra’s sorting and migration, not justification for forced migration or lineage-based prejudice.",
+          "heSha256": "1b50b79855f789576e468cf994016d896fe0ff79375364f0e4e7f0d5df131ced",
+          "enSha256": "ce088bf5668dcfc8f599bc631a73f000509bad78d9ff1a4e10b5da8aef278761",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בדאורייתא לא אכול",
+          "proposedNote": "This is the second proposed explanation; the first permits Torah-level teruma, so the two must remain distinct.",
+          "heSha256": "96f79a9ad946a1a9a3c6ec8eba07c5b317fe72a751ce17da516eb1cc6c4c38a6",
+          "enSha256": "11a662a0229f884e3e91c022cb8ca438bfe0ad9ed236a8c80d16e38ed0dc7c99",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
