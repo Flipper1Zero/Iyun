@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Temurah",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceProvenance": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/temurah/build-review-source.mjs, not live reader readback. Loop i=2..65, cwd adaptation, stdout-only map SHA256 540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90. Input SHA256 Hebrew 5e3336dff6155a38eb0f82473821bd06657651a70f902ea152c0092ecbcd0405; Davidson English 674d8050b3e655a67fe65731cda1388adc8cb30e38cde525f5ec03921ff08013; merged Hebrew eee11a114fb1fa73fe38721db2753888020c0b959cd9f6da12a2f5d407497718. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
+  "witnessSha256": "540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90",
+  "reviewed": [
+    {
+      "daf": "18a",
+      "segments": 19,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "18b",
+      "segments": 20,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "19a",
+      "segments": 11,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "19b",
+      "segments": 16,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "20a",
+      "segments": 19,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "20b",
+      "segments": 19,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "21a",
+      "segments": 22,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "21b",
+      "segments": 14,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "18a",
+      "kind": "provisional reading",
+      "proposedIndependentCorrectionOrNote": "The latter-generations negative clause is expressly tested in g286–303 and two opposite readings proposed. The comparator's declarative translation preselects one reading.",
+      "status": "draft",
+      "translationIndex": 10,
+      "hebrewWitnessSha256": "0ed252bca108603544879e6644564556545532edf034e4c6d15e9bd0abf9ed86",
+      "englishWitnessSha256": "fbf6148a6d5ab201adaf2f96c02a6bb4ee81ec3461093b0a5d49cb588a210112",
+      "independentCorrection": "Rabbi Shimon confines disagreement to immediate offspring. Whether the agreed rule for further generations is sacrifice or non-sacrifice is the issue the Gemara proceeds to consider."
+    },
+    {
+      "daf": "18b",
+      "kind": "source/name witness discrepancy",
+      "proposedIndependentCorrectionOrNote": "Pinned current citation העיד ר״ש ור׳ פפייס, but 18a Mishna says העיד ר׳ יהושע ור׳ פפייס. Comparator repeats Shimon here. No silent name correction.",
+      "status": "draft",
+      "translationIndex": 5,
+      "hebrewWitnessSha256": "13d96c2e3e48e9210d08012291026ac4b51664a347d94b084ec37f1931fd2bd5",
+      "englishWitnessSha256": "65e27fb75b8d93fda4e07c770726460d956c889bb421c31d1618497dbb13e569",
+      "independentCorrection": "The current citation gives Rabbi Shimon with Pappeyas; the mishna just before it names Rabbi Yehoshua with Pappeyas. The testimony under discussion is Rabbi Pappeyas's."
+    },
+    {
+      "daf": "18b",
+      "kind": "implicit subject",
+      "proposedIndependentCorrectionOrNote": "כגון שהיה חולה בעצרת literally 'for example, was ill at Atzeret'; comparator supplies illness specifically of animal. The source has no explicit subject.",
+      "status": "draft",
+      "translationIndex": 6,
+      "hebrewWitnessSha256": "5edc56db1986c3b6a29c474d804fb0e67115484ebd391bc377879fe808db5c67",
+      "englishWitnessSha256": "62f377ad2f22c8263009ac36b0d8cc226732abf927e735f09bf344d7f37f2e0d",
+      "independentCorrection": "Rav Zevid explains the delay by illness at Shavuot; the literal wording does not identify the ill party."
+    },
+    {
+      "daf": "19a",
+      "kind": "source pronoun discrepancy",
+      "proposedIndependentCorrectionOrNote": "Pinned סוף ג189–217 ... ואמו היא דלא קדשה קדושת הגוף אבל היא קדשה, second היא literally feminine; comparator explicitly offspring. Context indicates fit male fetus, source variant retained.",
+      "status": "draft",
+      "translationIndex": 9,
+      "hebrewWitnessSha256": "52cc75a9c479073bb2eca1280d0d0810f9552650b94ae3a098038f76267ae190",
+      "englishWitnessSha256": "53f6f8bdcded60c68381e1a70462f73d25a23c22d0eadae225befcae68d03819",
+      "independentCorrection": "The mother lacks inherent Paschal sanctity because she is female; the independent fit male fetus can acquire it. Preserve the pronoun discrepancy in the source's wording."
+    },
+    {
+      "daf": "20a",
+      "kind": "legal scope",
+      "proposedIndependentCorrectionOrNote": "קדשי בדק הבית ... לא עבדי תמורה is the comparison in this sugya; comparator's categorical 'not consecrated with inherent sanctity' risks extending to every red-heifer rule.",
+      "status": "draft",
+      "translationIndex": 6,
+      "hebrewWitnessSha256": "999a4aed58ae17cf83b1cb3cbb910738c6f8f4347a0bcd65b4d55d4191fa8e6f",
+      "englishWitnessSha256": "1db1406f8ae1b7ff6fafd4849b77e40eec2a0c867005072c1277bf30d4b5cc59",
+      "independentCorrection": "For purposes of temurah the red heifer belongs to the maintenance-type category excluded from substitution; it is not an altar sin offering that supplies the proposed analogy."
+    },
+    {
+      "daf": "20b",
+      "kind": "speaker witness discrepancy",
+      "proposedIndependentCorrectionOrNote": "Pinned g75 ורבי אליעזר אומר יביא בדמיה עולות vs comparator Rabbi Elazar and parallel g97 ר׳ אלעזר. Earlier g71 Rabbi Eliezer's distinct death rule.",
+      "status": "draft",
+      "translationIndex": 3,
+      "hebrewWitnessSha256": "8be9ec6af2e19c79ea0c5fc2cb031a63c04b6fd0add9ff97026924df9b034ada",
+      "englishWitnessSha256": "82cacc65bd24586f7b27fe760bc9e7cde2d968836b63653393e2060177c05279",
+      "independentCorrection": "The third opinion funds an individual burnt offering from sale proceeds. The parallel wording and English identify Rabbi Elazar; the pinned first occurrence names Rabbi Eliezer. Preserve the variant."
+    },
+    {
+      "daf": "20b",
+      "kind": "speaker inconsistency",
+      "proposedIndependentCorrectionOrNote": "Comparator itself alternates Rabbi Elazar/Rabbi Eliezer while pinned ר' אליעזר; the issue follows the male-offspring ruling in 18b. Distinguish from the separate death opinion.",
+      "status": "draft",
+      "translationIndex": 16,
+      "hebrewWitnessSha256": "ac1983addd9340f70af26e9a55cbd6864399bb5dddf6e2811124d9c3d27b634b",
+      "englishWitnessSha256": "99dffe45e3c0a7233cc3ff49c0a17a501cb541992fd277bb9add3bc52000bb15",
+      "independentCorrection": "The challenge invokes the tanna who allows fit male offspring of a female designated for burnt offering to be offered. The speaker spelling varies across the witnesses; the argument concerns that ruling."
+    },
+    {
+      "daf": "21b",
+      "kind": "empty comparator",
+      "proposedIndependentCorrectionOrNote": "Raw EN13 blank, raw Hebrew הדרן עלך אלו קדשים. 14 nonempty segments counted.",
+      "status": "draft",
+      "rawSourceIndex": 13,
+      "hebrewRawSha256": "f5a6f3df7a414e29580a68e426c45448005e5a94e0c81703cc5fbe42d1d8b469",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "We shall return to you, These Are Consecrated Animals."
+    }
+  ],
+  "untouchedGaps": [
+    {
+      "daf": "21b",
+      "kind": "empty comparator",
+      "proposedIndependentCorrectionOrNote": "Raw EN13 blank, raw Hebrew הדרן עלך אלו קדשים. 14 nonempty segments counted.",
+      "status": "draft",
+      "rawSourceIndex": 13,
+      "hebrewRawSha256": "f5a6f3df7a414e29580a68e426c45448005e5a94e0c81703cc5fbe42d1d8b469",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "We shall return to you, These Are Consecrated Animals."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reconstituted exact Hebrew source and compared the licensed English export, independent corrections only; live shard unavailable."
+}
