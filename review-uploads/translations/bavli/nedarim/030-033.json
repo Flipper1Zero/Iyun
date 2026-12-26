@@ -1,0 +1,424 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "30a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "037c967b6b2a71c369e01ed7a8c33122aa8f6d9982a5937a7449d79e68266ed5",
+      "proposedDraftSha256": "4a4d58e6929cf6d500cf6811dc52ef503c3b9a7161fdb5a202984491a3bf6931",
+      "textHash": "b2a32121",
+      "reconstructedSourceSha256": "53cc8a355daeabe2030153946d8dbb23b0e0744205494537ba116a0ea3d7bea8",
+      "words": 128,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: proposed betrothal analogy, required consent, redemption holder rule, seafarer Mishnah and two readings.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תפשוט דבעי רב הושעיא",
+          "proposedNote": "The proposed resolution is an attempted analogy, and the next passage explicitly rejects it.",
+          "heSha256": "c0c9c40bb34b129a80a3e2de087f338f3c555bec7780fea8a247165864666622",
+          "enSha256": "f9a3fb4f74b7343f65a5554dfc99959822b46f0486a00d4065482e01e124a659",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ואשה כפדאוה אחרים דמיא",
+          "proposedNote": "The comparison concerns independence and renewed consent after divorce, not treating a person as property.",
+          "heSha256": "5bf149fb28ded7693f374516a4627f02f525a0991d86631d011110360fefa127",
+          "enSha256": "e80ec1eca9c8271556bef8ab30585a182cd39d6a0793a99386083d98167e7cf4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "חד מתני ארישא וחד מתני אסיפא",
+          "proposedNote": "The two readings are unattributed individually; retain this uncertainty rather than assigning either to Rav Pappa or Rav Aha.",
+          "heSha256": "7587d7b1e10959b1e5cf80547b6a8bcf34adb1ff4e8825194e497209f4fe71ed",
+          "enSha256": "76929c7e2524072d6c00160ab6dd5cb761eaafc3f2b2ca6a3e799f4b23533fd0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "30b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a97366fe74c8fda0f3dae0a0eaf596e353bea062f5ae2a17377cd661150d00bb",
+      "proposedDraftSha256": "7ac387c500b245df0c19b81716e85f7f5e5e9ca499603867e53474b5afdce921",
+      "textHash": "e5b2301a",
+      "reconstructedSourceSha256": "0336953e5a3ab9db7e1d13447f9643657689426b82af1a53d039f537dfa50f7c",
+      "words": 239,
+      "rangeCount": 20,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: two seafarer constructions, sunlight metaphor, head covering label, birth expressions and biblical counterexamples.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מי שהחמה רואה אותן",
+          "proposedNote": "The phrase is a metaphor for those exposed to sunlight, not a medical assertion about all visually impaired persons.",
+          "heSha256": "f9930ae6bf4d97c76b2357b34bd33e1ee20c6a15045a5952bdf8943c1a21c4f4",
+          "enSha256": "3ce4481aaf6ef26340ee181868c17d7e7e04605a608a83d7b8d7ba34dbee8c68",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נשים לעולם מיכסו וקטנים לעולם מיגלו",
+          "proposedNote": "The description of customary head coverings is the historical explanatory setting for this vow label, not a universal contemporary observation.",
+          "heSha256": "200a27d64a48a4e16f55aafbe698b0894ec9c516e910a4a7d01e78bcd5e11634",
+          "enSha256": "a3dcadd4284454b25efc3ae278353e3f596e5f02fbce90192c12b7bfa17378e2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דגים ועופות",
+          "proposedNote": "The Sages’ language classification excludes fish and birds; it is not a zoological claim that all fish are egg-laying.",
+          "heSha256": "cc816acda9a84d180afc6a63668150959d2caca75baac4f087116fa40312aaa6",
+          "enSha256": "f17a11509ff4146dcca4b4f55e12a80f3e9964fa49ecdc66818be8dd5209ac4e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e8a8f4e19a4ffc616028bfa69c23ae60e7df1c10c925a2ec5416eefd4f9cf1d7",
+      "proposedDraftSha256": "559ac62610bdd2c1158250b83f17056bd757415a39ce0ce42ba5bd7b8c079ff8",
+      "textHash": "a5026e45",
+      "reconstructedSourceSha256": "bcfc98ee9ab7f82117ce465e6d029f2498fe84856b061c72cc78b411afce61f6",
+      "words": 221,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: historical communal labels, Abrahamic terminology, opposite commercial directions, inspection liability and demand distinctions.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "איתקרו על שמיה",
+          "before": "all his descendants are called by his name",
+          "after": "Israel is designated by Abraham’s name in the terminology of this discussion",
+          "heSha256": "4c127fe026967ae7764be09c92ef75bb1346ffb7d1432c8553e33020bc249649",
+          "enSha256": "e6fc4ee370ea174998ac12af1995c9fd7ead7e7f7c3c0731f9d3ed48087ad3bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "direction",
+          "heAnchor": "שישראל נהנין לי לוקח בפחות ומוכר ביותר",
+          "before": "may sell items to a Jew for more than the market price, so that he does not derive benefit from the transactions",
+          "after": "may sell items to a Jew above market price so that the other party does not derive benefit from him",
+          "heSha256": "da428918fecd202c62f94d11234c27022b775005f9b8fa533f38c0a5491f53f9",
+          "enSha256": "29028d92c509cbfc8086fbff6f151c89f2547930771a363e57de0dfe67299505",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הנאת לוקח היא",
+          "proposedNote": "The initial inference that the buyer gains more is narrowed in the ensuing discussion to high-demand goods, not all sales.",
+          "heSha256": "3db5aea07c39c20ba17611df1a43946158c5431816c1e9d8cfbd5d9469fdc389",
+          "enSha256": "86c1fd8721ed91b6c0e20ec62e0cb5da67819ada8804cca908e0081429ace5cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5909ec8e7f298c998a9503b97dee2970bfba28231a36c5cb8d26b542c0dd78c0",
+      "proposedDraftSha256": "ec64b1ce29b52a71f6dd9f85ea929fdcfc7f1a618899c202ab6a21c10dbcc995",
+      "textHash": "82d59724",
+      "reconstructedSourceSha256": "9c71b7670ed6bd42dd2f62e5bdbaa846aa3e00a23df9a287b99be17265316770",
+      "words": 325,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: market distinction, gifts and brokerage, historical vow names, circumcision homilies, Moses’ competing accounts.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בזבינא מיצעא ... בזבינא חריפא",
+          "proposedNote": "Ordinary price gives value to both in the vow context; the relevant high-demand sale chiefly benefits the buyer, regardless of objective product quality.",
+          "heSha256": "1c04b5e3e00d091c916f892609f7df5d9836839240f71b0a85cf91d30b99ebab",
+          "enSha256": "85db6571edffb1d251cc21ed40f88ab3f7e64b7bf2572d842d7730540196874b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שאין הערלה קרויה אלא לשם נוכרים",
+          "proposedNote": "The passage explains historical conventional vow language and scriptural usage; it is not an assertion of physical status or modern ethnic judgment.",
+          "heSha256": "1ed6127e1637d14f9d6689fe5912e83e73ca004f6d548fab784e2282fea4fc45",
+          "enSha256": "bc2035713335e3859c8b9c43474cf47fc4725fad1d9442b9a5e46b1a6d0ca25b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "שדוחה את הנגעים",
+          "before": "prohibitions associated with leprosy",
+          "after": "historical prohibitions concerning lesions classified as tzaraat (not modern Hansen’s disease)",
+          "heSha256": "4a40f4c9f3e4752c550d1148eb875f2d5d32ea46a8436de1521fc83adeb82479",
+          "enSha256": "247ead6204c51254f39f247902e55388db4f34dd780595393536426bb16aaa94",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "32a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "836e1c8208d62acd1b6c8c93d915c3e8119a2c708862ff8e7c4a560f55cce128",
+      "proposedDraftSha256": "5b81a8b34de3850099ef19733a29d978d3fdaeb3eae4f87f3e9f785582499121",
+      "textHash": "6b5eb6e3",
+      "reconstructedSourceSha256": "545203b1a5b07d3b90e491ef26f7e1c11d73d463deb6cebb9c452d71a2d0aa96",
+      "words": 519,
+      "rangeCount": 51,
+      "oldRangeCount": 53,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: Moses and angels, competing covenant readings, Abraham wholeheartedness, divination wordplay, three bondage explanations, numeric homilies.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "reference",
+          "heAnchor": "תהלים יח, כו",
+          "before": "(II Samuel 22:26)",
+          "after": "(Psalms 18:26 in the pinned source; compare II Samuel 22:26)",
+          "heSha256": "9e164f24488a2e4b15789127617f869be791c5a62a0102caeae2c72a599e9340",
+          "enSha256": "255388b2b6042d54106ce341c17f1d5ad8ad27403933edae5630eb3368793949",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "והא בלמ״ד אל״ף כתיב",
+          "proposedNote": "The suggested wordplay is explicitly challenged by the actual spelling; the explanatory principle is measure for measure.",
+          "heSha256": "55143c96dc58da1e39e839199d42e312340126c0f442c59ac8589edf0b388a98",
+          "enSha256": "4aa2ec525de946cfd85ac6879fc073a5ebee4d1bed1bcdca755927ae1b24a4c2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מאתיים ועשר שנים",
+          "proposedNote": "The 210-year count and explanation are attributed to Rabbi Elazar, with the following two aggadic explanations distinct.",
+          "heSha256": "e69518c53e77551a1d42803ab740da858380f329d15945b18ffe6cb9d9c9408a",
+          "enSha256": "fd113df230482312cadfdc945fcd086e2dc714bfcfa2878e50da297bb5f77c52",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "32b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0da0b14eb60bc149f42bb3bab87b92447bb701a4e4f8d1ce397e164ca3588b4b",
+      "proposedDraftSha256": "8dc8e227eadf8bb73c6a013c1811270a98020f7f66c80502d1509d04e5050fe2",
+      "textHash": "38df6122",
+      "reconstructedSourceSha256": "183ad613ee4701ee3ff8e9bbbb376608fb09ce5ae72aec55b84a48f9187c0394",
+      "words": 298,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: numerical homily, city and ten rulers, priesthood blessing order, missing chapter closure, all-benefit versus food and ordinarily waived favors.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "השטן בחושבניה תלת מאה ושיתין וארבעה",
+          "proposedNote": "The 364 calculation and 243/248 limb numbers are homiletic calculations, not claims about astronomical calendar or modern anatomy.",
+          "heSha256": "bc95125af4c0862e21a9160b80061f9e5e71cf90f837b10f509a4a6a691eec79",
+          "enSha256": "4086c78c236094fe477165c336db6a53d89cfd99e3cf277b68e9295f29f04792",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הוא כהן ואין זרעו כהן",
+          "proposedNote": "The homily specifies priesthood for Abraham rather than other descendants; it does not deny Abraham’s descent from Shem.",
+          "heSha256": "d45d88c6287f3b44164714b56a9c905f40a3bf438d031e4e94365ac623a63d16",
+          "enSha256": "3cf8162be605c4f96cafc3936046dd53d57b410f86c3c2ed8812492dd0bfd8a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "המודר מאכל מחבירו",
+          "proposedNote": "The following discussion determines that the wording extends to benefits leading to food; the Mishnah alone does not settle the formulation.",
+          "heSha256": "623c696ae8bd218481deff19fb86e0cc104d95ed6199dd6399949a9ae3b16eca",
+          "enSha256": "3e652ed458c2026d448f23492e417d4f09268fcde4c6ac8827af070907c0fdf5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nedarim 32b g235–g238",
+        "source": "הדרן עלך ארבעה נדרים",
+        "translationDraft": "We shall return to you, chapter Four Vows.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "c2bb198fb0df7838160f76d2952531ed7db58cd4925260f8fbc838b617796c13"
+      }
+    },
+    "33a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1889146f53ec07fb87d473d560dfb31825f297be6fa956061b7f2a71eccd4b4e",
+      "proposedDraftSha256": "707d16df488011ea35214120374cf112f8286e37e6a8d60f956f0d9fc1ebf898",
+      "textHash": "0c103b83",
+      "reconstructedSourceSha256": "1896b095f1c219a78b3998688e6b38cc6abc35abf78a7ed987154ccecff45c64",
+      "words": 160,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: wording scope, indirect food benefits, unresolved social lending dilemma, rental savings and debt/return inference.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שלא ילעוס חיטין ויתן על מכתו",
+          "proposedNote": "The wound example illustrates a non-eating benefit in historical argumentation, not treatment advice.",
+          "heSha256": "cff6c6c1a09ad60929bce12f3815ddf176310d828ccc7532fc5b27aea9c40faf",
+          "enSha256": "69b8ed7294167ddf137b62748376fb9af4b30ffc060d71e2bc350d11f68d4725",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "וכל דבר שאין עושין בו אוכל נפש",
+          "before": "one for whom benefit from another is forbidden by vow is prohibited",
+          "after": "one whose vow forbids benefit leading to food is prohibited",
+          "heSha256": "1fb1d8ff6d1e43ed60187f802a4e0b4568ea1a6528868a2bb2640aa8ec18265c",
+          "enSha256": "058fe9eeb68bd1266bb22bdaf418567aa992fe7323a4eb65fb1f045513a7abad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אברוחי ארי בעלמא",
+          "proposedNote": "The inferred principle of removing threatened loss is tested by the subsequent analysis of whose opinion governs debt payment.",
+          "heSha256": "e406ed309c0dab2645c36dbd28ffb5c26889ced602c329e6cee53c9af5486c89",
+          "enSha256": "774f6164e0e94350ce298c7ed88cc8193a52506009aa01dabc1236e1f7374416",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "33b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fe740c3bac89b09382543cb1d0ded3a9239497404b89fd4c47facce7ddd65898",
+      "proposedDraftSha256": "1fb0f46d26887cb2dd2ef14fbff2e3d4169c68eec12f79e05856a37a81d83097",
+      "textHash": "fad122a0",
+      "reconstructedSourceSha256": "78e10adaa0f6d3ab1d1e80cfe6742ade12b7337091d237550f6c40c3cf6760a3",
+      "words": 147,
+      "rangeCount": 14,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: Hanan and optional debt, opposing reimbursement theories, competing attribution, two directions of lost-item benefits.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "דיהיב על מנת שלא לפרוע",
+          "before": "did not actually repay his debt",
+          "after": "did not relieve him of an enforceable repayment obligation",
+          "heSha256": "f0b5236680952e3d78ecbf7da3ed194e2717eee6cb243e5aa791d84e66e3fc0b",
+          "enSha256": "936d00c955a045023a92492e3eef9f3a1a9ad9182ff89a717838cb0ebfc45238",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "ועמד אחד ופירנס את אשתו",
+          "proposedNote": "The supporter is a third party who supported the absent husband’s wife, not his own wife.",
+          "heSha256": "a584b400f0c1cbff8b4b590dc0c856359155cf7561264c6b6bd6c5eeb4433a15",
+          "enSha256": "e360eec7e56fd352a2257d39ad0f8d95efb4a398aabf521e4e155242bc9761a3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "direction",
+          "heEvidence": "נכסי בעל אבידה אסורין על מחזיר",
+          "proposedNote": "The finder may gain a small incidental exemption from a concurrent charity duty, and the two sages differ over whether this possibility prevents return.",
+          "heSha256": "a6c2d5b7b355f1f61536a1da4c614a1344fc7d4df5b9c2d0694de926ccd0b098",
+          "enSha256": "99bb870c6e34a003b917978a6c5a81d30483ce787449f9cf4b3f4d4c2c03ebc1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
