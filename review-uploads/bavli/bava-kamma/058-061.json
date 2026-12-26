@@ -1,22 +1,25 @@
 {
   "dapim": {
     "58a": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
           "cat": "defense",
-          "en": "Rav’s intended teaching is not that eating gives no compensable benefit. Eating obviously does; even being cushioned in the fall produces a compensable benefit rather than mere rescue.",
+          "en": "Rav’s teaching covers not only benefit from eating but even the produce cushioning the falling animal; the latter is not treated as gratuitous rescue.",
           "end": "g22",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks why it should not be said that the owner is exempt from paying for the benefit in this case too",
           "end": "g24",
           "start": "g23"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Distinguishes repelling a lion, which is done intentionally and costs the rescuer nothing, from the garden owner's loss",
+          "en": "The reply offers two independent distinctions: the gardener did not knowingly undertake the rescue, and the gardener suffered actual loss.",
           "end": "g46",
           "start": "g25"
         },
@@ -27,44 +30,51 @@
           "start": "g47"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Kahana says it slipped on its own urine, while Rava says another animal pushed it",
           "end": "g58",
           "start": "g49"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "The opinion allowing benefit-only when another animal pushed it also allows it when it slips on urine. The opinion specifying urine treats the push as negligence for failing to pass animals one at a time.",
           "end": "g84",
           "start": "g59"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rav Kahana limits benefit-only valuation to the original bed; Rabbi Yochanan extends it to other beds, even for the entire day, until a departure and return with changed responsibility.",
+          "en": "Rav Kahana allows benefit-only payment in the initial bed; Rabbi Yohanan extends it throughout the garden until the animal leaves and returns.",
           "end": "g112",
           "start": "g85"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Rav Pappa explains Rabbi Yohanan: once it left with knowledge, the owner is liable even if it returned unknowingly",
+          "en": "Rav Pappa requires owner awareness of the departure, not of the return, since the animal has learned to seek out the garden.",
           "end": "g138",
           "start": "g113"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Quotes the mishna: if the animal entered in its usual manner and caused damage, the owner pays for it",
           "end": "g144",
           "start": "g139"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Rabbi Yirmeya asks whether the owner pays for damage from amniotic fluid when the animal gave birth in the garden",
           "end": "g153",
           "start": "g145"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Clarifies that the dilemma should be posed according to the view that the damage is exempt when negligence precedes accident",
+          "en": "The dilemma arises only under the view that initial negligence followed by unavoidable accident can exempt the owner.",
           "end": "g175",
           "start": "g154"
         },
@@ -75,50 +85,58 @@
           "start": "g176"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Bava Kamma, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/bava-kamma-f0f11e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "0123d341",
-      "version": 2
+      "version": 4
     },
     "58b": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
-          "cat": "statement",
-          "en": "The dilemma about guarding the animal is left unresolved",
+          "arg": "a1",
+          "cat": "answer",
+          "en": "The guarding dilemma ends without a resolution.",
           "end": "g2",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Quotes the mishna on how to pay for damage and asks from where these appraisal rules are derived",
           "end": "g8",
           "start": "g3"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rav Mattana derives from the verse and it feed in another field that damage is appraised relative to the whole field",
           "end": "g25",
           "start": "g9"
         },
         {
-          "cat": "question",
-          "en": "Objects that the phrase in another field may simply mean in another's property",
-          "end": "g32",
+          "arg": "a1",
+          "cat": "attack",
+          "en": "Is not the phrase needed to exclude the public domain from liability for eating?",
+          "end": "g33",
           "start": "g26"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Answers that if that were the sole purpose the verse would read differently, so the phrase teaches the appraisal method",
+          "en": "The wording is more specific than would be needed merely to identify another owner’s field; it also supports field-relative valuation.",
           "end": "g50",
-          "start": "g33"
+          "start": "g34"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Objects that the verse may entirely serve the appraisal method, leaving the public-domain exclusion unexplained",
           "end": "g58",
           "start": "g51"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "An appraisal-only rule would belong near the payment wording. Since ‘another field’ occurs by the damage wording, the Gemara gives it both functions: location and field-relative appraisal.",
           "end": "g81",
@@ -131,452 +149,606 @@
           "start": "g82"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rabbi Yosei bar Hanina, Rabbi Yannai and Hizkiyya each give a different unit for the sixty-fold comparison",
+          "en": "The three sages propose different units for the sixtyfold comparison: a seah, a tarkav, or a stalk.",
           "end": "g101",
           "start": "g84"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Raises a baraita saying the court does not pay the value and treats the bed as a small bed, seemingly contrary",
+          "en": "A baraita treats eaten produce as a small plot for valuation; does this mean appraising it independently of surrounding land?",
           "end": "g123",
           "start": "g102"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rejects that reading: it means the appraisal is made relative to an area sixty times greater",
           "end": "g125",
           "start": "g124"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Quotes a baraita: appraising by a kav enhances the claimant and by a kor weakens the claimant's position",
+          "en": "The baraita rules out two appraisal scales for opposite distortions; the pronoun does not yet identify which party benefits.",
           "end": "g136",
           "start": "g126"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks what the baraita is saying",
           "end": "g138",
           "start": "g137"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Rav Pappa’s provisional reading treats assessment of a kav in sixty kav and of a kor in sixty kor as distortions in opposite directions. The next speaker challenges this reading of ‘field of a kor’.",
+          "en": "Rav Pappa tentatively interprets both scales in relation to the liable party: the smaller comparison favors that party, the larger disadvantages it.",
           "end": "g156",
           "start": "g139"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Rav Huna bar Manoah objects that the phrase beit kor is imprecise under Rav Pappa's reading",
           "end": "g170",
           "start": "g157"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Rav Huna bar Manoah, citing Rav Aha, explains the baraita: appraise relative to an area sixty times the damaged one",
+          "en": "Rav Huna bar Manoah, citing Rav Aha son of Rav Ika, instead rejects appraising a kav alone (favoring the injured party) or within a beit kor (disfavoring that party); he requires the sixtyfold comparison.",
           "end": "g201",
           "start": "g171"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Relates a case of a cut date palm where the Exilarch and then Rav Nahman ruled on the appraisal",
+          "en": "The Exilarch values a damaged palm as its fraction of a cluster; Rav Nahman applies the sixtyfold comparative appraisal instead.",
           "end": "g243",
           "start": "g202"
         },
         {
-          "cat": "question",
-          "en": "Rava asks whether the sixty-fold rule for damage to property also applies to direct bodily damage",
+          "arg": "a5",
+          "cat": "attack",
+          "en": "Rava challenges whether a rule for damage caused by one’s property applies also to damage caused personally.",
           "end": "g252",
           "start": "g244"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Abaye asks Rava what his view is on damage caused by one's body",
           "end": "g260",
           "start": "g253"
         },
         {
-          "cat": "proof",
-          "en": "Abaye provisionally infers a difference from the human case’s failure to spell out sixty-fold assessment. The comparable animal source likewise omits those words, so the proof does not settle the issue.",
+          "arg": "a5",
+          "cat": "question",
+          "en": "Abaye asks whether Rava relies on a human-damage baraita whose before-and-after valuation omits mention of sixtyfold assessment.",
           "end": "g282",
           "start": "g261"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Objects that a similar case with an animal is also taught, so the inference from silence is unfounded",
           "end": "g292",
           "start": "g283"
         },
         {
+          "arg": "a5",
           "cat": "proof",
-          "en": "Cites a baraita on animals damaging saplings and blades, with Rabbi Yosei and the Rabbis' differing appraisal methods",
+          "en": "A parallel animal-damage baraita gives fixed amounts for saplings of different ages and competing valuations for immature grain; the Rabbis express the latter as before-and-after value.",
           "end": "g331",
           "start": "g293"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Bava Kamma, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/bava-kamma-f0f11e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "c895fa8c",
-      "version": 2
+      "version": 4
     },
     "59a": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Yehoshua says budding grapes are valued as if ready to pick, while the Rabbis value the vineyard before and after",
           "end": "g19",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rabbi Shimon ben Yehuda distinguishes grape shoots and fig-tree cuttings, assessed with the field, from actual unripe figs and grapes, assessed as if ready to pick.",
+          "en": "Rabbi Shimon ben Yehuda, citing Rabbi Shimon, distinguishes vine shoots and fig cuttings from immature fruit, whose valuation is based on the eventual ripe crop.",
           "end": "g46",
           "start": "g20"
         },
         {
-          "cat": "statement",
-          "en": "Abaye reads the baraita's Rabbis' clause as not mentioning the sixty-fold comparison",
-          "end": "g58",
+          "arg": "a1",
+          "cat": "attack",
+          "en": "Abaye notes that the animal baraita likewise omits a sixtyfold comparison.",
+          "end": "g59",
           "start": "g47"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Abaye argues the baraita must mean a sixty-fold comparison, and the same reading applies to the case of self-caused damage",
+          "en": "If the comparison is implicit there, it can be implicit in the human-damage case too.",
           "end": "g67",
-          "start": "g59"
+          "start": "g60"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Abaye says Rabbi Yosei HaGelili and Rabbi Yishmael agree that damages follow the produce left in the field",
           "end": "g82",
           "start": "g68"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Cites a baraita on the verse of the best of his field, with Rabbi Yishmael and Rabbi Akiva's differing readings",
           "end": "g116",
           "start": "g83"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Describes Rav Idi bar Avin's reading that the animal ate from one bed among several, so the best land is required",
+          "en": "Abaye rejects Rav Idi bar Avin’s proposed interpretation requiring payment at the higher current value when the damaged bed’s quality is unknown.",
           "end": "g150",
           "start": "g117"
         },
         {
+          "arg": "a3",
           "cat": "defense",
-          "en": "The burden of proof rules out simply charging for the richer of two unidentified beds. The revised explanation concerns the best growth that would have developed from what was eaten.",
+          "en": "The claimant bears the burden of proof; instead, the best value refers to the future growth, inferred from the remaining crop.",
           "end": "g164",
           "start": "g151"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Quotes Rabbi Shimon ben Yehuda's clause on young branches, to be examined against the rest of the baraita",
           "end": "g180",
           "start": "g165"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Objects that the two clauses of the baraita appear to contradict each other on budding grapes",
           "end": "g211",
           "start": "g181"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Ravina binds the clauses into one statement: young branches are valued at the field's worth, but grapes and figs as ready-to-pick",
           "end": "g234",
           "start": "g212"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks why the opinions of Rabbi Shimon ben Yehuda and Rabbi Yehoshua would be stated separately if identical",
           "end": "g242",
           "start": "g235"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "The difference is the weakening of the vine, which some tannaim deduct and others do not",
+          "en": "The dispute concerns whether to account for weakening of the vine that future growth would cause; the initial answer leaves the positions unattributed.",
           "end": "g248",
           "start": "g243"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Abaye says the two opinions are definite and can be identified",
           "end": "g252",
           "start": "g249"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Asks which tanna is concerned about the weakening of the vine",
           "end": "g257",
           "start": "g253"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Rabbi Shimon ben Yehuda is the tanna concerned with the weakening of the vine",
           "end": "g261",
           "start": "g258"
         },
         {
+          "arg": "a6",
           "cat": "proof",
-          "en": "A baraita on a rapist paying no pain compensation shows Rabbi Shimon ben Yehuda considers future pain",
+          "en": "Abaye cites an ancient dispute over compensation for sexual assault. One view considers anticipated future pain; the other rejects equivalence of consensual and nonconsensual harm.",
           "end": "g288",
           "start": "g262"
         },
         {
+          "arg": "a7",
           "cat": "statement",
-          "en": "Abaye says these tanna'im and Rabbi Shimon ben Yehuda agree, and the rape and vine rulings are their shared view",
+          "en": "Abaye links the foregoing view to other tannaim who factor future consequences into valuation.",
           "end": "g304",
           "start": "g289"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Asks what the case is in which the other tanna'im gave a similar ruling",
           "end": "g308",
           "start": "g305"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "A baraita on injuring a pregnant woman: Rabbi Yosei deducts the midwife fee, while Ben Azzai deducts the extra sustenance",
           "end": "g319",
           "start": "g309"
         },
         {
+          "arg": "a7",
           "cat": "defense",
-          "en": "The view deducting the midwife cost would also deduct extra food. The other can deduct food yet reject a midwife deduction on the husband’s claim that his wife would not have needed one.",
+          "en": "One opinion counts both anticipated expenses; the other does not necessarily count the disputed midwife expense. The historical premise is not a medical recommendation.",
           "end": "g341",
           "start": "g320"
         },
         {
           "cat": "statement",
-          "en": "Records which amoraim ruled on the sixty-fold rule and the palm cases, with the halakha following Rav Pappa and Rav Huna son of Rav Yehoshua",
-          "end": "g386",
+          "en": "Rav Pappa and Rav Huna son of Rav Yehoshua follow Rav Nahman’s comparative valuation.",
+          "end": "g353",
           "start": "g342"
+        },
+        {
+          "cat": "statement",
+          "en": "An alternate report values the palm together with its plot.",
+          "end": "g367",
+          "start": "g354"
+        },
+        {
+          "cat": "statement",
+          "en": "The reported legal distinction applies their view to the Aramean palm and the Exilarch’s view to the Persian palm.",
+          "end": "g384",
+          "start": "g368"
+        },
+        {
+          "cat": "statement",
+          "en": "Eliezer Ze’eira introduces the next narrative.",
+          "end": "g386",
+          "start": "g385"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Bava Kamma, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/bava-kamma-f0f11e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "ea45eebf",
-      "version": 2
+      "version": 4
     },
     "59b": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Narrates how Eliezer Ze'eira, found in black shoes mourning Jerusalem, was jailed and then insisted he was a scholar",
           "end": "g56",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Ze'eira poses a halakhic question about one who cut a date-stem cluster belonging to another",
+          "en": "Eliezer tests the officials with the competing valuations of a cut date cluster: neither its present value nor the value of mature fruit alone resolves the problem.",
           "end": "g83",
           "start": "g57"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Eliezer Ze’eira appraises the cut cluster at one-sixtieth of a larger valuation unit. The officials confirm his ruling with Shmuel before releasing him.",
+          "en": "Eliezer applies comparative appraisal within a sixtyfold larger area; Shmuel confirms the ruling and the officials release him.",
           "end": "g114",
           "start": "g84"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Explains the reasoning of Rabbi Shimon: a verse teaches appraisal against another field, which applies only to produce that needs the land",
           "end": "g147",
           "start": "g115"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Huna bar Hiyya reports that Rav ruled in one case per Rabbi Meir and in general per Rabbi Shimon",
           "end": "g162",
           "start": "g148"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Cites a baraita on a field pledged to a wife's marriage contract, showing Rav followed Rabbi Meir in that case",
+          "en": "Rabbi Meir treats the wife’s different responses to successive sales as loss of her marriage-contract claim against the field; Rabbi Yehuda permits her explanation that she merely sought to please her husband.",
           "end": "g192",
           "start": "g163"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav ruled per Rabbi Shimon, that the owner pays the value of the ripe produce eaten, though a minority view",
           "end": "g212",
           "start": "g193"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Quotes the mishna on stacking produce in another's field, with and without permission",
+          "en": "Without permission, the field owner is exempt if the animal eats the stack, while the stack owner answers for injury to the animal; permission changes the field owner’s obligation.",
           "end": "g237",
           "start": "g213"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks whether the mishna is not following Rabbi Yehuda HaNasi, since it omits the acceptance of responsibility",
           "end": "g250",
           "start": "g238"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "In a supervised threshing floor, the instruction to stack functions as taking on guarding, since guarding is the supervisor’s established purpose.",
           "end": "g266",
           "start": "g251"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Quotes the mishna on who is liable when fire is sent through an incompetent person or spread by others",
+          "en": "The Mishnah distinguishes civil liability from divine accountability in indirect fire cases, and classifies responsibility by the person or intervening event causing the harm.",
           "end": "g318",
           "start": "g267"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Reish Lakish, citing Hizkiyya, holds the sender of a torch is liable, while a glowing coal makes the sender exempt",
+          "en": "Reish Lakish cites Hizkiyya’s distinction between degrees of direct causation in the ancient fire-liability case.",
           "end": "g339",
           "start": "g319"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Rabbi Yochanan exempts even for handing over a flame where the recipient’s handling caused the spread. The contrasting liability requires supplying the materials in a way attributable to the sender.",
+          "en": "Rabbi Yohanan disagrees and attributes the intermediate act to the recipient; the limiting case continues on the next side.",
           "end": "g358",
           "start": "g340"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Bava Kamma, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/bava-kamma-f0f11e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "40ac4340",
-      "version": 2
+      "version": 4
     },
     "60a": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The opening completes Rabbi Yochanan’s exception: supplying wood, kindling and a lamp makes the spread attributable to the sender’s own act.",
+          "en": "The preceding exception is completed: Rabbi Yohanan attributes the harm directly to the original actor in the specified case.",
           "end": "g6",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Restates the mishna that the one who fanned the flame is liable, and Rav Nahman says both readings of the text are correct",
+          "en": "Rav Nahman bar Yitzhak accepts two alternative readings of the Mishnah’s verb.",
           "end": "g31",
           "start": "g7"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Rav Nahman supports both readings with verses: a flame of fire in Exodus and the fruit of the lips in Isaiah",
+          "en": "Each reading receives its own linguistic support: Exodus 3:2 and Isaiah 57:19.",
           "end": "g49",
           "start": "g32"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Quotes the mishna that if the wind fanned the flame, everyone involved is exempt",
+          "en": "The Mishnah distinguishes an intervening natural event in its ancient civil-liability framework.",
           "end": "g53",
           "start": "g50"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "A baraita: one who fanned the flame is liable only if his fanning alone could have kindled the fire",
+          "en": "A baraita asks whether the actor’s contribution independently suffices to establish causation.",
           "end": "g66",
           "start": "g54"
         },
         {
-          "cat": "question",
-          "en": "Asks why he should be exempt, since in winnowing on Shabbat the wind's help still makes one liable",
+          "arg": "a2",
+          "cat": "attack",
+          "en": "Why distinguish this case from the Sabbath-law category of winnowing with natural assistance?",
           "end": "g71",
           "start": "g67"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Abaye: the case is fanning from one side while the wind fanned from the other, so his fanning did not help",
+          "en": "Abaye distinguishes opposing causal contributions.",
           "end": "g84",
           "start": "g72"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rava: he fanned along a typical wind that was insufficient, and then an atypical wind came",
+          "en": "Rava distinguishes ordinary from unforeseen natural circumstances.",
           "end": "g95",
           "start": "g85"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rabbi Zeira: the case is one who only warmed the fire by breathing on it",
+          "en": "Rabbi Zeira offers a third interpretation, in which the human contribution is qualitatively insufficient.",
           "end": "g101",
           "start": "g96"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "Rav Ashi distinguishes intentional Shabbat work completed with the wind’s assistance from a damages case of indirect causation. The wind-assisted result alone does not make the fan’s action recoverable.",
+          "en": "Rav Ashi distinguishes planned labor for Shabbat law from indirect causation for civil damages; these are different legal frameworks.",
           "end": "g124",
           "start": "g102"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Quotes the mishna and Exodus 22:5: one who sends fire is liable for wood, stones, earth and the field",
+          "en": "The Mishnah extends compensation for fire damage to land and stone, not just ordinary combustible property, based on Exodus 22:5.",
           "end": "g155",
           "start": "g125"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Rava asks why the verse needs so many terms, thorns, stack, standing grain and field, which seem redundant",
           "end": "g165",
           "start": "g156"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Rava: each term is needed, since without it one might exempt less common or less costly cases",
+          "en": "The terms are mutually necessary: foreseeable risk and magnitude of loss are different rationales, neither alone sufficient.",
           "end": "g211",
           "start": "g166"
         },
         {
-          "cat": "answer",
-          "en": "Standing grain teaches that liability covers all exposed items, while concealed items are exempt",
-          "end": "g220",
+          "arg": "a3",
+          "cat": "question",
+          "en": "What does standing grain add?",
+          "end": "g214",
           "start": "g212"
         },
         {
+          "arg": "a3",
+          "cat": "answer",
+          "en": "The Rabbis infer the exposed-property classification from it.",
+          "end": "g220",
+          "start": "g215"
+        },
+        {
+          "arg": "a4",
           "cat": "question",
-          "en": "Asks why Rabbi Yehuda needs standing grain, and how the Rabbis derive their inclusion of all items of stature",
-          "end": "g244",
+          "en": "What does standing grain teach Rabbi Yehuda, who includes concealed property?",
+          "end": "g229",
           "start": "g221"
         },
         {
+          "arg": "a4",
+          "cat": "answer",
+          "en": "It includes other things of stature.",
+          "end": "g233",
+          "start": "g230"
+        },
+        {
+          "arg": "a4",
           "cat": "question",
-          "en": "Asks what Rabbi Yehuda derives from the word or, and how the Rabbis derive separate liability for each item",
-          "end": "g258",
+          "en": "How do the Rabbis derive that inclusion?",
+          "end": "g240",
+          "start": "g234"
+        },
+        {
+          "arg": "a4",
+          "cat": "answer",
+          "en": "Their inference uses the additional word or before standing grain.",
+          "end": "g244",
+          "start": "g241"
+        },
+        {
+          "arg": "a4",
+          "cat": "answer",
+          "en": "Rabbi Yehuda uses or to establish separate application to each listed category.",
+          "end": "g250",
           "start": "g245"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Asks what Rabbi Yehuda derives from the phrase or the field, which may be only stylistic",
+          "en": "How do the Rabbis derive separate application?",
+          "end": "g254",
+          "start": "g251"
+        },
+        {
+          "arg": "a4",
+          "cat": "answer",
+          "en": "They use the second or, before field.",
+          "end": "g258",
+          "start": "g255"
+        },
+        {
+          "arg": "a4",
+          "cat": "answer",
+          "en": "Rabbi Yehuda treats the second or as parallel phrasing rather than a separate derivation.",
           "end": "g268",
           "start": "g259"
         },
         {
-          "cat": "defense",
-          "en": "The separate reference to the field includes scorched soil and stones, where damage does not consist in conventional fuel being consumed.",
-          "end": "g296",
+          "arg": "a4",
+          "cat": "question",
+          "en": "What does the word field add?",
+          "end": "g271",
           "start": "g269"
         },
         {
+          "arg": "a4",
+          "cat": "answer",
+          "en": "It includes harm to the field itself.",
+          "end": "g276",
+          "start": "g272"
+        },
+        {
+          "arg": "a4",
+          "cat": "attack",
+          "en": "Why not rely on field alone?",
+          "end": "g282",
+          "start": "g277"
+        },
+        {
+          "arg": "a4",
+          "cat": "defense",
+          "en": "The remaining terms prevent restricting compensation to property of the field only.",
+          "end": "g296",
+          "start": "g283"
+        },
+        {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rabbi Shmuel bar Nahmani citing Rabbi Yonatan: calamity begins with the righteous, as the verse about thorns and grain shows",
+          "en": "In an aggadic reading, Rabbi Shmuel bar Nahmani cites Rabbi Yonatan: calamity comes in a world containing wickedness, yet its first victims may be the righteous.",
           "end": "g347",
           "start": "g297"
         },
         {
+          "arg": "a5",
           "cat": "proof",
-          "en": "Rav Yosef cites Exodus 12:22 and Ezek 21:8 to show that the destroyer begins with the righteous, not the wicked",
+          "en": "Rav Yosef’s aggadic interpretation of Exodus and Ezekiel describes the destroyer as indiscriminate, with the righteous mentioned first.",
           "end": "g387",
           "start": "g348"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "Rav Yosef adds that even so, the righteous and the wicked are not alike",
+          "en": "Rav Yosef weeps at the apparent nullification of the righteous in calamity.",
           "end": "g395",
           "start": "g388"
         },
         {
-          "cat": "attack",
-          "en": "Abaye objects that for the righteous this is a favor, since Isaiah says the righteous are gathered from evil",
+          "arg": "a6",
+          "cat": "answer",
+          "en": "Abaye responds with an aggadic consolation from Isaiah 57:1: the righteous are spared subsequent suffering.",
           "end": "g409",
           "start": "g396"
         },
@@ -587,328 +759,481 @@
           "start": "g410"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Bava Kamma, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/bava-kamma-f0f11e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "dd907846",
-      "version": 2
+      "version": 4
     },
     "60b": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "One should enter and leave an unfamiliar city in daylight, citing Exodus 12:22",
+          "en": "Rav, cited by Rav Yehuda, discusses travel in daylight in a traditional reading of Exodus 12:22.",
           "end": "g19",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "A baraita: during a plague, limit time outside the house, citing Exodus 12:22",
+          "en": "An ancient baraita discussing plague cites Exodus 12:22 to introduce its theme of shelter.",
           "end": "g33",
           "start": "g20"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Cites Isaiah 26:20 and Deuteronomy 32:25 to support staying indoors during plague",
+          "en": "The baraita adds Isaiah 26:20 and Deuteronomy 32:25.",
           "end": "g53",
           "start": "g34"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Asks why the additional verses are cited, since the first verse seems enough",
-          "end": "g69",
+          "en": "Why are further verses needed? The first alone might restrict the teaching to nighttime.",
+          "end": "g63",
           "start": "g54"
         },
         {
-          "cat": "attack",
-          "en": "Argues that the verses apply in both day and night, and refutes the claim that going out among people is safer",
+          "arg": "a1",
+          "cat": "answer",
+          "en": "The additional verses extend the historical teaching beyond nighttime and address the objection of fear indoors.",
           "end": "g103",
-          "start": "g70"
+          "start": "g64"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rava closed his windows during plague, citing Jeremiah 9:20",
+          "en": "The narrative describes Rava’s conduct in an epidemic and associates it with Jeremiah 9:20; this is not modern medical guidance.",
           "end": "g117",
           "start": "g104"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "A baraita: during famine, leave the city, citing Genesis 12:10 and II Kings 7:4",
+          "en": "A contrasting historical teaching addresses famine through the narratives of Abram and the besieged city in II Kings.",
           "end": "g148",
           "start": "g118"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Asks why the second verse is cited, when the principle applies only where life is not at risk",
+          "en": "The second narrative addresses the possibility of danger in both remaining and departing; it supports the ancient teaching in that context.",
           "end": "g176",
           "start": "g149"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "A baraita: during plague, do not walk in the middle of the road, since the angel of death walks there",
+          "en": "The baraita contrasts plague and peaceful conditions using the traditional image of the Angel of Death; this is aggadic imagery, not roadway guidance.",
           "end": "g209",
           "start": "g177"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "A baraita: during plague, do not enter a synagogue alone; dogs crying signal the angel of death",
-          "end": "g250",
+          "en": "An ancient plague teaching invokes the Angel of Death in a synagogue and qualifies its claim by the presence of communal study or prayer.",
+          "end": "g233",
           "start": "g210"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rav Ami and Rav Asi ask Rabbi Yitzhak Nappaha for halakha or aggada; he tells them a parable",
-          "end": "g283",
+          "en": "A separate aggadic omen contrasts dogs crying with dogs playing, relating these respectively to the Angel of Death and Elijah, with a qualification.",
+          "end": "g250",
+          "start": "g234"
+        },
+        {
+          "arg": "a3",
+          "cat": "statement",
+          "en": "Rav Ami and Rav Asi request different forms of teaching, and each interrupts the other’s requested topic.",
+          "end": "g281",
           "start": "g251"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "The parable of a man with two wives, one young and one old, who pull out his hair until he is bald",
-          "end": "g316",
-          "start": "g284"
+          "en": "Rabbi Yitzhak Nappaha responds with a parable about conflicting demands leaving a man bald.",
+          "end": "g310",
+          "start": "g282"
         },
         {
+          "arg": "a3",
+          "cat": "statement",
+          "en": "The teacher offers a verse that can serve both requested forms.",
+          "end": "g334",
+          "start": "g311"
+        },
+        {
+          "arg": "a3",
+          "cat": "statement",
+          "en": "The homily attributes Zion’s destruction and future restoration to divine action.",
+          "end": "g371",
+          "start": "g335"
+        },
+        {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Rabbi Yitzchak Nappacha combines both requested forms: a legal inference about liability for starting a fire accompanies a homily about Zion’s burning and future protection.",
+          "en": "The legal reading contrasts property-caused and personally caused harm, supporting the doctrine of direct attribution of fire damage.",
           "end": "g384",
-          "start": "g317"
+          "start": "g372"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Cites the verse about David's thirst and the three warriors who brought water through the Philistine camp",
+          "en": "The biblical account of David’s request for water introduces an aggadic interpretation of a legal inquiry.",
           "end": "g412",
           "start": "g385"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Asks whether one buried in fire is treated per Rabbi Yehuda or per the Rabbis",
-          "end": "g429",
+          "en": "What legal question did David ask? Rava cites Rav Nahman: liability for concealed articles damaged by fire, in the dispute of Rabbi Yehuda and the Rabbis.",
+          "end": "g434",
           "start": "g413"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Rav Huna interprets David’s question as rescue at another person’s expense. The reply distinguishes the rule for an ordinary person from the claimed royal power to open a path.",
-          "end": "g472",
-          "start": "g430"
+          "en": "Rav Huna gives an alternative interpretation concerning protection of life at another’s property expense.",
+          "end": "g453",
+          "start": "g435"
         },
         {
+          "arg": "a4",
+          "cat": "answer",
+          "en": "The reported reply distinguishes ordinary civil obligations from the ancient royal prerogative.",
+          "end": "g472",
+          "start": "g454"
+        },
+        {
+          "arg": "a4",
           "cat": "statement",
-          "en": "The Rabbis, or Rabbah bar Mari, present the same case with the dilemma about taking barley sheaves to feed one's animal",
+          "en": "The Rabbis, alternatively Rabba bar Mari, propose a third interpretation concerning taking another’s property with an intention to compensate.",
           "end": "g504",
           "start": "g473"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "The reply cites Ezekiel 33:15, a robber must repay, though a king may break a path despite the rule",
+          "en": "The reply invokes Ezekiel to reject the notion that repayment makes wrongful taking acceptable, while reporting an ancient royal exception.",
           "end": "g531",
           "start": "g505"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Asks why two verses each give a different account of the field of lentils and barley",
-          "end": "g569",
+          "en": "The differing crop descriptions fit the exchange interpretation, but how does the alternative view reconcile them?",
+          "end": "g572",
           "start": "g532"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Resolves: lentil sheaves of Israel were also a place where Philistines hid",
+          "en": "The alternative reading accounts for both crop descriptions within the same historical context.",
           "end": "g583",
-          "start": "g570"
+          "start": "g573"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "Cites II Samuel 23:12, the verse that David rescued the field, for the view that it was rescue by uprooting",
+          "en": "The account of saving the field fits the interpretation concerning destruction of property.",
           "end": "g597",
           "start": "g584"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "The second scriptural account must be reconciled with the reading in which David’s question was about exchanging the owners’ lentils for barley rather than burning an ambush site.",
-          "end": "g613",
+          "en": "How does the exchange interpretation explain saving the field?",
+          "end": "g602",
           "start": "g598"
+        },
+        {
+          "arg": "a4",
+          "cat": "answer",
+          "en": "David did not allow the proposed exchange.",
+          "end": "g606",
+          "start": "g603"
+        },
+        {
+          "arg": "a4",
+          "cat": "statement",
+          "en": "Both interpretations can account for the two crop descriptions; the next side tests the remaining view.",
+          "end": "g613",
+          "start": "g607"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Bava Kamma, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/bava-kamma-f0f11e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "409cadd7",
-      "version": 2
+      "version": 4
     },
     "61a": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
-          "cat": "attack",
-          "en": "The concealed-property reading must explain why the two crop accounts are relevant and why David refused to ‘drink’ a transmitted legal answer. The comparison distinguishes this from rejecting a prohibited course of action.",
-          "end": "g54",
+          "arg": "a1",
+          "cat": "question",
+          "en": "How does the concealed-property interpretation account for both crop descriptions?",
+          "end": "g9",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "David did not transmit the ruling in the names of those who risked their lives, following the tradition of Samuel's court",
-          "end": "g81",
+          "en": "It treats the inquiry as concerning concealed property and one of the other two issues.",
+          "end": "g16",
+          "start": "g10"
+        },
+        {
+          "arg": "a1",
+          "cat": "statement",
+          "en": "On the other accounts, David’s refusal reflects reluctance to rely on the royal exception.",
+          "end": "g37",
+          "start": "g17"
+        },
+        {
+          "arg": "a1",
+          "cat": "question",
+          "en": "If the response was merely a legal teaching, what does his refusal signify?",
+          "end": "g54",
+          "start": "g38"
+        },
+        {
+          "arg": "a1",
+          "cat": "answer",
+          "en": "David did not attribute the teaching to those who endangered themselves, citing a tradition from Samuel of Ramah’s court; this discourages needless risk.",
+          "end": "g77",
           "start": "g55"
         },
         {
           "cat": "question",
-          "en": "Asks why David poured out the water to God, if the tradition was given without attribution",
-          "end": "g103",
-          "start": "g82"
+          "en": "How does the verse about offering the water to God fit the concealed-property interpretation, rather than David’s pious refusal under the other accounts?",
+          "end": "g100",
+          "start": "g78"
         },
         {
+          "cat": "answer",
+          "en": "The ruling was transmitted in the name of the received tradition.",
+          "end": "g103",
+          "start": "g101"
+        },
+        {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Mishna: a fire crossing a fence four cubits high, a public thoroughfare, or a river leaves the one who kindled it exempt",
+          "en": "The Mishnah addresses intervening barriers in its ancient classification of responsibility for spreading fire.",
           "end": "g116",
           "start": "g104"
         },
         {
-          "cat": "question",
-          "en": "Asks why a baraita makes one liable for a fire crossing a four-cubit fence, contrary to the mishna",
+          "arg": "a2",
+          "cat": "attack",
+          "en": "A baraita appears to rule differently from the Mishnah at the same stated boundary.",
           "end": "g124",
           "start": "g117"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "Rav Pappa says each source approaches four in the opposite direction: descending from higher walls or ascending from lower walls. Their ‘up to four’ language has different endpoint implications.",
+          "en": "Rav Pappa reconciles the sources through the opposite directions of their numbering and the resulting endpoint convention.",
           "end": "g159",
           "start": "g125"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rava says the four-cubit exemption applies even in a field of thorns, with Rav Pappa's clarification",
+          "en": "Rava and Rav Pappa qualify the textual measurement in relation to the terrain discussed by the Mishnah.",
           "end": "g176",
           "start": "g160"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rav and Shmuel dispute whether a fire crossing a public thoroughfare depends on how high the flame blazes",
+          "en": "Rav and Shmuel dispute the scope of the Mishnah’s exemption according to the nature of the fire.",
           "end": "g199",
           "start": "g177"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "A baraita is taught in accordance with Rav, distinguishing high and low flames and a river or pool of eight cubits",
+          "en": "A baraita supports Rav’s distinction and discusses other intervening barriers.",
           "end": "g223",
           "start": "g200"
         },
         {
-          "cat": "answer",
-          "en": "Rava identifies the anonymous mishna as Rabbi Eliezer, who counts sixteen cubits",
-          "end": "g241",
+          "arg": "a3",
+          "cat": "question",
+          "en": "Which tanna underlies the public-thoroughfare clause?",
+          "end": "g227",
           "start": "g224"
         },
         {
+          "arg": "a3",
+          "cat": "answer",
+          "en": "Rava identifies Rabbi Eliezer by comparison with the next Mishnah.",
+          "end": "g241",
+          "start": "g228"
+        },
+        {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Rav says the river means an actual river, while Shmuel says it means a water channel",
+          "en": "Rav interprets the term as a river proper; Shmuel interprets it as a water channel.",
           "end": "g251",
           "start": "g242"
         },
         {
+          "arg": "a4",
           "cat": "defense",
-          "en": "Rav’s actual riverbed can block liability even dry. Shmuel’s irrigation channel counts when it is filled with water.",
+          "en": "Their respective classifications differ on whether a dry channel counts.",
           "end": "g270",
           "start": "g252"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Cites a mishna in Pe'ah listing a stream, a shelulit, a private road and a public thoroughfare as dividing features",
           "end": "g281",
           "start": "g271"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Asks what a shelulit is, with the competing answers of Rav Yehuda, Shmuel and Rabbi Yohanan",
-          "end": "g302",
+          "en": "What is the shelulit in the Peah Mishnah?",
+          "end": "g283",
           "start": "g282"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Explains that the views differ on whether a place where rainwater collects divides a field",
+          "en": "Rav Yehuda cites Shmuel’s interpretation as a rainwater collection area.",
+          "end": "g293",
+          "start": "g284"
+        },
+        {
+          "arg": "a4",
+          "cat": "answer",
+          "en": "Rav Bivi cites Rabbi Yohanan’s interpretation as an irrigating channel.",
+          "end": "g302",
+          "start": "g294"
+        },
+        {
+          "arg": "a4",
+          "cat": "answer",
+          "en": "The first interpretation includes an irrigation channel a fortiori; the second does not include a rainwater pool.",
           "end": "g325",
           "start": "g303"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Bava Kamma, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/bava-kamma-f0f11e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "340c387b",
-      "version": 2
+      "version": 4
     },
     "61b": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
           "cat": "answer",
-          "en": "Explains that the pools of the land are not significant enough to divide a field",
+          "en": "The conclusion calls such rainwater pools merely depressions in the ground.",
           "end": "g2",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Mishna: how far a fire spreads within one's own property for liability, with Rabbi Eliezer, Rabbi Akiva and Rabbi Shimon's views",
+          "en": "The Mishnah records four views on how far responsibility extends when a fire originates on the actor’s land; Rabbi Shimon requires case-dependent assessment.",
           "end": "g46",
           "start": "g3"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Asks whether Rabbi Shimon, who says there is no maximum, really holds there is a limit for fire liability",
+          "en": "Does Rabbi Shimon truly reject every limiting measure, as his formulation initially suggests?",
           "end": "g51",
           "start": "g47"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Cites a mishna on ovens and stoves set at fixed heights, showing Rabbi Shimon accepts a maximum",
+          "en": "A Mishnah from Bava Batra discusses ancient oven and stove precautions and subsequent damage liability.",
           "end": "g83",
           "start": "g52"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rabbi Shimon's view continues: the measures show that a precaution exempts liability for later damage",
+          "en": "Rabbi Shimon’s opinion there treats the stated measures as relevant to exemption, challenging the initial reading here.",
           "end": "g95",
           "start": "g84"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "Rabbi Shimon’s ‘according to the fire’ measures the required precaution by the height of the blaze, rather than abolishing any distance limit.",
+          "en": "Rav Nahman cites Rabba bar Avuh: Rabbi Shimon’s measure depends on the height of the fire rather than a universal fixed measure.",
           "end": "g106",
           "start": "g96"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rav Yosef, citing Rav Yehuda and Shmuel, rules that the halakha follows Rabbi Shimon",
+          "en": "Both Rav Yosef through Rav Yehuda and Rav Nahman report Shmuel’s ruling in favor of Rabbi Shimon.",
           "end": "g125",
           "start": "g107"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Mishna on a stack with concealed vessels: Rabbi Yehuda makes the kindler pay for what is inside, the Rabbis do not, except for houses",
-          "end": "g184",
+          "en": "Rabbi Yehuda and the Rabbis dispute compensation for concealed goods in a stack.",
+          "end": "g148",
           "start": "g126"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rav Kahana initially limits the concealed-property dispute to a fire started on one’s own land and then spreading. Rava challenges the implications for direct ignition on another’s land.",
+          "en": "The Mishnah also distinguishes monetary liability in cases involving deaths and the ancient greater-penalty doctrine.",
+          "end": "g167",
+          "start": "g149"
+        },
+        {
+          "arg": "a3",
+          "cat": "statement",
+          "en": "The Rabbis agree about ordinary contents of a house, where storing objects is customary.",
+          "end": "g184",
+          "start": "g168"
+        },
+        {
+          "arg": "a3",
+          "cat": "statement",
+          "en": "Rav Kahana proposes limiting the concealed-property disagreement to indirect spread and treating direct damage differently.",
           "end": "g214",
           "start": "g185"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "Rava objects that if the Rabbis agree with Rabbi Yehuda on the other case, the mishna should have said so",
+          "en": "Rava asks why the Mishnah would instead distinguish the house case if Rav Kahana’s proposed distinction were sufficient.",
           "end": "g260",
           "start": "g215"
         },
         {
+          "arg": "a3",
           "cat": "defense",
-          "en": "Rava distinguishes two disputes. For spreading fire the Rabbis exempt concealed contents; for direct ignition in the other field they impose payment for items normally stored in a stack, not unusual objects such as a purse.",
+          "en": "Rava replaces the proposal with two disputes, differentiating direct and indirect damage and customary versus unusual concealed contents.",
           "end": "g314",
           "start": "g261"
         },
         {
           "cat": "statement",
-          "en": "A baraita with the same dispute: Rabbi Yehuda makes the kindler pay for all within a stack, the Rabbis only for the grain",
+          "en": "A baraita restates the two views and adds that under the Rabbis the place occupied by the vessels is valued as if filled with grain.",
           "end": "g349",
           "start": "g315"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Bava Kamma, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/bava-kamma-f0f11e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "06fc0fc3",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
