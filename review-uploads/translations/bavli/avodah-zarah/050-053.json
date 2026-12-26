@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "50a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7e0f7db062475aaeef8599508266b97ed71faecc766aae090e2f9afdb62e90ca",
+      "proposedDraftSha256": "2331df15b336bb4928d388965f1caf8283a63ef9390eb5d101f8f477f8a8e847",
+      "textHash": "53181c00",
+      "reconstructedSourceSha256": "d62f6383c709af36a9b54c737d4de18259d195ab2e6c1ad4d12921a54febe822",
+      "words": 288,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: near/distant stones, separate precincts, principal pile, repurposed stones, offerings and paving.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא תימא שנשרו אלא אימא שנמצאו",
+          "proposedNote": "The proposed reading changes known fallen stones to found stones whose origin is uncertain.",
+          "heSha256": "6c5498b3e9cdd45f9f714f051c5751c20656071f54d61e8d73fe239faf660bea",
+          "enSha256": "4b45c6b07f19f9158cd1124aeb4fe3eaab4052c125a445657c8cec6959f39c7b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בתפיסה אחת כאן בשתי תפיסות",
+          "proposedNote": "The distinction applies to the treatment of two stones and their relationship to the main installation.",
+          "heSha256": "cd26469f0cbe8d6982419ee14637acb7e2c3d548b878265687bb62754f12bdcb",
+          "enSha256": "7dd2ea66ec4964e1fba3f6c1b88cd0373036851d4e78fa1304d96e9ee479a14f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "דרכים וטרטיאות",
+          "proposedNote": "The term for public paved spaces receives different glosses in neighboring witnesses; do not silently narrow it to theaters.",
+          "heSha256": "87847f12f01985285a98b6520f02477156b2bbee3fcd1f893e6979f94a6f54cc",
+          "enSha256": "0a29e261b17837f6e0ac29977d43cff500adf6347ca48aebd7dbd0ad7f625028",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "50b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0200adecf10505926fddb43b4ef7dca93f98a7ece31a780188fa4620a485293e",
+      "proposedDraftSha256": "6a08fea22aa41ecc956ce376aba4343023dc76414e7c8697779237e268cd224b",
+      "textHash": "423e3a17",
+      "reconstructedSourceSha256": "12ea407c7a773a0cad85a684c2e325ad2d616f1a624fbc93fc386ce5b8897cc2",
+      "words": 330,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: paving, preservation versus enhancement, festival labor, unresolved distinction and two stick rites.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כעין פנים",
+          "proposedNote": "Rav Sheshet distinguishes the classification of offerings from the rule about revoking idolatrous objects.",
+          "heSha256": "844850f5a46b033a9218966ad6bb2a7fe12cb794b6ca2eea1ac33d4dda95698f",
+          "enSha256": "d68333c71a11b736ef3f0363822ca553fa180cdd1c0ec05696846b7105adbd8a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "לרבינא בר ירמיה",
+          "proposedNote": "The unpunctuated source permits a reading in which bar Yirmeya is the person whose difficulty Rav Sama identifies, not part of Ravina’s name.",
+          "heSha256": "98db357c96070b5775338824e92f9ced3408b361dba7a9219792197230d2e2b2",
+          "enSha256": "c8575310f07dc51927be1a06c78bfa93b5d060b7d96d0c1d36f834fdab476feb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "זרק מקל בפניה פטור",
+          "proposedNote": "This report exempts throwing; 51a preserves a different report distinguishing liability from the stick’s status.",
+          "heSha256": "aa01a2fc419abd8053a9e35c02de188280195ebf44fdab7e904608c4e70e0838",
+          "enSha256": "17c790e9101405cb8aed997c9b61050113ab00030846ed5eea089062fd3926a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "55d9050d56572917ed2ed02faa03f9e1c065937985b62395ea87fb19d862c603",
+      "proposedDraftSha256": "1008087f1573a1522f682abcb85418362b1a4f2f93a1f1158c7e45a44883c0fa",
+      "textHash": "5f81ab8b",
+      "reconstructedSourceSha256": "efa3e255ca6c1a4af82a1d85ab479a0c5077766497f39a47cc6211ba014b7b82",
+      "words": 457,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: scattering, locust, stick reports, stones, harvest, offerings, Noah and distinctions between blemishes and tereifa.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "זרק מקל לפניה חייב ואינה נאסרת",
+          "proposedNote": "This report imposes liability for throwing while not prohibiting the object, unlike the liability wording on 50b.",
+          "heSha256": "9ab3901620727d721d26ded515043a1bd6a7a7338d44c2008fc1a681945b1961",
+          "enSha256": "e74ba661ceba1f5b83b4e455953a571d939510d336d408582cc2af19e607df23",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תקרובת לעצמה",
+          "proposedNote": "Rav Ashi’s answer removes the proposed exemption for the last stone.",
+          "heSha256": "e061f0043b6c7650b36195beb95cb2e76481b4854385d218f988b3075ce28d09",
+          "enSha256": "34dd5b2c9bcfaa1373b7c4e0b91b27c3cbf1725b1b23ab0178675f1356033540",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "טריפה יולדת",
+          "proposedNote": "The discussion records conflicting ancient legal and biological premises; it is not modern medical or veterinary advice.",
+          "heSha256": "6384ac0ad776bbd6146d4460994da5ef93eab6c553b3b6d55584f402f3372d98",
+          "enSha256": "2607334b556899f9abd836dcd07babce33906a398b3eeb1f90b964143d6286a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "87c34f24596500fe968acf10ad8d5c44ae98d51255f425b19b0848b194e1ebeb",
+      "proposedDraftSha256": "9dac11e3be277ee3f53eab7006bea345f59b975b71c5bd29e098a0bf76f0441c",
+      "textHash": "9e5ff87e",
+      "reconstructedSourceSha256": "ab57c26cc22d8af63954e4dab7037512c3e603ee23139ccec20ed46af30f42d6",
+      "words": 566,
+      "rangeCount": 39,
+      "oldRangeCount": 39,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: private altars, two prohibitions, found objects, decorative context, partitions, bath benefits and tanna dispute.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "זאת להם ולא אחרת להם",
+          "proposedNote": "The limitation excludes the particular karet consequence without canceling the prohibition.",
+          "heSha256": "d00a07b552f5bad1040c27501dc994e9b56d934c620fc0cd9998507f487b0ddd",
+          "enSha256": "5773941c0871be0de6593b75c0e058d1b81cb55d3c3b05e6d60be57a249d2e48",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מאן דמתני אסיפא",
+          "proposedNote": "The competing reports yield different outcomes when priests benefit from a jointly owned facility.",
+          "heSha256": "91066be16d901cec943ae9762e942fe51aab9700ad2ebcee936e80ffa03140db",
+          "enSha256": "3c9f7bfd0ce3e0c13181234f40b728bb1e584cf55d78ed1a957729a83449361c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כלים שנשתמשו בהן",
+          "proposedNote": "The baraita starts with accessories; the extension to the object of worship itself is challenged on 52a.",
+          "heSha256": "53ec49a7fe0f258de67482057198ba9dac419ab785de1a051b76a15b9a32b596",
+          "enSha256": "7e0229f9792af8f84d6f97c22e6141d9562f2179853e8e0a33bb5fbb26ee8f50",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3dbc39eea8769ba64f3258209930ebee31121fc40081a806110aa96e28aa30ff",
+      "proposedDraftSha256": "0e2770f8b59b2f317a0204d9d7c61dbef808477da438e8c14a8545ce61815cf2",
+      "textHash": "2006147f",
+      "reconstructedSourceSha256": "6242fd74e177ff0d634070a22fd645edd02e1fc767663f9a7588578cb6f4b99f",
+      "words": 566,
+      "rangeCount": 53,
+      "oldRangeCount": 53,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "25 pairs checked: accessory juxtaposition, two tanna positions, manufacture, revocation, judges, welding, prior impurity and food.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "משעת עשייה קם ליה בחטא",
+          "before": "its worshippers were liable for the sin",
+          "after": "the person who fashioned it incurred wrongdoing",
+          "heSha256": "f3c2f3839029b14bbf44365997e59380744f2b35e07179681cc8e0dba0a19933",
+          "enSha256": "e3471c1a68d4741b934a26556547f51c187dca9beea077b4fda47e8bf8d936eb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מה מזבח טעון גניזה",
+          "proposedNote": "The analogy establishes sequestration, not that the altar and ashera share every legal property.",
+          "heSha256": "2e1a62705fb2e5bb73b009b18f3dc52994e9941c506db14327ae5fb8d67e3e79",
+          "enSha256": "d3953ce93668057fc2b014786a8c6a9a8bc2f4e2051e38788a7616065042e6d8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "חדא מגו חדא",
+          "proposedNote": "The second question is conditional on the answer to the first; neither is resolved here.",
+          "heSha256": "45bdffd726773dc57ae71dc75348654763e744a84e7eec509391ec70a84e35f5",
+          "enSha256": "8f69902d8d1aef6a715312703637d8538c9ad86fb3695a53b36bb438a81ce51a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bcf8ce019d414110ce992cb6c5a1095f254863dbaf5a680e97e6ad8d169e3603",
+      "proposedDraftSha256": "a91624d7b7c4741388955cb343092c86ac76adb7c808ca7a9abb24cab049e3fc",
+      "textHash": "a1d47813",
+      "reconstructedSourceSha256": "3ed937f537b300dbc8d2d4ae6119d3ab5c85cdac6f717b2844ed03628c66f776",
+      "words": 387,
+      "rangeCount": 27,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: food impurity, Ḥonyo vessels, Ahaz, altar stones, coins, shared ownership and two versions.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "איסור דאורייתא לא בטיל טומאה דרבנן בטיל",
+          "proposedNote": "The question distinguishes enduring prohibition from potentially removable ritual impurity, and is left open.",
+          "heSha256": "8dc78066ccc0625b56500a4f90b9941ea0d7aad20a9fee768f3af3082f4db7ba",
+          "enSha256": "426b99e6748a23f10877e1d4cb59db123bf3059fb214a0975417215d634806b7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מקרא מן התורה",
+          "proposedNote": "The cited passage is Ezekiel 7:22; Torah in this expression has the broader scriptural sense.",
+          "heSha256": "bb5c5ebce116236a316ee6e22d6cb61502782c1975647be154fd8c81d8284e77",
+          "enSha256": "2fa4a77a462cfc5cfee2ecf1c452e814f47ee6b75f78c64b55a5e440c01251a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לאו אורח ארעא",
+          "proposedNote": "The explanation appeals to propriety after prior sacred use rather than treating the coins and altar stones identically.",
+          "heSha256": "4e26492bacc530a690536f2a984c42edbb8af9d03ba47252f1eefdc16ba372e9",
+          "enSha256": "58a64626b523ed7ebe71f788c1b02574c7c0c7bd2aaf3a514c138f015d7ea3b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "53a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "24a337d349341bf4ca5217c673e7784cb4f3f265b6648ac884bde346f53fc5e6",
+      "proposedDraftSha256": "2b29fa12e88febddeba12093f1303ada1dde06a422271f408356703099337f40",
+      "textHash": "2f79c091",
+      "reconstructedSourceSha256": "c08838220e083015b58c2214e64cff4b5fb810bdbb49f0bad9964d029c3a9fd5",
+      "words": 344,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: joint ownership, revocation, temporary scorn, sale, pledge, smith dispute and bought scrap.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שפחסה בפניה",
+          "proposedNote": "The action is described as deforming its face; a particular implement is not explicit in this line.",
+          "heSha256": "d63ed7aaf729da629f55c32ed81e10a07547221302fdfff349435350928acc88",
+          "enSha256": "58e3451d8ef850be40c18daed45bed41876dfce362b4be667deee56896164228",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שמע מינה בין בזה ובין בזה מחלוקת",
+          "proposedNote": "The proposed deduction about both kinds of smith is rejected in the immediate response.",
+          "heSha256": "aa03f6eadb905bee9016c536143de8bfc93360063af56831e72bd66663decf11",
+          "enSha256": "a87044e5f0e8af38c693893a2c04b9793824a80f21c27cf84913ef55e9ee0b26",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "הלוקח גרוטאות",
+          "before": "pulled the object of idol worship",
+          "after": "took possession of the scrap lot",
+          "heSha256": "32a95f4f1d97c50c0f945f5478a9d44702685f83192fe0594725bf2ccfb455dd",
+          "enSha256": "b65946c1f21dee03c37e6f403441e395003f6f73b8454c988dd6016d04342edd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "53b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "73cb3de33decbd8df3d3eb45fc64b27dce473a17b02797d628bf5af67ec48a77",
+      "proposedDraftSha256": "e5dcf3b04d0ce73a972cdaec6c55e0525556603079f65b00412c3e1ea1a4e293",
+      "textHash": "464b1236",
+      "reconstructedSourceSha256": "606b89d2fe42e7ee9e13b9ce86601db3c437c43f71b161fe97ea81c013227085",
+      "words": 438,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: return, abandonment, Joshua analogy, brick, calf, Nimrod, royal platforms and damaged altar distinctions.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כמלחמת יהושע",
+          "proposedNote": "This is a comparison in interpretation of an ancient Biblical account, not a contemporary instruction concerning warfare.",
+          "heSha256": "1e88ca1fe092e8ce2e4b24fb133a4acb3e3561bc3728e0472d1635b5d5eb36ca",
+          "enSha256": "372efa899ddf54527265d32c41cc7606d088ce2d3b91e0dcaa7d16c7201eaba0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "שליחותא דידהו",
+          "proposedNote": "The attribution of agency is the argument’s legal analogy from the calf narrative, not a general historical or moral characterization of any people.",
+          "heSha256": "07c9765ea0a25f34ae063119b919753a9340d60755646667ad7cd8dabc40e392",
+          "enSha256": "3c952443bf56ac14f9eb5b283000024a32f5d20af7513c2c945108d65058c855",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מלכים מניחין דרך זו",
+          "proposedNote": "The explanation rests on uncertainty of actual use because the king might pass elsewhere.",
+          "heSha256": "54590a2b14eb95d2e904309870a1f03b04c65b0d36c96b4bc867e247d6049009",
+          "enSha256": "cfc6f6132eacafcf4cdff136431cee6665e3d148b31820096f72268136d5d795",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
