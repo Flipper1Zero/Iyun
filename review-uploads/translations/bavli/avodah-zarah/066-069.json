@@ -1,0 +1,411 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "66a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5a055ff6f70dcd7c67f0509d6cf390dc421a50562e4c54dd80c249dd1e91472e",
+      "proposedDraftSha256": "6367d2b3455bbb35c64d3339937a5af23f12bdeb8a49f60ee5d80d3884207bc1",
+      "textHash": "0b6cc97c",
+      "reconstructedSourceSha256": "a2726b6fef791ac8c287c7fc931b1d212a206b59829d1024ce0133ae114cfd46",
+      "words": 265,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: wine and grapes, names versus flavor, vinegar and leaven, sweeteners and wine-vinegar order.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חמרא עתיקא בענבי",
+          "proposedNote": "The consensus concerns old wine; the disagreement concerns new wine and grapes.",
+          "heSha256": "2a74c0254f3e21cd0abcbf5ac2632d71ce1daed972d286e9fe4f9cb7aa2e5bf4",
+          "enSha256": "8c7f0788f93f8b0e1352fac6970618982144759ffb75dd18b721098082bee03f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "במיני מתיקה עסקינן",
+          "proposedNote": "Abaye relies on a shared flavor function despite the distinct names.",
+          "heSha256": "74023a8e42bb30976179e852380b253f96f2fc9db0fd8a45b16355d9b264adbe",
+          "enSha256": "e35bee298c994dc7e6258379dfa1ea0c56477c394ce40b0bd2d0958cfe247d5c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לכל איסורין שבתורה שמצטרפין",
+          "proposedNote": "Rava invokes Rabbi Meir’s specific combination rule as an alternative explanation, not a concession that flavor determines species.",
+          "heSha256": "206fa8b8ff572fa7c9b76f8497d2ef3880cc81cbdf9b238b414083e8a62eb28f",
+          "enSha256": "3ca994ea819e0264bc8b849b0dcefaae48b394c45e0e3de511cb458e0d20f644",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "66b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c51e9181319636f0df5b018493a4bfc4a0538d204c18e63d7eeb63956a26b3f8",
+      "proposedDraftSha256": "9ca588f842cf322078f267c5bd475c5e813e3bdeb26bf880bf074ab603ebba7f",
+      "textHash": "5869bae3",
+      "reconstructedSourceSha256": "4a09827bf87967b84aaa84452aca48d99291e1663270a76904c33223fa0ef658",
+      "words": 167,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: vinegar smell, tasting aperture, cumin, bread, three tanna positions and open-barrel distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ריחיה חלא וטעמא חמרא",
+          "proposedNote": "The stated distinction is the legal classification of a liquid with different smell and taste, not a general chemical claim.",
+          "heSha256": "6831e9ea589841fae63a14b93146043864b848f07391080d02052fe0e086b863",
+          "enSha256": "f5d3358b30e736ffac1015139051afd08d9fa95e32098e810866afe89750933d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דמיקלא איסוריה",
+          "proposedNote": "Abaye distinguishes a consumed source from an extant source of aroma.",
+          "heSha256": "0570ced4eb4ce815a21aae3392666cec0a6c1d06d07d890c93c7eb422fcfb884",
+          "enSha256": "d74f288e49eaa3654b3f520335f9945ded13a4ed782145b50a2f533568e7a48f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לאביי מי לימא תנאי היא",
+          "proposedNote": "The next transmission of Reish Lakish lets Abaye resist the suggested tanna parallel.",
+          "heSha256": "905109145443c0b6b3c69bd55a5fde14b7d98cd9354e15733164fd44ac592d80",
+          "enSha256": "b55cd23c29f4231def1747ba988cb420fedd98f03906d812c652d070f8ad805c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "67a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b8622a7ab3d9d7c3e0868897b85b4e5edee45aa1e704c2449bec9f4140771029",
+      "proposedDraftSha256": "025862a7c18a766bd8794dad852918ba3aa0198496592699397bbec628a9d07f",
+      "textHash": "90508005",
+      "reconstructedSourceSha256": "79dadd5c7981fc60399d0980dd1310bb6e67aba556d50856db9c0bd4ca01b06a",
+      "words": 184,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: bread and barrel combinations, vinegar and beans, three reports, two Reish Lakish versions and quantity threshold.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא נחלקו אלא",
+          "proposedNote": "The dispute is confined to hot bread with a closed barrel and cool bread with an open barrel.",
+          "heSha256": "cf7136ee4c73055f6bb086279f6eab37c2001b33079ce16a3c8171898207d0e9",
+          "enSha256": "7e024f30dd07e8ee7b947e48a9d34f015e1fb6eb06fbf96588c13deddc5f9e81",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "השביח ולבסוף פגם",
+          "proposedNote": "Initial enhancement followed by later deterioration is treated separately from deterioration from the outset.",
+          "heSha256": "01e47ee731b5e6c7822a9a30a80375dc5b48b2ebc8a9d6c78ab23b938916d610",
+          "enSha256": "0665025781362512193ef29b2276c60ba97ace20b94ceb4a603d872167359042",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לוקין עליו",
+          "proposedNote": "The stated volume and eating-time unit concerns an ancient liability classification, not advice about eating or administering punishment.",
+          "heSha256": "2bfe1809dd4288dbe5fd4e2374c315c689871f45a68af23f95740be90ef128e2",
+          "enSha256": "27ca5d5ec22ba6ddab6ba0692b46fb6739f9bb229733249746cc4e8a7f29c37c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "67b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dd0b14ada043cb2d39dbe265973b372eab9cd36ab9bde099d186917f1368fdac",
+      "proposedDraftSha256": "f7a6c0145be509671e0ffc008aa79165c844c9012fdea09e7c50c5addf8e06c0",
+      "textHash": "ec3ee77a",
+      "reconstructedSourceSha256": "f92542a54f1b739fa1491093264adbb178cf1f7342d51d1999fcc22c8ac83439",
+      "words": 151,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: taste and substance, amplification, attribution, Rabbi Meir versus Rabbi Shimon, vessel precedent and carcass verse.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "טעמו ולא ממשו",
+          "proposedNote": "The ruling distinguishes taste without substance from their conjunction in the previous line.",
+          "heSha256": "f1f1e5115b2a06192b40b8ae986f60868d401ccc0ae46b61b1fa8ff11f5ee124",
+          "enSha256": "bf1ea81d7df5e8a34e0717fa171cf437a23c3087f7a1a866e1713f0d1637b828",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אמרו קאמר",
+          "proposedNote": "Abaye cautions that a transmitted opinion does not establish Reish Lakish’s personal position.",
+          "heSha256": "5d0034126da0fa0175f1f64a6d2e1b7f9459fd44e6e04b1f7ff8740d8847c73e",
+          "enSha256": "b2be4b42153aa4f6450c5201dc104afa0a08ba580fc7cb167c1982e5cb0c3dee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "קדירה בת יומא",
+          "proposedNote": "The same-day-pot distinction concerns ritual absorption rules, not contemporary kitchen sanitation.",
+          "heSha256": "4d34cb6d90a1e11fb0f7bf921ad8a86edfbd95ff71f07ab08627aa64af7baecd",
+          "enSha256": "700933ca6288df7d606a2fd577d7eb9a57020c633d0bccafbcd017ef0e5cd6fa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "68a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "783abac004e656f0e58a5cd7dd38c837960d1d460a3fd821eb3af1ca7cc48b8d",
+      "proposedDraftSha256": "d2ed026c842f90c0c31c127ccc7e2aa755a0787b961c1c86edb1e6b1b09e1181",
+      "textHash": "52b7246c",
+      "reconstructedSourceSha256": "86ce6b1650f7bb61798f3008c00ebb53924ae56461aa89d08d4de8a4d699ef18",
+      "words": 215,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: carcass classification, Ulla versus Rabbi Yohanan, initial and later detriment, leaven and starter analogy.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "סרוחה מעיקרא",
+          "proposedNote": "The classification of rancid material is a ritual legal category, not permission to eat spoiled food.",
+          "heSha256": "8ebb024d6d104fb7f9475e551bffc079d8f6ab9cdc680f5b39ff77c325e2350b",
+          "enSha256": "99b34e204664b96df00795ab7fa3ed9c2b878daaa8849c31bdbc35493cd567dd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The Gemara first leaves Rabbi Yohanan’s exact position unresolved; the subsequent baraita argument tests it further.",
+          "heSha256": "57c4cc30028160838421d896c85a9812f3dad329c7d8acd7a9c8514dea5ebfd3",
+          "enSha256": "ba7e8dcbdfc8c36062dcf02f6cb9a6334c9637882992e7823e2acf8d2f25db26",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ראויה לחמע",
+          "proposedNote": "The proposed advantage is use as a starter, not necessarily improved taste for eating.",
+          "heSha256": "4b5a57c6935fb75566bd827492bc160b7579bf016f606d9ccaf6b1a866f8dd01",
+          "enSha256": "735565d35dad6f956078501b76ce89b12309ec0cb16150d20dff591190eab68c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "68b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "41940797c6ec4b65769a27a59055996a080b0936a8df4d76256d937119ac0b55",
+      "proposedDraftSha256": "33316264be3fdaf8f3ee5d11a7e34e27930b80a798624aed830bb92b157a57df",
+      "textHash": "75a50ea8",
+      "reconstructedSourceSha256": "f23cb7569e73d4b02baf847a6f331fee6c8054d472cf77ce46d558c232c82a22",
+      "words": 298,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: initial detriment established, three clauses, combination, mouse incident, ritual impurity distinctions and unresolved reason.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "היין שנפל לתוך עדשים",
+          "before": "the flavor of the dough from the outset",
+          "after": "the flavor of the lentils or split beans from the outset",
+          "heSha256": "49c0aadae6746fb95b811bd622399d5b691847764877ca3345b5f406ce1f810d",
+          "enSha256": "3f83016d4d5bd13fe3008292253205e34449486b4472543a1a82d8d7cca91730",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין מצטרפין",
+          "proposedNote": "Rabbi Shimon’s noncombination position is invoked specifically to explain the joint leaven case.",
+          "heSha256": "7fe8660c7a0f13de77fea1e79f29636517d691cf51fc9d126c4ca4631bef4401",
+          "enSha256": "4695a1fcd94e3ba96c242fe69814400abe1d22c7afddc207fcfe382c226e38b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עכברא בשיכרא",
+          "proposedNote": "Rava leaves the basis for Rav’s ritual ruling uncertain. A drink contaminated by an animal is unsafe to consume regardless of the ancient taste discussion.",
+          "heSha256": "aa911bf0daee755f35c5c9b9ca1bba0eb45f23422f84058d30f1afd4779e8516",
+          "enSha256": "b04e43d8124169ac39003ba59c0150ac3ce881bb11ed28b5efd4ddfd949a670b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "69a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3e8722fd4320bc34774cd1f8f44cc34bebb9f31e7b44bfd9e7244c4578fdab2e",
+      "proposedDraftSha256": "6d58316198c642a43d8b1a5caf75416a465cd834a958d0223866e095505c665b",
+      "textHash": "75a82e27",
+      "reconstructedSourceSha256": "9fbac172804bbe9fb5df9a5f0a103fc68e67c49eb224a1664d33819bd902ea8e",
+      "words": 260,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: vinegar incident, variant ratio, final measure, supervision and four wine cases, purity analogy.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "במאה וחד אמר",
+          "proposedNote": "Pinned punctuation reads one hundred, then an unnamed speaker; the vocalized comparison and English combine it into one hundred and one attributed to Ravina. The cited teruma ratio itself is one part plus one hundred others. Preserve the split.",
+          "heSha256": "c62e9ed6a262a0e64a63261c01463ed435bb9e1d79208821c93ccea9a44bb536",
+          "enSha256": "3173a1ca564a97b00f183bea8bdc5a5844a00762ede5bd67b8cc39ca2a71eaa2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אידי ואידי בשיתין",
+          "proposedNote": "The numerical principle addresses ritual prohibited mixtures; it does not render rodent-contaminated food or drink safe.",
+          "heSha256": "8e8de249fc18a7cf06ef3858a5ecb62a95ab8b630bf54bc394ddcbec6fe81e1c",
+          "enSha256": "1d501b20e0cf0680085791ac79ac956fbcd2eeafc22ab65ef2867190673e4fbb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בחזקת המשתמר",
+          "proposedNote": "The issue is the assumption of supervision, with a distinction when an absence is announced, not mere distance.",
+          "heSha256": "97a8fbfa6db4f67e9edaa1849defbe8461ac71b0398bdc297c173d52f485a123",
+          "enSha256": "4d42f1fe52c8669de30676ded2fb1c09ee32f1da0dcea30714b9e378be006402",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "69b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fc933dea033a37707ef6bd595c3069f14223d3ca4ad0f985fd0ddffe68691c53",
+      "proposedDraftSha256": "f415a06300a101368b967aaf3a0bef6bac509187eadb513fff59765314467ad3",
+      "textHash": "86c0803e",
+      "reconstructedSourceSha256": "71d2d4907d886d45bfdf847d36b96544f1c042bd4d6a267641aa62306ce049aa",
+      "words": 281,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: indirect route, three supervised cases, stopper variants, anonymous clause, additional concern and dining case.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מחלוקת בשל סיד",
+          "proposedNote": "Rabbi Yohanan restricts the disagreement to the lime-plaster case; clay uses the longer measure according to both.",
+          "heSha256": "eca7bcd7bb67a9f2c08a98c602b4070c88de721f780a1efa6a41d93238278f90",
+          "enSha256": "b0931d14be73618c121c6dfc2517a21cf4bd4aeeb9f4c26d891c501c3513c26e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כולה רשבג קתני",
+          "proposedNote": "Rava’s proof relies on the final clause being anonymous, not a direct continuation of Rabban Shimon ben Gamliel’s attributed opinion.",
+          "heSha256": "329719a2fb70ed1d04bf9edbaa0558ffb7f0fd0670a5de2dddf5eb603950cba7",
+          "enSha256": "d0cdbbd68a675468ffe1ca12a93e051191e028e1056153c2a4544b541f057b00",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "יצרא דעבירה",
+          "proposedNote": "The narrative concerns separate ancient legal presumptions; it does not imply consent or justify stigmatizing participants.",
+          "heSha256": "9b839ac517e82f3a7d60b76f10d21f9add4f68c0daed64e433b45b132d6d773d",
+          "enSha256": "01c8b66eec78d5de62538eaa8dcc16dde5ebcae9c6f0a61580210111086d108c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
