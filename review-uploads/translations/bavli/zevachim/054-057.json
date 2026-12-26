@@ -1,0 +1,420 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "54a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2b9e8b40302915f069dd4011147b38a02ae7c25aa3d43add63af9b0329739b75",
+      "proposedDraftSha256": "34fcdcc1ab19d2ae77180aab823f59765c4d50024a2b9ec13b33ac6dc2b31674",
+      "textHash": "3b130d8c",
+      "reconstructedSourceSha256": "86861e48f53c3a09183f6e3e444e58574334ec85b9ffddbf3fe7a344fd38f7c5",
+      "words": 237,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs: traditional blessing interpretation, apparent spatial contradiction, competing interpretations, three challenged proofs and fourth architectural source.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אושפיזכן להקב״ה",
+          "proposedNote": "Rabbinic interpretation of the blessing and ancient tribal geography, not independent archaeological evidence.",
+          "heSha256": "aaad3245e689d7c032b3141a54afeabaf0834054d40b23a7f00486e6a927268b",
+          "enSha256": "e3091bb91c26839f409163d095c0933e3349aca43e171a013d5381c731cdb023",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "רב אמר בבנין לוי אמר בדמים",
+          "proposedNote": "The issue is physical absence versus restricted ritual status, and the subsequent proofs test both readings.",
+          "heSha256": "15b12f7943738ef0ffb7c7a9311a0d74d0c555ad230344f5643704db3cdaa58c",
+          "enSha256": "36700b8e4698a42332cfe4824b1748108dca4eaf38c685ca43b5c14648654239",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "source-detail",
+          "heEvidence": "זפת וקוניא",
+          "proposedNote": "The explicit corner-material list lacks the earlier plaster term. The witness supplies it interpretively; avoid assuming the source lists it again.",
+          "heSha256": "f0f02ba679b98139e4ff57e3f436b355d2dab653e9a18d67d8a796ba478adff0",
+          "enSha256": "fc8ad8fa820900f553bf3ed6df9d424eaa0f17389f7b3089de21b5e303ad21d2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "54b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dec81cabb15d8ebc3a81c6e95a2826ed8a36b93544a3e0f9e9210f3fa8b5c027",
+      "proposedDraftSha256": "0b2d1245b961811073c5712ae86037d4d4195ae9d4f493797c5f5cb4e0ba1131",
+      "textHash": "fc59f6bd",
+      "reconstructedSourceSha256": "9228336eb5a1338468f0939c38cf0b142ac458dd39a8d5824bee9b25a03f621b",
+      "words": 279,
+      "rangeCount": 7,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs: ancient architectural dispute, rabbinic interpretation of location and David/Samuel, competing reasons for site selection, new Mishnah.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "wrong-direction",
+          "heAnchor": "דגייז ליה אבנים שלמות",
+          "before": "southern and western sides",
+          "after": "southern and eastern sides",
+          "heSha256": "4507ecaa829c77df033283d2c4a8e1045c789164c13f2a53b5ced94b709b941d",
+          "enSha256": "f2fbdf4c1983582ff3c0882bbcd7a66de223a2c99d9f874c9f3097cc87f956c2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בית המקדש גבוה מכל ארץ ישראל",
+          "proposedNote": "The elevation language belongs to Rava’s scriptural exposition; do not turn it into a literal claim about modern topography.",
+          "heSha256": "26f00135028c1895819ba5c9cec2b88a3d684467743e875a6ed678e3fadc9fc1",
+          "enSha256": "8519a05102754926e647bb35d555e55a5c6b0dea55b142109ab820520d568dc5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אשם שפחה חרופה",
+          "proposedNote": "The ancient liability category concerning an enslaved woman is a historical textual classification, not endorsement or present-day advice.",
+          "heSha256": "a6f8c4225a4a6aac576d345b67141f83b9d4b5fc6a0fafd720301ac5fa440264",
+          "enSha256": "2fa49c10f5b664b77ab2036a30c8e67e551321eeda2523bb62582f82c611d951",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "55a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0aa2266aebfbce99ed93d7e90580565d3e82e5a17b0c6a21432d7950800fd7f4",
+      "proposedDraftSha256": "bb5ea86e43c8c371932e67e3fff9481e1d0b06ea6ef1517fa074b4ef94a4f3eb",
+      "textHash": "c4a40bda",
+      "reconstructedSourceSha256": "48050eaefd9a73d5c46e42bce586ef7a243010c16da094f3f4934c0e687be405",
+      "words": 488,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs: rejected chained juxtaposition, priestly versus owner portions, competing camp derivations and final resolution, lesser-sacred location comparisons.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דבר הלמד בהיקש",
+          "proposedNote": "The rejected location inference is replaced with an independently sourced comparison to a burnt offering.",
+          "heSha256": "6757f365ca446668de104657675247af8f20e689b2997933b21b94f0fb5a7f0d",
+          "enSha256": "0ff2ece5aba93bf8799821e2016ec744933b47f03c9d7655b6917e34b371f9d4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "טומאת מצורע וטמא מטומאת זב",
+          "proposedNote": "These biblical ritual categories are not modern medical diagnoses; the text discusses zones of ancient encampment.",
+          "heSha256": "87416a677aa1a17df410e823e3375cc502d7eb07c2caf0d2c0da944544b04500",
+          "enSha256": "ba494c52ee6d6aeea2ed338f35296f6af33025b01a6fb0f833a3f8d783f47a7b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלא מחוורתא כדאביי",
+          "proposedNote": "Abaye’s interpretation is retained after Rava’s different route is challenged.",
+          "heSha256": "772b14e7af548c31d90179dce9aa7eb05eac09b8a4269a824eeb015069177e74",
+          "enSha256": "b0a5754b495fe44b412cf2c4bbc69c22b346b74be8f9967c45d9af454791fef2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "55b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4ac5aee92d92077e3be0c1ec876259104e1eccb8ae6d4933d24f72648b2828ea",
+      "proposedDraftSha256": "e4476c5a8783afce0e310edfcf60aaad735469f99f646963161ac8557d3420d9",
+      "textHash": "5eca2e5a",
+      "reconstructedSourceSha256": "52e60648169736fcb2361e9297c14ddc5c167b7d3b395e0c8981534848915b8b",
+      "words": 288,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs: allocation of three verses, three transmissions of entrance rule, rejected obstruction proof, small openings and rear courtyard, concluding fragment.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מוגף כנעול דמי",
+          "proposedNote": "Closed but unlocked is distinguished from a curtain considered an open entrance.",
+          "heSha256": "3145dc2d566cdae96089b5b037805a6212f3c0cd9ef4bc2234d587ef647190f7",
+          "enSha256": "d0d0333535923c4c21ba56d55cd897c3d49b1168644cfc560a702d3a3ca21b9f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא דגבהו נינהו שמונה",
+          "proposedNote": "The proposed proof from an obstruction fails; the eight-cubit measurement describes the wickets.",
+          "heSha256": "f0df6fed370ca812f507349f1a3fc041d553b261d05eb83233dd4d7ef55fab05",
+          "enSha256": "0aa83bc24a9eab3da64f348700fc9485e67b1986135c343369e5af9b8f0898fb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "spatial-interpretation",
+          "heEvidence": "דמעייל להו בקרן זוית",
+          "proposedNote": "The source explicitly describes corner placement, not specific compass bearings. The witness’s northwest and northeast expansion calls for architectural corroboration.",
+          "heSha256": "f8518fc7ab487047d28ad436e8aa9e77198592f1ce4e248b72ddeb048f8e1f06",
+          "enSha256": "4778b18971ce34ea6fee22b2227551efbe0477f0d511608bafc2abf1fc2b2a00",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2fc6364ba70ce8b207909b41939da4d9af6eb4c877821a95bbe3a619b1cd3f14",
+      "proposedDraftSha256": "e4be05d2b8f51ae9ae2257a4df009040cb094b86406cdbe59495a83886dc19ec",
+      "textHash": "beb85142",
+      "reconstructedSourceSha256": "0b53a0d012c98402f1ab07b62614c51d9408511390244ff44f7f6403bcee6430",
+      "words": 265,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs: courtyard extent, two chamber classes and differing legal effects, two proposed textual emendations, exception of inaugural offerings and sunset derivation.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תוכן קודש מדרבנן",
+          "proposedNote": "The ensuing discussion distinguishes the rabbinic general status from a narrower scriptural permission for eating.",
+          "heSha256": "7ec1f9920112fb75a97a5a0ae07888101ad9a1938891ea4a65ddc7abf09c8c3a",
+          "enSha256": "2740a3ac931a163cdd5231c48c557537da620c0e90abe6da0dcf4e00bc0ba3c0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "תני נמי אין חייבין",
+          "proposedNote": "This is the stated emendation of the baraita, not the wording initially quoted.",
+          "heSha256": "c5cd028e64cd8d02a491dca8a20fe21835968fbe5c0451bd793cf1ffb54de8b4",
+          "enSha256": "10b90320a871ac26aacb377d68b25ebf61fe6068e15260824a8faf7e34d29439",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "סמי מכאן אכילה",
+          "proposedNote": "Ravina expressly proposes omitting a clause; retain both the initial quotation and its proposed correction.",
+          "heSha256": "b0301e2dbcad8badf692ed3dd6b8df080b3bdc0a391befd0050f310c61f7d3c5",
+          "enSha256": "3551ed5e288033b0b6a0753001103293ff1cb28be8cf8eaccde03c8a1a070384",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "afcde1c0f7c6457ef518f788a549a7bd45257f15ff0d2e050b9ecfbb6009f353",
+      "proposedDraftSha256": "136b5c6dceb11542126cb89b4f6b5e19318abe7da21c834ad8e9cebe0b41d02f",
+      "textHash": "b7046211",
+      "reconstructedSourceSha256": "82ef3f03d4ff4c06599ddeb1babbf2da023607a33c5505abe383ad95f5e1f723",
+      "words": 336,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs: two rejected interpretations of extra phrases, Hezekiah and Rabbi Yohanan’s timing dispute, supporting baraitot, firstborn/tithe/Paschal Mishnah and source.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דלא אינתיק לשריפה",
+          "proposedNote": "The interval after expiration of the eating period but before the next day’s disposal period is the precise dispute.",
+          "heSha256": "a19f62c41214cc261da34c3845371ec1e66b81311057e1116828fa7109c206fc",
+          "enSha256": "a55278379a62dd550325f8da6ad21504738d1e82ecfc997913aab93d62b4364d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "citation",
+          "heEvidence": "ביום השלישי באש ישרף",
+          "proposedNote": "The main margin points to 19:7, though the wording appears at 19:6 and in parallel at 7:17 as cited by the witness. Preserve the discrepancy.",
+          "heSha256": "8e6706faba1d47a6a337780ee721ede3a45034b6dbb1dad560c99746d6eda974",
+          "enSha256": "05f3103635e61acd5a9197954906587af60a5772663c1cb2756a88f829bf85b7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עד חצות",
+          "proposedNote": "This Mishnah’s historical sacrificial eating period has competing interpretations discussed on 57b.",
+          "heSha256": "70e019091727c3f312062571dffd5e42e0a9418f789b9e031362dc5e410073c1",
+          "enSha256": "a6e530ef140e1e8b3fe8aa219f34a39f3ac2d7400465112e4c530ede6263d8e1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "57a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ceeaf0d26271e2d6f63f12f783374ffc3a396f9c1bd29b77a3169720d6500950",
+      "proposedDraftSha256": "25e5a621f5943d2996b749b22d49407bcca0cbb1c940c9852a8a7a3f26d9b651",
+      "textHash": "e79753b3",
+      "reconstructedSourceSha256": "4344b2f0d6257f4d6239a0a3d279c1450f88c7174e110cb9860a3de8f42bc5e9",
+      "words": 472,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs: limiting analogy using multiple texts, Yavne debate, alternative textual proofs of the period and gift status, mixed-derivation question and preceding example.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מתנה לכהן",
+          "proposedNote": "Rabbi Yosei offers a competing comparative classification, not the final conclusion about the period.",
+          "heSha256": "76dcfa74620a7f62922dde20f08d0d0708cca0be612b45d6b7cc1795f1e5f103",
+          "enSha256": "29889365722cb34b39776001c3babfa07e1022a97a784e51bcbdcab36489a4a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הוסיף הכתוב הויה אחרת",
+          "proposedNote": "Rabbi Akiva accepts the proposed comparative possibility but draws another day from the repeated wording; Rabbi Yishmael later challenges the concession.",
+          "heSha256": "55288f8cf19025463079a7f3a18de65536e9f59a39a3b851f6ce2abd797d8eb7",
+          "enSha256": "ce199fae07058119ae1f08c8f82b8a3116ddfe8961c2af335fc0475ef26570e7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הימנו ודבר אחר",
+          "proposedNote": "The dispute is about a mixed derivation, not about denying the shared general restriction on consecutive juxtapositions.",
+          "heSha256": "72c047916591747feccc52fd4a6e9c867883e1539fee3134b8821d69587f23fb",
+          "enSha256": "322d464d4d3b123e1464768363e3b446304370cb550fde38048b6c15ed23a9b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "57b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0ee2364d63f29d89dcbf86d9f734b0a434f1ac4631d7f6e16fd98140c5e17435",
+      "proposedDraftSha256": "bb4ac5cb16fa1b0c3849777f22b07442508cfcc8344d1d4a040ed2cba76871fc",
+      "textHash": "acde4f64",
+      "reconstructedSourceSha256": "6b54f4c970ea1e30921a562a0fa43c04b9cb4c3e5eba425fa998cb0725bbe965",
+      "words": 189,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs and closing colophon: alternate mixed-derivation resolution, paired variant negatives, limited second proof, Rabbi Elazar ben Azarya versus Rabbi Akiva and rabbinic boundary question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "בשלמא למ״ד הוי היקש",
+          "proposedNote": "Unpointed main lacks the negative while the aligned pointed witness supplies it in brackets. The opposing view in the subsequent question clarifies the reading. Preserve the textual variation.",
+          "heSha256": "82be7e4759553a84fad3da73b4a8acf52318ed0bc92ff3067ffda431d54d11cd",
+          "enSha256": "2725eb06fdacc91f2ed5189a5607106777518dc91479684bde1e968b91b7c3f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "למאן דאמר (לא) הוי היקש",
+          "proposedNote": "The negative is parenthesized; the witness reads the positive opposition in this clause.",
+          "heSha256": "3bfe2f0758ce71f52a59c6483231f20efe061e7823beaa73e612184bf6387914",
+          "enSha256": "a4855ecc40d35aead4c33f84e14a95c8cf8b99692f81e904c24ee4549a3cc778",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "timing-language",
+          "heAnchor": "מה להלן עד חצות",
+          "before": "the death of the firstborns occurred until midnight",
+          "after": "the firstborn plague is linked to midnight in the biblical account",
+          "heSha256": "c849bf8d255fb333e467c029f8afc2198f0850f781f29ad943f0287e4757e5e7",
+          "enSha256": "ada3000395f28fff8daae94b618e927027695d124954b65696d4ea2a34872cc1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Zevachim 57b g185–g188",
+        "source": "הדרן עלך איזהו מקומן",
+        "translationDraft": "We shall return to you, chapter Eizehu Mekomon.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "3c914e940bbcd025357996008f00cac26af93760d40b8b3aad26797a0987451b"
+      }
+    }
+  }
+}
