@@ -1,0 +1,422 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "47a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "174c03eb7e7d60ca0b8d7945252f15d8a929430ecdb30bc7814b966f30210f0b",
+      "proposedDraftSha256": "12a62132cdb5d43947034378dbabd71b49fb455ba783d909389b03abf6864669",
+      "textHash": "bb722eb1",
+      "reconstructedSourceSha256": "504fccbeafb5b423b32aaf409adbb724b457c5cded565048e5815064195f7b2f",
+      "words": 191,
+      "rangeCount": 15,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: impurity after first offering, Miriam, seven-day objection, offerings proof, unattended corpse obligation and competing priorities.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "סותר את הכל",
+          "before": "Rabbi Eliezer says that this negates the entire tally",
+          "after": "Rabbi Eliezer says that all is negated",
+          "heSha256": "63169d666784f564bdc80a577c24369f8ee250e08f5745364b516935d571b0f8",
+          "enSha256": "56a71f65b927c7e0e90b6fe5df93b27154755669afa2fb3130cdddd7d9679f15",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "סותר את הכל",
+          "proposedNote": "The mishna’s broad phrase is explained by Rav as invalidating offerings, not the whole completed period.",
+          "heSha256": "c31cb5c26f9ea5b0ac7c2354b9fbd40ff32345ed8290fa0c59ebb5f490dd8ac8",
+          "enSha256": "929a9cfab18bd36d37bc09d683a9cc962525e662733b347437b006d2e66c5de6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כהן הדיוט",
+          "proposedNote": "The Rabbis explicitly prioritize even the ordinary priest; preserve the distinction from Rabbi Eliezer’s High Priest example.",
+          "heSha256": "cc1c637b64950101e4f3dc9b5aac74a0d8fc16a226cbce72de1fcd2349f1c3ca",
+          "enSha256": "c4c7f047ab5335a394c4e22d191f1c6023288638adf60cccb9176c8a13cf0a29",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nazir 47a g60–g64",
+        "source": "הדרן עלך שלשה מינין",
+        "translationDraft": "We shall return to you, chapter Three Kinds.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "4edf166f3a73c55e295c30b606d4bee955348101b2833c95be1820ea28e12cbd"
+      }
+    },
+    "47b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ec799b04a70d2399e29154e5f5cb402719c95671d87756fc8ce230c3b1cd07fd",
+      "proposedDraftSha256": "faa9d8f321279766ff14b68d7161e9a3b3d30292c26857b703e1dbe1b373d271",
+      "textHash": "e73480ab",
+      "reconstructedSourceSha256": "d38ff7e257dc8010024e99668d6e8e11f8ff3d5ae578ed071c68ddd65651d6cb",
+      "words": 215,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: priestly roles, temporary and enduring service status, war/deputy distinction, lone burial obligation and scriptural basis.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "פר הבא על כל המצות",
+          "proposedNote": "The bull follows a qualifying erroneous ruling and action, not every error or commandment.",
+          "heSha256": "d434f8164bb10b336d1d9d089fa99ed3f46c2f89cfa84c5b3b9ab54a9034d2e1",
+          "enSha256": "a9178bca900b68cb3c148c85713f99020e4fde4c2b5323d88d4cca48b2c97b15",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מחמת מומו",
+          "proposedNote": "This is a historic Temple-service status distinction, not a judgment of a person’s worth.",
+          "heSha256": "7f3575945600cd9debb66bf449f7e0c39aa477d52206017932ad2826c9829066",
+          "enSha256": "b624aa9185efe1cdbd576d41b8f5f3818c42c2e8d50c4c350a9f993916485814",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לענין החיותו",
+          "proposedNote": "Mar Zutra expressly distinguishes life preservation from ritual priority; not a modern triage rule.",
+          "heSha256": "fdcc8f2f217028a0688b1119175a05d119867c8a3d2f2db1479a37b7c963546a",
+          "enSha256": "ba93c3004a33354329e0e1c2fd2455e8226bb5e8ab140d67fd0affaaf5580a23",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c861e7ad10fd5bb5e2b86f2d4ffb82e8a8a79c21bdc5a3f06c51e4028286ae12",
+      "proposedDraftSha256": "e7756bda553d97941f1fd0558e2fb7c50a7079c66032ad4859323aef3eef9f1c",
+      "textHash": "3fb3d77b",
+      "reconstructedSourceSha256": "29a0986efd65628182c940854d197dcb769378f1ab5db5f3d905971130d73a8e",
+      "words": 256,
+      "rangeCount": 17,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: maternal phrase and verbal analogy, human corpse versus animal, unattended burial, rejected inference and ordinary corpse exclusion.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לאחיו מאביו",
+          "proposedNote": "The paternal/maternal distinction concerns the historical priestly burial eligibility, not general familial kinship.",
+          "heSha256": "a6446236b176d5a32523eb93a1a560fba80e54c48b83094d4b598c2cd37d383d",
+          "enSha256": "8f360ae874a0f8ef6e77ad97d28e01fde5119914ab3592d83bea47013e67890a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "לנגעם ולזיבתם",
+          "proposedNote": "These are distinct categories of ritual impurity, not modern clinical diagnoses.",
+          "heSha256": "da33bc7c9effc247fbacd170a7eb2d28db1a61a4d8bc66b8577dc83e7adf622e",
+          "enSha256": "a7c963b8af0f8231111e130c420a812764ffcbd9bfe2071d1de64025e27739b0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "יש לי בדין",
+          "proposedNote": "This inference is attempted then rejected based on the nazirite’s offering obligation.",
+          "heSha256": "9b9e00f4e8efd96f51eb6dd9a5c37243f0fbba44fb2c1838ecfe1f570c17c442",
+          "enSha256": "c27050a5240592660deb40f4bac24c33a5fc0b02bffca24befef8b76c1501fb0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7e6b63f7bd9ec1d53c25083827741c27792cba98b898d5ec36b83652c8d1d3ec",
+      "proposedDraftSha256": "e83081f1b3f84ee4b89ba426bfc246a116d36fabf41167c185102e260f5db789",
+      "textHash": "5f2fcfec",
+      "reconstructedSourceSha256": "4f17c2fce3215ed6b1d03cd8a15eb8d200ca85824ca43e675c57711548788338",
+      "words": 266,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: competing analogies, independent father/brother/mother derivations, sister priority, Akiva’s distribution, Yishmael’s two-prohibition reasoning.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "נאמרו כללות",
+          "proposedNote": "This proposed analogy of general prohibitions is not itself a simple a fortiori inference.",
+          "heSha256": "3c52d794b741a568fb5b8c5897c601e74808a1aff00e3fc36c5ae5580af06a17",
+          "enSha256": "bb904388be4fe59b04400fe42d815aace93c65e76d26d0067ad224bb665de94f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "נפשות אלו הרחוקין",
+          "proposedNote": "The analysis uses the pinned plural form; the nazirite verse is quoted in singular elsewhere. Preserve textual variation.",
+          "heSha256": "133ef2a6b15321faa9a115fda6f26b7f251e19fea8a0cc94f89b78c425a9ab60",
+          "enSha256": "cabf637ad3b3bdf4984e532545c92f219f6f3352b30371240928326440d4d3ee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מילה ופסח דכרת",
+          "proposedNote": "The contrast is a historical legal hierarchy of obligations, not guidance to perform any ritual without medical safeguards.",
+          "heSha256": "bd019e1d42e6253208d1bb3dc528bac3c87aedcec9fd7dd528fb2713824ce091",
+          "enSha256": "be3259435f70bebbff43cb47c23804cef327f43202cce9eb20594f586beaf65f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "49a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "40a07b09ddae854885d8a3cde916685f8355e7403d3119ef5f23830112e7d83e",
+      "proposedDraftSha256": "40d254bfec17048a1628c5388cf410e23627178da9b624de89f29ea6d4420bd5",
+      "textHash": "8a6a1e2b",
+      "reconstructedSourceSha256": "fa23400aec52578093f271a4d244ba8ae22e038da8e097482e2f20cf52ec6ab8",
+      "words": 81,
+      "rangeCount": 5,
+      "oldRangeCount": 5,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 4,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "4 pairs checked: why both parents are explicit, competing presumptions and next textual question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "חזקה בעלמא הוא",
+          "proposedNote": "This is the hypothetical argument defeated by explicit wording, not a claim about all parentage in the modern world.",
+          "heSha256": "dfc24d544d85e3152e77f7574535f248798ae489bf487dab6b53ec9f26bd05b8",
+          "enSha256": "5bff81f63bf944c3c2170eaaf697d8b3f80f4f03b7f31a83e5c36e786354b765",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "למשפחותם לבית אבותם",
+          "before": "a man’s lineage is determined by his father, not his mother",
+          "after": "the paternal household determines the lineage used for this particular affiliation",
+          "heSha256": "6bb7151c4862c941c74f6473030285a1fc721807575b49399365a0d2f3733632",
+          "enSha256": "5251edc6365ed62349cab4511b11e2153f8191b2581369fab707f6ac15641f8b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "למה לי",
+          "proposedNote": "The question about the High Priest’s general prohibition is answered next side.",
+          "heSha256": "748a25618e814f76b118c1d89b6a97d4729526226d165ef0d19c4c884f0354ff",
+          "enSha256": "904abfa564959786e5ebdaea2d00da38934f42e38698867a6ced04049c78d06a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "49b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e663c278076e1b40b0e4b86139308dd995376b9cb8e451273a08d2fe8c6a6793",
+      "proposedDraftSha256": "c56a431742b94e8054dc269c39e0ecf0892c7a1bb7bc2a45e7e18dc791c8f66c",
+      "textHash": "d9bf1dd2",
+      "reconstructedSourceSha256": "3fef63f8d35f8475a84ba6d318b6f4802f1b21744130f997fbc039222770c39d",
+      "words": 177,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: plural corpse rule, impurity list, distinct threshold and routes, restart, Sumakhos and Rabbi Yehuda’s challenge.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "argument-polarity",
+          "heAnchor": "נפשות לאפוקי רביעית דם",
+          "before": "comes to exclude a quarter-log of blood that emerges from two corpses",
+          "after": "extends the prohibition to a quarter-log of blood from two corpses",
+          "heSha256": "8500a1d2e4513cc8451ed0cafe7114a4ae21500d7b28ac0aad7c0784c087702d",
+          "enSha256": "3f967041ca57f7fa3ffa4b5c050a71177006ea7ffc6c1b6c31ff28a25657d249",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חצי לוג דם",
+          "proposedNote": "The mishna’s half-log threshold for nazirite shaving differs from the preceding quarter-log threshold for tent impurity.",
+          "heSha256": "1d49d8b7249003df2100391a3f050b947ac504ba50800a68f422c7e18aaaaaf1",
+          "enSha256": "6add8b61228d002f98dd9ba3946a7874595d763e8dd73940b58c0ae33d004619",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "על המת לא כ״ש",
+          "proposedNote": "Rabbi Yehuda raises a redundancy objection that Rabbi Yosei and later amoraim answer on 50a.",
+          "heSha256": "3338550df221291d5007b7c4fd3e7dac06a02cc306270addda4b6e8e124f2989",
+          "enSha256": "75c3916db3f770b2139f7fbe8f62c1d68950d3b30ee1b058e1830d8921ac01dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "50a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f5fbb8b8c8c0b52b323d7a1a09e7e2149d27358f6b99a0b5fdf994c4b4b6aa08",
+      "proposedDraftSha256": "2a38860b50ec0e9a2def9e998b949ced776583735be3e43fcd8a3ba16f5c464b",
+      "textHash": "c36407b2",
+      "reconstructedSourceSha256": "fc9533c47bc4ef985d7a7e935b2427a465fa0be3ae2dd906a6844e366daaa5eb",
+      "words": 193,
+      "rangeCount": 15,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: corpse clause explanations, netzel definition and uncertainty, animal counterpart, edibility thresholds, rejected proof, stream exceptions.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נפל שלא נתקשרו אבריו",
+          "proposedNote": "The ancient ritual classification is not a biological or medical definition of viability.",
+          "heSha256": "a8b49b78b3e2bab97b300f01046fd8e07b565dd248a207dad94f8bd28f44cb05",
+          "enSha256": "13fa8695db10170d3e0f242980c026dfb4bfc5ea11c08ea6ae5a71f16855e8ee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אי קרש מוהל הוא",
+          "proposedNote": "This is a historical classificatory sign in the ritual argument, not instructions for handling biological remains.",
+          "heSha256": "1bd142b256bf66e385db54ebea67b561e23e8522fd6172c948187f4a5115e969",
+          "enSha256": "bbd0c64cbdd752eb3085723fc565befc291d40dd361ef9cc24b148d57e87497c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל הנצוק טהור",
+          "proposedNote": "The rule concerns whether pouring transmits ritual impurity between vessels; it is not a food-safety rule.",
+          "heSha256": "c12c94017c686da36073ba7f0d68466e837e41656498cffbdb42441df7492388",
+          "enSha256": "8e991f7d9eed317a8fc07bd0def5ca88b0d03199b54867542d1e02060f8203bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "50b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d21edbce229cc32806f6f0067aab5f78bc358a85274ff73d0ab8d6b5510fa564",
+      "proposedDraftSha256": "13e9c4bf664058931c4922b046cfb5a0e56db88623bdc3b3c1ac42dd207460eb",
+      "textHash": "a128868e",
+      "reconstructedSourceSha256": "ea6a5ed15529be21b2c030a1936275c461a11eb7c2892dcdd635b16ac0f463a4",
+      "words": 190,
+      "rangeCount": 13,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: backward-flow argument, heated fat proof and rejection, competing stream criteria, corpse-dust measure and unresolved direction.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מידי איריא",
+          "proposedNote": "Rav Ashi distinguishes viscosity from backward-flow criteria and does not resolve melted food generally.",
+          "heSha256": "13d8533767f7f6cdfd8b89fa8d498148850116e46c7be904e963e0abfaab7e01",
+          "enSha256": "f948cfc16be78c5022d49a0696cbae9408e6ec5de2360392d1643afd5cfbbd78",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "מלא חפניו",
+          "before": "the amount that can be held in the whole hand, including the fingers",
+          "after": "the quantity held in both cupped hands",
+          "heSha256": "9201beaec7a4545cd85f3e19cbd72c335a0bda58798328592ef4a70751a07ee1",
+          "enSha256": "787d79a0cb03371b7a7f8c62452a3fd0a95ee7cdfa441fd3ff78bd83fb3fdf60",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The direction of measurement remains disputed; do not choose one as definitive.",
+          "heSha256": "e22a48ad60bcca8910cff37ee789b4abba723d229848c72f6ce4fa9467909e12",
+          "enSha256": "e44aaff5357fb093f5a185cf431c9d9a7ea7d8019649b4724287df903c610249",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
