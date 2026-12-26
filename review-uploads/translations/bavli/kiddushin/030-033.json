@@ -1,0 +1,422 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "30a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a6e2134fd205b5f2fbd41ef8d4c1d95175f4be0c20e9f5cac06f25e20aa5f6ce",
+      "proposedDraftSha256": "14a81a07c034d425d53dfeff3360fc1d5cd14a41d83386c5d08f06dcc58c5097",
+      "textHash": "87b047bc",
+      "reconstructedSourceSha256": "ad2f08f1125cd5b7f619f2518777f5fb48372f9b6d5fa7af6a74ece9fb7faa9c",
+      "words": 500,
+      "rangeCount": 42,
+      "oldRangeCount": 42,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: early marriage continuation, education and grandparent obligation, study division, textual counting and fluent learning.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אדידך על צוארי דבריך",
+          "proposedNote": "This is historical rhetoric about parental influence and marriage timing, not an endorsement of coercion or child marriage.",
+          "heSha256": "88d2d6c919e88163cde1d2c000888ad6ea61acbca20092993c4d0bbf64cbb067",
+          "enSha256": "221e8f43f006a923c402b93e2008a2ff5abc4f53c78565858f26d2e3c7013517",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אל תקרי ושננתם אלא ושלשתם",
+          "proposedNote": "The homily introduces division into the three named subjects, not three identical repetitions of every item.",
+          "heSha256": "7d44890f95ec50dd177950de95aea4e5f92cec529914f5ec047622f16380a0ca",
+          "enSha256": "bb227100a5f26ab48582d44e3c7babd28f357d7e955717485c3b083feefc084e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "חמשת אלפים ושמונה מאות ושמונים ושמונה",
+          "proposedNote": "Preserve the exact traditional count rather than substituting modern counts; the adjacent discussion expressly notes divergent letter and verse conventions.",
+          "heSha256": "72f7eff7c97edacb532249f5988e6133c28ea2eaeee2fdc0f06ac8b4198cd9d5",
+          "enSha256": "2d512933afe34a52212e63db8d3cc379518d5d0030f9f74e75e44dcb95b3c7d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "30b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "047a3fedbacc04155226ad7cc6070679831996040b9571fc1f44a410806ea565",
+      "proposedDraftSha256": "d11b4a9881f38687b0dcbe1860afb8f29c393f4e4efb27f0250da7f99523baf6",
+      "textHash": "72c3b049",
+      "reconstructedSourceSha256": "e2de034e320a9429bc125145444575d961febfd61925c37b6c6dc39497c14b15",
+      "words": 672,
+      "rangeCount": 46,
+      "oldRangeCount": 46,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: study imagery, moral parable, parental duties, skills and trade, equal reverence obligation and divine analogies.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נמשלה תורה כסם חיים",
+          "proposedNote": "The wound and bandage are metaphors in a moral teaching; they are not medical advice or a justification for hitting a child.",
+          "heSha256": "232f777f91b8d1152856d644d35e450722f2870f8165bc08cae04233cb688bd6",
+          "enSha256": "f154f6bb198e41ab0d778a87f2f44529f9abb30dc883108daf27c0837a86e5ca",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "argument-direction",
+          "heAnchor": "וכפטיש יפוצץ סלע",
+          "before": "Just as a stone shatters a hammer",
+          "after": "The image of fire and a hammer breaking stone illustrates the force of Torah study",
+          "heSha256": "87c01c88f2eb2747d78c3135e2e46a7b49a06a5abca2854e41ae775784d3fa7d",
+          "enSha256": "69c97e78f4be914b1f02272016f91536926e515ce097d271c47d0c88edfbdd14",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מפני שרשות אחרים עליה",
+          "proposedNote": "The passage reports historical household obligations that can affect the ability to act, distinct from the equal underlying duty of reverence; it does not give a spouse authority to control another person.",
+          "heSha256": "3e566e41892b0cb0ceaca5af51ed766180ec04c0ed99c4dfe825c3ffd5fa2967",
+          "enSha256": "e00a4a19c3dbcbca347320fc0ba456125efd917f9fbdae010064a4875f6c662d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "ברכת אב ואם לברכת המקום",
+          "proposedNote": "The expression blessing is euphemistic here and means cursing, not the ordinary act of blessing.",
+          "heSha256": "35ee21ca142fd5fc377211789777501f624a1f244455285bf5cdac377b9529a9",
+          "enSha256": "dacbed7f6e0bac1e9a94e1509fc168062c7c2a876a0d8b71f81094350c0530a5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c11681e9d613f0a73be945828b42e704a02da42732b2cdccb5150652930f9169",
+      "proposedDraftSha256": "617737b90abc8eb7119003f028c9ae5d8db1c6be479a56e32bf141e51aa5471f",
+      "textHash": "af45f921",
+      "reconstructedSourceSha256": "95c223fd5ff1501a60d3b71503bf6ac857a83fbec43434a2040a83b54de181bb",
+      "words": 496,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: parents’ honor and reverence, illustrative narratives, Dama’s alternative profit accounts, commanded action and Avimi’s contrast.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מפני שמשדלתו בדברים",
+          "proposedNote": "The attributed explanation uses historical family-role generalizations to explain the sequence of terms, not a universal account of parents.",
+          "heSha256": "086fe7690080964ba2fe311bf9f72371d14c634b36aaaebc19c1c52915d31eeb",
+          "enSha256": "de54f68d543a9a78a2f1a32545192188e8649c64f31a0dffcc2adb17dd461aa5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "בששים ריבוא ורב כהנא מתני בשמונים ריבוא",
+          "proposedNote": "The reported amounts are six hundred thousand and, in Rav Kahana’s version, eight hundred thousand; both variants matter.",
+          "heSha256": "34e4a743801bb6e71c78e9080c2d1f7e26223405c1ce41874a35fb0574e0ef15",
+          "enSha256": "c6f36d31f986d325b073ac9af2bddc114634e957f64370dbf059bf27f3e1f043",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ולא הכלימה",
+          "proposedNote": "The story illustrates restraint in public humiliation; it does not oblige a person to remain exposed to abuse or prevent seeking safety.",
+          "heSha256": "562db38faba5bdf4dc56b8ac7bd26e671c7eed59b55c63548c1036c7b282a7f2",
+          "enSha256": "5b693c111bc4019ab8ccf3b7f9fa2cfc4ba78ae8ee071fb5cf08679a46fe3336",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d074a03f0b546729a3cc73f8c64342205db65831422ac5f883ffccd0ea77f99c",
+      "proposedDraftSha256": "5e18fd5550a704b58570d1ab5be3d550f99b72c39d586984f3283cb32395e297",
+      "textHash": "34c73c22",
+      "reconstructedSourceSha256": "bcb868f4f772e2589ad1d9dd355132b27c692d553439ce617811f61937c0d5c9",
+      "words": 420,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: respect in action and attitude, hypothetical loss, orphan narratives, elderly mother, leave-taking and honor in speech.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כיון דבר תורה הוא חלשה דעתיה",
+          "proposedNote": "The response is addressed to this particular father and his sensitivities, not a universal rule that parents must never serve children.",
+          "heSha256": "db01e3e8cc88d75194dc452771aa2cf003c486c814091f0812c4fc0b2e6a560b",
+          "enSha256": "d2fa986a1ebc2b19c47a98c16fba2fead69c61625dc0a6a6f9329e328ea2f4ba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "unsupported-inference",
+          "heAnchor": "שבקה ואזל לארעא דישראל",
+          "before": "he realized that she was senile",
+          "after": "the account reports that after her requests he left for the Land of Israel; it does not state a medical diagnosis",
+          "heSha256": "92f26591aea08e1f3f4f1f017e58cffb1b33083884bcd049bfb73fd22422b0b3",
+          "enSha256": "6240f2781683b57899a34312451cbd49263b3c9310065d3e97e99427c717e509",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ואם איתא דרתח לא הוה מברך לך",
+          "proposedNote": "Rabbi Elazar infers that Rabbi Yohanan was not angry; the source does not state a blanket permission to leave the Land.",
+          "heSha256": "c15e7e38203d2c58cbbe774c2c9367bd482ba2d4f4e087a25db576517273227d",
+          "enSha256": "f455dc7ee420d4c7aef6098f3809cd882b9c47b8c97b2705fb840df2fad0bd37",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "32a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "27e168a62ac700b063473fd29773c5c83c37eec99b16f45ad58545c9e11f6055",
+      "proposedDraftSha256": "6a4f29eda7cbdccf9a7e892935c2cafa6cc341ea3958fd88a4003dbd63994369",
+      "textHash": "db41d1b1",
+      "reconstructedSourceSha256": "450a3605259f9e13ec8f7d35051ae31ab22ea9cbdee4bd3a7eac6081b356ea5b",
+      "words": 426,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: cost of parental honor, poor tithe, hypothetical loss, textual correction, competing duties and waiver of respect.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ואמרי לה לבריה דרב ירמיה",
+          "proposedNote": "The alternate report names Rav Yirmeya’s son rather than Rav Yirmeya as the recipient of the ruling.",
+          "heSha256": "cdab741534a3681417af098b79726979317e1e94270f50263bcd1cade417bbe6",
+          "enSha256": "a98263db7a1efb59e810369e314accd07fcb5072d42e044777fbdc48ec22140a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דמחיל ליה ליקריה",
+          "proposedNote": "The narrated test is qualified by prior waiver and a separate objection concerning destruction; it is not advice to provoke or manipulate a family member.",
+          "heSha256": "045bc50504a4abd33b9a1f1047ecf3972e62d6e3dadfb965f5bae68b9b4c4493",
+          "enSha256": "524d3b6daea76e2eadd39017c92a030b1ebe923337c867848d8cadbc2f58f7a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אבא מקרא כתוב בתורה כך",
+          "proposedNote": "The final wording aims to avoid unnecessary embarrassment when raising a textual issue, rather than requiring silence about wrongdoing.",
+          "heSha256": "0b55a3d737b8b20772f79b9c2a13455ad21531ec9fbdb7b189624cbc6391ab7f",
+          "enSha256": "084eb91296c339e60ca7a15df07216e31b879a940a3495323c33d96df2ca4f0f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "32b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8c935527cbb3def33a27059470919b43f79fd666d4757b84a284534f72e5cd69",
+      "proposedDraftSha256": "c952cda00a53eb3a3825b2b697b4fb12b2ed1c88147ae991624a3d4a4951d97f",
+      "textHash": "241ac2af",
+      "reconstructedSourceSha256": "bc826e242e73c181ef034d0f1368b330a102f992ae8703ae8bf9a0ec45bb491f",
+      "words": 474,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: waiver and residual respect, leader distinctions, elderly and scholarly categories, work and place conditions.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הדר אמר רבא אין תורה דיליה היא",
+          "proposedNote": "Rava revises his initial distinction; the text accepts the learner’s acquired Torah as a basis for waiving honor.",
+          "heSha256": "23a59b5b722899d8ee3c42e5cc93386b270e96e24e683d1507857d3dafff256a",
+          "enSha256": "341f873e8e0c438ec13029d0e8dd8d41da68bb8bc0a761bf40687db2c7014d6d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "נשיא שמחל על כבודו",
+          "proposedNote": "This initial report is challenged by Rabban Gamliel’s example and reformulated specifically concerning a king.",
+          "heSha256": "c2418c68769ef730f33a3ec8b0d51532c2a24e1a7114aae2154a531577cdb5a9",
+          "enSha256": "62a3fb745d666d5967f5aa53b04844a988db656702d342ab703811025bfecf07",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "source-reference",
+          "heEvidence": "תקום ויראת",
+          "proposedNote": "The context is Leviticus 19:32; the pinned marker 19:14 is retained as a source discrepancy, not silently corrected in Hebrew.",
+          "heSha256": "c93b523e57371427f66d4b74c93671577c59cf10b382dfeab57b769f65eb0784",
+          "enSha256": "56e3a6284c779e652f48f91ffa5111c4cf1bd9a91d9146d00c8f3ac5a7043c20",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "33a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d6fa71941c7f3131d603fa456cc2ebaf7d76f4cd8cbb4ca0b3d76f7062139d29",
+      "proposedDraftSha256": "176d86bd09bbb25bdfcf7abfd3bec717428dff8814170c881919d76e190d5faa",
+      "textHash": "df58e4e7",
+      "reconstructedSourceSha256": "dcc7c76a5c2b2838b5e007056a85d5d363dfceafd6570b355596ed0ecd0b1bd6",
+      "words": 476,
+      "rangeCount": 44,
+      "oldRangeCount": 44,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: hypothetical wording, economic and place limitations, first-fruit rationale, primary teacher distance and elder honor.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ומדלא כתב הכי",
+          "proposedNote": "The repeated phrase belongs to proposed hypothetical wording, not the actual biblical verse.",
+          "heSha256": "571bc28f307e6b7173fd8393c55a19afc9db4f3cd85eb592f7e8c347ebd41ae8",
+          "enSha256": "e9c38b1cdc52181151d787211805777b5552ac34718db0b0e14c7fca7b999a27",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ודילמא שאני התם",
+          "proposedNote": "The assertion about timely mitzvot is qualified by a possible special rationale for welcoming first-fruit bringers.",
+          "heSha256": "236eee036a51a20c7bc2f18be69972abcd61db09e2c5ab26ebe6f877dc8fb4eb",
+          "enSha256": "8fa6064b44bff70eda1270ffa423f07320b24be4102f2a6286a4a4c85e8c7f90",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "בר קפרא ואמרי לה רבי שמואל בר רבי יוסי",
+          "proposedNote": "The second bathhouse anecdote has two transmitted identifications, both of which should be retained.",
+          "heSha256": "383939c3143f34e7c3404a445435c2a14181dd546735840edf9eb89e4f7f89fe",
+          "enSha256": "f934d53e70015941d4901b2a9127044e2b405040ff8d8a6ca1c481700be037e7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "33b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "29cb0873ebda034017d6915bfb472915332917335d3a1d711f1f0137e2bb964d",
+      "proposedDraftSha256": "665e278701f970425298298917e820721658e9a6ae0ee18e8dc157d6b5617bff",
+      "textHash": "740abb23",
+      "reconstructedSourceSha256": "2d98f1cc913c58bf9bf41307fad93fe845dbe14e0aa1f1ecfdbd156be3b74d31",
+      "words": 426,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: standing frequency, links to reverence, unresolved father/teacher cases, riding analogy, Torah scroll and hierarchy of honor.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "genre",
+          "heEvidence": "אינו מאריך ימים ותלמודו משתכח",
+          "proposedNote": "The stated consequences are an attributed moral homily, not a medical or empirical claim about longevity or memory.",
+          "heSha256": "d68be289b9b122c2e55595d55c0665415289fd872b0e8224d9b4b973ab823513",
+          "enSha256": "3b9f3dc6a407d86fd0ca0e70f931faa041936ab28f585a3ab794102bd42151a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואפילו הוא רבאי",
+          "proposedNote": "The alternative reading defeats the proposed proof; it does not resolve every father-son teacher case.",
+          "heSha256": "313dcd27f567bd23327d88b3942aec8e9eaf100d75d2ccd811ff4afae3291361",
+          "enSha256": "b9749dc4fd004cd55a8792e9a6dc7034a69fb65250fd7e1be306ab228b640c71",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "רכוב כמהלך דמי",
+          "proposedNote": "The analogy answers the classification of a rider for the standing discussion; the ritual category is not a statement about contagious disease.",
+          "heSha256": "f1d1c5615eaf6ee071d5547e536bafe9afe95d29a92d4ef46178f28a9265eed6",
+          "enSha256": "2cb37469903452868f406b6cd0565c0b9d9b6aed8bf466d48070bf69125a3814",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
