@@ -1,0 +1,422 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "38a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "789f0f9c14f09dc6fd22a937d2cd66afff7402e5695abb0798055692e24ecc79",
+      "proposedDraftSha256": "4ae440bb20a8d28d43bc5536cb10adb21f5ce17e48a5690cbf70ddcf1b2d0933",
+      "textHash": "94b86ab2",
+      "reconstructedSourceSha256": "05a0688a70e23728f8adcd06926812c67423f86b5d78af006c4fc4515041e2ab",
+      "words": 324,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: new grain and manna, Moses dates, Rabbi Shimon’s comparison of crop prohibitions.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "שאין איסורו איסור עולם",
+          "before": "does not apply to grain that grows after",
+          "after": "The new-grain restriction is not perpetual; it can lapse, unlike the permanent prohibition attached to the prohibited vineyard mixture.",
+          "heSha256": "768b5e37979577e03df151cb43b2bd8254bf699685c9f0b4e7bb47f5d455739e",
+          "enSha256": "8de4a6dbfcdcc02d20c0d554c4ab923765078c1a0b694891fb548487d6c99138",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ופסק מן מלירד",
+          "proposedNote": "The distinction is between cessation of new manna and consumption of stored manna.",
+          "heSha256": "dc15740c0bd5dcea7997cf02aa65d37437526dae27b4e46fa14d307278dd802d",
+          "enSha256": "a51d57d9e793a5835d2b5a0000d727479f04a9e5b0f86227a4658bba37a11965",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "לערלה בשתים",
+          "proposedNote": "The two shared stringencies concern deriving benefit and the absence of a release for the affected produce; later fruit of the tree is separate.",
+          "heSha256": "2c991f7598fcab8ef4085bc8f1750ec4c657a8be083d70e22a5466cb46cf2006",
+          "enSha256": "4eaff4a440ea0bca46da965a874d655c07cd9beba1292dbe86efb3aa6d9cc137",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "38b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6f625ec1450a7cbed6e8ae915df677ea8ef4263033b780bfa2ce9ae27009f4e2",
+      "proposedDraftSha256": "1512e860f4a95e6fd139c7e6cfa315afa5d885cc1b1905cb8d93e0d3e9498162",
+      "textHash": "57369f3f",
+      "reconstructedSourceSha256": "2126764871bfdddfcb925369edae1a3072ee9712be102e1ba8faf4df6da5ff78",
+      "words": 243,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: release of debts and enslaved people, temporal/geographic distinction, orla traditions and doubtful produce.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "reversed-scope",
+          "heAnchor": "ספק ערלה",
+          "before": "which is forbidden outside of Eretz Yisrael",
+          "after": "The source distinguishes the handling of uncertain orla from uncertain vineyard mixtures abroad; it does not impose a blanket ban on all uncertain orla there.",
+          "heSha256": "c26cee9c62a024c6b45dc68b0a67b6acf315763be30ca215f62a873add38c74e",
+          "enSha256": "4a8ffdce9c9c90b810cc2e8c286fd9e02f07e296c1559f3faf34c8d13b62744a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "certainty",
+          "heAnchor": "ובלבד שלא יראנו לוקט",
+          "before": "purchase fruit that is orla",
+          "after": "The teaching concerns fruit of uncertain orla status and distinguishes purchase without seeing the gathering from known prohibited produce.",
+          "heSha256": "dc696497d1544a2d41f499aa39c8eed0c1579f823d48e9d11c63339bd4412183",
+          "enSha256": "6b45e4badd4f0be75b2dd9596677f15c2fe29e75fd5701194ec20531c5dafc10",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בזמן שאתה משמט קרקע",
+          "proposedNote": "Rabbi’s derivation concerns when the scriptural release applies; it does not itself discuss every later rabbinic institution.",
+          "heSha256": "d8ff57a302a0d1295cada409006c05ab147550f0bb2422e7d9cd874871d4d7a2",
+          "enSha256": "d62c2e7cd1bc941f8f18d01180fcfaf8da7b7e46b8ac7fc6e5929ad5a1ad6b71",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f9ace1d89f41acf991ce7e6e94ec7aaa963f859c935a409f6eff3614927bfeba",
+      "proposedDraftSha256": "4c7836d7cfd2efe7fb310bb43095813907f718649979409583cfa371aee58bba",
+      "textHash": "0e5a106e",
+      "reconstructedSourceSha256": "df0e5987752cabb446960ffc199979f66e039fd361512d223ba70dd65e2d8434",
+      "words": 388,
+      "rangeCount": 27,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: variant mishnah, Ulla/Shmuel, Rabbi Yohanan, doubtful status, tree grafting, vineyard and seed mixtures.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ספק לי",
+          "proposedNote": "These anecdotes are about uncertainty, whereas the unrestricted view from Pumbedita is reported separately and disputed.",
+          "heSha256": "364898c5a99781dd7a5546d9e1405d6b4ca751c048bbfc77add6342615b349b4",
+          "enSha256": "b3096c66103159bfd75d5379d260df25ea5257d3f28336b26ec9bd6db0da98f8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אישתומם כשעה חדא",
+          "proposedNote": "The unexpressed subject of the pause is not securely established from the pinned wording; do not insist it is Rabbi Zeira rather than Rabbi Asi.",
+          "heSha256": "b6c21c898024477c10407261e7ab92265a600fe66f7f9eae699704e87b8c309d",
+          "enSha256": "00c1c178352240ce59f3dc5ec3e21bcd126d02d4e2b0f2c4c4be582132a82e0e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אף שדך בהרכבה",
+          "proposedNote": "This analogy establishes the extraterritorial tree-grafting prohibition, without eliminating the separate land-dependent seed law.",
+          "heSha256": "e150ab0e2ce2cc851b0862c8542abbe458a404d4e1ab0dfdf1bc298735492918",
+          "enSha256": "ebed654b4ffe0e395646079a37a848663509dfba39dea4eb9ecf0b7e5ef41b8c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b96b90fd57fcb1e656bbd104161f06203172e3f76f8b3ac82c488dedfbdd27e8",
+      "proposedDraftSha256": "918bdae81c0b472c1448bdf72efa88890dc78ee40e600f8d34b65e6e76d80f8b",
+      "textHash": "cd425ea0",
+      "reconstructedSourceSha256": "6f8c8e5e1e63cc7294694295acf969680448d670aeb944b6f498709800ae2951",
+      "words": 487,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: separate garden beds, merit balance, Rabbi Yaakov’s reward theory, danger exception, Aher and resisting sin.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מצוה אחת",
+          "proposedNote": "The wording is initially open; Rav Yehuda then reads it in terms of the balance of merits.",
+          "heSha256": "659a223b1af2c802f3b874751d3eb99dfa8c0c1b40e52ebf2d488230ff4b3120",
+          "enSha256": "3cc60e43ba0a38fbcdb1d88d35f50795eeecfefd0f6d625c718c7b9223e288e1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אמאי לא אגין",
+          "proposedNote": "The proposed idolatrous thought is hypothetical, not an established fact about the deceased.",
+          "heSha256": "fac8709a9b7ef0bdc05d8340e3d75cb7c84da4c79d688e6bccb66c64e5f2701f",
+          "enSha256": "34009366d6c385ae47a3eca7534afb0da16398b8a3d8e2fd6c51179c2e1550ee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בהליכתן שאני",
+          "proposedNote": "This is a temporary answer rejected by the next citation; the final distinction concerns established danger.",
+          "heSha256": "dc67b52e524dc52f2647f027a2f556b0f2c5375ff27d363944ddf29c7e6bfc40",
+          "enSha256": "59b0cdd9c916ed25187fcb5ab0dec3b81f273174f26c89bcd1338bf7e0669d5a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bb1acb291e6fdc487547c3c5e5b1884ef22c851833ac66e784a88c58e4cb284a",
+      "proposedDraftSha256": "90c9164fc8c14a49c4c300b29e607354cc0a8c7418826466e206d6e34b28649b",
+      "textHash": "9693a862",
+      "reconstructedSourceSha256": "dba508b121250f657cbc8ee586534450ea0d15e71a4e97b43f2de2774973af67",
+      "words": 667,
+      "rangeCount": 36,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: aggadic resistance and rescue, Peah rewards, consequences and intention, repeated wrongdoing, divine honor and judgment.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אתא אליהו קבליה",
+          "proposedNote": "The account is aggadah about extraordinary rescue, not guidance to endanger oneself; 39b explicitly rejects relying on miracles in established danger.",
+          "heSha256": "93aca781fc959bbf69d0d6b7cbfade42e7982276b7974f0ad9c6d8abb220a480",
+          "enSha256": "3efe8b939ce98f98e4164a1f7033b516ad4c5614d64fdfb4ce397538baf43904",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "unsupported-expansion",
+          "heEvidence": "חלש לי ליבאי",
+          "proposedNote": "The dialogue states weakness and asks for food, not a report that the rabbi had been fasting.",
+          "heSha256": "877f088fa75bfdc587c48ec558b1e015ade6931f84aba824d57522a76604efd3",
+          "enSha256": "7578cf6b43e796d348bef8bf591793b5dab77ee1ef727bbc2183206b5fb1d1e1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דמצי כייף ליצריה",
+          "proposedNote": "The distinction resolves competing teachings about divine honor; it is not general authorization to commit or conceal harm.",
+          "heSha256": "3f989d3bd5644c302a99a3e257e4cff55bc5e113acf77eda96e64d00c77890ea",
+          "enSha256": "2b39d59ff805627bfc481bace56e77495bdb08e711d22c90c261cdb13653fe2e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fff296b2bf7915e4bfd0f1fd56441edaa192f19f31ef1efc3549d37234448e6d",
+      "proposedDraftSha256": "4d73e9256ed1b26274fb84ae70fb11d887209c7b27a2f1310f28206a966daa62",
+      "textHash": "f5651cd1",
+      "reconstructedSourceSha256": "e0139fc48e8f14c2c6a54a8d06ce935d7da99dd0744056d6ff9899eb3baf6a0c",
+      "words": 437,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: individual/world scales, repentance, study and action, tree analogies, chronology, judgment, testimony.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "unsupported-expansion",
+          "heEvidence": "שהתלמוד מביא לידי מעשה",
+          "proposedNote": "The consensus gives study’s effect on action as the reason for its precedence; it does not explicitly deny that study has intrinsic value.",
+          "heSha256": "b0d9f72b51474b0164cd4b35782fbc7196565f7f50432ac5c92b61f1fe96b00d",
+          "enSha256": "714c9917a5871358259c4413010e49635014cadbe94feed32e3596c3a98b40e1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בתוהא על הראשונות",
+          "proposedNote": "Reish Lakish limits loss of former merits to retrospective repudiation, not a mere later lapse.",
+          "heSha256": "db61dba2973f33fc90a7c800c417e079d7cb4c24e0f7854536aa33ae392378d5",
+          "enSha256": "3f43b2432e3730be9507c04d5eda304b65453f4db5a9cb21e2f3003177280a8a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "chronology",
+          "heEvidence": "מתחילתו הוא משמט",
+          "proposedNote": "The first Jubilee begins after 49 elapsed years from commencement of its cycle, yielding 103 elapsed years.",
+          "heSha256": "a32a1a647c9d0185e689676cfa7a83160f9679db958f1554c0cc24c3e579ba3b",
+          "enSha256": "8d846df664cf77d07ea37ae8869aeb27928d98674cab5ab731952449f02b20a2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4cb916f405ceea4ba9596a4ac79f3d2bf34aa7aa42462ac3dca32c7031b84377",
+      "proposedDraftSha256": "0a168522820bee7574755f55db9abb638a73780868912c5aac549810f607fcee",
+      "textHash": "dee640ca",
+      "reconstructedSourceSha256": "80715395e41ef29676b15ddb6eb3adbbb023dbd8abdd81d38f28f2f9f01583d5",
+      "words": 270,
+      "rangeCount": 16,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked plus chapter colophon: Bar Kappara, agency and personal performance, seeing spouse, daughter consent, divorce and teruma agents.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "עד שיראנה",
+          "before": "must betroth a woman in person",
+          "after": "Rav’s statement prohibits betrothal before seeing the prospective spouse; it does not rule out appointing an agent after that condition is fulfilled.",
+          "heSha256": "58df55c61b34874fe941c24dd6d2f050391bb211c49271e7a109ad7ec4b17622",
+          "enSha256": "d940a69f57459d8e9094a101b2a0a04237ab62514534966365b0077a7bf92def",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "טב למיתב טן דו",
+          "proposedNote": "The maxim is attributed to Reish Lakish in an ancient social setting. It does not establish consent to every prospective husband or replace the need for consent.",
+          "heSha256": "623d873550e6e10f245d54c628574f7afe26aad99c665398a65eeb59777e8248",
+          "enSha256": "081b9216d0ceb8ad3d142ee1a98125e23111307f2421f28da9f04dcdf017e00d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אסור לאדם שיקדש את בתו כשהיא קטנה",
+          "proposedNote": "The source records a prohibition against arranging a minor daughter’s betrothal before she can express her choice. It does not establish legal invalidity or give modern marriage advice.",
+          "heSha256": "0e2023f7dcdab149761e0d8b041b5c38822ff32121e29d3d4ffc725bf1c6dce7",
+          "enSha256": "4cfc12c2d2fcc7af34d060b32f4c9d1425a24dfd597243fe67b845c3d11f4286",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Kiddushin 41a g34–g37",
+        "source": "הדרן עלך האשה נקנית",
+        "translationDraft": "We shall return to you, chapter Ha-Isha Niknet.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "d7b15b9f296d3021b0879d1dc66094e9923fdbd6af4b1cef487c5b7e99a937f9"
+      }
+    },
+    "41b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "eca94e2b48cfd4fe1f42998fb9e9c5176481b4aa53b078d5a8b5b010eb8316be",
+      "proposedDraftSha256": "deabc88d6a58c8697ac78b74850277ee173311e40594b1546273ab83c9f698ed",
+      "textHash": "58ac2975",
+      "reconstructedSourceSha256": "2aa4cbe5df616e3e52d89a3724bd993ff4de21d9226a878634dc152f731f6a20",
+      "words": 334,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: teruma fractions, agency derivations, offering group, two-precedent inference, covenant limitation, Rabbi Shimon and Rabbi Yonatan.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ותיתי מהנך",
+          "proposedNote": "The accepted inference uses two separate precedents together, each offsetting the special feature of the other.",
+          "heSha256": "7cf160f38a69b1784eed1e9b60903fbe19d1f014dfd16af8fda470879aa54970",
+          "enSha256": "4f182fcf1a65c4c03072516e5da0e8f3bfdb501b2457d06388406b35f9f31dc9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אף שלוחכם בני ברית",
+          "proposedNote": "This rule concerns appointed representation for a Jewish owner, not every case of a non-Jew setting apart their own produce.",
+          "heSha256": "eb0f55216f3fad02d719388d0d346b1ec2a1d7e6c0667a72273f0a86c4bfb71f",
+          "enSha256": "2c39506806928b6ac19a6537e50d24ddd2c2ce310725b44c570f7676f2fda0c5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ורבי שמעון פוטר",
+          "proposedNote": "Rabbi Shimon’s dissent is presented in terms of exemption; distinguish the explicit ruling from later interpretive detail about the sanctity of the gift.",
+          "heSha256": "2fe42bab88629c87bd57033860c94a2b2146b0fc82af6fd97c17497b9d683c3d",
+          "enSha256": "5ed202cff24f9f352c837951686a60b73f7757cbe30d5c6de413633f9da07ff0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
