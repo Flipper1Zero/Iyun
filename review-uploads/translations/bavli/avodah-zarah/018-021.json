@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d9d957e72da92f7222415c404f43db5b5584d784bc4980c7bef4355fa66d7831",
+      "proposedDraftSha256": "e66b242e511be273aad9b73cb8576fb517d33535591046c6df2a9e20b3896068",
+      "textHash": "0dad0433",
+      "reconstructedSourceSha256": "776b4360efa7c2e87e1f6682d2d661b2e6238a52d5c9cf2d47654287fecb9992",
+      "words": 599,
+      "rangeCount": 44,
+      "oldRangeCount": 44,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: divine Name, family sentences, charity, martyrdom, divine voice, Berurya and rescue narrative.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ועל אשתו להריגה",
+          "proposedNote": "The immediate source says execution; the mode supplied in the witness is contextual detail.",
+          "heSha256": "37851a0be7e5e002d6e473e8d7a9602178ed2bfb8d5e9f5c49f720fc77e5f68f",
+          "enSha256": "3bcf7b1bd1c4e405f5ccccf77f27cf51b0d1493b3d067b6a15f11bd6cbec02cc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "ואל יחבל הוא בעצמו",
+          "proposedNote": "The narrative explicitly rejects self-injury; its persecution account is not instruction for causing death.",
+          "heSha256": "84f8e02d5e23971296ed8cc709ce773ecd638c2139505bbd4ca68098b9e96eed",
+          "enSha256": "206fec07310f940d288e5d06c1aee268af7a4af6b3fa3f1ae153a3b20bfb69e4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אי לא איתעביד בה איסורא",
+          "proposedNote": "The narrative reports Meir’s reasoning, not a moral judgment on victims of coercion.",
+          "heSha256": "2d553c5f51ba0b934f68530abcbe8e70cc38249294e726009c8a915d2fe6a7ad",
+          "enSha256": "f7857351b5ea11fdbe41675a8d56ecf56040893f4126c5f98e3bbf7d19ded5bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5219d5bbb3433b3ad034f08293439dd587c21afe7a4971b4181fb8a92bd4d920",
+      "proposedDraftSha256": "a95a38f557a52d262e54f0125f63d12aea954daf79ad62003ee50cca6d24db64",
+      "textHash": "6cc78f25",
+      "reconstructedSourceSha256": "7e5faf71c4e60ecbbc88da9f1fe2e112caa89f373d86af889e38eeaee4eb75d3",
+      "words": 534,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: rescue and flight variants, entertainment venues, rescue/testimony exceptions, proceeds, Psalm exegeses and mockery.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ממעשה דברוריא",
+          "proposedNote": "The alternative explanation names the Berurya episode without recounting it or specifying embarrassment in this text.",
+          "heSha256": "161c591bf8ff69887464a38686e1c7d464188ebb43d3e3db7b09013cb0694cca",
+          "enSha256": "eeb7071510615b9b38b7d78840a15cf852e107b45ccbddbfc692ce1fe883a6ad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "רבי נתן מתיר מפני שני דברים",
+          "proposedNote": "The rescue and testimony exceptions are Rabbi Natan’s position in a tannaitic dispute, not the position of both authorities.",
+          "heSha256": "c1bf7647d3447f1c28632bfd3020eb37e51b50317d4f4dd6c0364c6c3b2cdfdb",
+          "enSha256": "9a93df9ad52bcc43bcc265cbb5fadbafd4d41cee8712ead0d8871493878857a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נשא ונתן איכא בינייהו",
+          "proposedNote": "The practical difference concerns commercial dealings; the details of presumptions about proceeds are contextual exposition.",
+          "heSha256": "b32a5355bf8ce3a12e916ce5930c22984d18d23c41718b810e3a75c2e4078274",
+          "enSha256": "26f2279f00e3335eb645030643003644ffd2151a39f0e47b298fe0b139604b4b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f37e49bca353416f4233aeb6cf95593074b99b859fc911e1bf705561abb1f6b9",
+      "proposedDraftSha256": "9a7d87b9032365cc9f1d39aacb1b7f93acb03348f2d61a435a44c1a56db75364",
+      "textHash": "70261515",
+      "reconstructedSourceSha256": "d3edea2c7400bd34bd2cee20cdd2fe1ccb6f495f4cf862ec3c5b6afaf63e57cf",
+      "words": 518,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: Abraham, repentance, reward, preferred study, learning and review, teacher diversity and oral transmission.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כשהוא איש",
+          "proposedNote": "The two teachings interpret the wording as youth or strength rather than excluding women from repentance.",
+          "heSha256": "39b865a7eddc71c47a36242fa1f4d8a021572c0ac44063771e13b5cab6d8090b",
+          "enSha256": "67b6e16cb2c13d2da09a18f940aacbbfde6e18a04266f6efe961a2bfc7803c01",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "wordplay",
+          "heEvidence": "לא יחיה ולא יאריך ימים",
+          "proposedNote": "The interpretation unpacks the verb into two expressions; the plain verse and homiletic reading should remain distinct.",
+          "heSha256": "d4ac47cfbebefd409ef7fb250015e30dd1560cf388718aee875e827ff8441b63",
+          "enSha256": "5d745dbfb0f84ff3f1d03c6787174dfb1b28083a94b10c683b6b20cc5cab1a30",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הני מילי סברא אבל גמרא",
+          "proposedNote": "Rav Hisda limits the many-teacher recommendation to reasoning and prefers consistent transmission from one teacher for received wording.",
+          "heSha256": "42060dd58b715ef5d3c3e2be0ee7927e39b9d31a26cedb9a408a1eedca907283",
+          "enSha256": "f38f76ba8078d525f328c5882a79d8953b0d2f5052e9d26b735584bee688dfac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dd52154752ff35635f9bf169ac13816bb0fae6a206ef761f2bd10c581e4480ab",
+      "proposedDraftSha256": "9f9a9b171aa97a7a5eebdcb20bd30fc9097685c0a926cac9955d8cdf24f35ae3",
+      "textHash": "934f8acb",
+      "reconstructedSourceSha256": "83f2390ab6c068a95d9a86bdc6c828e58deabd965ecdb2747705e0ad8a4166bd",
+      "words": 451,
+      "rangeCount": 26,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: division of study, action, qualification for rulings, ordinary conversation, Alexandri, construction wages and next mishnah.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "typo",
+          "heAnchor": "כי קאמרינן ביומי",
+          "before": "a one should divide",
+          "after": "one should divide",
+          "heSha256": "96898a3fbf4ad0f5475a18b53f8dad82cd50d35ff64dacb0cd4df1be8ee4f742",
+          "enSha256": "9396213a59e3d279e62f93f517a24590abea4b37312fe5f9c6bd8da47109eaee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "התם בשוין",
+          "proposedNote": "The exception hinges on equal scholarly standing, not age alone.",
+          "heSha256": "af90f6b3ff19da9c2522ba4c03a7eff2d0175a572b93e3a83150451d6d98c132",
+          "enSha256": "60d1d5bbe3fabac19fd2cfae4929eb653ac42aca84444ce5f2896380a5decec1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ישנה לשכירות מתחלה ועד סוף",
+          "proposedNote": "The conclusion identifies an accrual-of-wages premise rather than permitting the original act of manufacture.",
+          "heSha256": "980bc91bd58db9ae367caa3276b5a53158bd50bf58eda48284a599e8b5786c05",
+          "enSha256": "86ef9cdda3220cdf427773e1bf825c283663bcc9de5590f752645cdf22e10bdb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fe259c85289434f20de3021581e2f94277c36fb34331f2af6f0a9b57347b72ce",
+      "proposedDraftSha256": "46c5a4f0600ea12275e89f263ae630dafc97d7aa507cc2fb103914b2b74a277f",
+      "textHash": "ee7f4c31",
+      "reconstructedSourceSha256": "742820c29e7eb8be4dbdb2673cbc64492c1d25305fb5cc4dd1355e9420f0cecc",
+      "words": 313,
+      "rangeCount": 27,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: three readings of verse, disputed gift/sale, priority, praise versus blessing, objection about gaze.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "לא תחונם",
+          "before": "the root ḥet, vav, nun",
+          "after": "the root ḥet, nun, nun",
+          "heSha256": "ce3be5316ed4c5e2dc9836201b0bea2481d1fadd030711d4f6908d0cb47b2b8a",
+          "enSha256": "a50c42e668320deaef824b39e121b7e9ed5c4e94dd228edc8c13e7bc416a8200",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דברים ככתבן",
+          "proposedNote": "Rabbi Yehuda keeps the pairings of the verse; Rabbi Meir instead extends both options to each recipient.",
+          "heSha256": "63ff9d9e76a3d896f162f8575d4d540844bd23b16b3fa821df9c7d424ca411c5",
+          "enSha256": "9871dd6d933fa27eb0e23fffafd6446f7cfe59ea34c4e51ba3747cc12e31c0c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לא תתן להם חן",
+          "proposedNote": "The passage discusses an ancient legal category and its disputed exegesis, not a recommendation to discriminate against contemporary people.",
+          "heSha256": "d9c27251a9b4db5ca8232d29a22448773b3d9f2984f9f386e90b843a63d8e955",
+          "enSha256": "27a9ba16475a05b21572b85dd023c4be9db4b7eea5e82f10912348d46beda89b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "23b575e29c7d0ae9f00a2cb32e1717ac3ef8c370bd509252e8d15ecce6a90af6",
+      "proposedDraftSha256": "0948c94627acbf4b870aed5212afa4557ed722477c315e0c2755de44e1cbf8e5",
+      "textHash": "6cf69794",
+      "reconstructedSourceSha256": "868aaf4022144ef9f875a559e03a854746c598bf8b0fa7b20d09b78c8dac3c80",
+      "words": 485,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: incidental sight, garments, worker distinction, angel narrative, moral sequence, tree/grain/fodder and livestock analogy.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "קרן זוית הואי",
+          "before": "Rabban Gamliel did not intentionally",
+          "after": "Rabban Shimon ben Gamliel did not intentionally",
+          "heSha256": "61ebff4cdf1e74fab63fd9308e90f52fdd852b2ecf3931290c49ee852651ece4",
+          "enSha256": "03769913f4647df2efedb990f4802d828a24a997dc393c8ddfc515caa1335fbe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ממנה מסריח",
+          "proposedNote": "This traditional narrative and associated practice are not evidence-based medical or mortuary guidance.",
+          "heSha256": "282ad2853c4c7eb403e20c1a85b8cceafc8eede55c29c910c19f35a30180b68b",
+          "enSha256": "2b25d20f0215df4b7bbb97d021e86dccf977507ad270dec1b0a2643e3db7fa20",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ענוה גדולה מכולן",
+          "proposedNote": "Rabbi Yehoshua ben Levi explicitly disagrees with the previous ranking of piety, rather than contradicting the full sequence.",
+          "heSha256": "985064e31b76259a2d9bc57f40b130b93972ec7c86599e46f278e5685759bfb8",
+          "enSha256": "2def3c14215d0ad69edc6893be2239e8a53cc6276f0ae63b7ba1ef11e0c99784",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fcbbaec3ea71187cc505b93b0e93656ad1d5fb1de95d2a41c8d0f8aa10231470",
+      "proposedDraftSha256": "893d4388ff5c5e239d8a884e1bc2cc8da2889690350dab6970828a72bec6fe69",
+      "textHash": "fdff8512",
+      "reconstructedSourceSha256": "76e367dfc8dc1730e7357e1a7d6d73db24a262a3324ba8cf94f1f886daa25bc5",
+      "words": 300,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: regions and transactions, residence/bathhouse, two field concerns, conquest dispute, settlement and indirect transfer.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כיבוש יחיד שמיה כיבוש",
+          "proposedNote": "Rabbi Meir’s treatment of Syrian conquest is a premise distinct from Rabbi Yosei’s later view.",
+          "heSha256": "9acfbbe612bea369ce855323131ba51856fe1d333c2885e4d9cfe74d9b4e07ec",
+          "enSha256": "f415fd91cc86f1c149f51df3b76d11f1bf16091f3ebfa168f1ed6b45ad01a546",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ואזיל היאך ומזבין לה לתרי",
+          "before": "the other owners of the adjacent houses will go and sell to two other gentiles",
+          "after": "that purchaser may then sell to two others",
+          "heSha256": "ce292570f2cca25bfa5027693e7ef05a6a54e4615c2bc4ddd36468976c92c6dc",
+          "enSha256": "9cfa2a1ca1ef1c73f6c461d83cdc5be02be239a5764c009ef4ede7becdaa0dad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שלא יעשנה שכונה",
+          "proposedNote": "This geographical restriction reflects historical rabbinic legal categories, not contemporary housing advice.",
+          "heSha256": "4d1b5e56fab16f858241e044b423147dcf187951301251168c51639ba0db5fd3",
+          "enSha256": "3ace3508eaa96873063cfaa232d894e92ef437e9b896f209f46f6195ea8b8d05",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fd781b23d8ce67e13769d8bccf3ef430269f01b001e7667b4ae95da4f93fc58a",
+      "proposedDraftSha256": "f3313b5262bd886bace34492f81edb2aaab573500cba09b8c7373cb303c51654",
+      "textHash": "4b70eeb6",
+      "reconstructedSourceSha256": "37eeca904dd01ea12576f750f9d02c875e915228db72ec7130356b705bd4788e",
+      "words": 115,
+      "rangeCount": 12,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: anonymous attribution, bathhouse and Samaritan distinction, sharecropping and unresolved field objection.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "וסתמא כרבי מאיר",
+          "proposedNote": "The inference addresses the anonymous clause’s wording, not a reversal of the ruling in favor of Rabbi Yosei.",
+          "heSha256": "b4ba5bac2812ce97619ab81bdee4e86c68f1708ba2021f5be01c5a2977782929",
+          "enSha256": "8c4d91c95940f594cd22495d144adf0471b155d2a8fddaf8c4b779d79b84b556",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אריסא אריסותיה קעביד",
+          "proposedNote": "The distinction concerns customary independent sharecropping versus presumed employment, not every rental arrangement.",
+          "heSha256": "a70e84233cca0603f05e2b422259cc29ade890380f27931547d676e24636cb54",
+          "enSha256": "8ac3630ece11fb0b92ab8b34932c6834f4a1052cc0656073d1bc57cc187c95fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבי שמעון בן אלעזר",
+          "proposedNote": "The field baraita is by Rabbi Shimon ben Elazar; the earlier bathhouse baraita is by Rabban Shimon ben Gamliel.",
+          "heSha256": "b60d2ec72c85459bd0ec9882e8a0c5a7090dfd2c9af29ea92a5ae00c3fdcdf11",
+          "enSha256": "2de7230fa6f787ee2d4537d4ac1a448a3c726078768ee1ba7b7a8556d6f954aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
