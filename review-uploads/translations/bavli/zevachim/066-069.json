@@ -1,0 +1,422 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "66a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "89220acb14928cda64b65a47661b6210959d68e9ad19be2d2b15af075817be65",
+      "proposedDraftSha256": "a13746a7e39ff0a277fdec3d2ece49702ba4f2987c07d85eb4b81a33de1dfc30",
+      "textHash": "cf25478e",
+      "reconstructedSourceSha256": "bbccc95655f2a442f163c973ce49067999dec425d3196bb9c72577fa09ec13ed",
+      "words": 158,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 paired segments plus missing colophon: alternate textual interpretation and pit analogy, reason for distinction, new chapter’s categories of location, designation and fulfillment.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אין צריך להבדיל",
+          "proposedNote": "This is the interpretation supporting the dissenting tradition just reported, not a categorical reversal of all opinions.",
+          "heSha256": "17e34d46599fea3727ff3b25d87aec7ec4283d09d70f6e83982742afdb14fb5e",
+          "enSha256": "a7543ac0a910ef600d7c9bbfa48ecac676feb203152cbfe46814b3893c501de8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מסתברא",
+          "proposedNote": "Ravina gives a reasoned interpretation of the verse rather than claiming the wording itself distinguishes the two cases.",
+          "heSha256": "1a87ba1ee03a597eba1cccb2c7d32c071e8dcc77c31d0edf93b52c6791b25348",
+          "enSha256": "42c76820dfb4bb8dfcd84d6cec6a7a2bd1958723f90df29c7e936fdaff545ab8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כשירה ובלבד שלא עלתה לבעליה",
+          "proposedNote": "Valid status and fulfillment of the owner’s obligation are separate categories.",
+          "heSha256": "8de8a59b181ca54abeb9d1c5f63d5396870e17e3bb5090a7d432d07dcfae68fe",
+          "enSha256": "d2d2773d35d2d08cc5689b2590909d595c5413c19e990d66eadb5b42e59774cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Zevachim 66a g94–g97",
+        "source": "הדרן עלך קדשי קדשים",
+        "translationDraft": "We shall return to you, chapter Kodshei Kodashim.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "efd92f3534a249db55f0c1a054d6d91011e8bc63bddc3a2aae10840e0e1e2ef8"
+      }
+    },
+    "66b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "61950113a5ed8bae7575cc767ebf3c6ecf1d8e6fc74fb448b91420a131d60b21",
+      "proposedDraftSha256": "5b29f2b1c00f58e8e3db6d9a0145c205b82de78504242d28a700075389f9d5da",
+      "textHash": "3188658b",
+      "reconstructedSourceSha256": "68eaae6f7e7459668ebd8b327e5dfb495fb2c35a72357314862d8ccdf5056635",
+      "words": 238,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs: first-versus-last clause distinction, competing readings of changed components, accepted mixed interpretation, Mishnah’s separate validity and liability categories, attributed disagreement.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הא כדאיתא והא כדאיתא",
+          "proposedNote": "The proposed parallel between initial and final clauses is rejected, leaving different components possible.",
+          "heSha256": "641556ce21da1f5cc9b8ac76fc578ea02ac622515998ddac3a3c0f13b371a072",
+          "enSha256": "aacc1839d8ac6eac0a30fd6c2f5675473e71495910f7f3a9c4c0f45650390031",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין מטמאין בבית הבליעה",
+          "proposedNote": "Ritual impurity is distinct from whether the meat is permitted; this is not a present-day safety or health claim.",
+          "heSha256": "5137d7f18ae51c51207eb5203d950fd5c1e72ff77642b453ad11f01751bb5835",
+          "enSha256": "a16e6ee43ece733b9d471b77a6e93acb72d9e962010289649113aa1607ec0879",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שינה את שמה לדבר שיש בו מעילה",
+          "proposedNote": "The analogy contrasts the intended designation’s normal misuse category; it does not assert all legal properties transfer.",
+          "heSha256": "fe8b58f0c514628914918a7c6f791ad945de6da64f936b97b1e0ad5d4af221da",
+          "enSha256": "40fdf6a5174bbb50d23b252b5075c3abf13b141ae6c7db2183d6b898fd6e7bee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "67a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "360c717ea215a2d664f970f11ab3459542462d9aa4e13deb88962d9768c6f919",
+      "proposedDraftSha256": "1ffa0c0dd94bb802f7d4bccddc5b63dd8564efcde4467cbe3ce3504454f571d4",
+      "textHash": "2f65537b",
+      "reconstructedSourceSha256": "23ea28e6bc6da4a3c37497cbc12a489b9e3aac197f7ece52c224204b37aa6d91",
+      "words": 371,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs: competing analogies, additional ownership deviation proposal, Rav Adda’s rule and the distinction over whether symmetry holds.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "duplicate-word",
+          "heAnchor": "לא אם אמרת באשם",
+          "before": "this this is the halakha",
+          "after": "this is the halakha",
+          "heSha256": "1f1818b95827723a1cefb223b4ec4acb2ebdddda177132976654a16aff8790e1",
+          "enSha256": "3d78df2ea90f989d4ed06e3257bff3fb7edcd4e8d77d38ad50402011369c2df0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בשינוי בעלים",
+          "proposedNote": "Rava’s alternative comparison treats changed ownership intent as an additional deviation, not an established equivalent of every procedural change.",
+          "heSha256": "93e6017397c7ba12a56ba71a3c9d587fc6250cf2c38e05da0650379685f98629",
+          "enSha256": "f7e8207d2d769906bd9561846a58be5706253b4945bc28be5e9c9f6e4978ad81",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רב אשי אמר",
+          "proposedNote": "Rav Ashi gives a distinct, asymmetric interpretation; the previous response proposed extending Rabbi Yehoshua’s principle more broadly.",
+          "heSha256": "b6d28cb59dc7f9d0b59ad95bbcf0fd828beafd2ee0cc0cac8bcd62b44abfdab7",
+          "enSha256": "1e9046064e3d4ff2f5b9573934ee05c2358f8a582d3fe4b7fe3c5c4a517deb90",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "67b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fd118845f150190ee3bc8d5fd25fca987e490bd36fd93c3c82d0f553e9c96f40",
+      "proposedDraftSha256": "88031a5e8f4b8cde7a669919ab17bda0728f86cc66a476a3f18b3c56daf8bcbc",
+      "textHash": "5b71c6c6",
+      "reconstructedSourceSha256": "97284b1d709bd64959181bfd60553d9bb3a3563ce1372916b455f3de709e177f",
+      "words": 168,
+      "rangeCount": 15,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs: two- and six-bird uncertainty cases, owner distinction, and opening of one woman’s increasingly constrained vow cases.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "citation",
+          "heEvidence": "חטאת לזו ועולה לזו",
+          "proposedNote": "This is a Mishnah in Kinnim, a tractate divided into chapters and mishnah units; the witness’s folio-style reference should be verified against the exact edition.",
+          "heSha256": "b4b277ba3dd01fe4312520258804b48f332cd93e462e0f3658330cd8f9f84419",
+          "enSha256": "bbb580c55627c23e2f3f68507a990aaf3e77fb0a9b396e8987c32ccbe9292226",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בחד גברא בתרי גברי",
+          "proposedNote": "The proposed change in classification is scoped to the same owner.",
+          "heSha256": "058f8c65744d0c969a9083615cb5b70218e9af259ccbba003fe3e66eb8f248e1",
+          "enSha256": "78f9c657ce7f5e59c05b78ef0533d92152919c94725de48b17df16f79d1bccd3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "קבעה נדרה",
+          "proposedNote": "This opens the next, more constrained vow case, which continues on 68a.",
+          "heSha256": "27de1ac882a9d222b74f66d6cb1f123901b1241b1b110b28d457cee2ef29ae70",
+          "enSha256": "5021a99ee2db57aa9429f280751bb5fca424dd37e6ad3950853f61b5d34964fe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "68a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2c9f05fee8045fb760c376922e99d8d2eae56e1c62137e28940b7e6f633faf92",
+      "proposedDraftSha256": "9559597c0ef802c7ee36dca92fbdbc1e415931a96663c2978a78b1c2d8b965ea",
+      "textHash": "912f3398",
+      "reconstructedSourceSha256": "0fa0bccd173bebfd5e98a9702cd52fa4989a772534ecd6611314a7837cc8220d",
+      "words": 91,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs: remaining vow arithmetic including Ben Azzai’s disagreement, Rabbi Yehoshua’s parable and the decisive liability/fulfillment distinction, new Mishnah’s ritual impurity categories.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "parabolic-context",
+          "heEvidence": "כשהוא חי קולו אחד וכשהוא מת קולו שבעה",
+          "proposedNote": "The traditional parable illustrates multiplication of uncertain obligations, not a zoological claim.",
+          "heSha256": "8928d079454872654317506a0493dcbc3fb44dc2892fc9e434d77d7379471cb2",
+          "enSha256": "c2fce934c1a75fbcb17125a5ae858996e6379d0a2b3a9911f995ec58a5fd30a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לאפוקה מידי מעילה למיסק ליה לחובה מי אמר",
+          "proposedNote": "This explicitly limits the change of status for one legal purpose and does not establish fulfillment.",
+          "heSha256": "08dfea2d17e7240ba356c50ddf4efb66084b586f716b01ff8e83f17a08e16428",
+          "enSha256": "3ded8bf8c2e6e2466185bab137c69fcefd4bece38fc470b427d8d3d39083e929",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "(כל הפסולין שמלקו",
+          "proposedNote": "The opening is parenthesized in the pinned unpointed Hebrew but present in the pointed comparative witness; do not silently erase the variant.",
+          "heSha256": "89bd562e8c70c7d19ed92eb2ae06dfa00c51cd79b06c0fc470c816b10c90159a",
+          "enSha256": "69f40d3b6a56e017f92e2489a49e06d5efaad3d273242cc1542acf7b2687b104",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "68b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "67f07df1cea5f9de1ec201571abeb58e68160a1446885b3940716ff2057c0ac7",
+      "proposedDraftSha256": "ef40ef38c82d6fbc0ce5b1d01e8c4d3bd03f43f0756171ab03e49187c0196b5c",
+      "textHash": "958d9959",
+      "reconstructedSourceSha256": "ef3eb83258ad56a425dd45f89e8e269f24a258c71d733a828b109ea7847b0a2f",
+      "words": 203,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs: separate purity category, Rav and Rabbi Yohanan, red heifer analogy and its rejection, private altar and verse support, proposed meaning of inclusive Mishnah wording.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "פסולו בקודש",
+          "proposedNote": "The category concerns the origin of the disqualification in sacred service, not solely geographical location; a narrower interpretation is debated.",
+          "heSha256": "412291bcc82d1f7742d4f488858646c5ad2ab5b5655e03a8a64d801286a1c1a4",
+          "enSha256": "15efca9115fe148ffbd00e5be3f2fc2f3c0bf43ccd78cfb747d63b691db528cc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מראות נגעים",
+          "proposedNote": "Ancient ritual classifications by a priest; avoid equating them with modern medical diagnoses.",
+          "heSha256": "a1cf001fa461eaed038ef4cc80cf79f032292529dc0c9a8085cc7bcf39a6bf94",
+          "enSha256": "444d40e9d0c84fecc09306470cf2749aee522b5d5a366149e04069c9d13fc203",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "לאו לאיתויי שמאל ולילה",
+          "proposedNote": "The witness parenthesizes the opening particle, while the main text includes it; preserve the textual variant.",
+          "heSha256": "4a556e77c6ca959943aaf8ad18796542da7f0c1090ede7f91f5300e22e5befe9",
+          "enSha256": "6effae81d51d5856752aa47f850c6fb33a95200e520ca41e4dbd7c408e1c429d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "69a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "88b82133ea6ce1a09e3c96e393d60813454357d9ae6cccb54d49ba2cfbc16da6",
+      "proposedDraftSha256": "896912255ad1424865f7e9cca699833606b37f15cdec542fdf75961aa808f87f",
+      "textHash": "28ccbe00",
+      "reconstructedSourceSha256": "ada7f1d599663516ab00f7f50f5243590813d6aad72a046e1a659501a342bdf1",
+      "words": 339,
+      "rangeCount": 31,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs: inclusive rules, corroborating baraita, competing altar retention rules and comparisons, two baraitot on ritual impurity, relevant direction of legal inference, new Mishnah.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מה טריפה שאין מתרת את האיסור",
+          "proposedNote": "Tereifa and carcass are ritual-legal categories; the comparative lifespan gloss is not a modern veterinary claim.",
+          "heSha256": "8e8a3b7df0d3163699bdfda4f344d2d876c890048c62a9af5087a0bd7f1391a1",
+          "enSha256": "1ed27a79ee699bcfca5326543ac85ba0842ffdefaddfb8b8d2ae9d17b5b06e75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "לחייבו כרת",
+          "before": "liable to excision from the World-to-Come [karet]",
+          "after": "liable to karet, the scriptural penalty of being cut off",
+          "heSha256": "b0c1afa91ae363b8ef9a142816f3dc5e0a9e6ae1de713d79c74ca2d877805c08",
+          "enSha256": "48045854e82694f4a813457c43092b64f9a5d19fa71cc622a46b154d9c485b9a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דנין דבר שלא בהיכשרו",
+          "proposedNote": "The immediately preceding argument moves from the outside case to the inside one; the principle compares two cases of procedural invalidity without needing to reverse that inference.",
+          "heSha256": "20d4ba06789b8d87b2468b5e1b35379e8a21e0dbd789220db262319c7c0abcbe",
+          "enSha256": "b22f0f7a013d7041d1235d1ceb069e3a7b188eacc04aba274f35f8c69e70aefd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "69b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ecc3b318d845ff6d50773645d869c0b4864a4e7c8b5eaa25b65c6fd5b22093d9",
+      "proposedDraftSha256": "9dcea39641016cf95d16f309918c5f4ab41a6de5de783abd2f14e6d952345288",
+      "textHash": "6c8dbd23",
+      "reconstructedSourceSha256": "515f98cc91936e1f605fda01e9450b446ac9037aa5c4993757a867846695eaae",
+      "words": 328,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: three Tannaitic positions, dayyo source and alternative verse interpretation, proposed fat-verse contradiction and its resolution, separate exclusion of non-kosher bird carcass.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דיה כנבלת בהמה",
+          "proposedNote": "Dayyo limits the extent of an inference even when the proposed conclusion would be lenient; the gloss saying no more stringent is narrower than the principle applied here.",
+          "heSha256": "977c62850148f36f7ba09a13a9039aee436150ceb5eaeb1a90b140c4da29d568",
+          "enSha256": "f75e16ca48cd2212571add96d0551110aba37a6a03525d82fdb5bf2de7e17854",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "למעוטי טמאה",
+          "before": "i.e., those of kosher animals, impart impurity",
+          "after": "i.e., those of kosher animals, are excluded from imparting impurity in this forbidden-fat case",
+          "heSha256": "c74b6295bc947eb1848e74a4f020389b89040501053b9e892830d183f68d4a04",
+          "enSha256": "dde8b184fcab6269bb27a996ca65fec724a54ceb3d8efeaf9e34fbc3f3e090e6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "נבלת עוף טמא",
+          "before": "This carcass of a non-kosher animal",
+          "after": "This carcass of a non-kosher bird",
+          "heSha256": "4136d0c24212c90bab1c14a239ac0a0f2e19f6ccb690378b5b0e9013b2a46632",
+          "enSha256": "dafb9d832198d862280898e736d1ccac99ac99ef038ad6d29b8835ac07ff4431",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
