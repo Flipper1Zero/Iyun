@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "42a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "91f6bc1ed2521ad2ddbe9c7df5d60a8d65859e36fcf2c0400c9f9d155565ee2b",
+      "proposedDraftSha256": "14ff8054581b2171d55680aa5b7cb85a303e8ae4ce110c39e296cc4e3f49d5c7",
+      "textHash": "9059b876",
+      "reconstructedSourceSha256": "c288033aff44918e45c208d5de89e97481da9bc1b6611bd693efe52af847e622",
+      "words": 340,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: doubtful remains, pedestal, revocation, acquisition decree, stones, shavings, dust, dragon and foliage.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "של מציק אחד ברימון",
+          "proposedNote": "The subject is the maidservant introduced on the preceding side, not the man associated with her.",
+          "heSha256": "7dec57715bbfb5d39ce81c99d3b3fa9c999ffd98de3b2ab8b97c885d174b5b0e",
+          "enSha256": "b998471e046267cc679f941427e5fafcc1809d387ee1b098952c79d4bdf03caa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דלמא מגבה לה",
+          "proposedNote": "Rava distinguishes the substantive effect of deformation from the concern over prior acquisition.",
+          "heSha256": "4c6bb8cdd405ad3f971b1e2416d5bded35ddcbb1fb79a166f2a2b8f23b5f0e12",
+          "enSha256": "8c6bf148f7381ed31126a466eb58b5e2e011566e24af074d9eb638f9a94345c0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "source-type",
+          "heEvidence": "רבי יוסי אומר אף לא ירקות",
+          "proposedNote": "The cited ruling appears in the Mishnah later in this chapter, rather than necessarily an independent baraita.",
+          "heSha256": "dd236fb2fd5f4f30b896af0664647444a4ab998fde938843c376c92b18b765e1",
+          "enSha256": "82e79b56ce4fa41ea42f6176fcfdcbb93d8d441ece2e619fbf969723bc6b7ffd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "42b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5f307a94f2cf8d9d4421baaf01d6cdda2cbd86ef332fb77d081f9cfe7745ecbf",
+      "proposedDraftSha256": "8386126e1fb0df2107a46911579d1e764008e485c1911eaa6194aa088195c394",
+      "textHash": "d644d6f5",
+      "reconstructedSourceSha256": "9cd31cef3fe7e3078bc31846b5e5f4d2f680f339605ca84b1af3fa365430a4b0",
+      "words": 378,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: natural growth, bird nest, misuse liability, chicks, found images, worship versus making, and three exceptional classes.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "source-type",
+          "heAnchor": "קא סלקא דעתך",
+          "before": "this baraita",
+          "after": "this Mishnah",
+          "heSha256": "e15fd24ee9e46b4dcccc0cb7fda94593e547bbb3d7fb3b6d16b675adb3d26d8a",
+          "enSha256": "083569306c1bda89658ea615f26358dca7c61b1c417262c443c39115e83211f6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "גדולים הבאין לאחר מכאן",
+          "proposedNote": "The alternate explanation only defeats the purported proof; it does not settle the original dispute.",
+          "heSha256": "6d04b0533cc1e7dd67c6b369512cad8479481bfacca84a858fc722b4d7228059",
+          "enSha256": "e0c14d02372e244ee52672dbb82b443ecd09fe1adc2ec5f24953f3f0c6155e09",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "וכדרב הונא בריה דרב יהושע",
+          "proposedNote": "The attribution here is Rav Huna son of Rav Yehoshua; the explicit teaching on 43b names Rav Yehuda son of Rav Yehoshua. Preserve both.",
+          "heSha256": "9a50264e8bb663046cd679c6f02fe911b2ff9f3ae76cdd9510d00097b2906f9d",
+          "enSha256": "dccfba6849ff771def983d62f468177ae8cc2903a65e1ae9c9e78e3d43a37dd5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3a86a04ca24802bcdbc7f45a11a8c5ae4653a500b84b46f7a2b869caec5747c7",
+      "proposedDraftSha256": "f3dae5c8fe7427ea597ade3c05156002a2b2227b9eb45c194fe7d06dd3fab94e",
+      "textHash": "b0e4c8da",
+      "reconstructedSourceSha256": "41b23c99ba9b16425dac04eaf1b30e34bdc1790e588003ce8e0ef61d09fb7368",
+      "words": 392,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: found or made images, dragon features, ring, revocation, despair, lunar diagrams, Temple replicas and menorah dispute.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "על שם יוסף",
+          "proposedNote": "The association of Serapis with Joseph is the passage’s own interpretive explanation, not an independently established historical identification.",
+          "heSha256": "6f5f4f34007749593f29ed125957020ba5555bd13f5e72b3e94cfb6165b0fd86",
+          "enSha256": "105d824aa24462592c107578c065cd2d2a63be36e1859e3e534fcf9329a18e8b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בעל כרחו",
+          "proposedNote": "The inference concerns ancient ritual status under compulsion; this narrative is not an endorsement of coercion.",
+          "heSha256": "7d1a53664163d2eb83d34830a16f0117fb94ee1a6d23decb3de84dbb2e9016bd",
+          "enSha256": "fe260191435ddf360148c0325fd13aaa92a2d8fd640ed86c0abc85b12d88db81",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מיניה מיאש מאיסורא מי מיאש",
+          "proposedNote": "Abaye distinguishes abandonment of property from relinquishment of its religious status.",
+          "heSha256": "1f7b2e7f639a6e13313e96fd977989c9bd5062c4a8ba54da49ddddf4c029ec28",
+          "enSha256": "2af2dd947b12ef90e2d9d9a3b35ce2609e5f4b8da15b5d8121870ad505578b53",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "91f7b447443277572397e1b1866b2354ca53a21257ff902c2f738dc8598cbd09",
+      "proposedDraftSha256": "1670ed64c888ccbd8358001aac7930b7c43aeb96095624d589d510d4c024eebb",
+      "textHash": "c04817b2",
+      "reconstructedSourceSha256": "0eb3d3ce06237d9af24fe712ed91f9708282942e06f88417d72dac83a2202b7d",
+      "words": 334,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: four faces, human likeness, heavenly attendants, worship/creation, seals, public suspicion, teaching, vessel surfaces and dust.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "רב יהודה בריה דרב יהושע",
+          "proposedNote": "This explicit attribution differs from the anticipatory reference on 42b; preserve the pinned reading.",
+          "heSha256": "7d7a582595ada96c989d6dfd6996b9e0401b70b4a41a9aa7948cc15056cbece6",
+          "enSha256": "5476d13150725b478e1caf955cca3007b593a8f6bf66e0a18e084abe1ae6bad7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אחרים עשו לו",
+          "proposedNote": "The subsequent seal and public-setting discussion qualifies the proposed distinction between making and keeping.",
+          "heSha256": "98b56c74128398560150f69c19e443d9d7a83c51b320420757cf147162ff5f03",
+          "enSha256": "e91a8f74dbf7bab331e4409cceb29f8d9febc6cf4564ad7ab112c722cf254925",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "להתלמד שאני",
+          "proposedNote": "The learning rationale is a separate response concerning Rabban Gamliel’s diagrams, not a general license for unrelated conduct.",
+          "heSha256": "7396535e4f12ebe145021065c6ae914e5c0c74753e940212f3a4cc498fedd9c6",
+          "enSha256": "2f3d6b3d9fce92167c992e83c38b1890f7c1bc4e19aeaa592bd50676cc20ee4a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "75253cf53c8dca645e11312011310f449e19a183839fb38af7546f0c0c2fd3f0",
+      "proposedDraftSha256": "74473539a245dfcf9798a2f3ee1ca15439ffe80a925832d2db94cfa8032c4b89",
+      "textHash": "fb357a1b",
+      "reconstructedSourceSha256": "bd61ef807cc5e005f04d2c0a3e11ce037647ae970fde3df6061e66946a8627ea",
+      "words": 466,
+      "rangeCount": 37,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: Biblical disposal proofs, Kidron locations, serpent ownership, David’s crown, testimony and runners.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לבודקן כסוטות",
+          "proposedNote": "The passage invokes the Biblical ritual ordeal as a literary comparison, not a reliable test of guilt or modern medical or legal advice.",
+          "heSha256": "53c97615000bf8830e26285496b8b83e83459689f22a019936e5aa9e1617ebc6",
+          "enSha256": "b2f981dfc1d0371ff953ef5b890f43f31be51f265474de862855731a9e5610b7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "כדתני רב יוסף",
+          "before": "Rabbi Yosef teaches",
+          "after": "Rav Yosef teaches",
+          "heSha256": "68088dc448b06526fa81d5852b41c78fa149acd21e719e3f152d78ac16ad26cc",
+          "enSha256": "a7392833d8ba090f6b4a9d91872b8b80a5cbe53f9d171654a214c643900d90d4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נטולי טחול",
+          "proposedNote": "The runners’ unusual physical description is an ancient narrative, not medically supported performance advice.",
+          "heSha256": "46647ebb833accd287879be022e9333f9305120710dd9fe247ba79c54dbe5e8c",
+          "enSha256": "429bc04c1976a6c70508a1c35530a05b7760e1650daebd0870030ac9e3973cd7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f20ddf1b85e0fcd960fc0d2732df8f74ba4c22e4540b37b012175d36ba7bcbae",
+      "proposedDraftSha256": "a06c33a49efc8b84e5cb8b90ddc931973bf0c613ffee28d2593c291c765680cc",
+      "textHash": "13921289",
+      "reconstructedSourceSha256": "8487c36e67b646afcdfe39543e54fc61c44d83861bb85768e738bbfdabdaaedb",
+      "words": 363,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: Aphrodite bath, Torah speech, ritual treatment, four proposed deceptive replies, favor, continuing contempt and decorative status.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "היא באה בגבולי",
+          "proposedNote": "The argument concerns the relation of the bath and statue; the text does not expressly date their construction.",
+          "heSha256": "4ce5ae3eadac0b6d63449c260dea78a077725d0bfac650e255b9d8ecba59d683",
+          "enSha256": "7fca46784cb87dd57af7a39e18adf3f75b9ed4f2777c3d1bda9efd81bdf4a1bb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כשיצא אמר לו",
+          "proposedNote": "The baraita places even the statement about not answering in the bath after leaving.",
+          "heSha256": "ecbbeea8dd5d7cae863bfee0d4af59b04a9b9cac9ac4fe5cde144d442c940e50",
+          "enSha256": "5d98d6009df8dc637e25239467493542bfe1b721f639dbccbb5d5c932318b5b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל שעתא ושעתא בזלזולא",
+          "proposedNote": "Continual ordinary degradation is contrasted with a temporary expression of anger at an object still worshipped.",
+          "heSha256": "02372d0a83c415acb9d42b55ce27b89f074b1d13ad61036e12517c2cff235677",
+          "enSha256": "750bc19e34976ea1ef7ca2b937f772f1211d90f784fbc620490de75e98216c72",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4b64f65813ff4dc65a8436d5c6e2bf26aa1ba01a7e002c7803eaf7e2a5e3fbe8",
+      "proposedDraftSha256": "bd4da9697d5e614e51131b6ca738d3ef887de2a188d26a80f3e02dd6dc0159ca",
+      "textHash": "890539da",
+      "reconstructedSourceSha256": "382e4c7cdcb495bc740afe97eb78cad086386e033f9554355fb683e4aa488287",
+      "words": 120,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: mountains, coatings, verse exclusions, human agency, Rabbi Akiva’s signs and rejected coating distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הן מותרין ומה שעליהן אסורין",
+          "proposedNote": "Distinguish natural land from applied materials in this legal classification.",
+          "heSha256": "b49deceee349f9f154b2d4141070d8679d1d8e30fe57091695e29572767cd4e0",
+          "enSha256": "f173380630a5cda3dc8e231a0c2e1eeffc3284b725a7789e67e936af9e99fb8d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "תפיסת ידי אדם",
+          "proposedNote": "Human involvement is the operative expression in the text; the next side examines planting before worship.",
+          "heSha256": "367a83c11502ff64fb89f60b7e4cdf08e653caceb1cdbbad16a7878a89c0698a",
+          "enSha256": "0075fd3d6e3acd892fa38f862c210868ef9b90ba3e006b1cdf2973ad226090c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ציפוי הר כהר איכא בינייהו",
+          "proposedNote": "The coating explanation is only Resh Lakish’s proposed disagreement, rejected immediately afterward.",
+          "heSha256": "f390f1f9f19d613521a137eee3aff8fed30d2c76ac0b48c7efe67ee1813571f3",
+          "enSha256": "e17e27271d7122965db69509ba042861ddc66febd5fc2703ab479af2884fa441",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2237dc0e04003203bee931df07da88bbfb2a5c827809feaf4ffe486489bb6101",
+      "proposedDraftSha256": "26fc7e56e83f98b5ce1989edeca5fe677fc528b418a2beb748a622938ac19fc5",
+      "textHash": "af563dea",
+      "reconstructedSourceSha256": "7be6b8cda780a77be80349e5c06d521cf7cea6ff72a41c36c3f146c924237ab3",
+      "words": 339,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: later worship, human planting, two ashera verses, conditional derivation, Biblical conquest sequence and doubled verbs.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואשריהם תשרפון",
+          "proposedNote": "The initial citation is later unpacked as an indirect derivation through the surplus hewing verse.",
+          "heSha256": "3e36c6b62105bb78956a3cdbefad42a1ef46d442d4c72535cf1e717835070974",
+          "enSha256": "7973c4ae3453652af7b3d00f392e71fe4eb5c77cc6ad529de98a65bf14200a75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "גידועו אסור ועיקרו מותר",
+          "proposedNote": "The removed growth is distinguished from the original base; this is more precise than a simple trunk versus root contrast.",
+          "heSha256": "93bf7303e199802b80abf947217088438b827c743815e6da557d93ce0cfa6fe5",
+          "enSha256": "c465121936ec50c31afe81d0991a2701882af1c51622da957314f1961270cf95",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כיבוש ארץ ישראל",
+          "proposedNote": "The discussion interprets the Biblical conquest account and its textual priorities, not contemporary instructions to attack people or religious property.",
+          "heSha256": "cd6d50f95b55e60769bbf107693f132a5aaad3d9804caeebce4883a907f31700",
+          "enSha256": "88500d0ceb87d3ecb5cf99fb2ef8425990e83357731df19627ecb13279a19308",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
