@@ -1,0 +1,423 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "94a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1eb94141123885487d8b000edb3e6720a134b725f643ddc907dc93877e8d2170",
+      "proposedDraftSha256": "452cb610730ba45f5acb1616a1db07ab07b557de32fa192816c808f3362a0ef7",
+      "textHash": "a3c2b89d",
+      "reconstructedSourceSha256": "b3f35fdbdbb073e0acfba688f68812ce281def9d691df14e5d61cb76037cbb75",
+      "words": 290,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs and untranslated colophon checked: partner waving versus semikha, honor of High Priest, bread molding and baking.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "reference",
+          "heEvidence": "קרבנו לרבות כל בעלי קרבן",
+          "proposedNote": "The pinned editorial reference is Leviticus 1:3; the specific phrase about placing hands upon one’s offering is in Leviticus 3:2.",
+          "heSha256": "eb4677dd9ddb61ec3104f0931ed800d98932ef90ad23beae9e85606a6976053c",
+          "enSha256": "109f52907f4dc4331dd2b844745027e21e73efe2af394f59423ba21b0a7ef577",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הגיע למחצית הכבש אחז סגן בימינו",
+          "proposedNote": "The source describes assistance halfway up the ramp without explicitly stating fatigue; this is a historical ritual account.",
+          "heSha256": "86bf7af92cfb0561af3840c060ce01b749316147e58a36720adf5797ce9f6cd1",
+          "enSha256": "868880074d46cde53d5efbbea130ebe799f3432576acfc770e77a4ca127740e0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ושמת אותם ... אותם",
+          "proposedNote": "The longer plural expression is interpreted to support the showbread pairing and the exclusion of the Shavuot loaves, not a single derivation.",
+          "heSha256": "b3461181ed02424d9cfed31ee7fdb3b372013567684ec8efff953dee34b5b602",
+          "enSha256": "d8434f819e02ed92825e419366793f8f04daca0e1c524e23fa89d10408935df3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Menachot 94a g160–g164",
+        "source": "הדרן עלך פרק שתי מידות",
+        "translationDraft": "We shall return to you, chapter Shtei Middot.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "5b4b958eb761795f0babc87db33aff8b020460c643ebb03003075d586ac70c2e"
+      }
+    },
+    "94b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1bc389545742c426be47b59cc23b2e0f4ad0e3de68ebe16a500e70781a2a42a3",
+      "proposedDraftSha256": "ab78cdc354f44baba15bf0c8128138a3a33c9515ebb9799e3bab4efef533f9ca",
+      "textHash": "0c50355a",
+      "reconstructedSourceSha256": "b25d495fa694f2191908be768a57e115d7841cb2f6643cdae698ec4911fb8452",
+      "words": 174,
+      "rangeCount": 14,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: competing loaf shapes, bowl platforms, rods, curved supports, weight, floor or table support, reciprocal stability.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "interpretation",
+          "heEvidence": "כמין תיבה פרוצה ... ספינה רוקדת",
+          "proposedNote": "These are analogical shapes; the precise cross-section and construction detail are inferred, not stated as exact dimensions here.",
+          "heSha256": "b5350a132df425e12f986d580a0cbed558d7d831d28201194f428f9e228e11ef",
+          "enSha256": "0a114b68690c5037258957925be3e4f7dae5a01518291a7fc6e2a9c71e3d6b87",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מקום עביד להו",
+          "proposedNote": "The source says a place was made for the bowls; its exact placement on or at the side is supplied by interpretation.",
+          "heSha256": "cca91f2e575fab136784986f0f5d682738b6b38f718092a368ba09d0ef53c140",
+          "enSha256": "bceeccc4e7be7f47637ac6301201e5e4bcb673d5f8e34d1de1d950bee23d73fa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "לדברי האומר ... סניפין",
+          "proposedNote": "Rabbi Abba bar Memel distinguishes panels on the table in the boat model from floor supports in the open-box model.",
+          "heSha256": "657561ddeaaeacb1c8a200573971b8f240dded29d71ef34c4b73c2073976ac79",
+          "enSha256": "adabd45669d2b1750c45c12a9f9f296fbaa250a94dff7b76f59ee273b6127f10",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "95a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3dc3f094267926828575c9f478b43096bddf33fbfbbac6f7bb6a6f8cf91d37e8",
+      "proposedDraftSha256": "4e31a8a99d3e63ecd45904923f045038850d25b098aaafe364c380a4313ae64c",
+      "textHash": "bbd53d4a",
+      "reconstructedSourceSha256": "4664fef13b546bd2dd06be8305492db237d33ceabee7fd34f9be9ab2bfdc5ebf",
+      "words": 355,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: mold counterexample, traveling and removed bread, two transmissions, night departure, curtain removal and ritual-status disagreement.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "חד אמר נפסל וחד אמר אינו נפסל",
+          "proposedNote": "The source does not assign the two initial positions to named speakers individually; maintain this throughout.",
+          "heSha256": "ebf55793a40dbd2d9181026edd7e083959511112959ead24bbecdf8f3feb49ae",
+          "enSha256": "ce39e9b2b2cbb62379aca10637bbf4c10d6aca4525f8e19575086e0f1a4977ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ולא פליגי",
+          "proposedNote": "Ravin’s reconciliation supersedes the proposed disagreement about removed bread, but is a distinct transmission from Rav Dimi’s account.",
+          "heSha256": "1b89282fe5f15bbe68a8f631a3b1b130a3c72ef7e5af5f095913022b44c3aa1e",
+          "enSha256": "3f0bc51f11b8ee0e15955031fc5b7a17be140125eb3d6c0e1e360b12f9ab749e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "זבין ומצורעין",
+          "proposedNote": "These are historical ritual-status categories and camp restrictions, not public-health or modern medical guidance.",
+          "heSha256": "b69864533feea1d77a032fa784d9fab36cbdcc779e090a5fe637bcd3d1c07233",
+          "enSha256": "a46133536413a823822cb32adc7feb28bab876cc7e878f8223093913946bf98a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "95b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c158b5260b941af70dd08127c94d5df99aad891c4fe5b2ce7fbbe8d7702e971d",
+      "proposedDraftSha256": "b550a1594faa6a0ec1cb91f562ee58d9b3f3701da3f8706dc7bbb5fd1ca2ca7b",
+      "textHash": "fb6a304a",
+      "reconstructedSourceSha256": "3217e0b95fa9246dd9d8f080682eb8cb4c7468bcac52882ed799ce5370de6c48",
+      "words": 331,
+      "rangeCount": 14,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: historical ritual exclusion, preparation inside/outside, oven and dry-measure consecration, two Shabbat positions, rejected David derivation.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "במקום זריזין",
+          "before": "ensure they do not become leavened",
+          "after": "oversee the required preparation carefully; the source does not specify avoiding leavening for both breads",
+          "heSha256": "f5bbc559765b7dfe7eff69a2eecf4e5c8f2ad8c05280ab23249f00aed73f2bb7",
+          "enSha256": "97681d291912cf42cea6ccae28f942cd34ccc489bec72975566a856f34a39292",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין זבין ומצורעין משתלחין",
+          "proposedNote": "The Paschal context distinguishes liability from permission; the curtain-removal interpretation is attributed to Rabbi Eliezer rather than generalized beyond the ritual discussion.",
+          "heSha256": "3348364994ee0884c33b56e440cbdae941136607d80c73fa8b423a49d6770ea0",
+          "enSha256": "314d174b6f2f2dfd119d91e0b6d4fdd11b29cc54596950eae002ef68ec07ec44",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לחם הפנים המוסרים מלפני ה׳",
+          "proposedNote": "This objection overturns the proposed scene of David finding the priests baking; the resolution about danger follows across the page.",
+          "heSha256": "756928622697d5cc9a2d2b0cfc7acdced329105d162de0dc1415edbebb33673c",
+          "enSha256": "7671f548fc71bfa86f6b02116c05dce506e3f00377198412419d65254eade74e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "96a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "715556283fd7bd2cf1c5805dfe62a7bea0fadb27ae200458c9671709c139a91d",
+      "proposedDraftSha256": "930dbc880c6744d4679534e2f9a0285bd501f8cf78e781821327913ed4d21e7c",
+      "textHash": "cd687c67",
+      "reconstructedSourceSha256": "a993e197002ee3fa03da764f2fcbf0ff43850545f80e4c7c0359023ca630cb32",
+      "words": 420,
+      "rangeCount": 21,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: David’s danger and tradition, High Priest preparations, dimensions and mnemonic, bowls disputed, table height, support rods and vessel source.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "וארבעה סניפין של זהב היו שם",
+          "before": "which stood on the ground and rose above the height of the Table",
+          "after": "with their vertical placement depending on the shape account discussed on 94b",
+          "heSha256": "c6141b41216f05094f30a4d19de64d740f287733623d5c68a05e3237cb323c81",
+          "enSha256": "022bd028916e349db1cb1dc56da0414585ce6b6daeae9c4d16a5a900a99ed334",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "reference",
+          "heEvidence": "ונתתה על השלחן לחם פנים לפני תמיד",
+          "proposedNote": "The verse is Exodus 25:30 as the English identifies; the pinned annotation inline points to 25:12.",
+          "heSha256": "2f5d82351019d5930cdba2db7c8356acd0a5a640fffb00d0872640839307e119",
+          "enSha256": "4a201c238f8c09a967219988a9596f5439779c508326299f8d3ad61b69c9d794",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "כיון דלא הוי טפח",
+          "proposedNote": "The gaps together were short of one handbreadth, not nonexistent. The height figures are therefore nominal, not exact engineering measurements.",
+          "heSha256": "ce1eea1bab7d0bd9b7cd237b06b407f2b531614039b3e7f9be4ac770731ab4f9",
+          "enSha256": "96b49553425cbe86896136c4f8769fefb87c7be3acc75dc16c3803bd663dbd1c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "96b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c334187c4685b3684db0f9475ff7b95950b6f74ff05eea4dbb3a3ec2b96e60b2",
+      "proposedDraftSha256": "204cfbaeab698d5f4cfc7b9aa22da7edbcf68d8c2c2e2f6be38219844e7f7689",
+      "textHash": "93273466",
+      "reconstructedSourceSha256": "5074de1ce1424da0abafdbe1e61af3be8776f56ab6e1f972138afcd7706910e4",
+      "words": 212,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: frame positions, reversible board question, vessel mobility, pilgrimage display and miracle, gold-cladding status and questions.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "טבלא המתהפכת טמאה",
+          "before": "only rounded utensils are susceptible to ritual impurity, but not flat utensils",
+          "after": "wooden receptacles ordinarily contract ritual impurity, whereas ordinary flat boards do not",
+          "heSha256": "34034ae588c50cb46d0f7e5659b6ac33f68a0dc82b4734ddc7ce21f421aa8b1a",
+          "enSha256": "eb456e38e5bd7e865c2dfd072f186498681e96962699d57b0ede3dfeb80b8286",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נס גדול נעשה בלחם הפנים",
+          "proposedNote": "The persistent warmth is reported as Rabbi Yehoshua ben Levi’s miraculous account; no contemporary food-preservation inference follows.",
+          "heSha256": "75732acf6818d4dc777be4b58a7a2e0081fa81b006ef94c75e161732971a11eb",
+          "enSha256": "a3c4db5a4996e05a35a3e5a0bb737a589ad615e644ec6fe4fc13ced8906d612f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "רבי יהודה אומר מקום הנחת חתיכות",
+          "proposedNote": "Yehuda’s words specify an area for pieces, not explicitly the witness’s added phrase as well. Preserve the competing threshold.",
+          "heSha256": "433c6a16df1c053301cedcf9eaeb4171cd603618ca68720044142db9736866a1",
+          "enSha256": "2cba9c8a26439da40331d3eb596ca162981c1368b6395ba17ec54aa20ca4c74a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "97a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "495624b20e51af60191f080c0ce9f197dc0b0687c0e40cdd7792b2ecf8625946",
+      "proposedDraftSha256": "6d15c0838591ada6e84e5089879770ff822fea51c6f3808d1318ce7d35e7fca4",
+      "textHash": "8f0cf446",
+      "reconstructedSourceSha256": "3bf2203fda6274463e2a61a2723cbdaf53ddca622cbfeccf1a09751fb2f03677",
+      "words": 319,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: cladding negation, wood classification, altar-to-table homily, implements, Rava’s retraction, rod counts and cubit sources.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "אכסלגוס ... מסמס",
+          "proposedNote": "The relative importance of the woods is explicit, but precise species and commercial grades remain interpretive.",
+          "heSha256": "e83b714155c0b0d85259e7eabd5c9905454f5a4a6bf6120bf6f2f1dfbcd9e16d",
+          "enSha256": "85975b5fe23abb9b8bc719c4368f5bbaa3b55bec37c51ace54113ebfe24da538",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מניחן לארכו של שולחן",
+          "proposedNote": "The text states along the table’s length. A two-handbreadth central space is specific to Rabbi Meir’s table dimensions.",
+          "heSha256": "0034ba8a2bbc507c5bad78b836b061524fbea79e29d147dadf90104c0ffeb02e",
+          "enSha256": "33fe4265474bfb0ae88e127068f6667d03024485fcc93e6c447401b9c14f4b74",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בכי האי שיעורא לא מיעפש",
+          "proposedNote": "This is the historical ritual rationale for timing rod placement, not general modern advice about food safety.",
+          "heSha256": "c030265e8a02cd019bc66197b416088f2a30bbbc4ac7a6ee6b74ffa655d3c78e",
+          "enSha256": "b301c975e32754b3cf44ab10486067c9bc75f3f4f22e1e5b6c51e54d9cb47df6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "97b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4db2d616b108629f7d8206b599c587105fb5fb5afb779d094297ce895e893b8a",
+      "proposedDraftSha256": "38dfe0455a62d6f477f18da80fe450476ee8dac40938f59a3657df3b987eed62",
+      "textHash": "909efb71",
+      "reconstructedSourceSha256": "9fd87c9f74e6d0301f989ac0a68f933585fb0111105e9b4d4f1e3f0787e48a72",
+      "words": 430,
+      "rangeCount": 29,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: cubit interpretations, 54 versus 60 handbreadth temporary calculations, red-line contradiction, insets, hearth area and courtyard sum, provisional correction.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "כמה בציר לפלגיה דמזבח תלתא",
+          "before": "how many handbreadths is the surrounding ledge short of half the height of the altar?",
+          "after": "how many handbreadths does the surrounding ledge lie above the midpoint?",
+          "heSha256": "75abddc6def84fd0f3f8ffac7f07d16bb34e388a62584cc82f5abe84b7eb584e",
+          "enSha256": "25b2023366ccd63929f93f506ff699a9763a75c2f1b6e13a810732484b9043ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "כמה בציר לפלגיה דמזבח ששה",
+          "before": "how many handbreadths is the surrounding ledge short of half the height of the altar?",
+          "after": "how many handbreadths is the ledge above the midpoint?",
+          "heSha256": "362da4485ab55b266f3dd09c182e830257ed963c105bca2099fc1d2a84ff3286",
+          "enSha256": "7ebb96fe0c98b07fc9f73122b10708a5ce1a2ae7c05dbc5e154490c71e4c5583",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "שית מינייהו מעיקרא באמה בת חמשה",
+          "proposedNote": "Six short cubits reduce the overall base dimension by six handbreadths, equivalent to one normal cubit. This is a rejected proposal, not the final specification.",
+          "heSha256": "ef62cef69f4051d1debf8ff57e2546e82ac86f518622b226ae8de095094134fa",
+          "enSha256": "21a40a0858bdc3144d677e102db1e9806ae7f2400ab5a6a4613937a952d29521",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
