@@ -1,92 +1,115 @@
 {
   "dapim": {
     "102a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "If he could have sprinkled properly, why does the baraita teach that the meat is not susceptible to food impurity?",
           "end": "g7",
           "start": "g0"
         },
         {
-          "cat": "answer",
-          "en": "The baraita refers to piggul rendered during slaughtering, when the blood never stood to be sprinkled.",
-          "end": "g14",
+          "arg": "a1",
+          "cat": "question",
+          "en": "Does the earlier baraita refer to improper intent at sprinkling?",
+          "end": "g11",
           "start": "g8"
         },
         {
+          "arg": "a1",
+          "cat": "answer",
+          "en": "No; it may instead refer to improper intent at slaughter.",
+          "end": "g14",
+          "start": "g12"
+        },
+        {
+          "arg": "a2",
           "cat": "question",
           "en": "But if piggul occurred during sprinkling, is the meat then susceptible to food impurity?",
           "end": "g23",
           "start": "g15"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Challenge: the baraita should distinguish within the animal case itself, not contrast it with the meal offering.",
           "end": "g42",
           "start": "g24"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Even if piggul arose during handful removal, the counterpart to slaughter, the meal offering is susceptible to food impurity when its flour had already been fit before designation.",
           "end": "g66",
           "start": "g43"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Ashi reports before Rav Nahman: actual overnight delay or piggul during sprinkling need not imply prior fitness, since his reading deems possible redemption done but not possible sprinkling.",
           "end": "g92",
           "start": "g67"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Objection to Rav Ashi from the Me'ila mishna: liability for misusing consecrated property depends on whether the priests once had a fit time to eat it.",
           "end": "g115",
           "start": "g93"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Yehoshua lists disqualified offerings that did have a fit time, such as those left overnight, impure, or removed from the courtyard, and those that never did.",
           "end": "g141",
           "start": "g116"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "The objection reads ‘left overnight’ as both meat and blood remaining unsprinkled; perhaps potential sprinkling alone removed misuse liability.",
           "end": "g157",
           "start": "g142"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The mishna refers to cases where the meat left, became impure, or was left over only after the blood was sprinkled.",
           "end": "g166",
           "start": "g158"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "The objection presses the proposed answer: if both meat and blood remained overnight, would liability then apply? The wording ‘had a time’ suggests potentially permitted meat too.",
           "end": "g187",
           "start": "g167"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "The mishna should have said actual fit time, not potential fit time, to avoid this difficulty.",
           "end": "g206",
           "start": "g188"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "Rav Ashi replies: misuse is about sanctity, while impurity-transmission is about food status, so the two cannot be compared.",
           "end": "g228",
           "start": "g207"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Food impurity turns on whether the meat acquired food status: actual valid sprinkling can confer it; mere readiness, though enough to end misuse liability, does not suffice here.",
           "end": "g265",
           "start": "g229"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "The Karetot Mishna opens with discovery before slaughter: Rabbi Meir returns the provisional guilt offering to the ordinary flock. The Rabbis’ view follows on 102b.",
           "end": "g286",
@@ -96,137 +119,160 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "708cba1d",
-      "version": 2
+      "version": 4
     },
     "102b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The Rabbis say the provisional guilt offering grazes until blemished, is sold, and its proceeds go to communal gift offerings.",
           "end": "g6",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Eliezer: it should be sacrificed, since if not for this sin it would atone for another sin he unknowingly committed.",
           "end": "g22",
           "start": "g7"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "If he learns he did not sin after slaughter, the blood is poured out and the meat burned; if the blood was already sprinkled, the meat is eaten.",
           "end": "g33",
           "start": "g23"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Yosei: even if he learns while the blood is still in the cup, the blood is sprinkled and the meat is eaten.",
           "end": "g42",
           "start": "g34"
         },
         {
-          "cat": "statement",
-          "en": "Rava: Rabbi Yosei follows Rabbi Shimon, that blood ready to be sprinkled counts as sprinkled, so the meat is permitted.",
+          "arg": "a1",
+          "cat": "attack",
+          "en": "Rava’s explanation aligns Yosei with Shimon’s rule that blood ready for sprinkling counts as sprinkled, challenging Rav Ashi’s prior distinction.",
           "end": "g56",
           "start": "g43"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "A report from the West in Rabbi Yosei bar Hanina’s name offers a competing explanation: Rabbi Yosei holds that the service vessel sanctifies disqualified blood for altar use even initially.",
           "end": "g78",
           "start": "g57"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rav Ashi asks Rav Kahana why leftover meat and the unburned red heifer are susceptible to food impurity, if material destined for burning already counts as mere dust.",
           "end": "g107",
           "start": "g79"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Kahana: the regard for the sanctity of the sacred still makes them susceptible to food impurity.",
           "end": "g112",
           "start": "g108"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Ravina: granting that sanctity regard applies, does it also count first- and second-degree impurity, as a food item would?",
           "end": "g131",
           "start": "g113"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "This would resolve Reish Lakish's dilemma about whether a dry sanctified portion of a meal offering counts first- and second-degree impurity.",
           "end": "g148",
           "start": "g132"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Reish Lakish's dilemma concerns Torah-law status, while the leftover and heifer cases concern only rabbinic law, so no inference follows.",
           "end": "g157",
           "start": "g149"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Mishna: one who vows a shallow-pan meal offering but brings a deep-pan one, or vice versa, has not fulfilled his vow.",
           "end": "g174",
           "start": "g158"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Mishna: a tenth of an ephah designated for one pan type but prepared in the other is invalid.",
           "end": "g185",
           "start": "g175"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Mishna: one who vows two tenths in one vessel but divides them into two vessels has not fulfilled his vow, and the reverse likewise.",
           "end": "g208",
           "start": "g186"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "If the speaker designates these particular two tenths for one vessel but uses two, or designates them for two and uses one, the departure from the specified offering invalidates it.",
           "end": "g222",
           "start": "g209"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Mishna: if someone is reminded of his vow to use one vessel and then complies, the offering is valid; otherwise it is not.",
           "end": "g244",
           "start": "g223"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Mishna: two offerings of two vessels, if mixed into one, are valid only if a handful can be removed from each.",
           "end": "g269",
           "start": "g245"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Gemara: the mishna must teach both the pan change and the vessel-count change, since each case alone might be read as the other.",
           "end": "g308",
           "start": "g270"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Baraita: a meal offering different from the vow is not a fulfillment, though Rabbi Shimon holds it fulfills the vow.",
           "end": "g325",
           "start": "g309"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The Mishna discusses a designated tenth of an ephah prepared in the wrong kind of pan; it is invalid.",
           "end": "g328",
           "start": "g326"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Objection from a baraita: a service vessel does not sanctify flour brought in a different vessel than vowed.",
           "end": "g334",
           "start": "g329"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Abaye: the baraita is understood as saying the vessel does not sanctify the flour for sacrifice, but does sanctify it for disqualification.",
           "end": "g342",
@@ -242,101 +288,125 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "8bd2aa9f",
-      "version": 2
+      "version": 4
     },
     "103a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "A meal-offering type that was fixed at the time of the vow binds him; a type named only at designation does not.",
           "end": "g7",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Deuteronomy 23:24 is cited: 'according to what you vowed' refers only to the terms of the vow itself.",
           "end": "g15",
           "start": "g8"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Aha bar Hanina transmits Rabbi Asi’s report in the name of Rabbi Yohanan: only what was fixed when vowing, not when designating flour, binds the offering to that type.",
           "end": "g43",
           "start": "g16"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Mishna: one who vows a barley meal offering brings wheat; a flour vow brings fine flour; a vow without oil or frankincense is supplemented.",
           "end": "g63",
           "start": "g44"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Mishna: a half-tenth is completed to a full tenth, a tenth-and-a-half becomes two tenths, and Rabbi Shimon exempts him altogether.",
           "end": "g79",
           "start": "g64"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why is the vow to bring a barley meal offering valid, when it seems to combine a vow with its retraction?",
           "end": "g84",
           "start": "g80"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Ḥizkiyya: the mishna follows Beit Shammai, who attend only to the first statement, as in the nazirite dispute of Nazir 9a.",
           "end": "g111",
           "start": "g85"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Yohanan allows a Beit Hillel reading: the speaker confirms that, had he known barley was not valid for this offering, he would have vowed to bring it from wheat.",
           "end": "g131",
           "start": "g112"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Ḥizkiyya: the mishna covers only a barley vow, not a lentil vow, which is invalid.",
           "end": "g146",
           "start": "g132"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "If Ḥizkiyya follows Beit Shammai's principle, why would barley and lentils differ at all?",
           "end": "g168",
           "start": "g147"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Ḥizkiyya retracted his explanation and adopted Rabbi Yoḥanan's reading.",
           "end": "g170",
           "start": "g169"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Why did Ḥizkiyya retract? The mishna should have used the more novel example of lentils.",
           "end": "g187",
           "start": "g171"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rava: the vow takes effect because one may err; one may err about barley, but not about lentils, so the mishna uses barley.",
           "end": "g198",
           "start": "g188"
         },
         {
-          "cat": "question",
-          "en": "The Gemara challenges the reported lentil ruling: on Rabbi Yohanan’s Beit Hillel reading an error about barley is plausible, but not one about lentils.",
-          "end": "g223",
+          "arg": "a5",
+          "cat": "statement",
+          "en": "Yoḥanan’s reported lentil ruling appears to go beyond Ḥizkiyya’s barley case.",
+          "end": "g204",
           "start": "g199"
         },
         {
-          "cat": "answer",
-          "en": "Rabbi Yohanan himself does not validate lentils; he argues only on Hizkiyya’s former Beit Shammai assumptions, challenging the inference from their omission.",
-          "end": "g236",
-          "start": "g224"
+          "arg": "a5",
+          "cat": "attack",
+          "en": "Yet under Beit Hillel one might mistake barley for a permissible ingredient, but not lentils.",
+          "end": "g222",
+          "start": "g205"
         },
         {
+          "arg": "a5",
+          "cat": "answer",
+          "en": "Yoḥanan addresses the earlier Beit Shammai argument on its own assumptions rather than validating lentils himself.",
+          "end": "g236",
+          "start": "g223"
+        },
+        {
+          "arg": "a5",
           "cat": "attack",
           "en": "On that alternative Beit Shammai reading, the Mishna need not mention lentils, an apparent retraction; its novelty is that the opening words govern even in the barley case, where a mistaken initial undertaking is plausible.",
           "end": "g269",
@@ -346,203 +416,237 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "aa888b59",
-      "version": 2
+      "version": 4
     },
     "103b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Ze’eiri requires independently uttering ‘minha,’ not merely the construct ‘minhat se’orim’ or a promise of barley; Rav Nahman teaches this ruling.",
           "end": "g18",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rava objects to Rav Naḥman with a mishna on fine flour, asking whether it concerns a vow lacking the term meal offering.",
           "end": "g29",
           "start": "g19"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rav Naḥman replies that the mishna's case is one where the vow explicitly says meal offering.",
           "end": "g32",
           "start": "g30"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rava raises a second mishna case, a meal offering without oil and frankincense, asking the same question about omitted wording.",
           "end": "g43",
           "start": "g33"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rav Naḥman again answers that the case is one where the vow explicitly includes the term meal offering.",
           "end": "g46",
           "start": "g44"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rava brings a third mishna case, a half-tenth vow requiring a full tenth, and asks the same question about the wording.",
           "end": "g56",
           "start": "g47"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rav Naḥman answers that the vow in that case did state the term meal offering.",
           "end": "g59",
           "start": "g57"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Rava asks: if so, why does the mishna's last clause about a tenth and a half matter, since a meal offering was already stated?",
           "end": "g81",
           "start": "g60"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Naḥman explains that the last clause is needed for a vow of half a tenth plus a tenth, which requires a second tenth.",
           "end": "g110",
           "start": "g82"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Rava asks why Rabbi Shimon exempts someone who did not vow like volunteers, if the term meal offering was stated.",
           "end": "g120",
           "start": "g111"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rava explains that Rabbi Shimon follows Rabbi Yosei, who holds that the end of a declaration also counts, so the vow fails.",
           "end": "g134",
           "start": "g121"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The Mishna allows sixty tenths in one vessel; a vow of sixty-one divides into sixty and one. The first tanna compares the community’s sixty-one tenths on the first day of Sukkot that falls on Shabbat.",
           "end": "g186",
           "start": "g135"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Rabbi Shimon objects that the reasoning fails, since bulls and lambs offerings do not mix, and mixing only works up to sixty tenths.",
           "end": "g204",
           "start": "g187"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "The Rabbis ask Rabbi Shimon whether sixty tenths really can be mixed while sixty-one cannot.",
           "end": "g212",
           "start": "g205"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rabbi Shimon explains by analogy with ritual baths that the Sages' measures work this way, with a small shortfall disqualifying.",
           "end": "g230",
           "start": "g213"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "The Gemara asks from where Rabbi Yehuda bar Elai derives the rule that sixty-one tenths are split into two vessels.",
           "end": "g250",
           "start": "g231"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rabbi Yehuda bar Elai derives the rule from the communal offering on Shabbat-festival, which sets the individual maximum one tenth lower.",
           "end": "g280",
           "start": "g251"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Rabbi Shimon objects that the communal portions accompany different animals, differ in mixture consistency, and are mixed at different times; their aggregate is not a single offering.",
           "end": "g308",
           "start": "g281"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "The Sages ask Rabbi Shimon to state a reason why more than sixty tenths must be brought in separate vessels.",
           "end": "g312",
           "start": "g309"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rabbi Shimon replies that the Torah itself states the reason.",
           "end": "g317",
           "start": "g313"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Rabbi Shimon cites Leviticus 7:10 on every meal offering mixed with oil, to show the Torah requires a mixable offering.",
           "end": "g332",
           "start": "g318"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Rabbi Yehuda objects that sixty tenths mix with oil but sixty-one do not, questioning Rabbi Shimon's measure.",
           "end": "g340",
           "start": "g333"
         },
         {
+          "arg": "a5",
           "cat": "defense",
-          "en": "Rabbi Shimon upholds his view by analogy to ritual baths, where a small shortfall prevents immersion.",
+          "en": "Shimon compares the fixed threshold with a ritual bath: forty se’a qualify, even a tiny shortfall does not.",
           "end": "g358",
           "start": "g341"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "An egg-bulk transmits food impurity but an egg-bulk less a sesame seed does not; a cloth of three by three handbreadths can contract midras impurity, but one thread short cannot.",
           "end": "g383",
           "start": "g359"
         },
         {
+          "arg": "a6",
           "cat": "question",
-          "en": "The Gemara asks what follows if sixty-one tenths cannot be mixed.",
+          "en": "Why should inability to mix invalidate the offering?",
           "end": "g388",
           "start": "g384"
         },
         {
+          "arg": "a6",
           "cat": "attack",
-          "en": "The Gemara objects with a mishna that a meal offering not mixed is still valid, so unmixability does not matter.",
+          "en": "The mishnah allows an offering if the actual mixing was omitted.",
           "end": "g394",
           "start": "g389"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "Rabbi Zeira distinguishes capacity from performance: omitted mixing does not invalidate a mixable offering, but an offering unsuited to mixing is invalid.",
+          "en": "Rabbi Zeira distinguishes the capacity to be mixed from whether mixing is performed.",
           "end": "g411",
           "start": "g395"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Rabbi Beivai transmits Rabbi Yehoshua ben Levi’s report: the Sages measured the blood of a dead mule of Rabbi Yehuda HaNasi’s household against the quarter-log threshold.",
           "end": "g431",
           "start": "g412"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "Rabbi Yitzḥak bar Bisna objects with a tradition that unslaughtered carcass blood is pure, from a case of wild donkeys' blood.",
           "end": "g472",
           "start": "g432"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Rabbi Beivai is silent, and Rabbi Zerika asks why the master does not respond.",
           "end": "g483",
           "start": "g473"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Rabbi Beivai replies that he cannot answer the objection.",
           "end": "g488",
           "start": "g484"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "Rabbi Beivai cites Rabbi Ḥanin's reading of Deuteronomy 28:66 about a life hanging in doubt.",
           "end": "g499",
           "start": "g489"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Rabbi Ḥanin's reading is explained: buying grain year to year, buying grain Shabbat to Shabbat, and relying on the baker.",
           "end": "g521",
@@ -552,9 +656,10 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "0c354cf8",
-      "version": 2
+      "version": 4
     },
     "104a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
@@ -569,90 +674,105 @@
           "start": "g5"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Yosef says Rabbi Yehuda, the decisor for the Nasi's house, instructed them by his tradition that carcass blood is impure.",
           "end": "g18",
           "start": "g8"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rabbi Yehuda lists carcass blood among the six leniencies of Beit Shammai and stringencies of Beit Hillel; Rabbi Yosei son of Rabbi Yehuda limits the latter ruling to a quarter-log that could congeal to an olive-bulk.",
           "end": "g58",
           "start": "g19"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The standard independent measures are three, four or six log; one, two and five are excluded, while amounts above six can be made up of combinations.",
           "end": "g71",
           "start": "g59"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "A dilemma is raised: is there a fixed amount for libations, or may they be divided? The Gemara asks what the case is.",
           "end": "g82",
           "start": "g72"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "For five log, the no-fixed-amount view offers four, the measure for a ram, with the fifth allocated to voluntary offerings; the fixed-amount view waits for an addition before offering it.",
+          "en": "For five log, the no-fixed-amount view allows four as a ram-sized libation and reserves the extra log; the fixed-amount view awaits completion of an eligible combined measure.",
           "end": "g109",
           "start": "g83"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "The Gemara asks what the halakha is, and Abaye begins to respond.",
           "end": "g112",
           "start": "g110"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Abaye cites a mishna listing the six communal collection horns and their designated funds as evidence.",
           "end": "g135",
           "start": "g113"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Abaye objects: if there is no fixed amount, a dedicated horn for libation funds should have been created.",
           "end": "g143",
           "start": "g136"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The Gemara replies that libation leftovers are common and combine with others, so no separate horn was needed.",
           "end": "g156",
           "start": "g144"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Rava cites the baraita: ‘home born’ allows independent libations, ‘shall be’ allows additions above three log, and ‘in this manner’ bars quantities below three.",
           "end": "g183",
           "start": "g157"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "The Gemara asks what the baraita means by adding to the amount.",
           "end": "g185",
           "start": "g184"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "The Gemara objects that if the baraita meant four or six, it would not single out three, so five must be meant.",
           "end": "g199",
           "start": "g186"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The Gemara concludes that the baraita refers to five log, and so one learns that there is no fixed amount for libations.",
           "end": "g209",
           "start": "g200"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Rav Ashi objects from the mishna: five log is excluded like two log, so it seems there is a fixed amount.",
           "end": "g237",
           "start": "g210"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The Gemara responds that the two cases are not comparable, since each is governed by its own rule.",
           "end": "g243",
@@ -668,9 +788,10 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "5ff9c129",
-      "version": 2
+      "version": 4
     },
     "104b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "question",
@@ -679,204 +800,238 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The mishna rules that one may pledge wine libations but not oil alone, according to Rabbi Akiva, while Rabbi Tarfon permits oil.",
           "end": "g44",
           "start": "g31"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Tarfon argues by analogy: just as wine is both an obligation and a voluntary offering, so oil can be one too.",
           "end": "g62",
           "start": "g45"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rabbi Akiva distinguishes wine, offered separately alongside its obligatory animal offering, from oil, which in its obligatory use is mixed with flour.",
           "end": "g84",
           "start": "g63"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna rules that two people may not jointly pledge a tenth of an ephah, but they may pledge burnt or peace offerings and birds.",
           "end": "g97",
           "start": "g85"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rava says both opinions teach that one may pledge a meal offering of the kind brought with daily libations.",
           "end": "g108",
           "start": "g98"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "The Gemara asks whether this is obvious, and suggests the teaching might exclude meal offerings beyond the five listed in Leviticus.",
           "end": "g119",
           "start": "g109"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The five usual voluntary meal offerings limit an unspecified vow; an explicitly specified meal offering in the manner of the libation offerings takes effect.",
           "end": "g132",
           "start": "g120"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "The Gemara asks the reason two people cannot pledge a tenth of an ephah together.",
           "end": "g137",
           "start": "g133"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "The Gemara proposes that the singular in Leviticus 2:1 excludes partners, but notes the singular also appears for burnt offerings.",
           "end": "g152",
           "start": "g138"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Verses in plural form are cited, showing that burnt offerings may be brought jointly, and meal offerings are also plural.",
           "end": "g169",
           "start": "g153"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The Gemara concludes the real reason is the word nefesh in Leviticus 2:1, which limits meal offerings to one individual.",
           "end": "g177",
           "start": "g170"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "A baraita of Rabbi Yehuda HaNasi on Leviticus 22:18 shows all offerings may be brought jointly except the meal offering.",
           "end": "g205",
           "start": "g178"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Rabbi Yitzḥak asks why the meal offering alone is described with the word nefesh.",
           "end": "g215",
           "start": "g206"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "God says that one who brings a meal offering is like a poor person who offers his soul, and is credited accordingly.",
           "end": "g231",
           "start": "g216"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Rabbi Yitzḥak asks why the meal offering alone is described with five kinds of fried preparation.",
           "end": "g239",
           "start": "g232"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "A parable: a king asks his poor friend to prepare a feast with five fried dishes so that he may benefit from him.",
           "end": "g266",
           "start": "g240"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Chapter-closing formula, Hadran, ending the chapter of Menachot and Nesakhim.",
           "end": "g271",
           "start": "g267"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The mishna rules that one who vows a tenth brings one tenth, and one who vows tenths brings two; if unsure of the number, he brings sixty.",
           "end": "g288",
           "start": "g272"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The mishna rules that one who vows a meal offering may bring whichever kind he wishes.",
           "end": "g294",
           "start": "g289"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Yehuda says he must bring the fine-flour meal offering, the most notable kind.",
           "end": "g303",
           "start": "g295"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The mishna rules on vows of one or several meal offerings and on unclear specifications, requiring one, two, or all five kinds.",
           "end": "g323",
           "start": "g304"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The mishna rules that one who specified tenths but forgot the number brings sixty tenths.",
           "end": "g334",
           "start": "g324"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Yehuda HaNasi requires offerings of every size from one tenth up to sixty tenths.",
           "end": "g343",
           "start": "g335"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "The Gemara asks whether it is obvious that one vowing tenths must bring two tenths.",
-          "end": "g347",
+          "en": "Is the one-tenth singular rule obvious?",
+          "end": "g344",
           "start": "g344"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "The Gemara replies that the mishna needed to teach this.",
+          "en": "It introduces the following plural rule requiring two tenths.",
           "end": "g349",
-          "start": "g348"
+          "start": "g345"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "The Gemara asks whether it is also obvious that two tenths is the minimum for the plural.",
           "end": "g352",
           "start": "g350"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "The preliminary singular clause leads to the necessary plural rule: without specifying a number, ‘tenths’ means a minimum of two.",
           "end": "g357",
           "start": "g353"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "The mishna's rule is restated: an unclear specification of tenths requires sixty tenths.",
           "end": "g365",
           "start": "g358"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "The Gemara asks who the tanna is who taught this ruling.",
           "end": "g367",
           "start": "g366"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Hizkiyya says the ruling cannot be Rabbi Yehuda HaNasi's view, since he requires all sizes from one to sixty tenths.",
           "end": "g381",
           "start": "g368"
         },
         {
+          "arg": "a7",
           "cat": "defense",
           "en": "Rabbi Yohanan reconciles the clauses with Rabbi Yehuda HaNasi: if no single vessel was fixed, bring sixty tenths in sixty vessels; if one vessel was fixed, bring separate offerings of every size from one to sixty.",
           "end": "g399",
           "start": "g382"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "The mishna's first clause on a vow of a meal offering is restated: the vower may bring whichever kind he wishes.",
           "end": "g406",
           "start": "g400"
         },
         {
+          "arg": "a8",
           "cat": "proof",
           "en": "A baraita explains Rabbi Yehuda's view by the verse's opening with the fine-flour meal offering.",
           "end": "g412",
           "start": "g407"
         },
         {
+          "arg": "a8",
           "cat": "attack",
           "en": "The Gemara objects: by the same logic, a vow of a burnt offering should require a young bull, since the verse opens with it.",
           "end": "g425",
@@ -886,131 +1041,160 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "794c3ea2",
-      "version": 2
+      "version": 4
     },
     "105a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The challenge extends the rejected ‘first in the passage’ rule: it would require a lamb for an explicitly flock offering and a turtledove for an explicitly bird offering.",
           "end": "g18",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The cited Mishna instead requires a lamb for an unspecified burnt offering; Rabbi Elazar ben Azarya permits a turtledove or young pigeon, and Rabbi Yehuda does not dissent.",
           "end": "g38",
           "start": "g19"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rabbi Yehuda's point is that the fine-flour meal offering is the one with no modifier, referred to simply as meal offering.",
           "end": "g46",
           "start": "g39"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The Gemara challenges: a baraita says Rabbi Yehuda requires fine flour because the verse opens with it.",
           "end": "g52",
           "start": "g47"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The baraita means the unmodified meal offering is the one the verse opens with, so the verse's order merely identifies it.",
           "end": "g69",
           "start": "g53"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "If so, the baraita is unnecessary, since Rabbi Yehuda explicitly says fine flour.",
           "end": "g73",
           "start": "g70"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The baraita's reference to the opening of the verse is merely a mnemonic aid.",
           "end": "g75",
           "start": "g74"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna rules that a vow of a meal offering, singular, brings one, while a plural vow brings two.",
           "end": "g79",
           "start": "g76"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Rav Pappa raises a dilemma about a vow of types of meal offering, mixing singular and plural forms.",
           "end": "g85",
           "start": "g80"
         },
         {
-          "cat": "answer",
-          "en": "‘Types of a meal offering’ may mean two, with singular ‘meal offering’ as the category name (Leviticus 6:7), or one chosen from the category’s various types.",
-          "end": "g122",
+          "arg": "a2",
+          "cat": "question",
+          "en": "Does the plural types establish a minimum of two offerings, since the singular meal offering can denote an entire category?",
+          "end": "g104",
           "start": "g86"
         },
         {
+          "arg": "a2",
+          "cat": "question",
+          "en": "Or does the singular denote just one offering drawn from the category’s several types?",
+          "end": "g122",
+          "start": "g105"
+        },
+        {
+          "arg": "a2",
           "cat": "proof",
           "en": "The Gemara tries to resolve the dilemma by a mishna's inference that a vow of types brings two.",
           "end": "g133",
           "start": "g123"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The Gemara rejects that inference, since the mishna's other clause points the opposite way, so no conclusion follows.",
           "end": "g149",
           "start": "g134"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The baraita explicitly gives two offerings of the same kind for ‘a type of meal offerings’; one offering for the mixed-number phrase is only an inference.",
           "end": "g163",
           "start": "g150"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The complete baraita specifies two of different types for the fully plural wording, suggesting only one for ‘types of a meal offering’; that inference is then limited to Rabbi Shimon’s view.",
           "end": "g196",
           "start": "g164"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The Gemara suggests the baraita follows Rabbi Shimon, who permits half loaves and half wafers in one offering.",
           "end": "g216",
           "start": "g197"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The Rabbis disagree with Rabbi Shimon: all baked items in one meal offering must be of one type, so two offerings are needed.",
           "end": "g230",
           "start": "g217"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The mishna rules that one who forgot which meal offering he specified brings all five kinds.",
           "end": "g237",
           "start": "g231"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "The Gemara asks who the tanna is who taught this ruling.",
           "end": "g239",
           "start": "g238"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rabbi Yirmeya objects to attributing the five-offering rule to Rabbi Shimon: even with Rabbi Yehuda’s ten-piece count, eleven baked combinations plus three other forms would yield fourteen.",
           "end": "g271",
           "start": "g240"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Abaye says the mishna may follow Rabbi Shimon's principle of stipulating obligations and voluntary status, so five offerings suffice.",
           "end": "g284",
           "start": "g272"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "A baraita on Rabbi Shimon's leper case shows he has the same approach: bring the offering on the following day with a stipulation.",
           "end": "g292",
@@ -1020,53 +1204,69 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "bd1cec50",
-      "version": 2
+      "version": 4
     },
     "105b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The offering is a leper’s guilt offering if needed, otherwise a voluntary peace offering. The rites span both possibilities; only male priests eat it, for one day and the ensuing night.",
           "end": "g32",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The Zevahim comparison raises the concern that a conditional peace offering treated as a guilt offering can lose part of its permissible eating time.",
           "end": "g40",
           "start": "g33"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "For the person’s purification, Rabbi Shimon permits the condition initially despite shortening the potential peace-offering time. A meal offering may be stipulated initially because its eating time is not shortened.",
           "end": "g71",
           "start": "g41"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rav Pappa objects that ten loaves plus ten wafers require two tenths and two log in separate vessels, yet a mixed obligation would draw from both sets.",
           "end": "g95",
           "start": "g72"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Abaye replies that Rabbi Shimon holds that bringing a tenth or a log from two separate measures still fulfills the obligation.",
           "end": "g111",
           "start": "g96"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "The Gemara asks how one removes a handful from a meal offering made of both loaves and wafers.",
-          "end": "g116",
+          "en": "How would one remove the requisite handful?",
+          "end": "g114",
           "start": "g112"
         },
         {
+          "arg": "a2",
+          "cat": "answer",
+          "en": "A conditional declaration is proposed.",
+          "end": "g116",
+          "start": "g115"
+        },
+        {
+          "arg": "a2",
           "cat": "answer",
           "en": "The Gemara answers that one stipulates how each handful is assigned to loaves or wafers, depending on the vow's composition.",
           "end": "g154",
           "start": "g117"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The challenge begins: the mixed loaf-and-wafer vow requires one handful from the loaves as specified by the applicable opinion; the precise objection continues on 106a.",
           "end": "g160",
@@ -1076,7 +1276,7 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "91646cef",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
