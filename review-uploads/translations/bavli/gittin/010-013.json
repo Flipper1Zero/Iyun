@@ -1,0 +1,444 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "10a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8ced0df48e79d8747f747cb9c176b25c849611a06e0c7aeecd70c37ec9c2946b",
+      "proposedDraftSha256": "caa0b9ddc074ae5eb1a57e858926c55d8f746a33ed25e5e7a0ce276df5212d5e",
+      "textHash": "c6f97e77",
+      "reconstructedSourceSha256": "e0ab15c6ef80a55e34b18e77e1c326f3ca35fa02cdde1f57ff5aff2e63f09d85",
+      "words": 171,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: names, retraction, betrothal distinction, Samaritan witnesses, matza baraita, selective observance and one-witness constraint.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שליחות בעל כורחה",
+          "proposedNote": "This is the ancient document-agency distinction under discussion; it is not contemporary permission for coercive marriage or divorce.",
+          "heSha256": "1934fdb423bafc7ca419e02f8d19ee8f15a708318b6d6785b624a9332acfb80f",
+          "enSha256": "e58d0465749507f736cb81382a3ddd4367b58b1dc99bc7c926ef1a1c9bd9e054",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל מצוה שהחזיקו בה",
+          "proposedNote": "The claim is limited to practices accepted by Samaritans within this historical dispute; avoid generalizations about communities.",
+          "heSha256": "e1a82556c2c891e9a99329f6671ecbbbe889ad5d7372eb32e9f740920730e35d",
+          "enSha256": "af92d7a8986a5dbd8bdb87c66e3edfc05e32bb8a3a040e9bc21360b918cac8c7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "עד אחד כותי בלבד",
+          "proposedNote": "The limit is a reported opinion, and the Mishnah’s incident is treated differently by Abaye and Rava on 10b.",
+          "heSha256": "60e5764d296a1e24c9868e109d44da537132a4b01893750191f11c1e7d9fcc11",
+          "enSha256": "6e5922b5addbabb459e779df59ebd8abf0c5f1fe3648bcef8470ebf98c7008fd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "10b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7eea777646dce06b4a77fa187904da38eacb87afee278613f6c29eccbd560c9b",
+      "proposedDraftSha256": "c8917cbbafeeb430912ddefe697d4d9a250237797f65b7040d0ad875a3642b61",
+      "textHash": "afb52ca9",
+      "reconstructedSourceSha256": "4f3abfc6726b4a55c37dcd56509b898fd00c3af98752e900a3ad068a1831c1f6",
+      "words": 263,
+      "rangeCount": 24,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: simultaneous witnesses, one/two witness variants, courts, sale/gift evidence, local law, delivery witnesses and signature defect.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "רבי אלעזר",
+          "before": "Rabbi Eliezer teaches us",
+          "after": "Rabbi Elazar teaches us",
+          "heSha256": "bfa6bbdcf2e9504381d0eb9ea6f908a5ce9d8192c710de608f2f8b7cf913f45f",
+          "enSha256": "64372f65a78fcaa21a1636c8a4d46fa885f3324ca6fdd4a4bfa81d947863c385",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "חסורי מיחסרא",
+          "proposedNote": "Rava supplies a reconstruction in which Gamliel disagrees; preserve the original Mishnah text and the competing reading.",
+          "heSha256": "dc83185d05f01621c9fa86f937948ad4bf8cdfe0c1eb363bfcdf3cc0d243db1c",
+          "enSha256": "a4193fc03c6308cd81942a34904cdc3cc06b60429cc0535f08c7a1412501f0e6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דינא דמלכותא דינא",
+          "proposedNote": "The principle is invoked here in a property-transfer case; the alternate document reading is independently presented.",
+          "heSha256": "6cd5ab0c45687cda7ba46a9d4d127f61a227051335aeb76a7fe57425d542b24b",
+          "enSha256": "b12ce1de7d994b32437c0939724e9f83dcf05cd3d31c4de38a81b777e3f72c37",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5a8cf580916e3d5749182c8b597a847407d6fed792f73795aad1dbdc35b3405b",
+      "proposedDraftSha256": "22fcf39a9517680ebf05cd9225b37b2e1e9ccc2a20ee0dbcf0fc6905e08e6fd0",
+      "textHash": "8e1c3968",
+      "reconstructedSourceSha256": "c9c3bf4e1ee054e595ad2e0807c33c366a701d047cc02f228a1b343f8c8f8ccb",
+      "words": 216,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: unambiguous names, court/private distinction, Tzaidan report, place recognition, Persian deed requirements and publicity.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "חוץ מגיטי נשים ושחרורי עבדים",
+          "before": "the Rabbis deem it invalid, except for bills of divorce and bills of manumission",
+          "after": "the Rabbis invalidate privately produced documents; divorce and manumission are outside that disagreement",
+          "heSha256": "412307485ebe309b146212716596e6a62d4e69cc4b19df3f3acbef62e9596f83",
+          "enSha256": "e2ec033c7c9ecee62ec733263ec630c4f8a790013088b823b16718016b87f370",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "במקום שאין ישראל חותמין",
+          "proposedNote": "The source says Jews do not sign in that place, without explicitly specifying a legal prohibition.",
+          "heSha256": "bc5d8b77778730585d59e1f1fb9cb2ea3ddd8891fc24836d8305d667e4f815cd",
+          "enSha256": "f5e7d5f4d3c438f659d35ef78c668c32c5131ee86aba94da8eddde6ab188f6d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לית ליה קלא",
+          "proposedNote": "The distinction concerns absence of transaction publicity for potential purchasers, not invalidity of the debt.",
+          "heSha256": "eea87d88e2c7125abda059cd3a4a9ff70787bd0f68a3843f6f9cb0a805e7dd5f",
+          "enSha256": "d9b24e7822dc6101db9dcd8957b4b19c8118ce43ca388c7377f27892c8d61b91",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6a4a6d3858e96d348958f8753cb400364393c5ec50ddaf6f5c1416cb0d1d8b3c",
+      "proposedDraftSha256": "076aeb508cb5d9149e3861f94f0d41b1b9f1183f4e9838477b432203ebfcc0f7",
+      "textHash": "8db0ec9b",
+      "reconstructedSourceSha256": "ca972b4b4153c62577021ca2f8dee3bc9a07305a558dbf434f179b31322779a4",
+      "words": 245,
+      "rangeCount": 19,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: overseas names, revocable instruction, benefit and detriment, teruma, creditor seizure and pe’a comparison.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "והכשרנו",
+          "proposedNote": "The source gives the cases and ruling; the delivery-witness detail is inferred from preceding context.",
+          "heSha256": "4c787c1ef7f9c024eb2d79b778ecaf8d075efb2da6e18c767d9e2f06145a3427",
+          "enSha256": "8b1e0c8ca885b71fbcdcc67271784d688d6c6b6a123b48506f5de9f54e190934",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "זכין לאדם שלא בפניו",
+          "proposedNote": "The classification concerns an agent acquiring a document on someone’s behalf; do not infer that every divorce is actually detrimental.",
+          "heSha256": "1e5db7923da68c0995d50b6cdc7d537d75d63edaefca360ce41f8bb36c0f77ad",
+          "enSha256": "ad1e944d375212b9db509abf2cee542bb5e106cd8a7c301c8eb55cdd464c1328",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שלא לזון את עבדו",
+          "proposedNote": "This is historical slavery law and its argument about maintenance, not a present-day entitlement to withhold necessities.",
+          "heSha256": "47b6bb458d6c614c42922b039cceed6a7d7f23c30ef0487d860eaff9cc493e55",
+          "enSha256": "a5eca738903fd42114c7b8044e9e396db180ade1aaabe304244415b3dfdcba33",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dca53e0f39e6a44e90dc7386ae990b96e89c560c22733a655aa969da9c20d1ea",
+      "proposedDraftSha256": "f2b1ede37464e946a2875e7469dc2b65d90cb3e921e3f7275e5bfc137cae11c1",
+      "textHash": "b5866b1a",
+      "reconstructedSourceSha256": "bd38bba0d643c5e455b9f806423bb7c6091a9c899b6d37cc2772c2e367c1eb96",
+      "words": 387,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: pe’a argument, maintenance and earning sufficiency, city of refuge, surplus, famine debate, consecrated labor question.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שמעת מינה",
+          "proposedNote": "This is a proposed inference, repeatedly challenged by distinguishing whether the person keeps earnings for sustenance.",
+          "heSha256": "f9f09ad432962a43775d88fabf394ba07650af598ab5df9e7a9a06f72d14067f",
+          "enSha256": "fd491838c696f0780e04b200a70db41dcf4e5d4a8b1ba22e813cb4957f620029",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כל כבודה בת מלך פנימה",
+          "proposedNote": "The verse supplies a proposed concern in this historical maintenance debate, not a universal restriction on women working.",
+          "heSha256": "2c9a5d43a54936e950bdc9b454a3e39d55a706ed033c39fe5b9cc342a561f629",
+          "enSha256": "bd2c82602e43842c24727f6c9c119b6e68d76203474a77ddc2216153a16d181c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מאי לאו בהא קמיפלגי",
+          "proposedNote": "The proposed attribution is rejected in favor of a famine-specific case; no general entitlement is thereby established.",
+          "heSha256": "de8202d295eafe4df45aed454627884c685221336c36c6b2bd5573ceb12df2ff",
+          "enSha256": "34656b143b3def2c0c43e1ee4b5235c968283373bc0da5d9dba95115f1b1e9f0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9baca58e49b5f59cfb8432a8e96683082fea78e46d192b21bddd1ec3214579c8",
+      "proposedDraftSha256": "c62d99345c544627ea9857dbe7d261eb35205b4a54c6b5853d16e6127572625f",
+      "textHash": "73777637",
+      "reconstructedSourceSha256": "5a9327e09fc2ec94ac4dd254f4571995de58d56719fd556ca7cc0eb4e0f526d5",
+      "words": 272,
+      "rangeCount": 36,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: consecrated labor, Rav and Yohanan contrasting inference, compensation, emancipation and teruma argument.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בפחות פחות משוה פרוטה",
+          "proposedNote": "The text addresses incremental ancient consecration amounts; it is not advice for avoiding present-day payment obligations.",
+          "heSha256": "a011e05f73a1d0fa61ebe88ac5cdc4d8296af5c77b25c4af71c32bb1ea922315",
+          "enSha256": "e1e97ac7f5731c2de446961e450d153a7e711313bb8a376f3fda507f5e34bcbc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "אמר מר",
+          "before": "necessary for the Sages to mention",
+          "after": "necessary for the cited teaching to mention",
+          "heSha256": "348fdc9a928444ca9c15a52b960c39b5d977825625d6723a0e10b5b4950b1f23",
+          "enSha256": "3067acb4f648c53848c9033500aa22917e806b7a8cc7159cd0ca75ff387e4b78",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "סמא חריפא",
+          "proposedNote": "The ancient compensation hypothetical does not establish safe treatment or justify inflicting pain.",
+          "heSha256": "7db5fffa9e497f24cd1c6f942b7e7bcc3f4b1bcbac240f2573244ba7a6b879fa",
+          "enSha256": "941b9aecfa9132476dcdb8bdad1ad2ac53ed9f0b14932ed94bd41c94865351aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חוב הוא לו",
+          "proposedNote": "This is Rabbi Meir’s specific objection about lost teruma eligibility, not a general claim against freedom.",
+          "heSha256": "e7ed4fb049f76b59bf07f70252400c2c771ef25af624cd1eb397fa3fc22a5678",
+          "enSha256": "4a748da08ea3e9e1e9f41e640784a8b2815ebffba4208604d912ad9063bf86e4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4e615a20599e5733ee64f8496529724e75b1a82c60d0518a8bb8afa7d237484d",
+      "proposedDraftSha256": "b0ef28bb223acd3de7028ff99d918660c74511a3ffafea7febce7c9c71df6979",
+      "textHash": "5e3526bf",
+      "reconstructedSourceSha256": "bac1e1de6fa579924663664496b7fe32035510a5838e8e8f05a1f8e3b9678489",
+      "words": 203,
+      "rangeCount": 19,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: Meir/Rabbis teruma rebuttal, ancient status comparison, posthumous delivery, piled money, healthy/deathbed alternatives.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מפני שהוא קנינו",
+          "proposedNote": "The argument describes a historical ownership classification in the teruma dispute, not present-day permission to sell a person.",
+          "heSha256": "cef44e7f218fc6facd0d9a711ec26455738632b4f627301146cf01887a2c91ae",
+          "enSha256": "f1052b691e232919e925341ddb86ecd680c2c4300c85cd19ce1bdee8203c896a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עבדא בהפקירא ניחא ליה",
+          "proposedNote": "This is the passage’s attributed ancient stereotype supporting Rabbi Meir’s argument, not a factual generalization about enslaved people or permission to disregard consent.",
+          "heSha256": "069ec15f7d28d6693bee09a70caa3f1c2e5602f06710cd59b97b853c76f4fab5",
+          "enSha256": "ee26fdd9d1e789f79aa8cc974910bae4c22339bc49224770f3e9dcc380d9a5c0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "במעמד שלשתן קנה",
+          "proposedNote": "Rav Zevid’s proposal uses the three-party transfer rule; whether this includes a loan as well as a deposit is discussed on 13b.",
+          "heSha256": "3f5d8c6bf2e0cc15d39b30994f40d843c635f0170320f567be7ff0c91c6ec6b7",
+          "enSha256": "ddc558f18bc797e1325af805997938f62a706fdd6eb76181d039d2f064990169",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לקבורה לא חיישינן",
+          "proposedNote": "The stated ruling rejects presuming a hidden, specifically earmarked sum.",
+          "heSha256": "6ad6c5179b004bd19620ef52b1a55dea911a59104c7b09a72da919340ce65a10",
+          "enSha256": "1153322bf019ec52d66d3e166f09d35134fb9aa9d9b136f13887b1502c17a830",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8f9d62491dc62e25edeaeb9ae1fd34724e791ffc9dfd658ed68cb3b37fababcc",
+      "proposedDraftSha256": "e7a42ad656aee89dbbd72d76a5bcc3117f0e0add3df866eb3c42541b1b28de0f",
+      "textHash": "9e1b1b15",
+      "reconstructedSourceSha256": "11104cc18aef630ee050384c93c3778bb1d760c8fc294d847104facb6a69e808",
+      "words": 200,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: loan/deposit, dangerously ill giver, three-party rule, Ameimar’s explanation, future recipients objection.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שכיב מרע אף על גב דלא אמר תנו",
+          "proposedNote": "This relies on the view including a dangerously ill giver, challenged by Rav Ashi.",
+          "heSha256": "f6226bd9a970ed2cb91677fe299e9779824fa437628123dc47a8e1944ae7d864",
+          "enSha256": "da54d26fb480893198f92249fcc860b6b467db6160ec35640732c6644a956f08",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מסתברא מילתיה דרב בפקדון",
+          "proposedNote": "Rava’s intuition is distinguished from his explicit report that Rav also included loans.",
+          "heSha256": "6ed12da772699cb025f2437dc7b464769397b3402002de80d7e1c3c8d1b475e4",
+          "enSha256": "ce12ca41ac66398c9e659c1de44a3bfa4bf7a5be822d5038aefd48342d681d68",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "ולכל דאתו מחמתך",
+          "before": "the recipient is authorized by the lender to take the loan",
+          "after": "the recipient is understood to acquire the creditor’s claim",
+          "heSha256": "8a9c270b3509adb1ea3d41216ef5fc9a3318df76372bb8792063e995f1b7a9a9",
+          "enSha256": "2618972792ea04674c8d074c6f5cf995947191c740fa84827d1db840afd1ab86",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לדבר שאינו בעולם לא",
+          "proposedNote": "Rav Ashi distinguishes a not-yet-existing item from a recipient not yet in existence.",
+          "heSha256": "4b77d06155f1943158030451adea8dffcd6de2738639712b468934986c4df90e",
+          "enSha256": "996120310577e707d46a72e7c3b0c893e92b6f88590ccafcff3e97351fd605dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
