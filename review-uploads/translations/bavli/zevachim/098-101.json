@@ -1,0 +1,422 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "98a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "edcf294e6f0fe62c5be904fd8abfa37cb6f63e6e1da05cd5f66d26da692dd67f",
+      "proposedDraftSha256": "31131134f82e275baeb5e3e2cef3e049b60271deee75febff49731e8c39f96bf",
+      "textHash": "8a6ea374",
+      "reconstructedSourceSha256": "788adace376e864242da9dfc8f02e21a23b017e8cf1599467849254294724c23",
+      "words": 211,
+      "rangeCount": 18,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs: alternate derivations, offspring and remainder categories, Rabbi Akiva’s analogy, independent sources and redundant clauses, opening Rava statement.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דנין אפשר משאי אפשר",
+          "proposedNote": "The tanna explicitly accepts drawing an analogy from a model that cannot itself have the relevant physical characteristic.",
+          "heSha256": "c2cb92e1ee1d108c5882541c92d78e223c7c3145472cda86470397b6c7338ccf",
+          "enSha256": "c5fc88368979c29edcbb2a5c7dbdc30339db1c0efba949100640aef5333ebe1f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "source-reference",
+          "heEvidence": "והקריב אהרן את פר החטאת אשר לו",
+          "proposedNote": "The verse phrase occurs in Leviticus 16:6 and 16:11; the pinned annotation points to the former and comparative witness to the latter.",
+          "heSha256": "494e58bce3b1f063efb283db902def5ba48dc9f3e1657d47f2b1b67fabefca53",
+          "enSha256": "bdccf14856edf246cb12323addecc35beb9ae463a0cbcb1e30379e98ea64f0fa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "ואיבעית אימא",
+          "before": "The Gemara suggest:",
+          "after": "The Gemara suggests:",
+          "heSha256": "9e4e100a99f39d633bcc266f047f684ffa4acbbb4e66146e08914dcf56bc3ebb",
+          "enSha256": "602c013e2309c9fba8dcbec8bf296f514d31922398e8f38318c494c56a63595c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "98b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "49735069486d230cc7d7bc5bb105bc8c9b651c63c46e985f776c7c5a873e30c1",
+      "proposedDraftSha256": "da7d49aca48ad1f2081abf36049c2d666bb8a00cc5829362760570bbc17966df",
+      "textHash": "163e4f26",
+      "reconstructedSourceSha256": "e5a0146f8e1d34be14a122bb821cd5fa6925b6d38412913ceefc4c8b63f32570",
+      "words": 180,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs plus colophon: layering question resolved, occupation-related ritual interposition unresolved, new chapter distribution rules and eligibility.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הדר פשטה דאין טעונין כיבוס",
+          "proposedNote": "The two-layer dilemma is resolved specifically for the order under discussion, not as a blanket laundering rule.",
+          "heSha256": "3021d5c9389ecb0bce52c4f7fcccb47c878e6493405e5409549c243586ffcfde",
+          "enSha256": "7e8c262475b94356c6081b8163a3b789945c6c3c1d03092db8a79a8eeb461368",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The combined occupation case remains unresolved.",
+          "heSha256": "5bc4ffb702135e9fb66ecad0549004fb4d63a47f4c876a58bc8cb6881716b996",
+          "enSha256": "bc0503a79757f36141e4f2dc1262be4d9a0a56edbfc19c29aea11dfad1ac766d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "(אינו) נוגע",
+          "proposedNote": "Preserve the parenthetical variant; the subsequent discussion quotes and analyzes the affirmative touching reading.",
+          "heSha256": "9a5cfd7885e258a5b596181360a4bd2a01a60c5509961f8d38d27ba5ad1b3f11",
+          "enSha256": "59874e5768d3a32506d38b9a48fce70df3279701d07318ffa247a8ecb0c158bb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Zevachim 98b g98–g101",
+        "source": "הדרן עלך דם חטאת",
+        "translationDraft": "We shall return to you, chapter Dam Hatat.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "f0829a8604d9498c431b835fa33e4a8c00881356e7eb6e2eeb67f5554aba8a67"
+      }
+    },
+    "99a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ae54122ca6836e0a542a18a4ccc54fc71c7a320be7c479b16735c41a22850f1f",
+      "proposedDraftSha256": "0fa1cb9ff75ee62a7cb4c3f51ba3ad20ff43545c549aaeb276899b9cd00321da",
+      "textHash": "364d1a0d",
+      "reconstructedSourceSha256": "52046e61ea231c3d494a702d887abbc9f317bf1ec078a6f97739dda7839bc73a",
+      "words": 327,
+      "rangeCount": 21,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs: reception versus allocation, special priestly categories, two resolved distribution dilemmas, competing purity distinctions and partial guarding.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "יחלקנה ראוי לחיטוי חולק",
+          "proposedNote": "The revised reading differentiates receiving a personal allocation from being permitted to partake.",
+          "heSha256": "a0d6996b966c9e24b1f353fbcbc61a75ddf3d74970727a00067c65745a443d4e",
+          "enSha256": "f2ccac90880129b06567ed740713273da17b94c06cc96b7f91ab4cefc432486b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבי יוסטאי ברבי מתון",
+          "proposedNote": "The full name and reporting chain are retained; the Shakla had shortened the first name inaccurately.",
+          "heSha256": "4ae96d5f72c1fee49404b2517dd9a1397078360449e6980c327c797490ba0da3",
+          "enSha256": "c8fe084ed1232bfa510ad4e7be5620ee829352d14f6bf71e77cf12ad88d88590",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ועוד אפילו תרומה נמי",
+          "proposedNote": "This second objection defeats the temporary impurity-category answer; Rabbi Yirmeya then gives a different explanation.",
+          "heSha256": "f3c6994d4f1752581ebb44a341ed0308203adb179309913ee5157a427113b77f",
+          "enSha256": "bc2948a3cae5a08dd6d236a80df2a9e790e7cf1a832798519d26bd24ee556ed3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "99b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5124da75e734fdd334fae32f0af28503efd81eb1611f97fa730cbb42819a1163",
+      "proposedDraftSha256": "61d75dd0ff2f41e72ae4de63beddb3f4d76b15a92ff8a7651a3bb4f206dc11f3",
+      "textHash": "0be1560f",
+      "reconstructedSourceSha256": "df2f05bcaeee2d19e4790c880434a142706173ee992b26cd936632ce6090ad29",
+      "words": 342,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs: partial guarding, distinctions between eating and touching, two Mishnayot, competing mourning explanations, Paschal exception and forthcoming alternative.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבי יוחנן א״ר",
+          "proposedNote": "The comparison is transmitted from Rabbi Yohanan in Rabbi Yehuda HaNasi’s name, as the comparative English expands it.",
+          "heSha256": "ce77c68cc721e4ca7b8617184f8e91f4ea6760e5912fe2eb4b9c7b4ff4556115",
+          "enSha256": "b3df379de36ec51b89e13d19564a846337f90f9b6bcc634f5c8076255e6cd41a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "יום קבורה לא תפיס לילו מדרבנן",
+          "proposedNote": "Rav Asi’s solution differentiates the day of death from a later burial day; it is a proposed resolution rather than a consensus rule.",
+          "heSha256": "7e3a0b632847f0dbe93283faf1696c2ccf92366e6f01ab454d14f6d23c4309bf",
+          "enSha256": "fc0b01c3ad509a6a7576dc8bb86471d0a404fb2e43ba28f3be3265752d436ceb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "תדע שהרי אמרו",
+          "before": "Know that this so",
+          "after": "You can see that this is so",
+          "heSha256": "d63b0eccec1fd957ce6e9cee3e24eaaa3549c049d2ab8fbe107a11074d3e14b6",
+          "enSha256": "42f14c2f853444b016d15f26130a6e26be1c06f39f4019b42ae95dc277a75967",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "100a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4f742f16c9e093d1caacf78aa3d25ed5f0509054bd4a9f63216ab0fb6e40245a",
+      "proposedDraftSha256": "6d6d15b60a0411de1a1ad863c7078098018ffb95cd9f1aef96d1f63ca4401277",
+      "textHash": "0990171b",
+      "reconstructedSourceSha256": "e3e1c414e60c25b0e40a69575a367b555d0f77be9594ed2bc10bee9de11d90be",
+      "words": 322,
+      "rangeCount": 14,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs: Rav Mari’s challenged answer, Abaye’s alternate timing distinction, textual proofs and rejected alternate attribution.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "תדע שהרי אמרו",
+          "before": "Know that this so",
+          "after": "You can see that this is so",
+          "heSha256": "8f42302e479c4667b91c448da19f7c466a89d706989a2fb372f3e25fff922de9",
+          "enSha256": "2edeb33581ef93cb055802e7612e902011f55ccbbf884b298e1afc9ed3b6d477",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא חיילא עליה אנינות",
+          "proposedNote": "Abaye’s statement is restricted to the Paschal obligation under discussion, not a denial of mourning generally.",
+          "heSha256": "4826c29f0bc7cc0c75e398a9a3667ef43dfa1686f1476ebfe479628cd99aba9b",
+          "enSha256": "8d616204d326a57a68d360da011ffdbee6f4b1ae1bf2b5df6f2bf8bcc18c45e4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מת מצוה",
+          "proposedNote": "A deceased person lacking someone to attend to burial; this is the ancient legal category used in the argument.",
+          "heSha256": "c84f7972d58d871fbd5586dc8947ea41db4b856f8370eeebc014d05dbad882cb",
+          "enSha256": "8936026277bd00f1acb34dec281b67fd986bab5325549ad5e24eac67136405a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "100b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1e0a51b21f84cbace3b62e9d45069e086f31df53ed3801c7c1fa58ba780c7720",
+      "proposedDraftSha256": "6256a021d7293c62d0063e9df163fb19a0943d7c558185718533a82eb54d2eaa",
+      "textHash": "312558a8",
+      "reconstructedSourceSha256": "d4a0acfe35388e39e98ba1fe7109ab65481f26ca0fd3aa058afdffde782db63d",
+      "words": 405,
+      "rangeCount": 24,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs: Rava’s alternative, indispensable Paschal consumption, internally questioned baraita, rejected Rav Ashi reading, differing duration traditions and final objection.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מאי אחד זה ואחד זה",
+          "proposedNote": "Rav Ashi’s suggested interpretation refers to tidings and gathering; its wording is explicitly rejected next.",
+          "heSha256": "aff6261cf077483fed8db19b581999adebe174ef07c811d0e9fbe48e84b36087",
+          "enSha256": "2074eb566603e35b19116b8789b7d10571b44c0d280d85b2269ac37c661f90b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "לימא דרבי לקולא",
+          "proposedNote": "Rabbi Yirmeya challenges, rather than endorses, the claim that Rabbi Yehuda HaNasi’s view is the more lenient.",
+          "heSha256": "d5769884a837ecfc6bec47ba9457d28fccef491a1517c7b17e34c46ad612ccb6",
+          "enSha256": "f940dbe5ecd1cb5909de30ee22cea8c46fd11f762ae3a5f297f220142f4c3677",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אינה מדברי תורה אלא מדברי סופרים",
+          "proposedNote": "The explicit reported opinion defeats the preceding inference; preserve the distinction between day and night.",
+          "heSha256": "3f3f2799f2d242aee28131f328b3a35a5b0cf358877932697e31dad980454f7f",
+          "enSha256": "b3fa7c71ea0990925211ec49b8c1d57ddeeef8dc8ea1a168e42253a2948ef3a5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "101a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "900e2ded8e6b4be0b8eea36fcaceb775d8ebae411d6caffdac779aecdd64c8e6",
+      "proposedDraftSha256": "832ecec64d37c6446337fd4a27452b533c60303033ce448b01d6ead517a632f0",
+      "textHash": "238e93b1",
+      "reconstructedSourceSha256": "6a7ceffc115e8da121d73270ea8a59166147e8a36612d1afdfb8490e3e236a58",
+      "words": 375,
+      "rangeCount": 32,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: prior night rule, contradictory baraitot and alternative reconciliation, two versions of the Moses–Aaron dialogue.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבי יהודה ור״ש אומרים",
+          "proposedNote": "The three objections belong to Rabbi Yehuda and Rabbi Shimon’s argument against Rabbi Nehemya.",
+          "heSha256": "f8e976723b5c4a6a27ddf3cc479953529d3456448c220a871e1ccb89c71cfdca",
+          "enSha256": "afe30babde13c91e1ba96f592ab40fd0a7065492d0e91d793a98e304402f12f7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "speaker",
+          "heEvidence": "וא״ל הן לא הובא את דמה",
+          "proposedNote": "Aaron answers the objection about performance; Moses reiterates his instruction afterward. Keep the two speakers distinct.",
+          "heSha256": "f84f39ef52955a13eab14d1e2f0fd84c36855662eeab145bd5edffd09fbf5791",
+          "enSha256": "2b4364f2ac2110561fa89c613054a72c2921667a203c79ada4c05944fe9976a3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שמא לא שמעת אלא בלילה",
+          "proposedNote": "The Rabbis’ reconstruction differs from Rabbi Nehemya’s one-time versus regular offering distinction.",
+          "heSha256": "8137d578e899296c6f05f4490eb1cd19e5d5cb631ef721eea3a77967978639c7",
+          "enSha256": "63e7b8e3ffff437adf5fb39873d52954fc29c1527a37a227a4db560d0d96888f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "101b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d7fab3bd2e9c2cac8e13caf3ab4a5ff6a9b6039e0463fe7c170f96e2cb3a583d",
+      "proposedDraftSha256": "47189c0d5583991a1777d503e6f515118229aadb74a9c7fe0480976a80563552",
+      "textHash": "60b76fac",
+      "reconstructedSourceSha256": "8ea63bebd196d5edf6fa9bc4f4438a39da2fe41d3352703fff3d6eec89047856",
+      "words": 375,
+      "rangeCount": 36,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs: competing verse readings, three offerings, Nehemya’s replies, Pinehas and Moses priesthood traditions and unresolved objection.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שעיר נחשון חטאת שמיני",
+          "proposedNote": "The first day of the tribal leaders’ dedication offerings and the eighth day of the inauguration coincide in this discussion.",
+          "heSha256": "7053d5f2ce8509835b30c48bf6d23b5ebb6844060feb71f6742feb1a86e10531",
+          "enSha256": "2c03c8716febaf1be5cb7d8a968e9292b7ca09a7bb29af83e1dfeda6c672431e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רב אשי אמר עד ששם שלום בין השבטים",
+          "proposedNote": "Rav Ashi supplies a distinct later milestone for Pinehas’s priesthood, which the text contrasts with Rabbi Elazar’s position.",
+          "heSha256": "d872f1d1e36d72af42bad3599344942045dcfeb6a090f709d794810b29697fe3",
+          "enSha256": "c36facf2eb265f78b3f8bd8eaea132c9776184ac8001f55f9770d24272d82e35",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "מרים מי הסגירה",
+          "before": "When Miriam became a leper",
+          "after": "When Miriam developed the ritual condition of tzara’at",
+          "heSha256": "fb8b0eb8df8cb25e569b8228e353844fa05fa47d4e2f6554d12b8ba9ca9a7b0d",
+          "enSha256": "448da29443ae7dbcfda6d989c32e6ad27415be86752c5fa7f6b4f13a76b607a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
