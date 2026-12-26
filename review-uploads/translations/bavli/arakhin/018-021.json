@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Arakhin",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceProvenance": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/arakhin/build-review-source.mjs; not live reader readback. Loop i=2..65, cwd adaptation and stdout-only map SHA256 56b6861e0628b6ae3f24a517f839dd30d554f2a5fb299400573acc01e26420aa. Input SHA256 Hebrew 1a25d9524ec1d35eee64749794e158a24bfa10177bc9c6db56b4fca6adbc9ed4; Davidson English b578acdff2fb375387393da1a17ed0474dbd4cd1555a4357300439d218d2c139; merged Hebrew 9b39eff71aae736aecb994f03ed3dad4d55b19fe27b4525c667956766ae9b25a. Davidson CC-BY-NC contextual compare only; independently worded corrections, preserve attribution.",
+  "witnessSha256": "56b6861e0628b6ae3f24a517f839dd30d554f2a5fb299400573acc01e26420aa",
+  "reviewed": [
+    {
+      "daf": "18a",
+      "segments": 18,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "18b",
+      "segments": 15,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "19a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "19b",
+      "segments": 19,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "20a",
+      "segments": 32,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "20b",
+      "segments": 10,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "21a",
+      "segments": 15,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "21b",
+      "segments": 16,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "18a",
+      "kind": "witness specificity not name requirement",
+      "proposedIndependentCorrectionOrNote": "The actual contrast is משביעני עליכם versus כל מי, as raw next segment confirms. Existing Shakla says witnesses must be singled out by name but general address to anyone who knows testimony qualifies.",
+      "status": "draft",
+      "translationIndex": 2,
+      "hebrewWitnessSha256": "67016ae3fd2285d7f294e9cb799aa062e834e10914137038b80e402ffa15c2e3",
+      "englishWitnessSha256": "a5656a4f39b9a99d15f9709dbb9d4020e3867d63efcf8e770d82c6c4bdb69317",
+      "independentCorrection": "An oath addressed generally to the whole crowd does not impose the specific witness-oath liability; directing the oath to whoever knows relevant testimony sufficiently identifies the witnesses."
+    },
+    {
+      "daf": "18b",
+      "kind": "chapter title interpretation",
+      "proposedIndependentCorrectionOrNote": "Comparative gloss refers to Yotze Dofen as an animal born by Caesarean section, whereas the present legal-age chapter in Niddah concerns human sons and daughters; avoid implying animal rules.",
+      "status": "draft",
+      "translationIndex": 11,
+      "hebrewWitnessSha256": "a9e461d03468d373defc127947f19a9c2f7e8165fcff25ccc15bd71bb3f8b5ff",
+      "englishWitnessSha256": "2c06651236749a7894e5731774bdc6da2ed5add93aba72655461418f904d7f98",
+      "independentCorrection": "Rav Yosef applies the elapsed-years rule to the age thresholds in the Niddah chapter Yotze Dofen."
+    },
+    {
+      "daf": "19a",
+      "kind": "context of ancient proverbial explanation",
+      "proposedIndependentCorrectionOrNote": "The statement on elderly people is explicitly אמרי אינשי, reflecting an ancient proverbial social stereotype rather than current factual generalization.",
+      "status": "draft",
+      "translationIndex": 1,
+      "hebrewWitnessSha256": "4e38238e0158f56cd448bc6f06b72a2603862dce36159ca4a68c597206d53755",
+      "englishWitnessSha256": "2ae060221978813cd299577e7b28a704a6a9b7f1fa5bb83324dcfd4fcc19af0b",
+      "independentCorrection": "Ḥizkiyya cites a traditional saying about perceived roles of elderly members of a household to illustrate the relative tariffs."
+    },
+    {
+      "daf": "19a",
+      "kind": "empty raw English chapter closer excluded from count",
+      "proposedIndependentCorrectionOrNote": "Raw index2 Hebrew הדרן עלך השג יד; English empty. Fourteen Hebrew paths; thirteen nonempty English.",
+      "status": "draft",
+      "rawSourceIndex": 2,
+      "hebrewRawSha256": "c0ee07c614b4c468436d7d5bc8a4ff8699925f4c543d228c9715edbffecf5f63",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "Chapter-closing formula: We shall return to you, Heseg Yad."
+    },
+    {
+      "daf": "19b",
+      "kind": "ancient anatomical inference vs legal definition",
+      "proposedIndependentCorrectionOrNote": "The source's ankle reasoning is a disputed inference to explain me'al raglo, not anatomical medical authority; Rav Ashi supplies alternative semantic categorization.",
+      "status": "draft",
+      "translationIndex": 11,
+      "hebrewWitnessSha256": "7ca8de485a22222e0ab32abea274c831269f1509a887ff3457c8c43955ebed3f",
+      "englishWitnessSha256": "3ad67efae061a8b30207640e6a78589ac370c626233a7b6a2954924408b5861d",
+      "independentCorrection": "Rav Pappa uses the halitza wording to infer that the ankle belongs with the foot; Rav Ashi responds that this linguistic classification holds even if the ankle is anatomically distinguished."
+    },
+    {
+      "daf": "20a",
+      "kind": "ancient legal classification not biomedical fact",
+      "proposedIndependentCorrectionOrNote": "Comparator states one would die if severed above the knee. This is the source's vital-part legal premise, not a reliable medical generalization.",
+      "status": "draft",
+      "translationIndex": 20,
+      "hebrewWitnessSha256": "f83ad0fb9d469dcb1cd428c72970dd3f92b5570ccf938a25742dd94ca932d255",
+      "englishWitnessSha256": "1f24e53554abe058640dbb7374750a67867b03fa3da04bb1bf65935ab9c827c0",
+      "independentCorrection": "The Gemara includes the leg from above the knee in the category of life-dependent parts for valuation purposes."
+    },
+    {
+      "daf": "20a",
+      "kind": "amount explicit vs comparator expansion",
+      "proposedIndependentCorrectionOrNote": "Pinned המעריך חצי ערך כלי ר״מ אומר נותן דמיו; comparative English explicitly says half the assessment, though source says gives its damim without repeating half. Preserve vow's half wording, explain inferred amount.",
+      "status": "draft",
+      "translationIndex": 26,
+      "hebrewWitnessSha256": "c96566e94f2894c20a8fc499c8f50608e417dabe695dcffde04608e4a9febf35",
+      "englishWitnessSha256": "6a0d54b2f8952fa03601ebb6c9729a5f4db23c93c06ac44087e0e7428d349151",
+      "independentCorrection": "For the phrasing half the valuation of a vessel, Rabbi Meir assigns a monetary assessment and the Sages say the vow has no effect. In context the monetary obligation corresponds to the stated half."
+    },
+    {
+      "daf": "21a",
+      "kind": "pinned biblical citation discrepancy",
+      "proposedIndependentCorrectionOrNote": "Pinned Lev 27:2 for איש כי יקדיש ביתו קדש, actual house verse cited in comparative English Lev 27:14.",
+      "status": "draft",
+      "translationIndex": 0,
+      "hebrewWitnessSha256": "773c2a4d0c6dcc24d5fed105e91b08c727e3e6894434a9e3e4499fff00ef71df",
+      "englishWitnessSha256": "6107040eb0d6b870abd5bb48d3a587dc7f859aa1a79ec64297ff05c0667ef731",
+      "independentCorrection": "The tenant cannot dedicate the house because the verse concerning dedication of one's own house (Leviticus 27:14) requires possession."
+    },
+    {
+      "daf": "21b",
+      "kind": "empty raw English chapter closer excluded from segment count",
+      "proposedIndependentCorrectionOrNote": "Hebrew raw11 הדרן עלך האומר משקלי, English empty. Seventeen raw Hebrew paths, sixteen nonempty EN.",
+      "status": "draft",
+      "rawSourceIndex": 11,
+      "hebrewRawSha256": "2218f4bcf63ab005be784486bc43864872090caa7ed67f8b3ff97327387117a4",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "Chapter-closing formula: We shall return to you, HaOmer Mishkali."
+    }
+  ],
+  "untouchedGaps": [
+    {
+      "daf": "19a",
+      "kind": "empty raw English chapter closer excluded from count",
+      "proposedIndependentCorrectionOrNote": "Raw index2 Hebrew הדרן עלך השג יד; English empty. Fourteen Hebrew paths; thirteen nonempty English.",
+      "status": "draft",
+      "rawSourceIndex": 2,
+      "hebrewRawSha256": "c0ee07c614b4c468436d7d5bc8a4ff8699925f4c543d228c9715edbffecf5f63",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "Chapter-closing formula: We shall return to you, Heseg Yad."
+    },
+    {
+      "daf": "21b",
+      "kind": "empty raw English chapter closer excluded from segment count",
+      "proposedIndependentCorrectionOrNote": "Hebrew raw11 הדרן עלך האומר משקלי, English empty. Seventeen raw Hebrew paths, sixteen nonempty EN.",
+      "status": "draft",
+      "rawSourceIndex": 11,
+      "hebrewRawSha256": "2218f4bcf63ab005be784486bc43864872090caa7ed67f8b3ff97327387117a4",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "Chapter-closing formula: We shall return to you, HaOmer Mishkali."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reconstituted exact Hebrew source and compared the licensed English export, independent corrections only; live shard unavailable."
+}
