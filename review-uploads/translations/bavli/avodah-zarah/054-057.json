@@ -1,0 +1,411 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "54a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f26ad48228928a5d2fb7fd36f13ef3d6572a04c6843243683ddf989b42535ff4",
+      "proposedDraftSha256": "0cdb438f9aab9858a369c79826f4bc3fc9f281ebc845135d9c4d0ab41451663b",
+      "textHash": "7d48310c",
+      "reconstructedSourceSha256": "f4d4a927789f02172ccd03449533cc5c612b1a1f4d26f726405375af6e2645cb",
+      "words": 280,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: altar stones, ownership and duress, platforms, object versus surface, physical action and proposed sources.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אונס רחמנא פטריה",
+          "proposedNote": "The cited Biblical example establishes that a victim of force is not culpable; it does not imply blame or consent.",
+          "heSha256": "9f68a8f452eb5b9f7164b5833b2b18b0acdd07db436833af160e89e52b631a1b",
+          "enSha256": "1a966cefe8c72a4de514bf2e43a6a5eeda6b2a9eda919336bd611ec91f277ca3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הא בצנעא והא בפרהסיא",
+          "proposedNote": "This is an ancient legal discussion of religious coercion and ritual status, not guidance to surrender personal safety or life.",
+          "heSha256": "130ba75b964ba5e223bf2b89ed94cd6d172f33eec88c2ea4744fd54d33cca409",
+          "enSha256": "33d65b51dd5a30a17c94e056da905a3d2ccbed5809cb2df464c75ce12e354479",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "עשה בה מעשה",
+          "proposedNote": "The distinction here is the legal significance of a physical act rather than mere worship; it is not an endorsement of harming animals.",
+          "heSha256": "f94a347227d96f2274763f893b968c734059e41fc4559653b618083279954c20",
+          "enSha256": "b8020386c17b8a88cdad6a78e4813d3a091c69f37f70dbc5c3eed3303f5eaad7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "54b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "abd1e7d4c7b5eedfc97c3040d1100c0bbf2948f24609a85f5ca358a121f73f8c",
+      "proposedDraftSha256": "3af8bd1eae921c6c65e4ea525a7edb812699e513c0519e062b04c65b29cc2499",
+      "textHash": "da0ad4da",
+      "reconstructedSourceSha256": "6d1016c35acabbec979298b2370fdf009b0d097a581b9712f182fa8015dd0e88",
+      "words": 634,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: Ahaz, changed land, exchanges, Sabbatical proceeds, Roman dialogues and natural-order parables.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מתבערין בשביעית",
+          "proposedNote": "Bi’ur refers to the Sabbatical-year removal requirement at its applicable time; the passage concerns ritual status, not food spoilage.",
+          "heSha256": "19721522b38049077508fdd420f3d7015e5222e418023e11fd38c7a14b30bf2f",
+          "enSha256": "9eb260dba101754ffd885fbf122b8d98ecf7f739d8bd9d4f13a68f4733185543",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "עולם כמנהגו נוהג",
+          "proposedNote": "The baraita’s central thesis is that ordinary natural processes continue despite human wrongdoing.",
+          "heSha256": "ccc2f2ae34199be5cf9cd5fb458555e3a47e6f12100017ccc0b7441b16fd51da",
+          "enSha256": "b38dd2aa8b2625c46647fc3d9621badf0937e8f99001ac6236437eed56668a04",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דין הוא שלא תתעבר",
+          "proposedNote": "The example is a moral parable about the natural order, not a biological claim about conception or consent.",
+          "heSha256": "2113e86468b096e84264d45056539512356533b45f043d7c8be1f7af2c84dfb1",
+          "enSha256": "766fb808170ce6786cc92e97702f05908eac02119611eccb3eb4aeb968b6a9b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "55a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d1b1a56351d49ae5e49def42638cf41ec6af9dfa77c250bb48230d1b7e5d473e",
+      "proposedDraftSha256": "8323a416dbb1637d4dac917235b638c28f5d7c2fddf8a69e4b67b42987357f38",
+      "textHash": "3314494b",
+      "reconstructedSourceSha256": "1ddb940c1ab89cadac5efe3eb20a57d74ec3f9b6acb3740820a042ac0c4afbb7",
+      "words": 354,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: prophecy, jealousy analogy, custodian, afflictions, apparent outcomes and winepress Mishnah.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "אמשול לך משל",
+          "proposedNote": "The marriage comparison is a historical parable about the philosopher’s objection, not advice about relationships.",
+          "heSha256": "0d4e40e20b78ba695b186c0b4da0b79117de8d10303e90b86f1cd4b3f2fe2961",
+          "enSha256": "36e70a0650077a6dc07bb4628c9365a86e12be9294d5876ded8d3537f421dc23",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "יסורין",
+          "proposedNote": "The personification of afflictions is theological imagery, not a prediction about illness or medical treatment.",
+          "heSha256": "90bed9fc28194160b2a37f68f4ae6bd2a2e792b0a00d0da6782f8145c9ced5f2",
+          "enSha256": "9bbfca30f71a703899e9d208126bda26db58a93b2710e40eb25a6f833f372b65",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מתחזי להו בחלמא",
+          "proposedNote": "The reported shrine story is questioned as apparent evidence; it does not validate violence, dreams, or any means of controlling weather.",
+          "heSha256": "7d52016af62d503623c14530e732e144d209257ee8ad8f5adc991c75d1fad597",
+          "enSha256": "f2c072ce0da4eb2ebfcf1e9ccb204f3ab448143f74d578ab7a074f491108a52b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "55b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "18da099147045ad218ddd708117d059e86474184154e7ee3897d12bf1a1a35cb",
+      "proposedDraftSha256": "43fc4b22f648eaf93c276e21228cde99148ab8aefe95ba064257c7afa39eeacb",
+      "textHash": "e7a67fa7",
+      "reconstructedSourceSha256": "753cf1f77d5161fb372fa9abdcad913ea21d215a9390ab71047cc4d1711c9b78",
+      "words": 144,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: harvesting and treading, baker, flowing wine, three challenges and revised rules.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כיון שהתחיל להמשך",
+          "proposedNote": "The threshold is the onset of flow from the grape mass, not merely any contact with grapes.",
+          "heSha256": "e20773b130c14b2d908fd20e449ffd8a6cadae8fe084c1d0eec562e769500df0",
+          "enSha256": "a69ebc9a203910a86a5e0e4e765f047e464b741b90a2cb61c6d358decc660c7f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "משנה ראשונה משנה אחרונה",
+          "proposedNote": "Rav Huna’s final answer distinguishes an earlier rule from a later revision, superseding the physical-press explanation.",
+          "heSha256": "f0c2cfe91f316b3eb7ae577cafe464cd650407dc3ba9fdec6d07e71129a4a3cd",
+          "enSha256": "e94963d47c840e0916986bf005e8d87a6eba46e43c27e6744d1cc2778bb767bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "mnemonic",
+          "heAnchor": "דב״ב",
+          "before": "dalet, beit, dalet",
+          "after": "dalet, bet, bet (the printed mnemonic is דב״ב)",
+          "heSha256": "46343d104265cc27ffda7d2748f6fb875babb92162ba589a06a8a0358afe8712",
+          "enSha256": "fde181f2d1d8d012c5f985fa508204be6f40a16299f38b7d37272a70bc457ec5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8387ac0e0b12669f452aee2af87ed487b1665ab6476622e5c3e3529dc60484ef",
+      "proposedDraftSha256": "166ea71f44f007b0f90e71f8ba1d2e75b7d6a68a261afd219f192ce3e8ebbf86",
+      "textHash": "74e8a094",
+      "reconstructedSourceSha256": "06ca813748be58dcfc24f6203259fbb24a0bf20dba6693e0e5d418d81d0441fd",
+      "words": 119,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: revised rules, tithing milestones, vat versus barrel and separate ritual threshold.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "source-type",
+          "heEvidence": "והתניא יין משיקפה",
+          "proposedNote": "The formula in the pinned Gemara introduces a teaching; the witness identifies the parallel Ma’asrot Mishnah.",
+          "heSha256": "063dce022b270871e1985b564e7d94633270d9cb7fdd5f11fcb292d26dab6fd4",
+          "enSha256": "cfd3b45f67ff3fccb8ddbe14ace68346f970a2c4fee9d90187dc1a06846fca17",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "רבי עקיבא אומר משישלה בחביות",
+          "proposedNote": "The corrected allocation puts the residue milestone with the first tanna and the later barrel milestone with Rabbi Akiva.",
+          "heSha256": "12f946030587c46243606edb3932426f72041e90a10bf33d0125be52334020bd",
+          "enSha256": "89dfa28fbb74e1dc17af70288cf6a038f5d896d59bc4e46122138b37508a01b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שאני יין נסך",
+          "proposedNote": "The stricter threshold for wine contact need not be identical to the tithing threshold.",
+          "heSha256": "0faace3181d9594eb66357639af6e2a5c2348be652789403c00239be5f03570d",
+          "enSha256": "526c2288ccd84c86a5d5bc113838d687721fdf677a6feaad8c739e42ba737b46",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "67f90416bb8bb2ac25e4da094b576b3c3e104e6c2a0397c17aeefc52f50d2315",
+      "proposedDraftSha256": "ec8dd8629a0bf2e57ae8dc8a132b0e383487079f0c0c542d821c76f0afe875d6",
+      "textHash": "c18fc7cd",
+      "reconstructedSourceSha256": "1fe7e9cb187c1032456a015c3bb5c2bcdef0ca2f0f7218b79bf6b740a913366c",
+      "words": 101,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: three views, returned strainer, flowing stream, six-year-old learner’s response and delayed ruling.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לרבא דלא שאני ליה",
+          "proposedNote": "Rava’s reading requires three tannaitic views because he does not adopt the preceding distinction.",
+          "heSha256": "3e1ef0ba39cc10c9130c31e9f2d3ae7b968a1174f00f3731f9bd8f75067476a2",
+          "enSha256": "d5a042f5b9627f9667d660101e8cde5ba1e3dac7413494792394ae37ec7ff8a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נצוק חיבור",
+          "proposedNote": "The inference from a continuous stream is challenged by the possibility of direct contact, not established here.",
+          "heSha256": "519070646f88f762268a656037d345047f0f1578ce60d3161d43f1d160c96083",
+          "enSha256": "206bc3b07b7770c6e8f714c81db2ae6ee4f87966f25a4c5c9d8292ebcb7cfffe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דציירנא להו לידיה",
+          "proposedNote": "The child’s reply is about a historical ritual hypothetical limiting manual contact; it is not guidance to restrain another person.",
+          "heSha256": "13611b555f9f2d7092578dfecc10e85c33a5d45c3e917ec8db11eb6c73557234",
+          "enSha256": "d7de8aad4fedc759b8af2e733afd08067fb5535dde7991c93d42eeee4024f362",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "57a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "69801e1145e9a0bb2e1f118bd91e6acd8a41c5b6ffec3345bfc56aee937ef220",
+      "proposedDraftSha256": "c1f5f3c8451631125542820d4ec130b1409abf91b257bfed658f11cc12a74d6a",
+      "textHash": "112ebf64",
+      "reconstructedSourceSha256": "5e49bf5f1c306c490b074006c40637133a23499c883fcee81a6b382af4d0d5d3",
+      "words": 281,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: Shmuel’s delay, hand/foot, accidental branch, drinking and benefit, household status, immersion and alternate readings.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ביד אסור ברגל מותר",
+          "proposedNote": "The permission discussed in this contrast is permission to derive benefit; drinking is the separate subsequent question.",
+          "heSha256": "1dc763b21cd733af561a8462ec0508693d47cc4939800578e95ee14e1567d152",
+          "enSha256": "94da7637e2fd7b275c969a7aa995cf8dfda7353e769a95641c612d28667fa72a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הלוקח עבדים",
+          "proposedNote": "The text discusses ancient enslavement and ritual classifications; it is not approval of ownership of persons or coercive conversion.",
+          "heSha256": "45cbbf8c8a88abb69a512a4466d302432c1d791c9717ff8ece99ad7be40f62e5",
+          "enSha256": "0322b8fb482d6f32375b2694dfb77c6482c0641cc6308a7df75558f89d1a0b16",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מלו וטבלו לא",
+          "proposedNote": "This reading equates the groups regarding immersion, not the adult/minor classification; 57b supplies the contrary defense.",
+          "heSha256": "d9166189867a04c3a5a1ac95036022e592b89d437015ead4689680c1ea3b252d",
+          "enSha256": "b42efcb9c2eb07762c664227674ad2e4f373f3bbc5d3125543a607a1ee779636",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "57b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b8624c3661928fa74db2f44deb9d1ab7160803e21a66b3f6a8448e8c26250157",
+      "proposedDraftSha256": "6142d13788d60b67a967b8d2ef8593423ce21541e42116d960e6b43410504fa0",
+      "textHash": "1d75ae9c",
+      "reconstructedSourceSha256": "8c4f8275ff1310795dfd4d57d565bb22016232c1cfed6c26eb875563997f4e43",
+      "words": 173,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: household status, competing comparison, Rav’s infant rule, Mehoza store and competing announced rulings.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "גדולים שיודעין בטיב",
+          "proposedNote": "The baraita supplies knowledge of worship as its operative distinction, not simply a chronological age cutoff.",
+          "heSha256": "1997ce8828f7e011353106970ee06f1193b406d578eee9c04355e3295738939b",
+          "enSha256": "e5109f6160460fdb4576d3dc11a5fdb48a849c270b2c3a09929454eb64da597c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עבדים דומיא דבני שפחות",
+          "proposedNote": "These are ancient status classifications concerning enslaved people; they do not endorse enslavement or discrimination.",
+          "heSha256": "a9b0ff027aa45e8ca05add84818ad3da6760b70460ec2854911ebb92008d86ec",
+          "enSha256": "eb3fe0f772327886529c039d23442bd27dd55ff16dc542b8d1946090aa424fd0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "נפקי שיפורי",
+          "proposedNote": "The public announcements communicate competing rulings; the passage does not establish consensus.",
+          "heSha256": "a80fdbe599fd5e54c77f367dbc412bf947177336cd13363a417d1ab79689380e",
+          "enSha256": "8f63c18a4005012383e7eb4c19d7c66a2c2a87e3791abe8921a2cc59f11e98a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
