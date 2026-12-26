@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "50a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a5585b3180474b25926db072cb2c16e7e6a9509dd27346fca4dd542ac0486741",
+      "proposedDraftSha256": "4059cdc1131ae96e5b25ae933d129e888fa9d7df8cea27fdf793d9c02b2c87ec",
+      "textHash": "ca28fe96",
+      "reconstructedSourceSha256": "2dfa982cacae7f3fcc3291d01ac49a9e1bf2767f322949fe7ed92389ab91526d",
+      "words": 275,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: failed paradigm proof and pairwise objections, alternate chained analogy with sacred versus nonsacred scope, challenged bread analogy and replacement precedent.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מה להנך שכן מכפרין",
+          "proposedNote": "The distinguishing feature concerns atonement for specific transgressions in this comparison, not denial of every atoning role of a burnt offering.",
+          "heSha256": "323272cc24d0ac501cfdde84d6c7006a713e339b4f7f69ccfc7f6ac307f8836f",
+          "enSha256": "b2322a7a64791cbe6594311c0fa4242e899511c75bad0b133d8de46696ab9c34",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "citation",
+          "heEvidence": "שם שם",
+          "proposedNote": "The main source marker points to Deuteronomy 14:24, while the witness quotes 14:23; both have the key expression. Preserve this parallel citation distinction.",
+          "heSha256": "b4480d019e688d9f946f2042d53bad7c271a4bbbed2bd64a2c847cfbed53c4f3",
+          "enSha256": "de15e2ca72e31584c8d90627d2e7d2e34ba83d7be339146f79ad9a153cdca8bd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דלמא ממאפה תנור גמר",
+          "proposedNote": "Ravina challenges the proof from a chained verbal analogy, and the argument switches to a different precedent.",
+          "heSha256": "690e247b9b1bcf1d9befc0b9af41f027ee55c0b60be98833d8e1f5b79eb4055f",
+          "enSha256": "a24a09c06e4a5fd1a266803117bf2c8e9d30b2565c4bf3d2ffcc9c35592dcb49",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "50b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "77798420dd1f7286abd66d25d327deaac7c011c54127f769f965c66afbd51e4c",
+      "proposedDraftSha256": "f336b11dccd0944ef092a5454f56f8d9edc465966668e010ecbf04b8f9185a02",
+      "textHash": "d8dcc119",
+      "reconstructedSourceSha256": "076f348453bd135314377978645ce9a8b093ca6789a6b81059940f27a31cbad0",
+      "words": 322,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs: multiple inference combinations, two unresolved questions, alternate derivation and distinction between child and grandchild, bird impurity precedent.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "מדרמי בר חמא",
+          "proposedNote": "The source cites Rami bar Hama even though that particular precedent was challenged on 50a and Rava offered another. Retain attribution and cross-reference.",
+          "heSha256": "bd5a2d6ae415e8ce3319c468fbc2c81a4959129d772b7521476ce5760ce9593b",
+          "enSha256": "6ad8128a45379490251f14a81a8b55dcffd4b1b7ddce7aa1170c8bf82d67482d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "Unresolved on the view rejecting Rav Pappa; the preceding inference supports the other position.",
+          "heSha256": "2b870ac5cb71c970c2e8ff97111ad48e92bebbb6c37a036b73fb1971c8d80809",
+          "enSha256": "908f8357a722dfa94a93d753d24ef2e43dabe1fa675cf6d8f88428cf9a149674",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מטהרת טריפתה מטומאתה",
+          "proposedNote": "Ancient ritual impurity category, not a statement about food safety or modern slaughter guidance.",
+          "heSha256": "1356203992ecbfb972999d45b5357a071c6a8fde818a4d9f9d2b9980efca9ed3",
+          "enSha256": "4fa20ce07bafa364ca4394c5ab92cf6dfccfcdb5329ce515835e3bacbe75cd82",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "36adf14f8f89dea0e748f2283dbd5371c4fdbe98138a749d6129a1c6937f5009",
+      "proposedDraftSha256": "43b5e39c2cf97addc5dda8807bce1ee39006d00bd81da38c7df6da5ce6885c13",
+      "textHash": "54c49349",
+      "reconstructedSourceSha256": "b5efcebb8574962fa056f05a11ca27e7da775ffd445af15a394aa9139dde5e18",
+      "words": 236,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs: ending prior bird comparison, four further methodological questions, inclusive law and limited retention, three base-text readings.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אף מליקה",
+          "proposedNote": "Continuation of Rabbi Meir’s proposed paradigm, opposed immediately by Rabbi Yosei.",
+          "heSha256": "6d57aed23d4bf0ff58fceae5d43608af5c11b51a257ca60be3998f4c3efffb94",
+          "enSha256": "0f41022cb94a314b34a1d2afa75aefa4833ca780660ded5cb22635b4bd9ad47c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "method-mislabel",
+          "heAnchor": "הואיל והוקש לחוץ לזמנו",
+          "before": "This is derived by a paradigm, since it is juxtaposed to an offering that was slaughtered with intent to consume it beyond its designated time.",
+          "after": "The baraita links this category by textual juxtaposition to the category of intent beyond the prescribed time.",
+          "heSha256": "bf7c303b2885000e8dd8631e374f6f99412fb4bd2d2a41689c2ed2b0dc13346f",
+          "enSha256": "9354a893def4d4241a650fbbe55c0b66c02f2d11470bd18d1bc6fcf695b17650",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תנא מזאת תורת העולה ריבה",
+          "proposedNote": "The inclusive verse is the underlying authority; the examples do not independently settle the chaining questions.",
+          "heSha256": "4d41b17480db737da8420b4de3a14c827763593e2ef4924f37d83cb255220390",
+          "enSha256": "c5337c1b574d133d51db9918d46fe33b6629196d2589cfe770975466d464d741",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "583ca692f95fdf92f543409c253ce5000b16e4b4ef418dfe9df622ebe55c3660",
+      "proposedDraftSha256": "00c1356f13dbfade79edfbb4562a81012abb897d20460001eb08a9c0fe683d20",
+      "textHash": "8280a506",
+      "reconstructedSourceSha256": "7a13dc4985e5b9a056f90acc601ce0df6455d8d94ab02897be586b50884cc577",
+      "words": 23,
+      "rangeCount": 4,
+      "oldRangeCount": 4,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 3,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "3 pairs: narrow-to-general derivation question, exterior location and hypothetical reciprocal transfer continued on 52a.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תן יסוד למזבח של עולה",
+          "proposedNote": "The baraita extends the base category beyond the ruler’s offering.",
+          "heSha256": "a44a4074918f9865636eae50a0f9647aa19ea75ec7e3bd9aa52572504e62440d",
+          "enSha256": "60c55cdc9fe8ea65ef7754fbd9c5cf14d7c68c6360fe8d2fe3977e7fb3fddb5b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שירים הא בראי עביד להו",
+          "proposedNote": "This is an objection to the need for the separate expression, not yet the final derivation.",
+          "heSha256": "33c249b54b848fa43409d1becbcdbb5a7eeb164eeda7147729a388cfa4f79a2f",
+          "enSha256": "90c891f0540a1d1177734b3f6e96b6b2d83d1fdda191e2a01f372dbe37392fc3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "דאפיך מיפך",
+          "proposedNote": "The fragment is completed on the following side; it concerns a proposed reciprocal remainder location, not reversing every placement.",
+          "heSha256": "532ec99c76e2cdeb15b482656dcca0527df76ae5b13c6b7bf279a94ad494e305",
+          "enSha256": "891ab0d7743402296246ade8570b33b72ae8bac2786fa864a0e6136f8067116d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3d307720e9cca421c3ba774d9e554529d2bf53032cbcaad016ffad546f19f848",
+      "proposedDraftSha256": "5e4c9b9a52f40740417d7b1bc46bd81b50f61c29ba6906ce14abda0ee7210532",
+      "textHash": "53c65bc6",
+      "reconstructedSourceSha256": "fbce6eafc58def1aad43d2f82a41cdca2fec7af536024244ec177825c35e5164",
+      "words": 313,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs: rejecting reciprocal transfer, alternate placement reading, two differences of opinion, supporting baraita, objection from alternate Rabbi Yishmael tradition.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דכולי עלמא שירים אין מעכבים",
+          "proposedNote": "This is Rav Pappa’s explanation of these two tannaim, not a statement that no other tanna disagrees.",
+          "heSha256": "7667348f233a8e5c6ca10d7ae558b9cead1ec83f0b26f0596f6cf6fc2006957a",
+          "enSha256": "2983c8f0f3445797703b52c3d3ef6e7791be32622713192ec1ab2376d6c1d78c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "ואת כל (הדם) [הפר]",
+          "proposedNote": "The source has a textual alternative around the bull phrase; preserve it independently of the interpretive expansion.",
+          "heSha256": "2e2f697da7888f2de618c3038bd8615fd385d01831e2f05e76a025f7bf5e173a",
+          "enSha256": "83d47a2b44ade52549cca8d62e0d57bf8c4edbda35fe0f856d7872545c373b9f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מיצוי חטאת העוף",
+          "proposedNote": "Ancient ritual classification; not modern animal handling guidance.",
+          "heSha256": "09edba68f98cdc96388a09e7978451c33ceda14d8f4410b51df4f066b6bb7995",
+          "enSha256": "4342137a25647b5e63058b8925d8cb79408d63b0800e110000610dc95ade8551",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "25833611bfc23b577ac0f079f9a1eedf6609bee38659c83348e65a2867bbd356",
+      "proposedDraftSha256": "b01b907ae777b07a47531d2ae274b2633ef894396f171194685763a2fa3474e8",
+      "textHash": "265350a9",
+      "reconstructedSourceSha256": "e4e1add1588fb2de7f272dbafa1ecb8f53ad06103c47eebf641b44f99fbc8722",
+      "words": 343,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: alternative traditions, baraita with several countercomparisons, Rava’s objection, competing readings of completed atonement and unresolved amora attribution.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תרי תנאי ואליבא דרבי ישמעאל",
+          "proposedNote": "Two traditions of Rabbi Yishmael, not simply an internal contradiction in his own statement.",
+          "heSha256": "1a688b033431039abfd8a10c21810409e48f38d62cf0170644e4532b6fe043a4",
+          "enSha256": "ad275bdeddf4f8a101aff4a4784b3a78e9dc31fa711998fd771dcde836d41f80",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לאו אלו שיריים",
+          "proposedNote": "Rami bar Hama’s proposed reading is subsequently rejected.",
+          "heSha256": "90a192cf6e642c4dc48129fff537df381b92bcb719f6b6197640b045f71bf2d2",
+          "enSha256": "3c56fabdde66063c4dc9967fdc47a86c7e930ade3b265f0958304a60baf8293e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "speaker",
+          "heEvidence": "כדברי האומר ולאו להני תנאי",
+          "proposedNote": "The two amoraic positions cannot be assigned definitively on the offered evidence.",
+          "heSha256": "0944d1a9ae9bd825ecb3f5081983c44447d40fd1dde3b5c09458766511a3468f",
+          "enSha256": "d7e37cf69e778f83c68605969e728a4ac32164445a2b7de09cf7d84c086a15ad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "53a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "07f9cf9a00684d838913ca9492bc33b78763868761ba608b9e7d4b61f0609fc5",
+      "proposedDraftSha256": "8b0ae62106785b06c9c4be7cdebbd88158882851fe99e0d51ebcbd984b2495a8",
+      "textHash": "3c5c3b43",
+      "reconstructedSourceSha256": "bb9250858c26cfb3eddc77fbdf6f77f530237d862b738465fe0b326d269bc552",
+      "words": 363,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs: anonymous allocation of two opinions, preferred versus valid range, tannaitic distinction, corner-domain and red line derivations, three base-location traditions.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "speaker",
+          "heEvidence": "חד אמר ... וחד אמר",
+          "proposedNote": "The local text does not identify which of the two named amoraim holds each opinion.",
+          "heSha256": "84b5547e1d2314c7198ebca9af7b85937f364a4c589f1adb184cd93a2e1d543c",
+          "enSha256": "ba6ef0af6a8d59c68bd9f061d442b7533993b1209bcb7b5a7d81697db0dddc20",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "רשות קרנות ארבע",
+          "proposedNote": "The four-cubit dimension describes the corner domain, not the physical projection itself.",
+          "heSha256": "5c94925c0425a970c10c6c7a2941197fcb0a9481d74c9067181847bd1eb8473d",
+          "enSha256": "6f6eeb413b95df3fcf669a1640e429641b2dd0c40a4476898ec155a6c95509b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "wrong-offering-citation",
+          "heAnchor": "אל יסוד מזבח",
+          "before": "the sin offering of a king",
+          "after": "the individual’s female-goat sin offering",
+          "heSha256": "4a0c0d1e5c14e1c10a6a61a68ca1e2e08b1ff46c322866aef25bf5a7056bf3e3",
+          "enSha256": "70a50eb44b757a8634248b9a3427f49b6d10ade15fdc6f5a2107b0ee5c6e4af9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "53b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "06b842594f8495dfffc5ea482e5a1084354afc872b94cf9e233b50c330befb6a",
+      "proposedDraftSha256": "81d03cb0dd7daf91c486647ad4fd5c0868f96a401e73c2d62f32fe6fde2a918c",
+      "textHash": "e0d5ddec",
+      "reconstructedSourceSha256": "38b48e2813c22271d8ee6922e6d507d235f4e80625ed6262ccff02dce0842333",
+      "words": 194,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs: alternate report, Mishnah, two interpretations of two-that-are-four, limits of analogy, traditional tribal-boundary explanation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "כרבי שמעון בן יוחי",
+          "proposedNote": "This alternative report differs from the preceding attribution of the southern-base view.",
+          "heSha256": "d1fee2ea79932505bae1b9b45a87bb4c227f00708ecc40cfdee60647c2378670",
+          "enSha256": "8319603eb1423165ddde96416fd0f3b6b0d1f6a5f89f9cabe55590560f7f7b9f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "כמין גמא",
+          "proposedNote": "Greek-letter geometric comparison; historical artifact description, not a modern ritual instruction.",
+          "heSha256": "79025d8bcc5d86d705819d3216a2fba1a2dc439d6f44fa0c534ebd02fd55c871",
+          "enSha256": "cdfec4e65862159865d0fe207d09aabffad9bedb0e87c35bb950c9bdeccaad47",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "רצועה היתה יוצאה מחלקו של יהודה",
+          "proposedNote": "Rabbinic tradition explaining ancient geography and biblical imagery; distinguish it from independently verified archaeology.",
+          "heSha256": "84c5be0f257e3fd96e958b91fcd4ee487735701dd08d04915127cb202c0f1485",
+          "enSha256": "a193288548c4509b7f724ab52efcbc51a5e183848e6eb67bb6a6a97c0be82fb8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
