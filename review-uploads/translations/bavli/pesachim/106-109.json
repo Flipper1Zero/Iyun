@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Pesachim",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/b/pesachim-3e3d6e.json",
+  "witnessSha256": "432101ee6d5d739eea76970dff7c5638c5f3b262db21896b10e863d1d75e2e20",
+  "readerURL": "https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json",
+  "readerSha256": "866121ad52266c3926a206a6c9710e9a4703b88267adc5076471c34dbed5c86e",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi (and Rashbam where Rashi ends), Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "humanSignoff": false,
+  "reviewed": [
+    {
+      "daf": "106a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "106b",
+      "segments": 4,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "107a",
+      "segments": 14,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "107b",
+      "segments": 7,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "108a",
+      "segments": 14,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "108b",
+      "segments": 8,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "109a",
+      "segments": 7,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "109b",
+      "segments": 6,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "ref": "106a:10–11",
+      "kind": "scope",
+      "proposedIndependentCorrectionOrNote": "Until fourth day is exclusive per next passage and Rashbam; first three weekdays. English witness’s phrase after Wednesday is potentially ambiguous.",
+      "referencedSegments": [
+        {
+          "daf": "106a",
+          "segment": 10,
+          "hebrewSha256": "9451e708d128f2e0d868bcb00e552491f5e2684ffe6746aeee679e2558d2f833",
+          "englishSha256": "7f4f7f831103d57543b0b8cf7cf9dfa4fba6332de7cd8d95ff026dcbe9c98bd8"
+        },
+        {
+          "daf": "106a",
+          "segment": 11,
+          "hebrewSha256": "a262dc74695dbe0561c9f2044b50eedd45996318ec4396aa788d6ff525e08e93",
+          "englishSha256": "fa106e897e9d575388b00b0d185c1c16213e1ca9848d86007d1ea1985c1c872a"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "106b:1",
+      "kind": "translation discrepancy",
+      "proposedIndependentCorrectionOrNote": "Hebrew אכתי לא נח נפשיה דרב says Rav had not yet died, whereas witness adds not much time since he had died. Literal protest preserved; rhetorical sense may be recent death. Flag separately for editorial judgement.",
+      "referencedSegments": [
+        {
+          "daf": "106b",
+          "segment": 1,
+          "hebrewSha256": "17e2bc2318bb8a016b75142b72c5bd970b8f79796c1372ed4801cbb711f184be",
+          "englishSha256": "61043742c5abe2159df5ee0ec9a7f4642b20aaa9cd75eecab59f710330c2f077"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "106b:3",
+      "kind": "commentary variant",
+      "proposedIndependentCorrectionOrNote": "Rashbam takes guest's teacher as Rav, Tosafot as Rav Huna; no teacher identity inserted into original annotation.",
+      "referencedSegments": [
+        {
+          "daf": "106b",
+          "segment": 3,
+          "hebrewSha256": "600b5f5cc85a88afde9afba6ab3c38f2803f4fa11f2249bebd351fd336f0276b",
+          "englishSha256": "65660ef66dae6c8039de22fcf89c34d01da8eaa210f5306e9da01d81c5150f36"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "107a:4",
+      "kind": "inference scope",
+      "proposedIndependentCorrectionOrNote": "The story directly demonstrates next day only; Tosafot points out that the Gemara states broader period in accordance with its earlier view.",
+      "referencedSegments": [
+        {
+          "daf": "107a",
+          "segment": 4,
+          "hebrewSha256": "97701abe73707d53e998a2d10292ad914835aafa94ed42cd548e4c21804b7801",
+          "englishSha256": "183ba2aea01d41c4b5879011be0374b65e71f633b8675dd7fa699e84df2d549f"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "107a:9",
+      "kind": "incorrect actor in prior annotation",
+      "proposedIndependentCorrectionOrNote": "Rav Huna found Rav making kiddush over beer and addresses him Abba; existing annotation reversed actor, now corrected. Witness and Rashbam support corrected reading.",
+      "referencedSegments": [
+        {
+          "daf": "107a",
+          "segment": 9,
+          "hebrewSha256": "58351671e3e8fe90415461ad3edfae8ac07ff0c7a4e43400870faa6eeb255a33",
+          "englishSha256": "da7df03248db99cc91dc901f734785f01325bb9ac81d3158ac2b8787ec1c0651"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "107a:12",
+      "kind": "attribution precision",
+      "proposedIndependentCorrectionOrNote": "Rav Nahman bar Yitzhak specifically strips identifying patronymics, then explains why cross-statements need identity consistency.",
+      "referencedSegments": [
+        {
+          "daf": "107a",
+          "segment": 12,
+          "hebrewSha256": "67d8646d8994ac01e3eca73cc69dd313db89b57494ecc02a857a08317cca3885",
+          "englishSha256": "5942e2348faf866791bc4a7582d7ebe5af0dd6beab47a81d098fe49a797f4931"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "107b:2–4",
+      "kind": "reasoning nuance",
+      "proposedIndependentCorrectionOrNote": "Agrippa’s greatness is rhetorical; final explanation rules out an individualized cutoff, not voluntary supererogation.",
+      "referencedSegments": [
+        {
+          "daf": "107b",
+          "segment": 2,
+          "hebrewSha256": "6365560af8ccea87cbfaf9080312becd52ef72496c923f57e27c3c614778dd41",
+          "englishSha256": "0832c2599e721b2cac8a37572bb11b418dd210c6cc6b8b0f7b5746454ebe7062"
+        },
+        {
+          "daf": "107b",
+          "segment": 3,
+          "hebrewSha256": "a45f19ca4badf381f04818b730d95ae2fe548de23b2de76fcfaab45fcfbe3e69",
+          "englishSha256": "3b8d3887be05e5e331d04213eb228d05eb2f0a2c8793a97fc4728638a6c4922f"
+        },
+        {
+          "daf": "107b",
+          "segment": 4,
+          "hebrewSha256": "f0c7a22ca1672dea6671e3ffb252c5c6713fd671c5f92cebb5ba5781c95c79d4",
+          "englishSha256": "81eeadd97b59315d76d799c530aa237857a9a8c39ba2f834223c370711308743"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "108a:9",
+      "kind": "commentarial ambiguity",
+      "proposedIndependentCorrectionOrNote": "Witness attaches choking concern to right-side reclining; Rashbam explicitly attaches it to lying on the back (אפרקדן קאי). Neutral original annotation does not settle disputed scope nor offer medical advice.",
+      "referencedSegments": [
+        {
+          "daf": "108a",
+          "segment": 9,
+          "hebrewSha256": "149906b51a5e6aa5e18cbded36ef1c39b8ed2783adf09d566c3fb46636694271",
+          "englishSha256": "3eae1a7875cc190298dad44d43d6542354180d9426b0c51d0ae9c733d589240a"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "108b:5–6",
+      "kind": "measurement interpretation",
+      "proposedIndependentCorrectionOrNote": "Rashbam reads the original challenge as combined undiluted measure; Tosafot records variant interpretation that the baraita initially meant each cup. The agreed response is individual mixed-cup quantity, aggregate undiluted quarter-log, not conflating the initial objection with resolution.",
+      "referencedSegments": [
+        {
+          "daf": "108b",
+          "segment": 5,
+          "hebrewSha256": "17e5744b265d2988032a7cd2ef7b761d83720c6b638f59fabd016b6b6923bf1f",
+          "englishSha256": "1b5c061787bb779128552bcbe4c018be30709a548c49a4baf54ddbcab8456e2c"
+        },
+        {
+          "daf": "108b",
+          "segment": 6,
+          "hebrewSha256": "12879c1736f9851b5fa145246db504013a68715aad0312cc2ef901a36e20b07c",
+          "englishSha256": "81e0a880a3da20f4799d811936d1a224448ab1d4b6dc3c37de078b1ca609881f"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "108b:4",
+      "kind": "commentarial variant",
+      "proposedIndependentCorrectionOrNote": "The English witness initially specifies pooling the cups; Tosafot records continuous sequential drinking as a competing explanation. Annotation uses simultaneous instead of choosing.",
+      "referencedSegments": [
+        {
+          "daf": "108b",
+          "segment": 4,
+          "hebrewSha256": "8aeb9684788d3ab5a3e99e2af0c4f8c60a82ee2c920b07c14d01cba15430951c",
+          "englishSha256": "0af7df68f2dbdf9949e0b3ee149ffcfa3d8f07897c9bd1652423e219f7531aca"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "109a:2",
+      "kind": "purpose",
+      "proposedIndependentCorrectionOrNote": "Rashbam supports the early dismissal so children can sleep in daytime and stay awake at night; Tosafot adopts alternative reading night of Pesach. Annotation reflects Vilna.",
+      "referencedSegments": [
+        {
+          "daf": "109a",
+          "segment": 2,
+          "hebrewSha256": "571a839d8a949d2f2e38eda17680fb39483e32032e3a945084ce68ac7e3a997c",
+          "englishSha256": "0b175605328e273d699558bb58f37bb2b2c4da549450a016ccbe87a073b9799c"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "109b:4–6",
+      "kind": "historical framing",
+      "proposedIndependentCorrectionOrNote": "Beliefs about harmful pairs and spirits are presented as historical Talmudic positions, not established danger or practical advice.",
+      "referencedSegments": [
+        {
+          "daf": "109b",
+          "segment": 4,
+          "hebrewSha256": "38800ab0725e33a20b88270c0c542c607400dc292890a271a9f3033744400d4c",
+          "englishSha256": "a9eaabf84e612cf1f41d091d833de1ef94cfa3ca0788926202c3a78148abb338"
+        },
+        {
+          "daf": "109b",
+          "segment": 5,
+          "hebrewSha256": "882d35f72ab7fe9760227e72ac30bf44eb79492d793a923ca43f84fe6a9871b4",
+          "englishSha256": "da9d9f7901410fadbbfbec3fe3a2fb09d43c2657332394483fe647769cd1dab6"
+        },
+        {
+          "daf": "109b",
+          "segment": 6,
+          "hebrewSha256": "7a622562738c4b23ab79d6329242199a291da1d4cacbca392fc83a8535d0c9ee",
+          "englishSha256": "82c318824e1894522c3575bb14004bb8bd1e0a5d040dda1664111c76d2f2dcaf"
+        }
+      ],
+      "status": "draft"
+    }
+  ],
+  "method": "Source-reviewed every aligned segment; independent notes, original attributed witness unchanged."
+}
