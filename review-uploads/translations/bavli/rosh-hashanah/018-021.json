@@ -1,0 +1,618 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0f445bb1dacd8c6286153b8077d4c74429f850adc66dfc36a8581522f9e5b860",
+      "proposedDraftSha256": "45d068e8cd1e26d9a87cc56e06ff3704af95eb77a2e59b6049c6f516f41803ae",
+      "textHash": "d7397c38",
+      "reconstructedSourceSha256": "9a083aa878cc4c900280ea8d40c7afce01c515b8722d9c3542fbbe87c1eccac1",
+      "words": 528,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Seventeen pairs: individual disagreement, communal oath caveat, Eli narrative, ten days and Nabal, three meanings of benei maron, simultaneous divine survey, messenger calendar.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "scope-of-repentance",
+          "status": "draft-correction",
+          "heAnchor": "כאן לאחר גזר דין",
+          "before": "there is no possibility of repentance",
+          "after": "repentance after a decree might not annul that decree",
+          "heSha256": "1b758b8f3177500d5e61ab0d0c9992a94ccb84e0dd25370ef552cf4c8f43d834",
+          "enSha256": "9f4f0cdd7825aed41dee0fbcab1c0abd32bf651e4c6346ac1dd4ade90b667319",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "attributed-teaching",
+          "status": "note-not-correction",
+          "heEvidence": "תפלה שלימה",
+          "proposedNote": "This is the teaching attributed to Rabbi Meir; different outcomes do not demonstrate the sincerity or moral worth of actual sick people.",
+          "heSha256": "764735e971c2b790938a798eee044cc164df95d8e4fcd999603a776c8a51514a",
+          "enSha256": "064a7da23a00ee3d00fed082264db131d2b9f981273c6d5752cbb27ce3a0c64f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "שיש עמו שבועה",
+          "proposedNote": "The distinction is further qualified by the next discussion of atonement for Eli’s house through Torah and kindness, despite the sworn decree.",
+          "heSha256": "d1e3b60aa5459a6af62958d45888458a636ed03a01b3b45d902fc46ac356856f",
+          "enSha256": "fb5a316af6560bcdcec78f2e538f73b7bd26cdee51849d0e923a963ae4fc30a3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "source-scope",
+          "status": "draft-correction",
+          "heAnchor": "רבה דעסק בתורה",
+          "before": "engaged almost exclusively in Torah study",
+          "after": "engaged in Torah study",
+          "heSha256": "90a3a4e1e8e0e40cd00a06e67c085f80a636c6a8656edb15e84a4da9641270ed",
+          "enSha256": "8831e136b3669c20809b21b35251899a056e41cb7c7b62c5a571474b15a0c3d1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "attributed-narrative",
+          "status": "note-not-correction",
+          "heEvidence": "לכו ועסקו בתורה וחיו",
+          "proposedNote": "The story is a rabbinic teaching on spiritual merit, rather than a medical explanation or treatment for recurrent early death.",
+          "heSha256": "b69fca7476005c5e49b2abeabe22dad19947b21923a120bec052364064938200",
+          "enSha256": "f7cff78d80591d9cf75f5c3b56aaebb12950c4c68cd68f4ce2eb37df96f1ddfb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "name-precision",
+          "status": "draft-correction",
+          "heAnchor": "רבה בר אבוה",
+          "before": "Rabba bar Avuh said: These are the ten days between Rosh HaShana and Yom Kippur. The Gemara asks further",
+          "after": "Rabba bar Avuha said: These are the ten days between Rosh HaShana and Yom Kippur. The Gemara asks further",
+          "heSha256": "6757e4404a9f4fbe05eec08ea48d382a3dd2d54932754ad069c3508ca8f7d999",
+          "enSha256": "a7792125421cb014983f3ef9d7cd7ad043741cfa0685ee9e3edccc7eee377b89",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "repentance-scope",
+          "status": "draft-correction",
+          "heAnchor": "אלו עשרה ימים",
+          "before": "one last opportunity to repent",
+          "after": "a special opportunity to repent",
+          "heSha256": "6757e4404a9f4fbe05eec08ea48d382a3dd2d54932754ad069c3508ca8f7d999",
+          "enSha256": "a7792125421cb014983f3ef9d7cd7ad043741cfa0685ee9e3edccc7eee377b89",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "inclusive-calendar",
+          "status": "draft-correction",
+          "heAnchor": "על אלול מפני ראש השנה",
+          "before": "thirty days after the New Moon of Elul",
+          "after": "ordinarily on the day that would be Elul day thirty, counting the first of Elul as day one",
+          "heSha256": "53e2281dc97fc59a9939f8392fa010d417b40085ff4ffa881b6111ff61d843ca",
+          "enSha256": "8b3939d19f66df38d04d9adc1f9249cd849076b71ff74bd1548f4806788149bb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "90f5fc40445b4ee2566434bc1ee5ca85b4c077c2f7439f304eb88a6f91c361b7",
+      "proposedDraftSha256": "bbe38639a47c67fdb236368d2fe5ba2ac444b07c60ee10773695d4d45b5f47e5",
+      "textHash": "6ff1978e",
+      "reconstructedSourceSha256": "7192e48c2c04e934608f2eae634c58cba3f461abd9ffb8ed26e3edd45c46a0de",
+      "words": 492,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Seventeen pairs: four fasts and three conditions, Tisha BAv exception, Akiva/Shimon chronology, Megillat Taanit annulment dispute, Hanukkah objection and sacred-name document festival.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "historical-practice",
+          "status": "note-not-correction",
+          "heEvidence": "רצו מתענין רצו אין מתענין",
+          "proposedNote": "Rav Pappa’s account explains the mishna’s messengers; later accepted communal fast practice is a separate practical halakhic question.",
+          "heSha256": "72f71670ffa9b62657e75ba63cd6442cacc6a75a10665565878b62ed7a81fa24",
+          "enSha256": "25221477ad7904018508a3ae10b0d89a89c64da33f744313c4f040ac19625a5e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "calendar-history",
+          "status": "note-not-correction",
+          "heEvidence": "ט׳ בתמוז",
+          "proposedNote": "The ninth refers to the first destruction’s breach as cited from Jeremiah, whereas the later established fast commemorates the seventeenth of Tammuz.",
+          "heSha256": "51b445dacc760876e0c54fb678d0eade06eafddef96ff82bdae7278e66e35697",
+          "enSha256": "229cc5f08deb8ef69b79a999adc8505c2f25856425ca2df3dcc73fbe9a79fbf0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "chronological-logic",
+          "status": "draft-correction",
+          "heAnchor": "על ראשון אחרון ועל אחרון ראשון",
+          "before": "says about the first fast mentioned by the prophet that it marks the event that took place last, and about the last fast mentioned that it marks the event that took place first",
+          "after": "places the earliest calamity last in the list and does not arrange the dates by the event sequence",
+          "heSha256": "bf3035d54c801593f40bef4d315c80349c1b183e7025017150b5210f877e02db",
+          "enSha256": "6b6876452d4a2dcb4d132a7bf1a0cdaf8f42e2fb6c265806e834477edea91bf3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "ritual-category",
+          "status": "draft-correction",
+          "heAnchor": "עשאוהו יום טוב",
+          "before": "made that day into a Festival",
+          "after": "made that day a festive commemoration",
+          "heSha256": "cc88a71e14d4287eed75153e25de7feec3324d6950b9fedd898429834de561af",
+          "enSha256": "86748986775ea6ecabf2ff31b26c6d7b590a1331a5b29987210fef7886fd9350",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ed7a753435e0752c8d740ec169b030b7bc594b9a2d3c3a8f377b7b767d1c2a8f",
+      "proposedDraftSha256": "04d3187cea2f6dc50b8b2837a134eb7ea311c27f148c844aa4b2eed265032fd6",
+      "textHash": "738b7626",
+      "reconstructedSourceSha256": "6338a724c333bac3c1395b50f310a252c538e4937e0261a8ede8ef67a410d51c",
+      "words": 224,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Seven pairs: adjacent-day protection, Torah and prophetic versus rabbinic authority, Adar cancellation of Roman decrees, chronological challenge through glass vessel testimony.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "calendar-scope",
+          "status": "draft-correction",
+          "heAnchor": "יום שלאחר ראש חודש",
+          "before": "fasting is forbidden not only on festive days, but also on the preceding day and the following day",
+          "after": "one might suppose the neighboring-day restriction applies to the New Moon as well",
+          "heSha256": "1b7f7aedd47c97418f03f984beb91d6176c9368bd08e8bc80759df951c5d6f44",
+          "enSha256": "c0aa0b78f97f3ec65a02a2dfd34464e5573fb9bd77cf736c787a2def4a37bdde",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "ritual-impurity",
+          "status": "draft-correction",
+          "heAnchor": "מטמא משום ר״מ",
+          "before": "declares that it becomes impure",
+          "after": "declares that it is susceptible to ritual impurity",
+          "heSha256": "00f8b90585208f467f36f382a3c9b4046082b61c0ebec6308d89dc8fe71b9ae6",
+          "enSha256": "94a832a7d8eb8fb2978a3421e9ddc41a3aaa60f3696e7233e84d95e4f458fa55",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e742ef86a4843ae4fd105d38cccb554015883a4a0f7fed13252494f2821b2aff",
+      "proposedDraftSha256": "1ed6f2561b4d0fdaf5bc45461b714dd900bcef1c44e18545639abf09ce29b21e",
+      "textHash": "df995fec",
+      "reconstructedSourceSha256": "e2f5fb9b26bfdbe8aa8d11723b60be705df09fc3626c7c474069346d2b8754e1",
+      "words": 316,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Sixteen pairs: ruling on commemorations, Elul month extension, Purim second Adar and length options, Adar testimony and Diaspora assumption, witness travel challenge.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "ritual-impurity",
+          "status": "draft-correction",
+          "heAnchor": "וחכמים מטהרין",
+          "before": "the Sages declare it pure",
+          "after": "the Sages regard the repaired vessel as not susceptible to impurity",
+          "heSha256": "79f6668b7bdaf0d0a963241786f6cc499894bcc06c7aa8f6b0c2a11da4fa240c",
+          "enSha256": "49c4e6b0a0056bd3a28decd367b7805d4cc6c574d94ea350c485857f0eb446ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "inclusive-calendar",
+          "status": "draft-correction",
+          "heAnchor": "כיון דנפקי להו אאלול",
+          "before": "the thirtieth day after the New Moon of Elul",
+          "after": "the thirtieth day counted from the beginning of Elul",
+          "heSha256": "20f4b6ad7bf4111a16667fea455bf4706a9a902961736ad363c1f74ef9a7eca7",
+          "enSha256": "f601ad038073161f0fe3e1e8799ec39b612ed073fb2f2c604ab9fd0612022f43",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "inclusive-calendar",
+          "status": "draft-correction",
+          "heAnchor": "עברוה לאלול",
+          "before": "the thirty-first day after the New Moon of Elul",
+          "after": "the thirty-first day counted from the beginning of Elul",
+          "heSha256": "02ea3895d918a5386678b43f123bbc35e5299425a52dd3b61269e72e11878d0d",
+          "enSha256": "b1e31cce558b6083dbbf5de516816ae79fa8d9be8f5729f810934b966ec22e06",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "calendar-scope",
+          "status": "draft-correction",
+          "heAnchor": "מוטב תיקלקל",
+          "before": "Better that Rosh HaShana be ruined, and all the Festivals, i.e., Yom Kippur, Sukkot, and the Eighth Day of Assembly, not be ruined.",
+          "after": "Better that the remote communities risk observing Rosh Hashanah on the wrong date than that all the later festivals, Yom Kippur, Sukkot and Shemini Atzeret, be observed on incorrect dates.",
+          "heSha256": "c24207c491638a617cc8ee97e5366fe916f134ccaa63bc6f445f14b03a46e7a0",
+          "enSha256": "58fc0798f1b004f71b369b4735bb571a38bd64d9581b8b57517a5b479ce55435",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "inclusive-calendar",
+          "status": "draft-correction",
+          "heAnchor": "ביום עיבוריהן",
+          "before": "the thirtieth day after the previous New Moon",
+          "after": "the thirtieth day counting the previous New Moon as day one",
+          "heSha256": "ea531a31dc61543550ea2061f6ec8d8203383b9e009a43afd08ef04e6edb0e45",
+          "enSha256": "47e2ad953dc0e8b22a333f60f186cc4c8600e0fd037e130ac62be34b7eb4de80",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "inclusive-calendar",
+          "status": "draft-correction",
+          "heAnchor": "ביום עיבוריהן",
+          "before": "the thirtieth day after the New Moon of the first Adar",
+          "after": "the thirtieth day counting from the first day of Adar I",
+          "heSha256": "ea531a31dc61543550ea2061f6ec8d8203383b9e009a43afd08ef04e6edb0e45",
+          "enSha256": "47e2ad953dc0e8b22a333f60f186cc4c8600e0fd037e130ac62be34b7eb4de80",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "inclusive-calendar",
+          "status": "draft-correction",
+          "heAnchor": "ביום עיבוריהן",
+          "before": "thirty days after the New Moon of the second Adar",
+          "after": "the thirtieth day counted from the first day of Adar II",
+          "heSha256": "ea531a31dc61543550ea2061f6ec8d8203383b9e009a43afd08ef04e6edb0e45",
+          "enSha256": "47e2ad953dc0e8b22a333f60f186cc4c8600e0fd037e130ac62be34b7eb4de80",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9aa7b97c10f802ed2238e2388c21c0eab2563e6b490c6a2123b9eb8f5d484333",
+      "proposedDraftSha256": "769ac1743cbba0a7bda573843292cf9ac6391e88ba5be5609d4227338ba4f45a",
+      "textHash": "5acd57b8",
+      "reconstructedSourceSha256": "c2c81868c75eada2b76332b5794165f5b8c8775e1c7a6f744c5d85b5ca6f440d",
+      "words": 405,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Twenty-one pairs: Adar variability and testimony, Ulla’s Elul extension, rival freshness/burial reasons, calendrical court limitations and conflicting transmissions, Aherim’s model.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "calendar-term",
+          "status": "draft-correction",
+          "heAnchor": "יום שלשים ואחד",
+          "before": "the thirty-first of Adar falls on Shabbat",
+          "after": "the thirty-first day counted from Adar’s beginning falls on Shabbat",
+          "heSha256": "6f0e8b326cced2b8b40e169b6ec81f93bbc34c53e59d6d3c871892661f351351",
+          "enSha256": "5ced5eeedb80655d559cba7db177d348255b6649654a0451aed3f683d177745a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "דמצוה לקדש על הראייה",
+          "proposedNote": "This is an answer within the alternate argument; Rav Kahana’s challenge follows. Do not read the day-thirty travel restriction in isolation as the final ruling.",
+          "heSha256": "6f0e8b326cced2b8b40e169b6ec81f93bbc34c53e59d6d3c871892661f351351",
+          "enSha256": "5ced5eeedb80655d559cba7db177d348255b6649654a0451aed3f683d177745a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "ancient-context",
+          "status": "note-not-correction",
+          "heEvidence": "לדידן חביל לן עלמא",
+          "proposedNote": "This is the discussion’s account of local climate and spoilage, not modern food-preservation or burial advice.",
+          "heSha256": "0d70131632677eb449eb601f6a3844ead033cdd6c5e4a6f5ddaf8ec13507c7dd",
+          "enSha256": "9e114c7dbdeef99c999b95211da0f4d07e69f60de227573a2fe8b5aff9747f70",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "historical-legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "מאיימין על העדים",
+          "proposedNote": "The passage reports a disputed ancient calendrical court practice in context, not a general license to mislead a court.",
+          "heSha256": "ee1edb050297395118fc56d64a3101f9b3cb944b474a2677d2e43b2e80e63eb8",
+          "enSha256": "1213d2b7e006a67196df9cc66e09d8e895160ea9905d8a6c07af67fa68d82752",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "calendar-assumption",
+          "status": "draft-correction",
+          "heAnchor": "אחרים אומרים",
+          "before": "There are 354 days in a lunar year",
+          "after": "On Aherim’s alternating-month reckoning, an ordinary year has 354 days",
+          "heSha256": "bb227b2575949c621fb6eaddb6d88e8679e0e959ac1ada1ef741868c0e1280d2",
+          "enSha256": "977fb8b514d066590b6fb450c054884b3a3078f19ab6a5d5aa568431f7872705",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "calendar-assumption",
+          "status": "draft-correction",
+          "heAnchor": "ואם היתה שנה מעוברת חמשה",
+          "before": "in which case the year is comprised of 383 days",
+          "after": "which under this stated reckoning has 383 days",
+          "heSha256": "bb227b2575949c621fb6eaddb6d88e8679e0e959ac1ada1ef741868c0e1280d2",
+          "enSha256": "977fb8b514d066590b6fb450c054884b3a3078f19ab6a5d5aa568431f7872705",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "25821bb56439f3795491424fccfbca6a651e98f47eaed863839ca97b1d01aa0e",
+      "proposedDraftSha256": "6768900f226f007e91c8ef75d41eb36ed0960059577661a8105911f4064166f0",
+      "textHash": "29a68d5c",
+      "reconstructedSourceSha256": "f2ce110027538efd7488c29866d19ee1c5b782f0a2040f6fe84d68433a841fe4",
+      "words": 194,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Fourteen pairs: reversed witness rule and appearance, Shmuel’s claim, traditional moon visibility calculations, two verse derivations and midnight difference, Diaspora date assumption.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "ancient-astronomy",
+          "status": "note-not-correction",
+          "heEvidence": "נולד קודם חצות",
+          "proposedNote": "The noon threshold belongs to the text’s ancient calendrical visibility model; actual crescent visibility depends on additional geometric and observational factors.",
+          "heSha256": "2a3fdfc4e13d99d66dcbd2c8700c7cbd40d8782e0f0e44518e16a1d7237cd479",
+          "enSha256": "f576899a107f7beabb8f6627a9e332522218e2ffa1726b59ba9f8d6a1e2921a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "witness-scope",
+          "status": "draft-correction",
+          "heAnchor": "לאכחושי סהדי",
+          "before": "they are clearly false witnesses",
+          "after": "their account can be contradicted under that calendrical rule",
+          "heSha256": "3b55e636e7388401e6902bc285aff9db522366d09fbfaa36f3bab906e7d4c9ed",
+          "enSha256": "092557382df94ac89bdfb6223df484bd4288373ac0ad1eeca52e2cee000692f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "ancient-astronomy",
+          "status": "note-not-correction",
+          "heEvidence": "כ״ד שעי מכסי סיהרא",
+          "proposedNote": "The 24-hour split is the attributed ancient reckoning, not a universal physical constant of lunar visibility.",
+          "heSha256": "02990926a1fc50f3b41219c3e02e285428bb8a899b300ca52fdef962e7d019bb",
+          "enSha256": "d73eaab3145af056b7c98574e07af8d5854868a28bc773bb87cf069d3bbe63f6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "witness-scope",
+          "status": "draft-correction",
+          "heAnchor": "לאכחושי סהדי",
+          "before": "they are certainly false witnesses",
+          "after": "the court may use this rule to contradict their reported sightings",
+          "heSha256": "3b55e636e7388401e6902bc285aff9db522366d09fbfaa36f3bab906e7d4c9ed",
+          "enSha256": "ff218d81f2da634e88756e5a8195780d303c91ca304095e1bdda500eb989d273",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "calendar-term",
+          "status": "draft-correction",
+          "heAnchor": "לילה ויום מן החדש",
+          "before": "both the night and the day be of the new moon",
+          "after": "both the night and the day belong to the new month",
+          "heSha256": "fb917a2a0096f85b094a1b9d762982a2e55d5152a17072108fd5b1823476d9c0",
+          "enSha256": "57ee647eee3ed175db1f7f8576b43750497ee2c366b6643ece90315249f05398",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "interpretive-scope",
+          "status": "note-not-correction",
+          "heEvidence": "חצות לילה איכא בינייהו",
+          "proposedNote": "The midnight distinction is Rava’s proposed practical difference in this calendrical derivation, not a general claim that Jewish dates start at midnight.",
+          "heSha256": "c7642229898660f1c561a795383c19a116c67a414fed49b78ea1093018df0417",
+          "enSha256": "eb79f5692581a5d904a052b29a6b8db19c4030b02a9eff6a58548472b38cfd1a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "755162660263b43cf230cb0ae9e02aa2477e65356d2ea8ede2c55121d367bdc9",
+      "proposedDraftSha256": "936d07258497dea2805de9dff75c319b8f9a7db70b7206f270d71bc007fb5ca1",
+      "textHash": "a7ede07a",
+      "reconstructedSourceSha256": "d3638ee004a27d31b9645773741aa01b38f1acf916636c75c7d8b3f2a9588651",
+      "words": 210,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Ten pairs: successive short months publicity, Levi’s evidentiary limit, Nisan/Tishrei messenger rule, fasting anecdotes, intercalation threshold, moonset sign.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "historical-observance",
+          "status": "note-not-correction",
+          "heEvidence": "יתיב בתעניתא תרי יומי",
+          "proposedNote": "This reports exceptional practice under an uncertain historical calendar, not present-day instruction to undertake a two-day fast.",
+          "heSha256": "fa8458a4c98a033d665e23bcf29b3addeab3f9f000b8a2f012fffdff1bd8c9c4",
+          "enSha256": "952cdfc1d0bc84c37bf0fa46bb1d442b56007c3d6745eac67ba681765167d1f8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "unsupported-exclusivity",
+          "status": "draft-correction",
+          "heAnchor": "אשתכח כוותיה",
+          "before": "he was the only one who observed Yom Kippur on the correct day",
+          "after": "his second fast matched the court’s actual Yom Kippur date",
+          "heSha256": "fa8458a4c98a033d665e23bcf29b3addeab3f9f000b8a2f012fffdff1bd8c9c4",
+          "enSha256": "952cdfc1d0bc84c37bf0fa46bb1d442b56007c3d6745eac67ba681765167d1f8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "calendar-threshold",
+          "status": "draft-correction",
+          "heAnchor": "עד שיתסר בניסן",
+          "before": "the spring equinox will occur after the sixteenth of Nisan",
+          "after": "the spring season has not begun before the sixteenth of Nisan",
+          "heSha256": "e4150ce0ff9f66fa1e6b09b04f3987d99f6f1f657d5060e94dce9d4b83fa6cbe",
+          "enSha256": "890abb35e4be8e48768cec5e3a8cbbf836fcaedda0b0fb8df9c652b4823008a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "ancient-astronomy",
+          "status": "note-not-correction",
+          "heEvidence": "מארביסר משלים",
+          "proposedNote": "Rav Nahman’s moonset rule belongs to historical calendrical practice; it is not a generally reliable modern method to determine a Jewish calendar date.",
+          "heSha256": "fe83ac1144bb13312a806941249acfd0a85fbba536a0b77f800470debaa3f2a5",
+          "enSha256": "b85c3059ad603622c3ff00bfa586dd0040d82f7a1ec86156efbcbe1722624afa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6da90a0f871083890a89651e2cadb4536a9e2e611d19ae17acc554c8fb78ffce",
+      "proposedDraftSha256": "f35ac2d69d6efd02c20f54960a151e6a5c88aad5a6d1719590f91566b646be09",
+      "textHash": "551bb4d9",
+      "reconstructedSourceSha256": "d724c989be3e97b897f91e2fad26d222cee4da7d3a8a3bf2905f03c03f84003a",
+      "words": 310,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Thirteen pairs: witness travel and six messenger months, declaration vs dissemination, post-Temple enactment, clear sighting debate and future participation, Moses/Solomon and judicial evidence.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "על ב׳ חדשים ותו לא",
+          "before": "The mishna taught that messengers were sent out for two months.",
+          "after": "The Gemara initially reads the reference to messengers as limited to two months.",
+          "heSha256": "a71511f8bd36d993571acc65767e3c4da3394aece7dac2237981a7518d662fd6",
+          "enSha256": "d956f82b3dfcf746a6b92a28588fc9ea30ec32dcf8832bc16f4d0143737a5b7b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "citation-variant",
+          "status": "note-not-correction",
+          "heEvidence": "אלה מועדי ה׳ אשר תקראו אותם במועדם",
+          "proposedNote": "The unpointed source cites Leviticus 23:37 while the phrase במועדם matches 23:4 in the English witness. Preserve the discrepancy for citation correction, without changing source tokens.",
+          "heSha256": "93a3f3ea9f5ac75791043d6e8fab5ab535f8236e7d07cce1fe10c83fccddea60",
+          "enSha256": "0e7179092bc8ffa48c02544b8754650b7951061297bfb9c6d7d406f2854dd25d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "scope-of-permission",
+          "status": "draft-correction",
+          "heAnchor": "ואי אתה מחלל על קיומן",
+          "before": "you may not desecrate Shabbat for the observance of the Festivals in their proper time",
+          "after": "messengers may not override Shabbat merely to publicize the calendar date for correct observance",
+          "heSha256": "2079fbde16b91ea900f11cc042e5c10959005a27a113296b355f404883faa6c6",
+          "enSha256": "b43b48cdbae63442fc166910ae064a45b6ca0e5e1d8325288d84ecd0ccaf422f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "source-scope",
+          "status": "draft-correction",
+          "heAnchor": "כולן ניתנו למשה חסר אחד",
+          "before": "He made man a little lower than God, giving him only forty-nine of them",
+          "after": "the verse is read as referring to Moses, who received forty-nine of the fifty gates",
+          "heSha256": "4ea61574625b6116525ff8a2a2878935ad61b9a769d5b7b406208c85c398aacc",
+          "enSha256": "32792c8b838d8340e7dcbc07a492a50791429a48b57ba4c5fad2caedc5a15f99",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "על פי שנים עדים",
+          "before": "Punishment can be administered only based on the testimony of two witnesses.",
+          "after": "The capital judgment invoked by this verse requires testimony of at least two witnesses.",
+          "heSha256": "23355977fc00c55259c50e159253a257553e51353eaab6434a5cae797dd7fced",
+          "enSha256": "83e0a58b8be19ed6c7711b9d15c9e1c5ed41f1a8ba61aaf8be56b1951057578c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
