@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "26a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "792dd29807b910fb177216958a0a9912e6bf9fabfc4c864fc6db53d59ce50a43",
+      "proposedDraftSha256": "726552b6b9397590ddcfb58bc9cacd335e9248d6a6e554844dffbcc73e817ed9",
+      "textHash": "0fe9af48",
+      "reconstructedSourceSha256": "24d6bac49a3cb6f6646402150d8a4ecfa44317dad4ec816a47c70c5ef88f5a90",
+      "words": 342,
+      "rangeCount": 24,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: baraita eligibility, Rav Naḥman’s attributed dispute, fertility readings, priest’s spouse and other eligibility cases.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נקבות יולדת זכרים",
+          "proposedNote": "This is Rabbi Yishmael’s attributed historical homily, not a medical prediction or endorsement of preferences regarding sex, height or complexion.",
+          "heSha256": "40e4cb8d029f0746c73c8c84caa3fe7271b721cd5488ce74dbe23dea713a0555",
+          "enSha256": "c4a2c164b7795fb71ef16fcbd83f9099eae44c7f69624cca41a97e642b569cc6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מהו דתימא אפושי פסולין",
+          "proposedNote": "The proposed restriction is explicitly rejected. Mamzer is a technical historical lineage status, not a statement of human worth.",
+          "heSha256": "ebfa82814e961ce70de7cb0720e389fe921687b48bbb1ec820e32c2564aea0d6",
+          "enSha256": "f75d601bc25eac2af9596890af94620132cc4abad77afc3ad79361a79b397ba3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "משום דבאונס זנאי",
+          "proposedNote": "The source presents a rejected hypothetical about coercion; assault is not willing misconduct or the responsibility of the victim.",
+          "heSha256": "e1d43bfce2e4b5fceee1e554ca70d8cecadf414deec12d49e9a8936edec261d3",
+          "enSha256": "48dc5080446bc091c9c43c3c129625834fb46e0aee1d6950a2a8ebc11df26371",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "26b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b051ad3ef73449fd0c7eb2c3b1cd573022b2d6cbbb29a4e352afb6bd9fd47d0d",
+      "proposedDraftSha256": "d7d4652fa7a185c109b64e0248ab082bf3d270f2d638dbd3c309ddefc6228974",
+      "textHash": "db70808f",
+      "reconstructedSourceSha256": "ffd9b78b46c761119522901c2a5ad1a01686efadf52ca5f645b59e17fa85da90",
+      "words": 361,
+      "rangeCount": 21,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: possible exclusions, Shmuel and Rav Hamnuna, rejected assumptions, technical scope of ritual and final distinction.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "textual-variant",
+          "heEvidence": "עובד כוכבים",
+          "proposedNote": "Later lines use a different printed designation from the comparison witness’s nokhri; preserve textual differences rather than silently normalizing.",
+          "heSha256": "7a7ced75316e640afea2dfdd9d23fbb3c449d7346c592ef5c424a115c5d5a8e6",
+          "enSha256": "87f4579161eb1f73d54f3984ab49fd6b27b19de274899c48ea21eac40db69aa9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין זנות בבהמה",
+          "proposedNote": "This is a technical distinction about applicability of an ancient legal category, not permission for animal abuse.",
+          "heSha256": "6d400be8a6d7c1da6d373ffe990d7a37eec3aa50fe44cf2add41b00969e83c7a",
+          "enSha256": "d0d6a9a6285f1db0c20c306da4c9e2fc8689e6b9d4406605340e0e0bcfdda22e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בקפידא דבעל תליא",
+          "proposedNote": "The proposed dependence on the husband’s objection is rejected; the text does not treat objection alone as dispositive.",
+          "heSha256": "814ccdceb5e46621c70f420acba91a67e00802429666585aff016d2def8f4b5d",
+          "enSha256": "7a0747dd7b1046c64cb28ac07b8b65cba8a323d76d7007b601df6eecc2cfdb22",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1dbfa25a79b9e4830b38d04a45205fe9bd3829c7a3f1d51d15ae53bec4849576",
+      "proposedDraftSha256": "479152e01b57bc7d1a59250901b3549d9232b51a7756fafd781a7c4ef8b43b4c",
+      "textHash": "060a4ba8",
+      "reconstructedSourceSha256": "6585561037a4a4d817f6434f6ea64d0d034f546e4d9fda44a91c714c4b0f5dd8",
+      "words": 237,
+      "rangeCount": 15,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: competing presumptions, unresolved exceptional case, court warning scope and symmetrical ritual criteria.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "certainty",
+          "heAnchor": "זו באה מטיפה פסולה",
+          "before": "comes from seed of flawed lineage, as she might be a mamzeret",
+          "after": "might have a disputed lineage status",
+          "heSha256": "c6df503d5f7b2a4938fa1289a62c8915a41a9c43d10bd976ffb1eb2ac12b13a4",
+          "enSha256": "4dd6f086bc77dd062408843d90f0180a33d1ebc25f4ef393c5fe6091aa9c1b4e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "חזקת כשרות",
+          "proposedNote": "The presumption refers to legal eligibility, rather than a conclusive judgment about moral character.",
+          "heSha256": "a7c37bc1477b5d64a1bff45d9412bfaa29752b0ade9b24fff43701ca959fbe45",
+          "enSha256": "69c1380bf38185f9d6c194653b9976199ec6e7bca3f4c9f86dd9cbfb44a7c055",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "אין אשה מתעברת אלא סמוך לטבילתה",
+          "proposedNote": "These historical reproductive assumptions are not reliable medical guidance, and the dilemma is explicitly unresolved.",
+          "heSha256": "9afbca39127dbf90b5e8f7acbcd57cee34fc0d9f0d6fcc5b57ab3af97afece5a",
+          "enSha256": "e62fa1bef51e743841a0a355632a9b616158f76b59be1572147f4f22c8e58226",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c39f60c73d15502609e160774716a121dd35e0c67b2256dc7e375627a833947b",
+      "proposedDraftSha256": "03dc512e2355a6611e19b857e3b01bf8bb51ed9bca76d9e9855b62b51aa26715",
+      "textHash": "d17011dc",
+      "reconstructedSourceSha256": "78d999b7278c7eecbf1ba1cefc581f0c1b2a5e9fe9c3cb63d296210ff89d2154",
+      "words": 397,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: eligibility analogies, chapter closure, repeated wording, ritual impurity, Levite cities, song and Job.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-theology",
+          "heEvidence": "כך המים בודקין אותו",
+          "proposedNote": "This is the Mishnah’s religious narrative; it does not establish a modern test of fidelity.",
+          "heSha256": "f370285dcaa74b0d8c07b58248e0712b79ee7c731461bccce35a3882d4ce3345",
+          "enSha256": "6479ba19558dce32d0052ff0b7a0bc887031648ad3d2abed46910f219df25197",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "כל אשר בתוכו יטמא",
+          "before": "not only does the vessel itself become ritually impure, but it can now render other items ritually impure",
+          "after": "the contents acquire ritual impurity of a degree capable of affecting other food",
+          "heSha256": "d775d225bd8e362faf48fc0c651db0f080dc9764cff6b995e6fd0cab61a25a24",
+          "enSha256": "61aecce96b647a15ee9d7562fe0fb392b1e0b6a1ec74b66408b7fdca47f92527",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "ואלפים אמה שדות וכרמים",
+          "before": "two thousand cubits of additional land",
+          "after": "two thousand cubits for fields and vineyards",
+          "heSha256": "bc29b6ad5e17f18e21819e16559b1980d919166dfaa0b3cd21d681a43f18b634",
+          "enSha256": "fc466f2a893d715faa25460d66434a992c75941772dc0d04ae0c2b20b54a898f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Sotah 27b g48–g50",
+        "source": "הדרן עלך ארוסה",
+        "translationDraft": "We shall return to you, chapter The betrothed woman.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "175f738b40b86d20306f478869673b77dad1aad059f0be4d6fa9ce935e2887dd"
+      }
+    },
+    "28a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "58c62488cc252eae20efe67a56305ef45709477367163e327727dc70b9017172",
+      "proposedDraftSha256": "560fe74bc8a81ae89d581e8b426d1482a40da95d1bd97e76987beb27972d8265",
+      "textHash": "690fc823",
+      "reconstructedSourceSha256": "4a0ce4ddb16391d41045bbfdb3445eef13829d0a0919321bc0ab110a36e3cbd8",
+      "words": 352,
+      "rangeCount": 18,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: pronoun, conjunction versus repetition, command/action/knowledge, possessives and the uncertainty analogy.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "כי אית ביה עון בדידיה",
+          "proposedNote": "The rejected initial pronoun referent is the husband; the conclusion on this side identifies the other man.",
+          "heSha256": "ce99735a65b18126d9151858a5ec271793538b26719fc903c75e0e57e402ec54",
+          "enSha256": "3c1a0d6ad65dfe90b846be3f82a6dae10996a14ac5fdce29feb04f76ed247ca0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-theology",
+          "heEvidence": "בטנו ויריכו של בועל",
+          "proposedNote": "This is exegesis of the narrative’s possessive forms, not a medically reliable or evidentiary claim.",
+          "heSha256": "4b3f9c8bb6aab66d87bb7e5dc4f3a3fb7e172a76193508b70ded4a730923e10c",
+          "enSha256": "774610c6270d9a6e07ae0fe4287b80264d936018d95ad278fee3ad999088bdfe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ואונס כרצון",
+          "proposedNote": "The comparison explicitly distinguishes coercion from willing conduct in the sota case; the other rule concerns ritual impurity independent of agency.",
+          "heSha256": "b52519aaadd9f14197ea4f36cc9d634176654007a1efc796444c278026dd6e48",
+          "enSha256": "bb323e632ff4f58bf0d6f4b35be45e4ac77be861d93e2b8c2bfee509577265fd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b18ef0c414ed70283629739c84bdf6e543ffc3ae0ff027e63748119e4d88bb39",
+      "proposedDraftSha256": "eb751accc100cbee949520e8faa3a54dc151e4afa4cac63906279f632a12780f",
+      "textHash": "49858607",
+      "reconstructedSourceSha256": "d99a88e672a73161dfb69f5abd221395c8c9a98cddaae7f4c2ebe9731e2035ce",
+      "words": 70,
+      "rangeCount": 4,
+      "oldRangeCount": 4,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: inference completion, both qualifications, result and opening Rabbi Akiva question.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כודאי",
+          "proposedNote": "The continuation immediately introduces two limiting conditions; the initial analogy does not establish a universal rule for uncertainty.",
+          "heSha256": "b7192617b6e67a61618481be14b36cb6e5134289d055e514224fc0f207ee2748",
+          "enSha256": "427f47967d1be4406e22fcee8932af74b3f21496d2be0e2bd34257698d7edead",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "ritual-terminology",
+          "heEvidence": "דבר שיש בו דעת לישאל",
+          "proposedNote": "The technical category concerns whether the uncertainty is attributable to an aware participant, not an object’s literal consciousness.",
+          "heSha256": "a4484c6640a720b7125584b56329b7aa5116d9a92aa56ab52446b68142792393",
+          "enSha256": "9d50bb10de225cc56ebaae08fa53f46298e722c2ee65aa47492ce48b9de867ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3b5ee8311375e79ceeb27e25979f94e5c5b23a8e1373df78f9f6aec94de98f6e",
+      "proposedDraftSha256": "b43e404067e3ea488c3f537e3d727f984949132b0681499e22fcb51c64e0fec0",
+      "textHash": "d3acbb57",
+      "reconstructedSourceSha256": "90dfe0a63288cec7a25bd6dd5174a74c63f41e36c48ea6c3b355d48200f3b017",
+      "words": 256,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: four versus three derivations, alternative explanation, uncertain impurity and third degree reasoning.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "ספק זונה כזונה",
+          "proposedNote": "Zona is a technical historical legal-status category; uncertainty treated restrictively is not proof of wrongdoing.",
+          "heSha256": "e10969886a3e355c3807cb45c9fd2c341e1f2825d9bdb0a6e0a3c9c6a7342c8f",
+          "enSha256": "d15e6b9542910ee92dc978efc9431dde219f76ca74d1aae17a4a9e01cdbf1aca",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואי נמי אית ליה",
+          "proposedNote": "This second explanation is an alternative, not an additional premise required by Rabbi Akiva.",
+          "heSha256": "980ad9f9dc0deea21f7361e75f1207bae36dd94d08eae40dd8e3e3c39e83fa57",
+          "enSha256": "5e26d5c93bbc2800728de920c0b60b2fa516fc53c235aa6b0102cd1190d117ca",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "ritual-terminology",
+          "heEvidence": "טבול יום שמותר בחולין",
+          "proposedNote": "These are technical distinctions in ritual status, not assertions about contamination, health or modern food safety.",
+          "heSha256": "7f360ac6659431c89cace1430e97515b5a9e39fbf224774613c8e89ce51e90c7",
+          "enSha256": "7c41ae0a20eb8f5631c9f3548227b624f74033bdeb04ebb734bf069f78fe2bc4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8b87fe616a3dbe6954c0ba072acda6f30b0d2a720a8abe985fd06d4fe5675b30",
+      "proposedDraftSha256": "470f73dfa619d6e6f8d66b12c4d94c82f618489e92e628f6c69bec6a148eb18b",
+      "textHash": "14e6a4da",
+      "reconstructedSourceSha256": "cd5bce997ce7df05c76e10142eb5c38e72f1360cdd3ef52050659786155d9286",
+      "words": 239,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: common denominator, future objections, third/fourth degrees and three same-day immersion positions.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "צד חמור לא פריך",
+          "before": "teruma that came into contact with second-degree impurity is pure",
+          "after": "teruma that came into contact with second-degree impurity is rendered ritually unfit",
+          "heSha256": "0cc1d67bce28ecdd8ad8af98258d0270937b34e33df13a8ffe5f0264f25ee0b2",
+          "enSha256": "70e6df5e76d1829a216e078ebf9c33f99b1f21d2930b5c20c1d5d84bd8386d4b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שהרי תשובתו בצדו",
+          "proposedNote": "Rabbi Yoḥanan presents a counterexample under one view; Rav Pappa subsequently questions whether Rabbi Yosei holds that view.",
+          "heSha256": "5148e182b36ca5f26d997b0751d180ad38f79949ff63a45ab808e2a247c50739",
+          "enSha256": "116ed293139b951827285c721c2c91a267ffe5f064554a33056780c060019ad8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "ritual-terminology",
+          "heEvidence": "מטמא אחד ופוסל אחד",
+          "proposedNote": "Distinguish a degree that can transmit ritual impurity further from the terminal degree that only disqualifies the article.",
+          "heSha256": "08196f7409cb116bd253e6054c9b4b6cd8803fb9ef31e7641f0b5842672a502f",
+          "enSha256": "f0491171cde27e1a40aa28da38ce5d2d6cbd9a6e1828554ae030332b638e1095",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
