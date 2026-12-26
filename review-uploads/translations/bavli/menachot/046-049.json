@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "46a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4593eab6788eb402eafc2d1d1f3f11e2eb0417aeea6834c7369080c74b74aed9",
+      "proposedDraftSha256": "ab628b45a78ae1ef7aa34f3ca250d08eb8e6126a552635e49ddf6659313c9a3b",
+      "textHash": "7de95cb6",
+      "reconstructedSourceSha256": "46f877613091a8fa745d537252afda6c88cd792d9890413e8d24dc5f91049e41",
+      "words": 253,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: waving uncertainty, timing of verse, broken/removed/impure loaves before and after rites, thanksgiving exception and next-page hypothetical.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "Whether waving creates a bond remains undecided; slaughter is the certain case.",
+          "heSha256": "0563fac5c8725151639f6ec3046428906f01cfb7bfcb9a0a60c20eec8c9a246a",
+          "enSha256": "c1b636c0e999b292d3b3b44b0eb7da31531ed880763b2380ab37512611ab9e87",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "נפרס לחמה",
+          "proposedNote": "The case concerns a broken loaf, not merely bread that is not ready.",
+          "heSha256": "af96428010ad4b2d3b4b3f2e8a5d27591f92fa4d9257cbc1ad9de20567ddfafe",
+          "enSha256": "6e51c5ca55e87bbe7b407c9ea465098b63f2cfc8b36655a9c4959cf5a5a4e5f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שאני תודה",
+          "proposedNote": "The exception preserves the animal offering’s validity despite loss of bread; it does not erase the separate obligation to fulfill the thanksgiving vow.",
+          "heSha256": "8b5d2147fb3af57037123d62c1edce7598e3fae6007712e4116182e32f4d0feb",
+          "enSha256": "29614d80a35d313d860be5110dcc83effb7a7827bdd1da93dc8b767df3e40dca",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "46b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9edcc297661006a375ad83ddfbd73fc0e4d5eccbb2bddb44464158905ee332fb",
+      "proposedDraftSha256": "9d0e6ecd7d16b9f904c468cbce3b8c25e32497d561d9e497eb80a60b4236ac8a",
+      "textHash": "a80b7beb",
+      "reconstructedSourceSha256": "1143e1e669561cf803b18a1f9d80a223733f404113f6fdee81b675bc44b63bcb",
+      "words": 478,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 26,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "26 pairs checked: replacement waving dilemma, two versus seven lambs, rejected comparisons, independent bread, priest half-shekel argument, rival burning explanations.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "שבעה כבשים ופר ואילים",
+          "before": "brought on Shavuot as an additional offering",
+          "after": "brought on Shavuot as the separate burnt offerings accompanying the loaves",
+          "heSha256": "4a71a80c776b911008841f3baedac1a26cea996353809441cec8988713225725",
+          "enSha256": "f336f78da5a49dd39c626b22afd2f4361d5e057967bc63df1a4b0ffcea62d899",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "source-reading",
+          "heEvidence": "אשתקד לא אכלנו",
+          "proposedNote": "The Hebrew’s negative form is read rhetorically in the witness; the surrounding argument assumes the people ate them in the prior hypothetical year.",
+          "heSha256": "f565690a3255afe321574f71c5ba484b3b389fc2c70f0e527921bed82f29bce3",
+          "enSha256": "104c3a75fad49d1b6d32e01e76261120d38cdee9d1c8d60c0d596fdcb674e64b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 24,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "משום דרבה ולאו מטעמיה",
+          "proposedNote": "Rava accepts Rabba’s next-year concern but supplies a different scriptural proof of the underlying permissibility.",
+          "heSha256": "a738167bf9acd22787b52129e436657914fd9dd1aee92522265bfef90158ac0d",
+          "enSha256": "aa3fd68941a5a1bf36334c9bf19cb188a27133908153ecbdd8580e4ffac740bb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "47a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "89f10fc69452451dc5c3a73997be7ce6966374c761f0560759b016d44120643d",
+      "proposedDraftSha256": "02e2e897d287d245fe5c603ba0193ed9b1d4c87f7afb816f878aecb8fa3cf431",
+      "textHash": "2ba9e729",
+      "reconstructedSourceSha256": "8763061fea5ee5d435906cb37fdc371933ba3248ac98e5f31e984497452becd1",
+      "words": 276,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: consecration and designation, zevah and yaaseh, redemption money and courtyard exit, relevant piggul dispute.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "הלחם קדוש ואינו קדוש",
+          "before": "the loaves are partially consecrated, but they are not fully consecrated",
+          "after": "the bread is consecrated and not consecrated, a phrase whose precise meaning is disputed below",
+          "heSha256": "4d3ae74a2540d972d9321743e0dec6e0f5670a83f918e87bb3c83ae9384582c8",
+          "enSha256": "b3d5a48df950e23a96f0e5fb8210657e6a1c0af37a2ed8f50918ed7a70a9749d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "קדוש ואינו גמור ... קדוש ואינו ניתר",
+          "proposedNote": "Abaye distinguishes degrees of consecration; Rava distinguishes consecration from permission to partake.",
+          "heSha256": "30abfaaa68ff20326cd58c680e43e8ed98f14ebdee4f7c9bb7ce6b967efbbf73",
+          "enSha256": "2c4f3fea485183b76e347004935e6313fd4417a24963e3c1eadf9d743f84ca46",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אליבא דהאי תנא",
+          "proposedNote": "The baraita identifies the position under which the dilemma matters; it does not itself resolve whether the loaves may be eaten.",
+          "heSha256": "79e5230eb2b562007f943bcf109489e05795531bd101a8ef75f43232517cd0f1",
+          "enSha256": "1026928a1647b0462293fc61742eedd260329d970c25bb266bab40773d2b6580",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "47b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3b07e8afb328f3bafaa263992ce27de77b0e16a25bb6e9ecbf72544747fda8e1",
+      "proposedDraftSha256": "6fb38467816a5e2a65d5afbed604080102b7a89eb350ff542e07cfebae310813",
+      "textHash": "7b429c02",
+      "reconstructedSourceSha256": "993a6ee032523edbaac1d33a4ecd8930b4d1f95c9b926a966e6ea5f68d9d3964",
+      "words": 276,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: Meilah comparison, outside versus returned loaves, failed proof, increasingly narrow counterexamples, thanksgiving exception and four-loaf baraita.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לחומרא ... לקולא",
+          "proposedNote": "The fact that a rite can impose liability does not establish that it also permits consumption.",
+          "heSha256": "bd03292eb7a02b1fd436b56c221ddf877414e22d3b443209ca08db60f5aca815",
+          "enSha256": "315078a3c94b74c6f5de9ceffa7a75a81a744f1da3cb65173e3cadf98c59fa3f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לאו איתותב",
+          "proposedNote": "Rav Giddel’s refuted teaching cannot dispose of Rav Pappa’s alternative interpretation.",
+          "heSha256": "b549786533134177ec4a731c24c6d2e55c4e8571bf7ea87be0b3b11cd4af7238",
+          "enSha256": "767d9dd3dceae41867974aa01957d47f8c4d01b3694ed0823a22cb55ef2867ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "קודם חצות",
+          "proposedNote": "The pinned text places this phrase in parentheses; the preceding argument concerns the rest of the year after the appointed time. Preserve the variant.",
+          "heSha256": "a2a655154188df734cabec9e23d85ade17f180460ee5fa33f34d21b14980269f",
+          "enSha256": "934d6e8a9ca240c6b05152e7d9e88e63a14c3878fdbac64d0438c0436ba27b15",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7c50e8a210864b1d1b7cecc37f5a35a12fa94676d57b54d4d595ee9a4fb457c5",
+      "proposedDraftSha256": "e24e6944ad17e6068a646c9f324bed0307bb7e1b5197445ea9f258431732533d",
+      "textHash": "cff7a270",
+      "reconstructedSourceSha256": "5061b68e3e874c0bfe6bdd6ad2d9c25ed9687319109a59cc1c80b1dff06f0f97",
+      "words": 306,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: redemption location dispute, quantity designation, Rabbi Yohanan’s objection to sacrificing one duty for another, Shabbat timing and teruma analogy.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הא מעייל חולין לעזרה",
+          "proposedNote": "This is the initial objection, not the conclusion; Rav Hisda distinguishes bringing ordinary food from food becoming ordinary after entry.",
+          "heSha256": "7fce35c8ce486c220b94276a335eb12b1d901df5691b8fd411d91a8837238722",
+          "enSha256": "912ed51ec8b6446fe93ac2de7ff9e9ae1c4131dd42ae16c0e65a1a372e05f086",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ליקדשו תרתי מתוך ארבע",
+          "proposedNote": "The declaration designates the quantity from the four, not necessarily the identity of two particular loaves.",
+          "heSha256": "b05966e75ece460f6487459d0a190682393f9566b7ca14bcf839b021fac14c71",
+          "enSha256": "2dce4dcfc169d5030d796dde262608f4e05f0eb78c76f6a1b0edf6a11f07ee98",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "כדי שתזכה בשבת",
+          "proposedNote": "This distinction is Rabbi Hanina’s proposed defense in debate, not an unqualified modern rule.",
+          "heSha256": "8f5d2973abba9dcc93647edffd022a2df86aa4d7b6b1baee551b4612ab1fa146",
+          "enSha256": "1b45cbca32972422cabce420b0331d8a9e6259f3fc97b225989c6f0014fb2717",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "18d6fdbf817409392e0b79d1cedcbc371c67e65733d2624505665bad253c10d6",
+      "proposedDraftSha256": "d55e0ff0557b60f16a86d2a862661a23a84e6c2d1e64125e68ad399f23945108",
+      "textHash": "2953676a",
+      "reconstructedSourceSha256": "fdc4e864e107e7d4a4a1eaf65e3728b358cbd9504b762553f1f695631b1eccc7",
+      "words": 226,
+      "rangeCount": 15,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: inevitable impurity exception, opposite lamb rulings, Levi’s comparison, age requirements and scope of analogy.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "כשרין ולא עלו לבעלים",
+          "proposedNote": "The validity and obligation clause is parenthetical in the pinned Hebrew; the English witness reads it as part of the statement.",
+          "heSha256": "1c68ca79c56efb79042998db39015be7dbfa788c229c71f4d4ec0b3906876e07",
+          "enSha256": "1d93c2ba7b0e646197cac0600fbff4832652485bd77856ba3e9198943049e941",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חוץ משלא לשמו",
+          "proposedNote": "The exception is explicit: the stated comparison of guilt and sin offerings does not extend to wrong designation.",
+          "heSha256": "540616108c141e9a8851bbbee47ac2d27e49d4f7039e12df0e3b5c52b7e78d02",
+          "enSha256": "e9294dbfc85d1ea6802a35f5fedb684e1ebdbdfe219390bb27b31a6e29253849",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "שהרי יוצא כשר בבמה",
+          "proposedNote": "The private altar example challenges the rule of analogy; 49a identifies the primary textual proof.",
+          "heSha256": "952b69562f0c91aaaac8635e0fb261650aebec7fbaf307ac4c601380882daba1",
+          "enSha256": "3a6a16e025beb24307a723c2c72e708b7df7ecdf1770844bb44007f2d92882c5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "49a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b586fe3279394a1c5a5081bd89884bc01d33e270202f13d26a31bd3ba5bdd9df",
+      "proposedDraftSha256": "92146ac65fa194289d9620a8593f257d15430eb277bbfe4a929baf2a5f66a960",
+      "textHash": "61433c2d",
+      "reconstructedSourceSha256": "a7b56d6f0d75f71686d8fe49ca32631aa84e457b0e3efd6ffd4de1cffc2d2b0c",
+      "words": 438,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "25 pairs checked: altar derivation, mistaken versus deliberate designation, erroneous permission, physical indicators in meal offerings, mishnah on daily and additional offerings, priority dilemma.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבא ומותבינן אשמעתין",
+          "proposedNote": "Rava introduces the objection while the earlier permissive view is attributed to Rabba; preserve both transmitted names.",
+          "heSha256": "95508bfb92f82dc320d4e5844d0d9a6d4007f840d79d5c1c1a9d71b1e96e8a63",
+          "enSha256": "cccb64b324b82ec123b7eb827b9022ff461f347e859b86ca551a089819a39848",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הכא ... הא בעלמא",
+          "proposedNote": "The inference that mistaken designation generally counts is rejected by Abaye’s alternative reading.",
+          "heSha256": "435e943261a1d9402afecb6a9533222de430de553203c66a92dcdf13f41e9a80",
+          "enSha256": "158933a77fb9eb2413ee60278cb17d1df188eb3656ca9a4362144ca1e379e79c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "draft-correction",
+          "category": "logic",
+          "heAnchor": "תדיר ומקודש",
+          "before": "the daily offerings are also sanctified",
+          "after": "the daily offerings of this same holy day share the additional offerings’ sanctity of time",
+          "heSha256": "922734438286eb07b85146c20c22d7bc6719c89287a0706628abe4c5ae4d231f",
+          "enSha256": "1effb1527d0b0dd330c3d8586ebd16e30ea16d52c1f6c076c61ccee2b6a28161",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "49b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6f877326ddda9ff0a834077e5d3fcf7b792c455190acf881f74a85bc06086858",
+      "proposedDraftSha256": "a1ab14e4135970203174bbb5f3abf7763019a66f773f9e1265eeebfbcf1efbb5",
+      "textHash": "03bc4269",
+      "reconstructedSourceSha256": "0a0b620a2fcc1ff559a62d80e6b2f2b30de32a3bf5f84eb8612587f6afe530b5",
+      "words": 175,
+      "rangeCount": 12,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: shortage versus order, proposed six-lamb proof rejected, four-day inspection derivation, calendar count challenge.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלמא כי הדדי נינהו",
+          "proposedNote": "Equality is a proposed inference; Abaye rejects it as a necessary reading of the mishnah.",
+          "heSha256": "fb158bab8e7d2f3d2287cab91fe4416929b5b10d06a915faa39e069388b17fb9",
+          "enSha256": "4ad13ef2d79874f99253c96b3d81dafdc619abf190b9fec217897134c296b6a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "טובא הוו",
+          "proposedNote": "The Hebrew says they would need many more; the witness supplies an explanatory calculation that is not the actual wording or the proof’s premise.",
+          "heSha256": "4ab80768c85b3a7df5179a78625dea8cc490f1b546264f9fc424f6c876373392",
+          "enSha256": "72dba3577c02800377fecf184e671e36535b0769afe08fa7377d0e699e9c3ba9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "דצפרא דתלתא בשבתא",
+          "proposedNote": "The inventory count remains under discussion; the argument continues on 50a.",
+          "heSha256": "9127abd13ace72fc2cab0a021b1c5189d3328c1a70297f4b2a29a6912318e784",
+          "enSha256": "80f20e3f70760b1534b67b06e97b7920124dbbcbe3cf10f5ff000cbc9fc85a9b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
