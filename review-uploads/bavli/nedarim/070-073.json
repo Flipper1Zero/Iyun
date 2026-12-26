@@ -1,56 +1,80 @@
 {
   "dapim": {
     "70a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "If affirming 'today' does not itself imply annulment tomorrow, consider explicit 'annulled tomorrow' without explicit affirmation today. Is he too late, or can his formula be understood as acting from today?",
-          "end": "g29",
+          "en": "Does expressly stating annulment for tomorrow act today, or leave the vow affirmed until after the allowable day?",
+          "end": "g37",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Suppose even that formula leaves the vow in force on the next day. Rabba then tests whether affirming for only one hour changes the result; that premise is not an independent ruling.",
-          "end": "g49",
-          "start": "g30"
+          "en": "If postponement until tomorrow fails, does affirming for an hour imply annulment for the remainder of the same day?",
+          "end": "g70",
+          "start": "g38"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Rabba first tests whether a one-hour affirmation implies later annulment, then tests expressly postponing annulment for an hour within the same day if an implication alone is insufficient.",
+          "en": "If an implication is insufficient, can an express same-day delayed annulment work despite initial affirmation?",
           "end": "g103",
-          "start": "g50"
+          "start": "g71"
         },
         {
-          "cat": "defense",
-          "en": "'And I' in response to his wife's nazirite vow prevents later annulment, but the source understands it as permanent affirmation. It does not decide whether temporary affirmation can leave room for annulment.",
-          "end": "g153",
+          "arg": "a1",
+          "cat": "proof",
+          "en": "The cited Nazir Mishnah says that a husband responding and I cannot annul the wife’s vow.",
+          "end": "g113",
           "start": "g104"
         },
         {
+          "arg": "a1",
+          "cat": "attack",
+          "en": "Why could he not annul after his own linked commitment had arisen, if a temporary affirmation need not be permanent?",
+          "end": "g143",
+          "start": "g114"
+        },
+        {
+          "arg": "a1",
+          "cat": "defense",
+          "en": "The response and I is interpreted as a permanent affirmation, so the proposed precedent does not decide temporary affirmation.",
+          "end": "g153",
+          "start": "g144"
+        },
+        {
+          "arg": "a2",
           "cat": "statement",
           "en": "The father's death does not give sole authority to the betrothed; the betrothed's death can return the authority to the father. A fully married husband can annul in adulthood, unlike the father.",
           "end": "g185",
           "start": "g154"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks the reason the husband's authority does not pass to him if the father dies.",
           "end": "g187",
           "start": "g186"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Explains that the verse 'in her youth, in her father's house' shows she remains under the father's authority while betrothed.",
           "end": "g195",
           "start": "g188"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks from where we derive that the father's authority reverts to him when the husband dies.",
           "end": "g201",
           "start": "g196"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rabba derives it from the doubled 'hayo tihyeh' in the verse 'and if she be to a husband, and her vows are upon her'.",
           "end": "g214",
@@ -60,71 +84,83 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "d763005d",
-      "version": 2
+      "version": 4
     },
     "70b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The doubled betrothal wording compares vows before the second betrothal to vows before the first. During the interval after the first betrothed dies and before the second betrothal, the father can annul alone.",
           "end": "g20",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks whether the father's sole nullification applies only to vows the betrothed never learned of, not to disclosed ones.",
           "end": "g34",
           "start": "g21"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The father's authority over vows not disclosed to the deceased betrothed already follows from 'in her father's house.' The extra derivation is therefore not limited to such unheard vows.",
           "end": "g43",
           "start": "g35"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Quotes the mishna: the father's authority is stronger in one matter, and the husband's in another.",
           "end": "g50",
           "start": "g44"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks what case the mishna's statement about the husband nullifying an adult wife's vows refers to.",
           "end": "g51",
           "start": "g51"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Objects that a betrothed girl who reaches majority would be treated the same as one whose father dies, which the halakha denies.",
           "end": "g75",
           "start": "g52"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Could the stated power over an adult apply where the betrothal took place after she reached majority? The question is why teach it here if Rabbi Eliezer's later mishna already addresses it.",
           "end": "g87",
           "start": "g76"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Objects that the cited mishna is itself difficult, since thirty days suffice for a grown woman to prepare for marriage.",
+          "en": "The later Mishnah appears to give an adult woman twelve months, although her preparation period is stated as thirty days.",
           "end": "g107",
           "start": "g88"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Read the later mishna as two cases: an adult who waited thirty days and a younger woman who waited twelve months, before applying Rabbi Eliezer's statement.",
+          "en": "Read two cases: the adult woman and, separately, the woman who waited twelve months.",
           "end": "g112",
           "start": "g108"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Notes it is still difficult that this mishna repeats a halakha taught in a different mishna.",
           "end": "g114",
           "start": "g113"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Either our mishna is primary and the later one needs the case to record the dispute, or the later mishna is primary and this one states it to balance the comparison of powers.",
           "end": "g138",
@@ -134,65 +170,76 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "5816fba8",
-      "version": 2
+      "version": 4
     },
     "71a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "After successive divorces and betrothals on the same day, her father and the last betrothed annul together so long as she never entered independent jurisdiction through a full marriage or majority.",
           "end": "m29",
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks from where we derive that the final betrothed can nullify vows that were disclosed to the first.",
           "end": "g7",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Shmuel cites the verse 'and if she be to a husband, and her vows are upon her' to show the final husband nullifies earlier vows.",
           "end": "g24",
           "start": "g8"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Objects that perhaps the final betrothed can nullify only undisclosed vows, not those the first betrothed already knew.",
-          "end": "g39",
+          "en": "Perhaps only vows unknown to the first betrothed fall within the final betrothed’s authority.",
+          "end": "g41",
           "start": "g25"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Shmuel takes the extra 'upon her' to include prior vows even when the first betrothed had already heard them.",
+          "en": "The extra scriptural expression upon her includes previously disclosed vows.",
           "end": "g45",
-          "start": "g40"
+          "start": "g42"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Cites a baraita in line with Shmuel: a betrothed young woman's vows are nullified by her father and husband together.",
           "end": "g54",
           "start": "g46"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The baraita's first example has the father annul, the first betrothed die without hearing, and another betrothal that day. It concludes that the father and final betrothed annul together.",
-          "end": "g75",
+          "en": "The baraita gives the case of paternal annulment followed by the first betrothed’s death without hearing, then renewed betrothal that day; father and final betrothed act jointly.",
+          "end": "g76",
           "start": "g55"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Baraita: if the husband heard and the father did not, the father can go back and nullify the husband's share.",
+          "en": "Where the betrothed annulled and died before the father heard, the baraita permits the father to return and annul the deceased partner’s share, before stating the schools’ disagreement.",
           "end": "g93",
-          "start": "g76"
+          "start": "g77"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Natan identifies the father-alone ruling in the preceding heard-and-annulled case with Beit Shammai. Beit Hillel do not allow the father to annul alone in that case.",
           "end": "g107",
           "start": "g94"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks what Beit Shammai and Beit Hillel actually disagree about.",
           "end": "g109",
@@ -202,23 +249,26 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "a00de612",
-      "version": 2
+      "version": 4
     },
     "71b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
-          "en": "Beit Shammai transfer authority over even disclosed vows to the father and treat an annulment as severing a share. Beit Hillel treat it as weakening the whole and require the father to join the final betrothed, consistent with Shmuel.",
+          "en": "Beit Shammai treat an annulment as severing a share and grant the father the relevant authority after death. Beit Hillel reject severance and describe the father and final betrothed as acting together.",
           "end": "g22",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Raises a dilemma whether a husband's divorce after a vow counts as silence or as ratification, and asks what practical difference this makes.",
           "end": "g33",
           "start": "g23"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The difference matters if the husband heard, divorced and remarried her the same day. A divorce counted as silence leaves time to annul; counted as affirmation, it blocks annulment.",
           "end": "g57",
@@ -228,53 +278,69 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "5dea5259",
-      "version": 2
+      "version": 4
     },
     "72a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The baraita's opening omits divorce among cases allowing the father to act after the betrothed dies. If divorce were equivalent to silence it might have appeared there, so the omission initially suggests affirmation.",
           "end": "g37",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The latter clause omits divorce among circumstances preventing annulment, which using the same method would suggest the opposite, that divorce is like silence.",
           "end": "g70",
           "start": "g38"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Resolves the baraita's discrepancy as a stylistic choice, so it teaches nothing about divorce.",
           "end": "g89",
           "start": "g71"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Cites a mishna on a woman betrothed again after divorce and infers divorce counts as silence.",
-          "end": "g116",
+          "en": "Successive betrothal seems to demonstrate that divorce does not itself affirm the existing vows; otherwise the later partner could not annul a confirmed vow.",
+          "end": "g120",
           "start": "g90"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "The first betrothed may never have heard of the vow, so his divorce in that case would not affirm it. The clause then asks why same-day timing still matters.",
-          "end": "g136",
-          "start": "g117"
+          "en": "The earlier partner may not have heard the vow at all.",
+          "end": "g125",
+          "start": "g121"
         },
         {
+          "arg": "a1",
+          "cat": "question",
+          "en": "If so, why does the Mishnah specify the same day rather than a later date?",
+          "end": "g136",
+          "start": "g126"
+        },
+        {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The father did hear, which limits joint annulment to that day even though the first betrothed did not. Thus the cited mishna does not prove whether divorce counts as silence.",
+          "en": "The father had heard the vow and his allotted day therefore constrains joint annulment.",
           "end": "g152",
           "start": "g137"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Cites a mishna where a divorce and remarriage on the same day bars nullification, inferring divorce counts as ratification.",
           "end": "g169",
           "start": "g153"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "After a full marriage, the subsequent remarriage does not grant authority over an earlier vow. That explains the cited case without assuming divorce is affirmation, leaving the original dilemma open.",
           "end": "g183",
@@ -284,7 +350,7 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "5fffafcc",
-      "version": 2
+      "version": 4
     },
     "72b": {
       "ranges": [
@@ -302,19 +368,25 @@
         },
         {
           "cat": "proof",
-          "en": "Rava cites the mishna of a father pre-nullifying vows he never heard, to show nullification does not require hearing.",
-          "end": "g40",
+          "en": "The scholar’s advance formula appears to show that a particular vow need not first be heard.",
+          "end": "g43",
           "start": "g20"
         },
         {
           "cat": "defense",
-          "en": "The formula can apply only when the father hears the particular vow. The Gemara then asks what the advance statement adds if actual hearing is still needed.",
+          "en": "Read the formula as effective when the father hears the individual vow.",
+          "end": "g47",
+          "start": "g44"
+        },
+        {
+          "cat": "question",
+          "en": "Why declare it before he has heard anything?",
           "end": "g54",
-          "start": "g41"
+          "start": "g48"
         },
         {
           "cat": "answer",
-          "en": "The practice prompts the daughter to disclose any vows so the father can address them when heard. Thus the advance formula does not prove effective annulment without hearing.",
+          "en": "The practice encourages disclosure of existing vows rather than deciding annulment without hearing.",
           "end": "g61",
           "start": "g55"
         },
@@ -362,19 +434,19 @@
         },
         {
           "cat": "attack",
-          "en": "Rabbi Yonatan objects that an agent's status equals the principal's everywhere in the Torah, including here.",
-          "end": "g169",
+          "en": "Rabbi Yonatan invokes the general rule that an agent stands in place of the principal.",
+          "end": "g164",
           "start": "g153"
         },
         {
           "cat": "answer",
-          "en": "Explains Rabbi Yoshiya's limit as a Torah edict, while the agent principle otherwise holds for everyone.",
+          "en": "Even Rabbi Yoshiya accepts that general rule; his restriction is a particular scriptural exception for this act.",
           "end": "g185",
-          "start": "g170"
+          "start": "g165"
         },
         {
           "cat": "question",
-          "en": "The baraita prompts another inference from absent hearing: might the steward's act work even when the husband has not heard? The next side supplies the hypothetical hearing condition.",
+          "en": "But the husband has not heard these vows; could the agent’s act nevertheless be effective?",
           "end": "g189",
           "start": "g186"
         }
@@ -382,9 +454,10 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "7ec3aaca",
-      "version": 2
+      "version": 3
     },
     "73a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "defense",
@@ -393,56 +466,65 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks why he would nullify now rather than wait until he actually hears the vow.",
           "end": "g11",
           "start": "g8"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Replies that he reasons he may be preoccupied at that moment and forget, so he nullifies in advance.",
           "end": "g15",
           "start": "g12"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Rami bar Hama asks whether a deaf husband may nullify his wife's vows, since hearing may be only a precondition for a hearing husband.",
           "end": "g40",
           "start": "g16"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rabbi Zeira's mixing analogy distinguishes a missing procedure that is possible from one that cannot be performed. The proposed analogy concerns capacity to hear, not whether the husband did hear this particular vow.",
           "end": "g60",
           "start": "g41"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Proposes the alternative that hearing is not indispensable at all, so even a deaf husband could nullify.",
           "end": "g66",
           "start": "g61"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rava cites a baraita reading 'her husband hears it' to exclude a husband unable to hear. This decides that case without resolving the separate question of annulment without actual hearing.",
           "end": "g76",
           "start": "g67"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Raises the dilemma whether a husband may nullify vows for two wives simultaneously, given the singular wording of the verse.",
           "end": "g90",
           "start": "g77"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Ravina cites a baraita on the sota rite, where two sotas are not given to drink together, as an analogy.",
+          "en": "Ravina cites the historical sota baraita’s restriction against performing the rite simultaneously for two women because of their mutual presence.",
           "end": "g102",
           "start": "g91"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Rabbi Yehuda reads 'make her drink' in the singular as requiring one at a time. By analogy the singular 'disallows her' supports separate annulments.",
+          "en": "Rabbi Yehuda grounds that restriction in singular scriptural language, supporting a similar reading in the vow discussion.",
           "end": "g119",
           "start": "g103"
         }
@@ -450,45 +532,58 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "834d79b1",
-      "version": 2
+      "version": 4
     },
     "73b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "As printed this mishna names a grown woman's twelve months and a widow's thirty days. Rabbi Eliezer makes the duty of support sufficient for annulment; the Sages still require entry into marriage. The adult waiting-period wording was addressed on 70b.",
           "end": "m21",
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabba proposes aligning Rabbi Eliezer's annulment ruling with the earlier version of the Ketubot mishna regarding teruma after the allotted time.",
           "end": "g7",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Cites a mishna in Ketubot on a betrothed woman's twelve-month maintenance and her eligibility to eat teruma, as support.",
           "end": "g52",
           "start": "g8"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "In the earlier mishna the eligible bride can eat teruma once her support is due. The later court instead requires entry under the wedding canopy.",
           "end": "g66",
           "start": "g53"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Abaye says neither rule entails the other: the earlier mishna might reach only rabbinic teruma, while Rabbi Eliezer might grant annulment specifically because a woman vows with the supporting husband's consent in mind.",
-          "end": "g116",
+          "en": "Abaye says the earlier Mishnah may address only rabbinic teruma, not Torah-level vows.",
+          "end": "g87",
           "start": "g67"
+        },
+        {
+          "arg": "a2",
+          "cat": "defense",
+          "en": "Conversely Rabbi Eliezer may address specifically vows made with a supporting husband’s consent in mind, without permitting even rabbinic teruma.",
+          "end": "g116",
+          "start": "g88"
         }
       ],
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "9554433f",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
