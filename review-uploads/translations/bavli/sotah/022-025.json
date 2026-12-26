@@ -1,0 +1,424 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "22a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "eadb73bac1d2da43662189adf8ca867b4808cb1c305c929b79f16ee7c98b215c",
+      "proposedDraftSha256": "fc18f6378a4f7a76ac577df71a8fe2f2dc813c5ee27e0684a8e36a5442edba1d",
+      "textHash": "19038a24",
+      "reconstructedSourceSha256": "ff9f7025946c4ca2fd5f4c4aa3254e61994d8b1274a0fac5258f422b61701ecb",
+      "words": 370,
+      "rangeCount": 36,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: apprenticeship, attributed categories, rote rulings, sincere piety and premature authority.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "citation",
+          "heEvidence": "וזרעתי את בית ישראל",
+          "proposedNote": "Verse numbering differs between editions; the pinned Hebrew points to Jeremiah 31:27, while the English witness gives 31:26.",
+          "heSha256": "de7c0f5749dccda210d59d627e5d732f8a83567c9d4d2a89f28eddef7727dabb",
+          "enSha256": "a4fe8162ec5c386e8bd830768b194f268b1c4f42eb3c6c373ed9e0bb1273b18d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "metaphor",
+          "heEvidence": "קטן שלא כלו לו חדשיו",
+          "proposedNote": "The subsequent Gemara explicitly interprets this phrase figuratively as premature scholarly authority, not a judgment about children born prematurely.",
+          "heSha256": "c78f4f4022ab17b2fb7be4f7d4fc882d417facd2357f5c555b8f956f02506fde",
+          "enSha256": "8d7bee3d093201427a1c9e49fdc82f8ac98c521796d90ee39422fb8b16cd9a5f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הרי זה כותי",
+          "proposedNote": "These are attributed polemical comparisons regarding learning and authority, not factual generalizations about contemporary communities.",
+          "heSha256": "005daf9e7b10b989c4cd774743d684443779fcef8714943e91ffcc944cab154c",
+          "enSha256": "97797e7796fa40afcb00f5f57231e542e86a51207cbc0f731754d0cc4bc6aa2e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "22b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0210de2aa493d555ff54609a0c9f7b3a8e35a1325d238719ab2605089a8ca08a",
+      "proposedDraftSha256": "3c34fd7857ff01fae04b301d6affc4d6852a9a81ef40de3b51cda97aca9b6114",
+      "textHash": "7a2f9b49",
+      "reconstructedSourceSha256": "777810c7d98f5ead473ff87683019e1af64cc1b0fdf630a41bee844201af1b32",
+      "words": 227,
+      "rangeCount": 20,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: qualification to rule, pseudo-piety, motivation, hypocrisy, merit disagreement and offering status.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עד ארבעין שנין",
+          "proposedNote": "The expression is forty years without specifying a starting point in this clause; the following qualification concerns comparative competence.",
+          "heSha256": "3816e804ffeb50115045e4a24d83238fb48be3f5f6bc135b24fc19b0613099f7",
+          "enSha256": "7798119b2147323f5b953b6e8adfcea081b1eaf0824abc647c492e9c39968217",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פרוש נקפי פרוש קיזאי",
+          "proposedNote": "These are explicitly disapproved examples of harmful ostentation, not instructions for pious conduct.",
+          "heSha256": "104f6e4910682b8640d127e9671ff6aed05e64d4d48ba537f8b140262397180b",
+          "enSha256": "98f974219aab29007be4885af1df5e4c4db5486d6099d2faeb8b2b07b79beaad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-theology",
+          "heEvidence": "מוציא אתה שם רע על הטהורות",
+          "proposedNote": "Rabbi Shimon objects to the defamation produced by the proposed delayed-effect doctrine; the passage is not a reliable test of fidelity.",
+          "heSha256": "37f8f630801781023e985527dba7e247822eb7e3f11fc8ccd08a7ce315aa98d8",
+          "enSha256": "40f86413ffda6118ad70cc9a41ee7315f8ac4d695167a697e369a3c0594fd440",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "12565ee1daa2e39bc1bbc859fc7a0e9ef4e21d55c4658e15b7c9b79606b2eff5",
+      "proposedDraftSha256": "3a5690081bb4cb2cfa547cf84eaec316a6c480840b17dbc69653527b5bffec55",
+      "textHash": "39dd46cd",
+      "reconstructedSourceSha256": "6e781043cd040fee08a4c25b798e8253de7399967e7f03280160d382d5b2888a",
+      "words": 236,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: offering exceptions, historical status differences, both spouses’ shares and disputed treatment of remainder.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "האיש מדיר את בנו בנזיר",
+          "proposedNote": "The source states that a father can establish his son’s nazirite status; the added statement about adulthood is not explicit here.",
+          "heSha256": "717b2d241420056eedfc582bd9468faa7899a5d983e47b50376d8b918faa97a7",
+          "enSha256": "e4fe01bb1cbd92bd72e08ca8527be873aeb02cda760f7f36509b749fa9d5f306",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "האיש מוכר את בתו",
+          "proposedNote": "Historical legal classifications involving children, servitude and punishment must not be presented as contemporary permissions.",
+          "heSha256": "0c2657368b85f1fb482c4d4ab84033db4b5d92b6f9c020f97af21a0e06a61f6c",
+          "enSha256": "43c20fd0ffccf5cb71063d39d8147e784effb7134285b47f65e62c3611950643",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "כהנת לויה וישראלית שנשאת לכהן",
+          "before": "the daughter of a priest, or the daughter of a Levite or an Israelite woman who is married to a priest",
+          "after": "a woman of priestly, Levite, or Israelite descent who is married to a priest",
+          "heSha256": "1ca5c2d7ab358621d51c9539ed81a5a09e5934a0088a5a407a6099dc7af65aaf",
+          "enSha256": "ce3018007d8fca38e763188b52b95819663dfa950e3923de6c9f51acbeaf0dd4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "מפני שיש לו חלק בה",
+          "before": "her father or husband, respectively, has a share",
+          "after": "her husband has a share",
+          "heSha256": "1ca5c2d7ab358621d51c9539ed81a5a09e5934a0088a5a407a6099dc7af65aaf",
+          "enSha256": "ce3018007d8fca38e763188b52b95819663dfa950e3923de6c9f51acbeaf0dd4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ba9f866ad1b37486606af71ab39c1e4e769c319075d08b361c2e84240f9044f6",
+      "proposedDraftSha256": "d1aa5388f83363cf4dd309ba3b1b3bd5cfe6aade2af978055d1cb50b94c46d75",
+      "textHash": "5d70d82f",
+      "reconstructedSourceSha256": "84433a0f9301c86dba02517457bfd935ba132fac66ea631f236db52acb6617b8",
+      "words": 300,
+      "rangeCount": 25,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: sacrificial distinction, priestly rules, scriptural sources for historical legal categories, chapter closure, marriage eligibility.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "ritual-terminology",
+          "heEvidence": "והצרוע אשר בו",
+          "proposedNote": "The biblical category tzaraat is not equivalent to modern Hansen disease or a diagnostic label.",
+          "heSha256": "192e9dfe12f2bdca08783aa602e1eedb4bd6d5b00ee141f71b33492b91a3161a",
+          "enSha256": "76390e816a849fde084fb23483f9cc0c060c880f5adad689f651d22c51a0dc21",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כי ימכור איש את בתו",
+          "proposedNote": "Scriptural interpretation of ancient family authority and servitude is historical description, not present-day permission.",
+          "heSha256": "9089e812993a6291b66dec4805df4707da26d9eea8c0588975f70443dd7b1c3c",
+          "enSha256": "6ea495af2b622499c7b2b87a1eaebd736442f9995e52d688fe7b38488375c580",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אותו ולא אותה",
+          "proposedNote": "The proposed broad exclusion is rejected; preserve the restricted legal reading without reproducing operational punishment detail.",
+          "heSha256": "df423e9cb973a9b2d51df54f7ebf1f46cd803f37b4e2dbe9e00341d77689fbc6",
+          "enSha256": "d1c2ef699264394e93b1f4a4f2225c998fbbf994d715f0b6cdd3c179521ae4c6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Sotah 23b g266–g269",
+        "source": "הדרן עלך היה נוטל",
+        "translationDraft": "We shall return to you, chapter He would take.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "5df3b25e3139daea4e5e30ad98cd8fb0eb74d1e519698d97443ef9e1a98a2a9a"
+      }
+    },
+    "24a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c74b08f252603139ff3d6a6368ad4651b8f235bacc02b84d061b8d3940bb3a86",
+      "proposedDraftSha256": "9d444af11cbdbfa5c303f42c43f47d0a545346697ca3a38357b48789a1868557",
+      "textHash": "e5855c44",
+      "reconstructedSourceSha256": "948cedb639777b7f62f88afc2ecdbfcf8af2133749a502c5a72998104f43703f",
+      "words": 255,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: marriage eligibility, payment outcomes, disputed exceptions, court warnings and contrasting scriptural derivations.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "לישראל",
+          "before": "Jew of unflawed lineage",
+          "after": "Israelite outside the specified prohibited-lineage categories",
+          "heSha256": "4c11c28a5535bb71f2fec393c217fe05497385cb1412e23978da0ebd43ab3e34",
+          "enSha256": "05f6d0bb67e7bbddafa505782cc70677e0ee25265ec90488f5f49acda2827277",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נתחרש בעלה או נשתטה",
+          "proposedNote": "These are historical legal-capacity categories, not modern disability diagnoses or generalizations.",
+          "heSha256": "b03d0302e7bd507a547110aa267723346f87379c0bc9ae26655fc3932bdb4f40",
+          "enSha256": "2cdd1a66c6f1aacedbf682c11243ddb5517bfe0cb46d95d6aabf8bf379cbf3ad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "citation",
+          "heAnchor": "תחת אישה פרט לארוסה",
+          "before": "the phrase “and say unto them.”",
+          "after": "the phrase “while under her husband.”",
+          "heSha256": "3cd7e220136aad75e0b496436e0eba352a42208f6d1bec83cf8493ab0e22c417",
+          "enSha256": "f5b0f749a3e2fdedb9153f61e4bdd758db6548146f172187f3fe51279fa59a19",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b27bcdb9657f51a51fa5644782c3bf96219620c8d123e28c43f16dbc2cfd16a7",
+      "proposedDraftSha256": "f7325320057a13196a8ff03e39df50ce7209e0d48e37b3819ee0f7b58366255f",
+      "textHash": "b99c305b",
+      "reconstructedSourceSha256": "e02038f03c6b938b780cace1bc8c57ec22526e8f0e175b415c7ae0845c9ac572",
+      "words": 122,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: man/woman analogy, prior timing condition, distinct exclusions and Rav/Shmuel comparison.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "אשת שעמום",
+          "before": "whom the court warns on behalf of the husband",
+          "after": "whose wife the court warns in his place",
+          "heSha256": "3214b8c3d8318867340cdcccb2b04448072f61248bba1730ca40bc3b4274f47c",
+          "enSha256": "e5e90e3343c1ad2f11cf3f44d11645e68456038661e7706557f431d0b5a2be10",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "source-scope",
+          "heEvidence": "מבלעדי אישך",
+          "proposedNote": "The timing requirement is the argument’s premise; the next exchange tests its relation to betrothal and levirate status.",
+          "heSha256": "0c30c36987bd881282d72412aa478ba8e94dd77369ab700e04a6d3a5bf67d3bd",
+          "enSha256": "3b5f74d207e319696d6e41fe8237810bf05c70c25b84bc0cb36e82dfcc8fc9fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לא קנה אלא לדברים האמורים בפרשה",
+          "proposedNote": "The debate is limited to historical legal consequences of levirate status; it does not authorize nonconsensual conduct.",
+          "heSha256": "2f1d6b3197ffdf4fdc232a1d88a8d3417f740c1e587afd52813310159674a640",
+          "enSha256": "1ac4f0f14abb06bf7ac40130d5ccdbbea9ddfa9f0a5069e42cf6fe9123bae0f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9cc6b01ddcae27e7b691bf089423aa0f9c6a5a757241610f6843bb2599bc9bf1",
+      "proposedDraftSha256": "a6462e7df640be7aa79af9e2c248341ad79d0ce91f4f0c195f11096541e5adb6",
+      "textHash": "6ecae94e",
+      "reconstructedSourceSha256": "dff9adfdbccd6832d79fb4643292ce05a30c28ab6d2ff50c53fc3ef89cbd4063",
+      "words": 528,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: warning requirement, rejected proofs, withdrawal debate, three reported rulings, timing qualification and payment burden.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "omission",
+          "heAnchor": "גרושה וחלוצה לכהן הדיוט",
+          "before": "or a ḥalutza who was married to a common priest",
+          "after": "or a divorced woman or a ḥalutza married to a common priest",
+          "heSha256": "f48b8601d2b83240773ef428e6185003825af4cdf1231f9287f5db01757d004d",
+          "enSha256": "6c422c0622e2fc820eb48e42d9b7fa470689c8499d9f8c9fe3277ab1ff0217e3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "סתמא דמילתא",
+          "proposedNote": "The assumed preference rebuts the proof; it does not establish a universal conclusion about every husband.",
+          "heSha256": "95aca219a5fe705064f067cf1157e0682b01aa32c69485d9396dfd58809ab00b",
+          "enSha256": "9a91c545e62e827cec55032f6ad55afcbae3c6de4e9df9775f95a78867ef10fd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "חד אמר",
+          "proposedNote": "The two alternatives are given anonymously under the joint attribution to Rav Aḥa and Ravina; do not identify each view with a particular name.",
+          "heSha256": "9e1305b370857366d703a8d8dbf42d634fc7f3308928ee9d5ed5837b43e2dfeb",
+          "enSha256": "4eca8870c2a87a1f98623a05d171729f4a197a423b18b8c130abfe8c258ee533",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "726aa05af18d75eabc88da125db4f0787dab24e16f9c113f57ebc20a66ee8c94",
+      "proposedDraftSha256": "b0152e7fc4e171a1664d018dea2a14a45a477e6ee6b889fd100115dc61bb496b",
+      "textHash": "2fa82b1e",
+      "reconstructedSourceSha256": "41c3337475bce5ad4737072ab34dd52bc9370fcd99515ef4cbc124dd9d77f126",
+      "words": 61,
+      "rangeCount": 4,
+      "oldRangeCount": 4,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 4,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "4 pairs checked: Beit Hillel burden, Rav Naḥman’s restriction and opening baraita objection.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לאו כגבוי דמי",
+          "proposedNote": "The disagreement is about burden of proof for a document not yet collected, not a factual determination of wrongdoing.",
+          "heSha256": "0f5adc25f2572fef00e6bc7978a18a1e25059f435da22ec73b020ce63491d82e",
+          "enSha256": "f0f9140a4a846986830e554687dc7ba1258335e6e300782b007c5c804c352434",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "איילונית",
+          "proposedNote": "This is a historical reproductive-status classification and not a modern diagnosis or assessment of personal worth.",
+          "heSha256": "2e4364e36468b5bbe3d4da7cf9bf6c26b1df19e4c551835f7a3ce0d3a10e27b3",
+          "enSha256": "fa43bb2c3d6b47a382e082e501a230f73fd51cfa53443fc822c1ac98701c6b2b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
