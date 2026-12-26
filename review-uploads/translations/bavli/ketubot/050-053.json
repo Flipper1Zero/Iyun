@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "50a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3bef850088e82d10884187649b954a9d817a037b6804bb3c97ac8db19db6721e",
+      "proposedDraftSha256": "50013e438fc307af32456ce6f45c5b5a5648d74ef7b4cba03b7d952b960ea815",
+      "textHash": "ce36f1af",
+      "reconstructedSourceSha256": "8c30f49842453ba25331f789decb553aacf2b4dd9ff70e0215aa23c094feac24",
+      "words": 426,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: property transfer conclusion, charity cap and calculation, transmission mnemonic, education, historical medical claims, property enactment and Psalms interpretations.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "שמועות הללו מתמעטות",
+          "proposedNote": "The descending count refers to the chains of transmitting authorities, not necessarily decreasing legal force.",
+          "heSha256": "3b26cff60a5f583d6cc8177f15804a6fcb49cdc32b7ddfc3d25bda4292209282",
+          "enSha256": "76bccace0bcef5e9d4bbbe189b762c6a842027d099b6ea70b19c4bf91359d22f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בר תליסר לתעניתא",
+          "proposedNote": "These are historical age and development assumptions, not modern individualized medical advice on fasting by children.",
+          "heSha256": "8cfab4def15024846415d35b2227146eb73b4c60666f1a445c90c952a527d96f",
+          "enSha256": "8d4fbc534d113945c5c8e1128d5ddcaee34f0132657ac65326850fdefe88024a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "מאי אסותיה",
+          "proposedNote": "The account describes historical remedies unsupported as medical treatment. A serious sting in a child requires appropriate medical assessment, not the cited practices.",
+          "heSha256": "6cd5d8948e8ca55c47b7ee53daf0569ac3ff3559d1104ee8ce843c4c8523c67a",
+          "enSha256": "3a1ef78ba31393e0c764576fd5be83206d7742fb15518cb2fe6ee01f660b4a35",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "50b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3c95e57a2867f6b6e242c26bb206859f0ffb28ea6d59f79f2f24295d6fab8c0d",
+      "proposedDraftSha256": "99321c5f37efa7b3f687b3f04dea9883a670a229ccfab4d21228ea9d5d1f4aaf",
+      "textHash": "36072ca8",
+      "reconstructedSourceSha256": "8b3532e339a7127a55da2d64ac4f751b60c3d0a46d668f2f3db225f2c30897c2",
+      "words": 256,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: special inheritance versus ordinary inheritance, dowry or daily food, upper chamber, movable-property judgments, qualifying fruit.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כתובת בנין דכרין",
+          "proposedNote": "The special entitlement of sons through the mother’s marriage contract is not the general law of inheritance.",
+          "heSha256": "8372d5f3099e92dd769e86825b7a0da073057c12732af62b1f5fc7e1de6b145c",
+          "enSha256": "514d2078eb73ef453354dc85bcc8be6aafc4b7c45fec94a921dddd0754bcb4d9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "wordplay",
+          "heEvidence": "מעלויא דאב",
+          "proposedNote": "The first interpretation relates the ambiguous word to the father’s assessed circumstances; the second relates it to a chamber where an enactment was reported.",
+          "heSha256": "81edc41920c744148ee1981223e68ae7a57c47e8f4d16af8b19198dec39e352c",
+          "enSha256": "1c4dbfc8adda3bf8d03a04530631962414b2d24a567653d6a005ed0c1ef7c39f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דחזייא לבודיא",
+          "proposedNote": "The clarification does not yet resolve all attached fruit; 51a restricts it further to fruit that still needs the tree.",
+          "heSha256": "3b810b192c69c264d4cf4cb438fbd9c974488b17e0d14f61d524916f5661d79a",
+          "enSha256": "5d9355b82ae59c66d034f51ab89697dffa197c735c8e0069b0bbd9a6449d8ac2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "63dce8849511bf29e049f5dc249860cba5f37227263234220b34cd9341aee8e9",
+      "proposedDraftSha256": "8baaeb07ccffa95e6665af1cbf28a8e7db6f6a0333eebec9e714a5d6df69914a",
+      "textHash": "4f0ed9aa",
+      "reconstructedSourceSha256": "075bc1437b5b20b5736d09d1b0626efb5e8818b8bc5510abf367485ab05379e5",
+      "words": 308,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: fruit still attached, support exception and analogy, estate types, final authority, default marriage-contract stipulations and competing attributions.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שפחה לשמשו",
+          "proposedNote": "The source uses a historical servitude analogy to distinguish a boy’s upkeep from an independent claim. It is not an endorsement of slavery or coerced labor.",
+          "heSha256": "15ca577d4269891ab61fbcefb276798591e5d2dc605fd49c100d4139eeaa1558",
+          "enSha256": "74cf8cd6bc5b204ed9ed067ede8824bae1db241b430bf5f7696b4abae142b07d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הכא הלכה כרבי שמעון בן אלעזר",
+          "proposedNote": "This stated exception concerns the source of collection for the specified ancient legal claims, not a universal rule about inheritance.",
+          "heSha256": "969ce3df8736395db9a7510b6fb733126a66850031c01dba009cb80ed6f11224",
+          "enSha256": "91ce5d509070b062f2069b43f380251880c12336951f31374b99ef115d558274",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לקתה חייב לרפאותה",
+          "proposedNote": "These are historical contractual support provisions, not modern healthcare or divorce advice.",
+          "heSha256": "4467d7cf38d84fe2d6c748da15ac3d82535e912c7fe89ebc0b996222347e0380",
+          "enSha256": "83cc16e31af81f30f0d0975fcd46898eef8f891374a1c016895722a96df97f52",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "54f27b374dc483edbadd04d2b5088ad09ecc65f8417ed2cf728f4534c92afba8",
+      "proposedDraftSha256": "e01e55939a18d5e208deff5b497f786fbd7333108b2f7a1829b60c6f5c499a23",
+      "textHash": "23230265",
+      "reconstructedSourceSha256": "21fc3c9a91acdb40e327d4aa52c96524306a284a5404d64fe7244837adb0d4bd",
+      "words": 398,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: found documents, omitted guarantee, two resolutions, captivity and force debate, three scriptural readings, fear and differing detaining authorities.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מן המחוררין",
+          "proposedNote": "The answer concerns the omitted guarantee clause, not the captivity stipulation that starts next.",
+          "heSha256": "b19ca8e179f1f8968555f37445f2b95e6f4d330b7158ea70dcc1f2644bb9cede",
+          "enSha256": "71dbc6561ce802dfa8bdfcc2d5173983db7c7827d90b7f68ceacd4ae0fc57c85",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שצווחה מתחלה ועד סוף",
+          "proposedNote": "This is a proposed evidentiary example in the historical debate. A survivor does not need to scream or resist to establish lack of consent.",
+          "heSha256": "270068d245220add9222866f3bf4195619391d658778f749aa83b6488bb3d163",
+          "enSha256": "bf5ddcbea7d24728bf3b31b2df68d660fe72a0e87d5d00f3098046e2bebfa2cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כל שתחלתה באונס",
+          "proposedNote": "Rava rejects treating a response during an assault begun by force as proof of voluntary consent. The passage’s historical language does not establish survivor blame.",
+          "heSha256": "f9beb4a991f2490fb5922c4a521e0810f7e32d0b95fec5ef6944ab67e7292f40",
+          "enSha256": "bce3f7fffca1768d53f0777f9ebe33ed3944a50c3f79e8c8b515b7a430917f82",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2af11d23230dbd2215b8589d649abd2364ea6c73a13a65a2f4f7bf2734ca73be",
+      "proposedDraftSha256": "101fe4fb9d5d688329dac9e7972f02150979aa93b6abe34b3ae47a9660f3475e",
+      "textHash": "fc8f005c",
+      "reconstructedSourceSha256": "1d87ef2170b9f51bf59ad703b485de3973200f39922552aef9b7b449b0f1d573",
+      "words": 368,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: Abaye/Rava, initial and subsequent vow, rejected wife-vow theory, two reconciliations, heirs and differing baraitot, next ransom dispute.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "לא שמעתי",
+          "proposedNote": "Sumakhos distinguishes his own inference from an orally received ruling.",
+          "heSha256": "ef7f2693f0c277acd5e42ad64b87438c496a7051dbdbdea89ff43ee484ff3a15",
+          "enSha256": "a6cb566e3151c2f208f3eb9f2b5b6d2813e143e5d39b37502891c286052911fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "איסור דבר אחר",
+          "proposedNote": "Rava’s explanation differentiates captivity-related restrictions from independent preexisting barriers, rather than denying the moral importance of assisting a captive.",
+          "heSha256": "6824a4b16baef0de53274483ef17f3648157b17e88ad5cd6ec559ad1f94eae45",
+          "enSha256": "d1235c28fcdcbd972ce911d55f5bb9dfa72dd1a345e49ee8e65d143e9e061752",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין היתומין חייבין לפדותה",
+          "proposedNote": "The cited alternate baraita limits a particular inherited contractual obligation, not other duties of aid.",
+          "heSha256": "473ddb23f1c4214f0f01b648f94f21395e18b260aa6310348c9bb73599c9c24b",
+          "enSha256": "e225442aceaf72a9de67b450c3004f925441b988d51134f2d4c031e442b0ac00",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4eefcf206b9b4607bc94369f76d678a81a9788b698228047ae450d226d97dda0",
+      "proposedDraftSha256": "46f943861a7054e4f1f63d80e83814a2321b36dfd854a9266f43bef8403eac70",
+      "textHash": "8685fc45",
+      "reconstructedSourceSha256": "31a20b9acebabf5955a426ea43b2a7157733e538d7a304c7ad90ba79aa9ece6d",
+      "words": 427,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: two ransom ceilings, medical cost allocation, conflict of interest, court stipulations and regional differences, special inheritance design and limitations.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תרי קולי אית ליה",
+          "proposedNote": "The two ransom ceilings are distinct; this describes a historical dispute, not practical guidance on a real-world hostage crisis.",
+          "heSha256": "0bc99ae56ea439061f1357df8552bdea3c8393519d231aabd3b2916192f1d896",
+          "enSha256": "16a6ce2fc709b328e4ba9e1763ce8e5ae46d49b7a007283791cdd534e3016374",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הקזת דם",
+          "proposedNote": "The bloodletting reference is historical evidence about recurring treatment costs, not a recommended medical practice.",
+          "heSha256": "236521fb9bb3488faf1d83203853b83025c5e8658592f89efa587db53902ccb3",
+          "enSha256": "0c637e33d39fa61cffe86acf63b873787bebdc445eb51af05388efad49c7b0d4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "דליכא מותר דינר",
+          "before": "there is no more than a dinar beyond the value",
+          "after": "there is not even a dinar remaining beyond the value",
+          "heSha256": "bbae66a75946636f24115c8f90436e433a42d44cd74f80d93812fe450b8ec1c8",
+          "enSha256": "66a77fdcf7024669fbd33bd711d8f56847d6393fa95adf891949535855e49d42",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "53a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8232dbd76abd49b19057ba008769650539a5e51b019e495c9877ffe4264a4a8d",
+      "proposedDraftSha256": "9eff0cac35e3b91416616a7e5ac5cce56fd9c1ecc61e912d4c23768b0da90a8c",
+      "textHash": "9e9e698b",
+      "reconstructedSourceSha256": "c3bba05fe1606886838c3442acee0c32026d139de08b8e59e7bf4696996efcd8",
+      "words": 390,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: coerced donation anecdote, sale versus waiver, Yevamot objection, maintenance and fairness, betrothed woman death and contract condition.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא קאמינא",
+          "proposedNote": "Yehuda disclaims pressure but does not direct the giver to retract the pledge; the story distinguishes intent and effect.",
+          "heSha256": "f6acf81db8e91020de9fb99c7a29058cd3d773a9504da0ebe634a5a2fee05589",
+          "enSha256": "4924a49500a6044fea228d69504d9a2cf4549fa2cee643c9c32e0d069fad874b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כמוכרת לאחרים דמי",
+          "proposedNote": "Sale to husband and sale to another are alike for this particular derivative inheritance benefit, unlike an outright waiver.",
+          "heSha256": "41e2596f07b3528e3845a0ffc7d72d7c0f01852eb5358984f083608ef0bd9a2b",
+          "enSha256": "61dd8e30816ac165156ff767ec38f24267a452e215de877d3f82021766616bce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "תטלי מה שכתוב ליכי",
+          "before": "he may take what is written for you",
+          "after": "you may receive what is written for you",
+          "heSha256": "983ab18335df001b23a4b6582459eebfbf51f307ca4cab24eb2ea4c7d4414c39",
+          "enSha256": "4d9b9cb78242f2a80f6f5b680e397508dc26db8a91fc5fffc0c88c9e9d2316b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "53b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3353a06b6c3fcef86281afafe7a46004faa579039979f149b9a0f9f2094d97bd",
+      "proposedDraftSha256": "681bbe662bed921fb042a7ab96a241f0de6c3feb4a34255071c5bc94397169eb",
+      "textHash": "5d5f63e5",
+      "reconstructedSourceSha256": "ef5bf1784c612e3052bdc066fd12de310e9bd95a38e0e1b911950102482cd922",
+      "words": 302,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: Rav and Levi, alternative endpoints, reversed transmissions, five dilemmas mnemonic, refused marriage, levirate daughter and secondary relationship question.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בגר ולא אינסיב",
+          "proposedNote": "Both formulations agree full maturity or full marriage ends the entitlement; the relevant disagreement concerns betrothal before full maturity.",
+          "heSha256": "5e41c0f1153fa615a605f6216da4eda57a22fc5c5adec2de0c5016b630f9eb6a",
+          "enSha256": "e7c7078587003bdc67f69d7fe1bd0ad8112d03ece740ca4e879f3bdbd034c306",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ואיכא דאמרי",
+          "proposedNote": "The alternate report reverses the two arguments and speakers. Neither is a received answer from Rav Yehuda.",
+          "heSha256": "ab18addc426cd69ccdde8761c8c4a9dc44b43eb9994bfa3674b132e5dc62fc2c",
+          "enSha256": "c77acb6247cc7f454a6ef97c73ca6bbe09a209f22559a5c7544f408a73c07ea1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "בת שניה",
+          "before": "a girl born to a man and women forbidden to each other",
+          "after": "a girl born to a man and a woman whose union is prohibited",
+          "heSha256": "2dc01b3ed57976750c1a267aeea2bf2d00ded95321c19d415f28b04df3eac749",
+          "enSha256": "9677f30afd9f021a35878641b49a94ceb97a4770d130a60c2131c1e14d9203d2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
