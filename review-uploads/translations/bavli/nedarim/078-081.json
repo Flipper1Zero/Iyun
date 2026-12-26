@@ -1,0 +1,431 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "78a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "80414c6e3219a2e41a1c618b3eccc91c24597836cf434ed534b702cb3c5115e9",
+      "proposedDraftSha256": "8890bd564bcb58741ae8a12d0f3a06f43a3d020e9310a149334925fe2b31e272",
+      "textHash": "e3f20027",
+      "reconstructedSourceSha256": "010fcafeb17e7da881dc27690a375d44df003fc1de2729729d542816647899a3",
+      "words": 250,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: sage versus husband, verbal analogy and audiences, expert and lay panels, consecration release dispute, alternative festival derivation and objection.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ביחיד מומחה",
+          "proposedNote": "A qualified individual and three lay members are separate authorized configurations in this historical dissolution framework.",
+          "heSha256": "050189258e986f96d3e620cf70fc723171efcb7322f6f8481b9485b75f6e81ba",
+          "enSha256": "675cf6bc19a83ac99f8fed4e63cc8d390653d7a150f9f077a020115c7c7146c6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לית להו גזירה שוה",
+          "proposedNote": "The absence of a received verbal analogy applies to these particular verses, not all such interpretations.",
+          "heSha256": "4c602d4de03f610022de689d9cca37e29a8a387aabe6bf049e7a22a64b95ac4c",
+          "enSha256": "fa7a267b7881d7c467c862bbd5af742936b6017683d0bc6783feacd28e03afa8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ולא נאמרה שבת בראשית עמהן",
+          "proposedNote": "The apparently literal statement is explained on 78b as a distinction of sanctification procedures rather than textual location.",
+          "heSha256": "265c67c440aaa031d3f3311f5f0a412b3f2bf4b1b3b91f6d8d722adc779ec8af",
+          "enSha256": "45af9d6dea706a70bd08c032951e09bf9d5fddda76c720e75e2a8f8bba6652b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "78b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3431db4729cd2ef96eaa777a88ef24b0f3caed0c6fc312e255d9991baeb1b834",
+      "proposedDraftSha256": "868b059286499f55a71e4b36d4c9897ca2917f14c42ae35a7dbd4880cbefb109",
+      "textHash": "6dc470f6",
+      "reconstructedSourceSha256": "28b67710e1df3d405226d58a6c40085a6dd7902caf33f09c580a3f8cde12b4c8",
+      "words": 115,
+      "rangeCount": 11,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: sanctification of festivals, lay panel, expert authority, intent-to-distress proposal, first objection and interpretation, second objection.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ואין פרשת נדרים צריכין מומחה",
+          "proposedNote": "This is a procedural distinction of the authority establishing calendar dates and the panel authorized to dissolve vows.",
+          "heSha256": "d1423f683f895867c36a16a0e274e26929f375730c8e0b49237da57fe4f416ca",
+          "enSha256": "9dfa4de0f62c0f418f96bf062e7122c64868355e025d334d751a868de1c70916",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "השותק על מנת למיקט",
+          "proposedNote": "Rabbi Hanina’s proposal is conclusively rejected in the following discussion; do not present delay to distress a spouse as permitted conduct.",
+          "heSha256": "e502410aa8f07af318936bd77b9dca40a512ba7ed833ec6c6841fbde4e04e7a3",
+          "enSha256": "2668f132cad9824d300d0fd436b7ae8ad21fd5e73176be6b108bf00b487ef1cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אלא בשותק סתם",
+          "proposedNote": "The first attributed objection fails only because the case can mean unqualified silence; a later independent proof decides the matter.",
+          "heSha256": "089c786466c47382c49435c0472bb22e068bc44c4134ebc21c4fcab32a58887e",
+          "enSha256": "c685b885ae69ef1008bb60084e9ba8a0c85004608e108de2cb419a1b09de091e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "79a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5da0bfed82e4f974ac4af90129bfdfcf3290f112b5e7dbe66e8a7801626caa16",
+      "proposedDraftSha256": "2a29efaeb95ee8f061c99381a6fc02b54b7cab1c4385d97f96a3444959008102",
+      "textHash": "59cb39c3",
+      "reconstructedSourceSha256": "7a218ce8d0ff4ac50f7f990d71f01d584a125f06f62b7943a3338d0e18419158",
+      "words": 215,
+      "rangeCount": 13,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 aligned pairs and unpaired chapter colophon checked: silence, inner intent, reversibility, three final refutations of exception and new chapter.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הפר בלבו אינו מופר",
+          "proposedNote": "Preserve the cited baraita’s distinction and note the differently formulated internal cancellation discussion on 77b; they should not be silently conflated.",
+          "heSha256": "ec0831b958e8290c7674b1b6bf232b553cd4becc965e8b383c1f6254a97d98c2",
+          "enSha256": "09ebf58c07c6b932f14c045fe5fcac355efd70143022cbb94a0c47e56ff474c7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "להוי כשותק על מנת למיקט",
+          "before": "according to Rav Huna",
+          "after": "according to Rabbi Chanina",
+          "heSha256": "a4c70dd74ddd5b485478efebded86ca1336d24bf172f4697c9b0de1cd2fbf0e7",
+          "enSha256": "f8cbdaa32810f1bf112b57c2b123101f680ab433c113414e29c10d19178e2b13",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיובתא",
+          "proposedNote": "The text explicitly refutes Rabbi Chanina’s delay exception, rather than leaving it open.",
+          "heSha256": "824ae1427bd000860cc5f08184d1ec8fde014ebcd02991a42a514cf34285c4a3",
+          "enSha256": "393e0582e89cae8163981bb36493850dd52dade630954d538a7f45c55b9ab27b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nedarim 79a g191–g194",
+        "source": "הדרן עלך נערה המאורסה",
+        "translationDraft": "We shall return to you, chapter Na’ara HaMe’orasa.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "7a9449e35cef8fa2e4b84ba47e6370be692917a8dfddfc871c352231cbd54740"
+      }
+    },
+    "79b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "073d4ea212b021a1bd4ab02378d06578b1fe23c83db013d1bfff10bdb83950cd",
+      "proposedDraftSha256": "f0e49fd90eb57cf16890a84c735af5e316115ad8270142ff6570da91901cbbeb",
+      "textHash": "0574dca4",
+      "reconstructedSourceSha256": "82c0697152974592eaffc5f5a8ec74d614bacbf73a9c52c9555162aad5329ae6",
+      "words": 226,
+      "rangeCount": 8,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: Rabbi Yosei categories, relationship vows objection, divorce-based tentative distinction and revised scope, initial bathing-condition dilemma.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "direction",
+          "heEvidence": "אם לא היתה פרנסתו אלא ממנו",
+          "proposedNote": "The final exception concerns the household’s dependence on that particular storekeeper, rather than a general claim that all local-food restrictions are affliction.",
+          "heSha256": "9bdca921638b95d50981be1759d790904132ae3405836ed9dc48f30424656a70",
+          "enSha256": "4581bb089dc458f34fa0a45fb2469d1c93676de4cd23c1ae042bdb93578b9b24",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מכי מגרש לה חייל עלה נדרה",
+          "proposedNote": "The proposed distinction by divorce is challenged immediately and replaced with the distinction between effects for the former husband and for others.",
+          "heSha256": "cf2ef7bbb17c84dfd7b0368be8e2a43ac14e6dce33826d2bf5e47ea36d164d01",
+          "enSha256": "bfe0c987dd9cfcb8e6bc23b3dc5456675778dfd6f03ebaf78986a5ed338e6a52",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דלמא רחצה ואיתסרו פירות עולם עלה",
+          "proposedNote": "The argument considers consequences of a conditional vow; this is not an independent requirement to abstain from bathing.",
+          "heSha256": "a22c7b61140d97b3482393705f7c27ae3be5eb1f7e0bdcc2182431124442d162",
+          "enSha256": "414cb0ad31de2e4f6c5fc2beabee62b36f58a736a91f6b6dde0d3cc77fd6bedc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "80a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "92463c107a30b90511db7027c1211c8f847bf20a3267217a5298e204192fd9bf",
+      "proposedDraftSha256": "0eea59500156b982dfb899ba14865361bbdcc785889faa5d4532b08847f5068a",
+      "textHash": "f5c06fa0",
+      "reconstructedSourceSha256": "8ae01d36c1301a775bef803bfd681b84d37368f5f6e7d187e3e9ca2650c977ec",
+      "words": 65,
+      "rangeCount": 4,
+      "oldRangeCount": 3,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 3,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "3 pairs checked: lasting bathing condition, objection to reconstructed wording and revision to today.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "אית לה ניוולא",
+          "before": "temporary disfigurement",
+          "after": "temporary unkemptness",
+          "heSha256": "81252d9cdd926184ecb12c93882e893f0acffcd54cc189f25cd1ba225f60c4e3",
+          "enSha256": "d8f675f52dea0c036c402658900348e3282532c7efa4de0c68b54342f388ef94",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תנאי זה אין בו ענוי נפש",
+          "proposedNote": "The proposed reconstruction concerns the condition rather than the permanent prohibition itself.",
+          "heSha256": "b9f6eff4349e99c26573295b03bc26446cb9ca63af61c4e9e842ff913c6508ee",
+          "enSha256": "eef12843bc466c585c13da30ce52c19e38581e825d4ea99d1eaec34f7e4c0bd9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ניוול דחד יומא",
+          "proposedNote": "The distinction is Rabbi Yosei’s textual classification of a one-day condition, not hygiene guidance.",
+          "heSha256": "8573afdce90e3bb18fe81a4277ecb9f971301c9dcc496a7245c8f95315517168",
+          "enSha256": "017f48ec7bd4976cb8aa0f5b9521daf7bdc32623f2ad15630d7ee30759bd1c5f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "80b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4b5ba6710e8430461a27e1d3f99692fe8d087be7b06ea31d27bc3241fc32c751",
+      "proposedDraftSha256": "ce25b3864e78790b053b166fe1102f0059d8f2eb0c721374a6a76b3aa35af81a",
+      "textHash": "0cc8018f",
+      "reconstructedSourceSha256": "8830bd407ef55361f57a6a8e7acfda2812e282a36f81ffc07f37854d2eb9bdb4",
+      "words": 235,
+      "rangeCount": 11,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: converse bathing and adornment conditions, vow/oath pairing, Yom Kippur distinction, city-spring priorities and Rabbi Yosei challenge.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "אמר [רב יהודה]",
+          "proposedNote": "The renewed interpretation’s attribution is bracketed in the received text.",
+          "heSha256": "12aebae8b7e0ffcd577068fc0eefe0a38affd0874185c24d97adf5e186b65251",
+          "enSha256": "36b614929e36bb2cefd6df8f02350fb6803e6b2d7da66b31ed91e80e0b0be344",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מילתא דאתיא ליה לידי ענוי",
+          "proposedNote": "Rava distinguishes immediate deprivation on Yom Kippur from deprivation that might develop over time in the vow framework.",
+          "heSha256": "a2060c323d360f9853a12bf97e66d3e67959f987ac366efa9a73474b87c99b4b",
+          "enSha256": "f0ad5379e846df405ccd20127c5967363bb115a9a9cf0653528922c183163090",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כביסתן קודמת לחיי אחרים",
+          "proposedNote": "Rabbi Yosei’s disputed historical allocation rule is introduced to test the textual classification of affliction; do not present it as contemporary emergency water-allocation advice.",
+          "heSha256": "83688598f952f8bae1f1544308f7a52a27216edb08978a91ad6fd5ef77a85008",
+          "enSha256": "46ebd463430cf627b70bbd4c67d831a62f10779ad6e50dacac9e31e493a15c34",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "81a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b62009aa4f9e9c11c4812e519885a9977306ccd6bbecba8a983430f1a8553811",
+      "proposedDraftSha256": "2dc892c07a5a3d38cc3195f5e489834fd6611850310682f0037533b56b1e29ab",
+      "textHash": "a0d32faf",
+      "reconstructedSourceSha256": "ca5bf6b8b14bd28ee0687978f7f998b02a0c78714168ec4061fb3a75235ca81b",
+      "words": 307,
+      "rangeCount": 20,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: laundry/bathing distinction, ancient hygiene claims, communal Torah study, poor youth education, five attributions, Jeremiah explanation, Isi inquiry, relationship-vow dispute.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ערבוביתא ... מתיא לידי",
+          "proposedNote": "These are historical medical assertions attributed to Shmuel, not established modern causal relationships or advice.",
+          "heSha256": "461cd19be78b660c33a79786632c383173079d4c7331d8c4bc25fc16489591e6",
+          "enSha256": "15c395ab4c9a1037ea42c1ccd7385d1f91ef199895ac7863a6b0889ddd875274",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אין מצויין ת״ח לצאת ת״ח מבניהן",
+          "before": "Why are Torah scholars generally born to paupers, who are not Torah scholars themselves?",
+          "after": "The question is why scholars’ children do not commonly become scholars themselves.",
+          "heSha256": "5c232793c2e7f17eb4862d5fb884571b200a63a1c72312ebd1b18bd6bb28291d",
+          "enSha256": "b86c8963d9fac9c33bd7f0e23cdd836bdb98eb713290bd3353c9c84584dece90",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "צערא דערבוביתא",
+          "proposedNote": "The attributed verse interpretation in support of Rabbi Yosei’s historical allocation position does not establish contemporary medical or emergency policy.",
+          "heSha256": "2cd9f06d8ec216ac09781c0280806ae821c5d41fbd015d2e40135d8aa235529a",
+          "enSha256": "9fd14e47906c1735d139f000971836fc874a069a0be00dfa6ff900b449371a39",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "81b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c3fd57abaaf23aa76b19bae69a7ad7a6c1748b660eb0cbdfbfa07c09c0d2fef1",
+      "proposedDraftSha256": "65aacb878b7f0d5099eb9050d863d0ea437af5deee2cdc8f08e1488ebc79b686",
+      "textHash": "6f769fa4",
+      "reconstructedSourceSha256": "97d079711f38e5615282b90b5369fb8ecd58e5084017610143197f2e0a224576",
+      "words": 245,
+      "rangeCount": 17,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: Rav Huna’s proverb, affliction and relationship categories, service distinctions, historical intimacy formulas and consent-context note, customary prohibitions, unresolved category dilemma.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שלא מצינו שועל שמת בעפר פיר",
+          "proposedNote": "The proverb supports Rav Huna’s attributed argument concerning familiarity, rather than asserting a universal modern psychological rule.",
+          "heSha256": "7e7daf4be21b95415a15066d3c0888a6bcb55087281450c2f924e5e09a85352c",
+          "enSha256": "645db3a1e076c043a3273949e5af8adbce2a178d5985bde916f128e10b8fa3ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין צריך להפר",
+          "proposedNote": "These examples assume a particular historical marital legal framework; do not present them as modern personal obligations.",
+          "heSha256": "c96f13ef82de1175bd6a3c099e3de77b5736d0dff324aaf62bc898f6775467f7",
+          "enSha256": "c355ae49b6a4b7bef38b12fb8584a8d55d26e0cd2de2d851addad34bb9090736",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כופה ומשמשתו",
+          "proposedNote": "The source reports an ancient legal distinction between two restrictive formulas. Its coercive language is not endorsed and must not be represented as present-day guidance or permission to disregard consent.",
+          "heSha256": "94237c03e9d4390298db5db07e32bdcfb3c0949484fa03af5af37e5e87ea2cf3",
+          "enSha256": "7ffbd88738d84b491a8316545a3d9410f96321de89136c5d5b6f024f8d914bb0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כדי לבטלן",
+          "proposedNote": "The restriction concerns conduct intended to undermine another person’s customary prohibition, not declaring every custom a universal legal rule.",
+          "heSha256": "8484dda2f5b765e3f550c2f48a3f2dcceeefec0e32d321bea6112fbaf49e5f57",
+          "enSha256": "947f16409d725930cf5272cc6d7d35dfe370848dbeefa1c473f8462a5c468911",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
