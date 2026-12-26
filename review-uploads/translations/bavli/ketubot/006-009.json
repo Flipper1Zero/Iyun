@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "6a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a70211aa14ea2861043666e755712cedd57e2c038af378131acc5fa873febd41",
+      "proposedDraftSha256": "4ed5c36f70b1414cea884ba42cbe3bcbe6f9944e6c62c3651f7d38dee849c5ff",
+      "textHash": "488ac3cd",
+      "reconstructedSourceSha256": "bb01cd0c39776c5ba91ae5aeb906d358e0aea7e03f323b10957a12320ce90c82",
+      "words": 159,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: destructive act, conflicting transmissions, inevitable consequence, attributions to Rabbi Yehuda and Rabbi Shimon, Niddah citation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "אלו מקילין לעצמן",
+          "proposedNote": "Keep the reversed geographic attributions separately; both report leniency from their local authority.",
+          "heSha256": "a5870deecea0ba82d00599c54ce6166cccca02464432539c5f7f455fbfc536a5",
+          "enSha256": "101251142c2e3829882438fad0f8b2d25667877be3b35221c71d6a2b84cdb43b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "פסיק רישיה",
+          "proposedNote": "The idiom denotes inevitability of a prohibited consequence, not a practical animal-harm instruction.",
+          "heSha256": "06e60ba47e4e3cb3d669579c280d97c893c55614127182d31b4fac46fd5df16b",
+          "enSha256": "f72ac43e8104770125cb039bcf238254014cc8c5f2a2c1cb17757de8efdf7412",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "תינוקת שלא הגיע זמנה",
+          "proposedNote": "This is an ancient ritual classification involving child marriage; children cannot consent to sexual acts. It is not valid medical guidance or permission for abuse.",
+          "heSha256": "f01d19690ea00e2a8decfddf81e04abcfa29a3ef3a8d2beea7c4f40684b05d88",
+          "enSha256": "5eb2cc156d356a9bf004b4179ac904b46d5f1efc3c3184e9d5f3ec907824dfc8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "6b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "94b7f7140ec4148ecc301bcc8510149e9ac6cb31761f933d4796cc5bc89de6bf",
+      "proposedDraftSha256": "ebed59cc7cf644e5a05924a1b23e4b5c954185d0e8daff9a2057d08347d870f5",
+      "textHash": "a76b9f3c",
+      "reconstructedSourceSha256": "bd2294544ef7a94eacc85e309a318dd19fc3c0c4b7e8e77834d9026a28d59252",
+      "words": 243,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs reviewed: Shabbat inference, prior action, Shema exemption, distraction, conflicting baraitot, inevitable consequence, evidentiary concern and abscess analogy.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ומשום טירדא פטור",
+          "proposedNote": "Rava distinguishes preoccupation with a remaining mitzva from distress arising from a past event.",
+          "heSha256": "048c170593250793b7d85f628e73e18b412726427904f2562a83bfb09868a208",
+          "enSha256": "5221de4db3236abe465d6b0626514e8eb9cb54b62ae191e7644830d5eec4b0c4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "יש בקיאין",
+          "proposedNote": "The source discusses an ancient bodily presumption in relation to Shabbat liability; it is not medically reliable evidence of sexual history or guidance about sexual activity.",
+          "heSha256": "daf104d96132e1d2b23267d927c0b507cc6ce9d5a7650677e675c118d022c771",
+          "enSha256": "0ff369cc05cf7f1b5876b03655f80e45b8ddab4567e4b04df21fdceb62d044ec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "המפיס מורסא",
+          "proposedNote": "The abscess analogy addresses ancient labor classification, not advice to treat an abscess oneself.",
+          "heSha256": "d87aa8a61706d5fb10ad826decb6e2b69ba92fd6ad7868e27138df734154c230",
+          "enSha256": "3ad8ceb4c2ebf089e888be0ccacb02cd0a6d56363b709f40e170eb728b3a1984",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "359dfbc354a06cbae3c9ef4f214b3a5f4d1103860a453454e5386080014fe417",
+      "proposedDraftSha256": "1bd893f754f658418a246621472bbcbcda8c97df6b8eaab969327486c6f5c28e",
+      "textHash": "78060909",
+      "reconstructedSourceSha256": "3b65561e02502c3c6edb830e9142c3c9930ec8e8257282c6656e1b0c4f37db78",
+      "words": 377,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: abscess analogy, collateral, Festival and Shabbat variants, universal need, stringent ruling usage, wedding blessing durations.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פקיד ועקיר",
+          "proposedNote": "The difference is a historical legal model of the material’s attachment, not anatomical or treatment advice.",
+          "heSha256": "e050bea53cf4d304e5d199e4b02c6ddf2d4322137497ddd8b6799e8bf6c030e4",
+          "enSha256": "32d2d7a68a8ca17fde2f944b12bc7eccd1caad7e34b5c3118190540f6e747268",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דבר השוה לכל נפש",
+          "proposedNote": "The stated category is a generally shared need, not a claim that every individual practices or desires the same activity.",
+          "heSha256": "830aeb4a15ca36b9a50aeaf856d6062e49c5a65730117c9ff7e07ce0d32f6cdf",
+          "enSha256": "03cf612afc3dbd74e5410d4401f3b8afd0ad3010e27dfe2242f65a1940f9705e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לברכה ולשמחה",
+          "proposedNote": "The number of blessing days differs from the number of days of rejoicing in both proposed readings.",
+          "heSha256": "0512085239f31069c8b4581fa51ca0454a4452468aaa8b43c1486bec4d7c3e02",
+          "enSha256": "419a4209b332aac6717dea19954416f93fc9ece2da1c0ef8857e96159bfd6721",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "43c18dbd7adb168c6f8adfa2050846113f19fb0d4ff1d0d1f94b33397767ba92",
+      "proposedDraftSha256": "96f418cc301e917b63a05649b3d3644b8f4702b60ccc00c504619b470e9548b8",
+      "textHash": "2405cd37",
+      "reconstructedSourceSha256": "cfdbeff05da64b77982d9ad0fb64e801401e50340e91bbf267e77a193b34ca8c",
+      "words": 307,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: minimum blessing durations, quorum verses, alternate exegeses, publicity, betrothal formulas and new faces.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עמוני ולא עמונית",
+          "proposedNote": "The historical interpretive rule about specified ancient peoples is cited to explain why Boaz convened elders; it is not a general statement about modern ethnicity.",
+          "heSha256": "43bb27c3b032b68e1942c9e781f6b1b7fc932836ce65dd9403511654719b5d1e",
+          "enSha256": "7427b28aa957d4f5f7586bcbab2c40d7141806b3402d3f2ff4e8daa78c1ce4d4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "והלכתא המזכה לעובר לא קנה",
+          "proposedNote": "Shmuel’s public teaching and the subsequent ruling disagree, and both must stay visible.",
+          "heSha256": "62b7ff708b28bc101e47fe053adebaf9bed580eb91f9de29e3999dff109a772c",
+          "enSha256": "19f8151a5cdd4ef2be2559a9f4692b8f94ac9f706d26ab711c687d687a474e19",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "number",
+          "heAnchor": "מאי מברך",
+          "before": "these are the seven blessings",
+          "after": "these are the wedding blessing formulas (six are listed, apart from the wine blessing)",
+          "heSha256": "17417efc56fd24709b1a0bdbcab368157a2c478f4b2302b9d1d09aff94316379",
+          "enSha256": "6dc833c65aa6c3c7d1e5c2f45a12fa043262ff82aff92626cf2985486f4d7aab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "822fcde1c015756008cbbf63a3559a1d817a16fa4117cf86ab67446344591ae5",
+      "proposedDraftSha256": "b988fe2a2c47aa14ad6a2da20ce59240210028df0534d9ee2484cd145d379a39",
+      "textHash": "c79857e2",
+      "reconstructedSourceSha256": "e26b6294c7cea6b71a3fd4fc59e26e5fe047aa027193f778fd66ef664bd85242",
+      "words": 368,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: six blessing formulas, five versus six, creation interpretation, new faces, duration, betrothal precedent, circumcision and quorum.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "והתקין לו ממנו",
+          "before": "out of His very self formed a building",
+          "after": "fashioned for the human, from him, an enduring structure",
+          "heSha256": "b0a0324b627705c42f5f831e65e8224d2a9c7604062884040b424a0c0155a7cc",
+          "enSha256": "c761f8205ebae971d8b4eb3dc088d3fc465bd5237372fedd50c92fb60720ee49",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בתר מחשבה",
+          "proposedNote": "The final explanation concerns whether the blessing count reflects intention or action; both positions accept one actual formation.",
+          "heSha256": "42c375df2fd8b0e4c279123f6db60f22bd8500bc82eeb73af9927f7ae2a577f4",
+          "enSha256": "d7c863948dc47b2bce22ad0bf12347ed607b09facb90780f72ea0518f19d8e80",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין אבלים מן המנין",
+          "proposedNote": "The ensuing discussion qualifies the relevant mourning quorum; it is not a statement excluding mourners from every prayer quorum.",
+          "heSha256": "4dda307d0e743e7b2e9e7b76acf18d881d0c0d3a188debbc8c869ea2614776b5",
+          "enSha256": "f43794191ad45131c451591121c066e10b8a54c29e861663b1c5fd4bedd13495",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "beda8b3f15010322f123cc59aaabd81742c95964a71093aa32a076769d9b482d",
+      "proposedDraftSha256": "da6ecb69e24e288c7926677a9af98c31b818f7bcf9a52b7f81221de154fd5d7b",
+      "textHash": "2c9b9543",
+      "reconstructedSourceSha256": "97c4c46b9f15c2d3b9ab8dafd4c2d48e7f15f2fcc7e4a563c62feedd0610789e",
+      "words": 557,
+      "rangeCount": 37,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: three quorum contexts, new faces, bereavement narrative and its challenge, consolation liturgy, wine ordinance revised, burial simplicity.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דור שאבות מנאצים",
+          "proposedNote": "This is an aggadic speech in a bereavement narrative, challenged in the text itself as distressing. It does not establish blame or a factual cause of a child’s death.",
+          "heSha256": "45c93fd5a72d78c5864c0880eccb5191bda4d39575a11cb3eb724edebbe3a1fd",
+          "enSha256": "666c6c7c52b391123198520744c3a53eabebd43cc6384df8a3eba0334cb33633",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עשרה כוסות",
+          "proposedNote": "The historical custom is not a recommendation for alcohol consumption or its effects on digestion.",
+          "heSha256": "f74f76fa719a87e0e915f95d308f3e1394027c8cf8ea785e332be8038ee2c6cb",
+          "enSha256": "456ff6beee98d113c281ff728db12c834513b8226adc07362c02467ab6bc802c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "הוסיפו עליהם ארבעה",
+          "before": "the Sages added to those four additional blessings",
+          "after": "four further cups were added to the earlier number",
+          "heSha256": "aa5dff2de664ffd04b8f87a4245b48304a4baa1ed34dfc81c6ae49f3daae48f1",
+          "enSha256": "0675e8b8c2f446db0165ee1feea568018534e748a33c3eabae5095875d454351",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a26f021aa8b11fb22ed6b32010efaa7d19bd0a333d2079365155344d09da9e88",
+      "proposedDraftSha256": "dbb3d8c70324a694b1fbb8b4181e004d98c3711e129b64ce4159a7d08bedeefe",
+      "textHash": "02fbbbff",
+      "reconstructedSourceSha256": "3ba1c37fbc45d495d96dbfa94d137ec6d96afd357fbb8544020d1ae0c0599727",
+      "words": 187,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: personal claim, compound uncertainty, two exceptions, self-imposed restriction, two witnesses, warning and seclusion, David and Bathsheba alternatives.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פתח פתוח מצאתי",
+          "proposedNote": "This ancient evidentiary category concerns a claimed self-imposed legal restriction, not a sound medical determination of virginity.",
+          "heSha256": "52acbb75b4d6ebca305ba1f17b2b47da7a62db6b63d3ed49148c55f19f1a11ec",
+          "enSha256": "edf94b99807dea7b5b07469dd1bc68af00cb8e3ec2fd9506805dfdac6fef2034",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פחותה מבת ג׳",
+          "proposedNote": "The source invokes an ancient child-betrothal legal classification and a historically mistaken bodily premise. A child cannot consent to sexual activity, and this passage provides no valid medical or modern legal guidance.",
+          "heSha256": "7d6db667a7ab979340154451b052764a2a6e7ae3cd0b2937260a8b09da39384f",
+          "enSha256": "ef3e8bf514241d6530c8b6ae940c4fdc691eba000aeb71a10b9040f249d3e9fd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "התם אונס הוה",
+          "proposedNote": "The first explanation identifies coercion rather than willing participation; it does not assign blame to the survivor. The alternate legal explanation follows on 9b.",
+          "heSha256": "22e4035d8081321da589faad93984c7b84705140df724778fbd79948a76b4bb1",
+          "enSha256": "e2ce9017d65b166a826e0db588bad6855a137582d93f38b915177b4cbc5cbede",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0943c590ad7f028ac609d95021e23082e30fe846ef8c32d764fabafb948e060a",
+      "proposedDraftSha256": "fdaf20acf092bca1313ad3e8264604e501368724a99b5ecca978a2dfddb05921",
+      "textHash": "b20629cb",
+      "reconstructedSourceSha256": "cfc92f84d47b947191d65f1b7414fa7a6d82cafc7826e7c05818003a660dc5b6",
+      "words": 143,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: conditional divorce, Wednesday rationale, distinction between restriction and settlement, Judea versus Galilee, claim variants.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "גט כריתות כותב לאשתו",
+          "proposedNote": "This is the alternate historical explanation offered after the coercion account, not a replacement for that account or advice about current divorce law.",
+          "heSha256": "c8a22e2a6f56f758ef4798b060c1c709dbcede51ca054ef789cbb938237d4f6c",
+          "enSha256": "504cf4ba2f516e79978506e845b6085ef7976c442192bfba51d2b2be7f66a4e5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "טענת דמים",
+          "proposedNote": "The text distinguishes historical evidentiary categories; presence or absence of blood is not reliable evidence of virginity or consent.",
+          "heSha256": "3670f62a3a87b87c0439c8b97077948084b909e3cb6bccb1d36cdc65a3ffe012",
+          "enSha256": "dc3719f6fe700809d9404bbc24c7874bf197fb2d52306292dd00cbfd703a1903",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "להפסידה כתובתה",
+          "proposedNote": "Shmuel’s statement concerns the financial settlement, distinct from Rabbi Elazar’s self-imposed prohibition on the prior side.",
+          "heSha256": "871860aa001091b94486aa8686a4f51cd359d5ac6c2e11ca91e60c9aeb19b9e3",
+          "enSha256": "f42f143d549d21be74e8d6b95d159fc8c9385117e0b6f9cc7eebf736ea787e7c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
