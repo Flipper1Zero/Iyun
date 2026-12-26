@@ -1,0 +1,421 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "46a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c3be831a358468434935ed1273c0e7608ffacae630236d363de78d090b295ec9",
+      "proposedDraftSha256": "87cebc005555fda5f8a85f97564e3a03a0ff142a400f870421dd344f57976c71",
+      "textHash": "b0487889",
+      "reconstructedSourceSha256": "d978b3fe683ed5d35e715176f89d45791964cdf85f5ab5129f6fddbbac9ed024",
+      "words": 257,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed all 13 pairs and 17 ranges; unresolved branch boundaries, competing liver rules and exact attribution, membrane transition.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "overstatement",
+          "status": "draft-correction",
+          "proposedNote": "The answer assigns the cited permissive baraita to the third branch; it does not itself establish a definitive ruling for every earlier branch.",
+          "heSha256": "1496de3d2fd67f8b018de44de2f62fcae9a62f2af5e335f356bb69213f02ec2b",
+          "enSha256": "67b196133a2d7407c896cc101af10f93a6ae281e32faec2a40c4a0d0af03c596",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "attribution-reversal",
+          "status": "draft-correction",
+          "proposedNote": "The described practices identify Rabbi Hiyya with the stricter remnant requirement and Rabbi Shimon son of Rabbi with the permissive smaller remnant; avoid the comparator's reversed assignment to the two mishnayot.",
+          "heSha256": "51948fa491206ce122652d164af33fe0c0d61df8220d76a08ad25c3184b42151",
+          "enSha256": "a5685f0fd6c562ab62479ec5f53013f96063f49995d1a00069af16a24e59b1bb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "epistemic-status",
+          "status": "note-not-correction",
+          "proposedNote": "Rabbi Ami dismisses the relevance of the detachment under either location criterion; the claim is historical ritual law.",
+          "heSha256": "08417630f0f300d9a39cf142539c7bf9cdef47fd8c866707bedc6a1724380e61",
+          "enSha256": "50e7bcaaf5f277481ef55fbf08f282ac469c8212dc260228a7d4301113566e3b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "46b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "32e2850bc1d7309f1b23d3aeefcf5dea75e1f08e63e62a349e613500de375991",
+      "proposedDraftSha256": "1768d50349ea6ac72483a975ba12733bc1ad14b425b02b40d7eabe342092d1ef",
+      "textHash": "b22e37e1",
+      "reconstructedSourceSha256": "178e1e53c3a7767356d8861f5726ff74cddf3f1b2d3f319afdd7d5eb9230937c",
+      "words": 256,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 12 pairs and 20 ranges; second membrane question resolved, rejected reddening distinction, analogy limits and adhesion qualification.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "The stated conclusion is that an intact outer layer can protect under the historical legal rule.",
+          "heSha256": "c2c6a5de40d98c11318e32a58e68eb21372feab2fee574db045cce6db1c09b6c",
+          "enSha256": "333bd56aad0387e17db1cc5167334fafb47a9ce84fb68ee7baae7ae7ffd553ae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "rejected-distinction",
+          "status": "draft-correction",
+          "proposedNote": "The initial partial-versus-total distinction is rejected. The text does not leave both analogies standing as independent final rulings.",
+          "heSha256": "2f14d38f76e7d498414839354189ae2394c9c4858ff63ad98e1360e6175326ad",
+          "enSha256": "216db3a18b53ca8e7ff99f422e1c8b20763df04c28ab3573114add8ffeb4b160",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "source-kind",
+          "status": "note-not-correction",
+          "proposedNote": "The source is introduced with detanya and also parallels the cited Bekhorot mishna; distinguish citation from conclusion.",
+          "heSha256": "1c9693e45c381499595bb1b8ad461afd7b499e4008b35cc2717d5138b543745c",
+          "enSha256": "331a4cdbbb273b50d3c990823f12c11f9dc396e3d59524df8537f06b8fd25fb4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "47a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "20e70f954b9f53424b7061dee9f062245b509d2ad8a4f63598159b0ff2c30584",
+      "proposedDraftSha256": "9497bb4f3fb98697a330b27c88e4510302d8baf8552dc2f33e560237413eebd4",
+      "textHash": "8822c92c",
+      "reconstructedSourceSha256": "b5ce68d72a5e38c73bbd186a14e9bf7442001fd8a32b26880aad917a91ecb859",
+      "words": 122,
+      "rangeCount": 6,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 5 pairs and 6 ranges; cyst distinction, extra-lobe dispute, later anatomical qualification.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical-legal-context",
+          "status": "note-not-correction",
+          "proposedNote": "The distinction concerns whether adjacent appearances represent one or two cysts in the historical classification; avoid expanding the inspection into procedural guidance.",
+          "heSha256": "f9f5b03bf981f98974554fc3294472adf4fa1f9030596cc08b8fae36b8a94d8d",
+          "enSha256": "77a6c3dc6f3ed05abc5e8493bbab3c4e2083b67fe614f2f65a0c0e172d3c3f78",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "provisional-qualification",
+          "status": "note-not-correction",
+          "proposedNote": "The intermediate-location prohibition is subsequently qualified by the rose-lobe narrative.",
+          "heSha256": "9927a414b316ec9ae5e6fcc5e96bed5dbcea2b42beb51e66cdc1fc1bf6d71174",
+          "enSha256": "cf8db652d5853baaf8470e58c44afb73d4eb18d9b20341bc3fa9d045df75564c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "47b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3c2add18f3d0c587d601050b8fb9234e41936f1ff225d26cad027731887fbf7c",
+      "proposedDraftSha256": "acbdd3cc5368f238938820c2b331f1de0fc6a9e0046eb77f3a9e1159df6b04f2",
+      "textHash": "d0fa2e1c",
+      "reconstructedSourceSha256": "8d18497503855f435959f4aa7ab61c121e1738da7a3079bcd21016d5343e7e5b",
+      "words": 420,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 16 pairs and 23 ranges; color categories, corrected infant referents, two different lung evidence questions, internal deficiency distinction and intact-bronchi qualification.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "referent-error",
+          "status": "draft-correction",
+          "proposedNote": "Rabbi Natan observed an infant's overall red appearance, not the child's lung. The Gemara later applies this analogy to a lung color category; this is not medical advice.",
+          "heSha256": "06f0d351d92b1cc6386f43d8560bab5a02c5314cbcca3d517a905d58fa24b863",
+          "enSha256": "24684073042d23068eb05d68f5e5c46ac61abe97ac498cc155f628fae6c4c2b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "referent-error",
+          "status": "draft-correction",
+          "proposedNote": "The second infant is described as pale or green, not green-lunged. The narrative is a historical analogy, not current medical guidance.",
+          "heSha256": "97c771844ff312ea21a5d630516076bf39631bde4f9e5d09425fe3fd7202e217",
+          "enSha256": "c41d2b6630398457c94054844ce840eb18d9d8c50f9dbea00f298e9c9b99a382",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "proposedNote": "The discussion concerns interpreting evidence of a through-defect in historical ritual law, not a health test.",
+          "heSha256": "791b9ca389de24b0fed340e9b6374628c73971158df7bdbee699f9cddf1efb1b",
+          "enSha256": "24d00d5ca802f4df417c6e539ec70a65e983ced5808a8865801e7cd37f4f9422",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "criterion",
+          "status": "draft-correction",
+          "proposedNote": "Rabbi Shimon's distinction turns on absence or presence of missing material, not simply a small versus large hole.",
+          "heSha256": "429ba205ba100924fe27ead57a7e343724dd880747c2f586e4ad201dac9c1356",
+          "enSha256": "9d393febeb7c7607497efd236e2262a607d723e78f88b1ded5cd3d00fc22edd2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "cross-side-continuation",
+          "status": "note-not-correction",
+          "proposedNote": "The final word starts an additional case whose organ is supplied on the next side.",
+          "heSha256": "1f98537ed9457cdf63521c4b3906a972eb8076d9836f6770d19a378900fdf4a0",
+          "enSha256": "fa428de4a56cce91c1f05f02f7223d8335859c29d1d90a3005f0a898883a330b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "48a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b2d34d2b01f5a2fdf0e5c05a324bf0f9e7b6aa49379cc74853294eb3bce61295",
+      "proposedDraftSha256": "7bf5980c53a6bbe939268f64d391058074a067264b9142f8e89d4fd0b21447d7",
+      "textHash": "548b3aa5",
+      "reconstructedSourceSha256": "673865d68b55369c4f16486718bcc19e732dea9f1a02af1c52930e3d31c32b2d",
+      "words": 415,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 16 pairs and 30 ranges; continuation of baraita, competing attachment reports, analogical distinction, kidney-versus-lung cysts and historical market case.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "anatomical-term",
+          "status": "note-not-correction",
+          "proposedNote": "Shalpuhit has a historical anatomical gloss in this context; avoid treating the term as a modern diagnosis.",
+          "heSha256": "15007c2e45b969cf21919b8973e906d7442d534aa3bf98d8eb3dc57c93decbd4",
+          "enSha256": "ab6c3cc5c879192b7ca1347edeebb5b11f303403a5b94d5507a71fd1f55075b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "historical-legal-not-medical",
+          "status": "note-not-correction",
+          "proposedNote": "The quoted analogy is about an ancient marital eligibility rule and restoration of status, not a contemporary fertility or identity judgment.",
+          "heSha256": "71b2a0f20c29a9ad3bfd070bab6c6743c0d9ebcbb9e187f2b9667ab70eab9810",
+          "enSha256": "e4c7cfa6a96542fb8d2b35e9bbe7b38abe9dd8537656af1ea2ae3a6adc1738a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "speaker-and-scope",
+          "status": "draft-correction",
+          "proposedNote": "Rabba bar bar Hana reports the students' objection; Shmuel says Rav Mattana's contrasting classification was about the kidney, not the lung.",
+          "heSha256": "ed58cab11a866754787778ddcf41cac87f9eac2c4f1107becc546e159a44407b",
+          "enSha256": "3a1ea4e8b1252d0777f1be6c42206bf31938dbe806749822134d654ea8b4af35",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "48b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4c4da29a6ed9ce281426c019cc7977b820c0064bf22d9825c11e1f46d6d29fca",
+      "proposedDraftSha256": "50a559206fa86f25cf5c46cca2b79dcc692381f14072cdd97fb1f825effffb18",
+      "textHash": "a984dfa9",
+      "reconstructedSourceSha256": "ba5222396804b3e1e19c821f649c790ae53fc649739d4399623b481bc90493cb",
+      "words": 330,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 13 pairs and 22 ranges; exact alternate attribution, whole-versus-incomplete evidence and distinct legal analogies.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "attribution",
+          "status": "draft-correction",
+          "proposedNote": "The alternate attribution in the pinned Hebrew is Rabbi Zerika, not Rabbi Abba.",
+          "heSha256": "b68bd4c7f879929d0723a923aa47332f614bc2e7b28bc511f40f9c763abe36cc",
+          "enSha256": "ea0ea7b6f1e1b752d8bb651bd014afa08bf71e24ccef9d8575978b26ce72741f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "evidentiary-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The distinction is that a whole specimen was available in the other cases, whereas Rabbi Ami could not rule out a defect in the incomplete specimen.",
+          "heSha256": "16678250db32ecc963ce18762d282ffe475862bdd41d97e74b8774b36a521f47",
+          "enSha256": "1f3d78aee5b6c6c0146b401a9504a79d756e8dc90fdc186bd2beef54fd8a76b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "no-ruling",
+          "status": "note-not-correction",
+          "proposedNote": "The stringent sages did not issue either prohibition or permission in this particular case.",
+          "heSha256": "8177d4072497ac04e534068c1086c561335960eecad91d1f73a6b57e08c00881",
+          "enSha256": "33cdd9269d3603f6f3d128e16a55a8069195a1d566692eb1bd027c38983e0c5b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "49a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "86c89bd4edf324cb5ae8e473abf122300e6994746f9a8711274a71c212d8d642",
+      "proposedDraftSha256": "bc3a17f38e27b3a459cef218207a67108dc206a4ff1ea697833a3ca33e1dd01c",
+      "textHash": "60f59e7f",
+      "reconstructedSourceSha256": "aef9a54b02b5ccad40dabfaa25ec2909537e517b3c6ca7dc62859ad798b530ec",
+      "words": 439,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 20 pairs and 26 ranges; provenance of defects, historical wordplay, contradictory attributions and priestly blessing mnemonic.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "medical-claim-context",
+          "status": "draft-correction",
+          "proposedNote": "The wordplay and inferred preparation are a historical saying, not a substantiated claim about improving vision or a dietary recommendation.",
+          "heSha256": "fe7cc8263d3797790509c2f3bcc1cad9c1866c18e74c71f01256dd39fbaba957",
+          "enSha256": "3d69368c596e31befb204f47ac274ea934b63418c4b336d87bdc6c2969b9c8c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "attribution",
+          "status": "note-not-correction",
+          "proposedNote": "The phrase 'father of Father' is the familial attribution in this report, identified in contextual commentary as Rav Adda bar Natan.",
+          "heSha256": "3d7b444c141d8c3339d0689bfb207d006acbb403b9c435267fec348524a42ef5",
+          "enSha256": "470ee01557272ebf4648976bb64259e28fc4d9d5e3d077b178a17e469a14e274",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "cross-context-scope",
+          "status": "draft-correction",
+          "proposedNote": "The rejection of Rabbi Shimon concerns his bronchus-specific condition; do not turn it into a claim that any single-layer perforation is disqualifying, given the earlier membrane discussion.",
+          "heSha256": "0ba954953c76c1106374ed5b17fa86beb875d7f55627104da085e75e2d633838",
+          "enSha256": "e80d95acf0c24a9a76734d2cd25accb79308aa27a41b5214a10a13f030c17a15",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "cross-side-continuation",
+          "status": "note-not-correction",
+          "proposedNote": "The scriptural derivation begins here; the rival allocations follow on the next side.",
+          "heSha256": "4ae99b6cca5b733d84b86a0f094cf66db4b520d5352e1853b7fa60d2ec701ddd",
+          "enSha256": "415e3445efcfcfd198b7bb37c73bb541ac0e1b9e23dd84a6c557cb5fbade571d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "49b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b78685427d20355818bf3332deb6f2bc4c8248778ae05e1923d438d4318c558e",
+      "proposedDraftSha256": "54e34af54ec906acb84903b963b9c64e2e70e6e6ce18ae8175ffa884e8049923",
+      "textHash": "9a495919",
+      "reconstructedSourceSha256": "85581eb8f40d73a8456034441e850c90130afb49a42f6219e029a5f2424e25ad",
+      "words": 393,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 15 pairs and 21 ranges; reversed attribution, pinned name variant, fat-seal dispute and economic-reasoning challenge in historical food-safety context.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "edition-variant",
+          "status": "note-not-correction",
+          "proposedNote": "Pinned text names Rabbi Shimon; the comparator explains him as Rabbi Yishmael in context. The subsequent source discusses Rabbi Yishmael, but do not replace the pinned wording.",
+          "heSha256": "6597225d1a60bad0378038cde148cd8bda7d32a474b2917461449abb5af47feb",
+          "enSha256": "47dc59cf37cd15035fe22212eeb2e53bee818dc4355f61c91197db5d76cd19db",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "challenge-not-final-permission",
+          "status": "note-not-correction",
+          "proposedNote": "Rava's proposal is explicitly challenged on Torah-law grounds.",
+          "heSha256": "81b50661144954d17bf567272fb27ec529fb9cc2e602e05ec1db3a775902a6ec",
+          "enSha256": "5d159cf06a6416902dd1b64e268ad3eb5f76ffa2cab144e5d0e25a4f221888cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-safety-context",
+          "status": "note-not-correction",
+          "proposedNote": "The source records a dispute over ancient exposure rules; possible contamination is a safety concern, and historical monetary reasoning is not modern food-safety guidance.",
+          "heSha256": "808a198deb1f2738645a6602d68cdf9bc6daaafdc9a2e21f66d4ebab8d3599fc",
+          "enSha256": "089ed692f4218a3abfbb4e06c50954f5e0bc6e83e238e6bfbe1e82e4672a450e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "unsupported-safety-claim",
+          "status": "draft-correction",
+          "proposedNote": "Rava cites a historical brine practice in a legal argument. The source does not establish a scientifically reliable venom-neutralization method; Rav Nahman continues to object in the honey case.",
+          "heSha256": "65a614f10c6705fb281f8f0cb8a91b5d7f7c04a25a7f2d4d2f6c8da5f47b8ba9",
+          "enSha256": "5008108f57de9c03fc970dd651a21261fb37814154529fb66c3f2dcbe6397e6e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
