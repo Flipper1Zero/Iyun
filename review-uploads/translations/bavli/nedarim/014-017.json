@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "14a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e45ba6de5b0baa3aa088794382fe19e74aa56374f29ce6ee3069fb559e7055c3",
+      "proposedDraftSha256": "4a35822c9eab363b43f8d0a364d9d17261efff989a801cc721bdd691113ce6d1",
+      "textHash": "1a43bd68",
+      "reconstructedSourceSha256": "a621610bd6e0687c417ac68c9e5b2979939ce8316630d53631380a9d11c3f9f4",
+      "words": 161,
+      "rangeCount": 14,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: redundancy, Ravina rejection, verse derivation, issar and two reconciliations of dissolution rulings.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואי לא תנא חולין הוה אמינא בעי שאלה",
+          "proposedNote": "Ravina’s proposed novelty is explicitly rejected by the ensuing challenge.",
+          "heSha256": "c92894939cc66cdaa4ea0bb744582152f19ab8bf494970d75e8b5374269eef77",
+          "enSha256": "b8506656079fb3a2cec7a78790d4967a6515097f7b60bf68c257aac3be4a92ee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עד שידור בדבר הנדור",
+          "proposedNote": "The restricted rule concerns a prohibition created by analogy to another item, rather than every possible form of vow.",
+          "heSha256": "e76359176ae36a51dc79760f05d65d0f9f2c78226179b2fe5107cd57472c25d4",
+          "enSha256": "eca5ef333b8842e4669c1b558540d4c483de19b8343feddd920a5a1fb4f875a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הא בתלמידי חכמים הא בעם הארץ",
+          "proposedNote": "Rava distinguishes knowledge of vow law in the historical dissolution procedure; no individualized modern legal ruling is implied.",
+          "heSha256": "4cdc931d9a8236457c1653c4964eb05f6566682cc6217e04ad48e7daf642fe90",
+          "enSha256": "bf292a2bf7a2df0e3333868aada85b98e1cfcbf7f1a5f3d1d91428634c85987f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "14b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ce75f43058cac422249b28bc4ca4acb2ac3eb1e21774bf2b51cf78c6b54c18e0",
+      "proposedDraftSha256": "34c9cb5c845db9df47285075e5779858556597176d71d2a4df4e1f95b2d5a1e7",
+      "textHash": "4f571207",
+      "reconstructedSourceSha256": "d6192e50a5d23492e54e576124bda5ab6e9cf109811921adadde6d2dcd9de37c",
+      "words": 171,
+      "rangeCount": 10,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: scroll wording, three contextual reconciliations, nonphysical vows and conditional sleep disagreement.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מחתא על ארעא דעתיה אגווילי",
+          "proposedNote": "The text describes the likely referent of a phrase, not a factual claim that all scrolls resting on the ground are blank.",
+          "heSha256": "9f6eec4b8cdd688f4e3bd4cd0e9fb56715451a8a84cfffa46586833a95e6d953",
+          "enSha256": "d658eed5b9649b5d4d1032795155970ad4c9f1c293e9ffdea26a7c8486cd1842",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "כולה מציעתא נמי",
+          "proposedNote": "The received reference to the middle clause is textually awkward; the explanation concerns the alternative held-scroll reading.",
+          "heSha256": "31a337c38f88c902e0815686a0ca4ff3247a7a5aab0b11c2333a135ccc54b240",
+          "enSha256": "4cc5465a176efafb87ccdd874e4ff228652ee33c134c37e8f857dd1a3aa0fb65",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קונם שאני ישן",
+          "proposedNote": "The next side distinguishes a concrete object formulation from a rabbinic prohibition on breaking one’s word; do not infer a binding Torah vow directly about sleep.",
+          "heSha256": "288e45bd4584b66d5d357265edb4a6af381da721ba028a5dc82c0800b85b5b9f",
+          "enSha256": "fa40e2e60224e589815e7c64f51c9f7805680f585735bf31f2a42a72e8b25339",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1fb280ea7e68ed7fe41928275f76a19f74feec653335b725c9f88b18920cc344",
+      "proposedDraftSha256": "3b75da16243928d957f1161138bcdadb10013c03abc4d622d8eda9bca7a73e3b",
+      "textHash": "c7bc8801",
+      "reconstructedSourceSha256": "4f7ff55e2122dd0d4ae444d147ccedda8313fa1aeb280664a0851d30d652d36a",
+      "words": 217,
+      "rangeCount": 18,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: conditional vigilance, substance requirement, impossible oath, rejected counterexample, rabbinic word-keeping and conditional benefit case.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שבועה שלא אישן שלשה ימים",
+          "proposedNote": "The historical argument cites an impossible oath and its legal consequence; it is not a recommendation to remain awake.",
+          "heSha256": "d25b8a24931aad6f0a8d47443455ee19d16463bb2b03a48077c4cf46a5ba13d4",
+          "enSha256": "7ef901f6f1ce625caadc76488da4d09445eeb441858935abcc348fcdaf61d89d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מאי בל יחל מדרבנן",
+          "proposedNote": "Ravina distinguishes Torah invalidity of an intangible vow from rabbinic enforcement of one’s word.",
+          "heSha256": "866dca77d6e73ba42fd93b97d0ec32dd59724aeec45021105ab90004e9bbf62e",
+          "enSha256": "da81b7464d09c958efc5684a60bbd15f89a549b560b9394f791ef2a4d0bd7728",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "אמר רבי אבא",
+          "before": "the baraita can be interpreted",
+          "after": "the cited Mishnah can be interpreted",
+          "heSha256": "4cda2744f44ad55add612afb1742ab4e7fa33bd508900cdba2e7185b6bb273d7",
+          "enSha256": "c96962b5fb81c252da0f455a0768b6dcd2c30d087c48f75e3fffae8d2946de41",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b295172cef681b09740aff97aed3a36a58dad139a4b6ecb13c1096dda8060a5d",
+      "proposedDraftSha256": "9603c4882024525e1d3ecc3dfdc0d0701e3dca91d4fdbc8899b9592dda35382e",
+      "textHash": "d83b0853",
+      "reconstructedSourceSha256": "dfa776a13383124e51f58009a56f33e99aeb5244c735dc3a68ec01452d35d1d6",
+      "words": 186,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: repeated conditional benefit cases and loaf test, rhetorical tense, historical conjugal obligation distinction and effective oath formulations.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ותיובתא דרב יהודה",
+          "proposedNote": "The immediate answer rejects the inference about initial permission; this is not the final result.",
+          "heSha256": "179877c4624574106f5a614ea9bb17eff6b710f5786448d611acf22f0460f2dc",
+          "enSha256": "e64b4bd522ea0d1a11a8acb395c13af7b154b62f4e3abb9584e0ea111b1529d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הלך הרי זה בבל יחל דברו",
+          "proposedNote": "The retroactive breach presupposes eating the loaf already. The objection’s inference from past-tense wording is answered.",
+          "heSha256": "0d3dfaf39417f1d003d6092c719284184c49c105bfb3527b665f7dfbf48d8f6d",
+          "enSha256": "79d2a6ded9625ae189be71f43a57832ed13d13aedc584e5d3699b89119ac9eb4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כופין אותה ומשמשתו",
+          "proposedNote": "This is an account of a historical coercive marital-law doctrine quoted for a technical vow distinction, not modern guidance or endorsement of coercion; consent is essential.",
+          "heSha256": "56922a2fca1f0aca784096871be7904247b3cbee6460f3e516a2d03fdde9043f",
+          "enSha256": "08471c50471d907e0bd2b0d7b2c9ae4606b7d5c53caaf79f546e5c29ca003a4e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "416e646b2365238ae581ea72d0b4d6017f8f3fc831a9084e8ed8f96021f28533",
+      "proposedDraftSha256": "a1efde6ce1d97656468add23c3d4dc6891e45d991db1f770d322c780e5d6d9cc",
+      "textHash": "c3f7b055",
+      "reconstructedSourceSha256": "72dd0175d84f68bb7d43764daab2b0560a8c3ac795f6f9eec839fc2af90ae98a",
+      "words": 249,
+      "rangeCount": 20,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: vow formulations and oath contrast, contradictory usages, Abaye context, Rav Ashi reading and mitzvah examples.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "קרבן ולא שני ליה הקרבן",
+          "proposedNote": "The pinned spelling attaches the article, while the translation renders this offering; the discussion depends on the received lexical distinction analyzed on 13b.",
+          "heSha256": "83c2a200c2effbf07afd2adfcb56968d1d956ec9aa49ab8e15980e40841f05dd",
+          "enSha256": "a74221804399272c81d0b9a3683f5bfbd2ca2d4d3d4c3f0ca00d18e408a625d8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "מיקם לישנא היא דאיתקיל ליה",
+          "before": "he mispronounced the vow",
+          "after": "he stumbled over the wording of the oath",
+          "heSha256": "80d60c5b3a157b41d02231ddfb331900ead64592b998bbf329514984b6435997",
+          "enSha256": "54309ede7dd335464485d1445a8259258983142a48ae904b799bbbb4847222b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תנא פסקה",
+          "proposedNote": "Rav Ashi relies on the fixed distinctions in Shevuot over the contextual theory; Abaye’s disagreement remains separately stated.",
+          "heSha256": "1cc39e316e49b09adfe003366cb74f9031fd6dda84af413ef6908b4462d92bfa",
+          "enSha256": "246562a3255bfc2cd8b48c858efc566ac1f6ef744328e8e79e4c1bd2bace57e5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "239049611bf470542a85eeb2ab7b2e2ec4e23b91b366f0688d2ea07cdc1b53ab",
+      "proposedDraftSha256": "d6aa405ae77c08e8ad8590cf1173f847e08d84dda3a2c35fe62bd4ce58dfcc09",
+      "textHash": "474b7244",
+      "reconstructedSourceSha256": "0d675ecb22d88ae32ec7e22241242b28a32cf24ad2884bef8c24075fa26ed146",
+      "words": 142,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: scope of stringency, chain variants, verse interpretation, benefit versus dwelling distinction and second verse question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אסיפא דאידך בבא",
+          "before": "which takes effect only by rabbinic law",
+          "after": "which is invalid as a Torah vow but whose breach is prohibited rabbinically",
+          "heSha256": "07b597e227c448461e1e8cf36723686d89c460a9f18a3c29c41e1259c346cb7d",
+          "enSha256": "50776b5daa0221cf1ed961a72db63c378e7aac64b8bde6211cd52b73c44c678f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הנאת סוכה עלי",
+          "proposedNote": "Abaye’s benefit-based illustration is challenged by Rava and replaced with the restriction on dwelling itself.",
+          "heSha256": "986741560a14ad8f4b48b17c07a2ca172f9673976f90ea72c146ec391df79472",
+          "enSha256": "ac32256ae8c2a7016a8ed57407d84c6ede389a17adbf22e507dc6d5050575598",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מצות ליהנות ניתנו",
+          "proposedNote": "Rava treats fulfillment of a mitzvah as not itself the relevant legally defined benefit, not as a claim that no human enjoyment is possible.",
+          "heSha256": "59505d49c15eed81052229d471d822fb64c243c533e2b05338cafd1053ccef13",
+          "enSha256": "a8907d433dd1a9efaac3d513957d2b99c22d0bfcb4647bd0588a477478b39dcf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1c7b88f9be82252d2e9ef72f71f2ef922bcef404e2aa24f3c6de283299bca6c0",
+      "proposedDraftSha256": "62195313d51e10f8098e6262350bc355d83642c2bd22f5abe69537829d4b608e",
+      "textHash": "36a17733",
+      "reconstructedSourceSha256": "8ed67c1108538838bc42a26ebdb23825957e987ddd78954665c9c3d164209f8b",
+      "words": 147,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: discretionary oath scope, two verse functions, repeated commitments, Huna/Shmuel distinction, unresolved challenge.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מה הטבה רשות אף הרעה רשות",
+          "proposedNote": "The derivation limits the oath-offering context to discretionary conduct; the next clause identifies the separate consequence of the other verse.",
+          "heSha256": "fc71acc335f8561866b0a86185ba80f3aab39c6be7bf73463ea0d88446cb7a64",
+          "enSha256": "6c286d8ff0d69cfcfd1067578f2a396c466fca639e05eb7b468a8f333232c962",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "יש נדר בתוך נדר",
+          "before": "It is possible to impose an additional prohibition, by means of a vow, on an item that is already forbidden by means of a vow.",
+          "after": "The Mishnah presents a case of cumulative nazirite commitments, contrasted with a duplicate oath.",
+          "heSha256": "679a6c5ab6a087a2743e4c7a4530c56f6f3e40cd9f0592291da3ab98d15ceeaf",
+          "enSha256": "d281cc1056679f39bcf46fd3cd143c08210d2bae8bef9e3d5675ef797d500fd3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דמיגו דקא מיתוסף יומא יתירא",
+          "proposedNote": "Rav Huna’s theory requires an additional day to bring the second obligation into force; Shmuel does not require it.",
+          "heSha256": "ee3913008a8d120e319891a04099912d2225885f2b42241f3d703060bd5ce30a",
+          "enSha256": "0ba579edef0089264a3f13a404946be7b5b0a6b221f79b8767a17caa6cf45e17",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "81cc4c834e9ce93eed0cef2e9e8495545fc7bbc44e77340825cdb9cebf989c30",
+      "proposedDraftSha256": "952b818f332e90dbd5bf9a0ca74d3d2a47d57a1701d6c566c08496a713164e01",
+      "textHash": "0ab80387",
+      "reconstructedSourceSha256": "f52697040c020948def3e47420adacec02fc3d17aa8d53b6ec86636c1c52f820",
+      "words": 214,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: distinct and overlapping oath analogies, Rabba’s half-measure case, Huna disagreement, dissolution of first nazirite term and further challenge.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קשיא",
+          "proposedNote": "This is a difficulty, rather than an explicit conclusive refutation.",
+          "heSha256": "09c6a2d9d04ca78cf31fdcc5c27b778f679b22c42c5196f2c4055c10a1afed1b",
+          "enSha256": "2529770452b2dd0181039b1e1c1bf1e62cab3dbed561ed0a47d517799ee612e5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ענבים חצי שיעור",
+          "proposedNote": "The half-measure here is relative to the combined oath’s stipulated content after designation of the first offering; not a standalone food quantity rule.",
+          "heSha256": "54b3e292f2a9ce38d07e5285f7744c81ac23cbe575224b7cbb0cfbd06b2354fe",
+          "enSha256": "17134b73192653246b1a64b888c98ca61974fbc9561e6ab721875cdd0b3ffc1d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רב הונא לא סבירא ליה כרבה",
+          "proposedNote": "The direct source says only that Rav Huna rejects Rabba’s view; the teacher-student relationship is contextual explanation.",
+          "heSha256": "309e55f8e04f50006e0d2702abb95f8edededbce4cf25f46e5117bd2fe661de2",
+          "enSha256": "59c3330c9676dac3e7947cf4dadca8fd889a65784c5c5b78334acb5ad65ddc85",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
