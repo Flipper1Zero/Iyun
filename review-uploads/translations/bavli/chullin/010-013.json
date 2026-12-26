@@ -1,0 +1,349 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "10a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "307517c0239a553dce52ea099cca838fb15cee0cc91b84058370b13616a3bf48",
+      "proposedDraftSha256": "805f0df685d84453e364cf525a512e27c16768d9df945ec97ed853a37cce6e1b",
+      "textHash": "c7c3dfeb",
+      "reconstructedSourceSha256": "f284a5dfef525c45f04fbe6cf57ca715cb1043aa58d9683809c7938026fe02ad",
+      "words": 276,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs and 21 ranges reviewed; both versions of purification inference, danger conclusion, competing presumptions, and direct/indirect defect distinction.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "scope",
+          "status": "draft-correction",
+          "proposedNote": "The source discusses uncertainty about exposed water and draws a comparative legal conclusion; 'under all circumstances' exceeds the interval qualifications immediately following.",
+          "heSha256": "345c4da1f64ff84c42c7f1ff45876ba35c17174755b0abef460ecdb8cc52de17",
+          "enSha256": "fa668072e6cf9a9a148485d7152b6321c09ce5c549e7510f8ca10860affa3a45",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "Ancient exposure restrictions are not contemporary safety criteria for drinking liquids.",
+          "heSha256": "61149387a9f8519cea7661d726ece5abc4df1fb4ed377c3e3e4cc3922ab08f7c",
+          "enSha256": "dc4f50988e6882c9828e51a0065ed440bb71c3efe53b9ade69bdcb9afd6ad4e0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "10b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8701e3a10b4d6dd84dd077e854c3cd2f88461bfef9bc86bfd2c6ef70ba0524c3",
+      "proposedDraftSha256": "250f1acd6f56c911b75021854a4b63c30a69d1ccbe044ff661b825b9ad608ee8",
+      "textHash": "c5a75ae3",
+      "reconstructedSourceSha256": "3120240eb93710051544c4cb143d77d555d4479b8fbc596e750ef2e41141cfbd",
+      "words": 340,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs and 20 ranges reviewed; bifurcated ruling, competing readings of Rav Yosef and Rav Kahana, one-witness principle, and unresolved counterargument to ritual-house presumption.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "Neither attribution of Rav Yosef's case is presented as uniquely demonstrated; retain the first-animal exception only in the first explanation.",
+          "heSha256": "0bd9e4ab73ab57df190a326a21ee7d4ea8f5ea933072e95775771b29d5a5eedb",
+          "enSha256": "08d51fd19373f6160c1b9f478ff62cbe1d32bb4378bc31c4266650fc037dce9a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "terminology",
+          "status": "draft-correction",
+          "proposedNote": "The house-mark law concerns biblical ritual tzara'at, not a diagnosed infectious disease in a building.",
+          "heSha256": "8f72efe7c318c51c147ef78ea296a497aa5b429f696fb812996cdc1d5318fa5c",
+          "enSha256": "cfa15e6430649e9c150fb7cdf87ffaca5c7595903fd7b7ea29cbae6f33d2488e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "11a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ab9563e8939d75da316e0ec21ca645bf7b8e2530b389ed543937ece71ca1505b",
+      "proposedDraftSha256": "fd39d3fb9ead2252d0b1e40878497d358309d11d2ee7e5bdab5205623248876f",
+      "textHash": "1bb75198",
+      "reconstructedSourceSha256": "d1b64c0a0a1d43e1c64b23d9912a09c25b79d247cf13f00ba98f5deb99f445cf",
+      "words": 321,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 pairs and 22 ranges; counted vs statistical majority, ten-name mnemonic, three failed proofs, next three proposed proofs. Historical ritual descriptions nonprocedural.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "terminology",
+          "status": "draft-correction",
+          "proposedNote": "The distinction is a majority not present as an enumerable population, not one inherently unquantifiable. The minors example is historical legal analysis, not a modern medical or marriage recommendation.",
+          "heSha256": "5312d349f6ae1fefdbcabf26cb725e9e3972b67ebce7d62a74350014962d344c",
+          "enSha256": "ca62b35d931c873ba2b1e1ac7fcd06d176d736a6cd19f6edb96a0f747d09cdad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "The response sustains the proof against this objection only; the next unit provides a separate objection to it.",
+          "heSha256": "6fbdeca99d69c43b7fdb29f12ff5aaa18fef7d0429b12e28bb9ef8f72c05605a",
+          "enSha256": "f79288ee5f1bd9ceced99c614125b4be74a8f52dc844f877f0fb7e4cf2f2dbf9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "11b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2cf3cc5daf715227de7811cd88a76c5b429b7ebbe14a605f7e9827cd11445c0f",
+      "proposedDraftSha256": "efbed1e2ce35b70e9fe8d6f50c86a9852c14a163cfc37b9f256d28b43d36d2cc",
+      "textHash": "53e1ca70",
+      "reconstructedSourceSha256": "f1f92572b1f6c25279f6e938838d7a37823ee3b7d3469f23c50807f02e1931de",
+      "words": 232,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 11 pairs and 13 ranges. Eligibility of paired goats, paternity evidentiary presumption, historical capital law, and general-majority critique are kept distinct.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "historical-scope",
+          "status": "draft-correction",
+          "proposedNote": "Tereifa is a historical ritual/legal category used in this capital-liability argument; do not treat persons with injuries or medical conditions as dead or of lesser worth.",
+          "heSha256": "a8c55f048776499af018490cdaf191c7b11b60708a98d3a6c878bf5fe841b3f6",
+          "enSha256": "d2da24157387035eaa0211ce95aa11a200db8ac85ec9e7ec28fb632999d4bb16",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "The examiner distinction is an objection to the proposed general proof, not a separately established ruling.",
+          "heSha256": "0f486a5ebc7df71d356920c236e4c3d9d55e30301902985d72f6a005fceea520",
+          "enSha256": "dafed02fbb2fec7823befb973b63ac0bf74b775365b5d474cf72496127296e43",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "12a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d6465164ac1460b41e5cde25dc30d7031d94064f82fb843c1d37edc4e64f66ce",
+      "proposedDraftSha256": "964ce8a06a4552ec221e3815c28a867779c60e993121d1bed29efce73d5ea9d5",
+      "textHash": "b10bd9d5",
+      "reconstructedSourceSha256": "0f003127daac40a20b1ac148a265e40a90bc5cd1a36293515ed805693b98fbd2",
+      "words": 405,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs and 19 ranges. Majority critique carried across folio; explicit known-novice exception, agent authority and refuse-heap three-way distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "argument",
+          "status": "draft-correction",
+          "proposedNote": "The distinction concerning feasibility undermines a proof for applying an unenumerated majority in all cases; it does not establish that the Rabbis always prohibit such reliance where examination is possible.",
+          "heSha256": "ec4a5243a6cd50a0d6a6cd353e37790fceaa8ac1c0fd5b490a59ad6b77c86a1b",
+          "enSha256": "f36149f731ae2ba0a553de349ac9dbb47ffcbe59bf28aff86ab7bedfe8d457c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "The agent rule is discussed here in the specific cases at hand; the difference is the validity of another person's unauthorized action.",
+          "heSha256": "5183c960c565125080ea0a660907332a366dfd4d3cfd07baa756cd5957d1bfb1",
+          "enSha256": "9084878000de14743ab7f77679517169b69b04844af133ba0ce732a78de0d66b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "12b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d571b942d4006cb4ffc4be928c98f1d2272b16c3087865a0817a4b240537ddd4",
+      "proposedDraftSha256": "6fcd9e3a2c4b05e2258950bc8abf2c5e0c54cff89a492a7eec250d7bd4dece93",
+      "textHash": "827d4576",
+      "reconstructedSourceSha256": "28791aa3f8cb545a9b595db51ca5a76f252126101f1900ef7aa9ed90142624eb",
+      "words": 169,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All eight pairs and ten ranges. Distinguishes public and private refuse location agreement, retrospective supervised validity, intent dispute and action-versus-thought dilemma.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "terminology",
+          "status": "draft-correction",
+          "proposedNote": "Retain the historical categories heresh, shoteh and qatan with legal context rather than pejorative modern labels or broad claims about disability.",
+          "heSha256": "c479c5e6ef32121a7c3fe6c7e5b4b020c6db265d140befb35410cb5d440bd467",
+          "enSha256": "3680dfc4cf32c1ddfdd99dd6b734b8ba06a2a9e4bab0a2dedda5f208f1aca01f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "scope",
+          "status": "draft-correction",
+          "proposedNote": "The source validates supervised performance after the fact; its question concerns legally effective ritual intent, not whether people have actual intentions.",
+          "heSha256": "93e0429a234fa195a21f762d6ed4a84332c95ec402b35f13d3b08e23b494baf1",
+          "enSha256": "034b18e8f8a148d346f1d4f7ef0600e70492df6ae8215391cf09a9950f871710",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "13a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cb0048bb0b8675ce745d87340a3471ece4fdd138db8dae5f3a8a94a5dd2fd315",
+      "proposedDraftSha256": "8e368f1d35fb17029acd06d3ce4a535ad315034de1b95f6ca50e2ef929ba2a23",
+      "textHash": "d4fd79cb",
+      "reconstructedSourceSha256": "953d0fdceadf49e2f841a5197bacd05e99434cd2df7c082d0374524de2dc8c9e",
+      "words": 285,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 pairs and 26 ranges, both versions and their distinct question/resolution, intent as indispensable sacrificial condition, historical legal statuses rather than identity judgments.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "terminology",
+          "status": "draft-correction",
+          "proposedNote": "The historical capacity categories address legal effect of ritual designation rather than actual cognitive ability or worth.",
+          "heSha256": "5db54a1852af8000b63395a1bafd737a157c4a3aacb185e5b858c63fe3b1d5b1",
+          "enSha256": "5caa462eae073f304a68627f5f73699b1691cd5a586652be52f05b9fc6b68238",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "Only the alternate report expressly resolves the three tiers of action, thought and evident thought; the earlier version poses the narrower question.",
+          "heSha256": "87f95e57c5db761e550b7a05fc40601f16708371f41a61b17b66d0eac0667269",
+          "enSha256": "284597ffcc2308522b99507c083af7bfe05ea652e50e50317f5eb3144b2d7d12",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical-scope",
+          "status": "draft-correction",
+          "proposedNote": "The baraita calls the scrolls those of sorcerers; the comparative instruction about burning is commentary not stated here. Present ancient legal classifications without generalized group judgments.",
+          "heSha256": "4a2cdac15041772b10803beba245cbae84abd61447902a6f9321cb5a1d98c169",
+          "enSha256": "403ef42b7cdd2b961bc99baa9ba68ac33bedf1440c101bab7ab23d34df535b8b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "13b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f21dbf887477a1412d86ac8d3cc1d13faef64afc6020931d354757aa9939f9e8",
+      "proposedDraftSha256": "05a8cb95a59a8861ba140086d87be96c63ae16286218987ffffabb54437526eb",
+      "textHash": "f263c117",
+      "reconstructedSourceSha256": "086d00b7f8dd2407552b77543daa3c633a8e2a3f02f3217050798d1fe6ff80d9",
+      "words": 283,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs and 25 ranges, disputed lineage rule, two alternative transmitted meanings, acceptance-of-offerings derivation, two contrary Rava versions, night/light distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "scope",
+          "status": "draft-correction",
+          "proposedNote": "The source states the lineage classification under one opinion; the alleged motivation is not explicit here and is contested in the next segment.",
+          "heSha256": "fa8b27a9df450c45d2f70ce62b62639db9c44fb49ff20b2711a22c7a98ad93c8",
+          "enSha256": "e3e64aaaf9407f921e480ac1f273a4a63168bc2fe2971e49f2139baaf5adaf53",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The legal majority and customary-worship rationale is attributed to ancient authorities, not an empirical or modern religious-group judgment.",
+          "heSha256": "0a3f1b911623d4c08aedcd9eb985a01a8da7979de072dcaabccb93bf22a4a863",
+          "enSha256": "4ca5fc2cb74142313530adcfe8e9a1ef795a8f0a7157d255393c84f07ac3af37",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "argument",
+          "status": "draft-correction",
+          "proposedNote": "The two candidate applications of the statement are rejected; the resolved application is acceptance of offerings in the following segment, not a recommendation of violence.",
+          "heSha256": "9508654981fdcfea1465a53015258dada0d624274c6392dbfb3bc4b39038c896",
+          "enSha256": "f1b1432735911557488e8c3d0498ed7c80819001b8ed99df352b36323013b6e9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "The analogy concerns the role of light in the historical ritual law, not the general capacities of people with visual disabilities.",
+          "heSha256": "481481ebfc1e2efcf07a5f88b8aa7e5b8cb270e9371c3d301c3c908566f92502",
+          "enSha256": "c61dd76bd2f2c1ffde9e6f746e52e28bc9c0da14b9e7fa652c06fbc748731b92",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
