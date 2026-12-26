@@ -1,0 +1,503 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "10a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1ec3a92bdefcfc5fc230476792ce1071175ab506de9645a0b441ead9a4af3ec5",
+      "proposedDraftSha256": "e47f4d64a1e651ab2f8fd3910b8e28f845c533fc2342177e815f2626fd2e0617",
+      "textHash": "3ca29aee",
+      "reconstructedSourceSha256": "5ee1931eef320f836aef784b66b4e534ac61f20b12b2a5905022b4f823bda4a0",
+      "words": 354,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: vow derivations and Rava’s counterreadings; Mishnah’s degrees of scriptural support; digging for soil exemption and competing explanations.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "category": "speaker",
+          "status": "draft-correction",
+          "heAnchor": "אלא דשמואל לית ליה פירכא",
+          "before": "Rav concludes.",
+          "after": "The discussion returns to Rava’s conclusion.",
+          "heSha256": "1a0d9e61c37f544611126aea78af5b5fde26dd2fe4994af934727bc6064f7541",
+          "enSha256": "16eda737f4abb642dfd0fe9a6bb698d7c91f24cd6155c635dd11738ae5fa8aa0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "interpretive-gloss",
+          "status": "note-not-correction",
+          "heEvidence": "אפילו מש״ס לש״ס",
+          "proposedNote": "The directional Jerusalem-to-Babylon explanation is an interpretive gloss; the named saying itself does not specify direction.",
+          "heSha256": "1a64f64cc16ae44269ccc613c57236e896d555a05eada88514d0c2a15270300f",
+          "enSha256": "2f049bec971cd7e85b5232bfdc5c71bb31d74f4dc99ee43679db0aa3fb6daad0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "פטור עליה",
+          "proposedNote": "Exemption from liability is not a declaration that the action is permitted.",
+          "heSha256": "05d26a5c4c63b4bbb33a2a09f286b4a7e15304e93cf9d37f3a9cff4f53e0f6f3",
+          "enSha256": "3dcf31e132e7fcc29431d93db8891b50b7296ce3729128dd3f47688da8c07d01",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "10b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "be327c6641adf9ef3e3ce0a55a4649eba71331cba641a25b8399695dc1ccf9bf",
+      "proposedDraftSha256": "582ae2c471ce73a1cf7bb90b2697a26830f574d8d4ecae0e0a14f969a3c7625b",
+      "textHash": "8914e1b0",
+      "reconstructedSourceSha256": "a5662b53f984b096e038c00fce132cc0c999a18b76246a9d890957cfa9a11907",
+      "words": 331,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: Shabbat intentional work; festival offering derivation by wilderness analogy; three tentative explanations of meilah and objections.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "ומלאכת מחשבת לא כתיבא",
+          "before": "whose result is unintended",
+          "after": "whose result falls outside the relevant definition of planned labor",
+          "heSha256": "9586344af5484e0ced4c105f6ea6b896713d905f2aea7a4805c28ed6efe6fcbd",
+          "enSha256": "c2f1ff08f9628366c29fd9a9c109043cb19e2ff5ef610a72dbb656918e3bea79",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "circular-translation",
+          "status": "draft-correction",
+          "heAnchor": "ויחוגו לי במדבר",
+          "before": "They shall make an offering to Me in the wilderness",
+          "after": "They shall celebrate for Me in the wilderness",
+          "heSha256": "c404be6d953c6871cc7270dce9f38f67a754893dc9fbcbfdb4545c4a8289fd16",
+          "enSha256": "4e8a20791f0f9616a4110e50e92f60a7d442dbaf13d0f2e08371c4dce54e71c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "citation",
+          "status": "note-not-correction",
+          "heEvidence": "חטא חטא מתרומה",
+          "proposedNote": "Verse numbers in the gloss should be checked against the source phrase of meilah and terumah; the base names no chapter/verse here.",
+          "heSha256": "b730399dbfa33c3775e5aa2010ca3d22ec90290a3ec78d91b4c6ed0b63a32a1d",
+          "enSha256": "eab76159f059f4576ebd58db6bc6a425315dd0afb9472e493314a4387aebd262",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "argument-scope",
+          "status": "note-not-correction",
+          "heEvidence": "מידי דהוה אמוציא",
+          "proposedNote": "Rav Ashi’s analogy is challenged on 11a; the agency scenario is not thereby rejected permanently.",
+          "heSha256": "17121a03a9be13615389abf10ead8be2623800ff585a322e39f9eabfe7dc3ce5",
+          "enSha256": "d09500af2d1aa1bdcae4fd588848510610f26e0ce77d8c70523cc143dc47e11b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "31bcff97dc0aca0b1a784c198a589a901d3edc4b261dc1e8462bc182991ef8a4",
+      "proposedDraftSha256": "f17f0a0bc40572489c247d34622492d57abd189ae381af3e564d20001c51d6b4",
+      "textHash": "1eac8475",
+      "reconstructedSourceSha256": "77ee9629a44fe2ec1f6d00ee39826fa1fe60bc7dbdcd4508825dd9ab40063e35",
+      "words": 309,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs: treasurer and stone construction objections; Rava case restored; lesions/tent impurity, civil payment, blood carrying, forty seah, lentil bulk.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "speaker",
+          "status": "draft-correction",
+          "heAnchor": "ודקא קשיא לך מידי דהוה",
+          "before": "in the case that Rava mentioned",
+          "after": "in the comparison raised by Rav Ashi",
+          "heSha256": "a1c535a10a97e2a265f1cf171f2e174db3b9f54d1f8a891f506264033e702a14",
+          "enSha256": "39d12fe4d1e831a6c9333e0f412c74fc65af15c7b812ffe2d0c2e6cf5e804b32",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "נגעים",
+          "before": "Leprosy has numerous details",
+          "after": "The ritual lesion laws have numerous details",
+          "heSha256": "f26e286be24cc42135306abc1261418d12ffaea43dd6d078d1b352b65e3b4cbf",
+          "enSha256": "cecf7ef7fcff456e7d2c376cd550e49fd0eadec152dadade133f0780ce945a63",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "בנגעים",
+          "before": "the halakhot of leprosy",
+          "after": "the laws of ritual lesions (nega’im)",
+          "heSha256": "d278df98e4157bdf59f1c14746ddf6d5cb86826151fb021e2899654bfa516188",
+          "enSha256": "7cf288207216d6556cbccd26f7f68b46592eb9d05d24a3061389ebcf9af680f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "ancient-natural-history",
+          "status": "note-not-correction",
+          "heEvidence": "חומט תחלתו בכעדשה",
+          "proposedNote": "The creature and size are terms of the ancient ritual argument, not a modern taxonomic identification or a medical claim.",
+          "heSha256": "2e340e88743854542c8c1032606e249ccadf4f68169ab750d651a8c452b6a0c6",
+          "enSha256": "1aaa73449efd26d26e1dfb20922586cbbb9d2f08ca3c96852b4deb4931b7f5ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3c3e95ce3b95c5ffd3bf89b273a175ec00e314557f7de52bb815584f88ccdba1",
+      "proposedDraftSha256": "d844fd322f53f197bd1a0baee487c564cbc4cd4663dff8e77053d28b5edfbe7f",
+      "textHash": "174aa3b3",
+      "reconstructedSourceSha256": "333562771d5f5ebd840fb1b4c5c30b894eb1c6d1dec6025dbda0eeceb0d49de6",
+      "words": 416,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs: omitted explicit daughter prohibition, analogies, essential Torah categories, chapter colophon and teaching limits, two rejected numerical proofs and final pedagogic reason, Creation boundaries.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "argument-scope",
+          "status": "draft-correction",
+          "heAnchor": "ולא במרכבה ביחיד",
+          "before": "nor may one expound by oneself",
+          "after": "nor may one expound to a single individual (the wording is clarified below)",
+          "heSha256": "7f26da3c805f776e0386e7f5a5ea3f60c423375a33f58fc9861c7995bfae316d",
+          "enSha256": "5ec95ceb21377142061db4532234589643cf57e7b4bb27c8b58dce5a918bf5a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "interpretive-gloss",
+          "status": "note-not-correction",
+          "heEvidence": "עריות בין בפניו בין שלא בפניו נפיש יצריה",
+          "proposedNote": "The passage gives its own rationale for restricted instruction, not an independently verified universal account of human psychology.",
+          "heSha256": "bcb5accc47a9c2002a67bc665a87ecb3401bddc40a42394d0535033c3f3b096a",
+          "enSha256": "6ed3967d0fd1171a49b916e32c61e2996710dc84c511734113304cd193b0c3d4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "legal-context",
+          "status": "note-not-correction",
+          "heEvidence": "מוזהרין על העריות כישראל",
+          "proposedNote": "The homily invokes the category of prohibited relations for non-Jews; it does not here establish identical details of every law.",
+          "heSha256": "83b3331204ecc9eebed6ce4182dcaeb37ea93fab9c39548f33945cfe600bce21",
+          "enSha256": "dc9f4563686e9488844d14ee44a60dffc674e4eb3cc51465cb73e4a110167063",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "491785fe56e06f28fc329837b93e3a501daaa32e69dd88f4d4ab51438a8f79db",
+      "proposedDraftSha256": "300f346a30458c363acdd00967fc35e76c628e46892d600fd8f8bab9588527e8",
+      "textHash": "27617fba",
+      "reconstructedSourceSha256": "eaf8405e63383e197394ae2aabb2db783535dc5d8211f536324d675aafbb36de",
+      "words": 707,
+      "rangeCount": 44,
+      "oldRangeCount": 44,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs: Adam’s dimensions, ten first-day entities, primordial light, ten creative attributes, world/sea expansion homilies, three creation-order positions and et interpretation.",
+      "translationIssues": [
+        {
+          "index": 14,
+          "category": "citation-witness",
+          "status": "note-not-correction",
+          "heEvidence": "אני אל שדי",
+          "proposedNote": "The English cites Genesis 17:1; the reader’s citation is 35:11. Both verses contain the quoted phrase; retain the reader marker and note the parallel.",
+          "heSha256": "7f182978c16e844460dbcb0f99d51fae88e4e208932e5949c9fed4ab38826ec4",
+          "enSha256": "5a25fe5220e3fb4de456d3e17b8d7d4dfdc4d0f5ed1a027e1435c85289918623",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "wordplay",
+          "status": "draft-correction",
+          "heAnchor": "ששם מים",
+          "before": "It is an acronym, shesham mayim",
+          "after": "He offers a wordplay, she-sham mayim",
+          "heSha256": "e967c31ce6207f15d1b80e683a44d9630272a6848ecd06964fdcb7db3cd4f94d",
+          "enSha256": "bb55af5030d5ff4529a8f85d03836a6e9e0b5cf02907b39808d111dfa3c76b39",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "interpretive-gloss",
+          "status": "note-not-correction",
+          "heEvidence": "אש ומים",
+          "proposedNote": "The combinations are presented as rabbinic wordplay and creation teaching, rather than a historical linguistic derivation or physical account.",
+          "heSha256": "e967c31ce6207f15d1b80e683a44d9630272a6848ecd06964fdcb7db3cd4f94d",
+          "enSha256": "bb55af5030d5ff4529a8f85d03836a6e9e0b5cf02907b39808d111dfa3c76b39",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "aggadah",
+          "status": "note-not-correction",
+          "heEvidence": "אדם הראשון מן הארץ עד לרקיע",
+          "proposedNote": "Keep the account attributed to Rabbi Elazar; the dimensions are part of a homily and not a modern biological measurement.",
+          "heSha256": "699e482d4a64462321fd9ce3e950ad834ad0557b2aae7ea17962086d98e3575e",
+          "enSha256": "e983c38c80357a24004d02b31339c873365d2355792523f96321a3b02a1de866",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ed581087f92cf157563102a4738ec0b3912164138b59c0a160d190b9ab4a6722",
+      "proposedDraftSha256": "bbfb2e52aedb80877cdd90c2430d7222e8a1d9012e95167583a8881e593e8eef",
+      "textHash": "a82df6d7",
+      "reconstructedSourceSha256": "4e5c73b72aace3606b8906119ef5aa5092f259eb867c64949277dd536fbd75ec",
+      "words": 729,
+      "rangeCount": 61,
+      "oldRangeCount": 61,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs: continuation of et exchange; parable; earth supports and their differing counts; two versus seven heavens, functions and proof texts, kindness and study, weather and David’s plea, Aravot and darkness objection.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "speaker",
+          "status": "draft-correction",
+          "heAnchor": "אמר רב יהודה",
+          "before": "Rabbi Yehuda said:",
+          "after": "Rav Yehuda said:",
+          "heSha256": "4f38b6065a615d75e4c793314997b85e4bfd56cf37e5054e22209a7e77d5cb5d",
+          "enSha256": "b19047aed6c107b7f5d4711b62bea025bc75adfa6be7bf1abd59e030336dd927",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "category": "interpretive-gloss",
+          "status": "note-not-correction",
+          "heEvidence": "למי שאין דרכו להשכים והשכים",
+          "proposedNote": "The king’s parable praises the unexpected early arrival, rather than making a universal statement about women or their habits.",
+          "heSha256": "2aace15ee664876fd7645c1333b6bb8f89dd2e2557e6491ac9ff6854b1c67112",
+          "enSha256": "726577ad941def3290822b81a6c01a39d0ee68500ce1526022344a4061c497b4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "aggadah",
+          "status": "note-not-correction",
+          "heEvidence": "הארץ על מה עומדת",
+          "proposedNote": "Rabbi Yosei’s chain of supports and the competing pillar counts belong to an attributed cosmological homily, not modern physical geology.",
+          "heSha256": "786f381b2b1cd82892451f460cf38c97ede30068a1485236f854e294635d8c7e",
+          "enSha256": "6bf9fc8903135dbff43bf34d4ca090d2e9748f7f37eebd75914ddb99d417c11d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "aggadah",
+          "status": "note-not-correction",
+          "heEvidence": "ריש לקיש אמר שבעה",
+          "proposedNote": "The seven named heavens are Reish Lakish’s interpretation of scriptural images, not a set of measurable atmospheric layers.",
+          "heSha256": "21914f3b62276f169507e9634387b2c184cd27aff02db13483a0dae7012b7451",
+          "enSha256": "55f3b74fdae696e908f69b06330d5ebb394e8df7ecc841522f949a2b41812b65",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "aggadah",
+          "status": "note-not-correction",
+          "heEvidence": "מאכילין אותו גחלי רתמים",
+          "proposedNote": "The coal imagery is Rabbi Levi’s homiletic warning; the word associations in the English are an explanatory gloss.",
+          "heSha256": "797a12c743bdb9846484cde2027a3f22ea44729b3ed1db19650b8be4997fa6cd",
+          "enSha256": "b81d5a887e3c44ccaca10376991234a310535a788e70dc2b6356f64844f342c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5fad8ccad879227b57d61347b73a6caff0184f09efe0be3eb2404ad34729f81c",
+      "proposedDraftSha256": "9d5b2193cfd217a892d108133014b4a751fa33ce8f2aa2b302298b975d3324c7",
+      "textHash": "8ce5e22e",
+      "reconstructedSourceSha256": "2ffc77faf3773e8bcd9da8c7756d38c425e5c074a35d2609d50e05e84b24483e",
+      "words": 547,
+      "rangeCount": 49,
+      "oldRangeCount": 48,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs: inner/outer chambers, speech limits and Ben Sira, Divine Voice addressing the king, five criteria, transmission restrictions and stories of teachers, Chariot boundaries, Ezekiel reconciliation and youth narrative.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "verse-citation",
+          "status": "draft-correction",
+          "heAnchor": "ואתה אמרת אעלה על במתי עב",
+          "before": "Most High” (Isaiah 14:15), but",
+          "after": "Most High” (Isaiah 14:14), but",
+          "heSha256": "d1b95b467c3555832bc9602b4f34a71f390ff0fbbc71eaefadc211abcbaffc4b",
+          "enSha256": "b682e8500862a9927414420d01811451d5cff771e1d4305d1666bbaddb1a9af1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "unsupported-gloss",
+          "status": "draft-correction",
+          "heAnchor": "שאני ינוקא דלאו מטי זימניה",
+          "before": "Therefore, he was punished.",
+          "after": "The narrative distinguishes his case because his time for such study had not yet arrived.",
+          "heSha256": "63e2823d6dcef88bcbdda37a4cd71ea185db70181119f087073174c98d7f85a7",
+          "enSha256": "300d9bef379edce1a6b576640bf96f8ed7f8e9d0527c40aabf88b9b7b2733b37",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "legal-context",
+          "status": "note-not-correction",
+          "heEvidence": "אין מוסרין דברי תורה",
+          "proposedNote": "The statement is attributed to Rabbi Ami; interpretation and halakhic scope require broader sources and are not established by this passage alone.",
+          "heSha256": "48cf1e32c55cb7739f391ba56734809f2de2bd6edca6ecbe6d5c0b80102b24bb",
+          "enSha256": "1e1cb48615832cc5e38868cf41a9fbf159b8052bdce6a79602ec987aa70ced70",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "aggadah",
+          "status": "note-not-correction",
+          "heEvidence": "מהלך חמש מאות שנה",
+          "proposedNote": "The distances appear in the Divine Voice homily aimed at the king’s claim, not as modern astronomical measurements.",
+          "heSha256": "72728eba44d16448240e50ae242bfbeec4b0e8c0587698281ede83a5c90257ec",
+          "enSha256": "02076bdab2e189e34998de92f0d6925ad7b91cb7e4f5c9d46d3b9145c27eacfa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ee9323957de65bfd7e72a52a5ec44ee011b5d9b8c8be8ced871d58782ab3fd21",
+      "proposedDraftSha256": "f9ffda914f118fe6f5dded6311686e8238b0a72fd5c05d1a1034d7294a3f6f99",
+      "textHash": "7d60b53c",
+      "reconstructedSourceSha256": "4ae696d73aa5d0ed9a81fdccf60b945170c4e8c96a84c016b9d6a62632776773",
+      "words": 622,
+      "rangeCount": 47,
+      "oldRangeCount": 47,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs: two hashmal wordplays, flashing imagery, storm and Nebuchadnezzar, Sandalfon, prophetic vision comparison, ox/cherub and contrasting wings, heavenly troops and River Dinur, 974 generations continued.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "חיות אש ממללות",
+          "before": "Electrum [ḥashmal] is an acrostic of this phrase",
+          "after": "Rav Yehuda reads ḥashmal through a wordplay on this phrase",
+          "heSha256": "ac1c7d15ba82cd2ef265ec9b7ba24e801caf4edfc206c5aff92c8f782bc77b9f",
+          "enSha256": "b9d10500d5c4c5acdf72d8a5ebf9ec449a9498dd12d02d45a8a0a9f35376ebcf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "omission",
+          "status": "note-not-correction",
+          "heEvidence": "הגבוה מחברו מהלך חמש מאות שנה",
+          "proposedNote": "The distance is a comparison in the baraita’s attributed angelic imagery; do not treat it as a physical measurement.",
+          "heSha256": "f208ceb12ffdb290ce4abf444d9e4c400d5b2489e0859fe4a70feae5f4d0ec71",
+          "enSha256": "8f5114804144c3b572136c71da56d06102d9ff46fc36476742b6dd2ee55de474",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "כביכול שנתמעטו",
+          "before": "so that they now have only four",
+          "after": "as the Gemara puts it, as though two wings had been diminished",
+          "heSha256": "300c4d74d0db2aced729b22e6b4e0316f8ea207439817d44a77ae82dfaf94fe2",
+          "enSha256": "ed0534c6a0f8577665f52583a36ef4e1b6f230e670f19c8a93a068a6402be514",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "aggadah",
+          "status": "note-not-correction",
+          "heEvidence": "שהלך לכבוש את כל העולם",
+          "proposedNote": "Rav’s reading supplies a theological narrative of Babylonian conquest, not an independently established claim of literal worldwide rule or ethnic inferiority.",
+          "heSha256": "73ee69135230c61df465a538b6d0b8658390bcece49376e614100158517186b8",
+          "enSha256": "9a5be6e2da7d71d2cd023c7d92e6abf6dac8469149dd650f7863fe2a46d7b690",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "cross-page",
+          "status": "note-not-correction",
+          "heEvidence": "דורות שקומטו להיבראות",
+          "proposedNote": "The narrative of 974 generations continues on 14a; do not treat this ending as a complete explanation.",
+          "heSha256": "68023c53bef35f92990241427499dc1c076e96a0f83c5ad59beb338e7e18346e",
+          "enSha256": "b1c2e8c5d30b7c5981f602ea384c12198b163ae68cbaa22246dd9a915e0f3f1c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
