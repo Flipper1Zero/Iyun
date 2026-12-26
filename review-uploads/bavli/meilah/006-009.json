@@ -1,6 +1,7 @@
 {
   "dapim": {
     "6a": {
+      "argSource": "Exact baseline annotations/meilah-9adbc1.json; reconstructed full map validates all 40 sides. Retain argument associations.",
       "ranges": [
         {
           "cat": "proof",
@@ -9,298 +10,347 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The overnight case distinguishes meat used before sprinkling from meat used after sprinkling. It announces respective liability and exemption; the status of blood merely ready for sprinkling is then tested.",
           "end": "g22",
           "start": "g14"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Infers from the baraita that merely collecting the blood, without sprinkling, does not remove misuse liability.",
           "end": "g35",
           "start": "g23"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "If the blood had already been fit and nevertheless liability remained, this would indicate actual permission to eat, not readiness for sprinkling, as the criterion.",
           "end": "g38",
           "start": "g36"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rejects the inference: the baraita concerns blood collected shortly before sunset, when sprinkling was impossible.",
           "end": "g47",
           "start": "g39"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Objects that by the same logic a case with time to sprinkle would not be liable, which seems wrong.",
+          "en": "Under the proposed reading, if sufficient time for sprinkling remained, the offering would be exempt from misuse. Why then did the baraita express the distinction as before and after sprinkling?",
           "end": "g55",
           "start": "g48"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Asks why Rabbi Shimon taught this distinction rather than a more precise one about collection before or after sunset.",
+          "en": "Why not phrase the distinction in terms of sunset, distinguishing blood collected in time for presentation from blood that had no time left for presentation?",
           "end": "g65",
           "start": "g56"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "To preserve the alternative, the Gemara reads Rabbi Shimon as distinguishing before the blood was fit to sprinkle from after it became fit.",
           "end": "g74",
           "start": "g66"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Brings a second baraita about piggul offerings, where misuse liability depends on whether sprinkling occurred.",
+          "en": "A parallel baraita of Rabbi Shimon distinguishes piggul offerings subject to misuse from those not subject to it. Whether its before-and-after rule marks actual sprinkling or readiness is contested.",
           "end": "g87",
           "start": "g75"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The analogous piggul baraita first states a before/after sprinkling rule. Whether that refers to actual sprinkling or merely fitness for it is disputed in the next lines.",
           "end": "g95",
           "start": "g88"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Infers from the piggul baraita that the fitness of eating the meat, not sprinkling, governs the mishna.",
           "end": "g112",
           "start": "g96"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Concludes that the baraita teaches that fitness for consumption is the criterion.",
           "end": "g115",
           "start": "g113"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "Rejects the inference: the baraita refers to blood collected too late in the day to be sprinkled.",
           "end": "g125",
           "start": "g116"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "Objects: if so, when there was time to sprinkle, the offering would be removed from misuse, which seems problematic.",
+          "en": "On this reading, if sufficient time for sprinkling did remain, the offering would be exempt. The difficulty is the wording of the baraita, not a demonstrated contradiction of that result.",
           "end": "g129",
           "start": "g126"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks why the baraita states a distinction after sprinkling rather than a more precise one about collection timing.",
           "end": "g140",
           "start": "g130"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "As with the overnight baraita, the possibility of reading 'before/after fitness to sprinkle' defeats the proposed proof from the plain wording.",
           "end": "g148",
           "start": "g141"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Brings a further baraita on piggul in offerings of the most sacred order and infers that eating fitness governs misuse.",
           "end": "g160",
           "start": "g149"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "Rejects this proof: the baraita may refer to a case where the priest did not yet sprinkle the blood.",
           "end": "g164",
           "start": "g161"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Objects that if sprinkling was done, the baraita's contrast with lesser sanctity offerings would be unexplained.",
           "end": "g172",
           "start": "g165"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks why the baraita contrasts sacred and lesser offerings rather than teaching the before and after sprinkling distinction.",
           "end": "g187",
           "start": "g173"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "The two categories illustrate opposite effects: bringing an offering into misuse requires proper sprinkling, whereas even improper sprinkling can remove existing misuse status on this reading, contrary to Rav Giddel.",
+          "en": "The proposed answer contrasts two directions: only proper sprinkling can introduce misuse for lesser-offering altar portions, whereas even defective sprinkling can remove misuse from most-sacred meat. This is contrary to Rav Giddel and is not a general ruling for every invalid rite.",
           "end": "g210",
           "start": "g188"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/meilah/build-review-source.mjs, not live reader readback. Loop i=2..41, cwd adaptation, stdout-only map SHA256 b869518425cc462e88c125b4f9415ba3ed33987c790de55136776daedec44715. Input SHA256 Hebrew 19676a143e57405bd2b099952515d0171a1f3e88f3455df4306fcef4ff2eaa6a; Davidson English 1678e79ab85120f3a472cfdb7ab376988570a4e6ec646b7134cdba6a24773727; merged Hebrew 924c9b38e36f62a3f1821e2865a1b991de08be835929d19860521d28b78fec03. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
       "status": "draft",
       "textHash": "09b735f6",
-      "version": 2
+      "version": 4
     },
     "6b": {
+      "argSource": "Exact baseline annotations/meilah-9adbc1.json; reconstructed full map validates all 40 sides. Retain argument associations.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Most-sacred meat leaves the courtyard before sprinkling and returns. Rabbi Eliezer holds the later sprinkling leaves misuse in force and does not establish liability for piggul, notar or eating while impure.",
           "end": "m18",
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Akiva says sprinkling still changes the meat's legal status: no misuse liability, but liability in the stated cases of piggul, notar and impurity. It does not make the meat edible.",
           "end": "m29",
           "start": "m19"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rabbi Akiva cites the case of a substitute sin offering whose status shows how sprinkling affects a second animal.",
           "end": "m45",
           "start": "m30"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "If sprinkling for one sin offering can end misuse of the other offering's meat, Rabbi Akiva reasons that sprinkling can certainly end misuse of its own meat that left the courtyard.",
           "end": "m71",
           "start": "m46"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna extends the dispute to sacrificial portions of lesser offerings that left the courtyard before sprinkling.",
           "end": "m78",
           "start": "m72"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "States the two sages' views on lesser offerings: Eliezer denies misuse liability, while Akiva affirms it.",
+          "en": "Rabbi Eliezer holds that sprinkling neither introduces misuse for the departed altar portions of lesser offerings nor creates liability for piggul, notar or consumption while impure. Rabbi Akiva holds that it does all of these, without permitting consumption.",
           "end": "m102",
           "start": "m79"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks why the mishna needs both disagreements when they seem to rest on the same principle.",
           "end": "g3",
           "start": "g0"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Answers that both cases are needed, since each alone would imply a different limit on the effect of improper sprinkling.",
+          "en": "Both examples are necessary. If only most-sacred meat were discussed, one might think Eliezer rejects defective sprinkling only for removing misuse but concedes it can introduce misuse for lesser-offering portions. If only lesser-offering portions were discussed, one might think Akiva accepts defective sprinkling only for introducing misuse but agrees it cannot remove misuse from most-sacred meat. The mishna establishes disagreement in both directions.",
           "end": "g75",
           "start": "g4"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Yochanan limits Rabbi Akiva to partial departure, since sprinkling is effective for the portion still inside. If everything left, that basis is absent.",
           "end": "g91",
           "start": "g76"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Asi cites a Babylonian teaching about intent directed at lost or burned material. Its literal reading seems to challenge, not simply repeat, Rabbi Yochanan's limitation.",
           "end": "g102",
           "start": "g92"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/meilah/build-review-source.mjs, not live reader readback. Loop i=2..41, cwd adaptation, stdout-only map SHA256 b869518425cc462e88c125b4f9415ba3ed33987c790de55136776daedec44715. Input SHA256 Hebrew 19676a143e57405bd2b099952515d0171a1f3e88f3455df4306fcef4ff2eaa6a; Davidson English 1678e79ab85120f3a472cfdb7ab376988570a4e6ec646b7134cdba6a24773727; merged Hebrew 924c9b38e36f62a3f1821e2865a1b991de08be835929d19860521d28b78fec03. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
       "status": "draft",
       "textHash": "53ab5456",
-      "version": 2
+      "version": 4
     },
     "7a": {
+      "argSource": "Exact baseline annotations/meilah-9adbc1.json; reconstructed full map validates all 40 sides. Retain argument associations.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Asi's reported baraita appears to allow piggul intent concerning lost or burned material. Rava will qualify that wording.",
           "end": "g4",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Objects that lost and burned portions no longer exist, so the teaching seems to contradict Rabbi Yohanan's view.",
           "end": "g13",
           "start": "g5"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks whether Rav Asi really held this, recalling his dilemma about intent regarding blood poured out the next day.",
           "end": "g29",
           "start": "g14"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rabbi Zeira invokes the meat residue case from Chullin. Attached residue can combine with edible meat for the measure, but has no independent food significance.",
           "end": "g46",
           "start": "g30"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Explains the contradiction: intent regarding blood that will be lost is ineffective, just like a fully departed offering.",
           "end": "g56",
           "start": "g47"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Objects that the baraita's wording on lost and burned portions seems to allow intent even for destroyed portions.",
           "end": "g63",
           "start": "g57"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rava rereads the baraita as material headed for loss or burning but still available, rather than material already destroyed or unavailable.",
           "end": "g72",
           "start": "g64"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Pappa explains Rabbi Akiva's view: sprinkling helps only when the meat left and the blood remained inside.",
           "end": "g90",
           "start": "g73"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Where blood itself left and was returned, sprinkling is ineffective: existing misuse persists for most-sacred offerings and is not introduced for lesser sacrificial portions.",
           "end": "g113",
           "start": "g91"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rabbi Akiva supports his view with the case of a substitute sin offering, where the first sprinkling exempts the second.",
           "end": "g119",
           "start": "g114"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rabbi Elazar requires the two sin offerings to be slaughtered simultaneously for one sprinkling to exempt the other's meat. Successive slaughter does not treat the pair as one body.",
+          "en": "Rabbi Elazar explains that Akiva's analogy assumes the two substitute sin offerings were slaughtered together. Successive slaughter leaves the second already disqualified, and sprinkling of one then does not exempt the other.",
           "end": "g135",
           "start": "g120"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Introduces a report from Rabbi Shimon about an encounter in the village of Pani concerning Rabbi Akiva's view.",
           "end": "g139",
           "start": "g136"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "An old man asks Rabbi Shimon whether Rabbi Akiva really held that sprinkling helps meat that left the courtyard.",
           "end": "g154",
           "start": "g140"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rabbi Shimon confirms that Rabbi Akiva held this view.",
           "end": "g157",
           "start": "g155"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Rabbi Shimon's Galilean colleagues object that sprinkling cannot make acceptable what is already unfit.",
           "end": "g172",
           "start": "g158"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rabbi Akiva replies that sprinkling does take effect even on unfit meat, asking whether his student does not agree.",
           "end": "g184",
           "start": "g173"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Rabbi Akiva's response begins with two still eligible animals, both subject to misuse, before showing what changes when one blood is sprinkled.",
           "end": "g199",
@@ -313,138 +363,160 @@
           "start": "g200"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/meilah/build-review-source.mjs, not live reader readback. Loop i=2..41, cwd adaptation, stdout-only map SHA256 b869518425cc462e88c125b4f9415ba3ed33987c790de55136776daedec44715. Input SHA256 Hebrew 19676a143e57405bd2b099952515d0171a1f3e88f3455df4306fcef4ff2eaa6a; Davidson English 1678e79ab85120f3a472cfdb7ab376988570a4e6ec646b7134cdba6a24773727; merged Hebrew 924c9b38e36f62a3f1821e2865a1b991de08be835929d19860521d28b78fec03. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
       "status": "draft",
       "textHash": "990fe0bd",
-      "version": 2
+      "version": 4
     },
     "7b": {
+      "argSource": "Exact baseline annotations/meilah-9adbc1.json; reconstructed full map validates all 40 sides. Retain argument associations.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Argues from the case of two sin offerings that sprinkling one exempts the other's meat, and by a fortiori, the meat that left the courtyard.",
           "end": "g36",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Reish Lakish cites Rav Oshaya's characterization of Rabbi Akiva's response as misleading: the stated example works for simultaneous slaughter but not for successive slaughter.",
           "end": "g56",
           "start": "g37"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Objects that whether the offerings were slaughtered together or one after the other makes no difference, since the other is unfit either way.",
           "end": "g68",
           "start": "g57"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rabbi Yochanan argues that Reish Lakish himself must allow a distinction between offerings treated as one entity and those slaughtered separately.",
           "end": "g78",
           "start": "g69"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Presents a case of two guilt offerings where the sacrificial portions were raised before sprinkling, and draws a conclusion.",
+          "en": "Rabbi Yohanan asks about two guilt offerings set aside as alternatives: where both were slaughtered, portions of one were brought onto the altar before sprinkling, and the other one's blood is presented, Reish Lakish must concede that the first one's portions are removed.",
           "end": "g100",
           "start": "g79"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Objects: if the two offerings form one entity, why must the portions raised before sprinkling descend?",
           "end": "g109",
           "start": "g101"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Ulla rules that a lesser offering's sacrificial portions already put on the altar before sprinkling need not be removed. That makes the removal of portions from the other offering evidence that the two are not one body.",
           "end": "g124",
           "start": "g110"
         },
         {
-          "cat": "attack",
-          "en": "Reish Lakish is silent, so Rabbi Yohanan refutes his opinion decisively by raising the difficulty.",
+          "arg": "a1",
+          "cat": "statement",
+          "en": "Reish Lakish offers no reply. Rabbi Yohanan describes his argument as having removed the basis of the objection.",
           "end": "g131",
           "start": "g125"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna opens by stating that sprinkling of most sacred offerings has both lenient and stringent aspects, and lesser offerings only stringent.",
           "end": "g143",
           "start": "g132"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Explains the most sacred offerings: before sprinkling the portions and meat are subject to misuse, and after it only the portions.",
+          "en": "Before sprinkling, both most-sacred meat and altar portions are subject to misuse. Afterward, only the altar portions are subject to misuse; both meat and portions incur liability where the laws of piggul, notar or consumption while impure apply. This explains the lenient and stringent aspects.",
           "end": "g172",
           "start": "g144"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Explains lesser offerings: after sprinkling, the portions are subject to misuse and all prohibitions apply to both, so all aspects are stringent.",
+          "en": "For lesser offerings, neither meat nor altar portions is subject to misuse before sprinkling. Afterward, the altar portions are subject to misuse, not the meat; liability for piggul, notar or consumption while impure then applies to both. Thus sprinkling adds stringencies.",
           "end": "g217",
           "start": "g173"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks why the priest may not eat the meat after sprinkling if it is his property, since the mishna only says no misuse.",
           "end": "g232",
           "start": "g218"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The first clause says 'liable for misuse,' so the next clause uses its parallel negative. No prohibition on the priests eating fit meat follows merely from that style.",
           "end": "g242",
           "start": "g233"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Quotes the latter clause about lesser offerings and reads it as the Gemara's basis for the same inference.",
           "end": "g274",
           "start": "g243"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks the same question about the meat of lesser offerings: why is it prohibited to the owners if it is their property?",
           "end": "g285",
           "start": "g275"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Rabbi Chanina interprets the inferred restriction as applying to meat taken outside. Rabbi Akiva gives later sprinkling effect for legal statuses and the timing of burning, not permission to eat.",
+          "en": "Rabbi Hanina reads the restriction as meat taken outside its permitted place. Under Akiva, sprinkling affects the departed item's legal classification and means burning is deferred according to the rules of burning, not that it becomes edible; for lesser offerings the introduced misuse concerns altar portions, not ordinary meat.",
           "end": "g298",
           "start": "g286"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/meilah/build-review-source.mjs, not live reader readback. Loop i=2..41, cwd adaptation, stdout-only map SHA256 b869518425cc462e88c125b4f9415ba3ed33987c790de55136776daedec44715. Input SHA256 Hebrew 19676a143e57405bd2b099952515d0171a1f3e88f3455df4306fcef4ff2eaa6a; Davidson English 1678e79ab85120f3a472cfdb7ab376988570a4e6ec646b7134cdba6a24773727; merged Hebrew 924c9b38e36f62a3f1821e2865a1b991de08be835929d19860521d28b78fec03. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
       "status": "draft",
       "textHash": "09111a82",
-      "version": 2
+      "version": 4
     },
     "8a": {
+      "argSource": "Exact baseline annotations/meilah-9adbc1.json; reconstructed full map validates all 40 sides. Retain argument associations.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Even Rabbi Akiva does not permit eating the meat that left its permitted area. The closing formula ends the first chapter.",
           "end": "g6",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Meilah applies to the bird sin offering from dedication; pinching exposes it to disqualification and valid sprinkling removes misuse while establishing liability for the stated eating prohibitions.",
+          "en": "The new chapter begins: bird sin offering incurs misuse from dedication. Pinching makes it susceptible to disqualification from a tevul yom, one lacking the completion offering, and overnight retention. Sprinkling its blood removes misuse and introduces liability for the listed eating prohibitions.",
           "end": "g33",
           "start": "g7"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Infers from the mishna's wording that the bird offering can be disqualified, yet cannot render other items impure.",
           "end": "g46",
           "start": "g34"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Asks whose opinion the mishna expresses.",
+          "en": "The Gemara asks which view the mishna follows and initially identifies the Rabbis, before presenting the baraita and Rava's alternative.",
           "end": "g50",
           "start": "g47"
         },
@@ -455,156 +527,175 @@
           "start": "g51"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/meilah/build-review-source.mjs, not live reader readback. Loop i=2..41, cwd adaptation, stdout-only map SHA256 b869518425cc462e88c125b4f9415ba3ed33987c790de55136776daedec44715. Input SHA256 Hebrew 19676a143e57405bd2b099952515d0171a1f3e88f3455df4306fcef4ff2eaa6a; Davidson English 1678e79ab85120f3a472cfdb7ab376988570a4e6ec646b7134cdba6a24773727; merged Hebrew 924c9b38e36f62a3f1821e2865a1b991de08be835929d19860521d28b78fec03. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
       "status": "draft",
       "textHash": "05bcac9d",
-      "version": 2
+      "version": 4
     },
     "8b": {
+      "argSource": "Exact baseline annotations/meilah-9adbc1.json; reconstructed full map validates all 40 sides. Retain argument associations.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Abba Shaul treats a tevul yom as first-degree for sacrificial food; Rabbi Meir treats him as second-degree and distinguishes sacred food from teruma; the Rabbis say he only disqualifies either kind.",
+          "en": "Abba Shaul grades the tevul yom as first-degree for sacred food, Rabbi Meir as second-degree for sacred food, and the Rabbis hold contact merely disqualifies both teruma and sacred food without onward transmission.",
           "end": "g24",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rava says the mishna could still fit Abba Shaul and Rabbi Meir at the Torah-law level. Their stronger grades for sacred food are rabbinic added stringencies.",
           "end": "g36",
           "start": "g25"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Meir's added standard treats him as second-degree food. The Rabbis read his impurity as weakened by immersion and distinguish disqualification from transmitting impurity onward.",
           "end": "g49",
           "start": "g37"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks why there is a prohibition on the sin offering's meat after sprinkling, if it is the priests' property.",
           "end": "g64",
           "start": "g50"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rabbi Chanina again reads the case as meat taken beyond the permitted area. Rabbi Akiva's effective sprinkling ends misuse but does not permit that meat to be eaten.",
           "end": "g77",
           "start": "g65"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Huna reports Rav's view that failing to squeeze out a bird sin offering's blood after sprinkling does not invalidate it.",
           "end": "g91",
           "start": "g78"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Adda bar Ahava reports Rav's contrary view: failure to squeeze out the blood invalidates the offering.",
           "end": "g105",
           "start": "g92"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Cites the verse about squeezing out the remaining blood, which supports the view that squeezing is essential.",
           "end": "g130",
           "start": "g106"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks what the verse means on Rav Huna's view, if squeezing is not essential.",
           "end": "g135",
           "start": "g131"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "The school of Rabbi Yishmael reads the instruction as applying if any blood remains, with no requirement to ensure a remainder. 'It is a sin offering' refers to the earlier sprinkling clause.",
+          "en": "Rav Huna follows the school of Rabbi Yishmael: squeeze out blood if it remains, but no requirement to leave blood for squeezing. The phrase 'it is a sin offering' in Lev. 5:9 refers back to sprinkling.",
           "end": "g148",
           "start": "g136"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Rav Acha son of Rava challenges the reading from meal-offering leftovers: would the same wording mean there need never be a remainder in that case either?",
           "end": "g171",
           "start": "g149"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/meilah/build-review-source.mjs, not live reader readback. Loop i=2..41, cwd adaptation, stdout-only map SHA256 b869518425cc462e88c125b4f9415ba3ed33987c790de55136776daedec44715. Input SHA256 Hebrew 19676a143e57405bd2b099952515d0171a1f3e88f3455df4306fcef4ff2eaa6a; Davidson English 1678e79ab85120f3a472cfdb7ab376988570a4e6ec646b7134cdba6a24773727; merged Hebrew 924c9b38e36f62a3f1821e2865a1b991de08be835929d19860521d28b78fec03. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
       "status": "draft",
       "textHash": "033b9868",
-      "version": 2
+      "version": 4
     },
     "9a": {
+      "argSource": "Exact baseline annotations/meilah-9adbc1.json; reconstructed full map validates all 40 sides. Retain argument associations.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Cites a baraita on the meal offering's verse, showing that some of its flour, oil and frankincense must remain.",
+          "en": "The cited baraita disqualifies a meal offering missing any of its required flour, oil or frankincense. It demonstrates that the full requisite portions must remain intact at the relevant stage, not that frankincense is left to be eaten by the priests.",
           "end": "g15",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Explains that the meal offering is unique because the word leftover is repeated, so this rule does not apply to a bird sin offering.",
           "end": "g22",
           "start": "g16"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Shmuel's father objects from a mishna on bird offerings, reading squeezing out the blood as a requirement for validity.",
           "end": "g54",
           "start": "g23"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Shmuel's father explains the wording disjunctively: pinching matters for both bird offerings, but the squeezing rite in the cited mishna refers to the bird burnt offering.",
           "end": "g62",
           "start": "g55"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Returns to the baraita of the school of Rabbi Yishmael: remaining blood must be squeezed out, but no remainder need be ensured.",
           "end": "g70",
           "start": "g63"
         },
         {
-          "cat": "answer",
-          "en": "A differing report from the school of Rabbi Yishmael makes failure to squeeze out remaining bird sin-offering blood invalidating; the Gemara attributes the conflict to two tannaitic transmissions of his view.",
+          "arg": "a2",
+          "cat": "attack",
+          "en": "A second transmission of Rabbi Yishmael's teaching says omission invalidates the offering; Rav Pappa identifies the disagreement as squeezing blood of the bird sin offering. The solution is two tannaitic transmissions of Rabbi Yishmael.",
           "end": "g91",
           "start": "g71"
         },
         {
           "cat": "statement",
-          "en": "The mishna states that a bird burnt offering is subject to misuse until its ashes are taken to the ash heap, with karet liability after squeezing.",
+          "en": "Bird burnt offering: misuse from dedication, susceptibility to named disqualifications after pinching, liability for piggul/notar/impurity after squeezing its blood, and continued misuse until removal to the ash place.",
           "end": "g119",
           "start": "g92"
         },
         {
           "cat": "statement",
-          "en": "The mishna states the rules for burnt bulls and goats, including misuse liability on the flesh until it is fully scorched.",
+          "en": "Burnt bulls and goats: misuse from dedication; slaughter makes them susceptible to the three stated disqualifications; sprinkling establishes the specified eating liabilities; even at the ash place misuse continues until the flesh disintegrates in burning.",
           "end": "g149",
           "start": "g120"
         },
         {
           "cat": "statement",
-          "en": "The mishna states that a burnt offering carries misuse liability for its flesh but not its hides, until removal to the ash heap.",
+          "en": "Burnt offering: misuse applies from dedication; slaughter introduces susceptibility to the named disqualifications; sprinkling establishes piggul/notar/impurity liability and exempts the hides from misuse, but the flesh remains subject until removal to the ash place.",
           "end": "g179",
           "start": "g150"
         },
         {
           "cat": "statement",
-          "en": "The mishna states that sin, guilt and communal peace offerings carry misuse liability only for their portions on the altar.",
+          "en": "Sin, guilt and communal peace offerings: misuse from dedication; slaughter exposes them to the stated disqualifications; after sprinkling, piggul/notar/impurity liability applies and ordinary meat is exempt from misuse, whereas altar portions remain liable until removal to the ash place.",
           "end": "g213",
           "start": "g180"
         },
         {
           "cat": "statement",
-          "en": "The Shavuot loaves are subject to misuse from dedication. Forming a crust makes them eligible for slaughter of the accompanying lambs; sprinkling those lambs' blood removes misuse from the loaves and establishes the listed eating liabilities.",
+          "en": "Shavuot's two loaves: misuse from dedication; forming a crust creates susceptibility to tevul yom and the person lacking the completing offering, with overnight retention bracketed in this source, and makes them eligible for slaughter of the lambs. Sprinkling the lambs' blood removes misuse and introduces the named eating liabilities.",
           "end": "g244",
           "start": "g214"
         },
         {
           "cat": "statement",
-          "en": "The mishna states the shewbread's consecration and rules on its crust and arrangement on the Table.",
+          "en": "Showbread: misuse from consecration; forming a crust introduces susceptibility to tevul yom and the incomplete purification status and makes it fit to be arranged on the Table.",
           "end": "g261",
           "start": "g245"
         },
@@ -622,7 +713,7 @@
         },
         {
           "cat": "statement",
-          "en": "The mishna states that after the handful is sacrificed, misuse liability applies to the handful until it reaches the ash heap.",
+          "en": "Burning the handful establishes liability for piggul, notar and consumption while impure, exempts the meal-offering remainder from misuse, and leaves the handful liable until removed to the ash place.",
           "end": "g303",
           "start": "g286"
         },
@@ -663,78 +754,89 @@
           "start": "g371"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/meilah/build-review-source.mjs, not live reader readback. Loop i=2..41, cwd adaptation, stdout-only map SHA256 b869518425cc462e88c125b4f9415ba3ed33987c790de55136776daedec44715. Input SHA256 Hebrew 19676a143e57405bd2b099952515d0171a1f3e88f3455df4306fcef4ff2eaa6a; Davidson English 1678e79ab85120f3a472cfdb7ab376988570a4e6ec646b7134cdba6a24773727; merged Hebrew 924c9b38e36f62a3f1821e2865a1b991de08be835929d19860521d28b78fec03. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
       "status": "draft",
       "textHash": "e22bebae",
-      "version": 2
+      "version": 4
     },
     "9b": {
+      "argSource": "Exact baseline annotations/meilah-9adbc1.json; reconstructed full map validates all 40 sides. Retain argument associations.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Objects to Rav's explanation from a mishna: a dislodged ember is not restored, implying an ember on the altar must be restored.",
           "end": "g20",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Answers that an ember has substance and so remains fit for the altar, unlike ash, which Rav's view can accommodate.",
           "end": "g35",
           "start": "g21"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Another Sage raises the objection in reverse, arguing that the mishna implies ash without substance carries no misuse liability.",
           "end": "g64",
           "start": "g36"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rabbi Yochanan can treat ash that is still on the altar like an ember. The source names the stronger case, an ember with substance, to say that even it is not returned once it flies off the altar.",
+          "en": "Rabbi Yohanan can hold that ash still on the altar is also treated as sacred. The text specifies an ember to emphasize that even an ember with substance is not returned after it flies off the altar.",
           "end": "g90",
           "start": "g65"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "For benefits from most-sacred meat before sprinkling, or lesser sacrificial parts afterward, Rav directs reimbursement to communal gift offerings. Levi directs it to an item wholly consumed on the altar.",
           "end": "g116",
           "start": "g91"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Cites a baraita that follows Levi, requiring that the money buy something wholly consumed on the altar, namely incense.",
           "end": "g134",
           "start": "g117"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The baraita supporting Rav distinguishes funds before and after the designated offering: before, add the repayment to the offering purchase; afterward, sin-offering funds go to the Dead Sea and guilt-offering funds go to communal gifts.",
           "end": "g166",
           "start": "g135"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The baraita gives communal gifts for the disputed meat and sacrificial-portion cases, and otherwise divides reimbursements by altar, Temple maintenance, and communal offerings.",
           "end": "g196",
           "start": "g167"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Objects that the baraita contradicts itself: the sin offering clause says cast into the Dead Sea, while the summary says buy altar items.",
           "end": "g223",
           "start": "g197"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The opening clause follows Rabbi Shimon, who would leave an unused sin offering to die if its owner already atoned. That explains disposal of the corresponding money, not a general spending rule.",
           "end": "g233",
           "start": "g224"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/meilah/build-review-source.mjs, not live reader readback. Loop i=2..41, cwd adaptation, stdout-only map SHA256 b869518425cc462e88c125b4f9415ba3ed33987c790de55136776daedec44715. Input SHA256 Hebrew 19676a143e57405bd2b099952515d0171a1f3e88f3455df4306fcef4ff2eaa6a; Davidson English 1678e79ab85120f3a472cfdb7ab376988570a4e6ec646b7134cdba6a24773727; merged Hebrew 924c9b38e36f62a3f1821e2865a1b991de08be835929d19860521d28b78fec03. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
       "status": "draft",
       "textHash": "3e397fc2",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
