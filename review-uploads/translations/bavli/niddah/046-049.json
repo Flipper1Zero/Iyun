@@ -1,0 +1,425 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "46a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "196588ccbd1c2e50d93dc5813c87c8375eb50716c07d725ee20974a0fe6d7361",
+      "proposedDraftSha256": "a73b2e377ac7fa469f3a438768b81eeb18b597d09994127e5d07b947bdbdf51c",
+      "textHash": "1bcb9cbb",
+      "reconstructedSourceSha256": "2c7923419c72b2cd4e53c405ae37d539f6ceb9fff6901f413a1f20f93ad8adcc",
+      "words": 427,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: age timing refutation, alternative baraita readings, differing presumption and evidentiary rules, Rav Dimi’s limitation and Rav Huna.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "age-category",
+          "heEvidence": "תוך זמן כלפני זמן",
+          "proposedNote": "The proposed reconciliation treats the intermediate period as before the threshold for the legal issue at hand; the clauses reflect differing ages under the two authorities.",
+          "heSha256": "e74e48ac313629507aabdca40d2d6fd8f3da4d780c77b8c53c30dcb88533e64c",
+          "enSha256": "0579f397157d73bd1c864fb5244936fac1af1f0216061a34f7c9f488d753812d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "certainty",
+          "heAnchor": "מכאן ואילך",
+          "before": "when she is already an adult",
+          "after": "after the specified age threshold",
+          "heSha256": "7b3313cd8156f06d5b21b0a2309501f02452f5b4264fc6f4aa8bedb8ec375995",
+          "enSha256": "ded05270a97abd89a8a267538ae761a4f3db93e0b4f9b6b82e8e1eac0b13c941",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "status": "note-not-correction",
+          "category": "historical-law",
+          "heEvidence": "הקדיש ואכל לוקה",
+          "proposedNote": "This is Rav Huna’s contested historical liability ruling, not permission to administer corporal punishment to a child.",
+          "heSha256": "5ef7963a962986929067cdf21e8a85ae657aa94cd5172c555183cc717350a3e1",
+          "enSha256": "dcb35e59d5782dcf7b6887255df8e566e146bcf8a0816d1a0018c7c96ce1e7c6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "46b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d7e8b571038c351c289816f43c6c54c793954205595d516d9fcdd5663daa844d",
+      "proposedDraftSha256": "d6cea0e0f95c78bd516b76289466fc8e0cdf50afed9fdd279382ccfe56c0f8ca",
+      "textHash": "f08e21b4",
+      "reconstructedSourceSha256": "d7b11b6299a54ad3fff9a1969cb21d75cccf746d7b45e995d7ebb1c8a14a27ce",
+      "words": 352,
+      "rangeCount": 22,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: baraita exclusion, liability alternatives, Torah/rabbinic consecration, annulment and teruma proof.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מופלא סמוך לאיש",
+          "proposedNote": "The disputed adult-equivalent status concerns the minor’s demonstrated vow understanding and consecration; it is not general adult status.",
+          "heSha256": "f9e0c19e6fa3dabd626ae10d252d1a7502f048305cfeb6b0842e14cca97af434",
+          "enSha256": "d228468be60f0c5a534edb934422e5ab0fdbd09131446cea18c9ddf41e42ebef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "אין ב״ד מצווין",
+          "before": "doing so,and",
+          "after": "doing so, and",
+          "heSha256": "a99982b672d23bd6d305a669363c0a3f1e0ee31503a62b5450156a42a0ba8e4a",
+          "enSha256": "b015d29d4f42689ae2e7cf439b4f5f2209cab3e1b1ac41bda6a501fbf68c47a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-law",
+          "heEvidence": "על דעת בעלה",
+          "proposedNote": "The conditional-vow analysis concerns the historical status of marital annulment, not endorsement of child marriage or loss of autonomy.",
+          "heSha256": "3aca2b51cf49d106f238611c21d70f0a07e7bcf9b6a172c5e35fc31e33a3c64a",
+          "enSha256": "131f503411de4c28c2009154c1842c8c818af84569d522d011d5111be51be365",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "47a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "588a5610d8c44e746e9a1eda21a1eeaf0cb52fd573438d601b2763fd0acb1828",
+      "proposedDraftSha256": "979c0eb89a94b2d3aac05c5dd59833e72f3baeaa3adb2712560968aa344ccb71",
+      "textHash": "b799369a",
+      "reconstructedSourceSha256": "3ff9b1e04cd63bb4be6f225fcfc721cd8297f9b1fb718567e15422bed8acf970",
+      "words": 356,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: mixed dough, collective entry, fig terminology, legal maturity stages, historical examination accounts and variant signs.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "legal-category",
+          "heAnchor": "כיון שבגרה",
+          "before": "Once she has reached her majority",
+          "after": "Once the legal stage of bogeret begins",
+          "heSha256": "c63c62951545f7a899f470a362a04d0c14b8280e9aa709c1649b9d3989c278d9",
+          "enSha256": "0e4de3b4119a16551e3b369128a70e67989b1bc754d996d079e9bdfe27c5d064",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דמי בושתה",
+          "proposedNote": "The payment is for humiliation in a historical slavery account. Compensation does not establish consent or justify the conduct.",
+          "heSha256": "68a8a9d231c7f9a228d51f32a8b05815988bf0d147dc760a57d998df46fc6571",
+          "enSha256": "066b19c5623b5586372b02307d612e78eb7d33b54416d064e121044be71d934f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "משיכסיף",
+          "proposedNote": "The baraita’s first reading is rejected as a sign of advanced age; Rav Ashi substitutes a different term. These are historical legal signs, not health advice.",
+          "heSha256": "b85f4bec132fc4eef51fc205f7ad2ed91e081cb91778bf725e3496797234a8d0",
+          "enSha256": "086a0e3e3f0560b3d58a31c5b41221a0d8d32be6995e63076b2e8d4f54dd445a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "47b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0c25feacc17b7e97e88e4c4a3b63efb1c2d9f161d7f3c6d806ce2f8be11f04ef",
+      "proposedDraftSha256": "e5e18a23f695764b93ed2f7d0d372b4fbbac92473d9355cddeb123c8d4bc6324",
+      "textHash": "df8ddeb7",
+      "reconstructedSourceSha256": "2395d62ae1fa47d09f28453ad57efb8495a301b039d70d7d7a514a3f882a7347",
+      "words": 470,
+      "rangeCount": 26,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: variant report locations, courtyard criteria, historical age categories and separate signs, full-year dispute and verse sources.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "והיא איילונית",
+          "proposedNote": "Ailonit is a historical legal category; the age and presence or absence of listed signs are not a modern fertility diagnosis.",
+          "heSha256": "c144c497dffbb4af7fe7a88f0c40f8ba754b3da21f233a1220cbfa60c8e49834",
+          "enSha256": "a7a2f45f6d41ab7ef2fcfa5749a8cb328a2a1b4b8a67c6b48efb948220a9e560",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "numerical-scope",
+          "heEvidence": "עד רוב שנותיו",
+          "proposedNote": "The Hebrew states most of his years; the specific numerical interpretation in the comparison witness is explanatory rather than supplied by this phrase.",
+          "heSha256": "305df72c99ddcbeeb7549abb6d6f5a125b7ebc5cd2ae098a9d5d7eb988f124bd",
+          "enSha256": "13565f33ed0b85ea36458d0b1f44055397c4ba7831e61324bb1195cd8c886a2f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "במספר",
+          "before": "According the number of years",
+          "after": "According to the number of years",
+          "heSha256": "66f420dad7787c6ebc14c3401462a5fdeb925fd1e053b5cd68b3610ca2d918fa",
+          "enSha256": "9fe385bdc8bef31a61f66c13291e89ecac7c1b6d96ad7c5825de7f4ee825a6a2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "70e30c285ed5ef69f6d156573d5f491ae56a92bea130a1b9495a53ea0020629e",
+      "proposedDraftSha256": "fd819846b1dfbb2c98b7eb88ac9ab9b01c2ca6927ef5b6a74bee4bb21384f46a",
+      "textHash": "331fa1a7",
+      "reconstructedSourceSha256": "480ae38a20c898f16b6d611b08f6573e991cf69ea95c5279b8b94ff36f597c72",
+      "words": 354,
+      "rangeCount": 23,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 paired segments checked plus blank-English chapter colophon: full-year counting, attribution correction, new mishna and verse arguments.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "time",
+          "heEvidence": "שלשה תבואות",
+          "proposedNote": "The point is that an anniversary-based two-year interval may encompass three crop yields; not every field does so.",
+          "heSha256": "71361807aa080e9a570d0d690aff7c63efee097c8f38af5dce9d9e7e8824075c",
+          "enSha256": "71af919a5c1ebe8b50aace4a6f73a1da9463257a365cb8908707456ef28ff88a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "certainty",
+          "heEvidence": "הלכה כר׳ יוסי",
+          "proposedNote": "The initial report is qualified by Rabbi Elazar himself in the next segment, who calls the interpretation reasonable rather than stating an unqualified ruling.",
+          "heSha256": "176f8288ab565efd67cd9c89ee9751f952c358bc164196acb8946feefe035343",
+          "enSha256": "39d553ab7b20a627fe451133edce6c376578f40f5e0a654bce77e4e9de7dfeb5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בעשות ממצרים",
+          "proposedNote": "The prophetic metaphor is cited for word order in a historical legal dispute; abuse is not consensual or a source of permission.",
+          "heSha256": "321bc724a01597993da0c521917703b62c8b807c6a89b9e7ccba4187d5f23f3a",
+          "enSha256": "e443847615412ebbc686b4485d6325b077d1327dfe6e164057bf0e02b5d8ad51",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Niddah 48a g157–g160",
+        "source": "הדרן עלך יוצא דופן",
+        "translationDraft": "We shall return to you, chapter Yotze Dofen.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "741d5ba09435d136bc79587a3f664c35c9ec1c44f57e68093132ce95211ba399"
+      }
+    },
+    "48b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d3c74998ac9c0f4f09822369b03c0f70bfe70ad24b7b590674bc58511f71cb92",
+      "proposedDraftSha256": "d9ec1cac92cbe0dc6cf4a2dcb9790f29f42b0f9032de1bac2cfa54d7111c1364",
+      "textHash": "b2e6f1e9",
+      "reconstructedSourceSha256": "b66f201b12ff83a413a8e18417b2d9ab5b8c55ca9dab4d13876b390cccd8763d",
+      "words": 361,
+      "rangeCount": 18,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: prophetic address, lower-sign analogy, historical observations, testimonies, presumption distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "לא הדרת בך",
+          "proposedNote": "The preceding page frames this as a prophetic address to Israel, not an accusation directed at an individual child.",
+          "heSha256": "2dfb0ce23eb50418d59b63ca5d42a55fec6790be0073a67bb197e92f4dcc0563",
+          "enSha256": "a1932c2ba7fd25c560b11da6fd58712eeb966a17ba3662976c99eb406bba5a4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "וחזר לאיתנו",
+          "before": "the right breast returned to its normal condition and developed normally",
+          "after": "the usual pattern was restored",
+          "heSha256": "4c54733569cd12ca3ac4359987535e8998403fa0c888a818be020faac5d5c256",
+          "enSha256": "ddf2555807ca513e89fead7a0cb044ffff1764bb5b7b3725bbafc9454400cc8a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-law",
+          "heEvidence": "שאין משיאין ספקות",
+          "proposedNote": "The dispute is about historical evidentiary sufficiency at specific age periods; it is not a general endorsement of inspecting children or excluding women’s testimony.",
+          "heSha256": "edcd1711c3ae609f498b94a580b02a7be4e6e82c1c7538ea60def03c594d331b",
+          "enSha256": "a35d1eb3db13f5d8b08720587e57441dc9a50b2d72d1115b474ed77fc03bd2a5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "49a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9ea90ae28dcf5fc5fd0753c01ef93410478d66b34701adecd50d12bdf8a38c58",
+      "proposedDraftSha256": "08862bffbf1fecddee153348840faf68ed9b8b9afa99d53fa9b4c4e1f6595fc4",
+      "textHash": "4fb8507a",
+      "reconstructedSourceSha256": "4b5dddd5878949f62e98f2908f231727505c61bca295d41f51b034f84e0006f3",
+      "words": 168,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: repetition, three implications, vessel-hole thresholds, practical distinction and first test.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "יחיד ורבים",
+          "proposedNote": "The stated majority principle is used to challenge the need for the repetition here.",
+          "heSha256": "6dd211722c43134c16b0aa22b90778fc8d8ee8e7af6043f1d5df9a9f1e076491",
+          "enSha256": "cb840a11d9b81894e1c344550e8243f4d48d99d940cfd3335252d5e276e111f7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל אבר",
+          "proposedNote": "The next side distinguishes the particular extra-digit case from ordinary aligned digits; avoid universalizing the tent-impurity statement.",
+          "heSha256": "60468f1b23106a00960baa9b39113b28b243cea1def5c77685405d3889e5f1d2",
+          "enSha256": "cb69a4ca085432c2afe3f2f642793c4a47f0df2a17e55a43775767aeceff7728",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "הבא גסטרא לגסטרא",
+          "before": "Bring another shard to seal the leak of a shard",
+          "after": "Bring a second shard beneath the first shard",
+          "heSha256": "899574761de00afd245f43ca3bf68eb4e022d2cd54194360e85f0978d3dec2be",
+          "enSha256": "e09ea34f3b1a02f1b378624791a51108bcd1985e4c5ff644bf22c75858211496",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "49b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7a2c2d3b37f77154b0e9d67005a9347d456ff97fe79880563625c67b258379b1",
+      "proposedDraftSha256": "c7f38127d327d8fb2e6d838e7096a9dda6c167204f2c6ab8a0b427b7f23c36eb",
+      "textHash": "9208cabd",
+      "reconstructedSourceSha256": "a4e1c0a3e247cdb11f3b01180a1600adf2b6b91e9ab8ef6bf954ef2863fcb5ba",
+      "words": 312,
+      "rangeCount": 20,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: vessel tests and pressure distinction, extra-digit condition, designated seating, two court eligibility inclusions and testimony.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "punctuation",
+          "heAnchor": "כופף אזני קדרה",
+          "before": "over,placing",
+          "after": "over, placing",
+          "heSha256": "663efdf982db49510284c91f4d72beb5f276709e52e316fcdf77e1073e7d8896",
+          "enSha256": "f3ce81ee495d909e81e18293b624f75587759e7c3d68afff7ea02096687ca4c4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אצבע יתרה",
+          "proposedNote": "The reported exception is clarified by Rabbi Yoḥanan’s alignment condition in the next segment.",
+          "heSha256": "3ec1090fad602d7336d2d37001bf7519d793510a7eb7f54cacf714119a2cc4df",
+          "enSha256": "8f2b0a882ca91dcf6a8cee1cc8ac801247041cb5633d1e5450b614b91b291da9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-law",
+          "heEvidence": "מטפה פסולה",
+          "proposedNote": "The expressions describe proposed exclusions in a historical lineage-based law argument; the conclusion includes both groups in monetary adjudication, not a judgment of human worth.",
+          "heSha256": "2c4b2326d61a350440aed51abeff11bc4ac767e31378ae8b596bf903e560db65",
+          "enSha256": "04ee435cfd4ae58adc2674419fd7069dc57ee5337f247b36863eb78c8e5e97a5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
