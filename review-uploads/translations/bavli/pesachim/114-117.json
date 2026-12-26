@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Pesachim",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/b/pesachim-3e3d6e.json",
+  "witnessSha256": "432101ee6d5d739eea76970dff7c5638c5f3b262db21896b10e863d1d75e2e20",
+  "readerURL": "https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json",
+  "readerSha256": "866121ad52266c3926a206a6c9710e9a4703b88267adc5076471c34dbed5c86e",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi (and Rashbam where Rashi ends), Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "humanSignoff": false,
+  "reviewed": [
+    {
+      "daf": "114a",
+      "segments": 10,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "114b",
+      "segments": 12,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "115a",
+      "segments": 9,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "115b",
+      "segments": 10,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "116a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "116b",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "117a",
+      "segments": 24,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "117b",
+      "segments": 21,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "ref": "114a:2–3",
+      "kind": "range boundary",
+      "proposedIndependentCorrectionOrNote": "g46 כי opens Ulla’s story and belongs to following segment.",
+      "referencedSegments": [
+        {
+          "daf": "114a",
+          "segment": 2,
+          "hebrewSha256": "ad52b980007dc991fe25027c8322d2548c55ac79c2b61487f8d25772be7d3c4d",
+          "englishSha256": "5890f58c4e9dcb685f359d758152d3f3d33370b4c6806be47b184c8a2a358675"
+        },
+        {
+          "daf": "114a",
+          "segment": 3,
+          "hebrewSha256": "1a5dd274bb957fc39fb58c5c35b7bace1a01824c0b45ceb57bb7f4e9a6107947",
+          "englishSha256": "410d0d2e1f57ff033db38508978ba50db26d2f1dd329b1d494a4b474b027fe70"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "114a:10",
+      "kind": "commentarial variant",
+      "proposedIndependentCorrectionOrNote": "Rashbam interprets vegetables brought before him, Tosafot prefers R. Hananel’s table reading. Preserved explicitly as interpretive disagreement.",
+      "referencedSegments": [
+        {
+          "daf": "114a",
+          "segment": 10,
+          "hebrewSha256": "465946e34c971bbd5b1422ef5e8f943293ec5496d8227c8b07d281b8d1555cac",
+          "englishSha256": "228530e7b18694428277ee48cad33a2d91335ee9765c2a3db2a6bb7fb5edc3ea"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "114b:3,7–8",
+      "kind": "boundary",
+      "proposedIndependentCorrectionOrNote": "g69 אי starts conditional answer, g163 מאי begins next question, not Rabbi Yosei's previous discussion.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "114b:4–5",
+      "kind": "omission in annotation",
+      "proposedIndependentCorrectionOrNote": "The first clause of the baraita validates demai, in addition to lack of intent and separated halves. Restored all three.",
+      "referencedSegments": [
+        {
+          "daf": "114b",
+          "segment": 4,
+          "hebrewSha256": "a0b48cdc24731a926e989c899fd58c42d47f87ae794d409e89d87e06a6661a8f",
+          "englishSha256": "7e19ff6878ff4eb1bae0c295ea23c6e4d2d740dd44964a6f67b4cb9b20f51209"
+        },
+        {
+          "daf": "114b",
+          "segment": 5,
+          "hebrewSha256": "c0184794f3adc15f10df76ac697a9756b812a61a62c5d3743a40fcedc076b92f",
+          "englishSha256": "abc84f7341ddd6e8ba5b2b1fb345d2d215f3c75ff101ba5cab0acc76ec6e5450"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "115a:5",
+      "kind": "commentary attribution",
+      "proposedIndependentCorrectionOrNote": "Rashbam names Pesach, matza, and maror as Hillel’s combined preparation; witness's base clause mentions matza and maror and next unit references offering. Annotation identifies commentary.",
+      "referencedSegments": [
+        {
+          "daf": "115a",
+          "segment": 5,
+          "hebrewSha256": "8a29899adb95aea190b062ec5e60cddae29a80684c274222f9a1e524deec6b8f",
+          "englishSha256": "074be74dd98d86e755a4710c255a76328e5a7eb8b9c2929a956a8b985c97b0d3"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "115b:1",
+      "kind": "source ambiguity",
+      "proposedIndependentCorrectionOrNote": "Kafa is understood by Rashbam as sap/poison, Rabbenu Hananel in Tosafot as worm. Witness presents poison and smell explanation as historical interpretation, not factual protection or safety advice.",
+      "referencedSegments": [
+        {
+          "daf": "115b",
+          "segment": 1,
+          "hebrewSha256": "d35b74f5e2359d67ca5ed6de1ed41fc5f6a6eef917ed3a20b6d971d54348d4a7",
+          "englishSha256": "26e55a67274ab1486cbacd0c93be0985e53697f5ade5f23d06a4149b595f9d36"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "115b:4–5",
+      "kind": "range boundary",
+      "proposedIndependentCorrectionOrNote": "g108 אלא begins next rebuttal.",
+      "referencedSegments": [
+        {
+          "daf": "115b",
+          "segment": 4,
+          "hebrewSha256": "84edda77aa070c97920e42d44c6b3fbc7f4b440278ca0b25d6ec7379fd36af0c",
+          "englishSha256": "9b50708a61a49351c1cd65b95b1ee97ea7fc55cc008b18f4906849c84886629b"
+        },
+        {
+          "daf": "115b",
+          "segment": 5,
+          "hebrewSha256": "5c9691d9fbab8b4b2a5475f77e8b65bfa3870032373aae04141100b79af84498",
+          "englishSha256": "67d3db680ba0d757cf081906116149c3eb2d5be7e388f3aac9ab1f6705d8e361"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "115b:9",
+      "kind": "commentary omission",
+      "proposedIndependentCorrectionOrNote": "Tosafot’s English field omits its resolution that the Abaye narrative only reports the beginning of his questioning; exact old field and independently translated replacement supplied.",
+      "referencedSegments": [
+        {
+          "daf": "115b",
+          "segment": 9,
+          "hebrewSha256": "d090db78240b7802cdd9bdf65fcaa5a1838ee18e06cf103d1d6edb697e734096",
+          "englishSha256": "a0c4aa8e567c2325bc2302377554314a68e884870cfa420173e02a84091bfa68"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "116a:2",
+      "kind": "medical-historical context",
+      "proposedIndependentCorrectionOrNote": "Kafa interpreted poison by Rashbam and as worm by R. Hananel cited Tosafot 115b. Ancient remedy and incantation described as historical, no medical advice.",
+      "referencedSegments": [
+        {
+          "daf": "116a",
+          "segment": 2,
+          "hebrewSha256": "0d769a0b52a94eaad099da9c96c5b1a0a2f77f70a133b53fd4242b0618869c1e",
+          "englishSha256": "9edc5de4d09dcda04ed94834370be4499b943b1483b475ffef14e733b94a266e"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "116a:6,9–10",
+      "kind": "textual variant",
+      "proposedIndependentCorrectionOrNote": "Main Vilna inserts parenthetical no obligation in Mishnah dipping phrase, aligned witness keeps initial once wording. Gemara explicitly quotes and revises both; annotations preserve sequence rather than harmonizing source.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "116b:8–12",
+      "kind": "reasoning",
+      "proposedIndependentCorrectionOrNote": "Rav Aha’s analogy proposes excluding blind reciters, counterexamples of Rav Yosef and Rav Sheshet motivate rejection of the analogy; do not imply final exemption.",
+      "referencedSegments": [
+        {
+          "daf": "116b",
+          "segment": 8,
+          "hebrewSha256": "7b2c77ca780db0c0b1b0a6c0af1c0df8e56f3046cceb7a44ae7ad4fc66aeb907",
+          "englishSha256": "06ea19a2d2e1e1b3e821bf6863fd6975203671cd5972a940a9117d9b6b36e8b8"
+        },
+        {
+          "daf": "116b",
+          "segment": 9,
+          "hebrewSha256": "37e20e6ba9277309a5551a4ef7f51564103f6b3fbc38f5ce7949927a483aaa90",
+          "englishSha256": "3702cde1e96f3d85100d9de47101365399ba3c70a7704e5c26f8ed72d7c415dc"
+        },
+        {
+          "daf": "116b",
+          "segment": 10,
+          "hebrewSha256": "0e1487de64a629d27e5f25b189b212964911fec31e493a7f0f5d016aeeb85a3a",
+          "englishSha256": "d95eca5b35e3e7c36b1efaa1864167329ddb9c1d78b4f035e468637f5f93221d"
+        },
+        {
+          "daf": "116b",
+          "segment": 11,
+          "hebrewSha256": "49bbf3af6a6fe3483dfd10b6013ff642553ef7150c510c9d1e1ecc7912196604",
+          "englishSha256": "f529744222a18fc9df281e8b0f8d05e03c2d85329c46d55a5e673b7fa8925dca"
+        },
+        {
+          "daf": "116b",
+          "segment": 12,
+          "hebrewSha256": "4ac387e0372a9365ecd96422cec8b3166335a78f593db6ad1e8e54fc0af6f0a1",
+          "englishSha256": "34a8f401a8bc639749ae24f557e120555eda3c42bd5b4c026ad9a520f12bf572"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "117a:1",
+      "kind": "attribution and segmentation",
+      "proposedIndependentCorrectionOrNote": "Separated exact Rabbi Yohanan via Rav Hisda, Rav, and Rabba single-word opinions.",
+      "referencedSegments": [
+        {
+          "daf": "117a",
+          "segment": 1,
+          "hebrewSha256": "dd3377b5be812c799aa5c8211b32a8f8a0b916665731e124293be441a92b4dd2",
+          "englishSha256": "369ffcca2f387bb0d516892ba346fa38c916d6f38ccd079eb0a318f87038f27a"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "117a:10",
+      "kind": "commentarial variant",
+      "proposedIndependentCorrectionOrNote": "Printed בבכי interpreted as location by Rashbam; witness treats as tears/euphemism for laughter according to Geonim. Neutral annotation preserves point about the idol during David’s era without choosing.",
+      "referencedSegments": [
+        {
+          "daf": "117a",
+          "segment": 10,
+          "hebrewSha256": "ccfc3f955cc674e0ce610ee1f6f54043e2052c4c07b85c294c743cc709bf9b0d",
+          "englishSha256": "8a83ad1819a579c75932d486a405f05014b1b52c44ece47c9951b8de7e885bca"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "117a:22–23",
+      "kind": "historical textual boundaries",
+      "proposedIndependentCorrectionOrNote": "Tosafot explicitly discusses alternate wording and chapter divisions unlike current Masoretic conventional chapter boundaries; retain source citations and describe traditional divisions.",
+      "referencedSegments": [
+        {
+          "daf": "117a",
+          "segment": 22,
+          "hebrewSha256": "07f19b8e0e989b7372c087675711a065f66e0005a226432d6871e9811e54f496",
+          "englishSha256": "9ac48306b59a2bb205210627aca76222a92d3cd49d5796b05059a2f294dc3fe4"
+        },
+        {
+          "daf": "117a",
+          "segment": 23,
+          "hebrewSha256": "f09e3e190913974f6e9c6a223d96322024f7849db3c9ad13b6a9065e81a4f9eb",
+          "englishSha256": "a7b5aecbb701694abf381e8d1e1a3e425edccd095ad3bfe72b5e74701f2278ad"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "117b:8",
+      "kind": "translation specificity",
+      "proposedIndependentCorrectionOrNote": "Witness says kiddush of Shabbat day; original קידוש היום means sanctification of the day and is not confined to morning kiddush in this context. Distinction documented separately.",
+      "referencedSegments": [
+        {
+          "daf": "117b",
+          "segment": 8,
+          "hebrewSha256": "b990b300b2ddda60643d41bf7d90869890b0e76a5d1f2fa9d2caa4d8edb30293",
+          "englishSha256": "0bb3fa10ebc6ba462d40e388561fb08509717972cef68676a898dc1cefb33bed"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "117b:19–20",
+      "kind": "reasoning scope",
+      "proposedIndependentCorrectionOrNote": "Split three clauses of the mishnah to distinguish cups and preserve Rava’s explicit rejection of inferring a universal Grace-after-Meals cup requirement.",
+      "referencedSegments": [
+        {
+          "daf": "117b",
+          "segment": 19,
+          "hebrewSha256": "08b3b49c6288c1c752d0040448daa2de7efe4a57a22e92e2d6406d94b3b90ffc",
+          "englishSha256": "f1ade5c784362add596435b857af6fb39b7afc921f7c72b691108137fd25ad6b"
+        },
+        {
+          "daf": "117b",
+          "segment": 20,
+          "hebrewSha256": "df8c92ab4021c67bbc68480b223db1d7456926f1f5d12cfec4269a79de8d9a6a",
+          "englishSha256": "cf0c3f4baef8f6b2b64e4242fd635cc23327ded22d9444f89dbe1fc981daa09a"
+        }
+      ],
+      "status": "draft"
+    }
+  ],
+  "method": "Source-reviewed every aligned segment; independent notes, original attributed witness unchanged."
+}
