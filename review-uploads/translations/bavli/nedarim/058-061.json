@@ -1,0 +1,420 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "58a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e1a40f7ee4469d2de3ac96cbaa1219b20afd2dd1d061b8653a337802b667214f",
+      "proposedDraftSha256": "66d273b119029d020f976ae6ed3182d04d8cfd1777ef62b4064c6396298d3680",
+      "textHash": "f0478557",
+      "reconstructedSourceSha256": "19ca45e1804322415c5afbded2dc74c195a484dbf7ffb2be60fc3cff88eb115c",
+      "words": 113,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: releasable restriction measures, Sabbatical produce and removal, tentative inference, leaf-growth test and alternative crushed case.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל דבר שיש לו מתירין",
+          "proposedNote": "The rule concerns a restriction that has a route to becoming permitted, unlike independent permanently forbidden matter.",
+          "heSha256": "d0d52df1a271127769308bd26c9dccd95ca7ad737c6f0f63bac3f3fa4fa4e7f8",
+          "enSha256": "6dd97d3877a1002f0ae682fc5dc6e742221eaf006f314798f73ddfab4d300617",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ודלמא הא נמי לחומרא שאני",
+          "proposedNote": "The proposed analogy does not establish lenient neutralization; the stringent-direction distinction remains.",
+          "heSha256": "f8080d702a5e60f6ecdff54ef4cd2df55147e87f376331c26c9c043d4f9454e3",
+          "enSha256": "9e9aa00479c77fa12819900c5bc1eea8154752d3936e74ae0cd2372bb1d7097e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ודלמא במדוכנין",
+          "proposedNote": "Crushing is a competing description of the original onion relevant to identity and mixture; this is not a definitive inference about whether every crushed food is inedible.",
+          "heSha256": "09e0d91e63a6c75c9ada6b095b6683cc6ad8a90275958a76a870e40faa9c99da",
+          "enSha256": "a0b5fb8f0004a4be3aab867a42c46f5244622abe4c68090aaeee042b51bee3fa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "58b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "df11c34f1bc9ff2096466dfb52c723b7312e414d433f1807cf8359c723bd12c5",
+      "proposedDraftSha256": "f10f34522c66825881a440fb6383d8fb2588145cd1b6fb3942b132bc803abb72",
+      "textHash": "83d01b2a",
+      "reconstructedSourceSha256": "feb77afbfa2bf85a3ac2f1f43db1756aa91c3ace6a914f2b294afd8239917e39",
+      "words": 104,
+      "rangeCount": 13,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: weeding with Samaritan and suspect owner, seed retention, rejected alternatives, soil distinction and tithing objection.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "חסיות כגון הלוף השום והבצלים",
+          "proposedNote": "These particular plants retain their original material; the text does not use the generic category to include every seed-grown vegetable.",
+          "heSha256": "c80c32e45c91871d042adb69af0f65d953935ee83e387aae3da93277d22ea464",
+          "enSha256": "00dc509e72a4e567f109a4b880347d5f1e966b83444e23b6074d8e9fe032db9a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "חשוד על השביעית קתני ... המנכש קתני",
+          "proposedNote": "The two responses rely on the precise subject and action in the baraita, rejecting crushing and separate-mixture scenarios.",
+          "heSha256": "5ed24bbe985823741b0234575f7008a143567d89178e606f91de22d4640a5783",
+          "enSha256": "d8b50055a121351cdf0f8462686a837e7ab820233def4f44712cf05ae5ae7ff9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "כעשר ליטרין",
+          "proposedNote": "The baraita describes approximately ten litra; the original litra retains its separate accounting despite the greatly increased mass.",
+          "heSha256": "a11a2934939c14c38d3af3aef68aca7ea7e8bf3ebd3bce252ea041201036cc81",
+          "enSha256": "17ba7af2e912dfe3365668025c478d047b3a6af77807e7d52f8ab6dae3404698",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "59a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6281cf694e92839ede239ec96f4f8ec49299f287b29ff46308ce9a5828a03767",
+      "proposedDraftSha256": "790d0bf56f8cbab4fd6c351cfa0039463870c7e89ceec2e44262e32bf46dc814",
+      "textHash": "4c027ad6",
+      "reconstructedSourceSha256": "2bf8537e31c08fb788a44e605aa869a53ec3dc9733ef64bf05a3740929cf002b",
+      "words": 187,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: harvest completion, vow dissolution distinction, teruma dilution, two rejected ownership scenarios, Rabbi Natan rationale, tithing challenge.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "פחות ממאה חולין",
+          "proposedNote": "The cited threshold is one se’a against one hundred se’a of ordinary produce, not simple majority alone.",
+          "heSha256": "9eb6edb0edccd052106ee60fc8a2c523fe62e3b2891ef55b29e80976d6f259b5",
+          "enSha256": "7e34bf6bf18df0e845ea5517a60c8ab721f0d88b4128f2ff456939015716971f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מבית אבי אמו כהן",
+          "proposedNote": "The inheritance scenario is an intermediate explanation specifically rejected by the price-deduction clause.",
+          "heSha256": "6a351a36e67851ea406c9679a9d105c4610b448c894913bc078fa10e8ef88841",
+          "enSha256": "c325c98877ea0cca0e0c5c3d48f38c7f6fb62fa59e51f4335a686cbe23a6c509",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מצוה לאיתשולי עליהן",
+          "proposedNote": "The distinction turns on a reason to seek dissolution under Rabbi Natan’s teaching, not an absolute inability to undo teruma designation.",
+          "heSha256": "e47b3e9cc13f6ad1b1f8040af44aed95a05258e510f3e313b67cfc179dcb6afb",
+          "enSha256": "812d1eb0de3aad3a55da7c54a3cd4e609d9064a8f3e1299bdd60ffc5ce88b7dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "59b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d8df73c9c096346b547c2bf915959f666eaa3bb2a613622e1f2882c081d2884c",
+      "proposedDraftSha256": "add7f83aad1efdfe5f4225082efa6af609337be7b75894c3cb8ee6eab636bf1b",
+      "textHash": "079891e1",
+      "reconstructedSourceSha256": "3fd103d6c359f3519d5283280630d2f40da4af425bbb327eecdc2eb6e6d26a53",
+      "words": 127,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 4,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "4 pairs checked: onion additions versus base, source attribution, active cultivation distinction, tithing exception and reprise of teruma onion.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אתוספת קתני אסורין",
+          "before": "it is those leaves that are forbidden",
+          "after": "it is that added growth that is forbidden, rather than the original onion",
+          "heSha256": "0bccbbdc19eba23681301087931f754aefe092a0b0b884d5a44ae805793a95db",
+          "enSha256": "e7065d1015acc44e2539671a74a8edf46fe68f957dd991b3eb92ecb6ffc723f6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "היכא דקא טרח בטיל ברובא",
+          "proposedNote": "The distinction of deliberate planting versus spontaneous growth is tested by the untithed-original case.",
+          "heSha256": "8b83845a508e9e5b943eca73ec75939b5dea5fc2c920f459285768aa66c1989a",
+          "enSha256": "c0c51ed4911d8c30ffd5bf17674c388b83002c5229aadec09e02782275c317db",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "והיתירא זרעי אינשי",
+          "proposedNote": "The explanation distinguishes the normal sowing of permitted material from the exceptional case of sowing untithed produce; the penalty is contextual interpretation.",
+          "heSha256": "87d3ca9e1ebd42b0614a627bb067e1e4dff027d5e8ba98aa2b78b0dafbdbf336",
+          "enSha256": "a999986ca0aa8c4eae4ccbeba31d24861390957bd0c3c469a5159f36dec216a2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "60a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "69d34191919d1b754567aae229dfe92bcd7a1fa514b5250f4f4b37697929d6cc",
+      "proposedDraftSha256": "ea096c9bf76d3cd450ff3cc5c55a480f7b0f497017d4d2d120284a425ed74c05",
+      "textHash": "250a18b8",
+      "reconstructedSourceSha256": "1aab455bb05232aa0a93418e2a8e385dafa49c0172679563ab937ccd66698f2e",
+      "words": 156,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 aligned pairs and the blank English colophon checked: growth of growth, majority requirement, calendar-relative versus rolling vows, Passover formulas and precaution.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "רבו גידולין על עיקרו",
+          "proposedNote": "The subsequent growth must exceed the original measure; the preceding suggestion of automatic permission is insufficient.",
+          "heSha256": "ca355e6f7d87bfe745076d42c34f733046dd65c9dca283d24f25d9b4a0cd02d2",
+          "enSha256": "a5ced52dd6e8317c43c53c4ae585d02d3dae6701ab256dad90cd2ac37018b57d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבי מאיר אומר אסור עד שיגיע רבי יוסי אומר אסור עד שיצא",
+          "proposedNote": "Preserve this received Mishnah wording while indicating Rav’s explicit reversal at 61b.",
+          "heSha256": "199c0aefdc72b102d5da892a8fa08b7909e1892fd61b2a7bfe5a034600e3092c",
+          "enSha256": "16d50ea577e215673f075fd448aaaf936033b9355349e33bb20a36e0df356d23",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "גזירה היום משום יום אחד",
+          "proposedNote": "The further requirement for dissolution functions as a precaution against confusing the two different time formulations.",
+          "heSha256": "40417c292ec0a93efdd19b945068980ab50fdc3d0e5abaf3d3a4e1ee4c231e12",
+          "enSha256": "40b1f34d6f19cba714471387fe9a1ec10908d34df2cc6db081be553fe8023534",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nedarim 60a g48–g52",
+        "source": "הדרן עלך נודר מן הירק",
+        "translationDraft": "We shall return to you, chapter Noder Min HaYerek.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "98e04ff2943ac94edff925f15d1de45416aa4e3e6a6c036b2e8350f3d69960e5"
+      }
+    },
+    "60b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1ab46ca7a92c703a8739111ad95456202dc01c7f2f64f9189734a64d1ac7b17a",
+      "proposedDraftSha256": "a60bdb247b9896d38854e4a9dd48e11086d85cd4a08cf49258237a7c90177ff1",
+      "textHash": "52e89c47",
+      "reconstructedSourceSha256": "f9b901388edc62f6c6635b743864626840f019b8637c4777e0768b9d27f50aac",
+      "words": 159,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: reverse precaution, Rabbi Natan, weekly and lunar-calendar wording, bare day dilemma, competing proofs, leap year.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "משמיה דרב [יוסף]",
+          "proposedNote": "Retain the bracketed patron attribution as transmitted.",
+          "heSha256": "8409b69d799b684f0942bc91e7a7f1d3771e90bba064c63a77008d6b81f0260a",
+          "enSha256": "88b9ab19121ec8282fd2080c3fdc8129d77cd4724bb37a8b745c8ef34a1aac55",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "יום ... כהיום או כיום אחד",
+          "proposedNote": "Bare day is contrasted with two unambiguous formulations; do not collapse it into a full twenty-four-hour period before the proof is established.",
+          "heSha256": "5a959107983bad8a4d776dc172539bac85b4669cac2aba024abff4acf3d73aa7",
+          "enSha256": "84f220c85562c10e5371a101bbed511a61bbab653d0a195b62324710d5cae6ba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מהא ליכא למשמע מינה",
+          "proposedNote": "The rival textual inferences cancel; both are proposed rather than rulings.",
+          "heSha256": "4c376e7cbe9ae98efa27ddf1f1fb734dc7b4e63658cbe9737086554eb9b8c4cb",
+          "enSha256": "a517297838f5bb10f8115e09bc0f8b0bf962dcf850479ed993446d21c7cbf60d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "61a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "abf4145a210be360c1af4fe353072d76dbae5569ad4fc2627194b3ec4d564870",
+      "proposedDraftSha256": "2f7527a375f54162b84ee22f19dfd19140fedf1605881cfc5330aeb6b2acdf9a",
+      "textHash": "f5ab9162",
+      "reconstructedSourceSha256": "7fc133fe3d27dac0b3a1b44504d8c4119f09d7a80a53218c7caea9d3644d4e2b",
+      "words": 147,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: leap-year rebuttal, Jubilee counting dilemma and baraita, competing biblical objections, ordinary-cycle reconciliation and opening Passover attribution question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לעולם דאמר השנה",
+          "proposedNote": "The leap-year example explicitly retains this year, leaving the bare day dilemma unsolved.",
+          "heSha256": "710c32ecaeff22ce92cc4098a3e90c93056c028c25dcfed583133d86101edf00",
+          "enSha256": "cca863660a3d9a5637ec5716cab3215600c4129ac22170cefd3388a3cbed7971",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ואי אתה מונה שנת חמשים ואחת",
+          "proposedNote": "The dispute concerns counting the fiftieth year in the ensuing seven-year and Jubilee cycles, not whether Jubilee itself is observed.",
+          "heSha256": "a2e716d6b4e02feff5c89cb839eceb53308eb8146659f3c789220702d30c7ee3",
+          "enSha256": "6fc4380c372836de57901ef0fcc63f2f9ffcd48e55a397f1d1270cb9be07410c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "למימרא דרבי מאיר סבר",
+          "proposedNote": "This inference follows the printed Mishnah attribution that is reversed in the next passage.",
+          "heSha256": "cd99f2cdafe099bdb9a1ae61f7d05fe89ecd2c8f511ee6d3803d6e2b46b938f9",
+          "enSha256": "e29a14296019550efd95dff49d64042be6c3f22cd359e6b4d490953ed21deb05",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "61b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cea9348cad437670ddf88c69d087ba3197dc52beea61e4a0926bb89c50ce24de",
+      "proposedDraftSha256": "ba02dbf060bd807564fe5bbd49801b7f875f39634cdb1ed53041a03652be325b",
+      "textHash": "d532958d",
+      "reconstructedSourceSha256": "1f0190324591c55da0161959f16ab231bc1adddac3dcf6bb0309526d8b6ff8ac",
+      "words": 198,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: uncertain daughter formula, contradictory attributions and reversal, fixed versus unfixed endpoints, fig/grape harvesting and majority endpoint.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שתי כיתי בנות משתי נשים",
+          "proposedNote": "This describes two groups; a particular four-daughter family is an explanatory example rather than a specification of the number in each group.",
+          "heSha256": "44f5a064edf7ea34998cb5a14ba25a1d75b2998f3c00584f2cb74a28ecf2a3c0",
+          "enSha256": "3beb59bc15b010c1fdbd87f2380a221b5681468a0bca533cd0cc131fee084107",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "מוחלפת השיטה",
+          "proposedNote": "Rav reverses the Nedarim Mishnah’s names; the independent baraita confirms Meir through the endpoint and Yosei until arrival.",
+          "heSha256": "7f4d4edd0bac32526101aaa0496eaeeca140a30eb3ef2ff4261198d3a8cb0c30",
+          "enSha256": "43baf17146c85ba3e91f94a226d3d0d2ee73be61d875f101498f3c9048289df9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "כי מירדדן",
+          "before": "when they are sufficiently ripe",
+          "after": "when they have become shriveled",
+          "heSha256": "2b28f385af618caefcc892cf88bef096d931ca05d3532d3a9338a44b7b95996f",
+          "enSha256": "acb0a3db4c6b369595eb2dc8872cb9e426ab6b5e18d8efb6ade4c8cc11ab3727",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
