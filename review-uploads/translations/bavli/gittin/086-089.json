@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "86a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e7533bb90bbd2691a62627c448439befda1383d7bc79e1449b00cae3772b5cb8",
+      "proposedDraftSha256": "4ba629b7a756eda7639535fd3d3f985f484768c223aae33f8a28d363a3b284ce",
+      "textHash": "d5a654f1",
+      "reconstructedSourceSha256": "3f2b83978cac2838d24e3e34554cbd7b43a9b1dc32e584dae87f8280e2a38676",
+      "words": 348,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: enduring divorce, manumission and historical medical digression, three defective documents, excluded cases and handwriting.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מאי אסותיה",
+          "proposedNote": "The historical remedy contains potentially dangerous substances; it is not appropriate clinical guidance.",
+          "heSha256": "d154c285274021b5f217218973efccc21cb8a73eed95701b6192bff1462651d1",
+          "enSha256": "28584675de84d0573c9dc84023311a7d7abc092b5659362c0bb6fd3497251115",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "רבי אליעזר אומר",
+          "proposedNote": "The pinned Mishnah reads Eliezer, whereas subsequent discussion uses Elazar; preserve each reading rather than silently normalizing.",
+          "heSha256": "3bd0288d124f20c25813e72d4008d9420708832f5d054222fc00384f8183b9dc",
+          "enSha256": "16afc0d1d7e8be334297d1e5a7f707be58099e3b4733679f135093580dccf1a0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מוקים לה כדרבי מאיר",
+          "proposedNote": "The resolution is conditional on the position requiring separation; the lineage distinction is attributed to Rabbi Meir.",
+          "heSha256": "778f490c031a4167aa413f0e4cecbecbc9e2e46e724a1fc385970989f86c7ba4",
+          "enSha256": "c57628452fe57aaa7e15c02aacfdcc27f280cc52a699c98bb8cac9a53a992a65",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "86b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6ff5a36375b24dffd97480d05b350c03a27a59bc82c61faab61a4bb94def767f",
+      "proposedDraftSha256": "0efdf682c7d71348bc5cb4c5e15bf1e340964706d7ccf574942f43cc0ee2ffe9",
+      "textHash": "4b5873b8",
+      "reconstructedSourceSha256": "5e00cc51ca5dfbde894c4571f55cc2c40793187013d8e6bd21ed573b371f0100",
+      "words": 566,
+      "rangeCount": 52,
+      "oldRangeCount": 52,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 36,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "36 pairs checked: handwriting and signatures, remarriage and children, ritual-water digression, monetary-document distinction, variant transmissions and mixed-up gets.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אמר ליה אסיפא",
+          "proposedNote": "Rabbi Yohanan’s handwriting qualification concerns the last clause, not the middle one with witnesses.",
+          "heSha256": "f4628ebc307cee62d309c8bf772d122a763ffa83214d6e64ee2d375600d61bb6",
+          "enSha256": "a30da84da6beac88aac87a501601afcc6ace0d9918360a8ed48f4beeb678479f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עד כזית",
+          "proposedNote": "The size distinction applies to ancient ritual purification-water rules; it is not guidance on water safety.",
+          "heSha256": "f952c64e9eed0ae177583d113775eaa12abfc8bdcb24e8e71535783b6689a5b3",
+          "enSha256": "779a8f3a7f68f3a361200716481f6d9e3778883567da809c0af1f3e6921817e8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 32,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "נתינה לשמה מי בעי",
+          "proposedNote": "Abaye’s argument is that the delivery witnesses need not identify which of the two documents belongs to her at delivery; it does not remove the distinct writing requirement.",
+          "heSha256": "922cdcf9db2e3dd6b8979f0725d968fa669f8bd866997fe9dbbf6d21195703ab",
+          "enSha256": "c41da962175111d8a35decfb182311bc8986cb28f2cec21db0805c65ccf905fa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "87a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9d67d66230c915314bee3f295775f2033c86aa081122a21641c034c8a3ab6f73",
+      "proposedDraftSha256": "9ac0b30f95608c31ae3bd10779ffe083b7cb5fbf38e05d749e712eee1e8ccf12",
+      "textHash": "659a0bd0",
+      "reconstructedSourceSha256": "2870df641c49480eb26d3aa776d72c4041a11e905e505d17350d339ef0125415",
+      "words": 435,
+      "rangeCount": 25,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: collective versus separate clauses, conjunction, date, individual documents, supporting baraitot and ambiguous signatures.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "נכתב ביום ונחתם בלילה",
+          "proposedNote": "The initial challenge assumes differing calendar dates; the response specifies repeated identical dates, so the challenge establishes no invalidity on that ground.",
+          "heSha256": "dd84d20a3c7d5260b3ae89f4b628bbe4d46a4729cf4da1b5e0cd5e592442c1b0",
+          "enSha256": "948775c425a3bc2c0103471e1511b26b6d9394aea6da133c63de6aac1f0c3d32",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ומשחררין זה את זה",
+          "proposedNote": "The ancient legal analogy concerns emancipation documents and does not endorse the ownership of human beings.",
+          "heSha256": "c7f9459fbd9cc3db7af204bcd4e6e3e9ed61addd23bc71182a2fa2387028bdae",
+          "enSha256": "f0a50249509cb3e91da7b1a356a73744ea95ba5d4fbed99263e6cf8ae226cee1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "האי בראובן בן",
+          "proposedNote": "The source distinguishes the first document and the other without explicit handedness; left/right designations in the witness may confuse the earlier Hebrew-direction example.",
+          "heSha256": "d407af353a9fef9bc06112ffbee34be4fd7ec2eb99b084726880f47696b7a475",
+          "enSha256": "03d5b2ef5ce5089e3e660766baf9b42c2664f3a1109e3f55e825db53d6ded06f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "87b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8753fa3352b48f6aa8db128adca9d97176378c002ee1b1b34a5717bda05a4c28",
+      "proposedDraftSha256": "6a2438d73c6df46e3d24621068c7378a372b9f9955e3e7a8d71f5a434b991843",
+      "textHash": "5d7f7e49",
+      "reconstructedSourceSha256": "9fb1cc4458f3ac013a8c64cdc4287bad51b5aaba50fd4f218ef3d3cc9ede0db4",
+      "words": 271,
+      "rangeCount": 13,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: signature marks, reversed order, mixed languages, column arrangement, names and documentary continuity.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דלמא גונדלית חתים",
+          "proposedNote": "The Mishnah’s stricter result follows uncertainty about the reversed order of names in the signature, not invalidity of Greek signatures as such.",
+          "heSha256": "792c8d1a65f9157047541e868a7b4977b8e6f052d3130692c259d065cb0ae9ea",
+          "enSha256": "4062a65814a332e5b96bbbf585457fd64a3cfef9a469d4513e310f2e9dc0054e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כתב סופר ועד",
+          "proposedNote": "The meaning of this terse clause is disputed; Rabbi Yirmeya on 88a reads it as the scribe’s signature, not simply recognizable handwriting.",
+          "heSha256": "1572fda949e0ca8c9ab19b7121f674692480962a2693c769aefa3349f9f374b6",
+          "enSha256": "bb83fefbe88d17bd1d6bac074a49879caab53ddbcb9b793503b8db7bc2fd23d8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "cross-side",
+          "heEvidence": "כשיש ריוח מלמטה",
+          "proposedNote": "The distinct answer for the second date is completed on 88a with space above the second column.",
+          "heSha256": "ea2fcd3fc66a1573f7146e33d42e0be8f5603622701584fbc0e17c7ee6ca8180",
+          "enSha256": "ab4a586756235fdd4374da0e864c57e155465fda9e69fa69a57ba78fa96260b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "88a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "16b40cadaceb122cc3daad73eb97f36d2d11e8bb0819e5d7b1ce01cbc373b708",
+      "proposedDraftSha256": "87e1ee571465aa950a96d2dc5958c9004c8596b6e51c51e4375ce59c5c19c909",
+      "textHash": "88ff19ed",
+      "reconstructedSourceSha256": "c6b4ca7141568136f669108f3e7b12585de700939afb4b7b6fb8cca44cd05035",
+      "words": 413,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: scroll continuity, signature orientation, scribe signed, ancestral surnames, seven royal courts and exile interpretations.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "חתם סופר שנינו",
+          "proposedNote": "The passage explicitly distinguishes the literal initial reading of the Mishnah from Rabbi Yirmeya’s interpretation requiring an actual signature.",
+          "heSha256": "582e7712ab6ddbc4be2aff43e12210ae2450521dcc8e1a13ae04f33a9f3f8bb7",
+          "enSha256": "5369b845bd98ff3c456dc04538b875d707b3b7d879e96015aa1026137b97d0b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "שבעה בתי דינים",
+          "before": "seven dynasties and their courts",
+          "after": "seven royal courts",
+          "heSha256": "785eb6f1184c49cefe3f2e3d57c48b389332bd87d989b0a214ed422ae9535bde",
+          "enSha256": "88d62ae022202d156acf5822a41a7df5ede21f070011c576260c94132b8042d5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "מאי קראה",
+          "before": "that it was seven dynasties",
+          "after": "the number of seven courts",
+          "heSha256": "76ad8f0898c80625d8e497c30d128cbfd4ca8eb252f466fa2eecd50c95ece5ba",
+          "enSha256": "0099b3e8a200f89bf76a2935b4d97470efa5a63f9fbe0a253a5b7e8ae76b76c6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "88b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "015341ebc9c78ab630762a9de16eaaec4afbfc2a51493829d02b0f2fa8ef7f64",
+      "proposedDraftSha256": "0bc34f4cef817c20376e6a5821d7126002c04997f7a3c5456e2c1200206f45fb",
+      "textHash": "49fd233e",
+      "reconstructedSourceSha256": "749af085784a1b17d2be102b1b9c4efd062bfafc26ee93ebb0b191daf6b1bc9b",
+      "words": 283,
+      "rangeCount": 15,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: numeric homily, historical compulsion categories, rejected rationale, delegated authority and qualifying rumors.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "גט מעושה",
+          "proposedNote": "The passage analyzes historical court authority and document validity, not permission to use physical coercion in contemporary relationships.",
+          "heSha256": "f77ba5b0decced363d16f9291c5169514fcffb1d64918c0f70c296ab76bbeb04",
+          "enSha256": "795d2b73d694796fd37c9152b0e8c4f05788a687f7a092e124f39265dc8a02d2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אמר רב משרשיא",
+          "proposedNote": "This rationale is attributed to Rav Mesharshiyya and his premise is explicitly rejected in the following exchange.",
+          "heSha256": "5a1d3f25e017d46d47dfa638d765368f24ea7000b1f2d19bf1330c4f457c9892",
+          "enSha256": "2949e9248ee9f4ffdbec69041b88cc85a7bb3e42a324d6c2038f4a57e1c17d3e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "cross-side",
+          "heEvidence": "מקודשת מגורשת",
+          "proposedNote": "Rav Ashi’s rule prevents a rumor from overturning an established marriage; the Gemara reads the divorce rumor as qualifying an earlier betrothal rumor.",
+          "heSha256": "dd933961359887f40ca1ffede6a836a98721f701e9c6c96aeb9ec1d151492052",
+          "enSha256": "4b00423bc4936de4051f2deb404b1b345cb0ea82d86fa182e49d7cac21a0d3de",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "89a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ab82d4a37ff81bb1335bee45e13ca7558ba0af4283b6cffb10da88091d29f52d",
+      "proposedDraftSha256": "7fd00d104180bb0754013cc7974b21c2560026aa9067d6f581af0bff1a25cfd8",
+      "textHash": "366755e1",
+      "reconstructedSourceSha256": "20f368e601174ef6877665ef22c06cc3943099f9d2461cc7a81e483a8de16182",
+      "words": 455,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: paired rumors, evidence versus gossip, circumstantial betrothal indications, later explanations, traced hearsay and local rulings.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הניקה בשוק",
+          "proposedNote": "The historical opinions about public conduct are disputed in this very passage; the ensuing response rejects gossip as a sufficient evidentiary basis, not a contemporary judgment of public nursing.",
+          "heSha256": "168e26aa820a27e43876553406bca7fbc06bf6136b97b0e11d0fd12b2c55cdfc",
+          "enSha256": "e1ea81a0ddb7300efe9fb1fa3b01baa3fb7a5746d3285cc7bf17b3a641dfc932",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דבר ברור",
+          "proposedNote": "Rabbi Yohanan ben Nuri demands clear evidence, distinguishing an allegation from the conduct the other opinions discuss.",
+          "heSha256": "b15663586730659fd2c0ba7b17c529698ee272b6257f1c36b1abc3304f036374",
+          "enSha256": "3f5ba8ecfbafdac8fc1077fdfbae42aface97b3b873a7799883aca62abcbade6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "והלכו להם למדינת הים",
+          "proposedNote": "This corrected report gives the rumor threshold when testimony cannot be obtained, rather than equating hearsay with established eyewitness testimony.",
+          "heSha256": "bf9e339525d8efdd143ec2cb63e32927d195108e08da8f709c3b6705bb450b59",
+          "enSha256": "b71a3770022a4fa192f64f8d694d5f01201a40ba9c583b6001fa0f57cc0241b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "89b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "51e3de9ac866caa7ab8bb2280a4bacc6d9b9cf0fe8c1e55fe06c3ba4f9cd4270",
+      "proposedDraftSha256": "a9cc2b0dc133a9b961b8fac5ee748ca2059ab98be3ebf21e1356221d61005470",
+      "textHash": "fd0b2731",
+      "reconstructedSourceSha256": "fd64cd4579b6539db1d26ad47e1e3aa20fb5af0a380c88d2d073f6245e06b755",
+      "words": 347,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: ambiguous identity, legal maturity, alternative explanations, court verification, witnessed second betrothal and two rumors.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לקטן הנראה כגדול",
+          "proposedNote": "This historical legal determination expressly distinguishes apparent maturity from legal capacity; it is not contemporary permission for child marriage.",
+          "heSha256": "1bf50bf40a8e823f06e300c6d0c3f91d504d7a5c390403fd534cc1e8efabc55e",
+          "enSha256": "19f62bf691f5494302386f903e24c87dca1207b0f16cf1665fce1914cea531f8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "alignment",
+          "heEvidence": "לא מצאו דבר על בוריו",
+          "proposedNote": "The pinned source places the negation adjacent to the preceding range; it belongs semantically to this question about failure to clarify the facts.",
+          "heSha256": "79ccdb6bdec4da1c6e0004d917ba6caa8e33e91b94e271d7f516cf43ff831fb3",
+          "enSha256": "9163a478c5cb76f8b5165d8af7c51bb8135fb058afb83f6193e120a1ce961df1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מותרת לשניהם",
+          "proposedNote": "Ameimar’s phrasing means either alternative after the required release from the other, not simultaneous marriages.",
+          "heSha256": "7aff42ff923bade7a348904bf5c97192a9c690b5537d34d9dead3c2047970032",
+          "enSha256": "4ec706d3146dfb1c34ae9de1f8a5aa8ce3a3e8c6402feb6077804a44585b1e53",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
