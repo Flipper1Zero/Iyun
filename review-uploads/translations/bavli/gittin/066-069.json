@@ -1,0 +1,459 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "66a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a3eaf070005cf8312bebfd14e8d4ed07e6d94c3ae85d1eecf1f5081bcbfc0f43",
+      "proposedDraftSha256": "3e4967246b47f39b656f1095f8bd2519fc2828af232144c30c5bc87cc3305d70",
+      "textHash": "f964269a",
+      "reconstructedSourceSha256": "2bdfdc9261f86b2221fe11e38d3aa95fc2f75e98c92e916322055342d3e44ba2",
+      "words": 366,
+      "rangeCount": 24,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: deathbed bequest and analogy limits, emergency document, traditional supernatural concern, subsequent intent and agent eligibility.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מצוה מחמת מיתה",
+          "proposedNote": "The proposed acquisition objection is not accepted; the actual difficulty in the following unit concerns the phrase from wine.",
+          "heSha256": "d3111c8adee44ca422d98e48f2018c821f38cb3daf4aae2e8717bb899bdbc17a",
+          "enSha256": "f80e3c8f61419052959aaf58cab3bd88b229cca939912a41aa7c1efd8d345841",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בבואה דבבואה",
+          "proposedNote": "The shadow discussion belongs to the ancient supernatural explanatory framework, not a factual identification technique.",
+          "heSha256": "2af7b6528951bb49dd5583f0e1ea798d367565198347479985148ee134ce712d",
+          "enSha256": "0a241a746de83e9955e7d33fd02abcc99f838d75b0a9aa04ebf4e6bc041286f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אם הוכיח סופו על תחילתו",
+          "proposedNote": "The tragic narrative is cited to illuminate inferred prior legal intent and is not an endorsement of self-harm.",
+          "heSha256": "7af0a75740ddd50bc33e1d6f5e68cb3664726efcd9237d5534531effa0114923",
+          "enSha256": "0ad1c881fe7a66d7d30634408aead4face9e27a583b9c0bf967003e62edfdb71",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "66b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3cc115af92af7b6cf9471f45728752506a19c3dc88c0ee9f45fc56ca6d020e39",
+      "proposedDraftSha256": "66408c8536922618f477f199470e701307333acbddd13351c01c104e7786b886",
+      "textHash": "38946746",
+      "reconstructedSourceSha256": "1084b12ef87f42fb33d712609bfc366040bb4a8a623f269cdb8da2277367365d",
+      "words": 336,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: court commission, all-signing condition, Shmuel’s dilemma, signature/text distinction, express delegation and cited Mishnah.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אי כתב ידן אי כתב הגט",
+          "proposedNote": "The uncertainty is the intended act of writing, not the independently stated rule about ordinary verbal delegation.",
+          "heSha256": "f57860833a5ca785325ca55cb95c03dd44e9bd595857748c64df4bfba5626cd8",
+          "enSha256": "d0a9f9fcc1e75d32b00e71198440788668ad1b57401e75f51b7aec9b1a832f64",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בי דינא חדתא",
+          "proposedNote": "A possible newly established court defeats the proposed proof from the learning requirement.",
+          "heSha256": "361185c31f1d7a81ad8241d9dc6c432b425fcb6c8bc37aeaceb43d9a551a6d72",
+          "enSha256": "e5c87673673f7f658a68de588a7d64bb4f536a70840aa3ed93cd6f8ebcd9ce2c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "cross-side",
+          "heEvidence": "נפיק מינה חורבה",
+          "proposedNote": "The objection continues on 67a; do not present the implied authorization as a settled rule.",
+          "heSha256": "37e2aad9ebc6e3a9f0905a9bd9faa14cb66868543619b0600b7735f7a86c4791",
+          "enSha256": "1eec31472e0787a459ba390b279168ce57d2804aa2c673ffaf1fc52c3982160c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "67a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9cadc22d2bfeb7e79e589968a23a1ffc263f75c5b7a4d9e782c06eeaf4b4a77f",
+      "proposedDraftSha256": "431ce36b3fab01f190abeaa97c366be243a15d979d491601a5d9348ac6c50c13",
+      "textHash": "d1305645",
+      "reconstructedSourceSha256": "3dc71e9c956646ebdb5b70c4514bcd689a836b7d971a16ecda8582ec80bbe434",
+      "words": 318,
+      "rangeCount": 25,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: signer objection, rarity, Shmuel/Rabbi Yosei distinction, sages’ praise, authorized commission concerns and competing views.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ובעל לא אמר הכי",
+          "proposedNote": "The potential substitution of a signer is a feared departure from authorization, not an allowed alternative.",
+          "heSha256": "334f0a27a60640ef0cf89de768bdb3012363fdfdb43dd0aa680b0fff3cc88b4b",
+          "enSha256": "6fc8260553413aed8fb4ddcd6a1253360787237c8a8a29ef9beeb3ab85323278",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תרתי אמר",
+          "proposedNote": "Rabbi Yosei’s two propositions are distinguished; Shmuel’s reported ruling adopts only the first.",
+          "heSha256": "8f263f3c3288c0b2b9588450fd2ba9de6be6072ed02210edbb5695888a0ee184",
+          "enSha256": "fc7a470fe148704789139fe56d6bcbdd0ff18ad601c9e83920859a9d85ff11d3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבה אמר",
+          "proposedNote": "The next side preserves alternative attribution for Rabba and Rav Yosef; do not silently resolve the transmitted variant.",
+          "heSha256": "13ec709a639b3338c527b66a0af32620fa11adfc6b47f4091632c2a70bdf063f",
+          "enSha256": "11d3b610a245224fc480848dbce1f5d350bf3d2e1cbb2adc92d316b73f55e06c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "67b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2140e87a95759b14af8c1bcb298fc2fa43b699a347714695fc2409daa9fb065e",
+      "proposedDraftSha256": "014598dde30529f458ccf3515fc2be41a59bb0d61d8568ab7d8624fe543ecc9a",
+      "textHash": "4d2ed37a",
+      "reconstructedSourceSha256": "55725af2e8e857f05150d9b4bd2219def899fa74eacd0fe54b9ee976e425de78",
+      "words": 486,
+      "rangeCount": 40,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: alternate attribution, group instructions, colophon, ancient capacity and fever accounts, Rav Amram and Rav Sheshet narratives.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אמרי לה להאי גיסא ואמרי לה להאי גיסא",
+          "proposedNote": "Both assignments of the all-versus-some distinction are transmitted.",
+          "heSha256": "5946e339143862a9fad9d2bf935e9960c981bfd116ca2b86eccec96d2db2d6c4",
+          "enSha256": "04b12b182a0e715301f5f12a121fa136e4ede5ec4f651bf06522d5b0e58cad45",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "רוחא קורדייקוס",
+          "proposedNote": "The historical description and amulet discussion are not a contemporary medical diagnosis.",
+          "heSha256": "85331e014e730a35d1e9d365be1d22a1faa0b562285197819120426c20f6f026",
+          "enSha256": "d6c10f67f8f68c3b300d698ee485d02f1910fed4af4410ef82b063bf1be2a203",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לשימשא עתיקתא",
+          "proposedNote": "This historical fever treatment material includes dangerous practices and should not be attempted; it is reviewed as ancient literature.",
+          "heSha256": "dbda2c60171ecc23ec180463ecce80bd87e55e82e163485b535fc37e88854039",
+          "enSha256": "d081853d0c5317fe191d9236141b39638dd9d1baa268876f02b254fdbf36076d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דחליש עלמא עילויה",
+          "proposedNote": "The passage continues the ancient treatment description; it is not safe or medically recommended.",
+          "heSha256": "b53b22dc9f41fdfab316e92740ffe9b4f2ce0a9d318ad57e1e2dd50db63298db",
+          "enSha256": "56fa662503bddf021cb1f5fac9f13b460ecbb1d92be4536b33b3a32d71432157",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Gittin 67b g138–g140",
+        "source": "הדרן עלך האומר:",
+        "translationDraft": "We shall return to you, chapter HaOmer.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "0d61cfdd00798b01ef5060464409378cb33ec164cb979a0201e69388436b20fb"
+      }
+    },
+    "68a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "51f103024ce65e1122791320ec806bcc9f63b46a192f4a1666a4cb49c50335ae",
+      "proposedDraftSha256": "2fdc6d6534c73180676967e5ed6293e4615f06a585435d4f54b1da931faffb77",
+      "textHash": "37a7782f",
+      "reconstructedSourceSha256": "a79462ba7dcefa2a8b47b2d05dcf0e2893d83a3ef461ef18315be7cab4eccba5",
+      "words": 398,
+      "rangeCount": 36,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: Rav Sheshet anecdote, Ecclesiastes interpretation, Temple construction aggadah and Ashmedai’s journey.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לקותא היא",
+          "proposedNote": "The cited skin-mark interpretation belongs to the historical narrative, not modern veterinary or food-safety diagnosis.",
+          "heSha256": "e6cc844d7b3e05ac7c18454c107d56da6e79ebbb7b1f241aeee92c53990b1c2f",
+          "enSha256": "694d6a4505e3231840e0ba1551937a7b5dd4af9a82ac04dcaf97c105caa9ab6b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "במערבא אמרי שידתא",
+          "proposedNote": "The passage explicitly gives two regional interpretations; neither should replace the other.",
+          "heSha256": "dc2975ebc271b4d862a754617b0aaf128b84ece2b89a8e2e1931934d119f6719",
+          "enSha256": "43b63cc5fe1e07df42d1e52279c8c5d763dc03798f16245e9db6a2daeac0d71d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שדריה לבניהו",
+          "proposedNote": "The supernatural capture story is aggadah, not practical instructions.",
+          "heSha256": "2901c8f6113a3a59b915b78622aeac575db471e4aaad430014b016858a24ee09",
+          "enSha256": "13ac38dfbe44b5cd0fca5d894e70714dbc3e3662f1addf13b1a16ad19dbf3552",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "68b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bc6e505cbba0ddcac46818c53bf0c4a358195fdd05c8b5649b6afcfc7ec72052",
+      "proposedDraftSha256": "89011e89882285ebb3ae4267ccaacea7b6af68f0e6471d497e4712c28cc8b110",
+      "textHash": "b4ff61ba",
+      "reconstructedSourceSha256": "e3d4d796087ee736b4f67b331c7953b152e6846249d38ad845e638e048ff63cf",
+      "words": 671,
+      "rangeCount": 46,
+      "oldRangeCount": 45,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: Ashmedai’s actions and explanations, Solomon, competing endings, scriptural readings and historical remedies.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אשבועתיה",
+          "proposedNote": "The episode concludes the traditional bird-and-shamir narrative about breach of oath; it does not endorse harm to animals.",
+          "heSha256": "e3be61b17362d99936e5351768b722393436d315e66e023da7d32dad7c79ac27",
+          "enSha256": "841bf4508ad0bf342ca3bbc277d5824ccaf3713f2fa998b117fd95473fa2cf33",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "שוטה בחדא מילתא לא סריך",
+          "before": "an imbecile",
+          "after": "a person regarded as lacking capacity in the story",
+          "heSha256": "7bd7997c0cd94013eb449f1aa86ee58b8f684d3a377a85aa7b2682a8c8ab45a2",
+          "enSha256": "4db34f4439a1e98802f9335f010df0b6c9af2e5a7323271c28d3e593a2adb886",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "חד אמר מלך והדיוט",
+          "proposedNote": "The two endings are preserved without assigning either anonymous statement to a named sage.",
+          "heSha256": "ec653ef7863f17f1b3b307b92bcb23c6be330ee14a962ed78220cb376f17ca34",
+          "enSha256": "818129dbd64cb22e2d6007ac38fbc21d3d7bc6732de98fbef612f41e13ad38ac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לצליחתא",
+          "proposedNote": "This purported remedy is historical, hazardous, and not current medical guidance.",
+          "heSha256": "0deefa636149415831debfa5a83b525c5cc5123594083cf68087bfc832776e2b",
+          "enSha256": "7fbb949af764b78062eccb1a3947f3b7b5cdb66deca5123fddac692f670c7b87",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "69a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "417246dbee61be80fcc449a6fd9fe8481a2cb35b257cb9f36b71f05315b06da4",
+      "proposedDraftSha256": "4530c394c12a141cbaf3e390a5a11a0d9c7fffd7b1c4a6116d10188b5826a705",
+      "textHash": "72460a06",
+      "reconstructedSourceSha256": "7ad5c127c552d4461b86facaf07755f4f1bd2dd9cd413aa8b374ff50244bfbc7",
+      "words": 440,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: historical eye, nose, lung/liver, oral and bronchial accounts; preserve diagnostic debate and witness variants without operational guidance.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לברוקתי",
+          "proposedNote": "The ancient eye treatment contains hazardous substances and must not be attempted; the text itself describes harm.",
+          "heSha256": "745fb466ef7ca634aedfc83620cdff346e4d35e9ca01ae23aa42ee45966fd590",
+          "enSha256": "8184934150c665ea52c6c286f7fa3fea2bedab806b765192e68e7cd8483bb877",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לדמא דאתי מפומא",
+          "proposedNote": "This is an obsolete diagnostic explanation, not a valid way to identify the cause of bleeding. Such symptoms warrant medical assessment.",
+          "heSha256": "b6bbdf044ae22173a3a850b07132ef0683b0eb8e58632175d3d85e333f23ab36",
+          "enSha256": "78166d079f5b49dc7ccf508a77630ea01451057fa5055639d843985bb975a685",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "דחבלי",
+          "proposedNote": "The witness records variant ingredient readings; do not standardize or operationalize historical treatment material.",
+          "heSha256": "e26aacc48e0940d439df94acfc978c952c391f9416e9126122aa95d5fa4b9ee3",
+          "enSha256": "567ac266762abd5fe8b3f803c196e03ada48bafa5015277113bc4d0a56a3bbc8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "כי פיסתקא דנישדור",
+          "proposedNote": "The pinned wording distinguishes two different size metaphors; this is philological evidence only and not a usable dosage.",
+          "heSha256": "86dc74562ee3c63b44df6180e82cfbfcea2d033d99252fbd0afd0ea4bf9aa362",
+          "enSha256": "ea99bcffb4beb9c1debd61c4ec7d2c36d166bb7c8c2a05513c8c454db5da57cc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "69b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f91fbd4f9983240d8a43294f818a4c0a7345c585244c62b1a64366066bde789b",
+      "proposedDraftSha256": "bd1f3e04406b11013fd404eab4298cd263fd59658cbb6fd2e3833a793cacef8b",
+      "textHash": "a18653aa",
+      "reconstructedSourceSha256": "33dd5e44007a7e8659adf7a267c4690b63b9aae9a7ff7409a55f7529856efc0e",
+      "words": 470,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: continued bronchial, heart, digestive, spleen, urinary and fever accounts; retained correction of symptom attribution and historical warnings.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אנא ליוקרא דליבא אמרי",
+          "proposedNote": "Ravina corrects the reported symptom attribution; the first proposal is not the one assigned to palpitations.",
+          "heSha256": "7cf1cfe58d584cc6667acd6538bb81f3e99893d0a2e2efaec6b4cb762404a1bc",
+          "enSha256": "0b232d9578a006b536790e57571e22f0fb3e83435333587fffd5c0ebce783bd9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לא אישתכח לה טחלא",
+          "proposedNote": "The anecdote is presented as historical evidence within the text, not reliable medical evidence or advice to ingest workshop liquids.",
+          "heSha256": "c3e16b95064c1c78e99e77a227e99660c8faf7eec453d1738d77ba8db52c1e55",
+          "enSha256": "b2b27c54abb01be939769f21d3932c1098206d10a35314075e82cf133d18be46",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לרושחתא",
+          "proposedNote": "The ancient preparation includes hazardous ingredients and must not be attempted.",
+          "heSha256": "c29f1c8c205337431a6055375c64d09a19b9582e6d3df71c35e9299acd690048",
+          "enSha256": "79c4ec8eafc31a32b62a7115365235c24bba505d1460cc20179705688a5d48ca",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "משום דמיעקרי",
+          "proposedNote": "The text’s own warning is part of the historical account, not confirmation that any of the other proposed treatments are safe.",
+          "heSha256": "adcb2e24cdd7c703431651ea254fbdff3161a34ce5b06bcb9cc108338668fb84",
+          "enSha256": "66f5e4e49de7fd9bbd328f410e4ac12ea8ac9d6f9120f9b4d932e70b30508825",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
