@@ -1,0 +1,445 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "54a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1436676cce36cdee88b5d2b722b32c1858b495ab34c895c2f530f54cd8b8dceb",
+      "proposedDraftSha256": "6bdbf0324e38efc49ee34e9ab8ccf27d8c381b5c96a3d76a0f34c52f3cf15978",
+      "textHash": "865ea849",
+      "reconstructedSourceSha256": "6473e87ffc102c01f83afea0e4f364b387a09e8fd976feeeeec005c5fd8e54d3",
+      "words": 288,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: planting, local practice, restitution, competing fines, sacrificial acceptance, tithes and vessels.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דייר בר דיירתא",
+          "proposedNote": "The exchange reports a disparaging taunt and reply; the cited point is the local seriousness of Sabbatical observance, not endorsement of disparagement of converts.",
+          "heSha256": "f8e56c71294214acf5d0dd5aae6a89ee43b47aa4bc8f46a3e2ad3c4882ab8e65",
+          "enSha256": "ebfe24cf861dd204329313e677a0443a921dbdbdd08190474c816a7a3013aebf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ואמרי לה כדי",
+          "proposedNote": "The alternative anonymous attribution and the corrected wording are both retained.",
+          "heSha256": "41621322fb6f6d74a0af13b263d26bf653522e317161089594120d2b5bde7634",
+          "enSha256": "3ba0eaef84f110a55c4fb524f1d6fc2e18a5a0d368f13c8869b7e1c6a97e9884",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קנסו שוגג אטו מזיד",
+          "proposedNote": "The argument challenges Rabbi Meir before the subsequent distinction about intended restitution.",
+          "heSha256": "94313786aae0b3318c9f2b31efe734d24431036460feda99330355646f647e89",
+          "enSha256": "693589e3992d7331f5b7ba453425f63b201af03d766f9e7c6f51f9a269f8c185",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "54b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "523049e84d53a429e9cbd6457a222ecb3230c688a4095e3a2cbcb9dd846417a3",
+      "proposedDraftSha256": "7908cb57f4c934577c029f057dfb1879939cc3cddbf19ccdc0f33adf6cb2dac5",
+      "textHash": "ab9ee22c",
+      "reconstructedSourceSha256": "771577ff7c966c0ee1b7b539ad9bd58e7af1058e3e9855e5c6c6997cca1851c2",
+      "words": 422,
+      "rangeCount": 26,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: nuts and saplings, priestly liability, Abaye and Rava credibility distinctions, high priest, scribal wages and divine names.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "חד בתרי בטל",
+          "before": "not more than one in two",
+          "after": "one forbidden part among two permitted parts",
+          "heSha256": "faca6d6f1e8d87ef1a2459faf48c9df988762f51541a075c61c0aa3c27250f15",
+          "enSha256": "60d3a57b81663fb8d73e785c5b3f2d841070dd20af6329014fbb3b02a5c4f1e6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ודלמא דחזיניה בפישפש קשיא",
+          "proposedNote": "The high-priest analogy remains challenged; it does not settle the earlier general credibility rule.",
+          "heSha256": "3bfdab12f3ffdac5b2117e73ab793d2d371ffaeef89942c16dffb9db8b0cc6ba",
+          "enSha256": "84f40053259b665c8a92d6914ec13ee03f1de4845e794eac7a2b9eb8a6155cf9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "source-type",
+          "heAnchor": "דתנן",
+          "before": "in a baraita",
+          "after": "in a Mishnah",
+          "heSha256": "67d3c82ea0d60ab5947e53f41aaa0849ff2118c3b640ca6f31bea530a69a22f7",
+          "enSha256": "69c966318d508cffcf541cf7e17732265d4706ac7a0d9b6b5e609fb2df7f2e43",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "55a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9bc04af19ec08c7fef959b73e323be7da867acd125a54a198cd3421b66e4a1dc",
+      "proposedDraftSha256": "ba2d41799ea821b98479499751a385c990563aa6c06e5637e4a20bb816838b65",
+      "textHash": "2028d7c4",
+      "reconstructedSourceSha256": "c5b01464d97f7f83189826a4bc814226e45b415d9a59be74b981026bbdfaa61a",
+      "words": 258,
+      "rangeCount": 29,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: scribal credibility, four testimonies, document validity, rabbinic teruma, restitution and opposing despair theories.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "החרשת שהשיאה אביה",
+          "proposedNote": "This describes a specific historical category of legal capacity; it is not a contemporary conclusion about deaf people or consent.",
+          "heSha256": "11a7dacfc5f45a04caae04cb0febb65edd968000f9370d984aad307a6334cfd9",
+          "enSha256": "a81c7dc45fbe6b559e4bd43a64e603eeea67a4293275a8d384ef0fa7ffaaee29",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לא בעינן דעתה",
+          "proposedNote": "This is an attributed historical document-validity argument, not practical advice to deceive or disregard another person’s consent.",
+          "heSha256": "add99b2ead7086e6c66229c821c95599ced10df53882bf1a607a63a8d2d99b49",
+          "enSha256": "337583ac250c936030947575cb665358b6ea6962170179488dcb3e53dcf959ec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "גזירה שמא יאכיל חרש בחרשת",
+          "proposedNote": "The first proposed decree is challenged and replaced by a case involving a hearing, legally competent wife in the text’s ancient framework.",
+          "heSha256": "05697d4696142cc4f3410b0d562a5c9e293b0eefb3182d132ab88da65fa34b2b",
+          "enSha256": "805ae3675a83322f4ae234ee2b70c54a3c0e62e8ac2fccf1d92a5ab3a4526611",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "55b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d46bdec34a4cd9aa4ae89c42bbcb51c8adcf2d0144e9e651b5c586c1b7630a1f",
+      "proposedDraftSha256": "f4a7df3131247bd757dea0fbf5d76ecf2154996f537b798e49a3c02ad6d904e5",
+      "textHash": "478b82dd",
+      "reconstructedSourceSha256": "93cd8cbdbf539244a0917e2c15440fef055ce56e12f57ad44d3916cd89ab7935",
+      "words": 426,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: altar reputation, consecration timing, Sicarius ordinances, coerced property and opening banquet narrative.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "נודעה אינה מכפרת",
+          "proposedNote": "Under Rav Yehuda the altar ordinance governs the disqualification of a publicly known theft; under Ulla it governs the acceptance of an unknown one.",
+          "heSha256": "00d94f49d01d0cd0e6e751481e7b01964c6e8b13861eacba2f00dec8e708f6d0",
+          "enSha256": "4998e3ed92eadd5d6f1b15b40027c62a226ab156932521675a15fa0a181fdd3e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כרת שעל ידי דבריהן באתה לו",
+          "proposedNote": "Rava explains the expression as liability resulting from a rabbinic change of property status rather than a distinct rabbinic punishment.",
+          "heSha256": "a3c92e258078989bcb509005cabd156702ee710ea0f50128d1d33068fa08e5ea",
+          "enSha256": "18cee0b4c44c507a3c3f1ecafab8404135e26f1fc7aa86951358e93ed7b35027",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אגב אונסיה גמר ומקני",
+          "proposedNote": "The coercion analysis belongs to a historical property-law narrative; it is not a modern rule that threats establish voluntary agreement.",
+          "heSha256": "5eae2cc6ac35316128a22fa4e042201f322df314c941d57fc1484ca5846eaa6a",
+          "enSha256": "ff3a2f0cfd9b9ac1944fdf89d5a7ee8ea250cff7dbbdeac1d7a312547d86a19d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "430591a63479f23d336cc97308a44f5c533b2d47c3e6d7aaa89bbdc4228c67bc",
+      "proposedDraftSha256": "b3cf987a63a73b131953fdac16d8fcb256733bd5846111d7357f9afdcd37aace",
+      "textHash": "dd2fe593",
+      "reconstructedSourceSha256": "1db8dbd3d9238ecbdc412181c5429c202cebac61ff497f8e2601af87a378a53d",
+      "words": 629,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: public humiliation, imperial offering dilemma, attributed criticism, traditional siege narrative, benefactors, famine and Rabban Yohanan’s departure.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ענוותנותו של רבי זכריה",
+          "proposedNote": "The criticism is Rabbi Yohanan’s attributed interpretation of the aggadah, not an independently established historical causal account.",
+          "heSha256": "c1cea051d1f68ed4837ad0fade594c869ac18e036d149ecfab771eb193b5e8c2",
+          "enSha256": "7f88714de7eadd17e850b0f89f58abea0255bced939f4524796a39e732c6f77c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נקדימון בן גוריון",
+          "proposedNote": "The names and meanings appear within the traditional narrative, including two forms of explanation for Ben Tzitzit HaKesat.",
+          "heSha256": "dcc3234fc25fd10f9bc75b61f23bb7ea572e8e031c02f897de71779b97bf0940",
+          "enSha256": "a98ebb3bab0602e6da0d4b93c5397626531851c89d35760587a0a5aa216d34f1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "איכא דאמרי גרוגרות",
+          "proposedNote": "The two narratives about Marta’s death are alternatives; the fasting episode is literary context, not nutrition or medical guidance.",
+          "heSha256": "acfa04ce237faf42c99cdd89c135f30bd86e3f3856c3f6583340f8c78cc02e53",
+          "enSha256": "c1c1e72bb50a3abc5c3a913b26964c6f4e538799d66d90bf0c827e7849feb800",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e7f29618238b0fa9072a7351efeea070b52dde7fc2bc4a0c0a14e1371db91524",
+      "proposedDraftSha256": "29f9d172584c20a85412baef2ef86334596035f60f13ae85db4b1d752d6b45dd",
+      "textHash": "5fda6cd6",
+      "reconstructedSourceSha256": "09d992545fb4fb27530d291f7269d14a9dbfd8dc9a97a4e56a39fecbacc9e1b0",
+      "words": 675,
+      "rangeCount": 39,
+      "oldRangeCount": 39,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: Vespasian dialogue, Yavne, Tzadok, scriptural readings, Titus aggadah and Onkelos dialogue.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שמועה טובה תדשן עצם",
+          "proposedNote": "The shoe episode uses scriptural imagery in an aggadah, not medical advice.",
+          "heSha256": "31c7717550ab3dfcdbf23be50ef6d72010f78e3c06bbb0ca312da33533e53e80",
+          "enSha256": "8a152302fc03b15a7f2332100a66cfc7dcc4c43f2483ec920e3fd380e4c68e54",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דרווח מיעיה פורתא פורתא",
+          "proposedNote": "This is a traditional recovery account and is not a safe contemporary refeeding protocol.",
+          "heSha256": "d821f25eab66a84e7e4f334a1a7db4c776cb57972355c7a522bcccd720281926",
+          "enSha256": "817c47562ae69bb43d9f2fbcea7a6da9a25a36f9a904b97b49adddc3e057e8cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בריה קלה",
+          "proposedNote": "The creature description functions in a legendary narrative, not as modern zoology.",
+          "heSha256": "8ed695287e282518cc2678e94fa3d14b30e0e4764041263fda279415b6c1c1d1",
+          "enSha256": "f36258873f53bfd41ab94f1709eb57083d136a6181747a70b52c4e38346974a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אמר ליה ישראל",
+          "proposedNote": "The counsel attributed to Titus is part of the traditional dialogue and not advice to act against Jewish people.",
+          "heSha256": "24f3a3a686413625e52175ef8025768b9e8cfc281ecf6fee04440cfb78f75630",
+          "enSha256": "bc733125c3ac044c571180a53e07b0c197ea81ebf65ad53e2e679e9d21681a08",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "57a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cab91aab565c177532623cf1c9e2c371b94e3b3fabf0513ccd106d468d1fa65b",
+      "proposedDraftSha256": "c73260c575f084a684f36bd4c74252150517d527a651cac62514531965fcf079",
+      "textHash": "d8099d73",
+      "reconstructedSourceSha256": "6e27bd7aeab3ab84521538e5be9a011d6993d35e3d126b24961a741447102daf",
+      "words": 788,
+      "rangeCount": 43,
+      "oldRangeCount": 41,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: variant dialogue, humiliation, King’s Mountain narratives, place names, captive couple, local adjudication and Beitar lament.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "source-variant",
+          "heAnchor": "[ליש\"ו] בנגידא (לפושעי ישראל)",
+          "before": "raised Jesus the Nazarene from the grave through necromancy",
+          "after": "summoned the third figure, designated in variant readings as Yeshu or sinners of Israel",
+          "heSha256": "f543f80828e55c646967c41877aab4154cffabad74cd402fe7605e590ecae4cd",
+          "enSha256": "0e32c52f01c9906be0edb868c2a7311ac9647fe7bb08fd6000dcd40cf98d6a0b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "ויולדות נקבה באחרונה",
+          "before": "give birth to girls",
+          "after": "give birth to a girl last",
+          "heSha256": "34b7e5c8c4539582bd45f3cf2bda1369d75e0ed84d8739071dad29c3fc23e69c",
+          "enSha256": "cde511fd8bbc21826259e6d4019d8c385fe8981a0d98ab0ac3f3325d22df6c0b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ההוא צדוקי",
+          "proposedNote": "The pinned text specifies a Sadducee; the English witness uses a more generic designation. The traditional account is not a demographic estimate.",
+          "heSha256": "5f83b5873b420f77365ffca62ce6a5d6ea61d2c44a1b7fff5d1cf5eae0d911a3",
+          "enSha256": "a2347c6384c2e43b6ab337459aa94cc81c5eaea2ec4a5f53c7241b24c7949654",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כך מקובלני משמאי הזקן",
+          "proposedNote": "The evidence identification is represented as an ancient tradition in a narrative, not reliable modern forensic advice.",
+          "heSha256": "8cd2f503d92069f8745440282cb15b5fa5c22e8ed8ccdbe31473f55df1ee7b5c",
+          "enSha256": "b0af70d54d5635d35f02a4bd2f01f0de2a36935ffa0edb4296701601e0e1e5d2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "57b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "706b1bcfbb42d412de3fae958213ca1851a6cac1abd099eb58aaebd5e5015d23",
+      "proposedDraftSha256": "b32c2122901d094c2b699563403dfb0dd10b367a70d3f411f66b63fa6f909c12",
+      "textHash": "39b14225",
+      "reconstructedSourceSha256": "26c63ed04ce53f964bae5c7ce35fdc1378caa9dcfe39cab27b2fe8f00e90d9c5",
+      "words": 824,
+      "rangeCount": 32,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: Zechariah lament, repentance, descendants, scriptural exposition, captive tragedies, the mother and sons, and alternate readings of the Psalm.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "סח לי זקן אחד",
+          "proposedNote": "The passage presents a traditional report transmitted through an elder, rather than independently verified historical statistics.",
+          "heSha256": "7ddcc8d530a57ef9545114ea19e7c85eb5b19b259103218059a741d329ac4540",
+          "enSha256": "08d6f4dc0837ac01d67a12ef637d07bdcf08f7200ecfe1bf730e16a71b413113",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ואמרי לה",
+          "proposedNote": "Preserve the alternate transmitted reading and attribute the account to the homiletic exposition; do not treat its figures as verified history.",
+          "heSha256": "fca9eba4bd43ace1fcd12cb677ed6d24c4c4e6daf28b31777196a783a06984b9",
+          "enSha256": "57a2cd09a5c6c770f62e19b8d39e97653695db4490391647cf585a2f583c02cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שנשבו לקלון",
+          "proposedNote": "This tragic account of coerced children is framed as lament and historical religious narrative, not a recommendation for self-harm.",
+          "heSha256": "c67c0e82060530c6b260f115e55c4e0395c1400eedc146cec9d773032f770cfe",
+          "enSha256": "abe07a0eee30ab444ade3cce18d03300f05d79686789387a13ec192f1610c72a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "status": "draft-correction",
+          "category": "idiom",
+          "heAnchor": "שממיתין עצמן על דברי תורה",
+          "before": "who kill themselves over the words of Torah",
+          "after": "who devote themselves wholeheartedly to Torah study",
+          "heSha256": "f02cf4d6a667d79cdf31a5a44725ff5eadac4867a5bf68cf0a7886eeaf0b9284",
+          "enSha256": "47e2b443ec305bbbdc70c2d78ad8c6ac8e611f633be7d150dbc2db001c3d7875",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
