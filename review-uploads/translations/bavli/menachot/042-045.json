@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "42a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d6c67bc3841ad81b31fa9f3dcaed406b5a7870fa230702e7d83022dcc8e792ba",
+      "proposedDraftSha256": "99f52d3cfb276f266f4df4ccd82a980d59ffd9959f773af05c9c0fb53c968272",
+      "textHash": "8c9e43a2",
+      "reconstructedSourceSha256": "66a1fca6b3c5cf322e3b581f10d6c24ec81a07cbfa4cfb8dabbd7d8a12e22f73",
+      "words": 516,
+      "rangeCount": 33,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: fringe dimensions, attachment, strands, making blessings, Rav Hisda’s criterion, and the sukkah and tefillin comparison.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "תמניא דאינהו שיתסר",
+          "proposedNote": "Eight original strings give sixteen hanging ends; the preceding loop practice is distinct.",
+          "heSha256": "432af7eed4214fa7b8b2d950474288965f3a698744a6ce774d17f20aff9dab42",
+          "enSha256": "133142181a8ef7fc0c8d3bca60349ecc11a0b495e4e8b8eb7daff67f4ab02794",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קסבר רב חסדא",
+          "proposedNote": "This is Rav Hisda’s proposed explanation, conclusively challenged by tefillin.",
+          "heSha256": "ec35870d3ad1e2a19e4df6fb92b048223aab72904678c5e2782dcb4f4d7afa7d",
+          "enSha256": "78e5e14150e8655dc19e2874f45951919d048cfa7f1d187a5a8f8962771cd4f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ואילו לעשות סוכה לא",
+          "proposedNote": "The absence concerns a specific mitzvah formula for construction, not the absence of every blessing.",
+          "heSha256": "1100117d7aefdd636d645e8ddae19a6991cbbdd74b2b56548051ec48bfac4a51",
+          "enSha256": "ba978d0c7a8eb01b0bbaba1b550a33e2127033ce35fe1e469362159063c32ff1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "42b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ff6c7bdcdffbc819c4277a1e4cb76b6db9fb267935eb06800952489fd2595554",
+      "proposedDraftSha256": "deea2204daaa3e4a49dcf8f34c5f8545559fdfcc460d7cb7f140997c78f26008",
+      "textHash": "7794a6fb",
+      "reconstructedSourceSha256": "9245f957c8f14626759108e54e08287e856b84b9b2d603508d37894f32b8ac24",
+      "words": 365,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: sacred writing, completion blessings, alternative Rav transmission, intent in spinning and dyeing, and historical dye authentication.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דעשייתה גמר מצוה",
+          "proposedNote": "Completion of the obligation, not the maker’s identity, is the revised criterion for the making blessing.",
+          "heSha256": "2d2e13059e7773d3c2dadabb9dcd6f0663c151811c08ec6ab60a0999e4ef75c2",
+          "enSha256": "1e84966e9842a6c4c8dc28e7dd055efdb769c0e1d971532a7820fd8d88a1e054",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "יעשו להם אחרים",
+          "proposedNote": "This alternate transmission of Rav permits preparation by others, reversing the formulation on 42a; neither should be silently overwritten.",
+          "heSha256": "8ac60c55d57d67b46f4db8f06acf94c89378eaa68ad74a31e2c15d37f995fd4b",
+          "enSha256": "f2b103c675fa1b050b99fc93ee69aa9239946f2064e9450afbe1c2b8b6a12a93",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "טעימה פסולה ... טעימה פסלה",
+          "proposedNote": "The two forms distinguish the unusable dyed sample from the effect of testing on the dye itself; 43a continues the debate.",
+          "heSha256": "89048a6ff997071874863456b46bef7cc6e37598a0678105a539ee8c6cd253cf",
+          "enSha256": "4f52b2dbf6f74bc56901ddcfe96436749ad012203408d0fe5e98d8eb067834d6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c2b4e280dd1a6419d766f300ced5e7b22ec39e954e54f71de44371ee2872d7c2",
+      "proposedDraftSha256": "b791e6dd27c7aecb83d45416b775a8d08a48b869da52e9bff81cac020b14608a",
+      "textHash": "e2d686ad",
+      "reconstructedSourceSha256": "3705df9937282366f6405773c10000a460805255ceb1ac7f71e158ea04b75464",
+      "words": 398,
+      "rangeCount": 24,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: historical dye tests, merchant presumption, stated historic sale concerns, household practice, morning blessing, priesthood and night garments.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אטעימה",
+          "proposedNote": "The limitation concerns proving the purpose of the dyeing, not the impossibility of distinguishing colors.",
+          "heSha256": "dca5bbd34b7a1cbfa06685d4fbf7382e384c6778319d6a82022d3e4f47992480",
+          "enSha256": "811702d9f0b6d01f7c991c80e7f0533927341efe1b5d152116b7e331c2881e4f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "דאינשי ביתיה",
+          "proposedNote": "The English interpretation identifies his wife; the Aramaic is phrased in terms of his household.",
+          "heSha256": "705af1a994a47be2f672008fb4c4da7d7d36449e7a9e22598471d7dd1a493886",
+          "enSha256": "68bfc4c4155fe5f45c237ed59897bfe7a3e795a06dd7dddb547b366bc839fe1c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שישנה בראיה אצל אחרים",
+          "proposedNote": "The contrast is whether other people can see the garment, not whether its owner personally sees it.",
+          "heSha256": "1f0a00e87e7f43a334c0685945f06478ace8aeea3a66f5747c660347fdb78317",
+          "enSha256": "165ca76c74c9b49f4edc03bc0e0ddff217fc17d1ba1d17ae982afcc7cb72e474",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "895ae59b7880bb071b9b6a9b803464fcd5fd311d59f826404dd6d801db7adaa7",
+      "proposedDraftSha256": "61968de83dab9f6db912d54c99b94840237458145661c0315e2edcc13ebd6499",
+      "textHash": "363d1f7e",
+      "reconstructedSourceSha256": "11105385a5e4ddeb2ac65e88af9f08cd853251d14e87a8f724b92ce52e2ef7ff",
+      "words": 520,
+      "rangeCount": 27,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: five corners, asher, Shema and kilayim, mitzvah remembrance, praise, tekhelet imagery, hundred blessings and variant of three blessings.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "ארבע ולא שלש",
+          "before": "this obligation is limited to a garment that has four corners, but not to one that has three corners",
+          "after": "the exclusion concerns garments with only three corners",
+          "heSha256": "609f47aa24ff85a10075ab7f7ddb93a4a19c6cdf1933542f6a725c3ea8d3c335",
+          "enSha256": "0faeca027334023268d2f8f27b8231afa1f557f4144f0c456f094b82ddf1b79c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "שעשאני ישראל",
+          "proposedNote": "Pinned text gives the affirmative Israelite formulation; the vocalized English witness preserves a different negative formulation. Do not silently harmonize them.",
+          "heSha256": "7cf4748256dac7546ba94b53de15c5d6b4324f58968f7856b7c3a15294668c1a",
+          "enSha256": "8c71453864e6a564713f30b7851cd81f44d97f4b6d746924a68d797f52ee77cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "עבד",
+          "proposedNote": "The reply continues at 44a with the reason for distinguishing the two blessings.",
+          "heSha256": "6aaa2daa49c3e8adb0ff26086e07f965b6e78c2a9f21075590779b6d6ae8926d",
+          "enSha256": "567522c61edab21b5d1d1ac6913551965e5bed771bc19b9469a1729caac0358f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2bc0425fec929959ad3edab10681b5a2406052ebe3914c9a84e0dda6342de0ea",
+      "proposedDraftSha256": "cf2857aaecd21480c0cf4612ae9651371f401c85458cc1c71063762b0bec5a93",
+      "textHash": "91a862b0",
+      "reconstructedSourceSha256": "a6c6812c4194655775a3034b8e28eb01d7fcd5f2bd298d6c6d40b01c3e800aae",
+      "words": 411,
+      "rangeCount": 24,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: prior blessing reply, hilazon tradition, moral tale, borrowed cloak, rented home, Rav Hisda retraction, commandment counts.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ולעה״ב איני יודע כמה",
+          "proposedNote": "Rabbi Natan does not deny reward in the next world; he says its extent is unknown.",
+          "heSha256": "dc3af91e82d427e10095486448df3e3e359d5d5f5bb9de31b0134e310de0214e",
+          "enSha256": "61cce2e073cda92b409478385fd4f3f8c857492ccb7995aa360a9fe6945350a3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "gloss",
+          "heEvidence": "שליש למלכות",
+          "proposedNote": "The Hebrew identifies the authorities as recipients; characterizing the payment as a bribe is explanatory.",
+          "heSha256": "b51a2f59c97d9530c812029e898b08abaf499beeccade13686476529b550367f",
+          "enSha256": "9cc6457e28e3d45e4a233993040b754add51d9b8b70f23ca28cbf5b43c45aa79",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "וכתבתם וכתבתם",
+          "proposedNote": "The repeated word substantiates the two mezuzah commandments, not the entire list of counts.",
+          "heSha256": "d5e48cabf306a1c676cee0b01c8dc689031e6216d50f92bad0cf75bdad5512bc",
+          "enSha256": "a750daaab8c4bb583f25afe725aa252c44e49ad8c82cb8280d0dd06bd8073674",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e2303e7c3564de82ac2b669bf44c516f2bcb6cae07dcabe6f070a70825828a55",
+      "proposedDraftSha256": "165ff275652341284550c14dda3edd4e83ab20424f1625b1a5625f362527a927",
+      "textHash": "a453d98e",
+      "reconstructedSourceSha256": "3cf49d61be9fc799528fff8ab846ce2f861b306b68d6a9dd88d9010a1ae4e9c4",
+      "words": 250,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: concluding verse, meal and wine order, mutual non-impediment, one gift, R. Shimon’s scarcity rule and festival scope.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מנחתם ונסכיהם",
+          "proposedNote": "The two readings of this verse are reconciled with the later conclusion, not rival timing requirements.",
+          "heSha256": "1dc681bbafbd1bb008e4c4c23624aace5cfc088d9edd88833ac28fb47d4a7c52",
+          "enSha256": "71b575d321b655b2e7c5aa67f3ded170fb02a89969eea5df9787fddc3b032bf4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בבאים עם הזבח",
+          "proposedNote": "The final disagreement concerns separate presentations only; when accompanying an animal, meal precedes wine for both authorities.",
+          "heSha256": "cd83c49f22922389606f029dce6c704ac69237fcd8447c838157615121986f82",
+          "enSha256": "7909ed00dcc93352bc205315bf417f031ca2931efc215bb86c15dc55f791d135",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "דר״ח ועצרת",
+          "proposedNote": "The plural rams require a separate explanation on 45a.",
+          "heSha256": "f965e7a47b072cd66f8f665653c490ad1d2c15171601ac9eb25172bb6c12fc73",
+          "enSha256": "0b8fbd57722a27d4cf2ce9e08f588b7458d8e87bc7389eadf84ccb0382469e65",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5798a5914af1ccfdeba2b5da9c31ad7edb5707b5b068bb227fcbf72314fb25c1",
+      "proposedDraftSha256": "3177b3ffec065eceab68af267fefe316150c05f5e210eede16b6591509949517",
+      "textHash": "99714527",
+      "reconstructedSourceSha256": "b3aa63a483d0c2ed46b68024d0072cade9201459632a373d961c108d3a0249f8",
+      "words": 391,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: ram groups, scarcity derivation, Ezekiel’s difficult verses, seven tribes and erroneous ruling, Hanina’s reconciliation, measure distinction.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-reference-variant",
+          "heEvidence": "יחזקאל מו, א",
+          "proposedNote": "The source annotation’s parenthetical gives 46:1, but the quoted wording and English reference correspond to 46:6; preserve the pinned tokens, do not silently edit the source.",
+          "heSha256": "31534b16165543324d82bc38e0597b750e95f155e9050f3bcd9b977824944b93",
+          "enSha256": "4b2beb665c5f0609bee36a81c283729062d3c14448bee2fbd3ce4dba55845ee8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "לאילים שבת״כ",
+          "proposedNote": "The parenthetical specifies Leviticus rams, unlike the English witness’s application to Numbers bulls and lambs. Do not treat them as interchangeable.",
+          "heSha256": "69498cd9263230c76073ec6de35e1fe381d84c04a76b4dcd3cea9637d9eb3d33",
+          "enSha256": "f887b0366c762281ed02d223fafc4953ba508af42ddc55636862bdd69a3fe785",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "העלם דבר עם שגגת מעשה",
+          "proposedNote": "Mistaken ruling and inadvertent action are both required; the earlier seven-tribe case need not be a numerical majority.",
+          "heSha256": "2341f545b54ca509cafe627c90d76073db34ea1d9d0b14bcb0d79575dc5d76d0",
+          "enSha256": "78489a16a90bbf75eabc5e4c574277bb95299203596a88aac75ad58743b94046",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "350bdce68590706bdb338457e9edae0414f5129371f1e915901532562a2797a8",
+      "proposedDraftSha256": "b0eee1637fe1e2b24127482ec17510ddb0d725c75ead2ef889df1a81d45b1d26",
+      "textHash": "8a840eca",
+      "reconstructedSourceSha256": "2c2a8f95ca5d8f8af8d27881157b0a70f6c7749f078cca2aea98aabc531dbc58",
+      "words": 397,
+      "rangeCount": 22,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "25 pairs checked: independent offerings, opposed dependencies, wilderness dispute, distinct Numbers and Leviticus groups, competing verbal analogies and verse readings.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "contradiction",
+          "heAnchor": "כל האמור בחומש הפקודים קרב במדבר",
+          "before": "Neither the additional offerings of Shavuot nor the two loaves, and the offerings that accompany them, were sacrificed in the wilderness",
+          "after": "The Numbers offerings were brought in the wilderness, whereas the loaves and their Leviticus accompaniments were not",
+          "heSha256": "987397ee83119b93454139277bd63bbfc12878cb9769af4b55106f2d4b572f1f",
+          "enSha256": "aa4246e47be4007efe6ff4ca6f917e98476e6e52ca942b6ed212b09bcc4a9874",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אף על פי שאין לחם",
+          "proposedNote": "The seven burnt-offering lambs can be brought despite the bread’s absence; the dispute about two peace-offering lambs must be distinguished.",
+          "heSha256": "675650c66660f6accf2b54245b7bd2c647dd05d3c4624ddabeb9a82aae8a4be2",
+          "enSha256": "c7e289b9bf1989384e72a9702b7497c52b046d762ea7e00ce3261a022085e3e8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "דבר שמתנה לכהן",
+          "proposedNote": "Rabbi Akiva prioritizes the shared feature of a priestly gift rather than exact morphology.",
+          "heSha256": "182e60836e6dde524db08c754d642f17d8f9023332a4ff3ec8e908900054de16",
+          "enSha256": "d23d2ea3eb956e23131fc88ffc3d002566eb407c23eb4212f548de6df1d3862d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
