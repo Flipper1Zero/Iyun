@@ -1,0 +1,418 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "10a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "adcee33cb25c5e20cfaf0606ee689bf771c189dedfbf4c2349b5ee5b77638948",
+      "proposedDraftSha256": "4e82e354dabceafefc4fbe2c7e7d777e51d9074d648cb5929ac4d6be4f7e8522",
+      "textHash": "a5cb24ec",
+      "reconstructedSourceSha256": "b8ef88f36b6c29374028193ae7a56dd16361a45c2ffed5d16c183a1487cbf082",
+      "words": 673,
+      "rangeCount": 58,
+      "oldRangeCount": 63,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: Samson traditions, lexical and biblical analogies, five biblical figures, Asa description, Timnah alternatives, Tamar and Abraham traditions.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "textual-variant",
+          "heEvidence": "עשרים (ושתים) שנה",
+          "proposedNote": "The pinned Hebrew marks the additional two in parentheses; retain the variant rather than treating the number as independently established chronology.",
+          "heSha256": "dffd59ead39fe7e24edce17540fde6387edee4ca5979905bb9514a60a95f0083",
+          "enSha256": "ae480ef3f1fce5dbc07d34d2b49a76ab88018365e07d429e9a6e781ee283ab5f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "source-scope",
+          "heEvidence": "ויפל עליה",
+          "proposedNote": "The cited verse and the aggadic neck attribution are distinct layers; the expanded physical explanation is not explicit in the verse.",
+          "heSha256": "73472245c55c92208bb32f538a9aea3bcbab6187a1133a666c339400024c12eb",
+          "enSha256": "dfee53981729dcdfb2505d78bcad29dbe7ea49b0e57dc71dfe286314cf0061c0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "שמא נכרית את",
+          "before": "Are you perhaps are a gentile?",
+          "after": "Are you perhaps a non-Jewish woman?",
+          "heSha256": "198dd9d0cc070798d2777290df3eaf32c1f6340958b40f1d4f4cb3311af738a7",
+          "enSha256": "e131fecd096504a92d3233db995ca6c7a5ebd650e9decf441ad569e382976e1a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "10b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "294b9c2e45db5891e86c820c9e4764f83f917d57e2bca5495c1ec0f9eb04de21",
+      "proposedDraftSha256": "f84dd1d2162151d1e41d78a72b2ab748f3018541babae3e979c154cab1fb0850",
+      "textHash": "b684b966",
+      "reconstructedSourceSha256": "2a01d65be5813f2ffcea4094d6e1c698c964f477aa51de2146ba477b2670b31f",
+      "words": 597,
+      "rangeCount": 45,
+      "oldRangeCount": 46,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: hospitality, Tamar and Judah exegesis, alternate moral attribution, public confession, name wordplay, Absalom and grief.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "action",
+          "heAnchor": "לאחר שנמצאו סימניה",
+          "before": "were brought out",
+          "after": "were found",
+          "heSha256": "8419e02d7a1dd730bfb4ce56415a3d81706bf645da3dc1ecbe8561144d92115c",
+          "enSha256": "42dfa4f67bca37d883d6b4c5024532dc43a14449df842080a0568a4e5c3d6821",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-ethical",
+          "heEvidence": "ואל ילבין פני חבירו ברבים",
+          "proposedNote": "The maxim is aggadic emphasis on human dignity, not guidance to risk harm, suppress disclosures, or avoid seeking protection.",
+          "heSha256": "11fdaaf53504e2a18a96717380195e4d4143151aaba820057000511da7707ffb",
+          "enSha256": "ccb7faedaab2a18cbc6ca3dbadf4f7e9c36f825c3db4be4d80921d6ca147e0d6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "הכר פני בוראך",
+          "before": "Discern the image of your Creator in every person",
+          "after": "Recognize the presence of your Creator",
+          "heSha256": "09cdf134ed3913a254b29ac188ca9cae8ff6730e374214c675e6490101113294",
+          "enSha256": "a9ecc176384670e90f19f1508694ccbbf8d8da5972f70c3d0b3e1c192944a822",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4b5a3d06a80112dc6496039108b2acc7b3b9ce7f7e9999d361d1baf6d9e6a138",
+      "proposedDraftSha256": "05e8f15ca1c3cb618fef00b847c5f7145e5983173416bccb60f794201bd9968e",
+      "textHash": "3574cef7",
+      "reconstructedSourceSha256": "3ae8403170215558c99835be225e4a1f18ee5924c4ee6cabb5810896b097235c",
+      "words": 690,
+      "rangeCount": 48,
+      "oldRangeCount": 58,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: Absalom sons, scope of beneficial reciprocity, Miriam exegesis, Pharaoh decrees and theological argument, three counselors, forced labor wordplay.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-theology",
+          "heEvidence": "אינו מניח בן ליורשו",
+          "proposedNote": "This is an attributed moral tradition rather than a basis for assessing bereavement or family circumstances.",
+          "heSha256": "34cff4548dfae6a89e813be72bebb81d7920aa85d13b8530c9ba2d2abf3ef24d",
+          "enSha256": "98acd41e729e8c8023aa51bc19b6f065963ac96ee4f42e8959cd0d4d96cef797",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "חד אמר חדש ממש",
+          "proposedNote": "The paired positions are attributed collectively to Rav and Shmuel; this report does not assign each view by name.",
+          "heSha256": "1c694000951ed16d6e870081df8578f7d071fbfde285f2cef21cf807acb2714d",
+          "enSha256": "025de7297f69b0469a6e18ef68ac6e6fa9a682caca191251c66650e1baa4f85f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "historical-social",
+          "heEvidence": "וישימו עליו שרי מסים",
+          "proposedNote": "The narrative condemns the coercive enslavement of Israel; it is not a modern recommendation or procedural guide.",
+          "heSha256": "4415f547f077b01bc68229625a4812c8eaed72ad85bf8ec3f8e605f9e1ba41d6",
+          "enSha256": "4d6dc5caa10222814085724ac857d2a3007d3b31a48eeb6e6c2c191639e7e731",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "52ad42bc905a8cdf708ee6544a02a4fc9f05b61e9b3511a8d6e9ed2000417f85",
+      "proposedDraftSha256": "84a80fec94a31c2d885fd89a694331548a4530e394b24fb66e58343739e4f78f",
+      "textHash": "d4ebe542",
+      "reconstructedSourceSha256": "2c4b8aef7d0818792ecdc4e9ad060451e666dab017b9ee7d99962f1d98831b1b",
+      "words": 673,
+      "rangeCount": 39,
+      "oldRangeCount": 49,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: forced labor interpretations, righteous women and miracle traditions, midwives’ identities, resistance, rewards and Caleb’s names.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "חד אמר אשה ובתה",
+          "proposedNote": "The two named opinions are jointly transmitted in the usual anonymous one-said/one-said form; the baraita specifically supports the mother-daughter reading.",
+          "heSha256": "f816ef9318cd7162da7f900adb35199fad7021bd8504fd5cc0d059a21e4a14ca",
+          "enSha256": "8e0b2c73c04c0b8501af0c34a2db403cf900e157ce1e2afe1cbe407cd73c0d4b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "סימן גדול מסר להן",
+          "proposedNote": "The birth-related claim is a historical narrative attributed to Pharaoh, not reliable obstetric information or an instruction to harm children.",
+          "heSha256": "882fb23e08cd67069749169980c6ac3a189d3245516b2e822f233f5dcfeda922",
+          "enSha256": "f6c3f1dd41897a698d752e540194eb8fd86c2ee95a29cc98f67e5c70ba493544",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "status": "note-not-correction",
+          "category": "source-scope",
+          "heEvidence": "בן שפנה מעצת מרגלים",
+          "proposedNote": "The Jephunneh reading is a homiletic appellation; the following discussion separately treats the Kenaz relationship.",
+          "heSha256": "2b9c0f57aa095b2a1d52857a562412c43114fd832d2a582a17d1d54905c47712",
+          "enSha256": "0ff5dfdb6712af3a6a4c18fabef32b3bff3fda877058dae409fbb38d3c4ac7e9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2ea300805fe703d2863323141175c7922acf9b022437b503354930658cc2201e",
+      "proposedDraftSha256": "fd2d72d6ae75e4d4aa2e262d6d10c02cd6d060c590774491bb8a46ceaf67fa6e",
+      "textHash": "0f2827be",
+      "reconstructedSourceSha256": "4cfcafa8871cf0b00a1fd17c956672ca410a49b2ae83d2e1f125ca7e42d7c64e",
+      "words": 578,
+      "rangeCount": 39,
+      "oldRangeCount": 44,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: Caleb and Miriam names, oppressive decrees, Miriam’s argument, remarriage wording, Jochebed chronology, five tov traditions, ark choices.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "הקניזי",
+          "before": "Although his father was Jephunneh",
+          "after": "Although Scripture calls him son of Jephunneh",
+          "heSha256": "af7ca165fff36d6d949cf4571cd2f5928f203c2712a8bde9f1b308c00908ea03",
+          "enSha256": "6401ab1de3c3f175594d2f9cb705c6bdbe1d9ea0d55d71c13da5231ee2290ee5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "אף לידתה שלא בצער",
+          "proposedNote": "This is the aggadic account of Jochebed, not a medical promise or moral judgment about childbirth pain.",
+          "heSha256": "5c3128ccc6de36004df3920f8027a3f7bec2254f0262d53d34ead6de02bd65eb",
+          "enSha256": "0e54481e88c2fe7802a04ebd50dadc737b2a3c30e24046638e69ec0359b9b8f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "draft-correction",
+          "category": "timing",
+          "heAnchor": "תלתא ירחי מעיקרא",
+          "before": "three months from the outset of her remarriage",
+          "after": "three months before her remarriage",
+          "heSha256": "2ae1d3357dc8f3d83342ebd0cb947cd0fe6dd112eff6e9bb7a3045f97ea124cc",
+          "enSha256": "87ec341983b75680ac5bd36584fb742008298df42c7cf68dfe960045fe9b5d78",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8501c7be8c40c46d67deebb5cda09f9f24a9f10ece0655c8d2bbb06fec46130e",
+      "proposedDraftSha256": "865f3a730c01996e563d647637d7a61c71b505a5f97c68ea7a148a9aa41f6384",
+      "textHash": "4951f9d1",
+      "reconstructedSourceSha256": "b509888e92d7a41e12fbef5a75c998826d442f65119faf43856fc90f814a6283",
+      "words": 614,
+      "rangeCount": 41,
+      "oldRangeCount": 41,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: river and reeds interpretations, daughter of Pharaoh, alternative arm/attendant reading, prophetic wordplay, two dates, nursing and Miriam continuation.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "pronoun",
+          "heAnchor": "ותראהו את הילד",
+          "before": "And she saw it",
+          "after": "And she saw him",
+          "heSha256": "d9c73aab5e12bf2979eba1683cdca236244bb1ababb2cf2d040fe00a1c4af3db",
+          "enSha256": "3533ebc0999f6c678a91fbd29b84d91055242f57f6d625bb97806cabb8e8524c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-theology",
+          "heEvidence": "צופין ואינם יודעין",
+          "proposedNote": "The homily stresses that the apparent vision was misunderstood; it is not evidence that divination reliably predicts events.",
+          "heSha256": "500cf55adc546bade6e8bca5538cfc6fd0b38afb5338dbd8e9b20d161415ce03",
+          "enSha256": "295fe4b2922eb17caac9aa840370627378f0ace778a30a9aa998e784e339a272",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "יינק דבר טמא",
+          "proposedNote": "The attributed theological narrative concerns Moses specifically, not a claim about the nutritional safety or quality of milk from any population.",
+          "heSha256": "1d38c700da99d52e66923beedbc7623b0a7065c12377857ac7166bd1439e7208",
+          "enSha256": "8281e8356b1b179aa8614a05ac2de7c78e781e494e02850b6c136f7231384485",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "06a8d2109a9c8a11479a915234fcaa5c8d3c412fc8701f2ba502b5bd0942b169",
+      "proposedDraftSha256": "a69652fa3986428b535a21ab3ae89bd926eec5ccb50830e295a5d061aad6012c",
+      "textHash": "0532b220",
+      "reconstructedSourceSha256": "83606c2618f0331699af6904adee464b60d3a6201d849068654d830919a01fcb",
+      "words": 700,
+      "rangeCount": 44,
+      "oldRangeCount": 54,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: Miriam prophecy, funeral honor, disputed burial right, violent aggadic narrative, responsibility for funeral, Serah, alternate Joseph burial traditions.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-narrative",
+          "heEvidence": "טפחה על ראשה",
+          "proposedNote": "The account describes a father’s response to his daughter’s prophecy and does not endorse physical punishment of a child.",
+          "heSha256": "f981417e421d8672f92469c944719fb16c53c803f8f94b09d55fe764180f9d22",
+          "enSha256": "f3914f636e73defb539cb166aecda6a5f8f8916e86b8ec1a31307b3d1496438e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "פשיטותא מי זביני",
+          "proposedNote": "Esau distinguishes his ordinary inheritance claim from the additional birthright claim.",
+          "heSha256": "a2b93ef0c2fa1300591a38ad96c78e41b28d109c737038c0b413e3b094de2d3f",
+          "enSha256": "94a44ce76d0fee0770ba3a641c2445599de5bc72552e4ccd3e8d21967e23d7e4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "alternative-tradition",
+          "heEvidence": "ארון של מתכת",
+          "proposedNote": "The Nile account is one aggadic tradition; Rabbi Natan supplies a different location in the royal crypt.",
+          "heSha256": "d144a8b8a0dfc36f7946d19c5ff0bc813c0837d427c994e9a2c30ec278204db4",
+          "enSha256": "bdd1677f5d172a04fa77752405826d477868d678a7d8cdca90219418a3d7ca9e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3ba9f0dd009f2a11a9d0fb8bf352bccb3518f27cad2da10875ba24a6c6d2ed26",
+      "proposedDraftSha256": "9357cf92a159f515203d2aaa29e55c01e9a927c053ca9cde40c6a0f0d61fa9fd",
+      "textHash": "8489f94f",
+      "reconstructedSourceSha256": "7c41f0efa2e4f8c79d159d6ea96d500f20c3fe2db1a5dc3765aa44bc82511564",
+      "words": 653,
+      "rangeCount": 46,
+      "oldRangeCount": 51,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 27,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "27 pairs checked: credit for completion, Joseph traditions, name variant, Moses final day and leadership transfer, burial location and alternate theological reports.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-theology",
+          "heEvidence": "אף קובר אשתו ובניו",
+          "proposedNote": "The statement belongs to a specific aggadic interpretation of Judah’s narrative, not a basis for explaining or blaming bereaved people.",
+          "heSha256": "13ae67085dfa24e336599e57c577a4658706956ca2bbe1299be31a76ed6b1b75",
+          "enSha256": "092c9c2aad595893ce421b0177c80203e757b87bca03471baa27b95b04f6451f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "textual-variant",
+          "heAnchor": "בא (גבריאל) [מיכאל]",
+          "before": "the angel Gabriel came and castrated Potiphar",
+          "after": "the first angel in the narrative is Michael in the bracketed reading, or Gabriel in the parenthetical reading",
+          "heSha256": "b310e5a6a6956d3b737f1fc1df53fa3dc494b589e04547c826568b6622fcc33c",
+          "enSha256": "1733478f132a98d3f0309e4b93cb2974a62e7f9f9e1036450e7d05bc31ada8d5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "draft-correction",
+          "category": "number",
+          "heAnchor": "דיו זוגי",
+          "before": "a day of two pairs [deyo zugei], i.e., two wise men",
+          "after": "a day of dual authority [deyo zugei], involving two wise men",
+          "heSha256": "044e229f95320efa97d51a5ae258fb0905d9d160bacb794110ef85610c111ac4",
+          "enSha256": "27edc99a38be91afd5e4eb90135996bdfd0ce4b3343a6d1dbd839dc0aadd450c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
