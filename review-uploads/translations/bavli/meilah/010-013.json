@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Meilah",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceProvenance": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/meilah/build-review-source.mjs, not live reader readback. Loop i=2..41, cwd adaptation, stdout-only map SHA256 b869518425cc462e88c125b4f9415ba3ed33987c790de55136776daedec44715. Input SHA256 Hebrew 19676a143e57405bd2b099952515d0171a1f3e88f3455df4306fcef4ff2eaa6a; Davidson English 1678e79ab85120f3a472cfdb7ab376988570a4e6ec646b7134cdba6a24773727; merged Hebrew 924c9b38e36f62a3f1821e2865a1b991de08be835929d19860521d28b78fec03. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
+  "witnessSha256": "b869518425cc462e88c125b4f9415ba3ed33987c790de55136776daedec44715",
+  "reviewed": [
+    {
+      "daf": "10a",
+      "segments": 9,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "10b",
+      "segments": 7,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "11a",
+      "segments": 17,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "11b",
+      "segments": 19,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "12a",
+      "segments": 15,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "12b",
+      "segments": 11,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "13a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "13b",
+      "segments": 10,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "10a",
+      "kind": "wrong material",
+      "proposedIndependentCorrectionOrNote": "הקומץ והלבונה והקטורת ... are meal/incense offerings; ובלינה not blood left overnight.",
+      "status": "draft",
+      "translationIndex": 6,
+      "hebrewWitnessSha256": "43943769c6d2ff8392c7ad35518d5d86b23bef22af662118bcf17b7934ec6027",
+      "englishWitnessSha256": "6a50c9fd2b17114a3e7c9bb10680bdec7dc1d199c9c4f0c2eabfb371b263bb3e",
+      "independentCorrection": "Vessel consecration renders these items susceptible to disqualification through the specified purification statuses and through being held overnight."
+    },
+    {
+      "daf": "10b",
+      "kind": "comparator gap",
+      "proposedIndependentCorrectionOrNote": "Raw EN 5 empty; Hebrew הדרן עלך חטאת העוף, explicitly counted as gap not translation segment.",
+      "status": "draft",
+      "rawSourceIndex": 5,
+      "hebrewRawSha256": "fb77b921f3f0a61bd6e204fc4c1a69cde9e6003d7dd324a896e7f624b2ee72cf",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "We shall return to you, Bird Sin Offering."
+    },
+    {
+      "daf": "11a",
+      "kind": "case conflation",
+      "proposedIndependentCorrectionOrNote": "The two cases on 10b are שעיברה שנתה and שאבדה ונמצאת בעלת מום; first is overage, not necessarily lost/found.",
+      "status": "draft",
+      "translationIndex": 0,
+      "hebrewWitnessSha256": "6185faaf4d18a45c9b9d894c0309db98f63e94d0c295dcd8a4b76100ee79df88",
+      "englishWitnessSha256": "173d819a03157cc0204153368f4d40ef0f3fc77a091c2be426c8f149cb0fe870",
+      "independentCorrection": "Before the owner's atonement, an overage sin offering grazes until blemished and a recovered already-blemished one may be sold; the proceeds buy a replacement."
+    },
+    {
+      "daf": "11b",
+      "kind": "benefit versus formal misuse",
+      "proposedIndependentCorrectionOrNote": "איברי שעיר המשתלח אין נהנין מהן vs נהנין מהן, distinction is prohibition of benefit, not direct proof of identical formal meilah liability.",
+      "status": "draft",
+      "translationIndex": 2,
+      "hebrewWitnessSha256": "3f2303bb29e278e25aade4196843a89c3419673f9e05bf28491adca70f2de4bb",
+      "englishWitnessSha256": "1758aae1357d79a205c70b818da880fc554d96f0dee3238b15223227ecb358a2",
+      "independentCorrection": "One view bars benefit from the scapegoat’s limbs, supporting the paired exception; the view permitting benefit leaves the removed ashes without that partner."
+    },
+    {
+      "daf": "11b",
+      "kind": "technical scope",
+      "proposedIndependentCorrectionOrNote": "עגלה ערופה is a ritual object forbidden for benefit; source compares exceptional continued restrictions, not a separate explicit statement of formal meilah liability on heifer.",
+      "status": "draft",
+      "translationIndex": 6,
+      "hebrewWitnessSha256": "443ab0fa21a39ea9fe4c1303c5c2bd9e9a57d70c1aba4ef6f3dfc92335689142",
+      "englishWitnessSha256": "3ead7aa5e3f3233e965d089cbd1f9b32f5f103b6af410e4fae446a870c5e8869",
+      "independentCorrection": "The removed ashes and the broken-neck heifer form a pair of express post-rite benefit restrictions, so their special treatment does not establish the default for other sacred items."
+    },
+    {
+      "daf": "12a",
+      "kind": "reversed rule",
+      "proposedIndependentCorrectionOrNote": "11b mishna דישון מזבח הפנימי והמנורה לא נהנין ולא מועלין. Following source asks inner altar ash placement, not proof of its misuse liability.",
+      "status": "draft",
+      "translationIndex": 0,
+      "hebrewWitnessSha256": "18671089ed17f34dd66a796acfaccac28f919a8c8955065e602f3bd077187170",
+      "englishWitnessSha256": "87fbf2f465dac8fabb295596305f721bec88905045a408acd886cb4f399426eb",
+      "independentCorrection": "Outer-altar ashes have a specified deposition site beside the altar. From where is the corresponding deposition of the inner-altar ashes derived?"
+    },
+    {
+      "daf": "12b",
+      "kind": "technical scope",
+      "proposedIndependentCorrectionOrNote": "קדוש ואינו קדוש is intermediate sacred status with prohibited benefit but no misuse, not all non-sacred property.",
+      "status": "draft",
+      "translationIndex": 5,
+      "hebrewWitnessSha256": "cacb1d4318ea4bc05166e21c1b1c719fc40b666fa25fec4cd77e2a1fc928cd70",
+      "englishWitnessSha256": "414058a7db41697e903c64339305fd225bd1c132cbf5139649b156fb95173de6",
+      "independentCorrection": "Where the Sages describe an item as sacred in one respect but not another, the proceeds of its sale go to the Temple chamber."
+    },
+    {
+      "daf": "13a",
+      "kind": "benefit versus liability",
+      "proposedIndependentCorrectionOrNote": "The gemara uses מועלין but 12b expressly says milk of intrinsically altar-consecrated animals is לא נהנין ולא מועלין. Context here is prohibition on feeding to offspring.",
+      "status": "draft",
+      "translationIndex": 9,
+      "hebrewWitnessSha256": "fd1a9b37c1a1c151581ce0e6bcdd85b7f04034f1d80aac7dc89acb8d1d78585f",
+      "englishWitnessSha256": "b8338a861e4a0cc61ec1938dc0e7160afc6258b3529232713325056367fac1e9",
+      "independentCorrection": "The shared language of passing connects animal tithe and firstborn; the restriction applies to tithed-animal milk, which must not be used to feed a non-sacred offspring. The preceding mishna distinguishes prohibited benefit from formal liability."
+    },
+    {
+      "daf": "13a",
+      "kind": "benefit versus liability",
+      "proposedIndependentCorrectionOrNote": "The shared אמו analogy explains sucking prohibition; 12b milk of inherently altar-consecrated animals not liable for misuse.",
+      "status": "draft",
+      "translationIndex": 10,
+      "hebrewWitnessSha256": "77538b49d82b0c492d053278a696349e173b0a75be4976c5051a557406ad5d66",
+      "englishWitnessSha256": "7501ddc580e50864d252af8622f0c3331a85792fc5135637e6091ecc9488158c",
+      "independentCorrection": "The shared expression 'its mother' extends the prohibition on use of consecrated milk to feeding offspring, without erasing the earlier distinction between prohibited benefit and technical misuse liability."
+    }
+  ],
+  "untouchedGaps": [
+    {
+      "daf": "10b",
+      "kind": "comparator gap",
+      "proposedIndependentCorrectionOrNote": "Raw EN 5 empty; Hebrew הדרן עלך חטאת העוף, explicitly counted as gap not translation segment.",
+      "status": "draft",
+      "rawSourceIndex": 5,
+      "hebrewRawSha256": "fb77b921f3f0a61bd6e204fc4c1a69cde9e6003d7dd324a896e7f624b2ee72cf",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "We shall return to you, Bird Sin Offering."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reconstituted exact Hebrew source and compared the licensed English export, independent corrections only; live shard unavailable."
+}
