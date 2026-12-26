@@ -1,0 +1,431 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "512205f2ef7589ebad4383ea7b1bdb34739926577d6749977522c7e7b29785a1",
+      "proposedDraftSha256": "37a2374df24192af98b43d702538336f09c2a53895b2e8c12b99a442aadce107",
+      "textHash": "89b68056",
+      "reconstructedSourceSha256": "fc82f4235ea0904ea775bdea1df7b9010201f87f41b3e7ae8331e71b98aadde1",
+      "words": 279,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: shaving distinction and resolution, seventh day versus eighth, offering count for recurrent impurity, verse order.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תגלחת דנזירות קתני",
+          "proposedNote": "The argument distinguishes the haircut for tzaraat purification from the nazirite’s own haircut; the initial proof remains inconclusive.",
+          "heSha256": "08525129021398d07f134544b41da56692357b15d6124ecab3f79b9f5801be4a",
+          "enSha256": "39f061186b01784d1db5fb63e12f96e8ba7c9c64c052a6d4474d8e9670bf3075",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ולפטור את הנזיר בקבר",
+          "proposedNote": "The explicit baraita resolves the question only regarding the impurity haircut and bird offerings of a person already impure when vowing.",
+          "heSha256": "306421f52b0cda18cc91442fab7b99c33230ce8078abef10cfa054fac1489dd4",
+          "enSha256": "d4a460c422f0efe2f2800e0101d7358ff83d6db166c8a49d90a5d0dd3ce2c1d5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "(וחזר ונטמא בשביעי)",
+          "proposedNote": "The parenthetical repeated seventh-day example is retained. Both readings have the same legal contrast with repeated eighth-day impurity.",
+          "heSha256": "f3b640c5a0c1c253ef08bc10956e61d2d0954768521a856f7ee675c403984708",
+          "enSha256": "d1f24a7313c4be69a73f73b69cf18976105123eae3075ab1712093e5a63cca01",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1bf467e55c453f3a3ede8768708ceef95af097f738240dbc1ace85d3a3889f42",
+      "proposedDraftSha256": "01e6a604019b529fd87ac8985b3047e4025b02aae21a7e8a2e160dda179d7e12",
+      "textHash": "f3067c7a",
+      "reconstructedSourceSha256": "93dae889f5ea8d90fdddd6b8371e57407913a0299baf15646995c60fcbb4fd81",
+      "words": 233,
+      "rangeCount": 13,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: extra wording, night eligibility, dependency, three thresholds, burnt-offering, guilt-offering proof continued.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אע\"פ שלא הביא קרבנותיו",
+          "proposedNote": "For Rabbi Yehuda HaNasi the eighth day is decisive even before actual offerings; this qualifies the prior verse-order explanation.",
+          "heSha256": "9afccb93b48f68de497b43dd46cc8be4859df8b99f58f4c743b14bea34e2562b",
+          "enSha256": "7c97cf002959b97bb537b10164f7d72b1e7d8c9fd9fe0b9c9e33c1eb705991b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הא בהא תליא",
+          "proposedNote": "The reply shows that neither night interpretation permits the desired separate impurities with one set under Rabbi’s view; it does not determine Rav Hisda’s position.",
+          "heSha256": "45d8998be5769be7440519765da67bbc35a116b16ed729d0fbd47ce7e4153329",
+          "enSha256": "b60c44cd5449b507962cb1fc52348f325b73ea766a3d842d13c7df5f04c2020e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דורון בעלמא",
+          "proposedNote": "The Sages treat the burnt-offering as a gift for this particular issue of whether its omission delays counting.",
+          "heSha256": "688296f60d6d97f875744616495121d84d2bf83d3c3e25bf629041d151140921",
+          "enSha256": "328a034f3445be9ca5cdce645da8f58ce10111748e5342457e98eaf4a1a16625",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cfb3d4fae3281f293adcf6d283b7a3bd9d0fe2166939ef9816338a8017aec858",
+      "proposedDraftSha256": "c9bf5db1194072edb1de427d437d26cad941ae7feae016d5b49c7905729cee1b",
+      "textHash": "a68a9913",
+      "reconstructedSourceSha256": "971a2fcfbe23ed4e1e3ef490b21b9d701a58993de375883a5c32c00ac6580c2d",
+      "words": 254,
+      "rangeCount": 18,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: guilt-offering verse, nullified vow offerings, abstention interpretation, purification and reentry, Rabbi Eliezer’s first days and Ulla.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בעל מיעקר עקר",
+          "proposedNote": "This is the attribution used to explain Rabbi Yishmael’s position in this historical annulment discussion, not a general statement that every authority agrees.",
+          "heSha256": "ae61deb6716cf93c6e74e29859bcfaaca171b6c82a775ec3a997af2a79b9165e",
+          "enSha256": "8573d977822df33a3039c2a02e4665d49537c2ee50cf056127efb0e750d4b7b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "נזיר טהור נמי חוטא הוא",
+          "proposedNote": "This sugya presents even the pure nazirite as sinning through abstention; 3a gives a narrower explanation of the cited authority, which should be preserved independently.",
+          "heSha256": "ff5173224c97cc82c804e31e1b37779bd5779b7de8f535b79b8dcb6c28396146",
+          "enSha256": "f6b0a22912c665124693dd779198913853918f62395d45aff71b7b8e3b8b592c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא אמר רבי אליעזר אלא בטמא שנזר",
+          "proposedNote": "Ulla’s restriction to a person impure at the time of vowing is conclusively refuted on 19b.",
+          "heSha256": "c82605330cf7bb4841b1d45f697a5afc430a282a513369207dfc296ea0cea206",
+          "enSha256": "aca846c2ffbbc0d2367508cc8ea66a0aafc2bd7f2e4b520da7010edc8b5c29b4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5eb7b26d5f1159278455e7c13df99cd03154edac682828e5807dca128490214e",
+      "proposedDraftSha256": "b462fe7ff04c070fdc4d925e0c373b46aa6a191995a268cc8f24075b3716259e",
+      "textHash": "28f1669e",
+      "reconstructedSourceSha256": "35e3b752839d9c26485dd8e20d86ca7aafb0cb7517632672fa3096bc8fb372e8",
+      "words": 259,
+      "rangeCount": 13,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: Ulla refutation, first/last days, minimum partial second day, travel and Queen Helene narrative, proposed earth distinction.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "יפלו כתיב",
+          "before": "which means at least two days need to have passed.",
+          "after": "whose plural wording, read with the following exposition, permits the reset once the second day has begun.",
+          "heSha256": "b8510915f294ed08f401fd538d535ea39c1cc2bed671f93c2856bda855ca0478",
+          "enSha256": "42ed22af23e34aff6ddab7bdfd6ffa828a2b309f7395f6317ba59d1c79d50b00",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיובתא",
+          "proposedNote": "The first-days requirement also applies to the initially pure nazirite, contrary to Ulla.",
+          "heSha256": "3c2f78875e7bdc5b0a201346bae0e6e19e0d9df234abefd5dcdb8f3a3c974d0c",
+          "enSha256": "d0f6baf25f3fc27325ec5e23656c033057a004e528dbe68b9cb29177493ca207",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "משום גושה גזרו עליה",
+          "proposedNote": "This proposed distinction of ritual impurity from foreign earth versus airspace is rejected on 20a; it is not the conclusion.",
+          "heSha256": "e668d71fa38d05ac0d20d2f90e8738f1da5796e82146d5e171069390c716596e",
+          "enSha256": "a2127827aaf16bb80a95ded5d2e58039af62de1e3b94b09d9ff5c6f5525a0849",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b45bc0abe079227e6a9499863a1add7dc538f4bb27ab120bf1319d958391b1b9",
+      "proposedDraftSha256": "21f2fa4d5768bae0cc804de9103f439f2587c911c7237f6fcac10e592a9bd284",
+      "textHash": "847b7413",
+      "reconstructedSourceSha256": "9fc0f51d083d3407689db9e64ab3fe0d8b3f2c4b5d59f9f78db2f74b40b22a57",
+      "words": 224,
+      "rangeCount": 13,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: penalized duration, Queen Helene fourteen-year interpretation, two witness sets, single pair, count discrepancy.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דכולי עלמא משום גושה",
+          "proposedNote": "The conclusion offered here distinguishes the penalties, not the spatial category of the decree.",
+          "heSha256": "2abd90fa618f5cd3c09515915ba05f1de31258c42d36088ec11800edbdde5db9",
+          "enSha256": "a2b23af855c30b2509b82eaed3819cd5386f23b8fe6adc1ef9a318ef485c8716",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תן לו תורת נזיר",
+          "proposedNote": "Rabbi Eliezer’s completion-day derivation supplies thirty additional days rather than a new entire long period.",
+          "heSha256": "611e899912f3b4799c0165d29880b93972aebbe3015d59b0bee87827d8d6b4ff",
+          "enSha256": "2fb6c7c28e472012f75a9ad1ee379b68bb94142699bebeb7e989ce9d0cbf397c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "על כת אחת",
+          "proposedNote": "The alternative tannaitic report distinguishes conflicting testimony within one witness pair from two independently sufficient sets.",
+          "heSha256": "384c83dfa8b9ed43fbfaa74006fafc531d74ff376b296424d4973f5570439924",
+          "enSha256": "f84ee6a45b8d12c6cfff8f97d81b5281f705379794c1393f977966646e7ffc95",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "588f44c0e3326fe31f5ea15e12e40c689db5dd3ef589a6dd66735975b1205128",
+      "proposedDraftSha256": "23bf95ce371149f359f6fc465e7c418360c7e52872dae674501927c2a66a62f0",
+      "textHash": "6684203f",
+      "reconstructedSourceSha256": "dff0420c0ccc44dc13bf3d533a2ee15aff8faa5752577f867f93eab244befe5f",
+      "words": 129,
+      "rangeCount": 13,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: counting testimony, linked vows, marital direction, short utterance time and objection; missing colophon preserved and separately rendered.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אין הכחשה במונה",
+          "proposedNote": "The Western Sages reject Rav’s characterization of overlapping counts as conflicting.",
+          "heSha256": "dcb320584087c11813ce1d1655fdf3acaa6da77351d14db3ef59621dc7dc77e0",
+          "enSha256": "1c2c80f9440e54582c04ba5d489e245693bfa06d44b9b7f97e6c01238db870a5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ושלו קיים",
+          "proposedNote": "The result concerns dependency of vows in a historical marital annulment framework, not general authority over a spouse’s decisions.",
+          "heSha256": "b375874c8560a0efb7e4db83eeacb633d03f94ce503e228bb8caccc2b42e4c06",
+          "enSha256": "a8956aeb0de781f689c36a36e0947ea797c75ac366db2f0b1417e51226b2fc58",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא שבקת רווחא לתלמידא",
+          "proposedNote": "The objection highlights the conflict with the time needed to greet a teacher; it is not itself a new timing rule.",
+          "heSha256": "86254c397baa8d25a5d05053c86568e9ae16185cef5252770ed45e55ef74f846",
+          "enSha256": "f6d902732578bf2378bd5c60c625c21b76924195242378cf678b82cc4b43c8d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nazir 20b g17–g20",
+        "source": "הדרן עלך מי שאמר",
+        "translationDraft": "We shall return to you, chapter One Who Said.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "94817fcf4ec42ad369bfe0f96287b34f5cb29f013e2abe321efae407219b3c79"
+      }
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6307ad87e989d3ba062e18c463782badb8de479b735aee260667d070e2fe6f2f",
+      "proposedDraftSha256": "7694ed371f08e614e5bf6b41eb3a1589fd2e5ee239f6908b1366e97cfd4b63a9",
+      "textHash": "a84fada0",
+      "reconstructedSourceSha256": "bed059999a8ec2a8c89e5f9b19ea5e63ae18f3db0f3f73cbf9b2cee120b87ee6",
+      "words": 272,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: timing, list length, direct and serial linkage, first/last release inferences, explicit middle release, mouth and hair question.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חד בחבריה מיתפיס",
+          "proposedNote": "The practical difference is whether time is measured from the preceding participant or the original utterance.",
+          "heSha256": "d79c5e7d776afc2e7e1208030cc5992e0d63313641d0d4f340510998e30a341f",
+          "enSha256": "5a5e8e6a88400eea38ec921f5107765d7e97d1f9e0f4d774e88c907c5c9a3854",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מאי אחרון דקתני אמצעי",
+          "proposedNote": "Reading last as middle is a provisional defense, defeated by the explicit baraita in the next passage.",
+          "heSha256": "71848183ea17b657e1d727c2494d906d18980553a368d57c91e06abbaa56dacf",
+          "enSha256": "df59b749cdec74e02d343351bc192a4592e308c3d66a6071ba02410dec04c93a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "הימנו ולמעלה אסור",
+          "before": "those who vowed from him and before him are bound by their vows.",
+          "after": "those who vowed before him remain bound by their own vows.",
+          "heSha256": "274b7509cf18a62cec5bf8ea193f418fb6c328d77ed9ba38cb7369b1f05ed138",
+          "enSha256": "a9f4e8a0d829dadb1ddac78c10d7af870c4e579b38be3d74bd8b2a083b158dac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6b17bf841c0c7f2dd52991e25f408bd93e5e1fd1746cbd63a3fcadd8c62934ac",
+      "proposedDraftSha256": "846c8d83ab35989b1c699abd68f18cf3d1471a01af2187e5dcb765d6ab93fd1a",
+      "textHash": "ad51026a",
+      "reconstructedSourceSha256": "a3fdcd373ab16f89ab38c1ac002776e50eb2e5c6272f5ea3b40516d4521b22d7",
+      "words": 265,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: body-part formulation, two models of annulment and their practical effects, implied confirmation, animal status, historical liability and contrast.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כמאן דאמר קיים ליכי",
+          "proposedNote": "The proposed alternative considers and I as confirmation of her vow, which must separately be dissolved before annulment.",
+          "heSha256": "cff10fcb1e19ba1d3ef06a07ff98cd1f37cd7854ae2cbff767f24f57c3472150",
+          "enSha256": "be98023066d77b3d5a7aad1a522545775895aea6d900c1558a586197f6707c77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "source-alignment",
+          "heAnchor": "תצא ותרעה בעדר",
+          "before": "like a regular, non-consecrated animal, until it becomes blemished.",
+          "after": "with the ordinary unconsecrated flock.",
+          "heSha256": "2236cb0431af09f31210a8b4d9a1f93fa0c54dd4ec23f9a662ff8e888252fc5d",
+          "enSha256": "f6e4ad1480bec227c37ef208d162b6b9fddaa33d6f6388b92de746a0290b876f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כחטאת שמתו בעליה",
+          "proposedNote": "The analogy is a proposed rebuttal keeping retroactive uprooting possible within historical sacrificial law, not a settled resolution of the broader question.",
+          "heSha256": "fd64e6f4d1452ad98e15ff7e4a215ee15a9a6ceda85775460b010404229547b3",
+          "enSha256": "778dcea59e9d6a0a895fcde301b9f9260fb288458d9edea60a5322f5f1d2ccde",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ומשום דקתני סיפא",
+          "proposedNote": "The preceding liability clause is explained by contrast with the later case of an unknowingly nullified vow; the underlying dilemma continues.",
+          "heSha256": "e82f817b63343e19a9838f1548353bc7269598561bad0d75d9af52f1172aa1ef",
+          "enSha256": "f006480702b973a9b670bd0dd0831493672866a7d8a2e9e5a14d851d9abb33ae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
