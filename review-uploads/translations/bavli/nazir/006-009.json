@@ -1,0 +1,420 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "6a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2026571f1fa1a21198890023f40fb852235e5242c37477c69f5d1b2ebaffa6db",
+      "proposedDraftSha256": "1fe49c5c1f5707364cead7ff8e6cdd9b183381016bf1f26de1fb5712deab8041",
+      "textHash": "562739a8",
+      "reconstructedSourceSha256": "320b1c06931dbc3a4e43c230a85245378935d805732bc97de0010c008a62ded3",
+      "words": 116,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: consecutive term arithmetic, day-thirty shared count, day fifty-nine, last-day impurity objection.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "סיפא מסייעא ליה",
+          "proposedNote": "The latter clause is Bar Padda’s supporting interpretation; Rav Mattana gives an alternative explanation immediately afterward.",
+          "heSha256": "b9e87f9c6e2f99cad965ac8cfd5ba150bd3bfb1c9c7a1b1ee1406047e0066438",
+          "enSha256": "a29359e7d5fa48429c335d3b5bde800ff21e10da9bf0e5c999e6541ae64810cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לשתי נזירות",
+          "proposedNote": "This is a novel application of the part-day rule to consecutive terms, so a single transition day counts toward both.",
+          "heSha256": "e833b072744f6cdae63aa9752cd31558fd0a57c61047241530eb227f5ea45d5d",
+          "enSha256": "3ac7aaa54f471e7536517451e89c9d0b6c57042cca1ca4e755e798027145c239",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "סותר את הכל",
+          "proposedNote": "The day-thirty impurity case is a difficulty for Bar Padda, addressed by the subsequent Rabbi Eliezer clause.",
+          "heSha256": "be0988d04f50df1fbd8e89c87ec93e2732b338bbf7490a8a39394847b60533ac",
+          "enSha256": "c787356ee3720d7dea0e5838d3a6031aa1d4a7063a40f3d5774c327f2d89e490",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "6b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "390ce9befb69eff2e3dd382125d41eafff53e368f903354754e695c56fe0392b",
+      "proposedDraftSha256": "5163c07870497f10d43436c62199f6fdb36bf5679471d6b5734540fcb98adee2",
+      "textHash": "73683b47",
+      "reconstructedSourceSha256": "5c4ebad214421a1f8c1bf9a047ec664cdb6d78eb91d5c184cda5d254f9e00f58",
+      "words": 202,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: seven-day reset, hundred-day case, completion-day derivation, Rabbi Yoshiya/Yonatan and full month.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מקצת היום ככולו",
+          "proposedNote": "This proposed reading of Rabbi Eliezer is challenged by the hundred-day case and then replaced by Reish Lakish’s explanation.",
+          "heSha256": "4a0fe3592bcb0e95870441a7558b4ba7993034d19eecc5437a7762ee05ca1471",
+          "enSha256": "2a12bb5f4f4a19ee67ace740b5b6892cea4fe89c46cec683e8f4daaa3494e985",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין גידול שער פחות משלשים",
+          "proposedNote": "The passage gives a historical legal benchmark of meaningful growth, not a biological claim that hair never grows in less than thirty days.",
+          "heSha256": "1dd797b370a1a101fb6b5f00cfe6bbfe71e55f67edb84f1618755869aa78e53b",
+          "enSha256": "09fa12836d35232ed08fbbedc2e7f435b2ddb1081a78e2a625798e696a9722a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "עד ועד בכלל",
+          "proposedNote": "The proposed identification of the Amoraic positions with the Tannaim is rejected on Rav Mattana’s reading; the Tannaim disagree on inclusive wording.",
+          "heSha256": "38172e846a333941f4fa00fcf27748faea621ba360d3083448baff14bb54f036",
+          "enSha256": "f064f1348019cdf0ad674bcbb0e9b28873394a0a5b1221462cef32ed8c49039e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e3e4d670e09b29aa679a5856f803a3840da300e169ea52a116d6f53cacf14bd8",
+      "proposedDraftSha256": "5ce0aa4b79a43aeef001cb4d61586b89819701b03069510f2588234d220ece29",
+      "textHash": "7f47c6f2",
+      "reconstructedSourceSha256": "0faafa0e7074df4268d51b0bb7c9bcfa09b41a62448bd25871de4fddd1ed3ad6",
+      "words": 269,
+      "rangeCount": 24,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: years/months, rhetorical term, actual travel, distance units, separate hair counts, fixed lifetime distinction, additional day/hour and fraction.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אריכא לי הדא מילתא",
+          "proposedNote": "The interpretation is rhetorical rather than a literal unlimited duration; Rava subsequently emphasizes the single-term wording.",
+          "heSha256": "c5261c8ff227de56c7c4b12c2710ec4e41cf7e49d3b707c521c20bb37c701699",
+          "enSha256": "e421616be9b383b911bd3c614d988c76e6821ef6296b51ffa76e0d0d2cb3e87a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "אין זה נזיר עולם אלא נזיר לעולם",
+          "proposedNote": "Maintain the technical contrast between an indefinite permanent status and an ordinary term with a fixed endpoint beyond normal lifespan.",
+          "heSha256": "b7189e9044f8955ba1ceb9a84103bacb66689ca0c347d9334942d55bd1969fbc",
+          "enSha256": "d7c5625a3645c84fe7cb74203f6dd00932378311c91adec50baec4bd236ba59c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הריני נזיר ושעה אחת",
+          "proposedNote": "An hour appended to an unspecified vow is distinct from an expressly thirty-day vow with an additional hour on 7b.",
+          "heSha256": "275c77b7d3882494da20d8c042b161f1150a77eddd5003d13286c3764ba935bc",
+          "enSha256": "89779dcd77916dfa0176be16d4c8e67d3c197ce0a73cb69f73c07f35c3f8caf4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2c049060d194c05bd50d97be006ee0b42f8e552e1498097b77bea762c2ff66f8",
+      "proposedDraftSha256": "7d05d83d2116a0572e4dd09385e23822a63db1bdefe5858f9170d9bec49ffab3",
+      "textHash": "083e7cba",
+      "reconstructedSourceSha256": "aa5ab1321905bae7fe33932c061f005c67205e79090a5bc6e22d117a5816f93d",
+      "words": 97,
+      "rangeCount": 6,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: specificity, thirty-day plus hour, Rav’s two expressions, Rabbi Akiva and property-access analogy.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שאין נזירות לשעות",
+          "proposedNote": "Thirty days plus an hour rounds to a thirty-first day in this specified-duration formula, unlike the unspecified term and hour in the prior Mishnah.",
+          "heSha256": "616d7fe204d7fc14b2b5b61022354eb0f4f0ff939294080a22df99a274943db4",
+          "enSha256": "ef7c0a4a857c645517c6aac1359a20272c90b564f48819de55152e98c1ff8253",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "שלשים [יום] ויום אחד",
+          "proposedNote": "Preserve the bracketed witness addition; Rav distinguishes an undivided number from the separate additional day.",
+          "heSha256": "b87eb90760297253fe992da12a6c1343e865e631f8a0fe8abee0c8dc7533fa44",
+          "enSha256": "22317f8987d3dd09025d58c6feb93948b9f8b4a0828871b16cc1dd63fa7860f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "חוץ מאלו",
+          "proposedNote": "Rabbi Akiva’s concession derives added access rights from otherwise redundant words; it supplies the analogy for Rav’s wording distinction.",
+          "heSha256": "25860eb2434d4225cbb3aebe255a1ef6b4cbef2ab773ffe25c22099f0a5c45b0",
+          "enSha256": "70d0c04611ae1b820d1fa014182950ad1fd6aa652cf337b958d0d4d7f3c0390f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "78e176b5cd3b63663a991e17ed6ae3e1efb8317910ad3efc672f39fba27d14ef",
+      "proposedDraftSha256": "46f267e08cc7ddadaf644c3738e90b2b1cad8c2b8c86e25741b867425be80330",
+      "textHash": "c63efe9f",
+      "reconstructedSourceSha256": "03adb53119fbb63ddfd93c33cab16543dd714dc52d096ce836abca7aa64e16c2",
+      "words": 206,
+      "rangeCount": 14,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: counted versus continuous vows, basket uncertainty, travel, solar days, lost grain condition, differing uncertainty and minimum-term objection.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "מאה כור",
+          "before": "whether the pile contained a kor of grain",
+          "after": "whether the pile contained one hundred kor of grain",
+          "heSha256": "a0cf4f7777d569027add1aa3049d156ca318cade98c96f8be6a2f52bac50c472",
+          "enSha256": "4c14a5c01b05bad2ee351f2323e9cec6b5f1669c3c0be08c6d9c3504e0a8afb7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הרי עלי נזירות",
+          "proposedNote": "Rabbi distinguishes a singular comparison from explicitly plural terms; monthly shaving applies to the latter.",
+          "heSha256": "8cbadce8dd5cbf75fbababb608788ff6bf5f611cbfdc6f19ab4fe6ef777e4c64",
+          "enSha256": "fcf167a7a60dc1bb0d1c04cc76fc046bee4a2e35a96d655b2d7199cf8ef57280",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ספיקו חמור מודאי",
+          "proposedNote": "Hizkiyah’s attribution is one explanation; Rabbi Yohanan allows the Mishnah to follow Rabbi Yehuda as well.",
+          "heSha256": "5279d46cfc7e78b9bbc2c9443df6d730be70c31204fdcc75a027892538f5851c",
+          "enSha256": "d25f79af2362591b3431775b72fa3ee116f83f7b01cae439204935f735392bb2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "350d46df7bd9ecbe7f2621dbf2c56a7eb7585af2d23d29c2ad64529d7506c667",
+      "proposedDraftSha256": "1293b28dea603007acc6584be4f495f860f4af818edc5f675c6cb36947c7cba6",
+      "textHash": "324cbbbc",
+      "reconstructedSourceSha256": "2e2c7eda6e5a7fe0794a1836a71f26cf320c0425c4c69969a075b4a7eb64e040",
+      "words": 257,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: Rabbi Yehuda compared to Rabbi, counted-formula distinction, permanent versus fixed duration, numerical additions, Greek terms and four walls; missing English chapter colophon separately recorded.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מנין שאני",
+          "proposedNote": "This answer is provisional; the next baraita demonstrates Rabbi Yehuda HaNasi does not adopt that distinction without plural wording.",
+          "heSha256": "f8041a04154c6eee30bddd27ff9757123c8e147a0ef168c9a1ee34ecc5b24769",
+          "enSha256": "76634f8416ace14aca914e6c2ede1bdddf4839410ec1904ba133e15997ac1526",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "רבי יהודה שני ליה מונה",
+          "proposedNote": "Rabbi Yehuda and Rabbi Yehuda HaNasi agree on the uncounted formula but differ on a counted singular formula.",
+          "heSha256": "b603675f32bd2132d26a571f18600809d70e5bd766afe42f9e93b470558650ba",
+          "enSha256": "daf5ca13233c11d1cc245f08721ae2ded08682ea6c8a49aa0d87ca55fad83256",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נזיר לעולם",
+          "proposedNote": "A fixed multi-century term differs legally from a permanent nazirite, even though both may practically last for life.",
+          "heSha256": "63c325e69eb920d06bd81573f097eac6bb5384614db524224a2b599172e76fda",
+          "enSha256": "5a7d1e48d3630f9ccd2c4e9d61845ba90aaa489e6580c1471f97b837b7cfa569",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nazir 8b g253–g256",
+        "source": "הדרן עלך כל כנויי",
+        "translationDraft": "We shall return to you, chapter All Substitute Expressions.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "3397044ce66bd15882abf8a72c8db20f6bd81a9345954ab4f1374bea6660ddbf"
+      }
+    },
+    "9a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0476a75d0fc1706c14fa72e72c4b48d65fdf968b375a30ead3769b7d204bbd43",
+      "proposedDraftSha256": "73cae0427b1ebd7c35a59fae53b81d7c89002abdda9f2efe683b68b49685ff60",
+      "textHash": "77dec87f",
+      "reconstructedSourceSha256": "af3a94f8ce0bdfb9262575fda4ddbe942c8e68fff5ea8b162dc9785261a4ae1a",
+      "words": 128,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: dried fig vow, Rabbi Yehuda qualification, first and final explanations, inherent opening, consecration and donor analogy.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "נזיר מן הגרוגרות",
+          "proposedNote": "The pinned opening Mishnah omits the introductory words that appear in the contextual vocalized witness; the Gemara’s restatement contains them.",
+          "heSha256": "027ea655935943fcc9bc9fdf569e7519e7374d53f16bb9ab0f7e25c9a11c5e9d",
+          "enSha256": "ef091a2761bcc4c0dd8d9a591e9f26df5cd8163f02b2e463d09ba571613c326d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "נדר ופתחו עמו",
+          "proposedNote": "The first explanation is provisional; the conclusion explains the schools through differing approaches to dissolution and unconventional vows.",
+          "heSha256": "3b34baa714362d0d390c3c20da5ee4aedda68fb3f9dd349a7c4a90a8496b26ab",
+          "enSha256": "88c5d7f1583670c79cf82034f0d8519b2920a7d06eff89260a497236f2f14300",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין שאלה בנזירות",
+          "proposedNote": "This is Beit Shammai’s view linked to their position on consecration, not an unqualified conclusion about all vow dissolution.",
+          "heSha256": "c1f368a0dec1782b757f0e79a3679374c4d0ed897e9ae064616d5b3bf4209db3",
+          "enSha256": "46c9e316d220dd47935bf6fdb3f84345ca940ac4a41c353b8f22f3bbb7805acd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0e74452b9820aab979107ba73a5ae01fda160f6f3f1e48c6c633d569c3adbb50",
+      "proposedDraftSha256": "21c1f8afde8ada92378e2ca27f2284f300fc392e396b5e361fc6e373d7b2305f",
+      "textHash": "0962e0a3",
+      "reconstructedSourceSha256": "27a17350750188b28bc4323926c20c117e923c43b5e92b256417f73fb82615cb",
+      "words": 279,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: two reports of Rabbi Natan, meal-offering quantity and material, Hizkiyah attribution and retraction, Rabbi Yohanan’s conditional challenge.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "חצי עשרון יביא עשרון שלם",
+          "before": "Since half of one-tenth of an ephah is the minimum, his vow is increased to two full tenths.",
+          "after": "Because a full tenth is the minimum specified unit, the vow for one and a half tenths is fulfilled with two full units.",
+          "heSha256": "4889bc4c5f8c229d54644883dd0ede409b302702165ef3e34fc3f3e8e16bd372",
+          "enSha256": "f3a13c9718d7a0ba736ced0cdc16ee90d063d3a50188cefae6de887f3edd5e71",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לדבריו דחזקיה הוא דקאמר",
+          "proposedNote": "Rabbi Yohanan’s extension to lentils challenges Hizkiyah’s reasoning on its own terms; the source explicitly denies that this states his independent position.",
+          "heSha256": "0c294d4d2db65554ab15a1caa0320449f620c2641ea761649a10b64d8b77d052",
+          "enSha256": "5cbd5857814fa0a4d043bd6bee69f442cf67fa6486ff53f78df4d9b9f79b6a3a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אי קדשה כמנחת העומר",
+          "proposedNote": "The conditional barley interpretation continues on 10a and is not yet resolved.",
+          "heSha256": "b6e4b4ffb077061919e495490df9c5ba3c8db4839e6ae2139eb7e5c6f9722857",
+          "enSha256": "f191ed0c741aef706e730aa12485177a3e1f6ff423b2ce35f6b5d717d2399ca2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
