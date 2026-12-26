@@ -1,6 +1,7 @@
 {
   "dapim": {
     "82a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "proof",
@@ -9,96 +10,112 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Abaye says the relative may sign a tied get at any position: first, middle, or last.",
           "end": "g21",
           "start": "g7"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Asks where Abaye draws this inference from.",
-          "end": "g23",
+          "en": "Where does Abaye derive the absence of a fixed position?",
+          "end": "g22",
           "start": "g22"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The text gives no set place for him to sign, and any three witnesses may ratify, not necessarily consecutive ones.",
+          "en": "No position is designated, and any three signatures may be authenticated without requiring that they be consecutive.",
           "end": "g34",
-          "start": "g24"
+          "start": "g23"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "If authentication required three consecutive signatures, spacing the ineligible signatures apart could have permitted more. The fact that it does not supports nonconsecutive authentication.",
           "end": "g52",
           "start": "g35"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Reports that Rabbi Ami told a court to complete a bare get with a slave from the marketplace, following ben Nannas.",
           "end": "g65",
           "start": "g53"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Chapter-closing formula that ends the previous chapter.",
           "end": "g68",
           "start": "g66"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Eliezer permits an oral exception; the Rabbis reject it and require redelivery without the exception. An exception written in the get invalidates it even if erased.",
           "end": "g106",
           "start": "g69"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks whether the word ella means except or on the condition that.",
           "end": "g116",
           "start": "g107"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "If ella means except, the Rabbis dispute Rabbi Eliezer only in that case, since part of the bill is omitted.",
           "end": "g139",
           "start": "g117"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "If ella means on the condition, Rabbi Eliezer disputes the Rabbis only there, and concedes in the exception case.",
           "end": "g157",
           "start": "g140"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Ravina compares the use of ella in Nega’im, which excludes gentile-owned houses from the rule for house afflictions.",
           "end": "g168",
           "start": "g158"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "On the condition reading, the mishna would imply Jewish houses are impure only if gentile houses are not, which makes little sense.",
           "end": "g206",
           "start": "g169"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "A baraita citing a verse shows gentile houses never become impure by leprosy, which undermines the condition reading.",
           "end": "g226",
           "start": "g207"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Concludes from this that ella must mean except.",
           "end": "g232",
           "start": "g227"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Concludes that the mishna does not follow the view of this baraita's tanna.",
           "end": "g237",
           "start": "g233"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Rabbi Yosei son of Rabbi Yehuda reports the dispute only for an express condition not to marry a named man; both sides invalidate a direct exception.",
           "end": "g281",
@@ -108,95 +125,111 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "30a474b3",
-      "version": 2
+      "version": 4
     },
     "82b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Eliezer permits remarriage to anyone except the named man, while the Rabbis forbid it.",
           "end": "g8",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks what the reasoning behind Rabbi Eliezer's view is.",
           "end": "g10",
           "start": "g9"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rabbi Eliezer treats the proviso like an ordinary condition; the Rabbis say it leaves part of the marriage bond intact, unlike an external condition.",
           "end": "g28",
           "start": "g11"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks the reason for Rabbi Eliezer's view in the mishna, which is read as referring to an exception.",
           "end": "g34",
           "start": "g29"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rabbi Yannai cites a verse saying she goes to another man, which shows even a partial permission divorces her.",
           "end": "g59",
           "start": "g35"
         },
         {
-          "cat": "attack",
-          "en": "The Rabbis read 'another man' as any eligible man, not permission limited to one.",
+          "arg": "a2",
+          "cat": "defense",
+          "en": "The Rabbis respond that the verse concerns permission to marry any otherwise eligible man, not merely one selected man.",
           "end": "g68",
           "start": "g60"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rabbi Yohanan derives Eliezer's view from the priestly verse on divorcees, showing a partial divorce is valid.",
           "end": "g93",
           "start": "g69"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "For the Rabbis the priesthood rule is distinct: even a document ineffective for remarriage may disqualify there.",
           "end": "g97",
           "start": "g94"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Rabbi Abba asks whether the divorce disagreement carries over to partial betrothal, weighing the verses for divorce, the required acquisition, and the requirement of severance.",
           "end": "g147",
           "start": "g98"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Resolves the dilemma: both opinions must compare betrothal to divorce by the verse juxtaposition, so the dispute remains.",
           "end": "g162",
           "start": "g148"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Abaye says that if Eliezer accepts such an exception in betrothal, a levirate case arises, and rules the widow may perform levirate marriage.",
           "end": "g191",
           "start": "g163"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks why she is not considered the wife of two dead men.",
           "end": "g193",
           "start": "g192"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Only Reuven's betrothal took effect, since Shimon's added nothing beyond what Reuven had already forbidden.",
           "end": "g200",
           "start": "g194"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks in what case a woman could be the wife of two dead men.",
           "end": "g207",
           "start": "g201"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Reuven excludes Shimon; Shimon's unqualified second betrothal now bars her to Reuven. Both betrothals take effect and, if both die childless, the two-bond issue arises.",
           "end": "g227",
@@ -212,161 +245,202 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "00e7385e",
-      "version": 2
+      "version": 4
     },
     "83a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Abaye tests each name alone: naming Reuven could echo the first name of the prior pair; naming Shimon could echo its last name. Either may instead be exclusive.",
           "end": "g38",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Rav Ashi asks whether 'also Shimon' adds him to Reuven or only to the previously permitted public. The dilemma stands.",
           "end": "g53",
           "start": "g39"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Introduces the four Sages who after Rabbi Eliezer's death refuted his view.",
           "end": "g75",
           "start": "g54"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rabbi Tarfon argues that if she marries the excluded man's brother and is widowed, the restriction can block levirate marriage.",
           "end": "g102",
           "start": "g76"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rabbi Yosei HaGelili refutes Eliezer: what is forbidden to one and permitted to another is not a valid pattern.",
           "end": "g124",
           "start": "g103"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rabbi Elazar ben Azarya refutes Eliezer: a scroll of severance must fully sever, and this bond remains.",
           "end": "g140",
           "start": "g125"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rabbi Akiva refutes Eliezer: the case would nullify the get and make the children mamzerim.",
           "end": "g172",
           "start": "g141"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rabbi Akiva's second objection invokes a priest excluded by the first husband: she is a widow relative to him but the element of divorce still bars him.",
           "end": "g211",
           "start": "g173"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Rabbi Yehoshua replies that one should not refute a Sage's view after his death, since he could have answered.",
           "end": "g221",
           "start": "g212"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rava says every refutation has a counter, except Rabbi Elazar ben Azarya's, which is preferred by Rabbi Yosei.",
           "end": "g250",
           "start": "g222"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Quotes the baraita: Tarfon says the first husband uproots a Torah matter.",
           "end": "g274",
           "start": "g251"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "The Gemara distinguishes actually uprooting the mitzva from supposedly making a stipulation to uproot it.",
           "end": "g283",
           "start": "g275"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "She was not required to marry the brother. Mere causation does not invalidate an act, as the example of a permitted marriage that precludes future levirate marriage illustrates.",
-          "end": "g321",
+          "en": "The first husband did not stipulate that she must marry the brother of the excluded man.",
+          "end": "g296",
           "start": "g284"
         },
         {
+          "arg": "a3",
+          "cat": "answer",
+          "en": "The objection must instead be that he causes a Torah obligation to be displaced.",
+          "end": "g302",
+          "start": "g297"
+        },
+        {
+          "arg": "a3",
+          "cat": "attack",
+          "en": "A permitted family marriage can likewise preclude a future levirate obligation, so mere causation cannot establish the proposed objection.",
+          "end": "g321",
+          "start": "g303"
+        },
+        {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks which case Tarfon's refutation concerns, if an exception is involved, since Eliezer permits the second marriage.",
           "end": "g327",
           "start": "g322"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Rabbi Eliezer releases the direct exception after an intervening marriage ends. Tarfon's objection therefore addresses a condition, not an exception.",
           "end": "g357",
           "start": "g328"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Yosei HaGelili's objection: what is forbidden to one and permitted to another, which the Gemara tests.",
           "end": "g375",
           "start": "g358"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks whether teruma and sacrifices are counterexamples: forbidden to some and permitted to others.",
           "end": "g382",
           "start": "g376"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Answers that the counterexamples concern a woman forbidden by marriage, not a general prohibition.",
           "end": "g386",
           "start": "g383"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "The examples are narrowed to restrictions by marriage, but a married woman is permitted to her own husband; that rebuts Rabbi Yosei's generalization.",
           "end": "g399",
           "start": "g387"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Answers that the refutation applies only to an exception case, since a condition on marriage does not forbid licentiousness.",
           "end": "g405",
           "start": "g400"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Rabbi Akiva's objection: a remarriage with children would nullify the get and make the children mamzerim.",
           "end": "g432",
           "start": "g406"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Objects that the same reasoning would bar remarriage in any conditional divorce, so the objection proves too much.",
           "end": "g452",
           "start": "g433"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks which case Rabbi Akiva's objection concerns, since Eliezer permits the second marriage.",
           "end": "g458",
           "start": "g453"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "The baraita's exception expires after an intervening marriage ends, so Rabbi Akiva's first challenge addresses the continuing condition.",
           "end": "g489",
           "start": "g459"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Rabbi Akiva's alternative: a priest case and an a fortiori argument from divorcee to married woman.",
           "end": "g524",
           "start": "g490"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks in what case the objection applies: an exception, or a condition.",
           "end": "g528",
@@ -376,9 +450,10 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "513e1d83",
-      "version": 2
+      "version": 4
     },
     "83b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
@@ -387,150 +462,182 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks why Rabbi Akiva raises one objection for an exception and another for a stipulation.",
           "end": "g19",
           "start": "g6"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rabbi Akiva heard two versions of Eliezer's view, one for exceptions and one for stipulations, so he objected to both.",
           "end": "g38",
           "start": "g20"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks what refutation Rava found for Rabbi Akiva's second objection, given Eliezer also derives from the priesthood verse.",
           "end": "g53",
           "start": "g39"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rava follows Rabbi Yannai's attribution to an elder, which bases Rabbi Eliezer's view on 'another man' rather than priestly disqualification.",
           "end": "g61",
           "start": "g54"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks whether Rabbi Yehoshua holds Eliezer's view, since he also raises a refutation against it.",
           "end": "g82",
           "start": "g62"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Yehoshua has his own refutation but holds back, since one does not refute a lion after death.",
           "end": "g100",
           "start": "g83"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks what Rabbi Yehoshua's refutation actually is.",
           "end": "g104",
           "start": "g101"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "A baraita explains Yehoshua's refutation: the verse makes her status before the second marriage match her status before the first.",
           "end": "g130",
           "start": "g105"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Returns to the concession: Eliezer concedes that a woman may remarry the excluded man after widowhood or divorce.",
           "end": "g156",
           "start": "g131"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Rabbi Shimon bar Elazar objects: how can one husband forbid what another permits.",
           "end": "g170",
           "start": "g157"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "The Gemara tests the levirate case: the deceased husband appears to create the restriction and the yavam to release it.",
           "end": "g176",
           "start": "g171"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Replies that the yavam alone renders her forbidden, so it is he who makes her permitted.",
           "end": "g187",
           "start": "g177"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Asks whether a vow, where a halakhic authority dissolves it, is a similar case.",
           "end": "g194",
           "start": "g188"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Rabbi Yoḥanan says a sage releases a vow through the vower's own regret, so the purported parallel does not establish independent reversal by another.",
           "end": "g202",
           "start": "g195"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Asks whether a husband's nullification of his wife's vow is such a case.",
           "end": "g209",
           "start": "g203"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Rav Pineḥas in Rava's name explains that a wife's vow is contingent on her husband's consent from the outset.",
           "end": "g226",
           "start": "g210"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "Rabbi Elazar ben Azarya objects that keritut must fully sever, and this divorce leaves her bound.",
           "end": "g242",
           "start": "g227"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "The Gemara asks how the other sages, who did not make Rabbi Elazar ben Azarya's objection, use the term 'severance.'",
           "end": "g250",
           "start": "g243"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "A baraita says a conditional get forbidding wine or her father's house is not severance if indefinite, and is severance for thirty days.",
           "end": "g270",
           "start": "g251"
         },
         {
-          "cat": "question",
-          "en": "Rabbi Elazar ben Azarya derives both rules from the expanded form keritut; the other sages do not make that derivation.",
-          "end": "g279",
+          "arg": "a7",
+          "cat": "answer",
+          "en": "Rabbi Elazar ben Azarya derives the additional rule from the expanded form of the term severance.",
+          "end": "g274",
           "start": "g271"
         },
         {
+          "arg": "a7",
+          "cat": "statement",
+          "en": "The other sages do not draw a second derivation from that word form.",
+          "end": "g279",
+          "start": "g275"
+        },
+        {
+          "arg": "a8",
           "cat": "statement",
           "en": "Rava's reported wording initially distinguishes the husband's lifetime from a third person's lifetime; the Gemara will correct that wording.",
           "end": "g299",
           "start": "g280"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "Asks what distinguishes his lifetime from the other person's, since either could die and the condition be fulfilled.",
           "end": "g316",
           "start": "g300"
         },
         {
+          "arg": "a8",
           "cat": "answer",
           "en": "The corrected distinction is her entire life versus his life or another person's: only the latter periods can end during her lifetime.",
           "end": "g332",
           "start": "g317"
         },
         {
+          "arg": "a9",
           "cat": "question",
           "en": "Rava poses a dilemma to Rav Naḥman on today not wife and tomorrow wife, testing it under both Eliezer's and the Rabbis' views.",
           "end": "g392",
           "start": "g333"
         },
         {
+          "arg": "a9",
           "cat": "answer",
           "en": "Rava resolves his own dilemma; his answer begins on the next side.",
           "end": "g396",
@@ -540,235 +647,281 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "8d2298ca",
-      "version": 2
+      "version": 4
     },
     "84a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Reasons that once the husband separates her entirely, the divorce takes effect under both opinions.",
           "end": "g8",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The baraita discusses a get conditioned on marrying a named man. Its terse no-marriage instruction needs clarification; an ensuing marriage to that man can stand.",
           "end": "g23",
           "start": "g9"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks what the baraita means and whom she is forbidden to marry.",
           "end": "g25",
           "start": "g24"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Naḥman explains she may not marry the named man, lest the men appear to exchange wives as a gift.",
           "end": "g44",
           "start": "g26"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "The Gemara challenges letting the marriage to someone else stand when the get's condition has not been fulfilled.",
           "end": "g53",
           "start": "g45"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Naḥman restates: she may not marry him, but if she does, she need not leave him, since no decree removes her.",
           "end": "g78",
           "start": "g54"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rava objects: she must still fulfil the condition by marrying the named man before any other.",
           "end": "g91",
           "start": "g79"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rava tests an analogy to the sleep vow: could she first marry another and become free later to fulfill the condition?",
           "end": "g124",
           "start": "g92"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Naḥman's position in the vow case: he may sleep today, since the prohibition need not be observed in advance.",
           "end": "g134",
           "start": "g125"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The sleep-vow case depends on the vower's own action, but divorce from an intervening husband is not solely in her control.",
           "end": "g150",
           "start": "g135"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rava bars both marriages initially, for different reasons. If she marries the named man she remains; if she marries someone else she must leave.",
           "end": "g189",
           "start": "g151"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "A baraita is cited in accordance with Rava: she may not marry either, but a marriage to the named man stands.",
           "end": "g207",
           "start": "g190"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Quotes the Tosefta: a get conditioned on an impossible act, such as ascending to the sky, is not a valid get.",
           "end": "g237",
           "start": "g208"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Yehuda ben Teima holds the get valid, since an impossible condition is hyperbole meant to distress her.",
           "end": "g265",
           "start": "g238"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Rav Naḥman cites Rav for the ruling like Rabbi Yehuda ben Teima; Rav Naḥman bar Yitzḥak corroborates it from the mishnah about feasible conditions.",
           "end": "g299",
           "start": "g266"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Poses a dilemma: a get conditioned on her eating pig meat, what is the halakha?",
           "end": "g309",
           "start": "g300"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Abaye counts a forbidden act as unfulfillable and voids the condition; Rava distinguishes prohibition from practical impossibility.",
           "end": "g328",
           "start": "g310"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "A baraita binds a condition about a named man but does not list the corresponding affirmative condition with either father. The omission challenges Rava.",
           "end": "g367",
           "start": "g329"
         },
         {
-          "cat": "answer",
-          "en": "Rava distinguishes an act within her practical control from a condition depending on a relative's participation, which the passage treats as infeasible.",
-          "end": "g405",
+          "arg": "a5",
+          "cat": "defense",
+          "en": "Rava distinguishes a prohibited act that the text treats as possible from a condition dependent on another person that it treats as infeasible.",
+          "end": "g396",
           "start": "g368"
+        },
+        {
+          "arg": "a5",
+          "cat": "answer",
+          "en": "On his reading the general principle includes the latter case, while the restrictive wording excludes the prohibited-food condition.",
+          "end": "g405",
+          "start": "g397"
         }
       ],
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "8219c52a",
-      "version": 2
+      "version": 4
     },
     "84b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "For Abaye the general rule includes forbidden food, but does not void an otherwise feasible condition about a named man.",
           "end": "g7",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "A baraita on conditions to eat pig meat, teruma, or wine is difficult for Abaye, though it works for Rava.",
           "end": "g41",
           "start": "g8"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Abaye can reply that the baraita follows the Rabbis, who hold that an impossible condition is still binding.",
           "end": "g52",
           "start": "g42"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Objects that the husband stipulates against the Torah, and any such condition is void.",
           "end": "g68",
           "start": "g53"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Adda son of Rav Ika initially distinguishes the husband's negation of marital duties from an act performed by the wife.",
           "end": "g95",
           "start": "g69"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Ravina objects that she only fulfils his condition, so he is the one uprooting the Torah duty.",
           "end": "g110",
           "start": "g96"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Ravina instead distinguishes wording that directly cancels a Torah duty from a condition she can decline, leaving the marriage in place.",
           "end": "g142",
           "start": "g111"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Quotes the mishna on what the husband must do after stipulating against the named man.",
           "end": "g147",
           "start": "g143"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks which tanna taught that rule in the mishna.",
           "end": "g149",
           "start": "g148"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Ḥizkiyya identifies it as Rabbi Shimon ben Elazar.",
           "end": "g155",
           "start": "g150"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "A baraita shows Rabbi Shimon ben Elazar requires handing the get back, while Rabbi Yehuda HaNasi does not.",
           "end": "g170",
           "start": "g156"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rabbi Yoḥanan allows the mishnah even under Rabbi Yehuda HaNasi: partial efficacy for priesthood already transferred the document, so he must take it and give it anew.",
+          "en": "Rabbi Yohanan allows even Rabbi Yehuda HaNasi’s view: the earlier transfer already has an effect for priesthood eligibility, requiring a new transfer for complete divorce.",
           "end": "g185",
           "start": "g171"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Mishna: a written qualification inside the get invalidates it even if erased; Rav Safra limits this to writing.",
           "end": "g193",
           "start": "g186"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks why this needs stating, since the mishna says the qualification is written.",
           "end": "g197",
           "start": "g194"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rav Safra rejects the suggestion that an oral exception before the essential text alone invalidates its writing. His rule turns on a written exception.",
           "end": "g211",
           "start": "g198"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rava disagrees before the essential text: even an oral exception then invalidates; afterward writing is required to invalidate in this way.",
           "end": "g243",
           "start": "g212"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "A baraita: Rabbi Yehuda HaNasi says all conditions in a written get invalidate it; the Rabbis differentiate by oral effect.",
           "end": "g280",
           "start": "g244"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Zeira places the disagreement before the essential text: Rabbi Yehuda HaNasi decrees against written conditions due to exceptions; the Rabbis do not. The after-writing case follows.",
           "end": "g302",
@@ -778,9 +931,10 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "3719fb13",
-      "version": 2
+      "version": 4
     },
     "85a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
@@ -789,132 +943,154 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rava places the dispute after the essential text; Rabbi Yehuda HaNasi decrees because of earlier placement, the Rabbis do not, and both invalidate before it.",
           "end": "g45",
           "start": "g22"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Reconciles the mishna with the baraita: the mishna concerns an exception, or a condition written after the essential part, as the Rabbis hold.",
           "end": "g59",
           "start": "g46"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rabbi Avin's father taught before Rabbi Zeira that a conditional get is invalid by all accounts.",
-          "end": "g76",
+          "en": "Rabbi Avin’s father transmits a baraita declaring the conditional get invalid by every opinion.",
+          "end": "g73",
           "start": "g60"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Rabbi Zeira objects: they actually disagree about this, so everyone cannot agree it is invalid.",
+          "en": "Rabbi Zeira objects that the earlier baraita records a disagreement, not unanimous invalidity.",
           "end": "g79",
-          "start": "g77"
+          "start": "g74"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Zeira amends the baraita: all agree it is valid, which applies to a condition written after the essential part.",
           "end": "g88",
           "start": "g80"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Asks why the baraita should not instead say it is invalid, which would match Rabbi Yehuda HaNasi.",
           "end": "g92",
           "start": "g89"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The baraita says everyone agrees, which a teacher would not confuse with invalid, so the wording stands.",
           "end": "g108",
           "start": "g93"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "An exception is harmless when the named person cannot effect kiddushin. It prevents severance when kiddushin could take effect despite a prohibition.",
           "end": "g158",
           "start": "g109"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The first general clause includes other unions subject to karet; the latter includes other prohibited but legally effective betrothals.",
           "end": "g176",
           "start": "g159"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Rava asks whether a qualification excluding a minor boy from betrothal is a complete severance.",
           "end": "g198",
           "start": "g177"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "A minor girl's divorce from her father's betrothal shows eventual eligibility can count. The same reasoning makes exclusion of a minor boy significant.",
           "end": "g218",
           "start": "g199"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Rava asks whether a qualification excluding future-born persons is void or effective now.",
           "end": "g230",
           "start": "g219"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "The slave and gentile cases do not settle future births: conversion is not assumed to happen, whereas the question concerns expected future births.",
           "end": "g250",
           "start": "g231"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Rava asks whether excluding a sister's husband counts as a complete severance, since she might later become fit for him.",
           "end": "g266",
           "start": "g251"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Rav Naḥman again cites the mishna on converts; the Gemara replies that death is common while conversion is not.",
           "end": "g283",
           "start": "g267"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "Rava asks whether excluding licentiousness outside marriage counts as a complete severance.",
           "end": "g294",
           "start": "g284"
         },
         {
+          "arg": "a8",
           "cat": "answer",
           "en": "Rav Naḥman invokes the two fathers, but the Gemara says the wording may concern attempted marriage rather than nonmarital relations, so it proves neither reading.",
           "end": "g321",
           "start": "g295"
         },
         {
+          "arg": "a9",
           "cat": "question",
           "en": "Rava asks whether excluding atypical intercourse leaves a partial divorce, given the plural in the verse on cohabitations.",
           "end": "g337",
           "start": "g322"
         },
         {
+          "arg": "a9",
           "cat": "question",
           "en": "Asks whether excluding the husband's power to nullify vows leaves a complete severance, given the verse on nullification.",
           "end": "g355",
           "start": "g338"
         },
         {
+          "arg": "a9",
           "cat": "question",
           "en": "Asks whether excluding her eating teruma leaves a complete severance, given the verse on a priest's purchase of his wife.",
           "end": "g370",
           "start": "g356"
         },
         {
+          "arg": "a9",
           "cat": "question",
           "en": "Asks whether excluding her inheritance from a husband leaves a complete severance, given the verse on the kinsman's inheritance.",
           "end": "g386",
           "start": "g371"
         },
         {
+          "arg": "a9",
           "cat": "question",
           "en": "The final dilemma asks whether excluding document betrothal is saved by other modes or defeats severance because those modes are linked. The series remains unresolved.",
           "end": "g405",
@@ -930,107 +1106,132 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "848fb940",
-      "version": 2
+      "version": 4
     },
     "85b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rabbi Yehuda adds document-specific severance wording. The mishnah gives manumission formulas; the Gemara rejects simply swapping divorce and manumission formulas.",
-          "end": "g52",
+          "en": "Rabbi Yehuda specifies explicit document language; the Mishnah also states the formulas of manumission.",
+          "end": "g28",
           "start": "g0"
         },
         {
+          "arg": "a1",
+          "cat": "statement",
+          "en": "The Gemara rules that the ordinary divorce and manumission formulas are not interchangeable.",
+          "end": "g52",
+          "start": "g29"
+        },
+        {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks whether telling a wife she is her own means full release or only control over her work.",
           "end": "g66",
           "start": "g53"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Ravina cites the mishna on manumission: if a slave is made his own he is freed, and a fortiori a wife is released.",
           "end": "g101",
           "start": "g67"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Ravina asks whether a master's statement 'I have no business with you' effects manumission.",
           "end": "g112",
           "start": "g102"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Introduces Rav Ḥanin's proof from a baraita, addressed to Rav Ashi.",
           "end": "g124",
           "start": "g113"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The seller to a gentile owes a release document; Rabban Shimon ben Gamliel says a qualifying prior document serves as that release.",
           "end": "g153",
           "start": "g125"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks what his document refers to.",
           "end": "g155",
           "start": "g154"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Sheshet says the master writes that he has no business with the slave once he escapes, which frees him, so the formula is valid.",
           "end": "g166",
           "start": "g156"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Quotes Rabbi Yehuda's mishna: the get includes the words that the wife takes the scroll of divorce and the letter of leave.",
           "end": "g177",
           "start": "g167"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks what the Rabbis and Rabbi Yehuda actually disagree about.",
           "end": "g179",
           "start": "g178"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The Rabbis hold ambiguous intimations valid, so the words need not be written if the purpose is clear.",
           "end": "g200",
           "start": "g180"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Yehuda requires demonstrative language to show that the document itself effects divorce rather than merely documenting it.",
           "end": "g232",
           "start": "g201"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Abaye lists spellings and letter forms to avoid readings that confuse the subject, negate remarriage, or turn the transfer words into something else.",
           "end": "g293",
           "start": "g233"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Poses a dilemma: must the clause and this be written, following Rabbi Yehuda or the Rabbis.",
           "end": "g301",
           "start": "g294"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Cites the formula Rava instituted for bills of divorce, which omits the clause and this, as a possible resolution.",
           "end": "g327",
           "start": "g302"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "The abbreviation cannot prove omission of 'and this,' since Rava also leaves out other clauses still required in the document.",
           "end": "g336",
           "start": "g328"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rava's 'from this day' avoids relying solely on Rabbi Yosei's date principle. The explanation of 'forever' follows.",
           "end": "g348",
@@ -1040,7 +1241,7 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "4222544c",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
