@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Arakhin",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceProvenance": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/arakhin/build-review-source.mjs; not live reader readback. Loop i=2..65, cwd adaptation and stdout-only map SHA256 56b6861e0628b6ae3f24a517f839dd30d554f2a5fb299400573acc01e26420aa. Input SHA256 Hebrew 1a25d9524ec1d35eee64749794e158a24bfa10177bc9c6db56b4fca6adbc9ed4; Davidson English b578acdff2fb375387393da1a17ed0474dbd4cd1555a4357300439d218d2c139; merged Hebrew 9b39eff71aae736aecb994f03ed3dad4d55b19fe27b4525c667956766ae9b25a. Davidson CC-BY-NC contextual compare only; independently worded corrections, preserve attribution.",
+  "witnessSha256": "56b6861e0628b6ae3f24a517f839dd30d554f2a5fb299400573acc01e26420aa",
+  "reviewed": [
+    {
+      "daf": "6a",
+      "segments": 16,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "6b",
+      "segments": 18,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "7a",
+      "segments": 21,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "7b",
+      "segments": 23,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "8a",
+      "segments": 14,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "8b",
+      "segments": 17,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "9a",
+      "segments": 6,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "9b",
+      "segments": 16,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "6a",
+      "kind": "charity-use scope",
+      "proposedIndependentCorrectionOrNote": "English says change its purpose, but context specifies use and later replacement rather than redirecting the charitable obligation, and later bars delay and post-collector use.",
+      "status": "draft",
+      "translationIndex": 9,
+      "hebrewWitnessSha256": "355b810202e34666db053c79d3f7e6ca448b6438196bf8b1f3dd58a681d460fb",
+      "englishWitnessSha256": "941600a48700aa9e25d274bd989ae71ef6b9699677ee36559fa3c4daea7a67f7",
+      "independentCorrection": "Before delivery, the designated charity coin can be used temporarily and replaced, with liability to fulfil the pledge retained."
+    },
+    {
+      "daf": "6b",
+      "kind": "scripture reference and meaning",
+      "proposedIndependentCorrectionOrNote": "Pinned first reference Lev 27:28, text כל חרם לא יפדה corresponds Lev 27:29; English cites 29 and uses 'excommunication' although context addresses a condemned person.",
+      "status": "draft",
+      "translationIndex": 9,
+      "hebrewWitnessSha256": "9fd0ae7392b316e0bae23fd65a8a596609b197d7bfe399fa2c853ba6c4da707b",
+      "englishWitnessSha256": "eaafb60127c0b6b7c0b328ce67d4f954adb3590a8c427fc69e59ecfba157f7bf",
+      "independentCorrection": "The phrase barring redemption of human ḥerem is interpreted to exclude valuation after final capital sentence. The wording belongs to Leviticus 27:29."
+    },
+    {
+      "daf": "7a",
+      "kind": "historical medical premise",
+      "proposedIndependentCorrectionOrNote": "Text uses Angel of Death imagery and presumed fetal death first in natural death; comparative explanatory wording must not be mistaken for modern clinical fact.",
+      "status": "draft",
+      "translationIndex": 18,
+      "hebrewWitnessSha256": "3132c8025e24d7e28b030c8671ae0f50dfb66d2ab79fb83f6c1ccbe94232a60f",
+      "englishWitnessSha256": "f148c9a181158ae7734094633c777b49bddc5b1ecde6287cf050b06f6b7377b1",
+      "independentCorrection": "The sugya proposes an ancient distinction between natural and violent death to explain its inheritance presumption. It is not a clinical rule."
+    },
+    {
+      "daf": "7b",
+      "kind": "empty raw English chapter closer excluded from segment count",
+      "proposedIndependentCorrectionOrNote": "Raw Hebrew path13 contains הדרן עלך הכל מעריכין and English path13 empty; 24 Hebrew and 23 nonempty contextual English paths.",
+      "status": "draft",
+      "rawSourceIndex": 13,
+      "hebrewRawSha256": "f903c0ca42c064013cf9ceca90353163d45c184ccac41720babce76496760b6c",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "Chapter-closing formula: We shall return to you, HaKol Ma'arikhin."
+    },
+    {
+      "daf": "8a",
+      "kind": "legal scope of calendar reset",
+      "proposedIndependentCorrectionOrNote": "The series gives maximum clean days restoring phase certainty; 8b expressly distinguishes this from the shorter purity interval. Avoid treating seventeen as waiting for general marital permission or modern practice.",
+      "status": "draft",
+      "translationIndex": 5,
+      "hebrewWitnessSha256": "c7671ec920ca47a63671e8c0c76746b687078380d4f86028ce36cf8d4e920f37",
+      "englishWitnessSha256": "6f76185e449b62e59c56dc6aef067018378bf21e1bad4102aac707081318cc3e",
+      "independentCorrection": "One discharge day of uncertain calendar placement leaves a maximum of seventeen clean days before the next discharge can be assigned to a known ritual phase."
+    },
+    {
+      "daf": "8b",
+      "kind": "comparative metaphor inconsistency",
+      "proposedIndependentCorrectionOrNote": "Raw preceding segment defines nose as lifting the scale side bearing sins; this segment instead says lifting the merits. Hebrew assigns opinions but does not supply that reversed object.",
+      "status": "draft",
+      "translationIndex": 13,
+      "hebrewWitnessSha256": "72de461e6bdf9c4e4d9568e9f45d1aedd27bd56719ddeb1676cfc33e65506a75",
+      "englishWitnessSha256": "95e86bf5288406dd2a9eaea6e023e78f6c7da5f645813ee0f3a4cd85589758e7",
+      "independentCorrection": "Rabba corresponds to Rabbi Elazar's image of withholding sins, while Rav Yehuda corresponds to Rabbi Yosei son of Rabbi Ḥanina's image of lifting the scale."
+    },
+    {
+      "daf": "8b",
+      "kind": "routine calendar scope",
+      "proposedIndependentCorrectionOrNote": "Comparator's unrestricted maximum twelve days concerns calendrical postponements (twilight, Shabbat, festival), not medical deferral. State scope explicitly.",
+      "status": "draft",
+      "translationIndex": 15,
+      "hebrewWitnessSha256": "59603f99ac6b12fd4af1254eec02e496ae1a1d88b749d2e5a1e6ac7f3d254b6c",
+      "englishWitnessSha256": "f2e55dc6c71ff2206d2580e4605b88871aded7051de91b00c08a5ff60b62bafb",
+      "independentCorrection": "Under the routine calendar cases discussed, the circumcision occurs between days eight and twelve; the range concerns calendrical postponements."
+    },
+    {
+      "daf": "9b",
+      "kind": "incorrect date gloss",
+      "proposedIndependentCorrectionOrNote": "English says 'thirtieth of Nisan' for לאור אור עיבורו, then correctly equates outcome to weekday of fourth day of Pesach; thirtieth Nisan is not two days after 16 Nisan.",
+      "status": "draft",
+      "translationIndex": 4,
+      "hebrewWitnessSha256": "ead05065fbe4cbe7c49b3ad85528986eb373d89c211dd883a38a95f303883b04",
+      "englishWitnessSha256": "9f561cadc38658e518ca84e89a9e67e7edb0bbf0dfe1232e9e20ed7d4c669287",
+      "independentCorrection": "If an additional full month falls between Pesach and Rosh HaShanah, the latter could occur on the weekday two days after the weekday of omer waving, corresponding to 18 Nisan's weekday, not 30 Nisan."
+    },
+    {
+      "daf": "9b",
+      "kind": "pinned parenthetical interpretive witness",
+      "proposedIndependentCorrectionOrNote": "Pinned מעשה ועשה רבי (כרב הונא) תשעה חסירים; comparative paragraph omits explicit parenthetical and notes nine-deficient case. Do not treat parenthetical as independent narrative evidence.",
+      "status": "draft",
+      "translationIndex": 15,
+      "hebrewWitnessSha256": "1de8643549ea9e11ca2abc559b17ff9c9e096f9d0628f1035b22abf1b01344da",
+      "englishWitnessSha256": "2776599702b50449ae6b2a3dddcbed7cdec93e00a0f6b9f1970c4c7886ba6a4c",
+      "independentCorrection": "The baraita reports that Rabbi Yehuda HaNasi once established nine deficient months and was surprised by the timely new moon. The text introduces it as support for Rav Huna; the reason follows on 10a."
+    }
+  ],
+  "untouchedGaps": [
+    {
+      "daf": "7b",
+      "kind": "empty raw English chapter closer excluded from segment count",
+      "proposedIndependentCorrectionOrNote": "Raw Hebrew path13 contains הדרן עלך הכל מעריכין and English path13 empty; 24 Hebrew and 23 nonempty contextual English paths.",
+      "status": "draft",
+      "rawSourceIndex": 13,
+      "hebrewRawSha256": "f903c0ca42c064013cf9ceca90353163d45c184ccac41720babce76496760b6c",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "Chapter-closing formula: We shall return to you, HaKol Ma'arikhin."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reconstituted exact Hebrew source and compared the licensed English export, independent corrections only; live shard unavailable."
+}
