@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "36a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b93d131d2278411cdec3f2fd29722397cb394f5b531a34f959289b25cf76c968",
+      "proposedDraftSha256": "9abe47eaf6e19d0bd237df5dfdaec998f443194a8c0afb671567116f655418a3",
+      "textHash": "898ae5b6",
+      "reconstructedSourceSha256": "dad28e94908897dfb30e0bcd6f250fd6f9efa465d375bc817a96d71ab6989972",
+      "words": 311,
+      "rangeCount": 18,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 pairs checked: arrival, stones, hornet, ephod groupings.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כרבי שמעון",
+          "proposedNote": "The answer concerns the preceding discussion of Canaanites outside the land, not the subsequent hornet narrative.",
+          "heSha256": "be01dbb934fde18da9f3b9d568826bb30d57ec351a2b0a883c360230ce394181",
+          "enSha256": "7efab916410c50e3f8dc5a1488ba1e0c70fffc1675a53874106eaee1c974d3a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "genre",
+          "heEvidence": "על שפת ירדן עמדה",
+          "proposedNote": "This is Reish Lakish’s aggadic explanation of the hornet tradition, not a naturalistic account.",
+          "heSha256": "612004b5353f48ab3999f23da178f487e5ed46b840991eb1c4b57240e1bbf0ba",
+          "enSha256": "89ddd6c58424029349ab3a7faff549f09f8046068e3cb66b51f268e95f397860",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "רבי חנינא בן גמליאל אומר",
+          "proposedNote": "The alternative arrangement begins on 36b.",
+          "heSha256": "436728b6cc7fbd5856adfaa0f83477f9c13db4027b78d71c5f0d8a2e41ca26bc",
+          "enSha256": "72049cdc0eae258447d82e82b24e67a874f4617638e8d9ccb8e81fcf57e9d710",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "36b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "43326dc5bb81dc865192af241201156e7095856a7680a005d18fe41949826b62",
+      "proposedDraftSha256": "e7afb9303a78081234296fd08b6576ff74c1d1c68aac07b2272cf0c1074a92f0",
+      "textHash": "dec36832",
+      "reconstructedSourceSha256": "354e3f676f3da250e28236347a7db2dadd2b31e3ee6e8d90f95f011bb5fcd0dc",
+      "words": 711,
+      "rangeCount": 36,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 23 pairs checked: tribal division, names, Joseph narratives, oath and sea crossing.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "בצרי להו",
+          "proposedNote": "The reduction is to the Gerizim group, which included Levi, not the Ebal group.",
+          "heSha256": "28f5c497f70150ab2de2541ef668449c0ad1ed49f246a5ee5bfd7f737abbdf02",
+          "enSha256": "f835ecd28f9caec2eb4ca665bad352bcef6b2a79b7247efce1c4fe2cd4feecd4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "יהודה שקידש",
+          "proposedNote": "The public sanctification is elaborated by competing sea-crossing traditions; the Hebrew does not specify the event at this point.",
+          "heSha256": "c48d51aedaacd2cfab68bbd73c6b694b53adac457fc76838fd1f1f7724515751",
+          "enSha256": "388e23ea394a6773a0c1d8a6d25d65b5cba1316810a23afd559427e74a2d6f9e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "status": "note-not-correction",
+          "category": "agency",
+          "heEvidence": "זיל איתשיל אשבועתך",
+          "proposedNote": "Pharaoh suggests undoing the oath to Jacob; Joseph’s reply about the separate oath to Pharaoh accounts for his reluctant consent.",
+          "heSha256": "ebcee60474a68bb03f16a592119368263fb8e3898f61f688ade895d18ae9a063",
+          "enSha256": "d32b64acdfab8962a959c55ac3898107d4b0d137620c2d25f1a68e3c2f709424",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fd3b1c51e9d61e557a5b91533df75104e71f25ab0abcd85d888e7e2453f16975",
+      "proposedDraftSha256": "e54446214a68b828fae0cdbeca5e068f5e61f43b142936e96a46100a53c2e23e",
+      "textHash": "fb8713ec",
+      "reconstructedSourceSha256": "e55e008d313a9bd066e2fe68d47ba2a4899a4c59f9f7a59bdfef772bd91952ef",
+      "words": 310,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 11 pairs checked: two sea-crossing accounts, Levite location, semantic al and covenant count.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "wordplay",
+          "heEvidence": "רד ים",
+          "proposedNote": "Rabbi Meir’s narrative depends on rereading the Psalm; it is distinct from Rabbi Yehuda’s account.",
+          "heSha256": "7e744dbfda851bb2678dbb92dd6bb5d20810453f42fd91a14908e6c9b3785831",
+          "enSha256": "00b3ede0fb79a16e4f6e4a16d480cf61b516bcf3e29ef8d9bb9d2fb20e282d9b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "קפץ נחשון",
+          "proposedNote": "The explicit actor in the Hebrew is Nachshon; the depiction of the entire tribe accompanying him is explanatory.",
+          "heSha256": "eab419b4838f00d404f44ed7fd97a3f0fefe1c7133b3f2e402d4f5af851672a9",
+          "enSha256": "5474eb323d08ae3c9d159cba266b7216d3cb582aec7e771a893010ce476d6874",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "זקני כהונה ולויה",
+          "proposedNote": "The qualifier elders applies to both priestly and Levite groups; Rabbi Yoshiya instead uses fitness for service.",
+          "heSha256": "8b45beed19eb7ada1d4e40e631b8bd6e16e04ef5e3e07aa39873a3d67ffdbbc2",
+          "enSha256": "75ece56b88c431df089495a9450ce6a1dd73aef109c486fc9460e7199a64a998",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b03f827ec28df318c20ab5a20bd37ca39e78d7d8180cb68de79d4edaa8decddb",
+      "proposedDraftSha256": "5b9b3ad32dbb46ba43dd8201ab51ec9e46146ee073a04d6670627045f80139a5",
+      "textHash": "494130c3",
+      "reconstructedSourceSha256": "ee3aca952f9f6790beba0d140d6aa5cf697c0842e0507ec4257c7370f50e91da",
+      "words": 376,
+      "rangeCount": 26,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs checked: covenant arithmetic, guarantors, homily, sequence of blessing and curse, priestly blessing.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "count",
+          "heEvidence": "שמונה ושמונה",
+          "proposedNote": "Four obligations times two scopes and two formulas yield sixteen per location; three occasions yield forty-eight.",
+          "heSha256": "2d815574cdc28ae87f37f9cba3b26eefa6cf45aed514971147f1a43fc4f2e853",
+          "enSha256": "17630a7a0fc69f8acea3f3ae047ee6a9fd401eb59fed52f12a21fd3786a05361",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "ערבא וערבא דערבא",
+          "proposedNote": "The distinction is responsibility for another’s responsibility, not merely responsibility for another individual’s action.",
+          "heSha256": "c4973a7678454be322ade49e352f230bc7667cf7cac27e0b5f165cd3e37db1d6",
+          "enSha256": "487333b129fedb871f8c34b8bf7713de17732a5f5d2171b933badce6f5bc350a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "genre",
+          "heEvidence": "ארורין אביו ואמו",
+          "proposedNote": "The homiletic attribution of responsibility is not a judgment of the child’s human worth.",
+          "heSha256": "0d13ee2add51eb69ea8671e0f74e314c3aab0b6c9c24b9ca8fc3e0752529ca8d",
+          "enSha256": "f26b764b4d304fb47c604e80e8d97e538af949880dedbf56b332237a39f3aafd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "38a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a0b42caf5c8db8d3539316e247c0d9c707b13a416c7689e05f8d49787df17dc3",
+      "proposedDraftSha256": "5e7e7a1564d41ee5f778763d6b6ef771c2aec76661f1cb99befa66a207b1371d",
+      "textHash": "c7e19318",
+      "reconstructedSourceSha256": "e93621e5f00a15532583467a18cf3b84529a32eeb038ea572df04168868be8c4",
+      "words": 444,
+      "rangeCount": 40,
+      "oldRangeCount": 42,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs checked: Temple distinction, language, standing, hands, name, inclusion, facing and calling.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "מה משרת בעמידה",
+          "proposedNote": "The standing requirement for service itself is supported by a second verse.",
+          "heSha256": "94fa61be4e6c3b3728ea9d563ac84b32bdff59b3254c3706b5d06a78e23e7a64",
+          "enSha256": "2c05e5c0cb502bddad6ecaeca77f798547485326b24b50ee62acce38d7cb7108",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אי מה להלן",
+          "proposedNote": "Rabbi Yonatan challenges the scope of the analogy; he is not proposing these three restrictions as his own ruling.",
+          "heSha256": "58917aac9ed591c67b1864a7ffea234c8f155737b7544d4e1d46b9c0107fe9a0",
+          "enSha256": "0da5b4fabbf381f885cabfeb2dd6130cbe76e94eabd71e2d8ba7f572c3d60400",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "אמירה",
+          "proposedNote": "The restriction attributed to Rav Hisda is rejected on the next side; Abaye’s rule stands.",
+          "heSha256": "5df7fcc66133198239d9ced36315f58d17ef55b271f4904c34619c543c39bc43",
+          "enSha256": "0b63ddd00545a7adca352ca0a59a248a3446f1a528afcd5ebea9e791f17e4cde",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "38b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b57c679090d7a2c88b75636f166bb1bc069400a30317c12d8779f7f42328f772",
+      "proposedDraftSha256": "724d2a11dceea7ada4547b559f041b497d034c7b80b402c8968479df68568fee",
+      "textHash": "594b8e78",
+      "reconstructedSourceSha256": "2c749943b6139c911cc50d920794352740c05de6f690b73bcdfa6eb7294a4cf6",
+      "words": 459,
+      "rangeCount": 45,
+      "oldRangeCount": 45,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs checked: caller ruling, priestly blessing, service timing, generosity, communal care, access and partitions.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "distinction",
+          "heEvidence": "דסליק לפרקים",
+          "proposedNote": "Occasional participation removes the basis of Rav’s suspicion but leaves the other concern about nonparticipation.",
+          "heSha256": "497a3d435d9bf96059c89c93c9dbafab468138b383f5bfce518dfc91ecba2011",
+          "enSha256": "1ae5f348daac2d23a72b3b1fa22a39c64419507ee9e40a9ec29426fd66c38be3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "וכי על לבנו עלתה",
+          "before": "Why it is necessary",
+          "after": "Why is it necessary",
+          "heSha256": "5341386f42c3ef26ec0e42b311185781f4a170b408167fea5337a16442fa856d",
+          "enSha256": "fef7df59a36c102810f6c3fc40bcfd51944c28fc4d2b0526afbc4281088c3eea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "count",
+          "heEvidence": "דאישתייר בי עשרה",
+          "proposedNote": "The condition is ten remaining to receive and respond, not merely ten present before the priests ascend.",
+          "heSha256": "9b4a261781443e84a526387f2e4559d860b56eb47af4ad270d43c3e331ad8909",
+          "enSha256": "e31f61fc7e7bb81692c9a6bb1dc9786ef2012f52ec63e3f61b7699003eac0926",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "57bbc515c0750f88e8a5dc33ba29d1c63c0752dd00b3ad34c08782f7a754240f",
+      "proposedDraftSha256": "a5278a298cec4fffefdb36e5a6ab8cf738ebe2762da2513c5994e445c56a1f7c",
+      "textHash": "2509d16a",
+      "reconstructedSourceSha256": "5b98f68af7844e5614113f570e4efcf5d0245575f3e282ee37a2fe6ffe24b8a4",
+      "words": 184,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 6 pairs checked: ritual analogy, Torah reading silence, handwashing and blessing formulas.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "צדדין שבפניו",
+          "proposedNote": "The comparison specifies the sides in front, not every point to the side or behind.",
+          "heSha256": "6f426df94d6d9ed4b847b1f8af70748bc508a242468ecd55c93b26c158fab54c",
+          "enSha256": "1f765faa363d9c57c9af4e912f6bcd5d815a6e1558349f7f53d4101a994e69e2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "interpretation",
+          "heEvidence": "אין עמידה אלא שתיקה",
+          "proposedNote": "The cited verse is interpreted as silence at Torah reading, not here as a requirement to stand.",
+          "heSha256": "435b295533dcbdf5dada4ec4f00abcb3822b53de97aac138bda6efe8c977beed",
+          "enSha256": "ac8cdae4e521468270daaeac32e46616854b2ac125c3c8e2931242db5a53429e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אמר רבי זירא אמר רב חסדא",
+          "proposedNote": "Retain the transmission chain Rabbi Zeira in the name of Rav Hisda.",
+          "heSha256": "02bded41e8e1853677da8174072f29e251d499911c4ecbc548bd7cbbbeb8193c",
+          "enSha256": "827cfc557ee17a57b3d3035f0bdb8725fefb3fbfa031516c4a14dd4e13c73768",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b03b2d56711cacfd7531ee932dfd1e85dfe96c7674dc4b8f9b225da7196677da",
+      "proposedDraftSha256": "2d5a3cf26a6eeffeefe27d8ffa8724f9b8c812cd5cf7a9b72b47a9490e893688",
+      "textHash": "d16ae428",
+      "reconstructedSourceSha256": "8b73773d288348c15e71cc6a99ceab80925f3ccebb21397ec0112da4e2ce2ef4",
+      "words": 384,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs checked: ritual speech order, Torah handling, exit rules and three sets of response verses.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "עד שיכלה אמן",
+          "before": "voices of the priests",
+          "after": "caller’s announcement",
+          "heSha256": "8f5b4d2015f6816f6866a05956e521c41908eb28f9542b3f47f86cdbd8bd9094",
+          "enSha256": "e1043194ffa4be45cbb2593c509c83e71e48b3c723eaf4da6d3136206e7fc977",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אמר רבא בר אהינא אסברה לי",
+          "proposedNote": "Read Rava as the speaker and bar Ahina as the person who explained the rationale to him.",
+          "heSha256": "1b6c8b1500311a266e00cfa6f997dc208c7a820caa522c13034d55e1ff30e20f",
+          "enSha256": "a4463949ad449b6309b1b5e2f88a1b24b594e4aa545a3e5da83c70a077b0f7f8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "distinction",
+          "heEvidence": "בברכותיו של הקב\"ה",
+          "proposedNote": "The response verses are praise directed to God, rather than a prayer for God to bless a person.",
+          "heSha256": "24730925b879b781dba3f1f50190ab5e3265a892fc2e80a0269d35782337124f",
+          "enSha256": "9a4eb706a5d8c5ed539669b3a31507e5358de9689ff285a8322dedcd8b7a6f14",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
