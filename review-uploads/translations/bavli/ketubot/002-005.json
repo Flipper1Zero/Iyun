@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "2a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "91f73f9c7456795e9931b4f56bbd822ed36c53c261e90aa95fc9ee11e27514b0",
+      "proposedDraftSha256": "21f8d67edcb846319ba5866ff99b7bc6966d8a496cc41e44caaad38c7cd97cc6",
+      "textHash": "e017d2ed",
+      "reconstructedSourceSha256": "abd296c93861ea337a443cda21e4a884c5af821724509fcfd361882ed53da566",
+      "words": 251,
+      "rangeCount": 20,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs reviewed: weekday rule, support, teruma, inversion, feast preparation, illness and cycle timing dilemmas.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "טענת בתולים",
+          "proposedNote": "The ancient legal category of a virginity claim is not a medically valid means of determining sexual history, and does not establish consent or guilt.",
+          "heSha256": "d876fc0eb1ebee7c53e74b481c58207a8513c82e155ca1875bcb4f47c4882c20",
+          "enSha256": "53fa5dd4233114c536ab5110f8d555ff376221e6b5148a288b269813d9c52499",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תלי תניא",
+          "proposedNote": "Rav Yosef objects to explaining a rule with an explicit rationale by another whose rationale is not given.",
+          "heSha256": "ba4c3c4a29c6058d52db37c1a0416fceac53db86bd2e4ae08ece35456e49fbe8",
+          "enSha256": "feb91be17b60930c9422f3279c7cb66c528f3827a085c29968bb63692c38055c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אניס בתקנתא",
+          "proposedNote": "The alternate version asks whether a specific rabbinic scheduling constraint is analogous to ordinary illness and does not yet decide.",
+          "heSha256": "2eea5a6eb6a5ef9d78855390957da3c66065250905b6c3d580c6ad6d6275c714",
+          "enSha256": "5c51f12a4ce547e107e7306a7508ea26cc8941b0dd397ec56ba87c70063ee7b4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "2b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "96d96ba4b144e1e89cf3c87f9e83e8593deced8c6499577a2f76990b606edb3c",
+      "proposedDraftSha256": "50aed23b88a40781bb3c3a3e4c1d14aff91b319add02df3cc045c7e96e508c98",
+      "textHash": "1453bff4",
+      "reconstructedSourceSha256": "75ec2257a337d31cc1798b65e869dec9a68fd3b7a7bcad24a99da1032b34c170",
+      "words": 309,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs reviewed: support dilemmas, passive wording, two conditional divorce clauses, dating, ferry, policy reasoning.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "דקא משנייא ווסתייהו",
+          "before": "it is avoidable, and its legal status",
+          "after": "the timing is treated as potentially foreseeable, and its legal status",
+          "heSha256": "9d5b29db1ec5e1203ee0b361060ca468625dd782a727ab63000149c58753ff82",
+          "enSha256": "4b3d7034a270fdafd9230b7657461f55febe9f9e51a64454d781f53e47d27552",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כל אונסא לא אכלה",
+          "proposedNote": "Rav Ashi’s alternative interpretation undermines Rav Ahai’s proposed inference from grammatical voice.",
+          "heSha256": "d3cae22fe9271a8537f508f284ac43edad44b85d13dc010a98c673bd0fc50f50",
+          "enSha256": "09dfa44a6820f37d6166cc9d27f5ae583d613b891c1c9c7e2e8b7f59842d5e67",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "דאי אמרת לא להוי גיטא",
+          "before": "the condition was not fulfilled",
+          "after": "the nonreturn condition was fulfilled",
+          "heSha256": "91c895eb643785f28a6808708d2574febbceddf4fd0e301eca31db8022000e49",
+          "enSha256": "070045860b1cd324b4d28815acd1cf02ab39abf8f6684bba7b043a6e95c8935a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "97a011dd46709ab6028b951fc572511f58b7025af7ab7c4551e60f61be736c64",
+      "proposedDraftSha256": "773cb32348d5ea4c35550a6236cb98570115a52721d42e6412ac89fc0ee4a248",
+      "textHash": "e7470489",
+      "reconstructedSourceSha256": "1bacf174707b7db32b45daf63e40da96656055abd77bc59996439af78ff3d8f3",
+      "words": 267,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs reviewed: conditional divorce reasoning, annulment, alternate Rava view, counterproofs, Ezra ordinance and preparation exception.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "logical-direction",
+          "heAnchor": "דמדאורייתא לא להוי גט",
+          "before": "a condition that is unfulfilled due to circumstances beyond one’s control is considered fulfilled, and it is merely by rabbinic ordinance that it is deemed unfulfilled",
+          "after": "a nonreturn condition met through an unavoidable impediment would not ordinarily validate the divorce under Torah law, yet the rabbinic rule treats it as effective",
+          "heSha256": "dac9e244377193eb1d9915af855af085e661d1f7718ac14fdd9a6ac2523978e2",
+          "enSha256": "2d5b30fef12274e418e0e9835095e1d276bb9ed0c5ffa7db8888352c968de7cb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שויוה רבנן לבעילתו",
+          "proposedNote": "The reply concerns the historical juridical status of a purported betrothal; it does not determine the consent or moral worth of the participants.",
+          "heSha256": "04d819e321dc59a6beb15d10da07c00aaf59b5125a9e1497859c281fec7597bc",
+          "enSha256": "3fec2a0dcbf3f20d08d472653c8e7344c1a30f03c5803721de361c22969bb574",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "וכן לענין גיטין",
+          "proposedNote": "This second transmission attributes the opposite rule to Rava. Keep both versions distinct.",
+          "heSha256": "0961fdf3758b7dc44ab5879e732d612e491ddb28a1b7f332c8d6cc9748ba5e0d",
+          "enSha256": "cabeb18affcd1a011eb31c5b5f70c1759d5bc27ec948b7a5fb715d121cb5d231",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "339666b74cec5cedf06aa6eb104ae4e6fba65fbb8490831f36a70a03118de934",
+      "proposedDraftSha256": "8fd3e310bc3392ae0471dc5580f6e2560fedf93d2ce62c901f2c5ac1254e5ebe",
+      "textHash": "ace7d6f7",
+      "reconstructedSourceSha256": "f8060447d4b33e33278dc641a6609f9e2cc34c342159e6bac06352cffd50f4e3",
+      "words": 222,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs reviewed: wedding custom, persecution, coercion and danger, military requisition, bereavement alternative.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "תיבעל להגמון",
+          "proposedNote": "This describes a coercive assault decree in the rabbinic narrative. Responsiveness to violence is not consent; survivors bear no blame.",
+          "heSha256": "ce9252c38e1b457c2904db70181dcb45575cfc7967b1d1691346475aa4edecc5",
+          "enSha256": "e7c39c9a8513916cf0a837e6db86527f8a1e330d239c01ccf0dbbce8af783aed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "גזירה עבידא דבטלא",
+          "proposedNote": "Pinned Hebrew uses decree terminology where the vocalized comparison uses religious persecution; both express the temporary character of the imposition.",
+          "heSha256": "5c7b478ccc8ef86063c50d18ff3b02542260dd7bacf201e993098e127af82000",
+          "enSha256": "44cb6c7f6a7f294acf1aad893e873c0f1dcfa84195daffaab9526ce7c29bc747",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אביו של חתן או אמה של כלה",
+          "proposedNote": "The alternate compulsion case specifies these two relatives and completed feast preparations, not any bereavement.",
+          "heSha256": "ebb9a4282bde19c1bd40f10bf77df9211ddce8eb64eef3f8cf652e61b5c35594",
+          "enSha256": "40294d159c651f6458b48e4a5a3233bda11d0bfb32563675e3987349e8df3622",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1fc6fb82720988d7ded7f85742dced881811c6ed790f7521b780b890bebb9a5a",
+      "proposedDraftSha256": "85beb7c9e42f3b3deb7e9d621fe27a4ece1346282cafe24d1a3d6d260014a5a6",
+      "textHash": "c2c36e3d",
+      "reconstructedSourceSha256": "072d5ab8e0cba91d13f7c70074565800fabb76b49c61837501ba6f24ea4680ba",
+      "words": 264,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs reviewed: order of mourning, kinship, marketability, proof baraita, jewelry, private mourning, seclusion question.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שבעת ימי המשתה",
+          "proposedNote": "The baraita discusses an exceptional historical sequence of rejoicing and mourning, not a general requirement for bereaved couples or consent.",
+          "heSha256": "595165973454d83b692da0df68831ad4574c6cb22016217902922a6c3bbe6baf",
+          "enSha256": "1d13a53da5703c23bed1625a40496b1196aa80f40e524af5a16301f46e6ed60d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ובכרך",
+          "proposedNote": "Marketability varies by local conditions in the ancient example; no modern food-safety inference follows.",
+          "heSha256": "398e0b1318dc200fa3260e0d756438e36ff1cc95a2adef457e1440de54a21571",
+          "enSha256": "f015d32c06f5cd7771c8bb1eaf4a0a2042010eafb0afb0140514fe51d78f924c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כי קאמר אפירסה",
+          "proposedNote": "The distinction is between menstruation and the exceptional wedding-mourning situation; the following daf tests the comparison further.",
+          "heSha256": "3fcc09ade5f33c32e8232e6a6f589321554ca76cdd6fea71f318fab70ade5336",
+          "enSha256": "103344b4bf41d0fbd3b099c8af0456df399be588e89703c07fafa415a37f2c0f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cb0abf4e0afabe0558efbc21aebf480e093673ec70181ba4492b5cb11e7d708a",
+      "proposedDraftSha256": "3f70cc7511ae8bbf62a9d771365c971cfa17eba3203e4dea8d3f3579e72af5e5",
+      "textHash": "f1ebc9e7",
+      "reconstructedSourceSha256": "938bcecddc2a99e35d3390e8243d717f4e873a1a48a33c0505afd7ca4231f097",
+      "words": 271,
+      "rangeCount": 19,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs reviewed: comparable cases, services, in-law mourning, presence, Rav Ashi’s explanation, timing of mourning and Shabbat question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "logical-direction",
+          "heAnchor": "דאבילות קילא ליה מנדה",
+          "before": "the prohibition against relations during mourning is more lenient in his opinion than the prohibition against relations with a menstruating woman",
+          "after": "he may treat the mourning restriction more lightly than the menstruation restriction",
+          "heSha256": "4c3a2d561163a4f7724852af3176d0fd4d2eeb5baaa2e39d5ba1507c0bb88f6c",
+          "enSha256": "2ced5fa8ffa9301ecfb9e9ee8f43f49b74ed18b0e24e120e17eb75f86eaf47f6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אבילותא דהכא",
+          "proposedNote": "Rav Ashi’s explanation specifically concerns the exceptional deferred mourning, rather than a universal distinction between spouses.",
+          "heSha256": "9075a336003ebb074b500a57c2ce59a128fb69dec45ca36f9d5af900730c1e7c",
+          "enSha256": "0551bd6d7539860932d90bf7c77d34c49ee0c4c77cd7b76654dcce3d3a889e02",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נוהג שבעת ימי המשתה",
+          "proposedNote": "The identified leniency is postponement of the mourning period, not an act performed before mourning formally begins.",
+          "heSha256": "09278dc55cb9266a264c5996b495a754d928fd7188c84ecd1df81cbaaa1bb249",
+          "enSha256": "b7c45fe2b902bb17f775686858f104c249529e49d60e46aa4d4a564bea0c1a3a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "beb78494b5792023214b03a4e1a68b5ecffa835a5bebcdf2b6eb32defef769f5",
+      "proposedDraftSha256": "7a4b6a0a5f497ffc3038a2f7b82355358c0607e10465d87eb4aab5c8c5baf869",
+      "textHash": "045f2db8",
+      "reconstructedSourceSha256": "145806c61e42022d80c3305a0b137d9e50f08993537b1a69def258a5a96f114b",
+      "words": 391,
+      "rangeCount": 25,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs reviewed: mitzva calculations, decree comparison, marriage scheduling, blessings, midrash on hands, ear wordplay.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "משדכין על התינוקת",
+          "proposedNote": "The ancient matchmaking example is cited as a category of Shabbat planning, not endorsement of child marriage.",
+          "heSha256": "d0340060f747e2ca7e7572895cb063eb273eb062d241921dff515da49a061332",
+          "enSha256": "c015e3c2cc102a51143e7ae1ce1eda974c47377cbe1d0976b44e4106cc43e1a5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אית ליה רווחא",
+          "proposedNote": "The Monday Yom Kippur case has a Sunday interval; the wedding case discussed is Saturday night.",
+          "heSha256": "3e3f9e59db01e0290a042ff0f2c211493fa65d8de8c3368eb87b0fe170cc1f25",
+          "enSha256": "222e192bcd87ce2616c5680fc461cc8d57fa8fdbb7a8a753f1089dc9afe4fa59",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "textual-scope",
+          "heEvidence": "ידו כתיב",
+          "proposedNote": "The Gemara’s reading relies on the written spelling versus the received pronunciation of the biblical phrase.",
+          "heSha256": "037cac56fe9297bbde39a80e561da60410f92996eb21e8a6af7aa5930c58bde8",
+          "enSha256": "0e5fb4b3b48d9a6bb9784d52e6ce46b50927aa1e2256320e2a3f0932f15287d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "38f4f07f192b6e6bb017c49c754eda3d15a221dab8fa8782d6be2ed6f0399313",
+      "proposedDraftSha256": "3bf575b2ae3e9b9e343b33e268fd22bdefe56f1da17e8b138b94e7f92886f0bb",
+      "textHash": "9f042d3e",
+      "reconstructedSourceSha256": "bca8299b228cd8f123cedc7906cf44deb842d56f82534ed528772298a503e008",
+      "words": 207,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs reviewed: aggadic finger and ear imagery, Shabbat constructive/destructive and intended/unintended act dilemmas, alternate ordering.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נכוות תחלה לאיברים",
+          "proposedNote": "This is an aggadic exhortation concerning idle speech, not an anatomical or medical assertion.",
+          "heSha256": "66fdb1038ef89f649c1c75f2a74be9e956b4241869a236df233c9fe51e3d3ed4",
+          "enSha256": "42d37a276db48eadd4cc3b5d56288ba747a3fdd013490c0255bcbcdb7b2ed86a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דם מיפקד פקיד",
+          "proposedNote": "The ancient legal dilemma uses physiological assumptions that should not be treated as medical fact or a test of sexual history. Consent is essential.",
+          "heSha256": "35287ab0d467e50fa4868682e2106710cbcd54259bdb325ca7e77d90b80d0f26",
+          "enSha256": "d062a1fcaec25647fb68441c758f6f699c24e868df0dbb9faedabc4e9d5f5665",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איכא דאמרי",
+          "proposedNote": "The alternative transmission starts from the wound hypothesis rather than the pooled-blood hypothesis; these are competing analytical branches.",
+          "heSha256": "7159a767fe9fa39b2027b8313882688862397950050986875bf008999c2fc49e",
+          "enSha256": "4460f43510cc2e4b9378c81a86cd49d5c37727ab7446a3a7806096bf613405e2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
