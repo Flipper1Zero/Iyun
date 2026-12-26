@@ -1,0 +1,482 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "6a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "72057d78b7d0905c95eed8875050ee735a8483b5f933ff889da55171f4146b6f",
+      "proposedDraftSha256": "3d5350832aed43a580dfb9b65d96e499a5550c0b4c3634a812b26c84cd85449b",
+      "textHash": "dd53edbf",
+      "reconstructedSourceSha256": "37325ace932c2772637fa37a0b74b0f1590e6cff87e2e1890964d3b2ce5557fc",
+      "words": 390,
+      "rangeCount": 26,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 pairs: ben Azzai and competing verse, debt homily, vow positive/negative and enforcement sources, obligation vs designation, gift with conditional responsibility, immediate charity and first-Festival command.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "source-reference",
+          "status": "note-not-correction",
+          "heEvidence": "(ויקרא ז, ל) אותו",
+          "proposedNote": "The running Hebrew indexes Leviticus 7:30, but the quoted wording and pointed English witness refer to Leviticus 7:18. Correct the citation in a separate source-maintenance change; preserve text hash here.",
+          "heSha256": "2d84a047122c7d72cfc1f1a6b2c0c846397156976c2087cb69688a12c4d2ad6d",
+          "enSha256": "3927e7003d8d1605704884081b0c150c56fafe939c6949e45e3a22c5fa34b8ac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "aggadic-context",
+          "status": "draft-correction",
+          "heAnchor": "אין אשתו של אדם מתה",
+          "before": "A person’s wife dies only because others demand of him money and he does not have means with which to pay",
+          "after": "an attributed homiletic teaching associates loss of a spouse with the hardship of unpaid debt",
+          "heSha256": "14d4a3801aa3e66002679a1ed1dedd291317cb936658957336558fa3666f2a0a",
+          "enSha256": "4f275e92878698cc5a375613d531589f8faab73dab9417b2b282d6821220b358",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "legal-precision",
+          "status": "draft-correction",
+          "heAnchor": "חייב באחריותו",
+          "before": "the one who took the vow is obligated to pay restitution for it",
+          "after": "the one who took the vow is obligated to replace the animal",
+          "heSha256": "f16fff11643848bf33ed67c7e31a628d9d4314af597ca701eba5affa7fedfa3d",
+          "enSha256": "995ff7c501df176bbab3607796709dbdc5acaf231d92cba7d03e4b6402ae63be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "legal-precision",
+          "status": "draft-correction",
+          "heAnchor": "אינו חייב באחריותה",
+          "before": "not obligated to pay restitution for it",
+          "after": "not obligated to replace the animal",
+          "heSha256": "f16fff11643848bf33ed67c7e31a628d9d4314af597ca701eba5affa7fedfa3d",
+          "enSha256": "995ff7c501df176bbab3607796709dbdc5acaf231d92cba7d03e4b6402ae63be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "דהא קיימי עניים",
+          "before": "exist in all places",
+          "after": "are available in the situation discussed",
+          "heSha256": "15ccafde880665e255babb04226329dbc2a6e359819300b238e961a155f81743",
+          "enSha256": "279f5d9124937ec1b0ad631e07afabf3ca63251fd87203638c3ef0bdbe04d40e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "6b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "90ef30ab33f2893a3a54cb590de25a478b1d866d81498a20ae389a5da087ac62",
+      "proposedDraftSha256": "b9281e4567125153cf712146c36541ee0b0d1a9e085478f4292193267a1c7050",
+      "textHash": "909a38d4",
+      "reconstructedSourceSha256": "4f84b707f09eb636f312b93f7b24508d41aa02bbb8dc357b0c8c01cd4cbe5b05",
+      "words": 355,
+      "rangeCount": 33,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs: alternative readings of Festival, daily delay, overlapping year/three-festival deadlines, variable Shavuot and Aherim, heirs and women, firstborn timing.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "calendar-precision",
+          "status": "draft-correction",
+          "heAnchor": "כסדרן",
+          "before": "Sukkot of the third year",
+          "after": "Sukkot of the following calendar cycle",
+          "heSha256": "f18f3a7f91fe1022e90135170eef4a26457ded8d3efd09d5a27b55699da8f4fa",
+          "enSha256": "b9294f31a20c14e86f32fb0382438279a306c8d87fc25e244f829c33547e00bb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "calendar-precision",
+          "status": "draft-correction",
+          "heAnchor": "שניהן מלאין חמשה",
+          "before": "fifty days after the second day of Passover",
+          "after": "on the fiftieth day of the count beginning with the second day of Passover",
+          "heSha256": "f3e0c42bf1e73fc59200526ba732108532d02e2f649f877b70a09019abc2ac26",
+          "enSha256": "d6f834d2e6df473fa40fbbc8d5b2fc883bb27e1ed5ccd9da7cdecd88ee925444",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "lexical-precision",
+          "status": "draft-correction",
+          "heAnchor": "קרי ביה עמך",
+          "before": "You [imakh]",
+          "after": "With you [imakh]",
+          "heSha256": "adfe84b8ebce885f1841c89a37ad97223d95c9f305944a8051b45e1abd0be86b",
+          "enSha256": "1f7edf3718e04f9f2358e806921ca371013f4119d088dfafda546fdb0afcb0c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "speaker-scope",
+          "status": "note-not-correction",
+          "heEvidence": "לדבריו דרבי זירא קאמר",
+          "proposedNote": "Abaye’s response adopts Rabbi Zeira’s premise and is not necessarily Abaye’s own independent position.",
+          "heSha256": "09822ac76c8f1c9a9856bc06fc8c0dc0ebaa5e26c0ae9f273901939cc4856c83",
+          "enSha256": "b6858ad0a512a2161b430b3ba76445795ea66001d51fa94acd866a458cf69e48",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1ad828ba48f4cce964f087e4bac504e8686da3c267d0b630a15af9849539745f",
+      "proposedDraftSha256": "ee3695db70fc6b5b1a1646a2fddd7d08b0f44222dffd9b54696616eb9b31a45e",
+      "textHash": "16b422a3",
+      "reconstructedSourceSha256": "868b937727927c19bef1916269054404929c8bbd72e3ec3d7f6ed0a3231a500f",
+      "words": 495,
+      "rangeCount": 41,
+      "oldRangeCount": 40,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs: viable blemished firstborn, Nisan month number and harvest arguments challenged, prophetic month references, intercalation cutoff, new communal fund and optional older funds.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "ולתרומת שקלים",
+          "before": "for collection of the shekels that had been collected in Adar",
+          "after": "for the new annual allocation of shekels collected in Adar",
+          "heSha256": "b636bb150951adaec6d0c2b4000d1c07218bd90229aef709546ba0526b8ee5b9",
+          "enSha256": "a63c71f91512ab7d2ca7f803d0c01512a07155eab8aa9ffdac8872834f78e9ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "הפסקת עיבורין",
+          "before": "It means the end of the leap year",
+          "after": "It means the deadline for intercalating the year",
+          "heSha256": "2e6397d16175e094230354d6bc25edeb6d4ff3f6ba4ca4175e97fd6b9afdde27",
+          "enSha256": "6bb7173d9f35fdbd7d77cbd17e06b062db93c14058a4690422fe4e3256ebc7d4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "ולתרומת שקלים",
+          "before": "New Year for collection of the shekels that had been collected in Adar",
+          "after": "New Year for using the annual contribution of shekels collected in Adar",
+          "heSha256": "e9af5abd679a0a970cf55e042d09c5e4a7dd847fdc31629dfbefe7652bf5400a",
+          "enSha256": "f4daa3f654cc1f5b806836375050f0031a9785ae00cc23640ad5fa466d3e6f0b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "מידי רוב אביב כתיב",
+          "proposedNote": "The agrarian rationale is challenged, and later prophetic/written text citations supply explicit numbering.",
+          "heSha256": "c5e4c29530c541ffe86811d658120ff73ca5717d04de96bbb0cb12c990ee6248",
+          "enSha256": "9a130978c48460244f139c4773f98a717d7b59a3757ab8fb8ff63a649f5fb2d8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "40def7d209ba984ec5a548deadbf5b33435cfce31925c69499be955cf7f45e75",
+      "proposedDraftSha256": "93b84cc37751a05b74485473c878e67bf0dd5821d0f1185d2d75bd4cc854cb67",
+      "textHash": "ee3e076c",
+      "reconstructedSourceSha256": "7b6c056411a224342f2d59f63ae7b9197cd38c3d9b54bd14bd5f533689ea9db7",
+      "words": 275,
+      "rangeCount": 26,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 pairs: private contribution, rental years, rainy season disagreement, composite Mishna and four dates/months alternatives, omitted offering-based dates, beginning of legal obligation.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "source-label",
+          "status": "draft-correction",
+          "heAnchor": "דתניא",
+          "before": "as it is taught in a mishna that Rabbi Meir says",
+          "after": "as it is taught in a baraita that Rabbi Meir says",
+          "heSha256": "b40836dd28ed1c743aa81705102b512e91d7cd1bc4cc3a83da795d1291e1e574",
+          "enSha256": "421c9e6e14f32eea6c082435e63f49ae3d11927c1f86966181efadc5529115a0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "authority-scope",
+          "status": "draft-correction",
+          "heAnchor": "ארבעה חדשים ובהן כמה ראשי שנים",
+          "before": "since in Nisan, according to Rabbi Meir, there are two New Years",
+          "after": "since in Nisan there are two New Years in the Mishna’s composite scheme",
+          "heSha256": "977bdd9b58a6c93c4aca836ebda9b7033bf603cfb6a31cfa28f1557c22756df5",
+          "enSha256": "1b22b29f1faefd72f87c360121bd9b2f291beb96f7892a6f21f821d049d87e63",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "כיון שצריך לאיתויי מעיקרא מיחייב וקאי",
+          "proposedNote": "The question initially assumes the prohibition cannot begin at night; the answer rejects that assumption.",
+          "heSha256": "1721e3b7001b48404d0bbe3813bc53f71115f33e7c9b298fb8c59c1c2d333a1c",
+          "enSha256": "0ada8515af0d4734b6d8119ae8040f7f48f898e9cc6b40e5344e2a4b89d02f76",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "619735192f0ab3a8553f3c2e9613db8d4bd02b2211e3e8cd6b9c1e05796d154a",
+      "proposedDraftSha256": "d73da1e097b834ed7b74f7c2d768b93a685d5343e94661890ed8a82cbc1268ed",
+      "textHash": "b068ee5d",
+      "reconstructedSourceSha256": "aa5d04c3747f25cdfdb6a2178a6ee97edb7867eeeb52c03385af309c020133ca",
+      "words": 350,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 pairs: new moons interpretation, animal-tithe verse and competing readings, Rava’s revised analogy, civil records, season calculation and annual judgment.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "attribution",
+          "status": "draft-correction",
+          "heAnchor": "ושניהם מקרא אחד דרשו",
+          "before": "Rabbi Meir and Rabbi Elazar, expounded",
+          "after": "the two sides, Rabbi Meir and Rabbi Elazar together with Rabbi Shimon, expounded",
+          "heSha256": "bec899db41773bdab4eb193820b5a1612eeb19dad524d1788022f8b497b7b248",
+          "enSha256": "8e5d98fddee25d52faa5038366fbba929c6920b911d11880a1772e3cfcb57a44",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "סמוך לגמרו עישורו",
+          "before": "must be set aside in the following month",
+          "after": "have their tithing-year boundary in the following month",
+          "heSha256": "f765546cda3ae10df2216ccd3fb3a7b1f2cc66c7dcd700e96686fddeb29c344c",
+          "enSha256": "90bbc63a0c1743aa58811658b8e98d064fc8f2ea29d05b15774b68b6a87a03d8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "historical-cosmology",
+          "status": "note-not-correction",
+          "heEvidence": "לתקופה",
+          "proposedNote": "The text presents a traditional calendrical interpretation and attribution to Rabbi Eliezer; not a modern scientific chronology.",
+          "heSha256": "7d0ed5885060931eccf5ea07d293a7c1ee60d94da19ce81bf27603875a607d34",
+          "enSha256": "464606e4324a854af572464d97d73a4ee60f7a0f31438e809e4e57894379df51",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "40194839bb26418fbfaa92fe364d81cd9de4adf552f05688d3e1da76de7c44e2",
+      "proposedDraftSha256": "ee929a2ac1bcffeaee520e92e8ac38d01eae2fbdec724d696fd4b51957cb5e61",
+      "textHash": "520877fb",
+      "reconstructedSourceSha256": "edafc866f2308fc3a7309d356727b42afbeb15d9a073cd504152e85560f7fdb8",
+      "words": 312,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs: hidden moon and heavenly court, priority in judgment, Sabbatical verbal analogy, Jubilee start and phased release, years vs months proclamation, fifty-first year exclusion.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "astronomical-context",
+          "status": "draft-correction",
+          "heAnchor": "שהחדש מתכסה בו",
+          "before": "when the moon cannot be seen",
+          "after": "at the new-month phase when the moon is described as hidden",
+          "heSha256": "73670fa83aca5110933108629f60cc0cb73e3b93456521b93d89422cd3659768",
+          "enSha256": "edb68e8b0916aba82a90efd7f25c406c0c27750eb49799d1c5af780c2a6ad406",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "heEvidence": "מקמי דליפוש חרון אף",
+          "proposedNote": "The account depicts divine judgment using an analogy with royal procedure; it is an attributed theological teaching.",
+          "heSha256": "7eaf2f62ea131a5295985b7ebf9fde3745b23bd0d20157fa5bb7b23f09907d01",
+          "enSha256": "b845071c77a8ddbc908eee73b8449d9d61a20a3b1d689be392a0cdf95c59687b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "lexical-precision",
+          "status": "draft-correction",
+          "heAnchor": "ולא משתעבדין לאדוניהם",
+          "before": "they were also not enslaved to their masters",
+          "after": "they were also no longer compelled to work for their masters",
+          "heSha256": "ede7ae1a0ac2bf90258ed18fcdeccbf2b876224a23abdf5eb5b146b5a7f7bf56",
+          "enSha256": "cf0aa009fbc55bf068da0e95d2cd7d169a22444636cf57bca1b10bee591f03db",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "edc924bba5e566b3ea5a082e7353cf3a8b0c5fc0d81b6e9278361c75eaea4650",
+      "proposedDraftSha256": "9a204b93c8a6985134f1d82363583949a6f7d448538b74a833d16164e1f54328",
+      "textHash": "339d8f75",
+      "reconstructedSourceSha256": "1b9d4a489c877fdfdc67ef0953b90b5e78bcd4ec4d334d928d3552e8f1f477b1",
+      "words": 199,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 8 pairs: counting Jubilee year 50, two readings of plowing and harvest, Yom Kippur extension before and after, Shabbat and Festival rest, eating ninth credit.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "יצא קציר העומר שהוא מצוה",
+          "before": "the type of plowing that is prohibited during the Sabbatical Year",
+          "after": "the type of plowing addressed by the rest prohibition",
+          "heSha256": "024523c0b6a2ddb3c89ccc0d7a117da807c5032bc87802f1bc52185cf8be8619",
+          "enSha256": "b56e9acd006e86f17019c050374028108b5e56689c1713b84d807cb7a8457108",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "אף קציר רשות",
+          "before": "the harvesting that is prohibited during that year",
+          "after": "the harvesting covered by that same rest prohibition",
+          "heSha256": "024523c0b6a2ddb3c89ccc0d7a117da807c5032bc87802f1bc52185cf8be8619",
+          "enSha256": "b56e9acd006e86f17019c050374028108b5e56689c1713b84d807cb7a8457108",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "קציר העומר",
+          "before": "Consequently, it is permitted to harvest the omer even during the Sabbatical Year.",
+          "after": "Consequently, the mandatory omer harvest is excluded from the ordinary rest prohibition, including when its appointed time falls on Shabbat.",
+          "heSha256": "024523c0b6a2ddb3c89ccc0d7a117da807c5032bc87802f1bc52185cf8be8619",
+          "enSha256": "b56e9acd006e86f17019c050374028108b5e56689c1713b84d807cb7a8457108",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "timing-precision",
+          "status": "draft-correction",
+          "heAnchor": "קציר העומר",
+          "before": "on the sixteenth of Nisan",
+          "after": "at the beginning of the sixteenth of Nisan",
+          "heSha256": "024523c0b6a2ddb3c89ccc0d7a117da807c5032bc87802f1bc52185cf8be8619",
+          "enSha256": "b56e9acd006e86f17019c050374028108b5e56689c1713b84d807cb7a8457108",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5428e4de91fa942b75cb878e22b035cbe096a4cc189d2c493fe5144b0ffa99d3",
+      "proposedDraftSha256": "f614d9f8ed32b27475073e4a8924b9e3514bef92ed2bd011673c5aea867b5f62",
+      "textHash": "97cf79a3",
+      "reconstructedSourceSha256": "2abd86606973e3c5f5e0edf3e10dc0b31de3835673080d2d185998543cce7580",
+      "words": 294,
+      "rangeCount": 28,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs: eating on ninth, three opinions on essential Jubilee acts, court authority and verse alignment, deror meaning, liberation beyond the land, planting date and thirty days.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "legal-precision",
+          "status": "draft-correction",
+          "heAnchor": "יכול אף על פי שלא שלחו תלמוד לומר היא",
+          "before": "at least one of the essential halakhot of the year must be observed",
+          "after": "for Rabbi Yehuda specifically, releasing those subject to servitude is indispensable",
+          "heSha256": "4dc7f1c7ded69a7da107d8f722bf34db004ff16db1954fa90bd714fd0cbde261",
+          "enSha256": "2fb169fe7a48c058fa518950cd140e890a5de1da70ec06bce61bf0571399541e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "בזמן שנוהג דרור בארץ",
+          "before": "the mitzva of the Jubilee applies even outside of Eretz Yisrael",
+          "after": "Jubilee emancipation can apply even outside of Eretz Yisrael when operative in the land",
+          "heSha256": "b53e786e1eaf6266a6d02c30b4b1b97da5c94ba9d8c52deb2ac9e8e2fae39eb5",
+          "enSha256": "c71f4151e237a8b01c2dc6bf53c60ee55a506dee3d7869f333975de7810574eb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "שלשים יום לפני ראש השנה",
+          "proposedNote": "The reckoning and preservation rule is a baraita, with rooting-period qualifications addressed on subsequent sides.",
+          "heSha256": "d74796f14e232be89d0fbae92b1548b5abcabbbc7bc3a73f227cafad89dd47be",
+          "enSha256": "bf960f7c0db52b1c1739da2385db8442a0da120347f691603a6988d93e22c466",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
