@@ -1,0 +1,431 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "2a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cd2d05cfbbea126917a3a6727c273dfab3deca2497e6cd902c8668840561a196",
+      "proposedDraftSha256": "96375234516209e5b48731503c346a3718af664951972a263b8c2484630e59f7",
+      "textHash": "cd84a118",
+      "reconstructedSourceSha256": "a3defaa4dd79d38cca4c7b2b529549f174487ad7035716ac039b9efd225252bc",
+      "words": 202,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: Mishnah formulas, tractate placement, explicit substitutes versus intimations, sectional ordering, competing examples and distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "כינויי נזירות כנזירות",
+          "proposedNote": "The opening Hebrew Mishnah witness does not explicitly include the intimation rule; the Gemara reconstructs it.",
+          "heSha256": "0cdbcba0bf9de116a62a2bb7bdb9dfac0cf79eb6786cd20fd961f19948f7ff5c",
+          "enSha256": "f94c26556bae196e7d4808b11ffdfe8f1c02044103c5dbfdd18a491bd709a88c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל הרואה סוטה בקלקולה",
+          "proposedNote": "The passage gives the tanna’s literary and moral rationale for tractate placement, not evidence that every case of suspected adultery stems from alcohol.",
+          "heSha256": "673316325fa124ce640087643dc50a275cc129f4eff6e2c9bc835b15808a328e",
+          "enSha256": "d739a22091b6c5c2309f5c41f82e60903fe64cd46372cfa4296b934ed093bb57",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מההוא דסליק",
+          "proposedNote": "The suggested general arrangement principle is subsequently challenged by other Mishnayot.",
+          "heSha256": "d3fef35f611d456aec1b239c9d1221883d05d84b6bcb3e41512c37c1485910d2",
+          "enSha256": "e58178ccdc4bdd59397d226e4dbec6e31682c82676d96efcfe2bb1fc84efd60e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "2b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "07a4fbb817d78695f14b483e2f9d1e075f9a98c0e993a2066bebf29c827a7a9f",
+      "proposedDraftSha256": "a48716d45c4f2fe1f66cd7706f9506e018c5bc9bdda0102d45e2e8a4f7fedc87",
+      "textHash": "39d9652d",
+      "reconstructedSourceSha256": "60f14d3bccf63fd287d4788d3867d61f695292a746d2601ad1bd3c9ee80ebbac",
+      "words": 145,
+      "rangeCount": 20,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: inheritance ordering, intimation priority, passing nazirite, fasting alternative, intent and language, mitzvah beauty and hair.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דלמא אהא בתענית קאמר",
+          "proposedNote": "The passage distinguishes a phrase lacking evidence of nazirite intent altogether from an ambiguous but contextually meaningful intimation.",
+          "heSha256": "7a2d0fea52ce0ee6d1cff2c1a2eb58ec0b89c7cd07d5ee3026eb48edabd01593",
+          "enSha256": "6286996c218b8ddb147004753131db3963305f4f6e4b330d9b7d861cf9115217",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "פיו ולבו שוין",
+          "proposedNote": "Intention alone is not presented as a binding vow; the words must be capable of carrying that intention.",
+          "heSha256": "6a68f22f196f4c655fe28cc0790c7b2ca91cb57ea7b6e51e57c74006e1588f41",
+          "enSha256": "6aa165da52d735a61e49cdbf62d3acb9b29cc73ed7079beacb9530311961b401",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מילתא דעבירה",
+          "proposedNote": "The description as transgression is a question, qualified on the next side.",
+          "heSha256": "dc1589af193ec54a2c87bc14ca1f54a80259de4bc98b29e99f0f0cb96bf53d91",
+          "enSha256": "21361422736e49d9897ae7e56d9440100454d997f30b04a883ca6ea04438c884",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6be089b19d4178d912642bddca2c1fa27d63893149ac35f2513e3af08e145ad2",
+      "proposedDraftSha256": "262a26b4d464bbb56e87075e1120ac4f23bc1f8a7637eeac90129494e14f200b",
+      "textHash": "323dc33c",
+      "reconstructedSourceSha256": "d708d0ac20e469eb35b94e7757cd091de45def822df708250e939c2311ce2c5b",
+      "words": 240,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: pure/impure moral distinction, demonstrative expression, hair word meanings, verbal analogy, birds juxtaposition.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "source-ambiguity",
+          "heEvidence": "הריני כזה לא אמר",
+          "proposedNote": "The wording is terse and the comparative translation says he did not utter the very formula cited. Preserve the reading but clarify functionally that the question challenges the formula’s unclear referent.",
+          "heSha256": "34bf31476bda39de2dd593d84202ad0ba7d3ec23477813cec6d4de5203e944d9",
+          "enSha256": "4b86200972c53270f24e13c72203f943fb5b03975d057df91b6e2af56dc1114b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נזיר טמא",
+          "proposedNote": "The Gemara’s reply distinguishes the pure nazirite from the impure nazirite who must restart; it does not erase other discussions of Rabbi Elazar HaKappar.",
+          "heSha256": "f058c12725188c8f9a7bd429ef8b19db29a2df23fd02170543caec3c5ba41dd3",
+          "enSha256": "6af0ae7f7ed987871d18aba65bbd898edee29a1c208fcd452d06f3729a5fae8e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "(כדמתרגם רב יוסף)",
+          "proposedNote": "The parenthetical attribution to Rav Yosef is preserved rather than treated as undisputed wording.",
+          "heSha256": "8603da0da5e34fe922b0aeb24d3debcad9ecd87a0c58cd41061189adc3a749a2",
+          "enSha256": "a50732fea7d64c09d0437f0a8a2ec0975a05403f8f1c29d9420c398d53fec121",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8c460ecc2532189cfb785cceaa341866ed288e73a3ae5d1ee4bbf5c9318389eb",
+      "proposedDraftSha256": "6a40eeafa801b3037826c8c1516c4955fd9e8e66d9487108f15e1ea52c55a8e9",
+      "textHash": "8ee5b551",
+      "reconstructedSourceSha256": "8c0928c865c498a6efe3c50b39121aa60266eb7d14075c1c5f4e1b0cbda0b5e8",
+      "words": 237,
+      "rangeCount": 26,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: alternative bird interpretation, voluntary gift and impure passerby objections, practical difference, oath terms, partial list of restrictions.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דכולי עלמא לא מתפיס",
+          "proposedNote": "Rabbi Yohanan’s reading departs from Reish Lakish’s explanation of Rabbi Meir; it is not a unanimous ruling of both Amoraim.",
+          "heSha256": "8a915a475dc23a776d4ec2ed5eff9341f4c51b3ca9ac5ba17aa5c8bb9971d3f5",
+          "enSha256": "8d2d50b89c08cc3503b4845ca4fa97979c903df8748d06e6acff285dd583b838",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ציפרין הסמוכין לשער עלי",
+          "proposedNote": "Explicit linkage to birds adjacent to hair remains insufficient for Rabbi Yohanan without the passing nazirite.",
+          "heSha256": "9f623488561e16124128e7084e64d10bbfa3d8a465ad0616960c55e539a1bcde",
+          "enSha256": "acac8885e6f7d71aa74e59bb12013710ce91f68b0125ccf06b2cb845c985f097",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עד שידור מכולם",
+          "proposedNote": "The tannaitic dispute concerns the acceptance of naziriteship, not differing obligations of someone already established as a nazirite.",
+          "heSha256": "9709645580720744524af9435e6488a74dace21a4a0ca48dfbaf9a385b9ee10b",
+          "enSha256": "1a6a9d785e92408851427993cdffd4458781316a18d99a4f04870552707e9097",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "99c741c32cede263a989db496d911a9c7ac799ba51cf533cd2a901ca5b66b44b",
+      "proposedDraftSha256": "e424424ff58aaf88ef18e5b22d7cba43fa946f9d921937ae77d4d86e9474be6f",
+      "textHash": "25a5d659",
+      "reconstructedSourceSha256": "eb02a0541fb220deece1da9e08986cb0cb84ae6fc13dfd43630198d290a6a95c",
+      "words": 285,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: oath versus nazirite restriction, extra verse wording, Temple comparison, stacked prohibitions, measure, identifying Samson, two permanent statuses.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "interpretation",
+          "heEvidence": "מושבע ועומד עליו מהר סיני",
+          "proposedNote": "The English expands the terse phrase under a particular commentary. The text rejects Kiddush and Havdalah as the needed example and proceeds to an explicit prior oath.",
+          "heSha256": "1fc328bf1c6e45e0c8a87c61fa6cc3ebafe3a25b9e1377273881b27e40963e68",
+          "enSha256": "445b6dcfd1b7d807f8b46ad7e94842bab0ca567aa591a275fdec5a55bedfe6c9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "האוכל נבילה ביום הכפורים פטור",
+          "proposedNote": "Exemption is from the additional Yom Kippur liability in the cited view, not permission to eat carrion.",
+          "heSha256": "4498f1f763a2e22842f41ef42e4508ae4e1c220a0bd74aa380917a8a4b44547e",
+          "enSha256": "2a17370fb1e27542a76247b6e25981f4a01a8bd5bb474e88813dfe350c70cd81",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "source-alignment",
+          "heAnchor": "כבעל דלילה וכמי שנקרו פלשתים את עיניו",
+          "before": "Like the husband of Delilah, or: Like the one who tore off the doors of Gaza, or: Like the one whose eyes were gouged out by the Philistines.",
+          "after": "Like Delilah’s partner, and like the one whom the Philistines blinded.",
+          "heSha256": "d5b43d2be9f83584716ad9a733184dd98b472e8d135a8e7b7c88e97a62a39bc8",
+          "enSha256": "09dec6ecea88dd743ae2df76c1913d2bc3a61f92f85d0abc31c1727bdca86181",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל שהו למכות",
+          "proposedNote": "Rabbi Shimon distinguishes the measure for lashes from the olive-bulk required for an offering; this is historical legal liability.",
+          "heSha256": "f2e9f9b8c0c104090c7f7946ef78598d76c755db491a12740161b9a67e4456b5",
+          "enSha256": "a791ac0f3768f57fe7cdaffd17a5092494540391e7c263c762036a28685d9dab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "046c5996a539c330e9e214d4d232aa5b584781ca050bfb20cfe3487786a43681",
+      "proposedDraftSha256": "a4283e2fcdf88efe4f0160c35f7d2aec83c5ecaff3ab33362ea4c7e342429194",
+      "textHash": "a7a084ac",
+      "reconstructedSourceSha256": "ef7c0a410e3981b8d84b3d79a9a1e4b31d3a8bd67dd4dd5741e7dd57af53eca7",
+      "words": 436,
+      "rangeCount": 39,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: Mishnah attribution, firstborn and consecrated offerings, verse inclusion, Shimon HaTzaddik account, Samson status and impurity, Absalom.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קרבן הוא דלא מייתי",
+          "proposedNote": "The apparent inference that impurity is prohibited is explicitly rejected by the later reconciliation.",
+          "heSha256": "631908233c5ae05b3ee84b4ae47bedeaeeaf5a0cfb65b0376b4319142c480505",
+          "enSha256": "a83954b2356393bfd3e68cb09a42715b8fe934af92bee869a6a8cc5add284f3f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דכולי עלמא בעינן דבר הנידר",
+          "proposedNote": "Both views may require a vow-generated prohibition; Rabbi Yaakov relies on a particular inclusion for the firstborn.",
+          "heSha256": "4896638e145d2944fe548610892ba39786322f633fc1048b94d59d2dbec3441a",
+          "enSha256": "72588cc5350aee6d47b92cb83d3c9e67731c45eb24b54a6d27c570d1e6f2c353",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "התם מלאך הוא דקאמר",
+          "proposedNote": "The reply distinguishes angelically announced status from a human vow; it does not deny Samson’s biblical status.",
+          "heSha256": "73bf4258d1b22c14c4631c763ca793f3b71a198c3706cd6193ade822d0200a24",
+          "enSha256": "07d59d115529e0a7fd6badba73f152956c40249e7b793580daa44d0ba96ede34",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "גמרא גמירי לה",
+          "proposedNote": "The scriptural tests do not settle the issue; the conclusion is received tradition.",
+          "heSha256": "92e893ccf659a88677361a970ddd90847f3f4a3ef515d3a6201d3265b9822e02",
+          "enSha256": "f1de6c9fdb3f3bf623d434c79d259e8f96753730b15d03691213044b0b9beb90",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5a789130a190e12d1095c02406c9567dadb3c2358053be165d2e6a0e8433f362",
+      "proposedDraftSha256": "605aa0bf07cd88e7d6310d009aeab4b9a1b963a24e99ed300faf0f52caf682d1",
+      "textHash": "0070ff25",
+      "reconstructedSourceSha256": "07adab1bd7cf096278f426e31d261cd482e759578b5e801cd874b85add6e4f31",
+      "words": 334,
+      "rangeCount": 38,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: annual, monthly and weekly hair intervals, lexical analogy challenges, timing variations, chronology, thirty versus twenty-nine day derivations.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מימים ימימה",
+          "proposedNote": "The suggested quarterly schedule is not established by the verse; an alternate answer explicitly denies its certainty.",
+          "heSha256": "7f340498e6d12a3d7543ca35a13a85383bdc500d5fb2a362ad272866dd3446ef",
+          "enSha256": "8ef2ded3723877266223119743f29b173f2c6354a2979bf492756e1260b661ef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לקץ מ שנה ששאלו להן מלך",
+          "proposedNote": "The forty years are linked to Israel requesting a king in the transmitted chronology.",
+          "heSha256": "85a3c538952cdde15608eb468fe478025dfd8e94a7edbb5860aac5e29102e2a2",
+          "enSha256": "d8cdaa33bd4d96c2a306a32c4b101e9ef24943215b6dea9fc4eff2e10c6d023b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ל חסר אחת",
+          "proposedNote": "Bar Padda’s count is twenty-nine; later discussion addresses why the Mishnah nevertheless states thirty.",
+          "heSha256": "bd6dcc417c8a2b4f2749ff1d85240cf3c7920d5a7c9e2e85752f7281bb2088e1",
+          "enSha256": "1651d4e75f303ae1e4844beb09a6f89ae92dd550cbf8987d4d5b4f92c209329f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "1452d2a6793ec404f1b05e8e437498424ae37375fc41ba3c8b3974844c5651b9",
+      "proposedDraftSha256": "c7a1e31a1739b4f5ad7bd0403de464c284ed95c77f1444cb573229ea716512fd",
+      "textHash": "cc2867f0",
+      "reconstructedSourceSha256": "487dc9d7b136e7e3b2d4eba6d21629a2613db33128d42a06ad0ec0b3952974ff",
+      "words": 119,
+      "rangeCount": 15,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: count of terms, day-30 and day-31 rites, ideal versus after-the-fact, part-day rule, two consecutive periods.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "יום תלתין",
+          "proposedNote": "Bar Padda’s twenty-nine principal days and the thirtieth day for completion rites are distinct.",
+          "heSha256": "5bfd414f0e6eb2acd0255ab33cb554a9df9d4296c4a1da69d835da2e30eca9e6",
+          "enSha256": "c291b73a02aa84787653c5844adff3010f12eedd1e56e4e552a6a7f221aa1be1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נעשה כאומר שלימין",
+          "proposedNote": "The initial practice treats an unspecified term like a complete-day term; after-the-fact validity is different.",
+          "heSha256": "878ad535bb533cb7269388eb30cdf39b20131045ac8ea19caf178690193d624f",
+          "enSha256": "30b387b301aa6f370c07492d4431e4e15b1f979c5b81617ecbc50bd54c94e860",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "באומר שלימין",
+          "proposedNote": "Rav Mattana’s answer limits the apparent contradiction to an expressly complete thirty-day period.",
+          "heSha256": "9282f0d58e840711999e58aeed65cbb54f3bfd08c63ba893c12f3f28d9ea0403",
+          "enSha256": "972849a981143a603295b4c21578b250cceec01dad46f0e25ef555f81a6edf43",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
