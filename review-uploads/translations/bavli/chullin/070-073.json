@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "70a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cf0f98a121a5bf4320e053170b663e60974654fff7681e73ea16db7ebe02f441",
+      "proposedDraftSha256": "0e319540c352d9eeb6cef04d38f620db99b8aabc942ede9e411b113ee6d5b77b",
+      "textHash": "15a183a9",
+      "reconstructedSourceSha256": "d625e64e65dee129c6f6350d7f958aece06a0857d9b9ce536f6495abc21e5a55",
+      "words": 362,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 21 segments and 23 ranges; distinguish reverse majority question unresolved and firstborn boundary hypotheticals.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "historical-ritual-context",
+          "status": "note-not-correction",
+          "proposedNote": "The mishna's legal distinction concerns cumulative birth status and burial, not advice for animal care.",
+          "heSha256": "a432abf03f1e3c5b78fef20b1bdaaa05de4c880d3f3fd4ffdd089a0bae6637d8",
+          "enSha256": "603054ee0b15ef73bce04c2bacd183ace75d9215ee69c2d14c9a57c804ff7c1f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "unresolved-scope",
+          "status": "draft-correction",
+          "proposedNote": "The proof does not resolve the case of exactly half plus the majority of a limb; it is reinterpreted as the other case.",
+          "heSha256": "a04adcbf8a66b119d5a84afb9eecf14af8b03facfaf428df5a174fabc801a8d8",
+          "enSha256": "2ccb50b6fb42ca6b3fd3ba7480186f68da4ec32c5389f92a5d793f1ad0603404",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "legal-object",
+          "status": "draft-correction",
+          "proposedNote": "The issue is whether the foreign fetus's passage exempts the second mother's own later firstborn, not whether the second mother is herself consecrated.",
+          "heSha256": "0201892313f1454d6fb6f0e777d1e9a221fc1a5a10a013ab7e54b99d3c0a5c0c",
+          "enSha256": "fabda37bce689f45bf491f2d30350d57fa0a2c3c5fd2301a92ee3e9206085214",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "historical-anatomical-context",
+          "status": "note-not-correction",
+          "proposedNote": "This is a hypothetical ritual-boundary conclusion, not veterinary advice.",
+          "heSha256": "74a35ff95c5a8bcea04514235199fa4e7513b4b4245ec0153cd35bf66083665a",
+          "enSha256": "ce3488772def848f58e3adfff2fbc6ef1dc4161d816eb89bbf6104c2cdc9093a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "70b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f6d1d5baedc1227c60d81185829777b13230a417922b85219d22ec25cd63d4db",
+      "proposedDraftSha256": "938075a7a278259bf706fe07c4a7792d3624301e73d55dd6c12facbdc9df797d",
+      "textHash": "c746ec06",
+      "reconstructedSourceSha256": "e6f90de62dd75b091a2fa30fb4be4c29414bd22311ff58b310a94dce363dc8c0",
+      "words": 340,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 16 pairs and 30 ranges; preserve failed preliminary derivation, alternative source, and speakers in Yonatan's dialogue.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "citation-discrepancy",
+          "status": "draft-correction",
+          "proposedNote": "The cited wording is Leviticus 5:2, whereas the pinned parenthetical says 5:1. Preserve the source discrepancy.",
+          "heSha256": "b9dcf38ec8abbb66b53c6035314ebdd540d10d802f453c145188f599300ea7b9",
+          "enSha256": "166149508f2aebbb8365c0f18ff6b0bf0248bcac16cc7a9bee87ed9d28dae8ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "technical-category",
+          "status": "note-not-correction",
+          "proposedNote": "Four versus eight are units of paw or split hoof in this interpretive argument, not anatomical counts of whole legs.",
+          "heSha256": "787824e9c91678524c905ed1119018b3ea935dc4a273f3516e8c3d6a30405395",
+          "enSha256": "31d980de5c13218d4b5f90fc25b56ec2b24a778acb9e443b46fe7ade8bacaedd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "ritual-status",
+          "status": "note-not-correction",
+          "proposedNote": "These are ritual impurity classifications, not health or moral judgments.",
+          "heSha256": "d460c50cd9296afdd21ac456b9c2c1f2797d13b9232f12fe5aa4de02e9fae7c0",
+          "enSha256": "472636733143ccde1ac9b5ceaa41547ff2b7426e3646e7ebd6ec51de2ef7287d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "71a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2b1f7bf4e922e88f9a112c0a5293e4350eb2ab5da24143795216a8eb115de4a4",
+      "proposedDraftSha256": "0ed47e5601d19fb47814ef249d925b544d7c61ba8372b7e513f5f533a47d82da",
+      "textHash": "bfbe6641",
+      "reconstructedSourceSha256": "6233a05e50044dcab75510486839bbbdeb2fafce07dc03f8a2b6f2c193ddb90b",
+      "words": 294,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 24 pairs and 28 ranges; separate overlapping terms' four applications and the ritual proof from ordinary hygiene.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "category": "historical-ritual-and-consent",
+          "status": "note-not-correction",
+          "proposedNote": "The ritual periods are historical legal categories; immersion or ritual status does not imply consent or modern medical recommendations.",
+          "heSha256": "fd6ee34158174b8c525ed03a3e3c0d6c7ab2315d15fc4bebaf21ae25c56a39d4",
+          "enSha256": "2ae552c63eb189851e69394bc742aaa7c1ec96ef1917601a13da58360a11060d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "historical-ritual-and-consent",
+          "status": "note-not-correction",
+          "proposedNote": "The combined ritual restrictions are not a general modern health or personal obligation.",
+          "heSha256": "3f1ffe359c5b0639ae2fa768e6163fdf6296be4e98dcaeafc50799fcf7a6794a",
+          "enSha256": "c3a5bb301f13dd963d06ce37a85b4a5eabfa69c3daa2e348de6054e7e0493a1c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "scope-qualification",
+          "status": "note-not-correction",
+          "proposedNote": "This is the specific legal classification of childbirth periods, not a claim about personhood or the worth of a pregnancy.",
+          "heSha256": "1b4433fa62317dba6f716264c2a763bf86574f7c48c8932458f6a00ab0aa4550",
+          "enSha256": "c09a084a1859ce4fa6659a6e81c75e68ed02cb5f5ef1ed086a8e042149cee8a5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "category": "historical-food-safety",
+          "status": "note-not-correction",
+          "proposedNote": "The ancient legal discussion is not advice to eat previously swallowed food.",
+          "heSha256": "98983544462c353864e771ee1acb4069cf55dba4dabee295284ed7c6329b2f4c",
+          "enSha256": "a94bbf8013e20a76bda54ffb7d301c60e0739dbb5d12d7ccb911e23f86fcea51",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "71b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8651e01e4724e780a3f7e5d7665e62753e366177875676db03b31e5b12e6c766",
+      "proposedDraftSha256": "f651438777e4f08238bd3751a14f74973700408b92cc0440dea7a2058beef893",
+      "textHash": "27df79fe",
+      "reconstructedSourceSha256": "98ce5eaf6c8542d3f76e3afecb6613464982ff1537383b42ba944ab5c3c144ed",
+      "words": 216,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 14 pairs and 16 ranges; distinguish inner/outer contact and object-object from object-bearer impurity.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "historical-medical-context",
+          "status": "note-not-correction",
+          "proposedNote": "The digestion model is an ancient legal analogy, not medical guidance.",
+          "heSha256": "583c2c353ac52a86b3faf34d0c9af7f1657b361133adc111670043b026b0163d",
+          "enSha256": "07f07300193431c45e7a090c454e30883872a2fe74289f4192e2d41a0494d866",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "technical-ritual-term",
+          "status": "note-not-correction",
+          "proposedNote": "The afflicted-house category is ritually defined, not a confident modern diagnosis.",
+          "heSha256": "ddb82cc0950c235d0872d2243fffa28667aef63c054fa452dd5cbf2f0abb133b",
+          "enSha256": "9790614bbcea50d2d14cdd8e2582de2a19e493ed36151850cf2f9a85b489f55b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical-hypothetical",
+          "status": "note-not-correction",
+          "proposedNote": "The swallowed-ring example is a ritual-law hypothetical, not advice to swallow objects.",
+          "heSha256": "02b9cf94e1a4cb0c157d622c7df56dd0f8319ef3e6a47a97bb40134b8b712822",
+          "enSha256": "f54cddd30ef04cb6a87e509226925873f5e3366a0a0d301d1db2adb6a26aab4f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "72a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "67333c24d3b54abf3653c4747b284cee713e95991f71091461c112eee8681a4f",
+      "proposedDraftSha256": "88d137278432ff6327209ef57450031398688bc8d7e3ad5a9a7ef5c1a0e4526e",
+      "textHash": "427508a2",
+      "reconstructedSourceSha256": "3e7286f5ca9b90e7e830448abdb06472e0bf65d72af552f3959dc2184f1062e2",
+      "words": 263,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 12 pairs and 18 ranges; distinguish competing Torah interpretations and rabbinic decree, keep historical nonmedical context.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "historical-medical-context",
+          "status": "note-not-correction",
+          "proposedNote": "The account of maternal sensation is the ancient rationale for a decree, not an assertion about everyone's childbirth experience.",
+          "heSha256": "ee63feaa75810ff8492584e9a98d35818d99a5c8759aadcf8646a5e0688e2cc3",
+          "enSha256": "315874d2182745b5dbc93a5493692466b61015fb2a848b90fd22a0c9b03bfc4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "historical-medical-context",
+          "status": "note-not-correction",
+          "proposedNote": "The quarter-log is a ritual legal measure; the survival assertion is contextual ancient interpretation, not modern physiology.",
+          "heSha256": "d33707e3d9c9b86eeea21cf99896a97c6943e028a3870672df950bfa169af713",
+          "enSha256": "1bf7393f0755315660edfe981e03c9653ff56e7d6f080a86852fe4c326a660e4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "scope-precision",
+          "status": "note-not-correction",
+          "proposedNote": "Leviticus 21:11 discusses the High Priest specifically; the passage derives the ritual measure from the plural/singular construction.",
+          "heSha256": "84a67944829ecb335088e391c2da6135354e941f7709c81b853cba01df0c12cb",
+          "enSha256": "bb39761741e4f868de86f8aae8fd509b5d196a62d885958424066ab693da45de",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "72b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fa465f0e00f0c34502e15c832c1c0d528b02ceaf9b6f274e99ae267b6bf26db4",
+      "proposedDraftSha256": "6f5aead20460b405482ce1ad6e4519353be62d96d9d8904f916dc9a54390b065",
+      "textHash": "4c7f8e6f",
+      "reconstructedSourceSha256": "22803b7b2ae3e2969230eac841e03696860e834cfc82f0ddb0067543e1953bc7",
+      "words": 190,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 14 pairs and 10 ranges; preserve rejected prior-fitness argument, impurity and dietary distinction, two explanations of contact.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "historical-gestational-context",
+          "status": "note-not-correction",
+          "proposedNote": "The eight-month status is a historical halakhic classification, not a modern medical viability judgment.",
+          "heSha256": "64872f028228229d7d7df58efc93591e2d725919a6d794c977d39b840994793b",
+          "enSha256": "487472559b63379c7bafb0c69e2b37f774618ec453fc3c5b9ac63671ade242b0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "size-precision",
+          "status": "note-not-correction",
+          "proposedNote": "The first garment threshold is three by three handbreadths; the later detached pieces are three by three fingerbreadths.",
+          "heSha256": "35723081fbda5b7da2309b891e378e3b13528700be9adc89449a9c3c4b995d80",
+          "enSha256": "cd15cbdd0d29cbc5781d41806e9ababd287e22a4427a3ad5787df2282a658b56",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "source-type",
+          "status": "note-not-correction",
+          "proposedNote": "The source introduces Rabbi Yosei with 'it was taught'; preserve this formulation rather than silently treating it as identical to the preceding mishna citation.",
+          "heSha256": "6f9da510c39f7f780dde394b47120ee61a07ff45a27d23a8f2d418d60c635b59",
+          "enSha256": "67efdc1b28bc777315d7c6a745bb2b1e381dfb0c38dcf30af1264c04aab1fecb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "73a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0c611a950b19b26c66c8bc1440c06dd14df98824c6910c751fed9f9b06be0beb",
+      "proposedDraftSha256": "e5e74757886527f21928bbcfea8f6a56f53bd0d6f104bcd7d73418c1db1a5445",
+      "textHash": "fb490a3b",
+      "reconstructedSourceSha256": "3bfa9331444cabfe170191fde7c7730e6e8bfaa4a4684268c70f956d17c68536",
+      "words": 337,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 18 pairs and 24 ranges; preserve first and revised baraita and distinction between purity and permission.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "provisional-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The Rabbis' vessel rule does not itself decide the food case; the next response explicitly distinguishes them.",
+          "heSha256": "0b49dea03b241f08dc125161d2d3b83609bf437ac3b8d134983ca4a06798259a",
+          "enSha256": "40474163fe8c2d89c212f46a56a877d3e0c0322ccf601813fc1af7ed7a4f7865",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "legal-object",
+          "status": "draft-correction",
+          "proposedNote": "The contrast is between what is and is not part of the mother's body, rather than what is physically outside her.",
+          "heSha256": "341a3a844de136dd7488e717f334de9dd92dd3937aedc2bf6e2952b3a7eb8ff2",
+          "enSha256": "0cf1cfd5a5607bdd54acab8930cff1b4951f5b1f71eaad395aabf85b5be4ed70",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "transmission-distinction",
+          "status": "note-not-correction",
+          "proposedNote": "This is the initially reported statement later reversed after the objection.",
+          "heSha256": "6bd69773b0bcfe57691c4fc8e05a8190c524a27949ac1d387187735fbf163d99",
+          "enSha256": "4bf185c4e8f7da0112f6d4cdff68b8cb58b67a53251e087e32990ca0a9f612a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "73b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c35c4de44fc8e8961da224a27f130d11a0240fd5a27d3d37f3c13596a9b703fb",
+      "proposedDraftSha256": "0b5b33efad6b4d6b5adb26f0907e79da5d5cf2c07c588c116c36f495dde49a47",
+      "textHash": "da34499d",
+      "reconstructedSourceSha256": "968b071e273c5215606305dd160ec9718b84292d4d32b6cd17219eb86134ead7",
+      "words": 213,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 12 pairs and 16 ranges; corrected transmission polarity, distinctions of legal susceptibility and source-explicit claims.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "transmission-polarity",
+          "status": "draft-correction",
+          "proposedNote": "Unlike the initial version, the corrected statement says slaughter does not result in legal detachment.",
+          "heSha256": "030107cc3549be70c990296351e1526f5891f964fbecdcc0e32e7bb9a6517b51",
+          "enSha256": "4e08ef81afa44d2c08d3c7b4611af120d5e1a46793751627ff90328415812507",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "ritual-status-precision",
+          "status": "note-not-correction",
+          "proposedNote": "Flesh's susceptibility is distinct from the inherent impurity of a limb, and this is a ritual legal classification.",
+          "heSha256": "b2db4a71cc65a5157d062f12746bcdf9ca9ba48b53b7029fca5b19771c782f4f",
+          "enSha256": "219fccc0b61b42a8ccdcbf47a92930fe40d34f10bb010908a96e1aa255487141",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "source-explicitness",
+          "status": "draft-correction",
+          "proposedNote": "The baraita explicitly establishes dietary prohibition from the verse; the precise characterization and distinct impurity consequences are supplied by the continuing explanation.",
+          "heSha256": "14f469d736fa24f31165bfa335816f475c56f06d2d219dc53130f7f273036cc2",
+          "enSha256": "068cd30a3de737b2cb499b8c776313a84f03794acb30cd28c50284222b602b0e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
