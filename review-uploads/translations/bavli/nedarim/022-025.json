@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "22a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "77a2d55ecde117a3550d0997bf5a90e2283541a3617574d9632c9dd02e6785a4",
+      "proposedDraftSha256": "a074f8a109c114bbd9006cc9502a1b730f975ba311c44eb9f60ea0c6a4e65132",
+      "textHash": "81470cf7",
+      "reconstructedSourceSha256": "23615a49c4347f1948134364cefd9eda65753f3ff1a566c4c4d865e6049129f3",
+      "words": 336,
+      "rangeCount": 29,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: daughter and grandson dissolution openings, rejected shame-based approaches, alternate transmissions, anger teachings and Ulla’s duress narrative.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אילו לא חמאת בה אימה",
+          "proposedNote": "The neighbors’ insinuation is a hypothetical opening, not an established allegation about the daughter.",
+          "heSha256": "2dd60eb8da9fbfd92cf069c15b7cce26cda2281c3caa8587544fc9c5b95cd7d4",
+          "enSha256": "0c4fb87a8d547eb82b523fb607b2a9c72a8b439286ae3c5311184d8c7ec9fe63",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "התחתוניות שולטות בו",
+          "proposedNote": "The scriptural association is an attributed historical teaching, not medical causation or treatment advice.",
+          "heSha256": "1f8cb483cd2b0ee9f9577296e2e47aa8acd7f774538aa51a73e8a90571550562",
+          "enSha256": "e77cf7c574431bb0f59fe5b7059a5356a38041d727fcf93cca4d9d5cfae24047",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "קם חד שחטיה לחבריה",
+          "before": "Because of a brawl between them, one arose and slaughtered the other.",
+          "after": "One of the two men killed the other; the direct text does not explicitly state the preceding cause.",
+          "heSha256": "83f87132540175043770f2946e23dece48ca546943c28130fe50a7f0cf4bd71e",
+          "enSha256": "f9db64face72dbeb7cc5e57c0caf76a90c57f4477d127658f16e90fbf3ef665f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "22b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4594620cf05324e68de6f08377d2fa35c8b0632bb1eb160e80fed2fb738a90df",
+      "proposedDraftSha256": "5d438f6650331c8f57525a40c12d732d0178f3289fa26c62ef803f8f8f380be6",
+      "textHash": "d495faf6",
+      "reconstructedSourceSha256": "cac55e69da9586522ec4ed46d11a2aa069b2a0d4db42e02acb6ea21dfea13157",
+      "words": 308,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: Jordan crossing, anger teachings, canon interpretation, solemn vow, corrected echo, regret ruling and dissolution narratives.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "אלמלא (לא) חטאו ישראל",
+          "proposedNote": "Retain the parenthetical negation and the transmitted conditional sense that the additional books follow Israel’s sins.",
+          "heSha256": "75d097be23e0d6afeb4420db5197ca76aa078f2319f08ba21aae2607cf2fb9ab",
+          "enSha256": "53e874d11e2301f2f7fc6c82466c15ce0ada22190ff54d022bdc1685d529aafe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אין נזקקין לאלהי ישראל",
+          "proposedNote": "This is Rabbi Asi’s stringent ruling; Rava citing Rav Nahman subsequently reaches the opposite conclusion.",
+          "heSha256": "c5360595922b78d9300493892429919ce810475c8d7198bd7132d1e6077387ab",
+          "enSha256": "b05e67f60fb9a6ef36ad306e6c703072ee415bff028066712c79e1e618d1f403",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "לא מרי כולא הוא דקאמרת",
+          "before": "No, by the Master of all you will not eat it is what you said",
+          "after": "You yourself declared that you would not eat it, invoking the Master of all",
+          "heSha256": "b22e56353ea1e9afe0265988e5d1358c353566a10ef16571bf246089ae027314",
+          "enSha256": "04ac9809f2e36bd24926c6afe8504248d37effb2e26bc6269f44c578cf75aaf2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "aa1a8a1e7b65f1f0483a6d92204d5b976811b0df4817bff32a9e4d7021cce3eb",
+      "proposedDraftSha256": "ec3bab89a446aa00a761667f0f4b02b062fb386cdf84c09372fe44e936ed6d6b",
+      "textHash": "10820822",
+      "reconstructedSourceSha256": "779d02216744b79ab62e0125df3c1be73c1d627072717dcd401e1aff862fc34f",
+      "words": 252,
+      "rangeCount": 18,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: alternate narrative, inconvenience, foreseeable events, Abaye and pilgrimage cases, ambiguous Mishnah structure.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ושריה לנפשיה",
+          "proposedNote": "The narrative uses a self-directed dissolution formula; it does not alone establish a general right to release one’s own vows.",
+          "heSha256": "22478471b790892c2e1d0492748b909be153908e2ce71009a7577040eed363b2",
+          "enSha256": "58377a66488c6c929f5ee70c9030e4d27dff3a1a411fa8e932c94f2664f2e315",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "האי לאו נולד הוא",
+          "proposedNote": "Ravina distinguishes ordinary foreseeability from a genuinely novel circumstance, rather than exempting all later events.",
+          "heSha256": "7a2b8d76a3230376a041f574d60c2d88107766bdc42ae8005b216b6ed773b794",
+          "enSha256": "58808d09b1b432fe6f42e80965cde2c754aa11c34da648cdf929b4098e5eb631",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ובלבד שיהא זכור בשעת הנדר",
+          "proposedNote": "The joined reading of guest pressure and future vows is challenged immediately and reconstructed on the next side.",
+          "heSha256": "335b567e049d2f254556306d34fdafa55bea63f60c3fede49b158cbdeb3988f7",
+          "enSha256": "f00724a28e4fe4ef700a680a35fd76375cc2ccef0e0d88b1e05a1ff26f4d3a3c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "42641ae45f68434ef63f939ac8b8a23bc4c6678ad6609a056ef083b26509b0fd",
+      "proposedDraftSha256": "fc535871c3f8c1f4e977400d49afc301f55866bb77b3a10064ecf8ecc65b52dd",
+      "textHash": "0e9fd4f5",
+      "reconstructedSourceSha256": "8b125f97e2482bc3961674343ea02ca76d89e19f1346b0e223023c8207c79abe",
+      "words": 145,
+      "rangeCount": 10,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: reconstructed clauses, Abaye and Rava distinction, public teaching caution and query about Rabbis.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ובלבד שיהא זכור",
+          "proposedNote": "This is the reconstructed initial reading, not the unqualified conclusion of the discussion.",
+          "heSha256": "5745e408436cd0cdc136f4662acfa39af55180417139fd924f3bdfee845307c2",
+          "enSha256": "a9ad0a42bb61e702e89d4639d5765ca6a9e25bacde6b29dbbb093d0812346a22",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "ולא ידע במה התנה",
+          "before": "when I stipulated that all vows should be void",
+          "after": "referring to the earlier stipulation, whose exact coverage he no longer recalls",
+          "heSha256": "5f3611109cf7181ca64e95c97bffc05976fd4b62e0f4dec5216b389ee41c3493",
+          "enSha256": "875502ba9401affc1d5593e53cb2fdb6a1c37095c6f4ae360c72891c1fbdd160",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כדי שלא ינהגו קלות ראש בנדרים",
+          "proposedNote": "Rava’s caution concerns teaching a mechanism in a manner that encourages disregard of commitments; this is textual analysis, not personalized legal advice.",
+          "heSha256": "7aabb700df6d098c50c12374afb352b6cec8c5abbe269b69833f5aa3f24c4c95",
+          "enSha256": "6d484d6e80a079525e63ba6334d0846dae328fda458d6f8c8f4ac7a81ba50f43",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f96dba2d137a34cab08ec5f32169df8e433cde9f5ffba18d68313d4fbc15e3b8",
+      "proposedDraftSha256": "46c89707d7125f7099d465e0cb0d3a944feb44cb45b401d43a67fcfd97775fb3",
+      "textHash": "563eb3a4",
+      "reconstructedSourceSha256": "62b20f28f9b2fa276958259299cce02ee4f6513fe86275f7b81bb4c2373e7fe0",
+      "words": 301,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: reciprocal gifts, honor and deemed receipt, actual intention, host/guest reversal, unavoidable impediments and final disagreement proof.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "זה הוא כבודי",
+          "proposedNote": "This example depends on fulfilling the aim of honoring the recipient; it is not a general authority to nullify another’s vow.",
+          "heSha256": "60dc9898748cfdea32388017e6d7812490d572646cec10ea207f8e8d7d769805",
+          "enSha256": "4a37b676fcd70a2397594b0b14516eac9cd156b57630a60b3154d3ce55887789",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלא לאו רבנן ופליגי",
+          "proposedNote": "The inference that the Rabbis disagree is challenged by the next response, which retains Rabbi Eliezer ben Yaakov.",
+          "heSha256": "0aab160e3fe93c97a5e44999e38871906df68f308852520701ec7be1c18ca18c",
+          "enSha256": "61f2855861d54a63c51154f92d654947d301933ed7f221ab9ec1bb8d0230176a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דזמינא אדריה למזמנא",
+          "proposedNote": "The proposed guest initiates the actual commitment by the host, reversing the initially assumed exhortation direction.",
+          "heSha256": "0818219a458c3645845514b70d1b1a9bbc158da0bd5788d88d6f0e82ba19c3f8",
+          "enSha256": "2f92e15388b1b20182b42c21e52744745ba15b0a8020ca9b188b11aa9144387d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "259438b45ef6096c5a437c4fabea406fb434d35b942597c13e621b32f00eece0",
+      "proposedDraftSha256": "ee14a47b9d10212dd0373696167192aeedbb6c9b356a3d23aeb2b09d6f33a851",
+      "textHash": "913cbd3c",
+      "reconstructedSourceSha256": "50e8cb3ea9504235c5bb4080c24c6c5a4a2c848990ea0348e95aa7150ef777ae",
+      "words": 124,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: final dispute outcome, hyperbole cases, incomplete oath, Abaye and Rava, private label question.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דאפילו בקמייתא",
+          "proposedNote": "The conclusion extends the Sages’ disagreement to earlier cases, followed by the reported halakha in favor of Rabbi Eliezer ben Yaakov.",
+          "heSha256": "6444d98586b12a9d92280e7cae74ff7b93ddd7b381802ce195af566af1ea42f9",
+          "enSha256": "0dad61412b962df086e8cf86e37c0f1729ededbf4400ee3241a1131e03fdd434",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שבועות הבאי אסורין",
+          "proposedNote": "The discussion distinguishes oath formulation and vow formulation before identifying the intended example; not every joke has the same legal force.",
+          "heSha256": "ecf66cc8b4fce60741eeacc26bf49d4ed78339e3209f0c3fd00b1305502434b0",
+          "enSha256": "291a5b813a4204f21bc7292ef4dd1bf0eb9b4e75775645d3bce3a273cef01f95",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואסיק להון שמא עולי מצרים",
+          "proposedNote": "The private ant label is a proposed loophole raised as an objection, rejected on ordinary-understanding grounds on 25a.",
+          "heSha256": "161d6ac24565fe63b78ab5d11d2603de50f862679b68ac4645d24eb28246e3c7",
+          "enSha256": "4b56adedd4b26f237c339d3b7da053e0bfd7eea18f29e2fa9ec50ac63d3871dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fb0759d17314138f6f2c83c3e1094bd6e5e17b7318513a0141fc0f6ef2316abf",
+      "proposedDraftSha256": "1d6ca66d5267f70b4216c0955ce209efe663ca61e418cb91af00d4042cd204ac",
+      "textHash": "fb49b261",
+      "reconstructedSourceSha256": "3e8774148fbcf51b6d7d2de900f106401415e24521415e484b37bc7ff51c981d",
+      "words": 382,
+      "rangeCount": 37,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: ordinary meaning, court warning, historical deceit narrative, Moab oath, successive wording proposals, snake and beam.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לאפוקי דאסיק להו לאיסקונדרי",
+          "proposedNote": "The game-token naming scenario is a proposed explanation of the court warning and is rejected; the final principle is ordinary understanding.",
+          "heSha256": "9f8e512ee2b555e50f45d3aa77d25620829cf91f816ab0e930fa29ae95fcf298",
+          "enSha256": "79ec4169a97de111451a81dba81b965368c7b7058e8b1548646534f9e3fe79fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ואישתכח דקושטא אישתבע",
+          "proposedNote": "The narrative illustrates deceptive literal truth and the need for a shared interpretation; it is not approval of the deception.",
+          "heSha256": "873b834271d3a2d5112c47485f184ac73e49d0fd0f9b0524540dbb532e5186e0",
+          "enSha256": "9a23bef6b46cfd916c7e5ebbd08bc1466050f5128ba49328d84bdb3ae2bec9a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "תליסר אורוותא דתיבנא",
+          "proposedNote": "The Shapur-era giant snake is a historical anecdote marshaled against the hyperbole interpretation, not verified animal biology.",
+          "heSha256": "29fb8d6c9bae558d68420165e502d3e2a3cc8afe483126a1e7cd163907517e2b",
+          "enSha256": "8d9f511f5af2cbadbf6e3ceaea1e69d07a8f59437c78d29ddb6c7ddeb6f42919",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bfc7947b09cc8f53b0d51266d558ace04074d85717392edcdc61efe0741c3800",
+      "proposedDraftSha256": "ef47f95f0a07afae785ea505dbc075fba6722a5c458be1260f687396eadfd9fc",
+      "textHash": "57d9fa5c",
+      "reconstructedSourceSha256": "4f356d0bd3b8bbb43f445d7d8419a4a4276296ad0d0a728acae5ef7aac290593",
+      "words": 165,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: four mistake examples, father and brother group case, mistaken oath, Rabbi Akiva partial dissolution and Rabba distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ונודע שלא הכתו ונודע שלא גנבה",
+          "proposedNote": "These are examples of inaccurate premises or memory, not proven accusations against the spouse.",
+          "heSha256": "ad80e29992483b15cfdf10590940f4950af92bb89b097352b24cdcc55fb08e60",
+          "enSha256": "a38e1920843a10cb5c7c669b2b35ede59775d0d71994a1162be6710d25cc177d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "כך שבועות שגגות מותרות",
+          "before": "oaths that are unintentional are dissolved",
+          "after": "mistaken oaths are likewise permitted and do not require a separate dissolution in this teaching",
+          "heSha256": "304470f658835a982f2c93da86a783bf84b49bca5bc2e8cb62bb6c07aa001c6c",
+          "enSha256": "3cf53b673db5e2fa4230c07dc9c220b20a3e3421f93e2fb94e19f48b02302390",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כולכם אסורין חוץ מאבא",
+          "proposedNote": "Rabba distinguishes preserving the collective formulation from replacing it with individually named prohibitions; the alternate positions are examined in the following discussion.",
+          "heSha256": "2a1784f484523f930e6b121ac038b8f96bac3a59b71cee33afe6b97fc0aa46d8",
+          "enSha256": "1e3e68150f2923c78ef3798aa961c5a95336a2034a6f6711eaa73aa4ebf7beb9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
