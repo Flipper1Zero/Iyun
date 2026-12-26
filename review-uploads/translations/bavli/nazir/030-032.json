@@ -1,0 +1,323 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "30a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2e39d956af9ea60674994144b85008e191254a65d74485e3af0a6da27abf2c7e",
+      "proposedDraftSha256": "9567d143da3e1ab39e3be4c72a2616af7167da53cb8145e66c1a39d5fdc096fd",
+      "textHash": "107d610f",
+      "reconstructedSourceSha256": "0e36cdfd6dfacee0ac5abc5c2293149927d1059dbbc9a8c76e3b936f907902b2",
+      "words": 151,
+      "rangeCount": 11,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: conditional son’s vow, maturity timing, dual term, father’s funds, Rabbi Yosei’s cases, daughter inheritance.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עד שיגיע לעונת נדרים",
+          "proposedNote": "The explanation concerns the age-of-vows threshold, contrasted with actual physical maturity in the following question.",
+          "heSha256": "7e8608047b8dfcab79c3913a78b20146ab963058657be912c5e2616107a98c37",
+          "enSha256": "890144c3ca187f6a703722e410e6cae11398a8fe7c817c1b079715de685d1e0d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "אמר ר׳ יוסי",
+          "proposedNote": "Preserve Rabbi Yosei’s stated positions here; the baraita on 30b reverses the cases.",
+          "heSha256": "7e4ecca72aabcba9e70c23a19a07c74eeb6acd4a3d696c7ee93ca0cbe3f18953",
+          "enSha256": "4e09db79e0e3a323d094e2dff5dd68bfdba2ba3f1ac0337fe8b72836a4bd0a86",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דלית ליה אלא בת",
+          "proposedNote": "The challenge specifically concerns an only daughter who otherwise inherits.",
+          "heSha256": "75a3b47a42cc9fd473e2aa19563fb6591a80ddc30ab07bf78df9cceddae1d31e",
+          "enSha256": "65e68679e4b279b1985ab5cda3480362b09b324fad6549d782316d911321119c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "30b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d75e9d0c2dd73458e90e97cf36aee43468bfe500d0652628e7465cb5d95b99c5",
+      "proposedDraftSha256": "fa025b32e268eb3a00ff8de505e07f4b00b8c1971421a5fc6dfcc17ab5a8ca89",
+      "textHash": "733e302a",
+      "reconstructedSourceSha256": "d24038088887b565e6edca481c3cd3c49be02f9d1fd6f072d1e70ac57d925ead",
+      "words": 214,
+      "rangeCount": 12,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: special eligibility, reversed baraita, inheritance amounts, consecrated status, differing nazirite kinds and purity, chapter opening.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "דברי ר׳ יוסי",
+          "proposedNote": "This baraita’s attribution reverses the mishna’s cases and must remain explicit.",
+          "heSha256": "b6fd6e9d9ac8f5685dd474ce62af23d8e8471f7e2739c9c680a40d06fc45ae7e",
+          "enSha256": "59975f0980bcee73398fd1b6f14dc1af614fd71790234eda5ff2a5a80815076b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "זה הוא שמגלח",
+          "proposedNote": "The expansive explanation of disagreement with both cases is interpretive; the Hebrew statement is brief.",
+          "heSha256": "080054945861a7802d489574431d989383ef66d2121bbac6e79b093b5a6af2e7",
+          "enSha256": "820de242b8648e97e45ac144aaab9dea507ce4f7bda2c3a41cc96224811f952c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "Do not decide the share or cross-category eligibility dilemmas from this unresolved ending.",
+          "heSha256": "196bcd26d09f7915f1537cf5a191a3c4aef9888e2d434b7661a0a8fe60c9d799",
+          "enSha256": "cd8c5dedd87f69c2b04f3bf4cf6335d8b1ccc61039b2309b6ad0b34dc2bb24cc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nazir 30b g203–g207",
+        "source": "הדרן עלך מי שאמר",
+        "translationDraft": "We shall return to you, chapter Mi SheAmar.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "94817fcf4ec42ad369bfe0f96287b34f5cb29f013e2abe321efae407219b3c79"
+      }
+    },
+    "31a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "177fdd8798793e36fca1237c254817d3acca58d14689eeb5a145b619a5a17df0",
+      "proposedDraftSha256": "42e7a57bba8fd27182b727e2fb8b861c47967dc11a31378fae5d11972539d424",
+      "textHash": "0cddf0db",
+      "reconstructedSourceSha256": "c7081ffbcc3e781dcf6413ee027a6ca67c4c85d264ec1ebc1e5b467e996e28e4",
+      "words": 245,
+      "rangeCount": 16,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: three examples, substitution analogy, noon condition, Rav Pappa, misleading wording, objections from dissolved vows and road case.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "לכשיצא ראשון",
+          "proposedNote": "Rav Pappa refers to the first black bull, not the already emerged white bull.",
+          "heSha256": "5078cdd19f25af5a14a93cc30038b089db2de3d2b127adea2f9dee7fbdc81fb4",
+          "enSha256": "a597c6097ca61c0455cc4a5af48f0feb6e78db695a85846fc54e85cadffbadc0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "דיבוריה קמא",
+          "before": "the first bull that emerges, even if it is white",
+          "after": "a black bull only if it emerges before every other bull",
+          "heSha256": "105dbb82bb2803be51e54591426ab725f1fa4b0fb04a98db91e4d5f047049185",
+          "enSha256": "6f27eb006184ca8d45a3c38253cc7f015a074b2a460ececd11dd7e6b2bd04ec3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בית הלל הוא דקא טעו",
+          "proposedNote": "This is a temporary defense of Rav Pappa, not an unconditional conclusion about Beit Shammai.",
+          "heSha256": "99fe1428cf58b13fc9663e34d3d58a001da00ce84e93714e1c23a61b486838eb",
+          "enSha256": "0d50f1aed1d27b266949bb1286961b35f40f5e94aff5e03cd4801454b1d8a28d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "60242ac387414cd85abaedc9afbaeb86ed587bb5b44b79b10f121f660c585b75",
+      "proposedDraftSha256": "c4bd3a0edd043a0afdad78ceae9634de3e96608fc6631a4a015ea5614d1fc2fb",
+      "textHash": "8a7399a8",
+      "reconstructedSourceSha256": "992cee4f13f61f610a7bf48662717f7d3d8ede6addb0d68835139a8ba384cc6b",
+      "words": 281,
+      "rangeCount": 18,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: road vows, alternate past-event reading, tense objections, cattle valuations, gift generosity assumptions, dissolved vows and tithe counterexample.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "שור שחור שיצא מביתי ראשון",
+          "before": "emerged first from my house first",
+          "after": "was the first to leave my house",
+          "heSha256": "a3730f875aaa0f89bfe680fcbeba037c8f8a41392f249d141f6a45ff9504550e",
+          "enSha256": "eb7eb49d3600494df5d05e5fbfe3ffea5df08e1bcfa2891548e09f85a333b2e9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "ambiguity",
+          "heEvidence": "חיורא באוכמא לקיא",
+          "proposedNote": "The comparative witness interprets the second phrase as a white patch; the compact original leaves the referent less explicit.",
+          "heSha256": "0a45ba0a03c823faa29ef52fbc6076130a183d4c62d99291ae094670a9f04642",
+          "enSha256": "34ac31846df342af512a467471447af5cf4c8611dbf6ab5fc3301c83b4fcb5f6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בגלילא שנו",
+          "proposedNote": "The oil/wine value comparison is expressly localized to Galilee, not a universal price claim.",
+          "heSha256": "f368e90c2f9fb98720bde1a64a59a5c03937ab7f2affe441862427c664e595fb",
+          "enSha256": "9b53bd0e692494ca8bf4f6cd986fd099112b69f7237e850968a33e7c485b6db2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "32a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0c89fed3e8cba3288b52a53b94596e222ea9f621067d00c641d3210ad9c2059d",
+      "proposedDraftSha256": "f0a1d7e910d23e5c35de053bc656ffbdb7cb3e65a209ffc16d00524192cdcf5d",
+      "textHash": "8aedf1eb",
+      "reconstructedSourceSha256": "d6a23cf4edad01cb398e496463d14f01feedd1306c924dde876bdfbbc50d8578",
+      "words": 238,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: tithe-specific verse, competing counts, two readings, dissolved initial consecration and substitutes, intentional tithe, rejected inference, theft timing.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דיו שלשים יום",
+          "proposedNote": "Thirty days is Rabbi Yosei’s limit in this dispute, not an instruction to add thirty days to every short lapse.",
+          "heSha256": "8bf7e2fe85f6fe833866aadd7260011dd005f53ab76b0a65c32ddb0cf66cca16",
+          "enSha256": "f90edaf6d7ac6ea7742569391560ad5a17ed6b5866139aee5064950443e3c80d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "טעותו ולא כוונתו",
+          "proposedNote": "The dispute concerns the incorrectly designated adjacent animals, not sanctity of the actual tenth.",
+          "heSha256": "0f4e1869eda0f998158c5900ce7a329636821679cc4f037f3baaf55328109319",
+          "enSha256": "63240024c0d56026845ab4c2a819c3749c6f01143b06f7657f983213036399a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דקל וחומר הוא",
+          "proposedNote": "The inference is proposed by Rav Shimi and is explicitly rejected in the following line.",
+          "heSha256": "d77dc6017b035ab640aa1b549c64e0ada54339c18b604bf529ad9e3f75cb82d3",
+          "enSha256": "102fb99bf64257921184a7a2acd2f4a8702093a9417f8e5e4bad0111f2a72dea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "32b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "87230c0d3d4bfc12b76a2a85ffb7f2e93448af61a513a0707dc0dd9c07809e93",
+      "proposedDraftSha256": "b9afadd4c95ab4c2a6eb2f1ff3f77b79aab5841c9a530b5d303a7e3024e51a3e",
+      "textHash": "be89559a",
+      "reconstructedSourceSha256": "10244da84945ef8621866ce02271ba388bde08d11bcbe2d919f8821b386759d3",
+      "words": 231,
+      "rangeCount": 12,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: theft and destruction distinction, Rabbi Eliezer, conditional new circumstance, Jeremiah and Daniel, road vows, uncertainty, printed negative and correction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "וזו טעות טעה נחום המדי",
+          "proposedNote": "The mistake is not failure to predict destruction, but treating a later event as if it had preceded the vow.",
+          "heSha256": "b4b7723e9ade080b83a056a267326922ee496408bb039ece0bd63fddb1650365",
+          "enSha256": "dd2bcfb38ef4c27154c03ca89ef0e33c589ee572e4cce178fdf34b784a0701be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "שבועים שבעים",
+          "before": "seventy Sabbatical cycles of seven years",
+          "after": "seventy periods of seven years",
+          "heSha256": "7e7cc2116ed11c02bd9b25b22d5ae3797612cd59c2553f4f0a6c477911defa33",
+          "enSha256": "f899d327af038cd7dfcfeb7d0d16fa64523d8362a41f6b1d84033ac72efc1e8a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "מי שלא נתקיימו דבריו",
+          "proposedNote": "The printed negative remains even though Rav Yehuda proposes a positive reading in the Gemara.",
+          "heSha256": "3ab79a7caba7d0c27913bff63325f581274eaad49c7dbccc32dac21b506e5462",
+          "enSha256": "abb1420b43767e5df6e5c18174af7182e011717fa11b7b81dcf9f29a957c6fe1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
