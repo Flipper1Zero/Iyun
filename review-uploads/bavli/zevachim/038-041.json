@@ -1,6 +1,7 @@
 {
   "dapim": {
     "38a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
@@ -9,72 +10,84 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Question: if both vocalized and written forms count, why not read the birth verse as seventy days, yielding forty-two days in the middle?",
           "end": "g28",
           "start": "g14"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Answer: there the consonantal reading is disregarded, since the verse says as in her menstruation, which is one week, so it speaks of weeks.",
           "end": "g35",
           "start": "g29"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "A baraita: the repeated and the priest shall make atonement in sin offering verses teaches that one placement suffices, which supports Beit Hillel.",
           "end": "g47",
           "start": "g36"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Logical inference: blood placed below the red line atones with one placement, so blood placed above should too; or it follows the inner-altar and outer-altar analogy.",
+          "en": "Two competing analogies are proposed: the other exterior placements suggest one suffices, while the indispensable inner applications suggest omission would invalidate.",
           "end": "g108",
           "start": "g48"
         },
         {
-          "cat": "question",
-          "en": "Question: which of the two analogies is the blood of an animal sin offering more similar to, the outer-altar case or the four-corners case?",
+          "arg": "a1",
+          "cat": "attack",
+          "en": "Either similarity can be challenged by the other: exterior location versus the shared sin-offering and four-corner features. Neither settles the issue alone.",
           "end": "g136",
           "start": "g109"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Neither inference is conclusive, so the verse repeats and the priest shall make atonement three times, once for each partial placement.",
           "end": "g161",
           "start": "g137"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Objection: each repetition is needed for its own sin offering, so the superfluous phrases cannot teach the one-placement rule.",
           "end": "g165",
           "start": "g162"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rava reports Bar Adda Mari's explanation: the forgiveness clause already says what atonement achieves, leaving the atonement clauses available to cover omitted applications.",
           "end": "g182",
           "start": "g166"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Question: why not say the repeated phrases teach that misplaced placements still atone, above and below?",
           "end": "g208",
           "start": "g183"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rav Adda bar Yitzhak objects that allowing all four below would erase the corner requirement. The Gemara replies that this would be acceptable if the Torah really taught it.",
           "end": "g222",
           "start": "g209"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rava says the three repetitions account for omissions at up to three corners; allowing all four applications below would require a fourth repetition.",
           "end": "g232",
           "start": "g223"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Could three applications below be permitted provided one was above? The Gemara tests its objection to splitting the placement area against Yom Kippur: the one-and-seven sequence moves like a whip, and the seven applications to the incense altar's tohoro present a separate challenge.",
           "end": "g271",
@@ -84,95 +97,111 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "ee4a93d9",
-      "version": 2
+      "version": 4
     },
     "38b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Question: does tohoro refer to the middle of the altar, as the common saying of the midday clear noon suggests?",
           "end": "g8",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rava bar Sheila: no, it means the revealed top of the altar, as in the verse of the very clear sky.",
           "end": "g21",
           "start": "g9"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Does pouring the outer sin offering's remainder at the base count as blood below the line? No: that pouring is not indispensable.",
           "end": "g26",
           "start": "g22"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Some regard the inner sin offering's remainder as indispensable. But it goes to the base of a different altar, whereas the claim was about dividing applications on a single altar.",
           "end": "g35",
           "start": "g27"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "A baraita of Rabbi Eliezer ben Yaakov on Beit Shammai and Beit Hillel: whether one or two placements render the offering permitted and piggul.",
           "end": "g62",
           "start": "g36"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rav Oshaya objects: if so, this should be listed with the other leniencies of Beit Shammai and stringencies of Beit Hillel.",
           "end": "g76",
           "start": "g63"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rava: the dispute arose over whether priests may eat a sin offering with one placement, where Beit Shammai are the stricter.",
           "end": "g88",
           "start": "g77"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Yohanan rules that the last three applications cannot be made at night, can be made after the owner's death, and incur liability if performed outside the Temple.",
           "end": "g104",
           "start": "g89"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rav Pappa treats the last three applications like the first for outside liability, daytime, priesthood, service vessel, corner, finger, laundering, and the resulting base remainder.",
+          "en": "Rav Pappa groups the last three applications with the initial presentation for the listed priestly, place, time, vessel, laundering and remainder categories.",
           "end": "g123",
           "start": "g105"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "They are like remainders for proceeding after the owner's death, not permitting the meat or creating piggul, and not disqualifying the offering if the blood enters the Sanctuary.",
+          "en": "He distinguishes the other effects: they may follow the owner’s death, and do not themselves permit, create piggul, or carry the inner-entry disqualification.",
           "end": "g132",
           "start": "g124"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Rav Pappa cites a mishnah on blood sprayed from the neck, the corner, or the base: blood fit for the corner requires laundering.",
           "end": "g160",
           "start": "g133"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "The mirror inference would require laundering blood merely fit for the base, even though yizze excludes blood whose required application has already occurred.",
           "end": "g182",
           "start": "g161"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "The Gemara proposes attributing the ruling to Rabbi Nehemiah.",
           "end": "g185",
           "start": "g183"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "A mishnah: Rabbi Nehemiah holds that one who offers remaining blood of a sacrifice outside is liable.",
           "end": "g195",
           "start": "g186"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Does Rabbi Nehemiah's known ruling on outside offering establish his position on laundering too? The affirmative answer introduces the next amud's baraita.",
           "end": "g212",
@@ -182,91 +211,106 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "02b96613",
-      "version": 2
+      "version": 4
     },
     "39a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The baraita contrasts blood destined for the base, which triggers laundering, admits effective intent and incurs outside liability, with drain-bound blood, which does none of these.",
           "end": "g26",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Question: whose view is it that one who offers the remainder outside is liable?",
           "end": "g34",
           "start": "g27"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Answer: it is Rabbi Nehemiah, who also requires laundering and holds intent effective for such blood.",
           "end": "g43",
           "start": "g35"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Question: is intent effective for blood that must be poured on the base, given a baraita saying it is not effective for pouring on the base?",
           "end": "g56",
           "start": "g44"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Answer: that baraita refers to the blood for the last three placements of a sin offering, not the remainder.",
+          "en": "A preliminary response assigns the baraita to blood intended for the last three sin-offering placements.",
           "end": "g62",
           "start": "g57"
         },
         {
-          "cat": "question",
-          "en": "Question: is it correct to call the last three placements blood requiring the base, when that blood goes to the corner and its intent is not effective?",
+          "arg": "a3",
+          "cat": "attack",
+          "en": "But these are corner placements, and Rav Pappa said they do not bring piggul. The proposed reading cannot stand.",
           "end": "g83",
           "start": "g63"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Answer: the baraita refers to the remainder of inner sin offerings, which the Gemara treats as blood requiring the base.",
+          "en": "The Gemara replaces that reading by assigning the baraita to inner blood remainders.",
           "end": "g89",
           "start": "g84"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Question: is one who offers the external remainder outside exempt, and why not state the distinction within the baraita itself?",
           "end": "g110",
           "start": "g90"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rabbi Nehemiah imposes outside liability even for outer-offering remainders, so comparing inner remainders with those would not give three opposite outcomes. Comparing them with drain blood does.",
           "end": "g129",
           "start": "g111"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "Ravina answers the objection to Rav Pappa: the mishnah's from the corner means after placement, and from the base means blood fit for the base.",
           "end": "g139",
           "start": "g130"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Rav Tahlifa bar Gazza offers another reading, that both corner and base refer to blood fit for them, so the mishnah contradicts Rav Pappa.",
           "end": "g151",
           "start": "g140"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "Ravina rejects treating both phrases as 'fit for': exempting corner-fit blood would make the base-fit exemption superfluous. The corner means the actual corner; the base means blood awaiting its base pouring.",
           "end": "g172",
           "start": "g152"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The Mishnah returns to blood for the inner altar: omitting even one application defeats atonement.",
           "end": "g178",
           "start": "g173"
         },
         {
+          "arg": "a5",
           "cat": "proof",
-          "en": "Leviticus 4:20 repeats the sprinkling to make it indispensable. Seven applications already have analogous cases; 'so shall he do' brings in four, and 'with the bull' brings in the Yom Kippur bull.",
+          "en": "The baraita reads the repeated service in Leviticus 4:20 as making omitted applications indispensable; the sevenfold group is the initial derivation, four and the Yom Kippur bull are included by the additional expressions.",
           "end": "g219",
           "start": "g179"
         }
@@ -274,35 +318,41 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "879efa3b",
-      "version": 2
+      "version": 4
     },
     "39b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The baraita also includes the anointed priest's bull and the communal idolatry goats, but excludes Festival and New Moon goats through the limiting 'to it.'",
           "end": "g26",
           "start": "g0"
         },
         {
-          "cat": "question",
-          "en": "Question: what did you see to include the idolatry goats and exclude the Festival and New Moon goats?",
+          "arg": "a1",
+          "cat": "answer",
+          "en": "The baraita itself distinguishes the included communal idolatry offerings by their association with a known commandment violation, in contrast to the Festival and New Moon offerings in the comparison.",
           "end": "g56",
           "start": "g27"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The baraita resumes: atonement is achieved even if the elders did not lay hands, and even if the remainder was not poured on the base.",
           "end": "g69",
           "start": "g57"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Question: what did you see to disqualify the offering when a sprinkling is missing, but render it fit when hands or the base pouring are omitted?",
           "end": "g76",
           "start": "g70"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Seven sprinklings are consistently indispensable in the comparison cases. Hand-laying and pouring the remainder lack that uniform status, so omitting them does not invalidate this offering.",
           "end": "g90",
@@ -312,113 +362,132 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "729c69e4",
-      "version": 2
+      "version": 4
     },
     "40a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The baraita: only the seven placements on the Curtain are indispensable in all cases, so these are the standard for indispensability.",
+          "en": "The baraita initially derives indispensability for the seven presentations, whose counterparts are indispensable in the comparison cases.",
           "end": "g9",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Question: where are the seven placements indispensable?",
+          "en": "What are those comparison cases?",
           "end": "g11",
           "start": "g10"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Answer: in the red heifer rite and in the purification of one afflicted with leprous marks.",
+          "en": "Rav Pappa names the red-heifer and biblical tzaraat rites.",
           "end": "g15",
           "start": "g12"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Question: why should seven placements be indispensable, when four placements are also written and repeated?",
           "end": "g31",
           "start": "g16"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rabbi Yirmeya says the extra verse is needed for Rabbi Shimon: he derives two corners from the plural in the communal passage and the other two by comparison with the anointed priest's passage.",
           "end": "g50",
           "start": "g32"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rabbi Yehuda: the superfluous phrase in the Tent of Meeting teaches that blood goes on all four corners, so the derivation is unneeded.",
           "end": "g69",
           "start": "g51"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "The Gemara asks what Rabbi Yehuda does with 'so shall he do,' since his derivation of all four corners does not use it.",
           "end": "g73",
           "start": "g70"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Answer: so shall he do is needed for the Yom Kippur bull's hand-laying and base pouring, which are not indispensable for atonement.",
           "end": "g88",
           "start": "g74"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Question: did we not learn that these requirements already apply to the Yom Kippur bull by the phrase with the bull?",
           "end": "g96",
           "start": "g89"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Answer: so shall he do is needed because one might think only indispensable services carry over, so it teaches all rites carry over.",
           "end": "g112",
           "start": "g97"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Rabbi Shimon uses 'in the Tent of Meeting' to require a roof for the sprinkling. Rabbi Yehuda derives that from 'which'; Rabbi Shimon does not expound that word.",
           "end": "g137",
           "start": "g113"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Abaye: even for Rabbi Yehuda, so shall he do is needed to show four placements are indispensable, unlike hand-laying and remainder pouring.",
           "end": "g160",
           "start": "g138"
         },
         {
-          "cat": "proof",
-          "en": "Why invoke 'with the bull' for Yom Kippur if the word 'statute' already makes its requirements indispensable?",
+          "arg": "a4",
+          "cat": "question",
+          "en": "Why is a separate inclusion needed for the Yom Kippur bull if the statute language already seems to establish indispensability?",
           "end": "g173",
           "start": "g161"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Rav Nahman bar Yitzhak invokes Rabbi Yehuda, who applies 'statute' to the sequence of white-garment rites in the innermost chamber, not all white-garment acts.",
+          "en": "Rav Nahman bar Yitzhak invokes Rabbi Yehuda’s position that the statute’s sequencing rule applies to the inner white-garment acts.",
           "end": "g203",
           "start": "g174"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "Outer white-garment acts may be done out of order, so one might argue placements are not indispensable; the phrase with the bull teaches otherwise.",
+          "en": "A separate inclusion might then establish the indispensability of the outer acts despite lack of a sequencing disqualification; the next objection tests whether that is already known.",
           "end": "g224",
           "start": "g204"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Rav Pappa challenges the need for a separate source: Rabbi Akiva's reading of the Yom Kippur completion verse starts from completed atonement.",
           "end": "g252",
           "start": "g225"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "Rabbi Yehuda reads the verse the other way: only when he completed the rite did he atone. His reading already presupposes the sprinklings' indispensability.",
           "end": "g265",
           "start": "g253"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rav Pappa instead says 'with the bull' imports the rules marked by 'et,' 'in the blood,' and 'dip.' Rav Aha bar Yaakov begins explaining 'et' as validating a priest's blemished finger.",
           "end": "g283",
@@ -428,85 +497,99 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "e97bcb07",
-      "version": 2
+      "version": 4
     },
     "40b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "A wart or blister on the finger does not block the service. The vessel must have enough blood for dipping from the outset, and the priest must dip rather than wipe blood from its sides.",
           "end": "g10",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "'In the blood' bars making up an insufficient initial quantity in stages; 'dip' bars scraping blood off the vessel walls when too little remains to dip.",
           "end": "g37",
           "start": "g11"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Asks why the verse mentions the incense altar, since identifying it as before the Lord would already imply the inner altar.",
+          "en": "What is added by the specification of the incense altar?",
           "end": "g42",
           "start": "g38"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Teaches that an altar not inaugurated with incense may not receive sprinkled blood, so the incense mention is needed for that rule.",
+          "en": "The extra expression identifies the historical prior-inauguration qualification in this argument.",
           "end": "g51",
           "start": "g43"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "A baraita supports Rav Pappa: Rabbi extends the relevant blood-service details to the Yom Kippur bull through 'with the bull.'",
           "end": "g71",
           "start": "g52"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Yishmael's a fortiori: if offerings unequal in kind may share sprinkling rules, offerings equated with each other must share them too.",
           "end": "g92",
           "start": "g72"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Yishmael instead assigns the two occurrences of 'with the bull' to the communal-error bull and the anointed priest's bull respectively.",
           "end": "g107",
           "start": "g93"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks what it means for one offering not to be equated with another: which offerings differ in kind yet share sprinkling rules?",
           "end": "g120",
           "start": "g108"
         },
         {
-          "cat": "answer",
-          "en": "Proposes that the offerings are the Yom Kippur bull and goat, which are compared for the rules of their blood.",
+          "arg": "a3",
+          "cat": "question",
+          "en": "Is the unequal-pair comparison the Yom Kippur bull and goat?",
           "end": "g126",
           "start": "g121"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "Refutes this: the Yom Kippur bull and goat bring blood into the Holy of Holies, unlike the anointed priest's bull.",
+          "en": "That pair has the distinctive innermost location.",
           "end": "g135",
           "start": "g127"
         },
         {
-          "cat": "answer",
-          "en": "The next proposed comparison is the communal-error bull and the idolatry goats.",
+          "arg": "a3",
+          "cat": "question",
+          "en": "Is the pair instead the communal bull and idolatry goats?",
           "end": "g144",
           "start": "g136"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "That comparison has a special feature: both atone for a known commandment violation.",
+          "en": "They share the distinctive known-violation atonement category.",
           "end": "g154",
           "start": "g145"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Offers a third pair, the communal bull and the Yom Kippur goat, and restates Yishmael's argument as an a fortiori on that basis.",
+          "en": "The Gemara instead pairs the communal bull and Yom Kippur goat.",
           "end": "g166",
           "start": "g155"
         },
@@ -520,77 +603,90 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "f639f6fd",
-      "version": 2
+      "version": 4
     },
     "41a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The communal bull and the Yom Kippur goat share procedures where their services overlap, even though only the goat's blood goes into the Holy of Holies.",
+          "en": "Conclusion of Rabbi Yishmael’s preceding a fortiori comparison: the relevant acts are equated.",
           "end": "g2",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Derives the Yom Kippur bull's rules from the anointed priest's bull, and the Yom Kippur goat's from the idolatry goats, by a fortiori reasoning.",
           "end": "g21",
           "start": "g3"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks how a rule derived by juxtaposition can itself teach by a fortiori, given that such derivations are not done for consecrated matters.",
           "end": "g28",
           "start": "g22"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Pappa holds that Rabbi Yishmael's school allows a juxtaposition-derived rule to teach again by a fortiori, even for consecrated matters.",
           "end": "g42",
           "start": "g29"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks why the bull's verse needs a special derivation, since the verse itself already refers to the communal bull.",
           "end": "g53",
           "start": "g43"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rav Pappa explains that the extra 'with the bull' makes the liver lobe and two kidneys effectively explicit for the communal bull, allowing that rule to be transferred to the idolatry goats without chaining two juxtapositions.",
+          "en": "Rav Pappa explains that the redundant term makes the communal bull’s organ classification equivalent to an explicit source, so the next textual comparison does not depend on two successive juxtapositions.",
           "end": "g95",
           "start": "g54"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "A baraita in line with Rav Pappa asks what the repeated bull phrase adds.",
           "end": "g105",
           "start": "g96"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Numbers 15:25 equates the idolatry goats ('their sin offering') with the communal bull ('their error') for the altar treatment of the organs.",
           "end": "g139",
           "start": "g106"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks where the communal bull's burning rule comes from, if not by juxtaposition, which would itself be a derivation by juxtaposition.",
           "end": "g151",
           "start": "g140"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The two bull references make the communal bull's organ rule count as if written directly there rather than only derived through the earlier juxtaposition.",
           "end": "g166",
           "start": "g152"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks why the tanna does not derive the idolatry goats from the earlier sin offering verse, as already stated.",
           "end": "g182",
           "start": "g167"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rav Pappa replies that the earlier verse's inclusion would only cover sprinkling, since those acts are written for the communal bull itself.",
           "end": "g194",
@@ -600,125 +696,146 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "8b0665a3",
-      "version": 2
+      "version": 4
     },
     "41b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The separate derivation extends burning the liver lobe and two kidneys to the idolatry goats; the communal bull's own description does not explicitly list them.",
           "end": "g11",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rav Huna objects, citing a baraita that extends all communal-bull details to the Yom Kippur bull by one derivation.",
           "end": "g29",
           "start": "g12"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rav Pappa replies that tanna'im dispute this: the school of Rav amplifies the halakha, while Rabbi Yishmael's school does not.",
           "end": "g47",
           "start": "g30"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks why the diaphragm and kidneys are stated for the anointed priest's bull but not for the communal bull.",
           "end": "g63",
           "start": "g48"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "A parable answers: a king angry at a beloved servant speaks little of the offense out of affection, as God does with Israel.",
           "end": "g74",
           "start": "g64"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Rabbi Yishmael's school asks why only the anointed priest's passage calls it 'the curtain of the Sanctuary'; the communal bull is still sprinkled toward the curtain.",
           "end": "g96",
           "start": "g75"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The parable contrasts an offense by a minority, where the king's retinue remains, with an offense by the majority, where it does not. It explains the missing title, not a different physical sprinkling site.",
           "end": "g116",
           "start": "g97"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The inner-altar Mishnah leads into the dispute over intent during only one permitting component, either the handful or the frankincense: Rabbi Meir imposes piggul liability and the Rabbis require the whole permitting procedure.",
           "end": "g147",
           "start": "g117"
         },
         {
-          "cat": "answer",
-          "en": "Resh Lakish explains Rabbi Meir's view: the handful was placed with improper intent and the frankincense silently, and one acts on the first intent.",
+          "arg": "a4",
+          "cat": "statement",
+          "en": "Reish Lakish offers an alternate account of Rabbi Meir’s opinion: improper intent during the first permitting component and silence in the second are governed by the initial intention, rather than half-factor piggul generally.",
           "end": "g179",
           "start": "g148"
         },
         {
-          "cat": "question",
-          "en": "Reish Lakish infers that the order matters: proper applications followed by an improper one give no karet, whereas an improper one first followed by the others may give piggul.",
+          "arg": "a5",
+          "cat": "proof",
+          "en": "He attempts to draw this initial-versus-later intention distinction from the order in the inner-altar mishna.",
           "end": "g200",
           "start": "g180"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks whose opinion the mishna follows, proposing the Rabbis.",
           "end": "g204",
           "start": "g201"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "The inference cannot be assigned to the Rabbis on that reading, because they reject piggul from only part of the permitting procedure. Reish Lakish assigns it to Rabbi Meir.",
           "end": "g213",
           "start": "g205"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Objects that if Rabbi Meir's reason were half-act piggul, the offering would be piggul even as taught; so his reason is the initial-intent principle.",
           "end": "g235",
           "start": "g214"
         },
         {
-          "cat": "answer",
-          "en": "Rabbi Shmuel bar Yitzchak resolves that the mishna follows the Rabbis, reading in their proper manner as intent that makes the offering piggul.",
+          "arg": "a5",
+          "cat": "defense",
+          "en": "Rabbi Shmuel bar Yitzhak instead assigns the mishna to the Rabbis and reads its proper manner as properly directed toward piggul, rather than ordinary fitness.",
           "end": "g247",
           "start": "g236"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "The Gemara challenges that reading: if an improper application disqualifies without karet, 'proper' appears to mean ordinary valid service, not piggul intent.",
           "end": "g265",
           "start": "g248"
         },
         {
+          "arg": "a5",
           "cat": "defense",
           "en": "Rava defends the mishna: improper manner means placement outside its designated area, which disqualifies, so the offering is not piggul.",
           "end": "g273",
           "start": "g266"
         },
         {
+          "arg": "a5",
           "cat": "defense",
           "en": "Rav Ashi defends: improper manner means placement not for the offering's sake, which disqualifies, so again not piggul.",
           "end": "g278",
           "start": "g274"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Objects that by inference, a silent last placement would make the offering piggul, contrary to the Rabbis' rule.",
           "end": "g288",
           "start": "g279"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Answers that the mishna's wording is imprecise: its latter clause parallels the former, so no inference about silent last placement follows.",
           "end": "g302",
           "start": "g289"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Objects to Resh Lakish from a baraita limiting piggul-by-first-placement to blood placed on the external altar, where one placement permits.",
           "end": "g311",
@@ -728,7 +845,7 @@
       "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "9ea31928",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
