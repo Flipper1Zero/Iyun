@@ -1,0 +1,437 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "65eafeb7b243adb2582f24ccd60a21a8e1d165284bda50f65233c257ae681d63",
+      "proposedDraftSha256": "ff1f70611f7cfd1e5958de56706849d831e32687ca88eb0afb4e4d640b6e1172",
+      "textHash": "b8b5a313",
+      "reconstructedSourceSha256": "891014467ce579f8e27753a3190d415f54c5cb205c5b55092d8ef136ef6608ed",
+      "words": 383,
+      "rangeCount": 38,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: conversion timing, inheritance proofs, contrast of emancipation, multiple thefts, compulsory redemption and repeat-sale dispute.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מה שאין כן בעבריה",
+          "proposedNote": "The apparent contrast is resolved by distinguishing the status after designation from that before designation.",
+          "heSha256": "e285abf87eef050afc8b90bacfb4f0aec397af885ca71c78444b6c4f52e6a804",
+          "enSha256": "5f8ced3c85470ac8ed8b2d43fe943f84aadefb7af64a3b3a876fcc35b9842e9b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בעל כרחיה דאב",
+          "proposedNote": "The final referent is the father, not the master; this describes an ancient system of servitude without endorsing coercion or family stigma.",
+          "heSha256": "a60c41124e3b629adf90be9cad279ae58b052010a8d1c7a2c920fba6157f8b69",
+          "enSha256": "2a17c208983413d301526942d606d06359513de5058cc3525944b5f7112afa4f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "draft-correction",
+          "category": "omission",
+          "heAnchor": "לשפחות ושונה",
+          "before": "Likewise, he can sell her into slavery and transfer her again",
+          "after": "The first tanna permits repeated sale into servitude and also distinguishes subsequent betrothal from subsequent sale",
+          "heSha256": "174c8d3ace2fbd66c3a2d0f3f82998eff11eea82192de0816ae672b5590494c5",
+          "enSha256": "ec9128ed1de1faaaeaea88ed848c18b25a44d450671593067e1d2851a37e9bda",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e0a615e7fcd113bcf8b49e49b749202511b3d908d969e888962b5f637ce80429",
+      "proposedDraftSha256": "65cde917e7c327e489057e3a210a4ff09b8844e190a5c4751482714e134b53ad",
+      "textHash": "ab58a999",
+      "reconstructedSourceSha256": "dd4d379bbd8836f6e888419a1876e4322d06a734f1e0114590eae7b4878d61e4",
+      "words": 235,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: the two readings, designation as betrothal or marriage, prohibited matches, widow example and cross-side objection.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "יש אם למקרא ולמסורת",
+          "proposedNote": "The discussion distinguishes written form and traditional reading; Rabbi Shimon combines them.",
+          "heSha256": "44c9894207e6a988e51b4305a554d5cec69430f48a325dd0f09edbddc83eac1f",
+          "enSha256": "3bf9c743b7ef5ca4d3c99cb6ff873ecce905c190cc4281cf5a41bc343de7d334",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מעות הראשונות לאו לקידושין ניתנו",
+          "proposedNote": "The further legal act is not necessarily a fresh cash payment, as the next side discusses the value of remaining service.",
+          "heSha256": "66d621748326b2de32b9624ae76fe3771747afc0308440c6ab23e6d91ef83b94",
+          "enSha256": "9ea6238fa6bc8daa76fdf223c57473a9f0048fccb47cffb438f27418d90b190f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "cross-side",
+          "heEvidence": "אלא נישואין מנישואין",
+          "proposedNote": "The rejection continues at the opening of 19a; ancient paternal authority and marriage classifications are not modern guidance or endorsement of child marriage.",
+          "heSha256": "5a88658a1229ba1ee5aba37c42813a1d60fc021d4a68943095a884b4e3bebf13",
+          "enSha256": "f6f31c7fe76dcc35cd592882a7a5fa71d1aa59ee715825082e24987db9554147",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "491e7d7391fa89de88475a5087bd55d7be052fca720f942323c6dd48dd58c173",
+      "proposedDraftSha256": "0b6d7a9d9db6d5795b2c155c0ea93712a11da9333965a7082ed6b209dcca22b6",
+      "textHash": "fb2d9330",
+      "reconstructedSourceSha256": "8931045c3b5290cff2406790c66c2c28dac5bf2fc7a8373c05fb88e0d6f1bdab",
+      "words": 343,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: distinction rejected, adult designation, consent alternatives, redemption timing, paternal authorization and secured debt analogy.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "פרט לאשת קטן",
+          "proposedNote": "The exclusion is a proposed proof in a historical legal argument, not an unrestricted assertion that a minor can contract marriage.",
+          "heSha256": "4cd17946c4a6a1434b17d784430fdb8f60eaff9957bbccac2d4cbec3757e6577",
+          "enSha256": "afde26aab4b4d00a0e15822ef38b4b56eeb36ba1035d090bcd989b48f89b8cdb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מאי מדעת מדעת דידה",
+          "proposedNote": "One reading explicitly makes her knowledge or assent relevant; historical discussion of minors cannot establish modern legal or ethical consent.",
+          "heSha256": "4306d51032c6f4cee61d7fe69408f28211be4a3e40695ecb2b084e44c399b2c6",
+          "enSha256": "e0c65e0702802fdf8b91c79ba43101bbc9102301b6086590303f155748986bd1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "agency",
+          "heAnchor": "כדי פדייה",
+          "before": "the master does not have the option of redeeming her",
+          "after": "the possibility of her redemption is no longer available",
+          "heSha256": "2090b5c6e0cb4ec4f60ede6691b36dba9cee67ceb1a175230e90873a7fda0ff4",
+          "enSha256": "9011a6b7abf7d6bd0f015c0bc5ec8a74dec2c204b75e069d41d4b4201ce7121e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e15906be1fc6b430a4ca41a64c282194b85deab178d98b417c2c456ef10b1787",
+      "proposedDraftSha256": "27434e570b628125709eabc79851f45b7b9a67db9d2373ce5dde08cb5fd9adb9",
+      "textHash": "0d77e868",
+      "reconstructedSourceSha256": "d3d6a9bcabdf870e5e4cc289e2d3d7fc66fb9a4b6983492caf30d379d576182d",
+      "words": 340,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: two opposite timing analogies, competing conditions, monetary obligation distinction and competing textual sources.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "argument-direction",
+          "heAnchor": "הא לא אמר ליה מעכשיו קמ\"ל",
+          "before": "if the master did not state this term",
+          "after": "The comparison teaches that even without expressing the from-now formula, the original payment has that effect according to the Rabbis.",
+          "heSha256": "f9e620e941991cf24de1b2de7a34d0ad0e28115b839d3998205835e58cef184e",
+          "enSha256": "96caa8503f2ca71dc78a84de7c887aa61ebab511983873e6cda3e080d3820e71",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הא לא אמר לה לאחר שלשים יום",
+          "proposedNote": "The opposite analogy addresses Rabbi Yosei’s position and the relative priority of an intervening act, not the Rabbis’ rule.",
+          "heSha256": "62320b0f3ddc73b2f6056ad66f1c1e3595d22e2468a09f930d5a71a999cefe2b",
+          "enSha256": "2c9c0040b2c07cb2aa37a932b4137f38380bf2a8413c273fcfff915d301368d4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "על מנת שלא לייעד",
+          "proposedNote": "These are historical disputes over legal conditions in servitude, not a modern way to contract for marriage or control a child.",
+          "heSha256": "31501cc73ffc63c55e70312b3ed0cab556a2e1732748940f3dffafcb623edcf2",
+          "enSha256": "563598e1acf1aaa912afb53429c38dc847de62d064423783fa4d5307cf2ab2aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "647746ec96353b47c516c78551b889994ef7d568ed2f91b6f19086cdbd60c48a",
+      "proposedDraftSha256": "77ccb4897c6a3d6e342724b847e24fc9d0d6d8a6dd7abe00bd1e1c960758e33e",
+      "textHash": "9f2f011e",
+      "reconstructedSourceSha256": "999365cceb129bbd451ec2fe48e35b0c65a215b602eee012375bd4153c42ba0e",
+      "words": 559,
+      "rangeCount": 40,
+      "oldRangeCount": 40,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: prohibited-match categories, competing analogies, injury compensation, lower redemption valuation and moral-decline argument.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "לפסולין",
+          "before": "people of unflawed lineage",
+          "after": "people disqualified from marrying her",
+          "heSha256": "19ccd416e5c1082e2101117d83dfe06e01f8ddb94ceec0984a195075e57bbc11",
+          "enSha256": "d89cd7b94353eeb628dc11f19e5a6e16156fd930d30a2821f361e8de398a80d2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "רבו מוסר לו שפחה כנענית",
+          "proposedNote": "This describes exploitation within an ancient slavery institution and should not be understood as a legitimate model of relationships or consent.",
+          "heSha256": "328e85bb7d7d17e047f0eb8e291641d11a6890c3e635c8c3a34c278679ea9167",
+          "enSha256": "13a924f4380b2b711a4c9d5456e7f8ce5359c7ef633982d40de0511471f52f82",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ניזבין אינש ברתיה ולא ניזיף בריביתא",
+          "proposedNote": "The comparison is part of attributed ancient moral rhetoric about deprivation and interest, not advice to sell a child or a justification for doing so.",
+          "heSha256": "bd2e146c4521ab02f4fe52b36803e3251fc12b214558bc146332968bb28fd97f",
+          "enSha256": "18f053c2d7f0c9684433539bfa858a0702be1dcda19559bf5844dfe9ffcd6a20",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2e75c0a654578bb66250462275b1d55e56ee5168d2da4abf14db70b269f01d55",
+      "proposedDraftSha256": "0f7b08383c67f4a549edcb5723b48c8b968bf9de0679fd2b13c1daceaf3a0657",
+      "textHash": "c5ba1408",
+      "reconstructedSourceSha256": "9030db046ce9c70aa98d6be798ff1550c9b4e74fa9f763634031eb7bd7b13ec0",
+      "words": 531,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: redemption after moral decline, valuation texts, partial payments, walled-city houses, competing land analogies.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "זה הנמכר לעבודת כוכבים עצמה",
+          "proposedNote": "The preceding argument for strictness is challenged by the obligation to help the person; this moral exposition is not a factual explanation of every instance of poverty or enslavement.",
+          "heSha256": "40bed3bf09288ac16f6f04f9d34cd8aa3d6df192bd5f7c6bc4157a406fbf609a",
+          "enSha256": "21d47fd80a383e6370d897b6437ae0e2bacf4db06390f55ec0ba984da12852b4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אם עוד רבות בשנים",
+          "before": "he will not serve for more than six years",
+          "after": "the text questions the terminology of many and few years in the two verses",
+          "heSha256": "24ae94c200fb1c0ccfb24608808da1c2ee41d85a637b1085fbbb09eb207b9cfa",
+          "enSha256": "7ec8befc471bb01d0f570893ccb1f63f60b18d97f76271c1f9bb6a437607c848",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כגון דאוקיר וזל ואוקיר",
+          "proposedNote": "The opening numerical example is corrected by the next segment; the initial higher purchase rate is indispensable to the comparison.",
+          "heSha256": "96642fb1db3a55c431209590d1c1461204bb0cb4c369974434f8a547352ada2e",
+          "enSha256": "65ab2a0c62d9d0095ffd8d8b0974a325dfccac2c19076fa704b139a0a60b945e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "אם גאל יגאל",
+          "before": "the verb teaches that one can borrow money and redeem houses",
+          "after": "the repeated verb directly teaches the rule for a consecrated field, from which Rabbi Shimon analogically derives the rule for houses",
+          "heSha256": "f430476b939c488016a2adf8150e76bece395944e312176cbea12a6965333a1d",
+          "enSha256": "5f2962f321162dbb4121c864d5eb9a98e6930d82fffeadb090a2e9d72a4f590a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5fc98e808530078875610eb4e2339a1f73a3a7da46a4970688cb68f977e2abb7",
+      "proposedDraftSha256": "b198429f4885d11f3b20a5399b7c89bdd131a3a866cbbcc37cc7fce1f85264b1",
+      "textHash": "ddc118ea",
+      "reconstructedSourceSha256": "264c0a37fc02c843ec7f78b47a5876eee1fb7b714a81fa76b4f7447dc40d2e5c",
+      "words": 492,
+      "rangeCount": 41,
+      "oldRangeCount": 41,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: paired land rulings, common-factor rebuttals, relative redemption and priority, scope of hired-worker analogy.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "הא רבנן הא ר\"ש",
+          "proposedNote": "The Rabbis deny redemption by borrowing or in parts; Rabbi Shimon permits it for the walled-city house.",
+          "heSha256": "207d0dbebe07894bb3ef891ab08e803fac0879b379ef4153954394a736cb5662",
+          "enSha256": "23ce3c016094c1789aa907ba1fb22f5d992f5e082b22bc7b77beb014c51720c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קשיא",
+          "proposedNote": "The question regarding the inclusive term remains a difficulty rather than a resolved proof.",
+          "heSha256": "610546aaa9d077df12402bdfb3eaa675df0fae0efe528791541e83860c645d0f",
+          "enSha256": "2ef6863d41241d0b2a3bcb117c77dff0a9b5f938c3d7b61f1d936f7948b8015a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "עבד עברי הנמכר לישראל",
+          "before": "a Hebrew slave sold to a gentile cannot be redeemed by his relatives",
+          "after": "a Hebrew slave sold to a Jew cannot be redeemed by relatives according to Rabbi Yehuda HaNasi",
+          "heSha256": "aff05552226cc8f25258be24bbd17cb2102c199c8e520a89368cc3addb531e20",
+          "enSha256": "4834a6429cb15f5052a0e5427d2b5b45180f2a56d231f6bad9bfd9967b256f62",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "64e98e58f4545cddcfbcc5b2ac822c84629b3581b89e409a0516bb1d4508a3f7",
+      "proposedDraftSha256": "9a376077526f62af4e802ba67077587d8d03f948974472d64ad1f09eb753a00c",
+      "textHash": "2e9f6e76",
+      "reconstructedSourceSha256": "c01e25ce1a03720cae878e46ae808a2ae1593df4c215e4f26670984b0990687c",
+      "words": 526,
+      "rangeCount": 47,
+      "oldRangeCount": 47,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: obligatory and priority redemption, extended service and textual interpretation, priestly status and two versions of the historical captive dispute.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לעולמו של יובל",
+          "proposedNote": "The historical extended-service term ends at Jubilee or the master’s death, not necessarily at the end of life.",
+          "heSha256": "c4fe7e7bb4343575c93212123f7e46232b9d58846954ad8d1ab1aeb4a3a1e7f5",
+          "enSha256": "ef5ea5aa6b15c1ad20924a5434edfee6488ccb0115d9f0a715fe1fabba423717",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מפני שנעשה בעל מום",
+          "proposedNote": "The historical argument turns on loss of eligibility for priestly service; it is not an instruction for causing bodily injury.",
+          "heSha256": "6bb1d46ee20054d46a49a6089375246dde11d57303739de64974cb01e0a39b0c",
+          "enSha256": "6f6305f005858f7f5102f001231401ca806188f1bc8a542a22b1370f7e7ac38e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כהן מהו ביפת תואר",
+          "proposedNote": "The two transmitted debates analyze an ancient wartime legal text and priestly restrictions; they do not justify sexual coercion or supply guidance for conduct toward captives.",
+          "heSha256": "344062f97255236252f82e540f4ceb14f23689de003f7633b2e90d4a24639dd8",
+          "enSha256": "e211e53a8dad04c49d772a6fbea065e8e6d56e599eec9344b92e831dc42c6aa1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איכא דאמרי בביאה שניה",
+          "proposedNote": "The alternative transmission shifts which stage is disputed, and both versions must remain distinct.",
+          "heSha256": "e721d86674f6d17f834c45b83df69dc7e584129d5952e93d73aefb176d335cc1",
+          "enSha256": "185c0995465e7d11c19fe94eae8d316588493373580947b40f07882d26c3401b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
