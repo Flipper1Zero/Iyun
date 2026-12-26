@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Temurah",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceProvenance": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/temurah/build-review-source.mjs, not live reader readback. Loop i=2..65, cwd adaptation, stdout-only map SHA256 540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90. Input SHA256 Hebrew 5e3336dff6155a38eb0f82473821bd06657651a70f902ea152c0092ecbcd0405; Davidson English 674d8050b3e655a67fe65731cda1388adc8cb30e38cde525f5ec03921ff08013; merged Hebrew eee11a114fb1fa73fe38721db2753888020c0b959cd9f6da12a2f5d407497718. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
+  "witnessSha256": "540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90",
+  "reviewed": [
+    {
+      "daf": "26a",
+      "segments": 15,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "26b",
+      "segments": 11,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "27a",
+      "segments": 19,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "27b",
+      "segments": 18,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "28a",
+      "segments": 21,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "28b",
+      "segments": 22,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "29a",
+      "segments": 19,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "29b",
+      "segments": 27,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "26b",
+      "kind": "pinned parenthetical witness discrepancy",
+      "proposedIndependentCorrectionOrNote": "Pinned wording ושמע מינה בעלי (מומין) נדחין; comparator reads living animals, which matches the partnership case and parallel formulation. Do not silently replace מומין with חיים.",
+      "status": "draft",
+      "translationIndex": 1,
+      "hebrewWitnessSha256": "d2356833c2b1351347acfe743b681b66a4ae1fb2238b5dcac2f85cf571e70502",
+      "englishWitnessSha256": "55706eaa2b052f8465d6bf434de90b0bb26182c4bd4172de406cbdc79c5574d6",
+      "independentCorrection": "The passage draws three inferences: value-sanctity can be rejected; the pinned parenthetical says blemished animals (the comparative reading is living animals); rejection from the outset counts as rejection."
+    },
+    {
+      "daf": "26b",
+      "kind": "interpretive gloss not explicit Mishnah",
+      "proposedIndependentCorrectionOrNote": "English assigns Torah level to redemption and rabbinic level to valuation, but Mishnah simply says יוצא לחולין וצריך לעשות דמים; 27a disputes level of valuation.",
+      "status": "draft",
+      "translationIndex": 6,
+      "hebrewWitnessSha256": "cca810fa99aa47ef7f74ea1ad97a7b4bb1417aa5fd980eaf083697ca67b4ab2e",
+      "englishWitnessSha256": "89e163bd96c48ea1bed4ee3dee0893a7ab40beb4773c2700a33f41cb57304160",
+      "independentCorrection": "If the dedicated animal is blemished, it becomes ordinary property by redemption; valuation is required. The level of that requirement is discussed later."
+    },
+    {
+      "daf": "27b",
+      "kind": "absent raw English chapter closer excluded from count",
+      "proposedIndependentCorrectionOrNote": "Merged and raw Hebrew path18 has הדרן עלך כיצד מערימין; English has only indices0–17.",
+      "status": "draft",
+      "rawSourceIndex": 18,
+      "hebrewRawSha256": "9b6f1b7bb582700ee04b878fbfed5312c97906a2053b7ad09fb2265539209386",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "Chapter-closing formula: We shall return to you, chapter Keitzad Ma'arimin."
+    },
+    {
+      "daf": "28a",
+      "kind": "lexical distinction in biblical terms",
+      "proposedIndependentCorrectionOrNote": "Comparator renders מן הבהמה as 'from the cattle', obscuring distinction from מן הבקר on 28b; the argument explicitly links the two Hebrew words to separate verses.",
+      "status": "draft",
+      "translationIndex": 13,
+      "hebrewWitnessSha256": "6ce7bdde998c9826664b9b5043cac40586f10f35e9cde89f91f1d057397b92f3",
+      "englishWitnessSha256": "f7526e430a869b73167180a753cec1870ef79715ed789087882c50d8eed017e8",
+      "independentCorrection": "The expression min ha-behema, from the animal, excludes animals involved in the prohibited sexual acts; min ha-bakar, from the herd, is treated separately."
+    },
+    {
+      "daf": "28b",
+      "kind": "pinned verse and textual witness discrepancy",
+      "proposedIndependentCorrectionOrNote": "Pinned g200–212 repeats מן הצאן and cites Lev 5:6; comparator derives one from מן הצאן and one from ו/או in the flock phrase at Lev 1:2. Do not silently normalize.",
+      "status": "draft",
+      "translationIndex": 10,
+      "hebrewWitnessSha256": "f1fe769fc81737bd42967122f765981ee0e8e820a20d6c2d7456b6f8860712c2",
+      "englishWitnessSha256": "b5bd8ec3db72ff9fd7a93c08523487c6df3bf668fa916ceef791664f4e22c328",
+      "independentCorrection": "The text assigns separate exclusions to the set-aside and goring animals from flock language. The alternative witness derives the latter from the added connective in Leviticus 1:2."
+    },
+    {
+      "daf": "29b",
+      "kind": "legal scope and attribution",
+      "proposedIndependentCorrectionOrNote": "Comparator specifies priest not flogged due to particular zonah prohibition; a broad paraphrase that priest is not flogged for it erases scope and Rava's subsequent contrary view.",
+      "status": "draft",
+      "translationIndex": 18,
+      "hebrewWitnessSha256": "6aeb1ae949379b8dba4b08ebc1500da0f4fa57627aba0d3569b0d61ab98a6a5d",
+      "englishWitnessSha256": "c81330685137678d0ee4e3c9f2f598823cd835383365e2ec30c784e60e32cded",
+      "independentCorrection": "Abaye excludes this case from lashes under the specific priestly zonah prohibition, on his reading of the lineage verse. Rava disputes the ruling."
+    }
+  ],
+  "untouchedGaps": [
+    {
+      "daf": "27b",
+      "kind": "absent raw English chapter closer excluded from count",
+      "proposedIndependentCorrectionOrNote": "Merged and raw Hebrew path18 has הדרן עלך כיצד מערימין; English has only indices0–17.",
+      "status": "draft",
+      "rawSourceIndex": 18,
+      "hebrewRawSha256": "9b6f1b7bb582700ee04b878fbfed5312c97906a2053b7ad09fb2265539209386",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "Chapter-closing formula: We shall return to you, chapter Keitzad Ma'arimin."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reconstituted exact Hebrew source and compared the licensed English export, independent corrections only; live shard unavailable."
+}
