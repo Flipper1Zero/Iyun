@@ -1,0 +1,118 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "42a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4844adaaf6de843b01a153825e9b10cd1da0d9b00e722782b53166539e239883",
+      "proposedDraftSha256": "b56aba68aa9e1ccf404014c7b183f7228fbf31fdbdba21367cf0bc8e7251874e",
+      "textHash": "2863269f",
+      "reconstructedSourceSha256": "d216cdee57adb31ac96576d3d4de96c48eddae5efc14564b415a12641a03f174",
+      "words": 321,
+      "rangeCount": 24,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: fringes, majority, reciprocal inference, regrowth and sequential hair removal, combing, unintentional action, earth reading, repeated warned acts.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מחכו עלה במערבא",
+          "proposedNote": "The objection is answered by reciprocal inference: razor from the pure case, completion from the impure case.",
+          "heSha256": "ddda7b5c8dd4f61f0101cde3f23034eecb8095f7ec72f8f057e5552a41d32eb7",
+          "enSha256": "44ac9fc4aee903777f1f27edf950407a5dcbcdf5726a8eeb2f3bf28032cf94f7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "אף על פי ששער אין כאן",
+          "before": "as only one hair remains",
+          "after": "because the last remaining hair has been removed",
+          "heSha256": "ad545665f8928f245551af0f0ad3addcecd1538798fc1199eb56cbf87a873351",
+          "enSha256": "8fc8eb948a693e775d09b4b39e555bb1da1b28c08732983c9bca3fd9d868c6e3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The earth category dispute remains open here; neither alternative should be stated as the result.",
+          "heSha256": "99a0679f1dc256088eeddf757b63d728181c86de284177b7eaec24fbc6268dad",
+          "enSha256": "947222c3e997a386d495e10b3e906f729b3310f1de5581d184287f14febeed59",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "42b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "29c2dfdb5a6f268c4598eeee4b499fe194edea7f29b9022eed5eea4f67531c44",
+      "proposedDraftSha256": "46b6710ea973bcf8d18425c0ceb5165bf249872fea26ff464b345db4b02e10fe",
+      "textHash": "5bce89be",
+      "reconstructedSourceSha256": "267355dc44c16fdc47998287a6b7cd692227e30f4337691ba2e20c9b3e436b09",
+      "words": 199,
+      "rangeCount": 11,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: two prohibitions, Rav Huna transmissions, Abaye’s counterexample, concurrent versus separated contacts, direct/indirect contact, house versus field.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ולא יחלל",
+          "proposedNote": "Pinned citation is Leviticus 21:6; comparative witness expands 21:12. Preserve that distinction.",
+          "heSha256": "d498da93478fb62fa27f35cce21c1b7b43c2f07252a9bcff59e8fc1db5694ed4",
+          "enSha256": "a8c3e0298f7e502e9d883bbe6fd36399c5bb2902477f8ba8ef16aeb70875a085",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא אמרו טומאה בחיבורין אלא לתרומה וקדשים",
+          "proposedNote": "The restriction concerns indirect person-to-person contact, not the direct corpse-contact case.",
+          "heSha256": "0ed809f613a3de5a99d7ee88b1020bb56683796a5dcafab17b4a0e0f50287905",
+          "enSha256": "df10d1916c9258d17829af74a979ebca052c72d4ccacc7da92dd4c0f420993e0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "טומאה וביאה",
+          "before": "liable for both contractions of impurity",
+          "after": "liable for both impurity and entry",
+          "heSha256": "72042c86ad7277f517091e7b92f428ab028b08c787f3abd41b223d576851b4c4",
+          "enSha256": "04664c3b5a36da44211befa51bf008cd22320a6725b942a09bc40f8b14da7432",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
