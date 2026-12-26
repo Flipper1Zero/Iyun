@@ -1,0 +1,648 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted source-reviewed draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f63f57a89f0e16f7c9924a3764cc818bbaa5309977d1d8499c8cc614c0946740",
+      "proposedDraftSha256": "62c304c82051f76b9a791a51a09a32281c8a6b7b9b63bd29ef9c2ff8ad8fd765",
+      "textHash": "fa42ffa7",
+      "reconstructedSourceSha256": "311559f5e55f4abb5de0045e259686aad5c1f5bfca8b1930562515da119617ac",
+      "words": 240,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-contextual-notes",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Independently reviewed all 13 exact-aligned contextual witness segments and all pinned source discourse ranges. Source hashes verified; unresolved arguments preserved. Reconstructed corpus does not contain commentary, so no commentary review is claimed.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "מַאי ״גּוֹבָה אֶת הַכֹּל״? מָנֶה וּמָאתַיִם הוּא דְּאִית לַה",
+          "proposedNote": "The word all indicates additional entitlements and weakens the proposed source.",
+          "heSha256": "56b8321fc5b805cc6a0e0c21040142402c06ba8adec966aa550ab58fc43e5f29",
+          "enSha256": "95b9e215e70c143ff553cf77501007cd6f04d81eccbbbca4ac738e3de6296c1a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "דִּלְמָא דִּכְתַב לַהּ, וְכִי תֵּימָא: דִּכְתַב לַהּ, מַאי ל",
+          "proposedNote": "The second proof is also inconclusive, since written contract may be assumed.",
+          "heSha256": "e524a7ce9fb9cdc05508f1eb29b441b84705021c1849acb2885578831b583ca3",
+          "enSha256": "bdef6090fe37a37c47b6cb379e20b45f17a16069425151346237646239a283e3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "וְכִי תֵּימָא אָמְרִינַן לֵיהּ: אִיבְּעִי לָךְ לְמִיקְרְעֵיה",
+          "proposedNote": "The limiting court notation cannot resolve out-of-court payment.",
+          "heSha256": "9a4a36776b0d7dff2bbe31e3b38cd12720b60778c82293869dae9e612827b0e6",
+          "enSha256": "46774c1c92aa1fc0d6f7a6262a0b1e0650b4d2bfee84c2d429c6f9610b28174b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "גְּמָ׳ טַעְמָא דְּנִמְלַךְ שֶׁלֹּא לִתְּנָן, הָא אָמַר: ״תְּ",
+          "proposedNote": "Delayed return is inferred, not explicit.",
+          "heSha256": "3d98b1e5225f8b0b29a4277a160584c73de5c7283f5afe17cd3f54f84928ef71",
+          "enSha256": "9f25dc2bcc6e33383d4aeb2638b1905eaab01f33594c22ca1b0cf231aefce02f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "boundary",
+          "heEvidence": "דְּאִי לָא תֵּימָא הָכִי, קַשְׁיָא דְּרַבָּה אַדְּרַבָּה. דּ",
+          "proposedNote": "Rav Huna’s statement crosses the page.",
+          "heSha256": "40add01fd0ad717d78835056a56da3ef515508c6cc3cb078e8cd7b82bf01d858",
+          "enSha256": "0bdaff743eaa0d3bfc8850febe989c95e2993e8575bbf01caa9d05b3889df66e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "df8f15a044c946b4682e87b5f0e03441672b2444ed5f5d00680d79c3816984a9",
+      "proposedDraftSha256": "9d029ae94d3d1606c3813eb600b4f8ced56df7499bc82996038cba1e19e32b9e",
+      "textHash": "e4cc3906",
+      "reconstructedSourceSha256": "7789d6967c361386bde263fead76668545bae6b687735833e4f0be4f2a26e309",
+      "words": 319,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-contextual-notes",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Independently reviewed all 20 exact-aligned contextual witness segments and all pinned source discourse ranges. Source hashes verified; unresolved arguments preserved. Reconstructed corpus does not contain commentary, so no commentary review is claimed.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "ambiguity",
+          "heEvidence": "אִיכָּא דְּאָמְרִי: הֵיכָא דִּמְזַבְּנִי כִּיתָּנָא וְהוּא ש",
+          "proposedNote": "Preserve alternative versions of flax market versus soak site.",
+          "heSha256": "6507d8101e86f76feb09f680c658a4324bc65c813ec715c384a75a1c0b738017",
+          "enSha256": "da8522b5d2666e43e54c83a1c47ff02d671a32bb5671350df79c5fe3b30a74db",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "רַבִּי זֵירָא רָמֵי מַתְנִיתִין אַבָּרַיְיתָא וּמְשַׁנֵּי. ת",
+          "proposedNote": "Initial statement requires both writing and delivery; later abbreviated text must not weaken that condition.",
+          "heSha256": "9e55996900d3e51fc38b066c75ab82d6c1e899c20d36ceac10c5c46fadd7e595",
+          "enSha256": "03bb730d5234bc66d14b1447dece46887490d5be9fa8d0e9ec1b57f19fe13ea9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "אִיכָּא דְּאָמְרִי: וְהוּא שֶׁהוּחְזְקוּ דְּלָא נַהְדַּר, וְ",
+          "proposedNote": "Two versions of Rabbi Zeira: agreement versus disagreement.",
+          "heSha256": "fa0909f7e78b6723d15209d800cd64a31ed7765a8168e0af43863545dc79b422",
+          "enSha256": "f8192d4225a5fdffa1c4ca4bed9c5dfe69a0bbb3a5fc66bcbdde48601800c85f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "וְרַבִּי זֵירָא אָמַר לָךְ: מִי קָתָנֵי ״כׇּל מַעֲשֵׂה בֵּית",
+          "proposedNote": "Court instrument category not necessarily found in court.",
+          "heSha256": "2c9eca7144f578cf40d8ef01147f05110c803989451bfb4bbd2428830c60eb7e",
+          "enSha256": "8f63db3b61e876106702fe6b2596f67ca39cfd61c70d93a6cb4cd514a53b817b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "רַב אָשֵׁי מְסַפְּקָא לֵיהּ סִימָנִים אִי דְּאוֹרָיְיתָא אִי",
+          "proposedNote": "Ordinary marks’ legal source remains uncertain, unequivocal mark distinguished.",
+          "heSha256": "12dbbceac260f01179b5b43b70af720ca5a36b87f3aebd0dbe440732c778b0a8",
+          "enSha256": "e1e99afaee621001a8fa9786f8b92a1352398569e71a6a42217020f5c0a7dc64",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "87861f2e6d03505cbc29a8f947e8ec2be2aa3c7b862056cc79ace039c673fd5c",
+      "proposedDraftSha256": "27c81a22ad2c036d4b9059b27920abdea6ced73eea5967c133ede40f513d4460",
+      "textHash": "ee1bda93",
+      "reconstructedSourceSha256": "c0411baa16855f0bba3a3bcbb2f2b23125c22fbfd762849b956845b2c19ddbb5",
+      "words": 425,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-contextual-notes",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Independently reviewed all 19 exact-aligned contextual witness segments and all pinned source discourse ranges. Source hashes verified; unresolved arguments preserved. Reconstructed corpus does not contain commentary, so no commentary review is claimed.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "ambiguity",
+          "heEvidence": "אִירְכַס לֵיהּ גִּיטָּא בֵּי מִדְרְשָׁא. אֲמַר: אִי סִימָנָא",
+          "proposedNote": "Rabba bar bar Hana explicitly does not know which identification method justified return.",
+          "heSha256": "fe47567ce3f563ba819929104e3cb53f49296c550fffed59a17f104901fa9bc7",
+          "enSha256": "36483c45736c51b2647ae273f424a5fb5815ec452c2e03fbfdcbafb2a9f8dda9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הָנִיחָא לְמַאן דְּאָמַר כֵּיוָן שֶׁנָּתַן עֵינָיו לְגָרְשָׁ",
+          "proposedNote": "Property-right termination is disputed.",
+          "heSha256": "7ec724740d886d43251d1412c8918c4280ad9519ee3c980fb4a089d18a692547",
+          "enSha256": "be1cba5b4c3578bebf299752812a1e24d0f5ab29c5788337d8f8d0575eb18976",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "אָמְרִי, הָכָא גַּבֵּי גֵּט אִשָּׁה אָתֵי לוֹקֵחַ וְתָבַעה, ",
+          "proposedNote": "Property proof distinguished from personal-status recovery.",
+          "heSha256": "ad435ecffe82468e39736052b788ed2eb67af3964a444aea8585dd7072ef5cd7",
+          "enSha256": "83a647b4c38f81b78cae682464284d55adee01ec091cffd39747110f81c022b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical",
+          "heEvidence": "הָנִיחָא לְמַאן דְּאָמַר זְכוּת הוּא לָעֶבֶד שֶׁיּוֹצֵא מִתּ",
+          "proposedNote": "Ancient manumission legal presumptions are historical categories, not judgments about freedom.",
+          "heSha256": "1d1be137eff52eb03b0160c5d5d29c381f36ae153381aa785db89c297699d4cd",
+          "enSha256": "36477ec8c3afd20ed1ec2adac8e1fc335e13679c1085531be548c915e1d7c176",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אָמַר אַבָּיֵי, הָכִי קָאָמַר: אֵיזוֹ הִיא מַתְּנַת בָּרִיא ",
+          "proposedNote": "Timing clause applies to specified type only.",
+          "heSha256": "4f816468421bb7fd29d0fe7cfdb2c1fb018db2ca1fb69987892006632c89fb58",
+          "enSha256": "5d80d73cd7fbaa5808c695cfe37e246874d79a50c918ac0e5064b14b669c4e2c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "boundary",
+          "heEvidence": "אָמַר רַבִּי אַבָּא בַּר מֶמֶל: לָא קַשְׁיָא,",
+          "proposedNote": "Reconciliation continues next page.",
+          "heSha256": "88fc0ee6c6b587a5addfead2017d3ad9889cec06f27735ab13b92fa2b123ce95",
+          "enSha256": "34d8ad134d171a7b017a5263f7ef99459827c22fb20538f70836b6181e9169da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5c2345f36945bb679c184427608f5d738d985517506e87f448bb34962b56ba25",
+      "proposedDraftSha256": "69870034e0d59c0e1433917ac452b37c8c79f3bf0c8a8ff55ff83ee86f4d715a",
+      "textHash": "b66499d6",
+      "reconstructedSourceSha256": "f2f4dbcdea2ac7dcff8364805005d0a1805e66be28799ad7e9fa5f470d114330",
+      "words": 401,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-contextual-notes",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Independently reviewed all 18 exact-aligned contextual witness segments and all pinned source discourse ranges. Source hashes verified; unresolved arguments preserved. Reconstructed corpus does not contain commentary, so no commentary review is claimed.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "כִּי קָתָנֵי בְּבָרַיְיתָא: אַף עַל פִּי שֶׁשְּׁנֵיהֶם מוֹדִ",
+          "proposedNote": "Healthy/deathbed distinction is first proposed and later challenged.",
+          "heSha256": "3add4fd2a6924ce37f9ddfd1546988390f114ec1779783dc22d8b5e407d6c9c5",
+          "enSha256": "9c403443ba2049d6e958fe6cac9ef05c70310522bdc8eba64c728098ff27522b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אֶלָּא אָמְרִינַן לֵיהּ אֲנַן: הַאי כְּתָבָא לָא יָהֲבִינַן ",
+          "proposedNote": "New deed alternative protects an earlier legally effective grant.",
+          "heSha256": "b585a15442fab6b8cec846cc77914080ffb0ccc949a0eac5b4f4cc683c67ed85",
+          "enSha256": "d2649ed2290aa76fa10211633460e25a35e7966a4be58b4b04bb2be6a10d81e0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "מַתְקֵיף לַהּ רַב זְבִיד: וְהָא אִידֵּי וְאִידֵּי דְּיָיתֵקָ",
+          "proposedNote": "Rav Zevid substitutes living giver versus heir distinction.",
+          "heSha256": "12306ffd35cb037e7b3ef682de72a692fc2047f11321261b1a5a431ab3915b53",
+          "enSha256": "6a0d2219435fb0952575ca4ab3519f2432dc35952ef27b1e25e0d99738017ee2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דְּאָמְרִינַן: דִּלְמָא כְּתַב אֲבוּהּ לְהַאי, וְאִמְּלִיךְ ",
+          "proposedNote": "Neutral legal risk, not operational deception guidance.",
+          "heSha256": "ff997c56176594d6ef56d59a0c075aebbdb0ddde4d619f6372e9e528f7b0fd11",
+          "enSha256": "ebfaa5e8930b39414ab90d93e5a6cc98e9a7117d6a9953d5f042c1b3d4ce154b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "אֶלָּא אִי קוּשְׁטָא קָא אָמְרַתְּ, דִּיהַב לֵיהּ אֲבוּךְ – ",
+          "proposedNote": "First ordinary effective grant differs from later revocable-will priority.",
+          "heSha256": "1b6d64d73e714ba8597b3135c0539cca5288a3d1dced996af026e90e134e20fd",
+          "enSha256": "58e22b49b55b757ed3618249895e860f3cbece71bef02bbd6f938f8ca697baeb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "boundary",
+          "heEvidence": "אָמַר רָבָא:",
+          "proposedNote": "Rava’s answer at 20a.",
+          "heSha256": "d1bb5efa6e36c1bfba8502d632d7447f61b40c9c6d80f3d682a41c801d3fb908",
+          "enSha256": "835b8692898030427779a6d3fc95d9738d35310b8999da01429173fdf21c52cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2b36b2ec2d1ea0ed30d04fde0bd07c37a86663777d31193fdb9b8660e6b0a483",
+      "proposedDraftSha256": "cb0bccfef73d3f9da617d4dd07600ef6ed7e99e510049c10eeb7ebe475685aad",
+      "textHash": "cc92a58d",
+      "reconstructedSourceSha256": "1b21547abc29a7310bb42414b1961509fec3b0106adedad7f81165b277cc3e88",
+      "words": 175,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-contextual-notes",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Independently reviewed all 8 exact-aligned contextual witness segments and all pinned source discourse ranges. Source hashes verified; unresolved arguments preserved. Reconstructed corpus does not contain commentary, so no commentary review is claimed.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "שְׁמַע מִינַּהּ: אִיתַאּ לְדִשְׁמוּאֵל, דְּאָמַר שְׁמוּאֵל: ",
+          "proposedNote": "Shmuel distinguishes ownership of an instrument from obligation; Abaye challenges whether the case proves it.",
+          "heSha256": "7a6a151c0e4cf42b4c551740570e4dc778b9168aa7b0fcc8fa448f37e9529075",
+          "enSha256": "76dd3a4ad2986ffd7c2345d2c2a44259bdc34f58b6174431b79ccee58004b342",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "וְאַבָּיֵי אָמַר, חֲדָא: לִשְׁתֵּי כְתוּבּוֹת לָא חָיְישִׁינ",
+          "proposedNote": "Two independent Abaye responses: duplicate documents and signature-date principle.",
+          "heSha256": "658db647f1525b16732f6165187cf8b0d03809c20c4a1db079c51862e2c13e5a",
+          "enSha256": "64aeef49843da92b6bdc0b85699ac447c45ff35e642669447d2eee4984740f8a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מָצָא שְׁטָר בֵּין שְׁטָרוֹתָיו וְאֵינוֹ יוֹדֵעַ מָה טִיבוֹ ",
+          "proposedNote": "Unknown trust document remains unresolved rather than assigned arbitrarily.",
+          "heSha256": "e8f92108723085db861c3290fb79fc59845dc54902cd4e60d1ee33b761b7b8f6",
+          "enSha256": "a30c887954698ad138374095fdf91bf051c4f0ce577e84ed9ea19c80d070c1c0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "term",
+          "heEvidence": "גְּמָ׳ מַאי ״שְׁטָרֵי בֵירוּרִין״? הָכָא תַּרְגִּמוּ שְׁטָרֵ",
+          "proposedNote": "Two distinct explanations of beirurin.",
+          "heSha256": "44bd83cc8bed030f7abb468d8efc8859eacd0459547ddc62668f21d7302c3581",
+          "enSha256": "29c49d82c7bd2cbf4150764bd746a7a62b44e5d8863825c666c5621c1b6b125f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "boundary",
+          "heEvidence": "וְכׇל מַעֲשֵׂה בֵּית דִּין הֲרֵי זֶה יַחְזִיר. הָהוּא גִּיטּ",
+          "proposedNote": "Rav Huna’s concern continues on 20b.",
+          "heSha256": "23232b449d6c71748fb1c15321e543c6a62eab13fbd765fbd273bf79b90eb4c2",
+          "enSha256": "3947dc055cf0643aa1d896e49ae3d278dfa0f72512d8afd1904282003401cd99",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ec213a24fe7c850a226f553799625fd791544a1bcc5b6b9bafbec76306177008",
+      "proposedDraftSha256": "2754c393063d3635c907bf5ebecf73309bd6c82225bf8bf1ad751ce5d90641a6",
+      "textHash": "4261bb3a",
+      "reconstructedSourceSha256": "c063d97dda2bf96019556540ea857f302bd808f46f091c4d1cfc880e2406196d",
+      "words": 362,
+      "rangeCount": 45,
+      "oldRangeCount": 45,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 26,
+      "translationQa": "source-reviewed-contextual-notes",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Independently reviewed all 26 exact-aligned contextual witness segments and all pinned source discourse ranges. Source hashes verified; unresolved arguments preserved. Reconstructed corpus does not contain commentary, so no commentary review is claimed.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "אֲמַר לֵיהּ רַב עַמְרָם לְרַבָּה: הֵיכִי פָּשֵׁיט מָר אִיסּו",
+          "proposedNote": "Mishnah includes nonmonetary status instruments.",
+          "heSha256": "6a5ac485b3ed9412a813dadd480ac8ce22438d437207b99f6467085ce803ed23",
+          "enSha256": "ee0bb3177b6715969b8375b855a46c7f9616cfba0fb6e8551e91e4f532d34b7a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical",
+          "heEvidence": "פְּקַע אַרְזָא דְּבֵי רַב. מָר אָמַר: מִשּׁוּם לַתַּאי דִּיד",
+          "proposedNote": "Reported attributions by disputants, not modern causal explanation.",
+          "heSha256": "53c21d4b55eb72642c2ff8d5941213c26623f397d934fabf336fc07a9e702044",
+          "enSha256": "a94441cfdefffe0d07f6b4b3ebf1735d88b42e66ad570e0f5dcf4178f0abad11",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "שָׁמְעַתְּ מִינַּהּ קֶשֶׁר סִימָן.",
+          "proposedNote": "Knot inference proposed then rejected.",
+          "heSha256": "9ee92fcb23493cc043d83ade4e2377960af6e5f68d8e968d659787681f4a6ba3",
+          "enSha256": "dc4be0bfda1b4aa0b0b1605debfd30822fb929a8e16e3cee9a1e25735cf62182",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אֶלָּא כִּדְאָמַר רָבִינָא: טִבְעָא מַכְרֵיז, הָכָא נָמֵי ״ש",
+          "proposedNote": "Finder withholds exact count; plural alone gives two.",
+          "heSha256": "232e897cdba679585275c0064e81928c99be64e41a8100c16fa6dad59d9d9739",
+          "enSha256": "dd953247cb6dda242b8ddc869a960ba1e71a05e05617ead7a0f946e28be79a27",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "לָא מִבַּעְיָא כָּתוּב בִּכְתַב יַד סוֹפֵר, דְּאִיכָּא לְמֵי",
+          "proposedNote": "Prewritten discharge can be authentic without proof of payment.",
+          "heSha256": "6aad67c31d3d2ee5339a751ab5726c652e920efcbaadb74b92ed8bc7f79688dd",
+          "enSha256": "5e4bf70aca465504c7398f6e19e2aab4e367f8e89a9dd45050275dd914950bb7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כִּדְאָמַר רַב סָפְרָא: שֶׁנִּמְצָא בֵּין שְׁטָרוֹת קְרוּעִי",
+          "proposedNote": "Torn-document context is the recurring qualification.",
+          "heSha256": "57fede8b3f579634cef30dda9c6a02593368486b99aeea7d41a858805311d50a",
+          "enSha256": "7007219182f233f849fdc0c65a295fa715ed78e9409d8113854a4ceedf89fcad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 25,
+          "status": "note-not-correction",
+          "category": "boundary",
+          "heEvidence": "תָּא שְׁמַע: סִמְפּוֹן שֶׁיֵּשׁ עָלָיו עֵדִים יִתְקַיֵּים בּ",
+          "proposedNote": "Substantive witness confirmation continues next page.",
+          "heSha256": "8dee0e6c02af2cc8eb2e25c41c38c4bbad03636c90a7d0dcc9b329797839d741",
+          "enSha256": "7566c4822af328959ecd450a4335eb74f539b99771ece074441892f0749ddac4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "aa6edad7584abb1d00d67ea174e39b084daba684d6dd8ba1a7b688b1f258cba0",
+      "proposedDraftSha256": "73e390b4c81469c5ac4c7a5dd838546ca222010e8f7df3b68d9b3dcb5e93e68f",
+      "textHash": "074962c9",
+      "reconstructedSourceSha256": "5c6a32322c1f1c1d101013837b0765d8b6a67b73f025507114e9dad679ff022d",
+      "words": 381,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-contextual-notes",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Independently reviewed all 18 exact-aligned contextual witness segments and all pinned source discourse ranges. Source hashes verified; unresolved arguments preserved. Reconstructed corpus does not contain commentary, so no commentary review is claimed.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "term",
+          "heEvidence": "דְּשָׁיְילִינַן לְהוּ לְסָהֲדִי אִי פָּרוּעַ אִי לָא פָּרוּע",
+          "proposedNote": "Confirm repayment, not signature authenticity alone.",
+          "heSha256": "209adfd4e07faab29d6b362a8cc868c4c97c28f0248af043406449e420e3bfd2",
+          "enSha256": "a47aa922ab8b79a82d28c801bd446e16a5261c0f502aab303d2f43bc1f905d1d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "גּוּפָא. סִמְפּוֹן שֶׁיֵּשׁ עָלָיו עֵדִים – יִתְקַיֵּים בְּח",
+          "proposedNote": "Third party or writing beneath signatures supplies alternative basis.",
+          "heSha256": "e4008b93d9baf57c0bc8e1dffb5c9f4f6bd42c2419b97ad706270fab2cba01cf",
+          "enSha256": "34823075c0fa3cba8ca5ad480fbd757f00bed6beffd66502b13bb6dc39351bb2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "boundary",
+          "heEvidence": "מַתְנִי׳ אֵלּוּ מְצִיאוֹת שֶׁלּוֹ, וְאֵלּוּ חַיָּיב לְהַכְרִ",
+          "proposedNote": "New chapter begins after source-preserved closing formula, not a missing segment.",
+          "heSha256": "107913973302c08c9d19d497eaae1df03ab6e303a94ac702771dd666b1d38367",
+          "enSha256": "801dbf8eef3f04412ef24999336db94556d9030f853a2809c3bf1e37cd94b5e2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "הֵיכִי דָּמֵי? אִי דֶּרֶךְ נְפִילָה – אֲפִילּוּ טוּבָא נָמֵי",
+          "proposedNote": "Accidental fall and deliberate placement test why quantitative threshold matters.",
+          "heSha256": "919b358b4ab0334772a14f65d8d851618a314ae7546b7b644f607ce3b55be153",
+          "enSha256": "2f1678d144fb1a59c67c314ae41245bd9dfae5b07dc27a0a21f888ba2bc1d38e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "בָּעֵי רַבִּי יִרְמְיָה: חֲצִי קַב בִּשְׁתֵּי אַמּוֹת, מַהוּ",
+          "proposedNote": "All four comparisons remain unresolved; preserve two explanations.",
+          "heSha256": "c7293008dfc78bce5873b8b10aaebe04643153a973a70ea9eac9436f512d6cab",
+          "enSha256": "24a50dc4e6b9a9ac3b1182f5b09c3806c5723e7f96607d4162f63a430fff3a77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "boundary",
+          "heEvidence": "אִיתְּמַר:",
+          "proposedNote": "Opening it was stated begins next page’s dispute.",
+          "heSha256": "24f59ac2ddd3de462d34464d38f3cdf77363c341a6f09127743a8e9e1baa2d74",
+          "enSha256": "91eba230f9174f3a4717f1ac769d0768d52cccccfdc86d97a73cccdd59e5134e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingEnglish": [
+        {
+          "sourceIndex": 5,
+          "kind": "chapter-closing formula",
+          "status": "source retained; blank English export; no fabrication",
+          "heEvidence": "הֲדַרַן עֲלָךְ שְׁנַיִם אוֹחֲזִין"
+        }
+      ]
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7c9a0e7895cbe359c3ca75d1bb5a7339d01b74854a024af0193e35822bca1530",
+      "proposedDraftSha256": "7ffee2f8fba65d6dfd5704ee56f5bf8937df9cf23dc4ce431550b3161e573db2",
+      "textHash": "8df429fc",
+      "reconstructedSourceSha256": "5711ba164bc795df0e989d534a8c36b7250cf614085830a225c1cb65a67c5132",
+      "words": 376,
+      "rangeCount": 36,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-contextual-notes",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Independently reviewed all 17 exact-aligned contextual witness segments and all pinned source discourse ranges. Source hashes verified; unresolved arguments preserved. Reconstructed corpus does not contain commentary, so no commentary review is claimed.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "יֵאוּשׁ שֶׁלֹּא מִדַּעַת, אַבָּיֵי אָמַר: לָא הָוֵי יֵאוּשׁ.",
+          "proposedNote": "Unconscious abandonment dispute concerns unmarked items only.",
+          "heSha256": "532647f8f562f469cb3440add57a86e1d17cbb528b8945bd93dde8816bd43982",
+          "enSha256": "187f80ee0da7aec1b3c0ae1ca03ec9a2a636efd2c73a28373b0d89add6d9df05",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בְּזוּטוֹ שֶׁל יָם וּבִשְׁלוּלִיתוֹ שֶׁל נָהָר, אַף עַל גַּב",
+          "proposedNote": "Swept-away loss is a separate rule with supporting argument later.",
+          "heSha256": "82e81142f36ac5ad9f8f4df70016260a8b90aa697fac7eaca1c5f214756ceec1",
+          "enSha256": "524e211d166f3b9c73cd7a94b02933af9ebb6eef6eaf0a12b8ea11c390d26937",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "term",
+          "heEvidence": "(סִימַן פמג״ש ממקגט״י ככסע״ז)",
+          "proposedNote": "Mnemonic is preserved; not substantive ruling.",
+          "heSha256": "3def22949f9a5d08eaa25f755d8f927e113858367531f176311065d1bb9714c0",
+          "enSha256": "e91f08da80775b513561971ccb3ace7aad577ca50b1a95ed37197e7f2af654e6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "תָּא שְׁמַע: פֵּירוֹת מְפוּזָּרִין, הָא לָא יָדַע דִּנְפַל מ",
+          "proposedNote": "Conscious residue abandonment does not establish Rava’s rule.",
+          "heSha256": "d74753b24e31d05f9265aaaaa9f2ee5c468814ae5ff38ecb083ea886d99bb79b",
+          "enSha256": "2de67879b54b5281053cd00c011cb1d2731838db73472c1968168d0635ec1acb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument",
+          "heEvidence": "וְאַמַּאי? נְהִי דַּעֲנִיִּים דְּהָכָא מִיָּאֲשִׁי – אִיכָּא",
+          "proposedNote": "Distant claimants’ expectations are deemed relinquished from outset.",
+          "heSha256": "eff4379b6bd079c853559e41f38dbbd0b843dd7f4d521d6c389ffb24e1fb33d8",
+          "enSha256": "85117f3cbc82bcf656e4de50a2ae47fbb85f239c24b2ffa2b6c605868adebb3e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אִי הָכִי, אֲפִילּוּ רֵישָׁא נָמֵי! אָמַר רַב פָּפָּא: תְּאֵ",
+          "proposedNote": "Historical condition-based ownership presumption, not food-safety advice.",
+          "heSha256": "aa92bd1618eea9da9a8884e0da19cec44dd60b61dd0b8b2cab9604a91a3a3fde",
+          "enSha256": "8b777bc6d0a6160034849467f3c83aded49cd6c15990e265420c3041caf5e736",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "boundary",
+          "heEvidence": "תָּא שְׁמַע: הַגַּנָּב שֶׁנָּטַל מִזֶּה וְנָתַן לָזֶה, וְכֵן",
+          "proposedNote": "Baraita continues next page.",
+          "heSha256": "32ff585d1d199a2ce9e531d08aecc9f391b4bc6af72fc395a697d42047023dac",
+          "enSha256": "7d14c6299ed2a51a060d0284d583c16999fdfbe01f5aa5a01957c1de3c8ebc04",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
