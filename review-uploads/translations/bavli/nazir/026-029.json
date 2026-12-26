@@ -1,0 +1,415 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "26a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4807d17abad7c2d8c81773f2e32b01139a7678a396e7d316271da37eeb41b7a4",
+      "proposedDraftSha256": "bd05a32ab23fd9787dff96580bf21dde47dad7924068a49d9135fba8609e67a9",
+      "textHash": "6bec108b",
+      "reconstructedSourceSha256": "d965348a38be9efb9a565a9b5c41ec983f61a83deb38b412571d90c9fd12bd97",
+      "words": 123,
+      "rangeCount": 7,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: similar bird obligations, independent sin and gift obligations, two versions of allocation formula, Rava’s segregated sin-offering funds.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חייבי קינין",
+          "proposedNote": "The comparison concerns linked pairs of obligatory offerings, not every kind of unallocated consecrated money.",
+          "heSha256": "fc1d24b8300ed054f057d0653ce10f26b2636439a3d4fb0d9056e32c3d8511f0",
+          "enSha256": "59182c5b28a4a8896f6b1949d122a8bb94ddcbf62cb284afc81f8100361e2c1d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אלו לחטאתי ולעולתי ולשלמי",
+          "proposedNote": "The first transmission classifies a joint designation of the three offerings as allocated even without specifying individual coins.",
+          "heSha256": "7e7c5106dd370b5ef1526d62f7f1964c3b18390700fc2dd712aff3f001719c7d",
+          "enSha256": "a133b69125f6949cbe1607d2905de4216fd189d734f98fdf76a857ae95861e75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "אלו לחובתי",
+          "proposedNote": "This broader formula belongs to the second transmission; the two accounts should not be silently combined.",
+          "heSha256": "43c750f198a4e1490c726e49cef5ed24a70c197f75397e7d15c4d4eefe7c4fec",
+          "enSha256": "e28b784ce2762760018b4985136c2b19b88287c58348834505002417234ee272",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "26b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e6d56730da6f61bfb69579224258a8629c1ef142ff46fa26bb111465b112dbb1",
+      "proposedDraftSha256": "5cd219073bfa1ec8a95edfc9ee6f63ee9d5158ffc60487f85956798474579541",
+      "textHash": "6de1c21f",
+      "reconstructedSourceSha256": "4dc65dff9accbdc9885acac6a03d48982a4028fe8782aa382261ee0ab9ddeb62",
+      "words": 135,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: two partial allocations, misuse scope, money and physical assets, silver bars and beams, Rav Hisda’s bird-pair objection.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "ומועלין בכולן ואין מועלין במקצתן",
+          "before": "due to the value of a sin-offering included in it",
+          "after": "because the full amount includes consecrated funds to which misuse liability applies",
+          "heSha256": "d3fde974db5a5d30371eb30f1f6ef7a66ba3679dd96a4b3dcbd0ccdf75bdb60d",
+          "enSha256": "2be4b640cf9abec5184f40f07afbff9f1502119e9cb3bca624fa60f4334a9146",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "argument-polarity",
+          "heAnchor": "מעות ולא עופות",
+          "before": "birds cannot be considered allocated",
+          "after": "birds cannot be treated as unallocated",
+          "heSha256": "a49bacedfcef451c7a185518329a991bd75d22fcb697a315d98567b287b823f7",
+          "enSha256": "6c1e3b733d5f7d489bae6d7e9e5a4144312991205df4793d1428810cef4378ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ור\"נ בר יצחק אמר אפי נסכא",
+          "proposedNote": "Rav Naḥman bar Yitzhak permits treating silver bars as unallocated, unlike Rav Naḥman, but excludes piles of beams.",
+          "heSha256": "f4eb7c11d657581924f0b190ebd04c41e882d1e65c788b41d776eedd802ed6ca",
+          "enSha256": "77d73423fdb4583ba2fd43eeb5336a49df6a7291ef3c86cc300f29fa4af1e896",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c62a1e82406dc97600e0ff12ac7ae127e5fc0297236a46d9c6617ffd768d17d4",
+      "proposedDraftSha256": "9345d1f97b3358d5305cda43f85f494aea54c64d351bdfd62a2fbc850257a529",
+      "textHash": "0d2cdd98",
+      "reconstructedSourceSha256": "b2d64be0400cae14b7a97e98398cb3717fc2980b0c819c35f2115e0f436a4b83",
+      "words": 50,
+      "rangeCount": 6,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 3,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "3 pairs checked: three intrinsically distinct nazirite offerings, bird-pair textual exception, custody and designation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "הראויה לחטאת תקרב חטאת",
+          "before": "the animal suitable for a burnt-offering, a male sheep or bull, is sacrificed as a burnt-offering; and the animal fit for a peace-offering, any other male or female, is sacrificed as a peace-offering.",
+          "after": "the animal suitable for the nazirite’s burnt-offering is assigned to it, and the animal suitable for the nazirite’s peace-offering is assigned to that offering.",
+          "heSha256": "40da4b84bd83f85a5a5bfdf66d8c8bbc68b4216715411479bbc43484ba6fc657",
+          "enSha256": "3c79cdb133f9f19d72797eb004c2cdf379a79629dbf2c75edde2dc20b2e5d319",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ולקח ועשה",
+          "proposedNote": "The comparative witness expands Leviticus 14:21–22 and 14:30–31; the pinned source labels Leviticus 12:8 and 15:30. Preserve the citation difference.",
+          "heSha256": "94cd1360d5417515de7a58f702589c477512e3623314febccd030f37b2b1be1f",
+          "enSha256": "e162b591449fc1974476bf2d0d6d733a1dbfc0458a8da591d99800f7ab509331",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c979bc37fbe53da85f5824577561b977b79b04516941419642a5f0d058c65ccc",
+      "proposedDraftSha256": "6555e87710775c18b7158dc5a02d6e14e3636fe850f5a29d321ad3440c0d69cf",
+      "textHash": "2607c5f2",
+      "reconstructedSourceSha256": "4f4105075ad0e22df8ba8a52d5bb67660e8e76e1b5584cf6a14468e677a8b63a",
+      "words": 201,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: animal sex distinction, blemished animal objection, sale-value answer, father’s offerings, severity differences and money analogy continued.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הכא נקבה הכא זכר",
+          "proposedNote": "The distinction is for the specific nazirite offerings, not all categories of sin- and burnt-offerings.",
+          "heSha256": "0b12574f7b2f9093b51dac764682f318d43ff8a4a9c0cc43d3cd3227dc531ca4",
+          "enSha256": "2a5f3ca912434bba80d3eda9f48722b79c5784cdaed395034d318465331b1abf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "היה הוא ואביו נזירים",
+          "proposedNote": "This cited case excludes a son who was already a nazirite from the inheritance exception under the stated view.",
+          "heSha256": "e10f6170336ab38db804a71121a6897efe63f0a1fc183f36dd4c7c5488da9d40",
+          "enSha256": "c17675272f984128471dc4aa1d79137fed9531df855f690ae07c3a1c94f128a5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אבל יוצא במעות שהפריש אביו",
+          "proposedNote": "This hypothetical transfer of the father’s ordinary sin-offering money is rejected by the continuation on 28a.",
+          "heSha256": "2f1b90b37704401620ff6d60c05a1585a330b889c333921a19d9aa0ccabafa79",
+          "enSha256": "16c74a157eb94c5934ca8fee839f8c62431fcd5d50dd626948731606c1f67eab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "39d6d8873de6c9b97f5598dcc7317d77e8c717c8b4dda0712c9d77806a5070e6",
+      "proposedDraftSha256": "84e70ce43e686996dc851291ecd9221e1cd50bcc91cf2296df66636826878838",
+      "textHash": "e96b0468",
+      "reconstructedSourceSha256": "aca2e60f1f23e00df4061adc4050035f3d8777db744306fb494582c6b77d873e",
+      "words": 249,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: father’s versus own money, particular sin, difference of money and animals, blemished value, late-stage annulment and Rabbi Eliezer.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "קרבנו",
+          "proposedNote": "The pinned label and comparative witness identify different occurrences of the repeated word; the ordinary sin-offering exclusion is preserved regardless.",
+          "heSha256": "98a67321f96c0d83a07d4a3e1ba8bd1bcc8102e7b4687d5c683ae15be9b4678e",
+          "enSha256": "73749c3ce9bea1a5c1c4408e226d35c2aa58fbc36370970a9ca717516e30a481",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מעל וכיפר",
+          "proposedNote": "The baraita distinguishes misuse from atonement; the following verse prohibits repurposing designated funds in the first place.",
+          "heSha256": "8f2e2229123456dac36f6c98ac3b6328e6febf859f898ecec223dcae35feb50f",
+          "enSha256": "0c13a8e29a54627d1d978bad9155384940726be7fb65d84b66068f92c2c3ccd8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אי אפשי באשה מנוולת",
+          "proposedNote": "The historical marital annulment discussion considers a specific rationale for the power; it does not establish modern permission to control a spouse’s appearance or choices.",
+          "heSha256": "b8cc95ea0931b7e7eaebf93039de3404f2aa8f696d94c934e24bca4ca0c0811f",
+          "enSha256": "f21dc8c176a3ced9d996312cec52ab82be1331743d200e625b9e54ed1bd085d4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "04c7011dcc507b2ba0f6f769575b2b1e8e40ed028cd9a385422d1449f489920c",
+      "proposedDraftSha256": "c0813b9e8bc1dd91a0beced30170133436626949cec6e978a36d0e09315b27da",
+      "textHash": "45bbc0cd",
+      "reconstructedSourceSha256": "fa6d9e95e9e1c29c4b3bd7f6329dcf98198bae4f64cdde417be06835e292b546",
+      "words": 220,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: offering loss and alternatives, first sin-offering, impurity shaving, wig discussion, father’s minor vow, termination and offering dispositions.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כגון ששחט חטאת ברישא",
+          "proposedNote": "Rabbi Akiva’s concern about lost consecrated property is limited to the initial sin-offering in the Gemara’s explanation.",
+          "heSha256": "4c76f8ecf23b9b4ada307e030fef065945150b8b7d89d3bb842fd5cda7929968",
+          "enSha256": "7d4b6582d367f4702eb1b1292317028a4386dd9aeeeda6905a873d0792ccee36",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בפאה נכרית איידי דזוהמא",
+          "proposedNote": "The passage attributes differing judgments about a wig and appearance to particular historical authorities, not a general factual judgment.",
+          "heSha256": "66e76c76b6db2a82a02a225b596c2c1e9976b93e2d171675a1619166f2967061",
+          "enSha256": "ed81acb764f0e9a19dc1ff3fe1bc4402adbded6034ff045cfa6feaf43fa95c04",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מיחה או שמיחו קרוביו",
+          "proposedNote": "The child’s objection or objection by relatives ends the imposed vow; this is historical legal analysis, not permission to disregard present-day autonomy.",
+          "heSha256": "3e1e35dcf2f216dd55b738011d87533f1487089cf920ed280a532b37dbbc7978",
+          "enSha256": "012c36502503f39d5efc79aced3b0bad4f9a74bd7c31475e2db71a1ae711016e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8b3d205d5f40fd1be3a87db4106b6ca5a6bd89e3fdc282f0e90f4d10de3c49ec",
+      "proposedDraftSha256": "2d5a5a02ef8291e13cbf383dc680b4ba90d1fa9bdc477c3898df934e114498f4",
+      "textHash": "acaa0dce",
+      "reconstructedSourceSha256": "5cf789f7ce788b67f0348914e39002f390608faa010bb9d4f8c9f6d1e1443a46",
+      "words": 320,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: transmitted law versus education, exclusions, relatives’ objection, rabbinic reasoning on hair and Temple offerings, bird slaughter scope and uncertain offering objection.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בתו אינו חייב לחנכה",
+          "proposedNote": "This is an attributed historical argument about the formal duty invoked to impose a nazirite vow; it is not a universal denial of girls’ education.",
+          "heSha256": "4dfe339a77e976a32f3213fd0ad10e9d1ca142491b36d064cf3aa6a0e910a3af",
+          "enSha256": "38fa56a554764e9baac9b1c5059bf34520459f0dafdf68caa10feca5f05c918a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל חינוך דלא חשיב",
+          "proposedNote": "The response recognizes the optional educational deprivation and the child’s or relatives’ power to object.",
+          "heSha256": "25217f68775feb34f96ece5b3f34c9ef4656341cc2d7a9dee173bd1fa7097e2e",
+          "enSha256": "0e186e23c168fb8ca6533bf3240f89c896973af57184e0b8bd12e93c14e76f2f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אין שחיטה לעוף מן התורה",
+          "before": "Rather, by Torah law birds are fit to be eaten no matter how they are killed, and it was the Sages who decreed that they must be slaughtered.",
+          "after": "Rather, under this attributed historical legal view the specific bird-slaughter requirement is rabbinic. The passage does not give contemporary food-safety or animal-handling guidance.",
+          "heSha256": "1d58edd29081fafb25581d06d030b9079571730f6d847bc9c538e52c6bc0cb87",
+          "enSha256": "43e00acea1d243fec72e129dcc8da8967b27e055b97d43a3d1b9cfe227526841",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "49e42ecb18c229cd1a39e46e346602d6a08bb8b5cb2c18797f6c72fadb48f16c",
+      "proposedDraftSha256": "ce4ff96bddd64af8d7d400f2d28eb50d6bf6add1fa4d890219e1b3dc78ae8399",
+      "textHash": "c95b733c",
+      "reconstructedSourceSha256": "6e5ba1a63845cb0d39ef69867eb8266a7a8dec8587d538446a7d5767260085f2",
+      "words": 277,
+      "rangeCount": 17,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: two possible prohibitions, paternal cutoff disagreement and alternative rationales, Rabbi Hanina narrative, conditional vow and unresolved follow-up.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דמיתחזי כתרין איסורין מדרבנן",
+          "proposedNote": "Rav Aha disputes the proposed inference of Torah-level prohibitions; the baraita may refer to two rabbinic concerns.",
+          "heSha256": "f739f739b31f3ce4fa85a174a5cbbae2326133f11c4135b893a18aab3b79b434",
+          "enSha256": "73d9307a143d72fa93677ac5d4c0e1e19e79c4df9d392f7b6272ad5e6f250bd0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דכולי עלמא הלכה היא בנזיר",
+          "proposedNote": "This is one alternative reconciliation; the next gives both tannaim the educational rationale.",
+          "heSha256": "5d4653110c35c712084a9b1b086c7b9df1ad7f0b24f5e03f226b78288ccaded6",
+          "enSha256": "7a0d00242c52e4dda63c28d2449efc13be951eecf3592140ca2d9def7f6ba22e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "לא היו ימים מועטים",
+          "before": "it was only a few years later",
+          "after": "it was only a short time later",
+          "heSha256": "64c83e55fa00586653142a093ace6f835b611a1ba63327eb960dfedcb0963954",
+          "enSha256": "63c1f45f8c1e2c9667835b6ab61b7ed02b53e6f66c5dca33664fed8639346ee9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "והיה רבן גמליאל בודקו",
+          "proposedNote": "The ancient narrative describes disputed legal maturity criteria. It is not practical advice about physically examining a child.",
+          "heSha256": "e71b691bc456f533c0c4723b6e7f8ddc5f62b86e6553f0444e1a0e2dcca8804c",
+          "enSha256": "760dc681cfa3685bad30db8afd6ded1b90f40207608b0df81584debb1939c6ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
