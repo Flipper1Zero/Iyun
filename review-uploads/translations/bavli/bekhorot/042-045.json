@@ -1,0 +1,405 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "42a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fd963edd8abffdd36b109f2f49e4217f452ee979d0be3771390ce0d555ea66ba",
+      "proposedDraftSha256": "0e351a4475c1322a2e6dd02d8cb41771b5a375b75f21924e3c5ea4071108410b",
+      "textHash": "3363cfae",
+      "reconstructedSourceSha256": "2d5a3d3b6b8303ac28bf1ad0c6c67d48d1f83773e935a972e7352014c98089d6",
+      "words": 243,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 12 paired segments and 22 ranges, preserving each repeated textual omission as argumentative proposal rather than changing pinned source.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "status-scope",
+          "status": "draft-correction",
+          "proposedNote": "The exclusion of the two categories is attached to an explicit male/female requirement; bird offerings lack that specification. Do not conflate the first tanna and Rabbi Eliezer.",
+          "heSha256": "977ea2ffb3cf2bde2dc7e3ab451d67e9cdcda59e9f99eb0ecd53b87150b0fd5d",
+          "enSha256": "27162ce2a8827dc22e82d0c8f1c4e37a5f8cf0d75b5afdee0a8c9ca49a48f5ae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "substitution-scope",
+          "status": "draft-correction",
+          "proposedNote": "The broad wording of Rabbi Elazar's baraita is interpreted by Shmuel as referring to temurah, not a blanket statement about every kind of consecration.",
+          "heSha256": "3d7bd5e52701c5f9b89ac155755d7729c828a003ed5093d8082c7ee43e15bff0",
+          "enSha256": "6475bf86316db1a1f95b700b4c47cda095351f87ee10e1ab839b722a280e92dd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "provisional-inference",
+          "status": "note-not-correction",
+          "proposedNote": "The apparent distinction in ontological status is proposed, not established; it is answered on the following side.",
+          "heSha256": "69c9ef068ad3854baf12f072b9b397e88c96256de343cd94611877e042984a9e",
+          "enSha256": "5b5a7bff9e2d80b697b5e667887415ddbe599178e1dc8af991b00f64b9b69ce6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "42b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f64b01d985762291af29c02283303abcb2ffd97e176140a486d7e7073b3aed06",
+      "proposedDraftSha256": "460ecf00817fe3ace9b3326107145ea2b848430970e555cc2dde5661e974c9ef",
+      "textHash": "6a661f8d",
+      "reconstructedSourceSha256": "c76665e72c58b5d5b8f7e466ac916441b16b11f3ec309fbe00139f0a4b839b29",
+      "words": 316,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 18 pairs and 25 ranges, followed competing anatomical premises, majority principle, and two baraitot before final Tanya attribution.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "historical-anatomy",
+          "status": "note-not-correction",
+          "proposedNote": "These are historical legal inferences about concealed sex characteristics, not a modern diagnostic method.",
+          "heSha256": "27a84b27ec4ea693caf9c285b0710fbde76b43ff4918f05889df05931f43949f",
+          "enSha256": "99d45efebd19de5dd8db19aa60df9e35d342d3c3bb0f54b09059ae43772c40f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "rejected-attribution",
+          "status": "draft-correction",
+          "proposedNote": "Both baraitot can accept the concern about a second irregularity; the two rulings are attributed instead to Rabbi Eliezer and Rabbi Akiva.",
+          "heSha256": "20d7d76b1084fd3e3bd08af5631225b57f7b92be8f04b1562dc77fbfac8122c9",
+          "enSha256": "acd172ec90f109a18533ba2dde9521be94d4d0108d9a7b2868e8ed65e83ba172",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "continuation",
+          "status": "note-not-correction",
+          "proposedNote": "Rabbi Yehuda and his son differ regarding certainty of sterility; the practical consequences are supplied at 43a, not on this side.",
+          "heSha256": "cce3759b807d67dfcf3be30bda935be1fb8a83bc573794e942db28b079294c51",
+          "enSha256": "d2b6607427e27ef9b44654f6aceed0470c0e726b5645201f54123441724ca8e0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "43a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a8afc9c079aa80776ac4eb331010eeb925fd191cb596efdcfe8a3f01cb117ff4",
+      "proposedDraftSha256": "e29172e74ad864fad19b03055e6b3499f3d6024e6cc29b171a8a7afb2b182f50",
+      "textHash": "f43f4519",
+      "reconstructedSourceSha256": "3adf5065106ea7bac59bb8499ce138fdc552798f2de87a9a207407fd123072b9",
+      "words": 366,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 21 pairs and 24 ranges and verified raw Hebrew/English index 2 missing EN; tracked separate priest/animal/firstborn derivation and the previous side's closure.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "paired-consequence",
+          "status": "draft-correction",
+          "proposedNote": "Rabbi Yehuda treats the halitza as ineffective, whereas Rabbi Yosei's uncertainty can bar levirate marriage with other brothers.",
+          "heSha256": "e78d3ff8b137825e422e06d0f2642fa1e2f41a66e1502a6bab38518286982508",
+          "enSha256": "d0147c22085263dc9636626b0eafd3d74b7964548c46ad71bd41d1f5c8c9859e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "disease-terminology",
+          "status": "note-not-correction",
+          "proposedNote": "Retain garav and yalefet as ritual categories; the comparative English disease names should not be interpreted as modern medical identifications.",
+          "heSha256": "542e7730afb5d203ecbde484dc018f23c3fc363f2812405a5c73d38c9a11fa5c",
+          "enSha256": "f5d76845201e7c72482161b7c5faa149247e06e093a0e90804c01698ffa67567",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": [
+        {
+          "rawIndex": 2,
+          "category": "blank-comparative-English-chapter-closer",
+          "status": "separate-unpaired-source-note",
+          "proposedIndependentCorrection": "We shall return to you, Al Ellu Mumin (These Blemishes).",
+          "evidence": "Raw merged Hebrew index 2 is <strong><big>הֲדַרַן עֲלָךְ עַל אֵלּוּ מוּמִין.</big></strong>; exact corresponding English item is empty, 22 H/22 E total, 21 filtered pairs; pinned tokens g9–g13 are the chapter closing. Keep separate and unpaired.",
+          "hebrewRawSha256": "57d8bb1afe4217ec259e2a6cb9517bed060027b508e4060047c7f7da9d57f88f",
+          "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "pairStatus": "unpaired"
+        }
+      ]
+    },
+    "43b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "86f16fbf690801c9e878b64d240ff44876f32c4719797d476d531d545370398f",
+      "proposedDraftSha256": "4ecbf644a3907e65c44d9a8fdf7cb9e100363ad8557e4d90126d06d68538b34b",
+      "textHash": "dd5d96a3",
+      "reconstructedSourceSha256": "10c6a2477b788e9c9915f6d9209642808d5c0e0bb82caa786f497f37ff23af71",
+      "words": 435,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 18 matched segments and 33 ranges, distinguished three levels of service disqualification, alternative Rava versions, challenged rationale and final attribution.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "lexical-inconsistency",
+          "status": "note-not-correction",
+          "proposedNote": "The sekifat gloss combines a rear protrusion with a folk etymology of a piece taken away. Preserve the named condition and its rear location without resolving the contradictory anatomical detail by guesswork.",
+          "heSha256": "2cc65b3089d4cbe7a300b15fc7454ea57f93a243f76f8db1458abf60fda39796",
+          "enSha256": "3abd49a84a08a8e185c47e9560288ec3e0ee57ff1e5e8d33496fd42d168789c9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "alternate-version",
+          "status": "draft-correction",
+          "proposedNote": "The second transmission differs from the first specifically about hair present in both front and rear rows.",
+          "heSha256": "0ff8f0920c50fd9f8100f70702166d826e0dbcc82d9a133e1dd0dcbe82223981",
+          "enSha256": "2c04aa28bed21cbb73bae2d9ce234249fa6a655ee621a5e344f8e3e07d77fefd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "citation-metadata",
+          "status": "note-not-correction",
+          "proposedNote": "The pinned tag is Lev 1:5 while the comparative citation gives 1:8; the relevant shared phrase is the priests. Preserve the discrepancy.",
+          "heSha256": "9132ef99da9591db6214dcb287d2104629e0e4682b735d9910f703385ce0860c",
+          "enSha256": "da47faf0d56136a4aee2e0cbe092ee282d43ffa540a0e0d4652434f0d0426a5a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "44a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2a6ee59251eda4efb015d1d57b8dbc36cc79837dddcee5917c5ba5202472244a",
+      "proposedDraftSha256": "90e3b4d8c0eeb7eedbbd994981ff2864ad91e44a82932954bafc1217133438bf",
+      "textHash": "f06f7105",
+      "reconstructedSourceSha256": "40218b40fda8fcb1c9c1edb3d72ed7ce4d45421d88026b38c29ec32a552aad17",
+      "words": 529,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 23 pairs and 35 ranges, resolved redundant-eye wording, word-by-word derivation, lash-root distinction, Moses cubit, and animal horn classification.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "category": "full-versus-appearance",
+          "status": "draft-correction",
+          "proposedNote": "The mishna's appearance-only ban refers to remaining eyelash roots; the baraita's stronger category refers to their absence.",
+          "heSha256": "6a2858428844dc860b7fc3ac00deb24b5744565bd27beb0c1ab4db6c947b8dbf",
+          "enSha256": "9d53c6ede0eb3a1c216561d297bfa68d20ba6dea2964c664f6d4a2f9c75679a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "source-variant",
+          "status": "note-not-correction",
+          "proposedNote": "Pinned source says board cubit; merged vocalized source has sacred cubit; both distinguish the fixed cubit measure from Moses' own limb.",
+          "heSha256": "3ef543e76767d6323a3e8e5aed260e94a8dbece416284c13ca35a49a9e7ac516",
+          "enSha256": "4a79502509bbfe44443d691b632ac4ee7fbd1c1c318815d3cbdbf1c556a0dc05",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "category": "historical-injury-classification",
+          "status": "note-not-correction",
+          "proposedNote": "Summarize loss of bony horn core versus partial loss to preserve the legal distinction without procedural injury details.",
+          "heSha256": "cc2eddc7e06f40f9f121777377f2f2c7994b0bd3f7aefdb635b09e86fa21e474",
+          "enSha256": "a9983d420906e7cf2f85c23d90ce106390b04aaae10d8d8cdba760c243c5754f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "44b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3fce4d00ca05d5e3883506869c1557b35f31479c241896b7f245748851dcc1d4",
+      "proposedDraftSha256": "b7749ea60394f6853bb9a5c247c7a41c0c800346c2b759cf3ac604c2101ae41c",
+      "textHash": "e29493ef",
+      "reconstructedSourceSha256": "e099290a53409e84d28689305329db8ea1e82ed869c3a34312e14ed6510b126a",
+      "words": 415,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 18 pairs and 28 ranges including mishna m0; preserved anecdotes and lexical interpretation without converting historical medicine into advice.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "historical-medical-context",
+          "status": "note-not-correction",
+          "proposedNote": "The ancient anatomical explanation is not a current description of human anatomy or medical advice.",
+          "heSha256": "abb2ce32e516616155c18a47188d7edcfc9626d25544f3a4d47b8396a1457194",
+          "enSha256": "d8e78983c30358fe67c2170cc37e04e6bdffe9ef2de1732ccee9df5f2a90d812",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-medical-context",
+          "status": "draft-correction",
+          "proposedNote": "Translate as reported traditional associations, not assertions of medical causation or recommendations to perform bloodletting or other treatments.",
+          "heSha256": "0f39d112874a9109b795480020e346d6878d960538ac29fed88d9b2fb966c270",
+          "enSha256": "3400608a27064d0cb30e148c00470c42bce03589044d54b271eb26b75c0a0c00",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "historical-condition",
+          "status": "note-not-correction",
+          "proposedNote": "The text identifies a traditional spiritual category; it should not be used as a modern psychiatric diagnosis.",
+          "heSha256": "abad82cd6d0ed43bbef37d5028c8d6c9f4bcae91b9b9d99d0fe3d9c73079d0b8",
+          "enSha256": "874cb1ff33ec8d3b1e6a905d3e7ff2589796909a32c6e202bafa21f025f6eae3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "45a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "46964d34e186ca56304c29b03dcf79fc8c67e73362a8d073fa0a33a2b4e1ed5d",
+      "proposedDraftSha256": "1114be9a8206b8c206c3eb7dc90226a5ba32d71aef62d87e0b8c688f941c33e3",
+      "textHash": "fa0a9792",
+      "reconstructedSourceSha256": "1883ce5774b4fdbc0e07b4ca878fe4ba3c4c4e47daf3a5266c2ada6076d95069",
+      "words": 548,
+      "rangeCount": 37,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all 21 pairs and 37 ranges; source governs overlapping-digit correction, counted row, contact vs tent impurity and historical limb-count argument.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "limb-impurity",
+          "status": "draft-correction",
+          "proposedNote": "An extra digit counted with the regular row is treated as a limb; in the absence of qualifying flesh its bone may still contribute to the 125-bone count.",
+          "heSha256": "4a4c1322b58458b66eaa811e7396e9aae97c9ab736929628e2bf073c039789f7",
+          "enSha256": "fc9e187295be9ec285bbd04eb3e571c6f10c7152851a566cae959ddb04288634",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "argument-role",
+          "status": "draft-correction",
+          "proposedNote": "Rabbi Yohanan raises a dilemma regarding the rule's rationale, followed by two alternative explanations, not a final ruling that no rationale exists.",
+          "heSha256": "e88652903054d2e0f4cf936e49181e5f68aff128f618d017f9725655dbea0266",
+          "enSha256": "064065e441d7ac7c53a5563cc72a0d7fad68b3961fd7b370e24621a3711452f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "historical-anatomical-account",
+          "status": "note-not-correction",
+          "proposedNote": "Preserve the reported historical limb count and scriptural rationale without procedural handling details; do not equate the rabbinic legal count to modern anatomy.",
+          "heSha256": "c919767c5682fc47ccd2b09fb81cbe22d2fbb1f5c4032f1cb73ab67c546564b9",
+          "enSha256": "1655403c30e31a913e9e0eacda5b7ce6cce2a0e8636428957c85032cd2d12ec0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "45b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2e104ddb870d4d1ca6decc54bd948e7bf7992027fce83bb7b59034538283597c",
+      "proposedDraftSha256": "b636835ce103b6115b4af2885791c2eb6bfdd5f297b4c55f847e662bf9b2106b",
+      "textHash": "bed21a26",
+      "reconstructedSourceSha256": "0d83f67e434e3189980161c1d10c18c4c6d4ddffc5edf853351f1a97c437f888",
+      "words": 470,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 19 pairs and 29 ranges, distinguished praise versus reproach, historical ritual gatekeeping, intoxication types, male-offspring rule and escalating vow safeguards.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "citation-metadata",
+          "status": "note-not-correction",
+          "proposedNote": "The pinned source tags the introductory renewed war phrase to II Samuel 21:15 and the champion description to 21:20; preserve both.",
+          "heSha256": "09be9df54802c71857c6bdaed03a099aaa5310974feafb757ddabe2b6d1d7cf8",
+          "enSha256": "a328ef5da79e28f5c823c9935329b3dfe049ed97b081c46ca950ddb0d7933f77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "historical-disqualification",
+          "status": "draft-correction",
+          "proposedNote": "The objection cites praise of impressive stature in the context of God's victory over the Amorites. Rav Pappa distinguishes an extreme physical form from height alone.",
+          "heSha256": "2ef356cfa01d0b45b6b24f7262fa5c1b28a9ee1b3ca0297f94155c078600df1b",
+          "enSha256": "7c6e549b7739892bd2fdcf8ae6e0d5d9569b49e036d9eb60565ac986fdc7a28d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "proposedNote": "Present the historical statement as such, not endorsement or contemporary genetic, racial, or marriage advice.",
+          "heSha256": "8bb24b48b405076add404145c91046d63dc0327a1d8aabe7943d33a74fde452f",
+          "enSha256": "ef0ef585c886b861a73f077a22051334c9bee4d9af3ecb30590d9a71d6ab3e4a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "provisional-answer",
+          "status": "draft-correction",
+          "proposedNote": "Administering the vow in public is only a proposed safeguard; the next segment questions it under the view that such a vow may be annulled.",
+          "heSha256": "b5dbdb64401e620e8ef05590f73c319ea24d11fa9134329ba117be986ce6c15d",
+          "enSha256": "8f6ccf15c6f3c3cc21f0e14a8f758e7f7c357809668166f8fcfe6fdde9d2ba98",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
