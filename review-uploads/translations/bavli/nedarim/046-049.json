@@ -1,0 +1,431 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "46a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ec6537739cf3623ee9238d20c6120059daf4bcd2279d4c1409429dd7e1cad767",
+      "proposedDraftSha256": "f2179c26fbfa029b70d6b8e017db9b31ece83268cfefcc201b8a16354d70da96",
+      "textHash": "b0af857b",
+      "reconstructedSourceSha256": "89d9743f91d1191122d939b00842f78bbe33cce891dc4152a35e56e46eb8a197",
+      "words": 199,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: shared courtyard restrictions, forced sale, outsider, retained commercial stake, property-specific language, distinction between self and externally imposed vows.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "direction",
+          "heAnchor": "אם יש לו בהן תפיסת יד",
+          "before": "if the one who took the vow has a right to profits from usage",
+          "after": "if the owner from whom benefit is barred retains a share of the operating proceeds",
+          "heSha256": "798a4a91f6f3311fec205368e988ac695629d954adada9fe5127a2c73cc0a7b3",
+          "enSha256": "a1bbe0c23fef8b12f5f46c92b09139f0c9089f03e4b74c21a27fd1453c246c2e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בנדרו פליגי הדירו זה את זה מאי",
+          "proposedNote": "The question distinguishes a self-imposed vow from a restriction imposed by the other partner.",
+          "heSha256": "ac41ab436039f6c44ea5153bae02e7a0bba7228191f27a6851bdbf96955010e1",
+          "enSha256": "9fd18f5c72852e1c30320967729ce8cea534f25df6d2b82950420b267fc4a46c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הא מינס אניס",
+          "proposedNote": "The forced-sale evidence supports the self-imposed reading and does not establish an unrestricted rule about imposed vows.",
+          "heSha256": "a714a01d74f80d24977a1cae465b48827942d09b73a402da8b62da4b8bc709b7",
+          "enSha256": "9c84ac14e403998937ca3836386c3a04309eb630b52b49a7709c0ac09c1973b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "46b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "84a4a26e05e7d0ab0e7bb78b123defaa35fb5b6c4c6b2c89484da83c779f1974",
+      "proposedDraftSha256": "ae6f15c161457b0f7c0746e03fa60d736630ae7fa0822df4893ddee948345a2c",
+      "textHash": "64d2e7fb",
+      "reconstructedSourceSha256": "9eff2ff4799adca075f3b7f4af527e89e117ea6486f1cc85e11fb26cf09c73ff",
+      "words": 96,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: Ze’eiri transmission and reversal, synagogue objection, ruling and retained-interest thresholds.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מחלוקת שיש בה כדי חלוקה",
+          "proposedNote": "This first transmission is immediately contradicted and reversed.",
+          "heSha256": "04ccb5c4b957a2703c6a0e981bf96f99a88b618aed2358c38216bd0f17f28623",
+          "enSha256": "7fc4a421a2096355ff3afdbc4f5590fce24bc303f146b25b84899b0a5c86217f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "measure",
+          "heEvidence": "כדי חלוקה",
+          "proposedNote": "The source refers to sufficient space for division; four square cubits is an explanatory qualification supplied by the witness.",
+          "heSha256": "04ccb5c4b957a2703c6a0e981bf96f99a88b618aed2358c38216bd0f17f28623",
+          "enSha256": "7fc4a421a2096355ff3afdbc4f5590fce24bc303f146b25b84899b0a5c86217f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דמקבל בטסקא",
+          "proposedNote": "The final distinction is fixed rent versus a retained operational profit share, not simply the amount of payment.",
+          "heSha256": "288395569375f81acba1111f205e8713fb6f9710f225fcb283669511cc7ea3f4",
+          "enSha256": "e106474e59a90dd885ca9ca24d99d8fc56dbf01545065df8235e44ba1e6b2c86",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "47a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6a3ae84e67518c34884255686645c70ffd4b975785dfa5abd55f74b76a971293",
+      "proposedDraftSha256": "51feffc96c484d60473646d4e2febefbde1b8fbda5d079a45f3bf37abb5c8277",
+      "textHash": "5d25726d",
+      "reconstructedSourceSha256": "ea3c2cee64f6835521f74df0b98d3c6ef4ecc709ab1cfa791f423c1b1e4790fa",
+      "words": 115,
+      "rangeCount": 5,
+      "oldRangeCount": 5,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 4,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "4 pairs checked: Avimi’s question, inheritance precedent and inference, substitutions and future-property dilemma.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "direction",
+          "heEvidence": "קונם לבית זה שאתה נכנס",
+          "proposedNote": "Avimi asks about an owner restricting another’s entry, unlike the entrant’s self-imposed vow in the Mishnah.",
+          "heSha256": "d043734969795398d6dc427d04c74fb8982ca9539cdc9c9019d3a4ee65f8260d",
+          "enSha256": "2ae61af3d295bbe8132f7e642a02b1b67af9f15f5e7533721ec15fcd520c0fdd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בחייו ובמותו",
+          "proposedNote": "The precedent proves the owner’s legal ability to extend a prohibition beyond ownership, not that every wording extends it.",
+          "heSha256": "26742ea97e13cfe3fc3f1c31b494376d5e03e7c095e91c3767b576a8e3437ae6",
+          "enSha256": "2c0c9974f29a5ce56f8cf86c59a26a632de102fdfeaee58cf445626b056c1b77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דבר שלא בא לעולם",
+          "proposedNote": "This is the first possible rationale for future substitutions, not a decisive answer to Rami bar Chama.",
+          "heSha256": "81aed19a5adfa23f466d5a758a947da919a78035d4bd067f6383d68e02c48b27",
+          "enSha256": "e0d963100e5bae3e29648f1a5800d2fd824b0278d9b57a89db951dd5065e73a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "47b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2e0248aff0807db8a504d27285d4df9b48506d149994a784b5709a307ae6df6c",
+      "proposedDraftSha256": "2585609f62086b24a7b7aafa793c7f3042fc979201d55acc8f2cfd5a211a0d95",
+      "textHash": "ffb38206",
+      "reconstructedSourceSha256": "c0e7765cde152c0a9211a567db148481d355a2b1773deaff5f8c0e3d91f70e7e",
+      "words": 92,
+      "rangeCount": 7,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: replacement-growth analogy, debtor example, two rejected proofs and three directional cherem formulas.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "קונם שאני נהנה ליך",
+          "proposedNote": "The source wording appears in the speaker-benefit form, whereas its contextual English witness interprets the husband as prohibiting his benefit to the wife; note rather than silently alter the received text.",
+          "heSha256": "523c183c872cdd9ef92467b619a7baaf747edeea1d9db74a69c757ed438f717a",
+          "enSha256": "a61132cf43495702ce017787f1aeb3538be24118577a63c007f3b56d05d63fc1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ואי עבד עבד",
+          "proposedNote": "The essential distinction is initial permission versus after-the-fact effect; financial necessity is explanatory context.",
+          "heSha256": "0deab91cfbad3be94f9adfc56080123f523f5c918a943c715c209e41883fe5af",
+          "enSha256": "78966805f6dc8695dd65a1eed1456f684baa3bec15123ced0db316d9cc14c98c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הכא נמי לכתחילה הוא דלא",
+          "proposedNote": "The validity of betrothal using sale proceeds does not settle whether use of replacements is permissible initially.",
+          "heSha256": "9e841908f95ea5a56c3968ed113cfdd402ec2700daf82130c6c0428e949e7e77",
+          "enSha256": "7969671970b21527fb51885f805eed4c05129193db05498fa8e5cd8bc3366339",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c5556f24531331e1336c0fb122323eda0dc081240e4dc70d1af9f38520f6fb03",
+      "proposedDraftSha256": "41affa474c6f284d995de3452f4c22472c09730efa89789b86ded50ba6392e62",
+      "textHash": "d6b42e0a",
+      "reconstructedSourceSha256": "67784e1d9ae0af3ec58c9a1ac9535b12ba51a74556f4acc9f9726a95cc5cb0d2",
+      "words": 329,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: national and municipal property, transfer formalities, Galilee custom, Beit Horon gift, reconstructed Mishnah and two alternative Rava traditions.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "והכותב חלקו לנשיא",
+          "proposedNote": "This incomplete clause is reconstructed by Rav Sheshet as the remedy rather than a new prohibition.",
+          "heSha256": "63a66585e57719f504d7fae8329589c3329f302e46c1c03bdc5937ac762a7a34",
+          "enSha256": "996309afa4e673c5ed81098f06feaee742483d81a33928e49f06502cf885cf07",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "idiom",
+          "heAnchor": "לא דברו בנשיא אלא בהוה",
+          "before": "only so as to speak in the present",
+          "after": "only because that was the customary case",
+          "heSha256": "fb32dbf0a56d0813b16fab5330aa36af464b2705e6954d5bd0c04eae1c5b7289",
+          "enSha256": "59f90dc5c57002f3e784a56f03d643461b8859d7e287338ad512d67d6fe41dad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לישנא אחרינא",
+          "proposedNote": "The two transmitted versions differ; the second invalidates even less explicit gift language because the wedding context reveals intent.",
+          "heSha256": "1c60311cf27b86fbc2dc4abed3982f9f13db67cc22dad5cfdce2546040ecd446",
+          "enSha256": "676556460e87f10493724428765af03d2f374645ff217d983f5cc44714b059f8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "54a7d16b5f47c619dc3d7d98bdf44a423b37ef976f932b568bd8c89d33a3f762",
+      "proposedDraftSha256": "2e43f4f94693debe3526473313ddab408e8fbbc61d2019de453acd459df56e1d",
+      "textHash": "290ac207",
+      "reconstructedSourceSha256": "daf1bd17f5f671bfd16c123db3401910c65ba40e48289f5c368673ee12cecf89",
+      "words": 161,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 aligned pairs and unpaired colophon checked: flax theft and conditional gift, Pumbedita and Rav Nachman, Rav Ashi’s two objections, Beit Horon and alternative reasoning.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דהא סודרא קני על מנת להקנות",
+          "proposedNote": "Rav Nachman uses cloth acquisition as analogy; Rav Ashi immediately disputes both its ownership premise and timing.",
+          "heSha256": "53d78ad1d0c65660fc21bf5beb7ac2e730fbf9eb0b3bf715c85b1a588bec7919",
+          "enSha256": "af6d37115d6065ddb977ad072db8be1278c2243f41e896ea4b45cff08e7df317",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "kinship",
+          "heAnchor": "לכי הוי בר בריה צורבא מרבנן",
+          "before": "Only when his son’s son becomes a Torah scholar",
+          "after": "Only when the original owner’s grandson becomes a Torah scholar",
+          "heSha256": "73aab2487b4b2da409a8648ff71424835c25840674a0a80e24ba7481df5a7dfa",
+          "enSha256": "ec55c7ddde882962da4818faa54626bcb5367a30c684a9208eeea77352ebae13",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא לאתויי לישנא בתראה",
+          "proposedNote": "The final answer does not establish the conditional transfer’s validity or invalidity from the inclusive formulation.",
+          "heSha256": "83282f2dbc3e175975fce6e6e989434e671d01bfe82020f58f1392682fc28ad8",
+          "enSha256": "4d522077a0f9144d8a864c11b0897120bd85a32c46309ce3cfcaa94e033ee13e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nedarim 48b g158–g160",
+        "source": "הדרן עלך השותפין",
+        "translationDraft": "We shall return to you, chapter HaShutafin.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "c835c30b3d9c5b8bf75a47b160769e452bdcc7def3d7ce4892a0c6deb7e2fda7"
+      }
+    },
+    "49a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "473d8a47bbe53f30cfd25b84e7c49c62a3657b69ca4660b316c4df94d3da8749",
+      "proposedDraftSha256": "c0ff2e18359c013781c6edf6e8d4b10678aeb959d7ec6673b89668073651b789",
+      "textHash": "8a7c734d",
+      "reconstructedSourceSha256": "00dad32ae229171502c1ccf04898bc68140e6f667c92b2b6254c7f4e0448d52b",
+      "words": 223,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: local food terminology, verse allusion, bread accompaniments, historical physician anecdote and three textual reconciliations.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "המבושל ... תבשיל",
+          "proposedNote": "Two related but distinct expressions have different local meanings, so do not conflate the cooked-food and accompaniment categories.",
+          "heSha256": "9e59c682ee1905040ebaa194326a8a6517bf73c24d5d6f6916677df1bc186210",
+          "enSha256": "ae5f2f14f21f670c6808a91b485705a4f64586ceb5c2c638a0dba55a3b479321",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הא ברכיכי הא באשוני",
+          "proposedNote": "The distinctions about gourds are historical explanations of a textual difficulty, not contemporary medical advice.",
+          "heSha256": "5cecc437bde7382ecd802fe97efc385b9859d76aaf133a665bbfe2dbaf40ff34",
+          "enSha256": "37955333337b776c792d0e971dc25a0c9655434642b71f4fc048a5f6dd268324",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מאן חולין רבנן",
+          "proposedNote": "Rava rereads the sick as scholars in this baraita; this does not establish a current dietary safety claim.",
+          "heSha256": "fa37bfa01aa69f04bf139350e4af4e7d3318c22344c955ffbdb79e111fb7cbba",
+          "enSha256": "a5867995153d87440c176c5577141510887d938410200c95d376af831a39c2d9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "49b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7b0cbcf7a1eb6793158257e4891807a5edf1d309d34a55752ed71a8a173e0ae1",
+      "proposedDraftSha256": "67ac16da1786a1a58a279ba86bf0ddf1c451216171539399812c4a42c35eed51",
+      "textHash": "d8466dca",
+      "reconstructedSourceSha256": "e0df7daca45350a881a20bdd33aced09c2d4d693dab66cb26a7c429309438b0c",
+      "words": 406,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: prayer terms and bracketed variant, Babylonian food usage, dining anecdotes, complexion exchanges, honor of labor, shared garment and fast-day refusal.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "[כמאן כר׳ יוסי]",
+          "proposedNote": "Preserve the bracketed textual reading as transmitted, not as an unmarked part of every edition.",
+          "heSha256": "8ab63545ebf6a6c0d79716ea6295543dc8bca7cec790ce974797b6358e4ec375",
+          "enSha256": "0bfbcad8d2d2456197d8c21b3500eb0c9101affc3326e4c253b1d907760d8562",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פתילתא של אבר",
+          "proposedNote": "The food etiquette and danger analogy are historical discourse, not contemporary digestive or emergency guidance.",
+          "heSha256": "0979d6bb7fccc59d5d3aa12b29e2b563c6b0fb7b1ad08342e70d2e599a801fe2",
+          "enSha256": "ad51a10626eb5a79d2e94f886649938d5c6e8f188664359b39f570712db847c5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ההוא צדוקי",
+          "proposedNote": "The pinned unvocalized source identifies a Sadducee, whereas the vocalized witness reads a heretic; preserve both readings without conflation.",
+          "heSha256": "09f0f23926ae86168660516740354722051ed109f4871f2d83cdd2b6939ce1e1",
+          "enSha256": "b84ecef7f2d45c5eb7465cc8be30bf5a99c9e6b740483e7dffb865932fd5c4a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עשרים וארבעה בית הכסא",
+          "proposedNote": "Rabbi Yehuda’s attributed remark is anecdotal and not medical advice about bowel habits.",
+          "heSha256": "09f0f23926ae86168660516740354722051ed109f4871f2d83cdd2b6939ce1e1",
+          "enSha256": "b84ecef7f2d45c5eb7465cc8be30bf5a99c9e6b740483e7dffb865932fd5c4a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
