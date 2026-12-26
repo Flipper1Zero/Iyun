@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "38a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3a009b411902b3c7dd21fecb57b95388b7c6efac5f34d4f6d249c4993f8b62db",
+      "proposedDraftSha256": "9d11519dc65fe0dd6d32e0fdb791aec5d5c47637f8e67215e298c52060c9d016",
+      "textHash": "9f6e2a34",
+      "reconstructedSourceSha256": "848aec918f27e5b9429762e0971cb42ffaf8bb6f37798d9164082f9af3ab5fdd",
+      "words": 552,
+      "rangeCount": 46,
+      "oldRangeCount": 43,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: reading traditions, Moses’ gifts, analytical reasoning conclusion, prophetic traits and wealth proofs, retention of Torah, feeding Mishnah.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "אם דכי גואל (רות ג, ט)",
+          "proposedNote": "The pinned locator differs from the witness’s Ruth 3:12; the text of the reading tradition is preserved.",
+          "heSha256": "110f83f409c4f384eb0949da52afd8a92c6983cd18c11ae90dac26c232cba453",
+          "enSha256": "157fa33884b32466fda664c19c91989a8a6000b7cebfc31e5da698bae2f59806",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "reference",
+          "heAnchor": "השירה לחודה",
+          "before": "Ha’azinu (Deuteronomy 31)",
+          "after": "Ha’azinu (Deuteronomy 32)",
+          "heSha256": "4bcbe8e2e323152c5c0b6aec8211604fa15f99085f87c48a25f6ff7f981195e1",
+          "enSha256": "a2ae7dc55987063fd1620247134b984b7513f9558d4c754529c4a6e9e5bd2746",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "חמשים שערי בינה",
+          "before": "Fifty measures of understanding",
+          "after": "Fifty gates of understanding",
+          "heSha256": "0e43bc948b59b00ce72b59277ce3c28a2db3fd0528bd78291d42eabd2980a6fe",
+          "enSha256": "3430fcd763551a53daae8381f903caa9ac3ada91bb1afda0f46702e4738e5f62",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "38b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cc6ade485dd17d8b63199037a3425fa5674bba6cbf1c9052df9ecb8503dede40",
+      "proposedDraftSha256": "fac3d23ea4090f0bd5f2adfff493a5f3f90b722669d8fa40687acd7d861326a5",
+      "textHash": "80e43d67",
+      "reconstructedSourceSha256": "afe6b0189eea291096a8343528d12b8c7f523c61f4de66d402c07a9119dd0884",
+      "words": 207,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: animal benefit counterargument, marriage consent and directions, minor favors, cup terminology, historical labor category, visiting and treatment distinction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הרי מוסר לו שפחה לשמשו",
+          "proposedNote": "The Gemara uses a historical economic analogy as an objection; the resolution explicitly requires an adult daughter’s consent.",
+          "heSha256": "a7c72d656c8e1f14ce7bbf685f146bac8c00b1212efe71d20abbda6d90c58577",
+          "enSha256": "c2ad3f119c74d26f739c3681f1cb40940b33176664acadd7ab3f6e3a6aa1b7cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ובבתו בוגרת ומדעתה",
+          "proposedNote": "The adult daughter’s own consent is the essential distinction in this legal analysis.",
+          "heSha256": "873efdaec8c8ade0284dd9291f9646044e7ceb05080b2cb30ba908ff915c6778",
+          "enSha256": "2cd9b441676980e81777273ed26304dc59fb88cce7cc3561caf677072a82eaeb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עבדיו ושפחותיו הכנענים למנחרותא עבידן",
+          "proposedNote": "This is a historical distinction about feeding in a society with enslavement, not an endorsement of slavery or a claim about present-day persons.",
+          "heSha256": "9f04f1c4890b95ad4b2dd96f495593d77642820db2be0353496fc924de3bc142",
+          "enSha256": "762c076ae5098c99549e605ebff1ab0dc33d1cfd212e1d2c976a8b92ef81ba8f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cbf06f60da4a6752c45bd04e9b131883f0c33216d516650b4e6610307dc5fd75",
+      "proposedDraftSha256": "f95531b75019fd3082e614780d696f0a0e6d93bf37baa0f200419073dabbbb06",
+      "textHash": "cb173d66",
+      "reconstructedSourceSha256": "cdd3fac083cfdc2566960738d3bcceaa697201fbb498f38de72df67cd861900e",
+      "words": 152,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: directions of vow, paid sitting/standing, alternate precaution, patient welfare exception, son’s illness, Shmuel’s response.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "direction",
+          "heEvidence": "נכסי מבקר אסורין על החולה",
+          "proposedNote": "The visitor’s assets are forbidden to the patient under Shmuel, whereas Ulla reverses the direction.",
+          "heSha256": "8388c6985124d9fcc9a585b0b191b38df1bf5f4677314c2b20c86764b860dcac",
+          "enSha256": "476e8f88bde231b0c1c36349ef8bcd015b6516ca99e5a2bc558e5971ba39ef9c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "דלא אדריה מן חיותיה",
+          "before": "enables the visitor to meet needs pertaining to his continued existence",
+          "after": "enables the visitor to attend to the ill person’s own welfare and continued existence",
+          "heSha256": "3310f801519ad87237c5ac2e8b0b6a8d9d455bdc9dc4c9671b22fdb35989f3af",
+          "enSha256": "4904c9e116ed75504aa68f89e6b18e86aa9ab66cd67434b2ccd0b8742202e143",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חלה בנו שואלו בשוק",
+          "proposedNote": "The baraita distinguishes the patient’s own needs from the son’s illness in this vow-access case, not whether the son deserves care.",
+          "heSha256": "bd490fae7b25d34eeed1f8cd5796db046b45a03049a53e8f398dedd3e62e8ded",
+          "enSha256": "f0fb37a5ef9bf8c162a910bc43106175102b5dd79882eee5320ccc1d18d8ac6d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b3d7adebb72be69bf989a87cd7d89fc7f6e32e19fb9232ee711999266f4e770a",
+      "proposedDraftSha256": "cb2ffba554800700c4e89d1ff501232fc77735cd140bec80f26f7cbd6d230e65",
+      "textHash": "ab22eae1",
+      "reconstructedSourceSha256": "68411048b2a32e7e911ef49bf05770f603428bfd72f3f764fa917d77bb74393a",
+      "words": 433,
+      "rangeCount": 46,
+      "oldRangeCount": 46,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: visit allusion, seven primordial phenomena, revised creation homily, luminaries, visit extent, suffering analogy and sequential dowry arithmetic.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אי הכא לא מקרב פומא",
+          "proposedNote": "The ultimate interpretation involves bringing an existing opening near, not creating Gehenna or a new opening.",
+          "heSha256": "ce4c5ed652a05e879dc996287514b034952ee01cb72a20609d497b9f994cf813",
+          "enSha256": "f357eb59e2f722b6673752f3c024842216f4ce429d9ae72e36e45d75d4cb8c49",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אחד משישים בצערו ... ובבן גילו",
+          "proposedNote": "The fraction and comparable-visitor condition are a religious homily about care and solidarity, not a scientifically measured treatment effect.",
+          "heSha256": "29240cf51c7cf6fe2bfea5b1371558b90e48a8eb5b11451377dadcc45a5e99e8",
+          "enSha256": "796cc44d8bcbb17122e08a74fe984639a6f0d60d21a4fe495ac8ae2315417a7d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שניה במה ששיירה",
+          "proposedNote": "Each successive tenth is calculated from the remainder; the daughters then divide their pooled amounts equally.",
+          "heSha256": "22bceabb3a51aab564571432889da24303cb63a8c8a5ad96edaa232ec8a1a0d9",
+          "enSha256": "d1d4d2c9c1ad3cc1c578be0e03025ae68faa170ea3c00aa263e23e7b6846a64d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9443c0e6993374e04b543e939035e26172d06fee33c94b89d6cd6ae121ac4511",
+      "proposedDraftSha256": "ddafa7ee57a06bff7f13e90b76c45043e5cf782e6e8140dca5cfd2f5c081ee25",
+      "textHash": "aeaec224",
+      "reconstructedSourceSha256": "4a78fe79756c470281e95c706669007f536ba8dc4b1a02bcc7fc8f1b06db7ee8",
+      "words": 430,
+      "rangeCount": 33,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: Akiva student, Rav Dimi’s causal explanation, prayer narrative, reward, advice, historical visit timing and water discussion.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שימות ס״ד",
+          "proposedNote": "The suggestion that nonvisitors pray for death is explicitly rejected; the concern is failure to offer prayer and care.",
+          "heSha256": "4778cb7e30f0b51eff14042f6ae761073944e98f5a629ed235ea589c789cff13",
+          "enSha256": "c73ce902bff7a608667bb05c9c55df4e0a88b405c8544c8f8dc957384f37ce95",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "שריפו את צרעתו",
+          "proposedNote": "The Naaman narrative concerns the biblical category tzaraat, not necessarily modern Hansen’s disease.",
+          "heSha256": "19aa3f927a1afcc5407e526181fc29c5d08ee2d620bc47222ba226f1de0533e8",
+          "enSha256": "d15b080ae89a79875350c81b5ec6ac315df525edf8752fca199841baf53b0073",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לא ליסעוד איניש קצירא ... כי היכי דלא ליסח דעתיה מן רחמי",
+          "proposedNote": "This historical advice is about sustaining prayerful concern, not current clinical rules on when a patient’s symptoms will improve or worsen.",
+          "heSha256": "c2c1057df61e5de81124ab26330584b0b5804c700723fb911e44c744ae0fb43d",
+          "enSha256": "a96d4a892655e58eb5cb9af02aac93078c4f6fab3806182cc56a125ba330fb67",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5215155338acd975c34a2a9a44d39a9f8288b9818fdcef2cfafd468e02a0b6a1",
+      "proposedDraftSha256": "0c69c18f128e42ef746fd38f910dbe42f2c9aa772a435002c88fc73d2142ce7f",
+      "textHash": "125ca546",
+      "reconstructedSourceSha256": "a058377b5461374a9a04e005d4801c3408ff193e4c0996590bf2f782f38e7277",
+      "words": 36,
+      "rangeCount": 6,
+      "oldRangeCount": 5,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 3,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "3 pairs checked: flowing-water qualification, historical bath arrangements and beginnings of exile-kit list.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אלא פרת ביומי תשרי בלבד",
+          "proposedNote": "This is a particular ritual-water classification attributed to Shmuel, not a safety assessment or drinking-water instruction.",
+          "heSha256": "89a81735bf4e4d3013b17081c133cfe9c99d8a3325021785db4f0698ff883734",
+          "enSha256": "e3d6f2d82aa87138e3ff5c595ee418d25a58a7f4031931d8f692928a5f580c79",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ומפצי ביומי תשרי",
+          "proposedNote": "The mats relate to ritual interposition in the narrative, not a claim that immersion in the river is generally safe.",
+          "heSha256": "84a1eeadaeb93eb6c75f125f0747eb1355c5b868e9debbbe7871efc63f66d10f",
+          "enSha256": "9156c455c1218f0198d98a6c63d55052405c69a0d06565c9b1b6c9bfa9566989",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "זו נר וקערה",
+          "proposedNote": "The list does not end on this side: the rug is the first word of 41a.",
+          "heSha256": "bda3a8fecb0d6f1974e8bff5c72990fef2d8db026a461becadac535ac958fb49",
+          "enSha256": "e07ccb095962d14467ba26831191307e5c845abfeeb5cfa90c08667e60c6487f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "842438ce37f4810a0362f7d017ef73db45d4395a3752d3c3358a7811dc3fa149",
+      "proposedDraftSha256": "b43071d694e32e8a348ab79acd39589dc21479a65991f7482a644a6fb0d5d945",
+      "textHash": "8fceb66e",
+      "reconstructedSourceSha256": "35986be054fe2475f42f2513cb8a04548e869410f6ef769ff918d45a6396279d",
+      "words": 417,
+      "rangeCount": 26,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: exile deprivation, wisdom, recovery homilies, lost learning and restoration, judgment narratives and historical illness discussion.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מוחלין לו על כל עונותיו",
+          "proposedNote": "Recovery and forgiveness are linked in religious homily, not a claim that illness reflects personal wrongdoing or that medical care is unnecessary.",
+          "heSha256": "f25cdfc3a666300cdbf834b26dd53258bd7dbedf3354cf2768e30038cbb5a970",
+          "enSha256": "7cdac34ead48856f66648a251e10c070151ad83f187dedb0c426104f818af510",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "והיה כל מוצאי יהרגני",
+          "before": "since God sentenced him to death",
+          "after": "after the divine judgment described in the Genesis narrative",
+          "heSha256": "39998e8fdd65373ce160d361ce94bb0a61b89bfe968e1e537bf1ef2768fe8c1a",
+          "enSha256": "a9f9b585d12011ccec85cac106c16ba48ca778b52fde91541459d0ba3eea5814",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דיבורא קשיא לעינא ומעלי לאישתא",
+          "proposedNote": "The ancient rationale for visitor restrictions is presented as historical discussion, not medical instruction or a substitute for appropriate care.",
+          "heSha256": "782e427af3e302afd2766eee47f40d9d3d94314e21a6fcaaf7bd6d5aaf5e630e",
+          "enSha256": "b1d01debfb43478caae6178d7f3b2652a075936c58b1bc973835340dac55756d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2c58ef715913cf7333becfdbf26e42d0d3aa1ecc7f676dd74e3a5f9be25e6f30",
+      "proposedDraftSha256": "85397f34122d5ffd35ed33f6816b3ce84b10c295c790092c1bf090b4f391a82c",
+      "textHash": "2ea4b57c",
+      "reconstructedSourceSha256": "5d498e436ba808f87ecbb7203ef15460e7c80e11a4e6b7f93a677978ec15e049",
+      "words": 271,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: old fever and food claims, illness terminology, personal versus animal care, shared bath/bed and food, near-versus-distant agricultural work.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לא היא ולא תירייקה",
+          "proposedNote": "Rav Nahman rejects seeking fever and its alleged benefit. None of the fever analogy should be treated as current medical advice.",
+          "heSha256": "9e2ebc79577e55773b909fb4e4d1e1c3adf3b91e2a11c9f48dd096cc626077bf",
+          "enSha256": "b051333a31e305b54bc4f5b8d9fbe90b5608b39712db0836e15bd0625b95db6a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ערסן יפה לחולה לרפואתו",
+          "proposedNote": "An ancient food-remedy claim and two lexical definitions are reported, not a validated treatment recommendation.",
+          "heSha256": "8c6b6ef109f81cddffd7016cba57430b989f1624b1388bdd9374379cc2012c4a",
+          "enSha256": "3e6e6e191366f4ce39e802a26eb5a11bc7387baa58a3274004a2b9898eaa5d98",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "רפואת נפש גופו רפואת ממון בהמתו",
+          "proposedNote": "The distinction in this vow analysis is between personal treatment and treatment of property; it is not a distinction between mental and physical healthcare.",
+          "heSha256": "b02c94328fb7d2241e90402498b11c00a875dd75c56a19f4c2706d4277e51443",
+          "enSha256": "7dd629a137dd7c09a086db0c1498b5ffdcb83cb4b76503e2e2805963b5a9a880",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
