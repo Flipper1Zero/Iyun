@@ -1,0 +1,349 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "98a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "30da8c97f0cbe147f3f3220b633b33968af353d626f1cb3817468814a1a894a8",
+      "proposedDraftSha256": "d062ba45bbc6080dfb939b54a8698a4b348e59829d751d5c12e339332f174089",
+      "textHash": "7da80c31",
+      "reconstructedSourceSha256": "ff613af5b928b4ebca62032ef6978df026059c35a1809006450ed3c8a399757c",
+      "words": 410,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs and 25 ranges reviewed; exact thresholds, unresolved earlier count and alternate transmission retained.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "provisional-argument",
+          "status": "note-not-correction",
+          "proposedNote": "The counterargument disputes the inference, not necessarily the underlying law for eggs without a chick.",
+          "heSha256": "c34b64434ede6130ea7752eb0f38c8590b538f149a8a9b5c783f2e3e3e810779",
+          "enSha256": "b64a3c81738719f717aa0c37845a537a946d5540bbb39f1db06ce45d64512484",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "attribution",
+          "status": "note-not-correction",
+          "proposedNote": "The names Asi and Ashi differ in the source itself; do not silently normalize.",
+          "heSha256": "ffa03b2f9bb284f222e635f7989828d6f1ee4969da876645c99433dcf3d88f2c",
+          "enSha256": "4b6f47af4f79bc90d860bedd830c33ad6cfcc4d048fffb84e096ef8d0d86370d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "counting",
+          "status": "draft-correction",
+          "proposedNote": "The explicit version places sixty or sixty-one permitted eggs alongside the forbidden one, for totals of sixty-one or sixty-two respectively.",
+          "heSha256": "b5b060e3ccfc173e9d46edd6d08273833f9a54e40d3a28aec92d09ff1160d38a",
+          "enSha256": "2754d75b523e663bb8c2934a2662588d7fc227b08d5afeb10248743c2941423f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "98b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8258b738e0cc6ba3025e2e6f7520415f2fa71a230c295bfdc8720e3bd2f16162",
+      "proposedDraftSha256": "51e0670417148ccec2005b06a1dd00920b2cb00e37c497350e602923c12840fe",
+      "textHash": "52fff464",
+      "reconstructedSourceSha256": "ac537133054c08780917b3a1bad12e1a55862cca7df0ffa23d93974463e56541",
+      "words": 184,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs and 16 ranges read; two formulations and two interpretations of exclusion preserved.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "ratio",
+          "status": "note-not-correction",
+          "proposedNote": "Distinguish the two computations: bones with flesh versus flesh alone.",
+          "heSha256": "acd4bd0b3e3ad36a4d5f87c466ea12e44a64e87c66dfbe09a62bac0e2c57da7d",
+          "enSha256": "8fd85023745e54f953ad8b91ffcf6bb1f5dfe2a374478f2e2975d278bc4003c2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "exception-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The foreleg exception concerns the deliberateness of the ritual case and is not generalized as permission.",
+          "heSha256": "823ec4596d190ad2ef8daa0007bbc7e2cc959e055355fd2d3690a9514c66d682",
+          "enSha256": "e7324dc492324177685d2a08b48ae9a965a6444481b464e4fa5db88a3e5a811b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "99a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e029b76a8d9492e4f1ef31cf391b11ad98ff619c96e41fd768f99e7e3520269d",
+      "proposedDraftSha256": "fa7d2229ff8df05ae1e34f1211e85c02c2d86c01e8bd0e805003a16b09ffd1c8",
+      "textHash": "5a89278f",
+      "reconstructedSourceSha256": "fb86deb824a2bf7e3e911ea95556516fdfc2ce3f8378a28853e88ed6ab4b561d",
+      "words": 152,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 9 pairs and 13 ranges reviewed, exact exceptional cut-surface reading and Abaye’s proposed inference checked.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "The comparison to majority concerns why the exceptional foreleg can supply a stricter ratio, not an unconditional ruling for every mixture.",
+          "heSha256": "1b5a065948b7788f3cb3eb6a303d307fa85a79c8c26823c0c88d2d794bdea2a5",
+          "enSha256": "13e17d4fe93fe695b8d4064160d0be1f202bb51e0d515800431385a02aa20949",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "counting",
+          "status": "draft-correction",
+          "proposedNote": "Preserve the mishna's expression of raising to 101 without treating that expression as necessarily 101 extra parts; the following debate differentiates 100 from 101.",
+          "heSha256": "9b242e823ce810508578dccac25cd61ef945a723e422db326309fd934203c7e7",
+          "enSha256": "7024a18ca2e39e875dc7f87bb037683b0a0118530ce9c40f16b3317b6cc7dae6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "99b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2c77bdbb8883a7d9d4f9b47e852794e34757d261f261fc761ec8c20ca600c547",
+      "proposedDraftSha256": "e7132e97c10a029dc4712e821f43b4bf8c1061ed906d52835928dfe737d83f85",
+      "textHash": "a5e81703",
+      "reconstructedSourceSha256": "5b9e4c477fbdc2f2a5a253d48af38f524a7c0be05bf8678da8a694711b4d9262",
+      "words": 226,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs and 21 ranges read; distinguish established ratios, potency explanation, and final flavor ruling.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "historical-flavor",
+          "status": "note-not-correction",
+          "proposedNote": "The potency example and brine ratio are ancient legal measures, not universal modern food science.",
+          "heSha256": "e55280d2345206e211673d3c68a8f50c85e65ee97ad181c890b1cddf7a999d37",
+          "enSha256": "0e3d1f906cbf994d24f832a1638951552b24c2b4dfec6dd61b3b868e8448c4db",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "final-ruling",
+          "status": "note-not-correction",
+          "proposedNote": "The explicit final ruling follows the lenient position even though Rabbi Ami disagrees personally.",
+          "heSha256": "240e752f3624ae093c6922e45b1082822f2c3f5c454900e9141a148827cb67cf",
+          "enSha256": "44502a2183804f71ccf7bb276300ac9018b79cc2042d992f7504c2c1d4486db4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "100a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e7d8b80d1aaa2327cba5ebdc96c95c6a9701f73553bf1c39fa48ffd11f8bacb0",
+      "proposedDraftSha256": "254312d89150ef842e06efbab6dda086c2d4fddda95c9404b47546071818dbf2",
+      "textHash": "4a514dcc",
+      "reconstructedSourceSha256": "f9e501718bf4ccd2a3117726a65c0abb5c5190b93574c8474b7a471d4f06b755",
+      "words": 134,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 9 pairs and 12 ranges checked; distinct independent significance categories and two answers preserved.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "legal-classification",
+          "status": "note-not-correction",
+          "proposedNote": "The two readings are items sometimes counted versus items always counted; serving-significance answers the narrower view.",
+          "heSha256": "e52bba8c948d4365c161c06e5aa7072703c22232a5112976f8fdd61f3086d922",
+          "enSha256": "f309b02cd7183e0f248e9a26e609937366db0340f4833f61011e6f9a333036df",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "alternate-answer",
+          "status": "note-not-correction",
+          "proposedNote": "Abaye’s scenario removes the initial forbidden piece before additional pieces are introduced; Rava supplies an alternative.",
+          "heSha256": "ad79c3670bad5258b81ab1f9cc5a8853d7c1b4a5df6261dcf1a213c791e1721e",
+          "enSha256": "aed1d6eeec59ec92d1bb5352ebbf9e48e7d9eabe2ecf6a5fe37c883fb674e5d2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "100b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "31f073c610235ee23e6bde4a990fe1700646b163cb9179c5351bc3f4dfa49d8b",
+      "proposedDraftSha256": "d009eec985f44aca02898ae1b82625a9b13436b0902ffdf2e20f0e26703fa279",
+      "textHash": "705e351e",
+      "reconstructedSourceSha256": "fe2bac2f4f4243cd85e50043f64514edfcb4acc635a9f027bab6a50fd27d6cb6",
+      "words": 275,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs and 16 ranges read; distinguish scope and order of bans, fetal exception and final alternative.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "provisional-reasoning",
+          "status": "note-not-correction",
+          "proposedNote": "Simultaneous onset is proposed and rejected; the final explanation invokes a broader scope.",
+          "heSha256": "84bb2d32a0c09542665f80efa6b928f4bbe02b02007ab74ab5d44184c6b1c6c7",
+          "enSha256": "62aa7d8917f0d69bf25a195eee5ea6d826cfe851ba3a129e80915af3dc1f48c7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical-embryology",
+          "status": "note-not-correction",
+          "proposedNote": "A historical ritual-impurity classification does not establish a modern anatomical developmental sequence.",
+          "heSha256": "26ffc661b6f9d6dc65af7916c3f09070375d5dd4441100ffcd0f7ac8f17b4eb6",
+          "enSha256": "118bfeb2b32a864cc4f7d6a66b17f14cdab3641320aef3de91ea53c1817cf028",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "historical-scope",
+          "status": "draft-correction",
+          "proposedNote": "The broader obligation rests on Rabbi Yehuda's account of Jacob’s descendants before Sinai, not a generalized current obligation of non-Jews.",
+          "heSha256": "ff1ee13c5e26c2847df761411965dc79436932dc4b1385ffcfd7b10bcc550aee",
+          "enSha256": "d09fc4ec0a062a97b5e7b48b19c080b87a3950c00bd37db7b8351fef3279050a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "101a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b6e0a113d9f254292af253978182f336f4a6427dc110f7119e695fca474a9ab0",
+      "proposedDraftSha256": "5dc2d7f130a092a02a1455f59f6ce3e4834ca0615a73df599e9bae1988d8381c",
+      "textHash": "f2ba9fa0",
+      "reconstructedSourceSha256": "19794eff05eb151d8e4e73135704db3e34b4ecd0d5b73a43368384a2bc440568",
+      "words": 260,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 pairs and 15 ranges read; relative severity argument and chronology confirmed.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "The exception concerns the species for which the individual nerve prohibition applies, not a claim that all prohibited nerve consumption is exempt.",
+          "heSha256": "121007b72f5de79b2165ebda8846c48d91544c17dc74f21cc4a8a71dc24055fd",
+          "enSha256": "8bf8f08c316870e35a8210139eff65df1f3baaa1652d89668dca5c7f5ef9901e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "chronology",
+          "status": "note-not-correction",
+          "proposedNote": "The agreement concerns bodily impurity preceding meat impurity; reverse order produces the dispute.",
+          "heSha256": "20ec997f83e190041c8475a820fc92fb8effe65309676058a31dc21b696cfad0",
+          "enSha256": "dfeaf003404945d8ecbc2304e2d19e715e5c8bf1cc7ed1bb8f50adc5a9618e71",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "101b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ccff8390c48b978974f3b76657d66da59e96808e0ca3f2ea9fffeae6c61d70b9",
+      "proposedDraftSha256": "1486230d7172f0424fa9d2dd77e7230d5ded8b59c6c642d4f5c066d7ce9475b1",
+      "textHash": "3b3ead8f",
+      "reconstructedSourceSha256": "2493a0c7a45ccbdc34bdeb4f15e95d43cc1600256655543810dacd3198a55106",
+      "words": 256,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs and 15 ranges read; sequence, rejected calendar priority, special historical year and Torah chronology checked.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "attribution",
+          "status": "note-not-correction",
+          "proposedNote": "The revised attribution reverses the opening baraita’s two named opinions.",
+          "heSha256": "6c6c378c97c51ed16d083b0fc61918810451ce1a57815a4d05b57b56922097c2",
+          "enSha256": "14cb291aa4f95dac443c8ab14c373071406391e7713dc1e893bc80e4d95075a2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "historical-scope",
+          "status": "draft-correction",
+          "proposedNote": "The asymmetrical offering rule is confined to the described persecution year, not ordinary concurrent Shabbat and Yom Kippur.",
+          "heSha256": "f9b531ed94eb3dcedec99bc386782f053215a63a10c9c3d94cbe442c6779e08f",
+          "enSha256": "8c6b3ad5727e45325a4bc202e1ad842b9e8d0a00f0fc2e1584fe474622f6fb5d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical-law",
+          "status": "note-not-correction",
+          "proposedNote": "The discussion is a prohibition classification, not a practical method of harming an animal.",
+          "heSha256": "211ea675d206f4d8b3247165287ef4d11de537785ab72d0c2a1fac6d4ae77c24",
+          "enSha256": "67e48184b979bf1a3e4219d34d47f2c62e994bdade3935ab7a81a0c72a5b2595",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
