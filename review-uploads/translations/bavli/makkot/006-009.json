@@ -1,0 +1,449 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "6a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "756a8e19109528fa96e347bc5a1911711e118946405ce927794f93eb5f7ea23b",
+      "proposedDraftSha256": "f08e76b389e6941f5c67f6353ed878e5f8edaf17b84a766f2c6ada00dd04d2e2",
+      "textHash": "bdea1c2d",
+      "reconstructedSourceSha256": "ffdf2d399dc0642e8b0eb7ea278789304e9ab0878d4656f794e723e44c82821e",
+      "words": 185,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Checked warning participation, chain timing, excluded event participants, observation versus witnessing intent, and competing rulings; stale claim of reversed speakers removed.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "provisional-reply",
+          "status": "draft-correction",
+          "heAnchor": "מלאחריו",
+          "before": "A murderer is executed only when he killed the victim from behind him and the victim did not witness his murder.",
+          "after": "The initial reply posits a case in which the victim did not see the attacker; the subsequent discussion rejects this as a sufficient explanation.",
+          "heSha256": "fb0aa685221970015823915c95297a6f124dcc9e73690bc3f8cf10b003e39d45",
+          "enSha256": "5c67de48e5739e3778ad75dbc6a011d9549ea8fafceb6a8932d24013c852726b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "provisional-reply",
+          "status": "draft-correction",
+          "heAnchor": "מלאחריו",
+          "before": "The sodomizer, too, is executed only when he sodomized the victim from behind him, and the victim did not witness the act of sodomy.",
+          "after": "The parallel reply posits a case in which the victim could not see the offender; the next objection requires a different explanation.",
+          "heSha256": "6314134058a97c91f7958dbb3c58702e5f16713341166928f06dbddee06dee0c",
+          "enSha256": "75a0d094f48fb2ca45513bc6144fa53bfa7997e953a2f2899e7abbbd7cb5ff5e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "intent-at-event",
+          "status": "draft-correction",
+          "heAnchor": "למיחזי אתיתו",
+          "before": "Did you come to observe the proceedings or did you come to testify?",
+          "after": "Did you come to observe the event or to act as witnesses?",
+          "heSha256": "a79599b84082fa1228482a03b9607a2339d50e434e9d43a669ca256231b3d6a7",
+          "enSha256": "ce6bf06b2348979068115fc15e332b4287df28f2243f9e971f4748e9b770d715",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "observer-not-court-attendance",
+          "status": "draft-correction",
+          "heAnchor": "מה יעשו שני אחין",
+          "before": "It is certainly unusual for those who witnessed the murder to not even attend the court hearing.",
+          "after": "The mere presence of related spectators does not invalidate the witnessing group.",
+          "heSha256": "a79599b84082fa1228482a03b9607a2339d50e434e9d43a669ca256231b3d6a7",
+          "enSha256": "ce6bf06b2348979068115fc15e332b4287df28f2243f9e971f4748e9b770d715",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "6b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e69cf7f701c8945ac5860b939b7d982aed4c77b0a9f798a0bac79f0bcc25240a",
+      "proposedDraftSha256": "74b74baffaed0934a52198756f84d64adb06e44179d9c436a46b8374f4977c59",
+      "textHash": "f50c1192",
+      "reconstructedSourceSha256": "95bd087015a1d6c2fbc424903a704e93aee48e6996151ec2e4e570efbdc38a78",
+      "words": 350,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Checked split testimony, warning, interpreter objection and resolution, and distinction between capital and monetary testimony.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "premature-conclusion",
+          "status": "draft-correction",
+          "heAnchor": "אוקי רבא תורגמנא",
+          "before": "Rava installed an interpreter between them and heard the testimony through the interpreter.",
+          "after": "Rava placed an interpreter between them; the Gemara asks how this was consistent with direct hearing.",
+          "heSha256": "e5212b2391918ed1cef232c572fbd13629dfc080d4f1fc9721b3b25587ce51e6",
+          "enSha256": "2fdc03408dd8dbd5e33a7989b93ebce1222aa1bcb3a5495950d7e9b8ac649aa1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "scope-of-ervah",
+          "status": "note-not-correction",
+          "heEvidence": "ערוה",
+          "proposedNote": "The ancient legal category is not limited to familial relations; the example concerns sustained prohibited intercourse.",
+          "heSha256": "bb0489ffea0bdb5ec0975564788330b61e27ff87738fec5e9335ed5f9971f956",
+          "enSha256": "b8f51e6223ed7ec194570a05205aa393b13b3f82178f783b9cc70f4a2e1693bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "implicit-referent",
+          "status": "note-not-correction",
+          "heEvidence": "מפי עצמו",
+          "proposedNote": "The source does not expressly name the person referred to by himself; preserve interpretive attribution.",
+          "heSha256": "d23f64c813fa4d98c4432df4eaede7f955ff292b7a7fdd9cbc973ba7b5cdcfee",
+          "enSha256": "d84d919874e222f265aeb4a79df4a03a4c1ffcbddaf9a750b5e11a0027b094c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "27f13836bbf785818f4e577e6ab80d542a18fbb73d5ef410655ccd547e985e89",
+      "proposedDraftSha256": "3bc24cffae7aae2830ee510a3e455e1561e40f5794e007f6c15aa77c78d172c5",
+      "textHash": "fa5172bf",
+      "reconstructedSourceSha256": "eb1872294bc399c69e69021e307a37a5fcaec3bc2ae823acace474ff7ae107d2",
+      "words": 354,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed guarantor, transfer of judgment, court jurisdiction, unresolved severity threshold, stringent evidence, chapter close and next Mishnah opening.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "unresolved-reading",
+          "status": "draft-correction",
+          "heAnchor": "אחד לשבעים שנה",
+          "before": "This categorization applies to a Sanhedrin that executes a transgressor once in seventy years.",
+          "after": "Once in seventy years; the Gemara later leaves the exact implication unresolved.",
+          "heSha256": "2a93002e33308686016b7202106e2f2b3b9827aa34f194db8affc9cae9c44de1",
+          "enSha256": "3a81608e17389eea3ab3aebb94e76bb2bb1e1fb34129e041d914286187986a6d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "unresolved-reading",
+          "status": "draft-correction",
+          "heAnchor": "תיקו",
+          "before": "This categorization applies to a Sanhedrin that executes once in seventy years.",
+          "after": "Once in seventy years; the precise implication is the question that follows.",
+          "heSha256": "07e7c8c558be63f8f9f5f9232cb1808ce94c05ba1790b47fb6cb9b271dd98a67",
+          "enSha256": "42ec92cf67581bd04296dabe5a0726cbcbebd4451152cc6c2a13f255e6d41177",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-legal-category",
+          "status": "note-not-correction",
+          "heEvidence": "טריפה",
+          "proposedNote": "The cited ancient judicial-liability category is narrow and does not deny the person’s life or dignity.",
+          "heSha256": "b8fbcf460021b20489b32c71e94defb1bf3851dc4b79d9cb322aa4a773704723",
+          "enSha256": "8a92a764c87e17baf0e0bd0aa5046510a6fa3379e7cac494f340b7e524cd7b57",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "scope-of-ervah",
+          "status": "draft-correction",
+          "heAnchor": "הערוה",
+          "before": "with a forbidden relative",
+          "after": "with someone with whom intercourse is legally prohibited",
+          "heSha256": "7d02ab124b8666687b77a935d63e1023ab4df327fba476eef597c49bbc5e934d",
+          "enSha256": "57e0cbbcd4300ca15a0c843bfb7ece51980549233d0db263fa0f8ef5c939a64b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Makkot 7a chapter colophon g306–g309",
+        "source": "הדרן עלך כיצד העדים",
+        "translationDraft": "We shall return to you, chapter How the Witnesses.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "749c9c723f466ca7e47b2772c7bea50daa22773f2de06a39cf71446152f8a36d"
+      }
+    },
+    "7b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "63fe230e4fb52010c7e8abfd6cb05689b84f525fb7148d75631e75cc6256b6b8",
+      "proposedDraftSha256": "bdec74fb48d191f168e0ade3b07b482f47be10ac2e9964982815751714174c4a",
+      "textHash": "45483cb2",
+      "reconstructedSourceSha256": "d105e69399622b77eee6527c2ffd08e4a7783a7f9861afbb85339b58ec3fd31f",
+      "words": 452,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed intentional versus near-intentional killing, mistaken permission, direction and rung, butcher liability and written/pronounced reading dispute; old English reversal claim removed.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "neutral-unintentional-terminology",
+          "status": "note-not-correction",
+          "heEvidence": "שלא בדרך ירידתו",
+          "proposedNote": "The English already preserves the opposite outcomes for ascent and descent; earlier draft criticism was stale.",
+          "heSha256": "8a87c5afd6589ae03486ee01a4ed44e14188ed0d015372f31c1c11fbc7a3ef6b",
+          "enSha256": "90869df814f56d11815e0c9fb30032f12bdefc6bcf5f3ff6feba1c4fbe72f4a3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "access-context",
+          "status": "note-not-correction",
+          "heEvidence": "יער",
+          "proposedNote": "A forest here illustrates a space both people may enter; the analogy does not require claiming all forests are ownerless.",
+          "heSha256": "a11ddf4eabfc28e1db8b69e875de5a50e5f32c1a9f48c35639c8b868be593c11",
+          "enSha256": "c497996c855d6ed327c71164670658141e5a28b9fa447fa52767df9a56e43842",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "civil-versus-exile",
+          "status": "note-not-correction",
+          "heEvidence": "לנזקין",
+          "proposedNote": "Read the civil liability comparison in the specific rung case rather than as a comprehensive rule.",
+          "heSha256": "4d61303bcb4760d02904544a1276843e71367611c7e29886fa0b90695b49264b",
+          "enSha256": "c2e7dc97fb0ac42cfb626035786f73454f5cd3bfe5131cba189716d484adcdd6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "47c8beef7a09fd1c2c91057f520ed5db71671896e1816ee0f8b9ce8d261eab6d",
+      "proposedDraftSha256": "a7344daa5ff07e689638d115620b29f7e8737a9cf9c6dfccd66dc5d5ef153735",
+      "textHash": "18961c81",
+      "reconstructedSourceSha256": "346b161656107df7ee2fe1f87d8d0602e50a6e056a44607584f04aded3b36c7b",
+      "words": 483,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed written/spoken reading, direct versus secondary force, permission to enter, movement after release, optional woodcutting, and intermediate risk classification.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "near-intentional-not-purpose",
+          "status": "draft-correction",
+          "heAnchor": "מזיד",
+          "before": "He is an intentional murderer.",
+          "after": "The Gemara initially treats this conduct as too culpable for the inadvertent-killing category that entails exile.",
+          "heSha256": "314a78373989ac1a99ab7767532f9cff0b831bfd38f4de2de2d8f83635e8a4c9",
+          "enSha256": "c2c22ab4fb67cb2e664179c1d392f5bcaff602d90ca52d43b86de224c00edc39",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "negligence-distinction",
+          "status": "note-not-correction",
+          "heEvidence": "איבעי ליה לעיוני",
+          "proposedNote": "The objection concerns the failure to look, not necessarily an intent to kill.",
+          "heSha256": "314a78373989ac1a99ab7767532f9cff0b831bfd38f4de2de2d8f83635e8a4c9",
+          "enSha256": "c2c22ab4fb67cb2e664179c1d392f5bcaff602d90ca52d43b86de224c00edc39",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "heEvidence": "יצא האב",
+          "proposedNote": "The ancient exemption being discussed is from exile, not a general authorization to inflict physical harm.",
+          "heSha256": "29069888671f1dc15f19b52210777042cf7a477fc1f4342bd9d579165bbb0324",
+          "enSha256": "26b77754132c87079e0bd98be0e1a2f152b45bc4b9d54e164258ed61a1b45ae6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9a896bf81ac80ee333d5835c81aaa28d691874901a7fd50f5ce11fd4a3bd6cfb",
+      "proposedDraftSha256": "89f4761c97bbbd6afe9665d8ff15ee4644ae43dd73fe4efe4bd3be33c0cb3bb8",
+      "textHash": "a3f204cc",
+      "reconstructedSourceSha256": "20b63fa9c3aecbd254010a5816013c053c4020b5738a33d3f979a40953648f2a",
+      "words": 404,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed immersion/atonement, sabbatical and Sabbath readings, optional preparatory acts and mandatory omer reaping, family and ger toshav exile, parent injury distinction, and disputed lashes.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "historical-duty-context",
+          "status": "note-not-correction",
+          "heEvidence": "יסר בנך",
+          "proposedNote": "The ancient argument concerns the particular act classified as duty in this Mishnah; it is not a general endorsement of physical punishment.",
+          "heSha256": "98bb58707a38dc017cb9f2bdc83101d4f4ed9a9a48618ffd1554df5b0816c107",
+          "enSha256": "8df869554a468583edf01b3fdb0c896ce01af4eec80ff714eb09932e09106e5a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "overbroad-generalization",
+          "status": "note-not-correction",
+          "heEvidence": "בעושה מעשה עמך",
+          "proposedNote": "The objection applies a verse’s conduct criterion in a particular Samaritan legal-status discussion. Avoid broad claims about Samaritan people; the conclusion finds a different basis for lashes.",
+          "heSha256": "8b063d57ec22cd3ef91d2844d33cf1bc723b175d3df715170ca0fe977491ec0c",
+          "enSha256": "6306df17c207e871d98c4a6d3e8d006cbe952a3dbc16d37883b079a706c37f38",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "impurity-terminology",
+          "status": "draft-correction",
+          "heAnchor": "מחוסר כיפורים",
+          "before": "a leper or a zav",
+          "after": "a person in the ritual lesion impurity (tzara’at) or zav category",
+          "heSha256": "64be619be554619c814e37d023fe16c29cf1b03d1ecca03302b5b9353dd0db18",
+          "enSha256": "5c36b460ce6b6f69d3fedb93fed6e98544155c2e57718031e702bfd451465c1c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cc02b70ffe3536e91327ed49185702965b7012908d30fb52e5767b4c5ef3eb9f",
+      "proposedDraftSha256": "c39e0628cbf09ac7b8fb7f861c223b99b8b5e022b3d9ce86fe22d12d74f8bfa0",
+      "textHash": "8f0ac0f3",
+      "reconstructedSourceSha256": "4784c2dc50c46bf294bc651f5f6d50dfb623a462563b98bb33609173cb35580b",
+      "words": 302,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Checked the distinct statutory inclusion/exclusion, rejected upward/downward harmonization, near-deliberate vs unavoidable mistake, Avimelekh and Joseph proofs.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical-category-scope",
+          "status": "note-not-correction",
+          "heEvidence": "לא מקשינן הכאה לקללה",
+          "proposedNote": "The liability for striking is not limited by the conduct qualification invoked in the preceding cursing discussion.",
+          "heSha256": "acfc1a414297cb8ccc7b06afb45ae6ef306dfc3bb433aeccfb0f3db1337a34e9",
+          "enSha256": "f249b7da3c046564c360fc8e1b0587b5b776d579824870092a49965bf343ffc9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "challenged-baraita",
+          "status": "note-not-correction",
+          "heEvidence": "מיתיבי",
+          "proposedNote": "The quoted rule is introduced as a challenge; do not read it as the settled result.",
+          "heSha256": "ef6d43e29c9d47064e85750b1de343f675d9a62f7cde3c54e419710f5e4298af",
+          "enSha256": "ab07157d80742a4bdb88ddbd9f53510df6386728a28527db98c3b4f7dcdba62b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "historical-category-scope",
+          "status": "note-not-correction",
+          "heEvidence": "כסבור בהמה",
+          "proposedNote": "Examples concern ancient judicial classification of mistaken identity and permission, not permission to harm anyone.",
+          "heSha256": "fc80d51fe71d91dadc41e818cc5f9eba66910d35d94c60798bea0c6a59a28558",
+          "enSha256": "89b6c6504750691eac814f6d4d6ada831215963a9555893b768e642de7867242",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "460d8d42973f9a19163a62977d99971b25e2f4281fd6465a4f6e805e056cbb36",
+      "proposedDraftSha256": "73d0700f05e1c6bbec9634b90044e9b7bf403785a28b0e3565e7a86b4864277d",
+      "textHash": "2eedd7c4",
+      "reconstructedSourceSha256": "62e6edc229786d75cd1d019eef559c0ea9c56c02b95563a734bacff3ac060e91",
+      "words": 482,
+      "rangeCount": 48,
+      "oldRangeCount": 48,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed division of prophetic response, blindness exclusions, known-enemy warning rule and learned exception, conflicting breakage/slipping teachings, court process and refuge cities.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "interpretive-gloss",
+          "status": "note-not-correction",
+          "heEvidence": "שהיה לו ללמוד ולא למד",
+          "proposedNote": "The homily rejects Avimelekh’s claim of complete ignorance; distinguish its attribution of culpability from a categorical independent adjudication.",
+          "heSha256": "6b6946d42d817ff625fa9c69eb744ed2001b93b72e0cc9a1651b32c8a5ba560b",
+          "enSha256": "4b71dec43e701a91ea77c099723f4056949b73af58a37d95eaedbd438f9046bb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "neutral-unintentional-terminology",
+          "status": "draft-correction",
+          "heAnchor": "הסומא",
+          "before": "A blind person who unintentionally murdered another",
+          "after": "A blind person who unintentionally killed another",
+          "heSha256": "805c00d333aa6fad17adefed06bdfd71f1ac27fa9a25f6caad6c490a8b457feb",
+          "enSha256": "b60b28d2d3a680c756916d663614148e42987de2ea81553b2d2f80f9e8173b4c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "attributed-claim",
+          "status": "note-not-correction",
+          "heEvidence": "בגלעד שכיחי רוצחים",
+          "proposedNote": "This is Abaye’s attributed explanation in the ancient text, not a modern demographic claim.",
+          "heSha256": "37ea74b353a4478cd7699bd9c350a4cc0c69e176c86bae87d566cd965d5fb422",
+          "enSha256": "dae8ffde36c0de93a6c1137e87b58d798bd5ce789a1056241ca7490cc6403a61",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
