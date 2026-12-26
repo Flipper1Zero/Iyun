@@ -1,184 +1,215 @@
 {
   "dapim": {
     "50a": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rabbi Yoḥanan initially describes deducting one-sixth from the 25-dinar price of worn Hadrianic and Trajanic gold dinars.",
+          "en": "Rabbi Yohanan's initially transmitted computation deducts a sixth from 25 dinars; the Gemara finds this inadequate.",
           "end": "g16",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "That method still leaves twenty-one dinars less a sixth, not twenty",
           "end": "g22",
           "start": "g17"
         },
         {
-          "cat": "statement",
-          "en": "An attempted correction deducts one-sixth first and then one dinar. The next step shows that this order falls short.",
+          "arg": "a2",
+          "cat": "answer",
+          "en": "Proposes deducting a sixth first and then one dinar, which the following objection shows leaves too little.",
           "end": "g29",
           "start": "g23"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Even so the sum falls short of twenty dinars by a sixth of a dinar",
           "end": "g35",
           "start": "g30"
         },
         {
-          "cat": "statement",
-          "en": "The corrected order subtracts one from 25, then subtracts one-sixth of 24, leaving 20 dinars.",
+          "arg": "a3",
+          "cat": "answer",
+          "en": "Final arithmetic: deduct one from 25, then one-sixth of the remaining 24; the result is twenty.",
           "end": "g41",
           "start": "g36"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The text reports the equivalent as twenty small gold matkalei, expressed in Arabian silver as 28½ dinars plus half of a sixth.",
           "end": "g54",
           "start": "g42"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rava: the biblical sela is three and one-third dinars, not four",
+          "en": "Rava identifies the original biblical unit as three and one-third dinars, distinguishing it from the later enlarged unit.",
           "end": "g62",
           "start": "g55"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Supports Rava from the verse stating the shekel is twenty gera, and a baraita on six ma'a per dinar",
           "end": "g76",
           "start": "g63"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "The field-redemption baraita implies 48 pundeyon in a Sanctuary sela and counts the additional pundeyon as an exchange premium. The Gemara answers that it describes the later enlarged sela.",
+          "en": "The field-redemption baraita specifies 48 pundeyon per Sanctuary sela; the answer places this after the increase in the unit.",
           "end": "g94",
           "start": "g77"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "A baraita derives from the verse that the shekel is twenty gera and may be increased but not reduced",
           "end": "g118",
           "start": "g95"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The word 'it is' closes the cited verse's argument against lowering the shekel below twenty gera.",
           "end": "g119",
           "start": "g119"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Rav Ashi sent seventeen dinars to Rav Aha son of Ravina for a firstborn's redemption",
+          "en": "Rav Ashi sends seventeen dinars; the ensuing exchange distinguishes the biblical equivalence from the enlarged standard.",
           "end": "g131",
           "start": "g120"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Rav Ashi asks that the one-third dinar extra be returned, since the true sum is less",
           "end": "g140",
           "start": "g132"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rav Aha replies that the Sages' added amount makes the sum twenty dinars, three more",
           "end": "g149",
           "start": "g141"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Ḥanina distinguishes unspecified values in Torah, Prophets, and Writings: sela, litra, and kintar respectively. Ephron is the Torah exception.",
           "end": "g172",
           "start": "g150"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Ephron's four hundred shekels, which were currency, show the term refers to a centenarius",
           "end": "g188",
           "start": "g173"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rabbi Oshaya: the Sages wanted to sequester all silver and gold because of Jerusalem's treasury",
           "end": "g217",
           "start": "g189"
         },
         {
-          "cat": "question",
-          "en": "Asks whether Jerusalem is the majority of the world to justify such a broad prohibition",
+          "arg": "a6",
+          "cat": "attack",
+          "en": "Challenges the proposed universal restriction: Jerusalem did not comprise a majority of the world's money.",
           "end": "g221",
           "start": "g218"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "Abaye narrows the proposed sequestering to the worn Hadrianic and Trajanic issues containing Jerusalem metal; Ezekiel's profanation verse is taken to permit them.",
+          "en": "Abaye narrows the concern to the specified worn coin issues; Ezekiel's profanation verse supplies the permission.",
           "end": "g247",
           "start": "g222"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "94b70384",
-      "version": 2
+      "version": 4
     },
     "50b": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rav Yehuda transmits Rav Asi's initial formulation: unspecified Torah money means Tyrian silver, while rabbinic amounts are provincial. The Gemara tests whether that is universal.",
+          "en": "The first formulation is provisional: all unspecified Torah money is said to use Tyrian coinage, while rabbinic amounts use provincial coinage.",
           "end": "g17",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Challenges the principle with a verse on a deposit claim and a mishna requiring two ma'a",
           "end": "g38",
           "start": "g18"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The deposit verse compares money with vessels: vessels imply at least two units, and money indicates the items must be significant.",
+          "en": "The juxtaposition of vessels and money establishes a minimum of two monetary units and significant value for the vessels.",
           "end": "g58",
           "start": "g39"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Copper second-tithe money challenges the rule; the Gemara reads repetition of the word for money as broadening permissible coinage.",
+          "en": "Raises the second-tithe use of copper coins, answered by repeated money language broadening the category.",
           "end": "g76",
           "start": "g59"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Shmuel allows already-effected redemption even at a peruta of value in this consecrated-property case. The Gemara introduces a verbal analogy as the reason.",
+          "en": "Challenges with Shmuel's rule for already-effected low-value redemption of sacred property; the reply derives it from second tithe.",
           "end": "g99",
           "start": "g77"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Explains that this is derived by verbal analogy from second tithe, so any coin works",
           "end": "g102",
           "start": "g100"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The betrothal dispute seemingly aligns Rav Asi only with Beit Shammai's dinar, not Beit Hillel's peruta; it prompts the narrower formulation.",
           "end": "g128",
           "start": "g103"
         },
         {
-          "cat": "statement",
-          "en": "The revised report limits Tyrian coinage to sums fixed by the Torah; sums fixed by the Sages use provincial coinage.",
+          "arg": "a2",
+          "cat": "answer",
+          "en": "Revises the report: only amounts fixed by Torah law use the Tyrian standard; rabbinically fixed amounts use provincial coinage.",
           "end": "g150",
           "start": "g129"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks what Rav Asi adds, since the mishna already teaches these amounts",
           "end": "g159",
           "start": "g151"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Replies that Rav Asi clarifies the sela of the Sages' fine is provincial, worth half a dinar",
           "end": "g184",
@@ -191,134 +222,156 @@
           "start": "g185"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "a2a92a27",
-      "version": 2
+      "version": 4
     },
     "51a": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Ḥanan had an impaired dinar that would not circulate. He struck the man again and gave the full dinar for the two half-dinar fines.",
+          "en": "The reported incident ends with Hanan paying a single dinar for two fines; it is a narrative illustrating the coin value, not approval of his conduct.",
           "end": "g9",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Quotes the mishna's list of fixed fines, all paid in the Sanctuary shekel",
           "end": "g18",
           "start": "g10"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks why the mishna repeats the Sanctuary shekel rule, since the first clause already taught it",
           "end": "g26",
           "start": "g19"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Explains the rapist and defamer cases are listed because the halakhot are derived from one another",
+          "en": "The additional clauses are necessary because their scriptural amounts do not expressly say shekels; the cases are linked by derivation.",
           "end": "g47",
           "start": "g27"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna says the annual half-shekel requires coin; a baraita adds second tithe and Temple appearance money.",
           "end": "g57",
           "start": "g48"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Cites the Shekalim mishna on exchanging shekels for darics, which must be coins",
           "end": "g64",
           "start": "g58"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Second tithe must be coins, derived from the verse about binding up the money",
           "end": "g72",
           "start": "g65"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Yosef: appearance money may not be a lump of silver mixed with base metals",
           "end": "g80",
           "start": "g73"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Slaves, notes, land, and consecrated property do not redeem a firstborn as the mishna is initially read. A note obliges the father to pay but does not redeem the son; the priest may make a separate gift.",
+          "en": "The mishna excludes slaves, notes and land, with the consecrated-items clause initially read literally. A note creates a payment obligation but does not redeem the son.",
           "end": "g112",
           "start": "g81"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "The father remains liable if designated money is lost before the priest receives it, as read from the paired clauses in Numbers 18:15. The local Hebrew reference is tagged 18:9.",
+          "en": "The father is responsible for designated payment lost before delivery; the printed verse tag differs from the words quoted in the witness.",
           "end": "g126",
           "start": "g113"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "The mishna does not follow Rabbi Yehuda HaNasi, who excludes only promissory notes",
+          "en": "The Gemara notes that the mishna does not follow Rabbi Yehuda HaNasi's more inclusive rule.",
           "end": "g139",
           "start": "g127"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks the reason for Rabbi Yehuda HaNasi's position",
           "end": "g142",
           "start": "g140"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Explains his reasoning by amplification and restriction, which excludes only promissory notes",
           "end": "g174",
           "start": "g143"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The Rabbis expound by generalization and detail, so only items similar to silver shekels qualify",
           "end": "g194",
           "start": "g175"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Under that method, only movable items with intrinsic monetary value qualify, excluding land, slaves and notes",
           "end": "g230",
           "start": "g195"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Ravina asks Ameimar why Rabbi Yehuda HaNasi uses amplification here when his awl interpretation follows generalization and detail.",
           "end": "g244",
           "start": "g231"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Baraita on the awl: the verse takes any item that can be taken by hand, per Rabbi Yosei ben Rabbi Yehuda",
+          "en": "Rabbi Yosei's baraita illustrates broader inclusion under one method of interpretation of the awl passage.",
           "end": "g275",
           "start": "g245"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rabbi Yehuda HaNasi: only metal tools like the awl are valid, by generalization and detail",
+          "en": "Rabbi Yehuda HaNasi limits the category in that passage to metal implements, demonstrating generalization-detail interpretation.",
           "end": "g287",
           "start": "g276"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Explains the dispute: which hermeneutic method each sage uses for verses",
           "end": "g302",
           "start": "g288"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Ameimar says that Rabbi Yehuda HaNasi normally uses generalization and detail, but here follows Rabbi Yishmael's school: two consecutive broad terms before the narrowing detail are treated as amplification and restriction.",
+          "en": "Ameimar answers that Rabbi normally uses generalization-detail, but the exceptional consecutive general terms in redemption invoke Rabbi Yishmael's amplification-restriction rule.",
           "end": "g331",
           "start": "g303"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "The Rabbis follow the Western rule: when two broad terms are consecutive and a detail follows, read the detail between them to apply the generalization-detail-generalization method.",
           "end": "g349",
@@ -326,187 +379,216 @@
         },
         {
           "cat": "question",
-          "en": "It is obvious that consecrated property is not the father's to give. The Gemara begins rereading the clause; its meaning is completed on 51b.",
+          "en": "Challenges the apparent ban on using consecrated items as payment, which would already follow from ownership; the revised reading continues on the next side.",
           "end": "g356",
           "start": "g350"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "780cfd86",
-      "version": 2
+      "version": 4
     },
     "51b": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
           "cat": "answer",
-          "en": "Read the clause as barring redemption of consecrated items with the listed slaves, notes, or land.",
+          "en": "Completes the revised reading: consecrated property too cannot be redeemed with the listed excluded kinds.",
           "end": "g3",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Mishna: a father who owes a priest five sela by note must pay, but the son is not redeemed.",
           "end": "g14",
           "start": "g4"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Ulla says the son is redeemed under Torah law when the father pays the money, not by transfer of the note itself.",
+          "en": "Ulla distinguishes Torah-level validity upon actual subsequent payment from the rabbinic decree; the note alone is insufficient.",
           "end": "g20",
           "start": "g15"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks why the son is not redeemed if the Torah law says he is.",
           "end": "g24",
           "start": "g21"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The Sages reject the result lest people infer that a promissory note can serve as the redemption item.",
           "end": "g29",
           "start": "g25"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "A baraita taught before Rav Naḥman says the son is redeemed once the father pays.",
           "end": "g37",
           "start": "g30"
         },
         {
-          "cat": "attack",
-          "en": "Rav Naḥman identifies the unattributed baraita with Rabbi Yosei son of Rabbi Yehuda; a second transmission gives another attribution.",
+          "arg": "a2",
+          "cat": "statement",
+          "en": "Rav Nahman identifies the anonymous baraita as an individual opinion, Rabbi Yosei son of Rabbi Yehuda, with a variant attribution in the next clause.",
           "end": "g47",
           "start": "g38"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Alternative attribution of the anonymous baraita to R. Elazar son of R. Shimon.",
           "end": "g56",
           "start": "g48"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "The Sages hold the son is not redeemed, and that is the halakha.",
+          "en": "The Rabbis reject this note-based transaction even on subsequent payment; the Gemara expressly adopts their rule.",
           "end": "g66",
           "start": "g57"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Mishna: the priest may return the five sela to the father as a gift.",
           "end": "g74",
           "start": "g67"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Baraita cited to support the mishna's rulings on paying several priests and returning money.",
           "end": "g91",
           "start": "g75"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "R. Tarfon's practice was to take the redemption money and return it.",
           "end": "g100",
           "start": "g92"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The Sages ruled that this man fulfilled the halakha by returning the money.",
           "end": "g110",
           "start": "g101"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks whether he fulfilled only this halakha and nothing more.",
           "end": "g112",
           "start": "g111"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Replies that he fulfilled even this halakha, though he fulfilled many others too.",
           "end": "g118",
           "start": "g113"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Ḥanina used to accept the payment and then return it. A father kept passing by, apparently expecting it back.",
           "end": "g132",
           "start": "g119"
         },
         {
-          "cat": "answer",
-          "en": "Rabbi Ḥanina says the man had not genuinely intended to part with the payment, so the son is not redeemed.",
+          "arg": "a5",
+          "cat": "statement",
+          "en": "Rabbi Hanina sees the man's expectation of reimbursement as lack of genuine transfer, rendering the redemption ineffective.",
           "end": "g143",
           "start": "g133"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Mishna: a father who set aside redemption money and lost it remains liable for it.",
           "end": "g149",
           "start": "g144"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Asks the source for this liability.",
           "end": "g150",
           "start": "g150"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "R. Shimon b. Lakish derives it by a verbal analogy to valuation payments.",
           "end": "g158",
           "start": "g151"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "Rav Dimi reports Rabbi Yonatan's proposed derivation from the repeated word 'empty' in firstborn redemption and the pilgrimage offering.",
           "end": "g188",
           "start": "g159"
         },
         {
+          "arg": "a6",
           "cat": "attack",
-          "en": "Rav Pappa objects that one verse should not be cited to support another.",
+          "en": "Rav Pappa challenges the need for an external derivation when the mishna itself cites a supporting verse.",
           "end": "g194",
           "start": "g189"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Rav Pappa replies the reason is the one the mishna itself gives.",
           "end": "g200",
           "start": "g195"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "Quotes Numbers 18:15 as the mishna's own verse on redeeming the firstborn.",
           "end": "g208",
           "start": "g201"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "The verbal-analogy discussion belongs instead to the earlier ruling that payment remains due after the son dies beyond thirty days.",
+          "en": "Relocates Reish Lakish's derivation to the earlier ruling of liability after death beyond thirty days.",
           "end": "g214",
           "start": "g209"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Mishna's first clause: if the son dies after thirty days the father still must pay.",
           "end": "g222",
           "start": "g215"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Asks the source for that obligation.",
           "end": "g224",
           "start": "g223"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "R. Shimon b. Lakish again derives it by verbal analogy to valuation.",
           "end": "g232",
           "start": "g225"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "R. Yonatan's analogy to heirs of the burnt offering shows heirs also bear the obligation.",
           "end": "g252",
@@ -514,117 +596,135 @@
         },
         {
           "cat": "statement",
-          "en": "The firstborn's double share concerns the father's estate, not the mother's, and excludes later enhancement and property only due to the father rather than held by him.",
+          "en": "New mishna distinguishes the father's and mother's estates, and restricts the firstborn's extra share to property actually possessed, without later enhancement.",
           "end": "g271",
           "start": "g253"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "3e9a454d",
-      "version": 2
+      "version": 4
     },
     "52a": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Mishna: the wife, the daughters and the yavam take no enhancement or property due from the estate.",
+          "en": "Continues the mishna: the wife's marriage-contract claim, daughters' maintenance and yavam share exclude later enhancement and assets merely due, not their underlying entitlement.",
           "end": "g15",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Why does the firstborn's double portion not apply to the mother's estate?",
           "end": "g16",
           "start": "g16"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Deuteronomy 21:17 limits the special bequest to the father's estate. Its phrase 'of all that he has' excludes enhancement after his death and property he was due but did not hold.",
           "end": "g50",
           "start": "g17"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Objects that a wife should collect enhancement, since Shmuel says a creditor collects it.",
           "end": "g61",
           "start": "g51"
         },
         {
-          "cat": "defense",
-          "en": "Rabbi Abba identifies a marriage-contract exception favorable to the husband's estate, not a reversal of Shmuel's rule for ordinary creditors.",
+          "arg": "a1",
+          "cat": "answer",
+          "en": "Rabbi Abba distinguishes a marriage-contract exception favorable to the husband from Shmuel's general creditor rule.",
           "end": "g67",
           "start": "g62"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna excludes such enhancement from the daughters' maintenance claim; it does not deny their right to maintenance from the estate.",
           "end": "g70",
           "start": "g68"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks the reason for the daughters' rule.",
           "end": "g71",
           "start": "g71"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "A stipulation in the marriage contract is equal in status to the contract itself.",
           "end": "g75",
           "start": "g72"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Mishna: the yavam does not take these portions.",
           "end": "g78",
           "start": "g76"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks the reason for the yavam's rule.",
           "end": "g79",
           "start": "g79"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "The Torah calls the yavam a firstborn for this comparison. The last word introduces Abaye's statement in the next range.",
+          "en": "The Torah's firstborn designation supplies the analogy for the yavam; Abaye then limits its extent.",
           "end": "g83",
           "start": "g80"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Abaye excludes enhancement before levirate marriage but allows the yavam enhancement between the marriage and the division.",
+          "en": "Abaye distinguishes the period before levirate marriage from the period between marriage and partition; the latter enhancement is recoverable in his view.",
           "end": "g97",
           "start": "g84"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks the source for Abaye's limit.",
           "end": "g98",
           "start": "g98"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "For Abaye, the yavam has already succeeded his brother once the levirate marriage took place.",
           "end": "g110",
           "start": "g99"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rava holds the yavam takes nothing even between levirate marriage and distribution.",
           "end": "g119",
           "start": "g111"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks the reason for Rava's position.",
           "end": "g120",
           "start": "g120"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Rava compares the yavam to a firstborn who has no special share in enhancement before the division.",
+          "en": "Rava treats the yavam like the firstborn with respect to the absence of a special entitlement to appreciation before partition.",
           "end": "g134",
           "start": "g121"
         },
@@ -635,182 +735,212 @@
           "start": "g135"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "15985987",
-      "version": 2
+      "version": 4
     },
     "52b": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The repetition includes natural growth after death, such as stalks ripening or date blossoms becoming fruit, even without help from the heirs.",
+          "en": "The repetition adds spontaneous post-death enhancement, even without investment or labor by the heirs.",
           "end": "g8",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The repetition also includes an estate the father stood to inherit from his own father when he died first; it was due rather than possessed.",
           "end": "g15",
           "start": "g9"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Mishna: the firstborn, the heir of a wife's estate and the yavam do not return property in the Jubilee.",
           "end": "g28",
           "start": "g16"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Mishna: R. Meir holds a gift is not returned, while the Sages treat a gift like a sale.",
           "end": "g35",
           "start": "g29"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "R. Elazar holds that all these lands return in the Jubilee Year.",
           "end": "g41",
           "start": "g36"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rabbi Yoḥanan ben Beroka says the husband returns the inherited land to her family and makes a deduction from the compensation. The amount is defined below.",
+          "en": "Rabbi Yohanan ben Beroka adds return of a wife's inherited property with deduction from compensation, subsequently limited to a family burial ground.",
           "end": "g57",
           "start": "g42"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks the reason behind R. Meir's view that none of these items return.",
           "end": "g61",
           "start": "g58"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Sale-acquired land returns, while gifts and inheritances do not; firstborn's portion is called a gift.",
           "end": "g86",
           "start": "g62"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Applies R. Meir's view to the husband's inheritance and yavam, and restates the Sages' view that a gift is like a sale.",
+          "en": "Completes Rabbi Meir's inheritance classification and introduces the Rabbis' contrary treatment of a gift.",
           "end": "g103",
           "start": "g87"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks the reason behind the Sages' view.",
           "end": "g106",
           "start": "g104"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "The repeated command to return in the Jubilee extends the rule to a gift.",
           "end": "g113",
           "start": "g107"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "All the other listed cases are considered inheritance.",
+          "en": "For the Rabbis the other categories remain inheritance, not gifts, and do not return in the Jubilee.",
           "end": "g117",
           "start": "g114"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Verse Deuteronomy 21:17 links the firstborn's portion to an ordinary brother's inherited portion.",
           "end": "g137",
           "start": "g118"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "R. Elazar holds that all these lands return in the Jubilee Year.",
           "end": "g143",
           "start": "g138"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rabbi Elazar follows the Rabbis on returning gifts but classifies the firstborn's additional portion as a gift, from the verse's wording of giving.",
           "end": "g163",
           "start": "g144"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "The husband's inheritance is by rabbinic law, and the yavam counts as a firstborn.",
           "end": "g176",
           "start": "g164"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "R. Asi reports R. Yoḥanan: brothers who divided an inheritance are purchasers of each other's shares.",
           "end": "g190",
           "start": "g177"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Rav Hoshaya objects, citing the mishna that the firstborn's property does not return.",
           "end": "g198",
           "start": "g191"
         },
         {
-          "cat": "defense",
-          "en": "Rabbi Elazar interprets 'do not return' as not returning for nothing: the firstborn retains his double entitlement when the property is divided again.",
+          "arg": "a6",
+          "cat": "answer",
+          "en": "Rabbi Elazar distinguishes actual redistribution from forfeiture of the extra entitlement; the firstborn may receive the extra share again.",
           "end": "g208",
           "start": "g199"
         },
         {
+          "arg": "a6",
           "cat": "attack",
-          "en": "Rav Sheshet objects that this reading implies the firstborn's portion is lost for nothing.",
+          "en": "Rav Sheshet challenges the implied opposing view that a return permanently forfeits the firstborn's extra entitlement.",
           "end": "g219",
           "start": "g209"
         },
         {
+          "arg": "a6",
           "cat": "defense",
           "en": "Rav Ḥama rebukes Rav Sheshet with a verse, saying he should have heard the explanation.",
           "end": "g235",
           "start": "g220"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Ravin reports that 'they return' can mean forfeiting the original entitlement. The report is attributed either to Rabbi Yoḥanan or to Rabbi Elazar in the name of Rabbi Elazar ben Shammua.",
           "end": "g256",
           "start": "g236"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Mishna: R. Yoḥanan ben Beroka says a husband who inherits must return the land to the wife's family.",
           "end": "g267",
           "start": "g257"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Asks what R. Yoḥanan ben Beroka holds, given whether the husband's inheritance is biblical or rabbinic.",
           "end": "g286",
           "start": "g268"
         },
         {
+          "arg": "a7",
           "cat": "answer",
-          "en": "He holds it is biblical, and the case is a wife bequeathing her family's graveyard to him.",
+          "en": "Limits Rabbi Yohanan ben Beroka's remedy to a family cemetery, despite his acceptance of biblical spousal inheritance.",
           "end": "g299",
           "start": "g287"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "To protect the family's honor, the Sages require return of the graveyard in exchange for compensation.",
           "end": "g307",
           "start": "g300"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "Baraita on burial: relatives may bury a man in the family plot despite a sale, to avoid family dishonor.",
           "end": "g326",
           "start": "g308"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Asks what it means that he deducts the value from the money.",
           "end": "g331",
           "start": "g327"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "The husband deducts the cost of his wife's grave from the compensation because her burial was his obligation.",
           "end": "g334",
@@ -818,295 +948,340 @@
         },
         {
           "cat": "statement",
-          "en": "Chapter-ending formula marking the close of the chapter that begins with the firstborn.",
+          "en": "Chapter-closing formula for Yesh Bekhor; Hebrew raw terminal item has no corresponding English entry and remains unpaired.",
           "end": "g338",
           "start": "g335"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "4d009ba0",
-      "version": 2
+      "version": 4
     },
     "53a": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Animal tithe applies inside and outside the Land, with or without the Temple, to nonconsecrated animals. Cattle and flock are separate; sheep and goats combine, while different year groups do not.",
+          "en": "The mishna applies animal tithe to nonconsecrated animals, with cattle and flock separate, sheep and goats combined, and different tithe years kept separate.",
           "end": "m36",
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "An a fortiori argument would separate sheep and goats since even flock from different years is separated. The word 'flock' overrides that argument and joins sheep with goats.",
           "end": "m72",
           "start": "m37"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Objects that the mishna must not follow R. Akiva, since a baraita teaches R. Akiva's view.",
+          "en": "Proposes an apparent conflict with Rabbi Akiva's baraita, not a settled attribution.",
           "end": "g5",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "R. Akiva's baraita cites Deuteronomy 12:6 to show the animal tithe is not brought from outside the land.",
           "end": "g26",
           "start": "g6"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "R. Akiva explains the verse speaks of two tithes, linking animal tithe to where grain tithe applies.",
           "end": "g56",
           "start": "g27"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "The mishna can follow Rabbi Akiva: he limits bringing an offering to the altar, while the mishna defines consecration.",
+          "en": "Distinguishes being eligible for consecration from being brought to the altar.",
           "end": "g70",
           "start": "g57"
         },
         {
           "cat": "question",
-          "en": "The wording confirms the distinction. Why then consecrate the outside-Land tithe? It restricts the owner from eating it until a blemish develops.",
+          "en": "The cited language confirms the distinction; the next question asks what legal effect sanctity outside the Land has.",
           "end": "g84",
           "start": "g71"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Restates the mishna's rule that animal tithe applies in and out of the Temple's presence.",
           "end": "g89",
           "start": "g85"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Challenges: if so, the tithe should apply even now, so why is it not separated?",
           "end": "g94",
           "start": "g90"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "The Gemara provisionally applies Rav Huna's concern that an orphan animal might be counted even though it is exempt.",
+          "en": "Proposes the orphan-animal concern as a reason for current nonpractice, but the following objection rejects it as insufficient.",
           "end": "g102",
           "start": "g95"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "An announcement can identify the orphan exemption, as when the Temple stood; so that cannot explain the distinctive later practice.",
           "end": "g114",
           "start": "g103"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rabba: the tithe is no longer separated because of concern that a mishap might occur.",
           "end": "g119",
           "start": "g115"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks what proof there is that we are concerned about mishaps after the Temple's destruction.",
           "end": "g124",
           "start": "g120"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "The baraita bars new Temple dedications in the absence of the Temple and prescribes withdrawal from use for objects already dedicated, illustrating the concern over misuse.",
+          "en": "A historical baraita forbids new dedications without the Temple and provides withdrawal from use for already dedicated items, illustrating concern for mishap; this is not modern animal-handling guidance.",
           "end": "g156",
           "start": "g125"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Objects that the firstborn too should not be consecrated, since it could also lead to a mishap.",
           "end": "g162",
           "start": "g157"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Firstborn sanctity attaches without human choice. The question is reframed as whether to prevent it beforehand through gentile participation in ownership.",
+          "en": "A firstborn is automatically consecrated; the challenge is reframed as a question about prior ownership and preventing sanctity from attaching.",
           "end": "g177",
           "start": "g163"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "0efa9ad5",
-      "version": 2
+      "version": 4
     },
     "53b": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The Gemara gives Rabbi Yehuda's alternative for preserving the priest's firstborn entitlement while avoiding the earlier impasse.",
+          "en": "Rabbi Yehuda's historical pre-consecration legal distinction permits preserving the priestly entitlement while addressing the prior difficulty.",
           "end": "g15",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Objects that the same blemish could be inflicted on the tithe animal from the outset as well.",
+          "en": "Asks whether the same pre-consecration distinction could apply to the tithe animal.",
           "end": "g22",
           "start": "g16"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "One cannot know in advance which animal will be tenth, and Leviticus 27:33 bars arranging the count to select one.",
+          "en": "The tenth animal is unpredictable, and the verse forbids selection according to condition.",
           "end": "g42",
           "start": "g23"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Blemishing the whole herd is rejected, because the Temple may soon be rebuilt and need unblemished animals.",
+          "en": "Rejects a whole-herd approach because future offerings require adequate unblemished animals.",
           "end": "g58",
           "start": "g43"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks why the same concern does not also apply to firstborn animals.",
           "end": "g69",
           "start": "g59"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Offerings can be brought from ordinary animals that are not firstborns.",
           "end": "g71",
           "start": "g70"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Objects that offerings could still come from animals bought from others, exempt from tithe.",
+          "en": "The Gemara objects that purchased animals are excluded from tithe and might remain available for sacrifice.",
           "end": "g84",
           "start": "g72"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Widespread blemishes, including small eye defects, would leave too few animals fit for the altar if the herds were treated that way.",
+          "en": "Widespread restrictions and existing disqualifications would leave too few eligible animals available.",
           "end": "g93",
           "start": "g85"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Restates the mishna: the tithe applies to non-sacred animals but not to sacrificial ones.",
           "end": "g97",
           "start": "g94"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks why the rule needs stating, since sacrificial animals are not the owner's property.",
           "end": "g102",
           "start": "g98"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The mishna refers to lesser-sanctity offerings, following R. Yosei HaGelili, who holds they belong to their owners.",
           "end": "g114",
           "start": "g103"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Rabbi Yosei HaGelili reads 'trespass against the Lord' to include another person's lesser-sanctity offering as his property. The local Hebrew tag is Leviticus 27:7; the English witness identifies the wording at 5:21.",
+          "en": "Rabbi Yosei HaGelili regards lesser-sanctity offerings as the owner's monetary property for this legal issue; the pinned citation tag differs from the comparator.",
           "end": "g131",
           "start": "g115"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "One might think such offerings should be tithed, so the mishna teaches otherwise.",
           "end": "g134",
           "start": "g132"
         },
         {
-          "cat": "statement",
-          "en": "Suggests that perhaps lesser-sanctity offerings can indeed be tithed.",
+          "arg": "a4",
+          "cat": "question",
+          "en": "Challenges the exemption: should those offerings actually be tithed?",
           "end": "g137",
           "start": "g135"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "The text reads 'shall be sacred' to exclude an animal already sacred; the English witness cites the tenth-animal wording in Leviticus 27:32 rather than the local Hebrew tag 27:9.",
           "end": "g149",
           "start": "g138"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Objects that the verse would otherwise imply tithe sanctity takes effect on such animals, which is doubtful.",
           "end": "g173",
           "start": "g150"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Temura bars converting one existing consecration to another; a further vow of the item's value is a separate act, not reassignment of the animal.",
           "end": "g194",
           "start": "g174"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "One might think an animal's standing potential for tithe remains despite consecration as an offering and adds tithe's sale and redemption restrictions. The mishna excludes that result.",
+          "en": "The standing potential for animal tithe could have suggested persistent restrictions despite prior consecration; the verse excludes this.",
           "end": "g227",
           "start": "g195"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Mishna: animal tithe applies to herd and flock, but not between them, and sheep and goats are tithed together.",
           "end": "g238",
           "start": "g228"
         },
         {
-          "cat": "proof",
-          "en": "The baraita's proposed inference would combine different years: sheep and goats combine despite the interbreeding prohibition; animals of the same species across years would seem all the more eligible.",
+          "arg": "a5",
+          "cat": "question",
+          "en": "Introduces an attempted a fortiori inference combining year groups, rejected by the following juxtaposition.",
           "end": "g269",
           "start": "g239"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Verse Deuteronomy 14:22 juxtaposes animal tithe to grain tithe, so new and old flocks are not tithed together.",
           "end": "g305",
           "start": "g270"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks why sheep and goats are not also excluded by the same juxtaposition reasoning.",
           "end": "g332",
           "start": "g306"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "The Torah's word flock includes sheep and goats together, amplifying the rule.",
           "end": "g335",
           "start": "g333"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Why not let 'flock' include different years too? The countertext distinguishes years, and the Gemara asks why it applies there rather than to species.",
           "end": "g349",
           "start": "g336"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "Rava: the verse adds year by year, limiting the juxtaposition to the year of birth only.",
+          "en": "The 'year by year' phrase limits the animal/grain analogy to separation by year; flock still includes sheep and goats.",
           "end": "g363",
           "start": "g350"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "Mishna in Terumot: separating teruma from another kind of produce invalidates it.",
           "end": "g376",
           "start": "g364"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Asks the source of this rule.",
           "end": "g379",
           "start": "g377"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "Rabbi Ami cites Rabbi Yannai, or Reish Lakish in the alternate report. The verse presents oil and wine separately, requiring distinct portions for their kinds.",
           "end": "g411",
           "start": "g380"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "7498236b",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
