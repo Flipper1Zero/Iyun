@@ -1,6 +1,7 @@
 {
   "dapim": {
     "54a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
@@ -9,72 +10,70 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "For a one-day alternation, the baraita specifies the eighth and its night and four additional nights in an eighteen-day cycle. If bleeding begins on the preceding evening, only the eighth in that formulation applies.",
+          "en": "The baraita gives its first hypothetical alternating day schedule and a contrasting schedule when the initial sighting begins at evening. These are ancient ritual-law calculations.",
           "end": "g32",
           "start": "g7"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Baraita continues: with two impure and two pure days, intercourse is permitted on the eighth, twelfth, sixteenth and twentieth days.",
+          "en": "The two-day alternation provides another numerical example of the baraita’s timing categories.",
           "end": "g45",
           "start": "g33"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Objects that she should also be permitted on the nineteenth day, since the zava days have ended.",
+          "en": "Why is the nineteenth day omitted from the stated calculation?",
           "end": "g48",
           "start": "g46"
         },
         {
-          "cat": "answer",
-          "en": "Rav Sheshet treats the omitted nineteenth day as evidence that the mishna's ‘glutton’ language means an actual prohibition.",
+          "arg": "a1",
+          "cat": "proof",
+          "en": "Rav Sheshet proposes that the omission supports an actual prohibition in the mishna’s glutton case.",
           "end": "g56",
           "start": "g49"
         },
         {
-          "cat": "answer",
-          "en": "Rav Ashi defeats that inference: even if day eleven needs no guarding day, a sighting on day ten still does, independently explaining the omission.",
+          "arg": "a1",
+          "cat": "defense",
+          "en": "Rav Ashi identifies a separate explanation: the tenth day requires a guarding day even if the eleventh does not.",
           "end": "g69",
           "start": "g57"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Example: three impure and three pure days allow intercourse on two days, then never again.",
-          "end": "g82",
+          "en": "The examples with alternating groups of three through six days yield the specified limited initial windows because later clean-day counts cannot be completed under the hypothetical fixed pattern.",
+          "end": "g121",
           "start": "g70"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Example: four impure and four pure days allow intercourse on one day, then never again.",
-          "end": "g95",
-          "start": "g83"
-        },
-        {
-          "cat": "statement",
-          "en": "Examples: five and five permit three days, and six and six permit five days, then never again.",
-          "end": "g121",
-          "start": "g96"
-        },
-        {
-          "cat": "statement",
-          "en": "Example: seven and seven permits seven of every twenty-eight days, after which the count restarts.",
+          "en": "Seven-day alternating groups yield the stated quarter of a twenty-eight-day cycle.",
           "end": "g133",
           "start": "g122"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The eight-and-eight schedule is stated as fifteen permitted days out of forty-eight; the exact one-day discrepancy is addressed next.",
+          "en": "The eight-day alternating groups yield fifteen of forty-eight days, a numerical result challenged next.",
           "end": "g146",
           "start": "g134"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Objects that the permitted days are only fourteen, not fifteen, because days fit for menstruation cannot count as clean days.",
           "end": "g149",
           "start": "g147"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Adda bar Yitzḥak resolves the count by including niddah days with no bleeding in the ziva clean-day count.",
           "end": "g164",
@@ -90,131 +89,160 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "2813a213",
-      "version": 2
+      "version": 4
     },
     "54b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks whether days of childbirth without visible blood count toward the seven clean days of ziva.",
           "end": "g8",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Rav Kahana quotes the case after two sightings and an uncertain discharge on the third. A doubtful offering is not eaten, yet nonbleeding birth days are stated to count.",
+          "en": "Rav Kahana cites a doubtful offering case in which birth days without bleeding count toward ziva reckoning.",
           "end": "g39",
           "start": "g9"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Rav Pappa deflects the proof by noting that if she bore a male, the extra seven days imposed for a possible female birth are ordinary days that can count.",
+          "en": "Rav Pappa argues that the additional days might be ordinary days on the alternative assumption of a male birth.",
           "end": "g60",
           "start": "g40"
         },
         {
-          "cat": "attack",
-          "en": "Rav Huna son of Rav Yehoshua replies that possible female birth remains part of the uncertainty, so the baraita still implies that nonbleeding birth days count.",
+          "arg": "a1",
+          "cat": "defense",
+          "en": "Rav Huna son of Rav Yehoshua insists the other possibility must also be considered; the Gemara accepts the proof.",
           "end": "g84",
           "start": "g61"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Baraita examples: nine and nine permits eight of eighteen days; ten and ten permits as many days as ziva, up to one thousand.",
           "end": "g110",
           "start": "g85"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The formula closes the chapter about signs. The chapter on menstrual blood and flesh of the dead begins in the next range.",
           "end": "g114",
           "start": "g111"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Menstrual blood and corpse flesh impart impurity wet or dry. The listed other materials normally do so when moist, with an exception when drying can be reversed by soaking.",
           "end": "g146",
           "start": "g115"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna asks for one full day in lukewarm water. Rabbi Yosei calls irreversibly dried corpse flesh pure; Shmuel’s distinction between bulk and corpse-decay impurity is supplied later.",
           "end": "g165",
           "start": "g147"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks from where we derive that menstrual blood transmits impurity by contact and carrying.",
           "end": "g168",
           "start": "g166"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Hizkiyya derives it from Leviticus 15 comparing the menstrual flow to the woman herself.",
           "end": "g185",
           "start": "g169"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks the source that dry menstrual blood also transmits impurity.",
           "end": "g189",
           "start": "g186"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rabbi Yitzḥak reads ‘shall be’ as retaining its status, even if dry. The Gemara then tests blood dry from its outset and the water-test cases.",
           "end": "g199",
           "start": "g190"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Objects that this applies only to blood moist first, and asks the source for blood dry from the start, as in the mishna on red discharges.",
           "end": "g228",
           "start": "g200"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The phrase shall be is amplification, teaching that menstrual blood in all these forms is impure.",
           "end": "g231",
           "start": "g229"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "Objects by analogy that her blood should also render couches and seats impure, as she does.",
-          "end": "g257",
+          "en": "The expansive analogy might also imply a secondary lying-or-sitting impurity rule.",
+          "end": "g251",
           "start": "g232"
         },
         {
-          "cat": "question",
-          "en": "The objection analogizes the otherwise odd ‘lying or sitting’ category to the case of an afflicted stone, for which a verse was needed despite the apparent mismatch.",
+          "arg": "a3",
+          "cat": "defense",
+          "en": "An initial response questions whether the blood fits that category at all.",
+          "end": "g257",
+          "start": "g252"
+        },
+        {
+          "arg": "a3",
+          "cat": "attack",
+          "en": "The afflicted-stone counterexample shows that apparently inapplicable categories still required explicit exclusion.",
           "end": "g267",
           "start": "g258"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Baraita: one might think a leprous stone renders lying or sitting items impure, so a verse excludes it.",
           "end": "g279",
           "start": "g268"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Baraita a fortiori: a zav who does not impart by entering a house still imparts lying-sitting impurity, so a leprous stone should too.",
           "end": "g306",
           "start": "g280"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Baraita concludes: the verse says the zav, excluding the leprous stone from lying-sitting impurity.",
           "end": "g315",
           "start": "g307"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Gemara infers that without the exclusion, the stone would impart lying-sitting impurity though the concept does not apply to it.",
           "end": "g321",
           "start": "g316"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "The restrictive ‘she’ excludes her blood from rendering surfaces impure by her lying or sitting; this does not cancel the blood’s own impurity.",
           "end": "g337",
@@ -224,155 +252,181 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "ee3d30df",
-      "version": 2
+      "version": 4
     },
     "55a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Objects: a menstruant transmits impurity to items under a heavy stone, so her blood should too, by the earlier analogy.",
           "end": "g11",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Ashi reads ‘them’ in Leviticus 15:10 as restrictive, so the additional transmission concept does not extend to menstrual blood.",
           "end": "g24",
           "start": "g12"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks from where we derive that a corpse's flesh is impure whether moist or dry.",
           "end": "g27",
           "start": "g25"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Reish Lakish derives it from the verse on any impurity, read as amplification covering moist and dry.",
           "end": "g40",
           "start": "g28"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rabbi Yohanan derives it from the verse on a bone or grave, comparing the corpse to a dry bone.",
           "end": "g60",
           "start": "g41"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "The practical difference is flesh that crumbles; fully powdered material in the objection is treated as dust, distinct from lesser crumbling.",
+          "en": "The practical difference raised is crumbling of the material.",
           "end": "g66",
           "start": "g61"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "Baraita objection: crumbled corpse flesh is pure, which Reish Lakish's view contradicts; answered that it is dust.",
-          "end": "g75",
+          "en": "A teaching about crumbled corpse flesh challenges the broader view.",
+          "end": "g71",
           "start": "g67"
         },
         {
+          "arg": "a3",
+          "cat": "defense",
+          "en": "The answer distinguishes material reduced entirely to dust.",
+          "end": "g75",
+          "start": "g72"
+        },
+        {
+          "arg": "a3",
           "cat": "attack",
           "en": "Mishna objection: all of a corpse impart impurity except teeth, hair and nails, which challenges both views.",
           "end": "g88",
           "start": "g76"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rav Adda bar Ahava first compares to what was formed with the person, as bone was, before adding the further requirement in response to hair and nail cases.",
           "end": "g103",
           "start": "g89"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Objects that hair and nails were also created at birth and are pure, so the explanation fails.",
           "end": "g109",
           "start": "g104"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The final proposed analogy requires both being formed with the person and not replenishing its stock. Teeth fail the first condition; hair and nails fail the second.",
           "end": "g146",
           "start": "g110"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "The first version assumes skin grows back and uses the flayed animal to argue even the opposing Sages could accept that premise despite their ruling on survival.",
-          "end": "g171",
+          "en": "One version invokes a historical animal-law dispute to challenge the renewal criterion, followed by the mishna about skin.",
+          "end": "g177",
           "start": "g147"
         },
         {
-          "cat": "statement",
-          "en": "Cites the mishna listing the skins whose status matches their flesh, including a dead person's skin.",
-          "end": "g177",
-          "start": "g172"
-        },
-        {
+          "arg": "a5",
           "cat": "answer",
-          "en": "In the first version Ulla says human skin is not impure by Torah law; the rabbinic decree prevents the indignity of repurposing parents’ skin.",
+          "en": "Ulla distinguishes Torah and rabbinic ritual status in this version; the decree protects the dignity of the dead.",
           "end": "g200",
           "start": "g178"
         },
         {
-          "cat": "statement",
-          "en": "The alternative version assumes skin does not grow back and reinterprets Rabbi Meir’s flayed-animal ruling accordingly. It relocates Ulla’s Torah-purity statement to a case already treated or tanned.",
+          "arg": "a6",
+          "cat": "attack",
+          "en": "An alternate version of the renewal premise challenges Ulla’s statement instead.",
           "end": "g231",
           "start": "g201"
         },
         {
-          "cat": "answer",
-          "en": "Ulla's ruling refers to the latter clause, where tanned skins are pure except a dead person's, decreed for rugs.",
+          "arg": "a6",
+          "cat": "defense",
+          "en": "On that version, Ulla’s ruling relates to the treated-skin clause, with a rabbinic safeguard for human remains.",
           "end": "g268",
           "start": "g232"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Asks whether flesh that renews its root should be impure, since then the same objection applies.",
           "end": "g273",
           "start": "g269"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Mar bar Rav Ashi: flesh does not truly renew, as a scar forms in its place.",
           "end": "g282",
           "start": "g274"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "Asks from where we derive that ziva transmits impurity.",
           "end": "g286",
           "start": "g283"
         },
         {
+          "arg": "a8",
           "cat": "proof",
           "en": "Baraita derives ziva impurity from Leviticus 15:2, its issue is impure.",
           "end": "g297",
           "start": "g287"
         },
         {
+          "arg": "a8",
           "cat": "attack",
           "en": "The baraita proposes the a fortiori and names the dispatched goat as a counterexample: causing impurity does not itself prove the source is impure.",
           "end": "g315",
           "start": "g298"
         },
         {
+          "arg": "a8",
           "cat": "answer",
           "en": "Rejects the inference via the scapegoat, which imparts impurity yet is itself pure.",
           "end": "g328",
           "start": "g316"
         },
         {
+          "arg": "a8",
           "cat": "proof",
           "en": "Verse his issue, it is impure, is needed to teach that ziva itself is impure.",
           "end": "g336",
           "start": "g329"
         },
         {
+          "arg": "a8",
           "cat": "attack",
           "en": "Objects that this applies only to contact, not carrying, like a creeping animal's carcass.",
           "end": "g345",
           "start": "g337"
         },
         {
+          "arg": "a8",
           "cat": "answer",
           "en": "Rav Beivai bar Abaye sees contact impurity as no less than semen’s, leaving the express verse to establish carrying, as the next page states.",
           "end": "g358",
@@ -382,161 +436,194 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "e11586f4",
-      "version": 2
+      "version": 4
     },
     "55b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
-          "cat": "attack",
-          "en": "The preceding answer uses the extra verse for carrying. The next objection is that even granting this, contact might not extend impurity to the toucher’s clothes.",
-          "end": "g18",
+          "arg": "a1",
+          "cat": "answer",
+          "en": "The extra verse establishes carrying impurity in addition to contact.",
+          "end": "g3",
           "start": "g0"
         },
         {
-          "cat": "answer",
-          "en": "The Aḥerim compare a zav’s issue to the zav himself for matching contact and carrying rules with respect to person and clothing.",
+          "arg": "a1",
+          "cat": "attack",
+          "en": "Perhaps only carrying, not contact, also conveys impurity to clothing.",
+          "end": "g18",
+          "start": "g4"
+        },
+        {
+          "arg": "a1",
+          "cat": "defense",
+          "en": "The Aḥerim use the comparison with the zav himself to equate the relevant consequences of contact and carrying.",
           "end": "g48",
           "start": "g19"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks why the verse his issue it is impure is needed, once the zav's issue is already derived.",
           "end": "g58",
           "start": "g49"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Yehuda keeps the explicit verse necessary because causation alone has a dispatched-goat counterexample and the other expression might only count sightings. Once this establishes the issue as impure, the analogy supplies the additional scope.",
           "end": "g103",
           "start": "g59"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks from where we derive that a zav's saliva is impure.",
           "end": "g106",
           "start": "g104"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "The baraita limits the ordinary case of spit reaching the pure person, rather than assuming impurity from the mere act of spitting; carrying is separately included below.",
           "end": "g121",
           "start": "g107"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Baraita: the superfluous and in the verse extends the impurity to phlegm, mucus and nasal fluids.",
           "end": "g134",
           "start": "g122"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks from where one would think saliva imparts impurity without contact, requiring exclusion.",
           "end": "g142",
           "start": "g135"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Verbal analogy with the yevama spitting in halitza is rejected: the verse teaches contact is needed.",
           "end": "g157",
           "start": "g143"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Objects that this holds only for contact, not carrying, as with a creeping animal carcass.",
           "end": "g167",
           "start": "g158"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "The school of Rabbi Yishmael reads ‘on the pure person’ to include the material held in his hand, addressing carrying even without direct touching.",
           "end": "g182",
           "start": "g168"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Objects that carrying imparts impurity to garments, while contact does not, as with a carcass.",
           "end": "g197",
           "start": "g183"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The reading treats as impure here even the contact case left free of garment impurity for ordinary carcass contact.",
           "end": "g221",
           "start": "g198"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Objects that the verse could instead mean carrying a creeping animal, and asks why the verse specifies on the pure person.",
           "end": "g232",
           "start": "g222"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks what nasal fluids are, as the baraita lists them among impure zav fluids.",
           "end": "g237",
           "start": "g233"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rav: nasal fluids are impure only when they flow through the mouth, since they carry saliva.",
           "end": "g250",
           "start": "g238"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Yohanan: even nasal fluids flowing through the nose are impure, as they are a bodily fluid included by the verse.",
           "end": "g263",
           "start": "g251"
         },
         {
-          "cat": "question",
-          "en": "The Gemara asks why Rav would not use the same oral route argument for tears, introducing an ancient account about eye treatment, not practical medical advice.",
+          "arg": "a4",
+          "cat": "attack",
+          "en": "The Gemara challenges the oral-route explanation by citing a historical warning concerning eye treatment.",
           "end": "g287",
           "start": "g264"
         },
         {
-          "cat": "answer",
-          "en": "The reply distinguishes a substance from the eye treatment that might reach the mouth from tears themselves; Rav's inclusion does not extend by that route to the tears.",
+          "arg": "a4",
+          "cat": "defense",
+          "en": "Rav’s view distinguishes the foreign material discussed in the warning from tears themselves, preserving the ritual distinction. This account is not treatment guidance.",
           "end": "g314",
           "start": "g288"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "The baraita distinguishes three groups of fluids, and the challenge is specifically why nasal fluids are not named separately.",
           "end": "g348",
           "start": "g315"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Objects that if Rabbi Yohanan is right the tanna should have listed nasal fluids, since he could not list them under Rav.",
           "end": "g368",
           "start": "g349"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The tanna lists saliva, and all its derivations such as phlegm and mucus, so nasal fluids are covered by the same amplification.",
           "end": "g386",
           "start": "g369"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "Sources for liquid status: tears from Psalms, zav's blood from Numbers, milk from Judges, each cited as a liquid.",
-          "end": "g425",
+          "en": "Scriptural passages are cited for the liquid classification of tears, wound blood and milk.",
+          "end": "g423",
           "start": "g387"
         },
         {
-          "cat": "proof",
-          "en": "The verse includes urine. The proposed a fortiori from saliva’s source is interrupted by the page break and then rebutted at 56a.",
+          "arg": "a4",
+          "cat": "question",
+          "en": "The verse source for urine is introduced with a proposed a fortiori whose continuation is on 56a.",
           "end": "g446",
-          "start": "g426"
+          "start": "g424"
         }
       ],
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "b907c42e",
-      "version": 2
+      "version": 4
     },
     "56a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
@@ -545,158 +632,191 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks from where we derive that blood issuing from the penis is pure.",
           "end": "g40",
           "start": "g35"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Baraita on the zav: his issue is impure excludes blood from mouth or penis, which is pure.",
           "end": "g67",
           "start": "g41"
         },
         {
-          "cat": "statement",
-          "en": "The sugya asks why not reverse the inclusion and exclusion. Rabbi Yoḥanan in Rabbi Shimon ben Yoḥai’s name first uses resemblance to saliva, which gathers and comes forth.",
-          "end": "g92",
+          "arg": "a2",
+          "cat": "question",
+          "en": "Why not reverse which fluid is included and which excluded?",
+          "end": "g69",
           "start": "g68"
         },
         {
+          "arg": "a2",
+          "cat": "answer",
+          "en": "Rabbi Yoḥanan cites Rabbi Shimon ben Yoḥai’s initial comparison to saliva.",
+          "end": "g92",
+          "start": "g70"
+        },
+        {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Objects with milk, which gathers and exits the body yet is only liquid-impure, undermining the saliva analogy.",
+          "en": "Milk challenges that proposed criterion because it has the lighter liquid status.",
           "end": "g111",
           "start": "g93"
         },
         {
-          "cat": "answer",
-          "en": "The refined comparison distinguishes saliva-like secretions by gathering and being capable of reabsorption. It excludes blood for the first reason and milk for the second.",
+          "arg": "a2",
+          "cat": "defense",
+          "en": "The revised comparison distinguishes the fluids by a further historical characteristic.",
           "end": "g148",
           "start": "g112"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Objects: derive from ziva that all fluids of a zav are impure even without gathering first.",
+          "en": "Why not infer from ziva instead?",
           "end": "g158",
           "start": "g149"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Ziva is not a neutral model because it can cause a person to become impure in the first place.",
+          "en": "Ziva is distinct because it itself causes the initial ritual status.",
           "end": "g167",
           "start": "g159"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Reish Lakish: a dried creeping animal whose skeleton is intact remains impure.",
           "end": "g176",
           "start": "g168"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Objects that the mishna says dried creeping animals are pure.",
           "end": "g183",
           "start": "g177"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rabbi Zeira: no conflict, as one refers to fully intact bones and the other to partial bones.",
           "end": "g192",
           "start": "g184"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Baraita from Rabbi Shimon ben Yohai's school: the verse on creeping animals, reconciling moist and dry cases.",
+          "en": "The baraita reconciles two verses by distinguishing partial specimens in the moist case from intact specimens in the dry case.",
           "end": "g222",
           "start": "g193"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rava applies intact-skeleton impurity to the named creeping creatures of Meḥoza; no exact modern species identification is needed for the point.",
           "end": "g231",
           "start": "g223"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Reish Lakish: a burned creeping animal with intact skeleton is impure.",
           "end": "g239",
           "start": "g232"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "The mishna regards the burned creeping animal on olives and the deteriorated rag as pure in the state found. Rabbi Zeira limits the conflict by the intact versus partial form.",
           "end": "g254",
           "start": "g240"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rabbi Zeira: no conflict, the mishna refers to partial bones, Reish Lakish to intact bones.",
           "end": "g262",
           "start": "g255"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Baraita on the verse: a complete creeping animal imparts, a partial one imparts in the moist case; burned distinguishes.",
           "end": "g290",
           "start": "g263"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Sources for moist-only impurity: ziva, saliva, creeping animal, semen and carcass each tied to a verse about moisture.",
           "end": "g332",
           "start": "g291"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Rabbi Yirmeya asks whether lukewarm soaking must hold the whole twenty-four hours or only at the start.",
           "end": "g349",
           "start": "g333"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Baraita: Yehuda ben Nekosa requires lukewarm only at the start, Rabban Shimon ben Gamliel for the whole period.",
           "end": "g374",
           "start": "g350"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Shmuel reads Rabbi Yosei as excluding impurity by the olive-bulk measure, not all impurity; the corpse-decay category may still apply, as the supporting baraita says.",
           "end": "g411",
           "start": "g375"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Mishna: a creeping animal found in an alleyway makes items impure retroactively unless one examined it or the sweeping time is known.",
           "end": "g431",
           "start": "g412"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Mishna: a blood stain found on a robe makes items impure retroactively, back to examination or laundering.",
           "end": "g452",
           "start": "g432"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The first view applies retroactivity to dry and moist findings. Rabbi Shimon allows the ordinary retroactive period for dry, but limits the moist case to the time it could have remained moist.",
           "end": "g472",
           "start": "g453"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "The sweep-time rule might rest on a presumption of examination or a presumption that the spot was actually cleared. This affects the intentional no-examination case.",
+          "en": "Does sweeping establish presumed inspection or presumed removal?",
           "end": "g483",
           "start": "g473"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "Asks what practical difference the dilemma makes.",
+          "en": "What case distinguishes the two?",
           "end": "g486",
           "start": "g484"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Difference arises if the sweeper said he swept without examining; the two presumptions give different results.",
+          "en": "An explicit statement of sweeping without inspection defeats the first presumption but not the second.",
           "end": "g503",
           "start": "g487"
         }
@@ -704,9 +824,10 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "e59351a3",
-      "version": 2
+      "version": 4
     },
     "56b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
@@ -715,150 +836,175 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Introduces the mishna on blood stains found on a woman's robe.",
           "end": "g22",
           "start": "g20"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks whether the laundering presumption means examined or thoroughly laundered, and its practical difference.",
           "end": "g36",
           "start": "g23"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Difference arises if she laundered without examining: examined presumption excludes it, laundered presumption includes it.",
           "end": "g53",
           "start": "g37"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Alternative difference for a stain on the side of the robe, where folds and stitches prevent thorough laundering.",
           "end": "g73",
           "start": "g54"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Asks what the halakha is, and turns to a baraita.",
+          "en": "Which presumption explains the two rules?",
           "end": "g76",
           "start": "g74"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Baraita of Rabbi Meir: the alleyway rule rests on the presumption that Jews examine alleyways when they sweep.",
+          "en": "Rabbi Meir’s alleyway explanation explicitly relies on presumed examination, not mere sweeping.",
           "end": "g114",
           "start": "g77"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Baraita: the robe rule rests on the presumption that Jewish women examine robes when laundering them.",
+          "en": "The parallel robe explanation likewise relies on examination during laundering.",
           "end": "g148",
           "start": "g115"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Aha: relaunder the robe; if the stain's appearance changes, it arose after the earlier laundering.",
           "end": "g164",
           "start": "g149"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi’s contrast is directional: a stain after laundering penetrates, whereas a stain that survived laundering crusts. The proof concludes that the regular rule relies on presumed examination.",
           "end": "g182",
           "start": "g165"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Elazar limits Rabbi Shimon’s moist-finding time rule to the creeping animal. A garment stain now wet might have been dry earlier and been rewet.",
           "end": "g204",
           "start": "g183"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Objects that the moist creeping animal too could have been dried and wetted, so it should impart retroactively, and answers it would be sundered.",
           "end": "g218",
           "start": "g205"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The anonymous mishna rules stains from Rekem pure, while Rabbi Yehuda treats the people as mistaken converts for this rule. It then addresses distinct sources among gentiles, Jews and Samaritans.",
           "end": "g250",
           "start": "g219"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Gemara: the mishna's categorical gentile purity covers even Tarmod, so Rabbi Yohanan accepts converts from Tarmod.",
+          "en": "Rabbi Yoḥanan infers acceptance of Tarmod converts from the mishna’s categorical wording.",
           "end": "g261",
           "start": "g251"
         },
         {
-          "cat": "question",
-          "en": "A separate report has Rabbi Yoḥanan and the elders rejecting converts from Tarmod; this range does not say why, and the sugya reconciles attribution rather than inventing a reason here.",
+          "arg": "a4",
+          "cat": "attack",
+          "en": "A different report attributes the opposite view to Rabbi Yoḥanan and the elders.",
           "end": "g272",
           "start": "g262"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "Objects: if Rabbi Yohanan agreed with the mishna, he would contradict his own principle that the halakha follows an unattributed mishna.",
+          "en": "Merely disavowing the unattributed mishna is difficult given his reported principle.",
           "end": "g284",
           "start": "g273"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Amoraim disagree on Rabbi Yohanan's view: one says he rejects Tarmod converts, another that he accepts them by the unattributed mishna.",
+          "en": "The reports are attributed to differing amoraim interpreting Rabbi Yoḥanan.",
           "end": "g289",
           "start": "g285"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks: if the Rabbis purify Jewish women's stains, whose stains do they deem impure?",
           "end": "g298",
           "start": "g290"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "The initial reconstruction distinguishes Jews from Samaritans by invoking rival views of their conversion. It is challenged by the mishna’s wording and replaced in the next answer.",
+          "en": "A first proposed reconstruction invokes competing legal opinions about Samaritan conversion.",
           "end": "g320",
           "start": "g299"
         },
         {
-          "cat": "question",
-          "en": "Asks why the mishna would then say Samaritans are pure due to lack of suspicion, rather than simply as converts under lions.",
+          "arg": "a6",
+          "cat": "attack",
+          "en": "The mishna’s stated reason does not match that reconstruction.",
           "end": "g330",
           "start": "g321"
         },
         {
-          "cat": "answer",
-          "en": "The final reconstruction treats specific stains from Jews or Samaritans as impure; a stain found unattached in a Jewish town is treated differently because of presumed concealment of stains.",
+          "arg": "a6",
+          "cat": "defense",
+          "en": "The revised reading distinguishes known sources from findings in towns and assumes valid conversion for this interpretation.",
           "end": "g353",
           "start": "g331"
         },
         {
-          "cat": "answer",
-          "en": "Continues the paraphrase: Samaritan-town stains, Meir impure from suspicion, the Rabbis pure since they are not suspected.",
+          "arg": "a6",
+          "cat": "statement",
+          "en": "Rabbi Meir and the Rabbis differ over the presumption in Samaritan towns.",
           "end": "g368",
           "start": "g354"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Mishna: stains found anywhere are pure, except in inner rooms or near the house of impurity.",
           "end": "g382",
           "start": "g369"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Mishna: the Samaritan house of impurity imparts tent impurity because they bury stillborns there; Rabbi Yehuda says they only cast them out.",
           "end": "g404",
           "start": "g383"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "The mishna affirms testimony about whether they buried stillborns, prior animal birth, and grave markers. The next range names the distinct subjects on which they are not trusted.",
           "end": "g426",
           "start": "g405"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Mishna: Samaritans are not credible on boughs, protrusions, or a beit haperas; the principle is that they are not credible where suspected. Gemara begins.",
           "end": "g447",
@@ -868,167 +1014,195 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "0cc3d361",
-      "version": 2
+      "version": 4
     },
     "57a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks what verse the Samaritans expounded to exclude burial of stillborn children.",
           "end": "g1",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The source reports the group’s reading of the boundary verse: one with an inherited portion has a boundary, and one without such a portion does not. This is the attributed interpretation, not a general ruling on burial.",
           "end": "g26",
           "start": "g2"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Objects that Samaritans reject the stumbling-block verse, so why is their testimony accepted about a burial place.",
+          "en": "The Gemara questions reliance on the statement alone given the reported interpretation of the stumbling-block verse.",
           "end": "g40",
           "start": "g27"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rabbi Abbahu proposes this is about a Samaritan priest standing there; the follow-up narrows it to visible eating of teruma, rather than standing alone.",
+          "en": "Rabbi Abbahu initially identifies the presence of a priest.",
           "end": "g45",
           "start": "g41"
         },
         {
-          "cat": "attack",
-          "en": "Objects that the priest may be impure, then that the teruma may be impure, and resolves each by its context.",
+          "arg": "a1",
+          "cat": "defense",
+          "en": "The successive objections narrow the evidence to his observed consumption of teruma.",
           "end": "g58",
           "start": "g46"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks what the ruling adds if the testimony is already obviously credible.",
           "end": "g62",
           "start": "g59"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The novelty rebuts a concern that they may lack sufficient expertise in stages of formation. The source here does not name an exact forty-day measurement.",
           "end": "g68",
           "start": "g63"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Mishna: Samaritans are credible that an animal previously gave birth, so its offspring is not firstborn.",
           "end": "g72",
           "start": "g69"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Objects again that Samaritans reject the stumbling-block verse, so why are they credible on the firstborn question.",
           "end": "g80",
           "start": "g73"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rabbi Yoḥanan via Rabbi Ḥiyya bar Abba relies on the owner actively shearing and working the offspring as evidence, not his assertion alone.",
           "end": "g88",
           "start": "g81"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks what the ruling adds if the Samaritans already know this from the work.",
           "end": "g92",
           "start": "g89"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Lest one think Samaritans lack knowledge of murky uterine discharge, which exempts firstborn status.",
           "end": "g98",
           "start": "g93"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The mishna accepts testimony about grave marking; the next range explains why that rabbinic subject is nevertheless observed.",
           "end": "g102",
           "start": "g99"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Gemara: though marking is rabbinic, Samaritans observe it since Ezekiel 39:15 commands it.",
           "end": "g120",
           "start": "g103"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Mishna: Samaritans are not credible on overhanging boughs or protrusions of a stone fence where the grave is unknown.",
           "end": "g127",
           "start": "g121"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Explains the terms: overhanging boughs per the Oholot mishna, protrusions per the Tosefta.",
           "end": "g143",
           "start": "g128"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav Yehuda, citing Shmuel: a beit haperas is impure from plowed bones, and one may blow dust to avoid them.",
           "end": "g154",
           "start": "g144"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav Yehuda bar Ami, citing Rav Yehuda: a beit haperas trodden by many people is pure.",
           "end": "g166",
           "start": "g155"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "Baraita: one who plows a graveyard makes a beit haperas of a furrow, four or five seah; Samaritans are not credible on it.",
-          "end": "g192",
+          "en": "A baraita specifies the field extent using plowing and sowing measures.",
+          "end": "g190",
           "start": "g167"
         },
         {
-          "cat": "question",
-          "en": "Asks: but a baraita says a Samaritan is credible to say there is no grave in a lost-grave field?",
+          "arg": "a6",
+          "cat": "attack",
+          "en": "A contradictory baraita accepts testimony about the absence of a grave.",
           "end": "g203",
-          "start": "g193"
+          "start": "g191"
         },
         {
-          "cat": "answer",
-          "en": "The contrary baraita frames statements about the grave itself both in a field and under a spreading tree. Rabbi Yoḥanan then supplies the factual condition of walking through the area.",
+          "arg": "a6",
+          "cat": "proof",
+          "en": "The baraita distinguishes testimony about the grave itself in both a field and under a tree.",
           "end": "g229",
           "start": "g204"
         },
         {
-          "cat": "answer",
-          "en": "Rabbi Yohanan: the baraita refers to a Samaritan walking the whole area, whereas the mishna does not.",
+          "arg": "a6",
+          "cat": "defense",
+          "en": "Rabbi Yoḥanan limits the baraita to observable conduct over the full area.",
           "end": "g236",
           "start": "g230"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Asks what the baraita adds, if his testimony is obviously credible.",
           "end": "g242",
           "start": "g237"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "The result excludes suspecting an irregular strip extending out from a hazardous area, after he actually traversed the whole area at issue.",
           "end": "g245",
           "start": "g243"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "Mishna: Samaritans are not credible on any halakha they are suspected of not fulfilling.",
           "end": "g250",
           "start": "g246"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "Asks what the phrase this is the principle adds.",
           "end": "g252",
           "start": "g251"
         },
         {
+          "arg": "a8",
           "cat": "answer",
           "en": "The additional cases named are Sabbath boundaries and libation wine; the range does not supply a full policy or examples of the wine rules.",
           "end": "g256",
@@ -1044,47 +1218,55 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "309ccd35",
-      "version": 2
+      "version": 4
     },
     "57b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The mishna distinguishes staining positions on the body, robe and sleeve by plausible origin. When a removed robe is wrapped around her at night, location alone cannot exclude it.",
+          "en": "The mishna distinguishes found stains according to the plausibility of their origin, including body, robe, sleeve and night covering. These are historical ritual categories.",
           "end": "m67",
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The covering can turn during the night, explaining why a stain anywhere on that covering is considered.",
+          "en": "The movable covering explains why fixed location is not controlling.",
           "end": "m70",
           "start": "m68"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The kerchief follows the same rule as the robe.",
+          "en": "The same principle extends to the kerchief.",
           "end": "m72",
           "start": "m71"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Shmuel rules that a woman who checks the ground, sits on it, and then finds blood is pure.",
           "end": "g10",
           "start": "g0"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Shmuel cites the verse in her flesh to show she is impure only if she senses the emission.",
           "end": "g18",
           "start": "g11"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why does the verse say flesh, if it also teaches that blood inside the body counts like blood outside?",
           "end": "g25",
           "start": "g19"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The Gemara distinguishes ‘in flesh’ from the possessive phrasing ‘in her flesh’ to read both internal impurity and sensing the emission.",
           "end": "g36",
@@ -1109,22 +1291,25 @@
           "start": "g48"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "How can the mishna work if she sensed while sitting, and why is she then pure?",
+          "en": "Could the cited case involve a felt sensation, and if not, how does it fit Shmuel?",
           "end": "g73",
           "start": "g65"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "If she did not sense, the mishna's ruling that standing is impure contradicts Shmuel.",
-          "end": "g76",
+          "en": "The apparent case without sensation would contradict Shmuel.",
+          "end": "g78",
           "start": "g74"
         },
         {
-          "cat": "answer",
-          "en": "The answer posits a sensation possibly attributable to urination. The text distinguishes standing from sitting in its proposed account; it is not reporting a certain cause in each actual case.",
+          "arg": "a3",
+          "cat": "defense",
+          "en": "An alternative attribution of the sensation addresses the proposed proof, with the text’s historical distinction between the two circumstances.",
           "end": "g94",
-          "start": "g77"
+          "start": "g79"
         },
         {
           "cat": "attack",
@@ -1181,66 +1366,77 @@
           "start": "g191"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The baraita continues: for touching and moving, the majority rule applies.",
           "end": "g217",
           "start": "g213"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "The proposed majority inference is that most days are impure even without felt discharge. The reply instead uses the majority of her sightings normally accompanied by sensation.",
-          "end": "g231",
+          "en": "Does majority here mean the majority of days were ritually impure even without sensation?",
+          "end": "g230",
           "start": "g218"
         },
         {
-          "cat": "answer",
-          "en": "It means the majority of her days involve a sensation; she may have sensed without noticing.",
+          "arg": "a3",
+          "cat": "defense",
+          "en": "The reply instead invokes customary sightings accompanied by sensation and possible lack of awareness.",
           "end": "g241",
-          "start": "g232"
+          "start": "g231"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Re-quotes the baraita's doubts: a doubt about a flesh stain is impure, a doubt about a robe stain is pure.",
           "end": "g257",
           "start": "g242"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "How can a doubtful stain on the robe below the belt be pure?",
           "end": "g265",
           "start": "g258"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "The mishna teaches that a stain on the robe below the belt is impure, contradicting that.",
           "end": "g271",
           "start": "g266"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "If a stain on the flesh is above the belt, why is it impure?",
           "end": "g278",
           "start": "g272"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "The mishna teaches that a stain on the flesh not adjacent to the vagina is pure, contradicting the view.",
           "end": "g288",
           "start": "g279"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The two proposed explanations differ: below the belt after passing a butchers’ market, or above it after a body movement that makes blood reach farther. In either account flesh-versus-garment location is used to assess source.",
           "end": "g359",
           "start": "g289"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Brings the teaching that doubt about flesh is impure, and the mishna on flesh by the vagina, though she did not sense; again against Shmuel.",
           "end": "g384",
           "start": "g360"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "Rav Yirmeya of Difti distinguishes impurity by rabbinic stain law from Shmuel’s Torah-level requirement. The explanation is completed at 58a.",
           "end": "g392",
@@ -1250,7 +1446,7 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "788a6ca3",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
