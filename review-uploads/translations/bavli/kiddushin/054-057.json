@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "54a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "32bb0c3a65d4838962d20ef7ec8eacf30b0723ca57578d148b926a5bd4548a95",
+      "proposedDraftSha256": "64593274732c5c936e8bd264ed0a57c72199e9ea53ce84a787d9d659e15434f3",
+      "textHash": "4fc75d7c",
+      "reconstructedSourceSha256": "85f25cb2175df99e3feeac3e0c7fbc3edd549f8da8499d81cdfc9322dc9add48",
+      "words": 167,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: unwitting/intentional misuse, priestly tunics, shekels, walls, Tannaitic attributions and vow objection.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שלא בלו",
+          "proposedNote": "This is Rav’s particular explanation of Rabbi Meir’s position as applied to tunics still fit for service, not a general license for misuse of sacred garments.",
+          "heSha256": "e705dfd61560f0b1a593619d62d1cfd7372924cb1cfe8ea5fb8f23362fe2d1be",
+          "enSha256": "6372dfaff31492a55287caa9fa27a084aabb5368427318951949fe686b7738a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "לא תימא ר\"מ אלא אימא ר יהודה",
+          "proposedNote": "The Gemara proposes a revised attribution for the liability teaching; retain the initial reading and the proposed correction distinctly.",
+          "heSha256": "bb6b1ee95c09726a5ee6b1264e4da98f2b923acc815a86dce440a260e22ffc3c",
+          "enSha256": "3d62dbcfc35394413946e89530e5a9f9981a1ea6130514b089fb3ce35721eaba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בדבר הקרב בירושלים",
+          "proposedNote": "The objection concerns whether Jerusalem is a suitable object of comparison for this kind of vow, not every sense of Jerusalem’s sanctity.",
+          "heSha256": "709318114052211cad9eee9ca3ea373b975b64e0df723804ad7e6b4295bb7958",
+          "enSha256": "b5755faf8206b1cda77c33ff774c397b5ad89f8dda800d545e638df8e1959d29",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "54b": {
+      "baselineVersion": 4,
+      "proposalVersion": 5,
+      "baselineDraftSha256": "b31fe016ab4ccf3fe48b02b943841c57b542bab22b6879971caba9ac9778c50f",
+      "proposedDraftSha256": "d1a309e8307c0932b0833358d74858a77eb0a327cdb7486d3ee371bc8373a940",
+      "textHash": "074cb0af",
+      "reconstructedSourceSha256": "3d4d9b3d978fe1ddd3f51ba75b8bcacb20fc72d066264b9ccbe66fc355a989bc",
+      "words": 364,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: variant Jerusalem attribution, bar Padda traditions, second tithe and consecration rulings, vineyard, gifts before separation, redemption by pulling and Eduyyot.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ביעור",
+          "before": "all tithes that have not yet been separated",
+          "after": "The due disposal of outstanding tithes and related gifts that have not yet been dealt with, rather than only produce from which tithes remain unseparated.",
+          "heSha256": "a821e189c0c84753607e7ee2d417a4de9aab6ce5e45efda19bfb9d3446745d9a",
+          "enSha256": "82c4304b398f38884d55dd6f755e7bc7b6c9f6e1eb426983a09d684ed4e45656",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "ממון הדיוט",
+          "proposedNote": "The issue is private versus divine ownership of second tithe; it is distinct from whether the produce retains its prescribed ritual requirements.",
+          "heSha256": "c5e1a4fa210f7a8a02a53d8414e12248208ecbd718f485ad69e20964cf107f6e",
+          "enSha256": "8cb03aa1ae0455713ccfa3b8acf8f5fa6e4f441e9a5c2a443e0bc1ec24972a67",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בבחירתא כוותיה",
+          "proposedNote": "The preferred collection, Eduyyot, supports this specific ruling; the passage does not set out a universal mechanical method for all its mishnayot.",
+          "heSha256": "1cdb76e8b0557a0374310664e90d0dde50d93bf1f879620a081d7d0a25cb318f",
+          "enSha256": "7050af1789b9ccf280f0991cd8afca628be682b1027e38428ff55c4cd8fc48bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "55a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ab421cbb9afd0301937235292dbd1774edbf90dd4160273ca3b8f9d904b0f606",
+      "proposedDraftSha256": "cdfcf383a46558caff0493cac6a517d0fa4c990b76b33711aa3bb730b9dd9969",
+      "textHash": "3637fb2a",
+      "reconstructedSourceSha256": "43fd92e9cba012aa8acf5742ad18b5ba82306ded39e550bd2be1be88ddba84f6",
+      "words": 195,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: finding offerings, uncertainties, repeated misuse, intrinsic sanctity and Rabbi Meir’s intentional-use view.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "זכרים עולות",
+          "proposedNote": "The male classification is immediately challenged, because male peace offerings are also possible.",
+          "heSha256": "d71e844df4bf2f343af9da63af6f74e06ed7f6175b8d79a29da183d0acfa59de",
+          "enSha256": "3ef4e73147d3ef5c69fcb2ee93fb8162dd816a05ee756605c790b254100083cc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בבא לחוב בדמיהן",
+          "proposedNote": "This reading is Rabbi Oshaya’s proposed solution; Rabbi Yohanan objects to it on 55b.",
+          "heSha256": "d30979150bc9c3b2bcd538a57e2c89c5d60bfa5273104a5e7fb487be8fbc3efc",
+          "enSha256": "4d0157131982593b7fdc9309af005413da631b58fab5bfcfaaaafbf4f9ac5b8f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "קא מכוין לאפוקינהו לחולין",
+          "proposedNote": "The distinction concerns whether status can change under the proposed legal view, not whether such intentional use is permitted.",
+          "heSha256": "c6957d5791ea0ef33d9dac7b28a00406a143cda9b9de908fe4316fcc20261d89",
+          "enSha256": "920d6c14654b0984791683d949696cf743786220a116d3b651f820e70b245fa7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "55b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2f358974e7fd8a498b41a003c718d6ac12f1eaa90777c1a6b1cd811acecce159",
+      "proposedDraftSha256": "81550357f1944ba936361a0397050b6ea86a637a1f286e61ef0de355f8e495c2",
+      "textHash": "e7d996cf",
+      "reconstructedSourceSha256": "73cb3e7a72db2887ffb19ffce280aed721e9a1e0fbd59ab69b0ebcc4c2fc4e87",
+      "words": 147,
+      "rangeCount": 27,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: Rabbi Yohanan’s objection and alternate approach, male and female possibilities, age and rarity, firstborn/tithe, doubtful sin offering.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "עמוד וחטא בשביל שתזכה",
+          "proposedNote": "Rabbi Yohanan rejects an intentional transgression as the way to resolve uncertainty, even if a status change could occur.",
+          "heSha256": "31926a1b3a2015b7041738d48803f9553dc7f651a6e18c6e693f34348380c543",
+          "enSha256": "1ea7e1b81a4c25b1d8e0823a3ff4ccc79d56dc9e84ac9228455e5bcac67c79c6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "בכור ומעשר",
+          "before": "animal tithe, which can brought from male animals",
+          "after": "Firstborn status concerns a male animal, while animal tithe is another possible status of the found animal; it is not a male-only category.",
+          "heSha256": "b5df82e1743fc43d5c96d34f71706dab2460375ab70f64360af825ad3ada0957",
+          "enSha256": "f33e5878df9256d45d8ec19a4554bb3fe0af2e75e3ca6a86f71f4b6d078c0822",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כחטאת",
+          "proposedNote": "The discussion concerns the ancient sacrificial classification of the animal, not contemporary instructions for animal treatment.",
+          "heSha256": "c469e9915b02bc866029abb1eed420976174b851530ab09ebd604588b72c4787",
+          "enSha256": "2a2482589f6bb3242a2b9114843e91e53551a17586b143eaf78376a579f99b3d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3555ebe8490b4ecb903aecba3c1ed9283b726a6c8f1f0d350d16e39c8e98c86e",
+      "proposedDraftSha256": "9b4d8c8c73a127c07a8e22c208f523962ca641d3c7db74e37248cf6531e36c6b",
+      "textHash": "308a83bc",
+      "reconstructedSourceSha256": "ae5c0cbc758750b636c2ce86c4656903d7b458754ea1c1e13a6b4f7aa6f3d912",
+      "words": 110,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: purchase and redemption, knowing betrothal, prohibited purchases, haverah and next-side money remedy.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "במתכוין ולקח תחילה לשם שלמים",
+          "proposedNote": "Rabbi Yehuda narrows the case to purchase with a particular sacred purpose, not deliberate conversion of the tithe money to ordinary funds.",
+          "heSha256": "b91157402c69599ad27d437145bedb317b3b6429485831ca47b8c2434f8fead8",
+          "enSha256": "d8535c40016b71835b9f692eb21a9bdb8481085442e2d514ba4c0f9fad8d8b61",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עבדים וקרקעות",
+          "proposedNote": "This is an ancient list of categories excluded from use of second-tithe money, not modern commercial or ethical guidance.",
+          "heSha256": "e03de9e1f34a9430c4cf49226c3e8a646a5b14c66634c319743facd55e996159",
+          "enSha256": "9943f513bb654dc1852df931729793e4cf8246a97f918af199b962534c621e31",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "אשה חבירה",
+          "proposedNote": "The term designates someone who observes and understands the particular purity and tithe obligations, not simply the ordinary word friend.",
+          "heSha256": "8beaafd6f10090bb8d12e3ab3f8fb45a6210361dec4165d05f348a89d6ccfc85",
+          "enSha256": "6aa9283335d078ca54c9575bf1a1a4104940cc29221b773701573fd62c06065a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dee0a7952d8ce134ecbb3b7119b29ba889efbad4317a38b367482ba6ac5bb8fb",
+      "proposedDraftSha256": "d42335629cfe93a9e5ad73292575ed4dfd29f6458b24428290ef63b79e3eab0c",
+      "textHash": "9c706e29",
+      "reconstructedSourceSha256": "7e6b55b36746a65c9e2b89d46401e292d2bc3ea50e64361562516c764458891d",
+      "words": 376,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: allocation of penalty, prohibited-benefit list and proceeds, orla and vineyard, ox verdict, benefit and hide.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מכרן וקידש בדמיהן",
+          "proposedNote": "The distinction concerns whether the proceeds retain the prohibited status, not permission to make a forbidden sale.",
+          "heSha256": "5e80d868f83f5f2f4e74bf2bd7b29a3328c4ee5e1bf20d387ea107ea45f38000",
+          "enSha256": "906326d1dad75d2c2af689132c9142f9d80c33d312acde6f9c9446ab90ee9593",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "פן יהיה קדש",
+          "proposedNote": "Rav Ashi’s proposed analogy is rejected because it would incorrectly transfer the forbidden status to money.",
+          "heSha256": "f65668c2f79d3fc561467436d0139ffea2efb0a4a5bf337524a70fc9d1c46c13",
+          "enSha256": "6c347c830c0f7277b420db4cb1366448b7c0b740936512249bb0ba3823e103ad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "לחצי כופר",
+          "proposedNote": "The half-ransom exemption is an ancient legal classification of the owner’s liability; it does not denote the value of the person harmed.",
+          "heSha256": "ef29406b1cc942b089b8c45dea1d83de595eb33c9f83277b066e72bfb31fbc8f",
+          "enSha256": "64231ac4771a19c75f172811bc7c79108dd2706aa95c2fb53b41071e310e1e14",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "57a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "072d577d5766fddd73f660ae1735d90c20a94ebf608a7c0bebc81644a64191f5",
+      "proposedDraftSha256": "15c76f0a1006ae8142d7c2ea2d0c107455faa5137f5dd2c9759c9f086e687421",
+      "textHash": "889eadbb",
+      "reconstructedSourceSha256": "469622cd19839b08a6e8c9da51ccdbd7162644e9df778f397c7762f66990e7a2",
+      "words": 383,
+      "rangeCount": 23,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: et exegesis and withdrawal, atonement and enabling rites, competing bird thresholds, objections and reversal challenge.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לרבות תלמידי חכמים",
+          "proposedNote": "Rabbi Akiva’s exposition includes reverence for Torah scholars; the source does not identify human scholars with God.",
+          "heSha256": "37d44eb56e12ab1fb90972391a01286ad353e15aa10539c68d50e91827c9eb55",
+          "enSha256": "11028eb2af49901aa569de56e7f5456f273b8a50d72595ca43c9f9ea7bf67f75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "ציפורי מצורע",
+          "proposedNote": "Metzora is a biblical ritual category, not an assertion that a person has Hansen disease.",
+          "heSha256": "c25d1ae85eaa9e98557d73318bab18001675261304b93a0338392ddb23b4e313",
+          "enSha256": "38f208fd25f26ace67389928ca73d78b74a927194df465c10bbf43a86e0b207f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא מצינו בעלי חיים שאסורים",
+          "proposedNote": "The categorical wording is challenged, and the next side refines it to a general majority claim.",
+          "heSha256": "e4dbaba879c765d19f0a5709bcea49a4fcbe286200fc367ef99ecfa1b04fd65c",
+          "enSha256": "872db28963e536c9d79241993a84b32d00a0ad7c57f3f89ab5270300aadbca48",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "57b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "99c3bfa3d2cc682df6a767ba78fe25aced24430fd4a846dcb49b11e5cb86adb8",
+      "proposedDraftSha256": "1e0381864df0e0df8275a930cda29eb4a6e2a63616b07f97ba889cd3a6ba3e86",
+      "textHash": "1afd57f0",
+      "reconstructedSourceSha256": "ecd677b3b3aae8c9ef297e69a49f03d45a39f15da2a2263d5a3a7bdc71258f1d",
+      "words": 452,
+      "rangeCount": 25,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: living exceptions, permitted release, nazir hair, donkey, meat/milk dissent and ordinary slaughter in courtyard.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "רוב בעלי חיים",
+          "proposedNote": "The conclusion qualifies the broad observation; it does not deny the specific exceptions raised in the preceding discussion.",
+          "heSha256": "7dd72978055a18d644d66d881a43e723b1b5db61de74faed24f0e2cebbc1a9bf",
+          "enSha256": "b41ceb3db22c2644556acec0fe93de07b997f480c67ebc2fcbb801bd428ed819",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ואנשי קודש תהיון לי",
+          "before": "an unslaughtered animal carcass",
+          "after": "The cited Exodus 22:30 concerns meat torn in the field (tereifa), which is forbidden for eating but may be given to dogs. It is not the separate Deuteronomy rule regarding neveila.",
+          "heSha256": "7ae961c6248467e41efde5f068fd2819a63e688685e1e9a4708b7aabe1d550d1",
+          "enSha256": "c695a34bf19ea4aa0c30128910bb554a22437374744e841b0802832cf3ef5388",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "וזבחת ואכלת",
+          "proposedNote": "The baraita distinguishes the rule against non-sacred slaughter in the courtyard from the further consequence for consumption afterward; the extension continues on 58a.",
+          "heSha256": "c15a01474073117f4f5df5b962b6afc6003df28bb79c02f788f1114c03513dad",
+          "enSha256": "0603465f9dcf794116fff2c3cadcbb7f3e8599ec8f6218da2110a689bd7abc09",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
