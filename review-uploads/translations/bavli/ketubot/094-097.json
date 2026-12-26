@@ -1,0 +1,419 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "94a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "19a2142bc987934e32ed00c88b497a1df5d4fc69e624b772d7d4791277e40039",
+      "proposedDraftSha256": "b2cd5ceeaec94e05431df8bb3d8b6790b180e347c3ebe1b5a5661359f2b07371",
+      "textHash": "53d488ce",
+      "reconstructedSourceSha256": "35ef9af50652aa9f9ec4bca7fa350feb50fa8405403e233501712fb7d6a63196",
+      "words": 188,
+      "rangeCount": 11,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: three explanations of last claimant oath, agency analogy and distinction, same-date instruments and initial witness hypothesis.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מה שגבה גבה",
+          "proposedNote": "This is Shmuel’s interpretation; Rav Nahman and Abaye offer separate explanations.",
+          "heSha256": "1a3327d609eb5ed1c35df7074c3ff7f9431898f60a24455329bb4f0ae70fdf0f",
+          "enSha256": "ca1a63ac3fa464778d156f3238024e458e8e80c60e4f495d99da8f6dd8c3c3a2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "משום דשליחותה עבדה",
+          "proposedNote": "The agency analogy is questioned immediately afterward, and the participant’s location qualifies the outcome.",
+          "heSha256": "cf40067fd3f50e295e355723091a9374fd3c9b6dd0ef6aaa3b00ea67ed4cf099",
+          "enSha256": "d01194342297c7ba04fad7b31d7daa813350ad26ff1307cb67acb68eab3dec2a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לימא רב דאמר כרבי מאיר",
+          "proposedNote": "The proposed attribution is examined on 94b rather than asserted at this stage.",
+          "heSha256": "04bae6dc03f421939dde40d26c8bc0a6a694826f9d1706a40a65dd1e04dca2c8",
+          "enSha256": "f3bd3f04aad4867e43f9fc04c12831db5785af9fb0e6c37e3adcb279fe4783c2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "94b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "eb65f1728ec8baecb834c8ba83e327c53dd2f9652efda4394aa8f668576bbd43",
+      "proposedDraftSha256": "ddfbfd069cc3dbcd9e5249cdd2eae8ff23c16228e254c326d1785beff02c6da2",
+      "textHash": "ef5d943f",
+      "reconstructedSourceSha256": "b7dedbece1d51551de9a5a230a76e34355593050780771b392e6f7b90b39e893",
+      "words": 243,
+      "rangeCount": 13,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: competing deed rules, tentative attribution and revised response, divergent rulings, uncertain date and next recovery request.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דכולי עלמא כרבי אלעזר",
+          "proposedNote": "This suggested common ground is challenged by the following report.",
+          "heSha256": "610d82dcd0d040b4e4bfd5743033a0bc4e70424279c6d2dfaab5f1536872bcf9",
+          "enSha256": "377bf09532a53490334cff057e7cc08d39a8f2a9c1ebfee5746790724f6b66ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "תנאי היא",
+          "proposedNote": "The final response does not sustain attribution of the entire baraita to Rabbi Meir.",
+          "heSha256": "7be6db8dd447918c1339c97f8f1dfc2c842e3cb22975a3f842c1262b35be687e",
+          "enSha256": "87d39afcc87479b3277ff6e3ddd8dfe6ef99806f498693899267ca6da2c40b24",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "ונכתוב לי מר",
+          "proposedNote": "The document requested is an authorization to collect from other assets, not redating his existing deed.",
+          "heSha256": "6ca2d98680db8959c071caee45e5158121d2dcef61102bd21ccc1d3b9f20720d",
+          "enSha256": "ff623a053aa62f0456884ff677d2a2e5d0d9977a6c447278da1db641ebf65568",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "95a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e0a0d6de270f9b5369c784b635faabe6f14cbe0f05130ed8bbc819cf056fefa4",
+      "proposedDraftSha256": "0c09f0a84648cceaeb6dee4491e57c0ad29bd17b3ea50396b79ba278e35c5fc2",
+      "textHash": "97a395f3",
+      "reconstructedSourceSha256": "f1e494e7ba5b5ed44ad0898999ce444fbb62c88fad1ab0c74f71d9ef74e8558b",
+      "words": 318,
+      "rangeCount": 18,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: date authorization, circular lien claims, waiver formalization and consent disputes, competing explanations, blighted property dilemma.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בשני לקוחות",
+          "proposedNote": "The differential responses to the two sales are the basis for the inference, not marital consent in general.",
+          "heSha256": "8f7a4d9877ddf8592358db52ec4a0a602d322c2af22d16506b966b3c1374487e",
+          "enSha256": "c1bad5b6f4d0304e729f249e36bc0285b38b5ea9fd11238f697c5ce19f21cb2a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איבדה לגמרי משמע",
+          "proposedNote": "Rava rejects the narrower reading of the loss, but the analogy to a blighted field is still rejected.",
+          "heSha256": "26ccfefebec9ed37c461dda82c677066cdd45ece65c538c9f873297a4c74d06d",
+          "enSha256": "aa049e90d5608814bf97b541a0e90bb9176f32b7151726be4919179f161b3a69",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "contrast",
+          "heEvidence": "אפסיד נפשיה בידים",
+          "proposedNote": "The distinguishing feature is an intentional waiver rather than loss through deterioration.",
+          "heSha256": "18f50e3188517645b81248d25fae09ba2e8832979de9d63b668df236098dd8f6",
+          "enSha256": "316e49e27e6effb7a6c30b4e89c43ae6c62ab8702cee50d6a1709c2a61c2095f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "95b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "241f3b6d768ce6d7bf4b5e69bbeebc65b7b733ee705139b01f7d2f04faf40090",
+      "proposedDraftSha256": "1da5b1ec698e7ca3763392d98bf0942dab09c8c5b031a1ab5bf26e06abb7d702",
+      "textHash": "79e47cf7",
+      "reconstructedSourceSha256": "3e2228c83697b8339ea64fa994e9120215a47007bf1f1ac85552cb9b5f8a38d9",
+      "words": 257,
+      "rangeCount": 18,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 aligned pairs plus independently preserved chapter colophon (blank raw English): blighted land final rule, sequential beneficiaries, cyclic claims and loss, chapter transition, widow maintenance variants.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "והלכתא אישתדוף",
+          "proposedNote": "The express ruling follows multiple rejected proofs and resolves the earlier dilemma.",
+          "heSha256": "4ac48454150724d5284098c0a046f4506525470be9e265d76ea836430c2debc5",
+          "enSha256": "c02f5f2ddc02266cbb7c773b1e1b57d9ad2fff32da006e8a3999fece969fde45",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מי קאמר תנשא",
+          "proposedNote": "The source distinguishes an ordinary marriage from intentionally engineering deprivation of another beneficiary.",
+          "heSha256": "b714a88370803648b22007a7dbf5c5865e0a1fee70d76c766fe2fba177f51204",
+          "enSha256": "bee512eac75149f1e25c379dd299160e4213ceaf5dd565181e671ff1dfe3771a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "contrast",
+          "heEvidence": "כשהיא נשואה",
+          "proposedNote": "The timing of the original grant, before or after marriage, explains the different results.",
+          "heSha256": "38b17cab78bfd222527671df005259b6fdfe2c4746fc53296254e4c24451bad0",
+          "enSha256": "d964d80359633926bbbfbc043f0f28faba279d7d24de4d732c50fcf0d8720ef8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Ketubot 95b g209–g213",
+        "source": "הדרן עלך מי שהיה נשוי",
+        "translationDraft": "We shall return to you, chapter Mi SheHaya Nasui.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "d33d6fbcaf3965d88733a94253dda2c5200e3d9e4c0c01ced5b33d73ff85d58d"
+      }
+    },
+    "96a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "495dfe9a51eb1918e54948e384140e8d223266a9a91a2051fc297ada3ecc9db6",
+      "proposedDraftSha256": "86ec7e4ca42bf40f91ffb60ccd13245102f5dbbc6e0ef57b925a3e19e5c72be4",
+      "textHash": "3fdd11e3",
+      "reconstructedSourceSha256": "8975860b768db6a3d96018b0212542c40d7f759bf68dcf7e9bed2a3150d30bb8",
+      "words": 314,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: rejected maintenance proof, historical service norms, seizure distinction and corroboration, two- and three-year variants, prospective support and evidence dilemma.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כל מלאכות שהעבד עושה",
+          "proposedNote": "The analogy reflects ancient slavery and education norms; it does not authorize forced labor, coercion or exploitation of students.",
+          "heSha256": "6fa8f45ee6da525f92785f97e6032341a4e3fbfc58de7c00bbb92aa1181f082a",
+          "enSha256": "29bce037286843c143c93a179c10f7c3fcbcb07d7313e04e6f7a7d2ed36fc1d1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "משמיה דרבא כוותיך",
+          "proposedNote": "The report supports Ravina’s distinction despite Mar bar Rav Ashi’s challenge.",
+          "heSha256": "e8f255537c5454dfa8749cf4e77fe68cd781da50f21f04a9d641ad66c0ea1b80",
+          "enSha256": "14921f7424ebbce87d5fe2c2c63ec12542edc43692e3922ef13d3ec956a179ec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "איבדה מזונות",
+          "proposedNote": "Rava limits this forfeiture to the elapsed period rather than future support.",
+          "heSha256": "e63dc4c5b796050e420b872a218ee27760eaadb3cf0c2baaf9fea54f3bbe4d17",
+          "enSha256": "de41b45a5ab0c4d1804be932dca5338585c14e663c4abbffb153ab08545c5c0c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "96b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "56636e451fc4feac138f7e4f7d2d9e25ea8dfab70f2328a80b654fbcf45de450",
+      "proposedDraftSha256": "eb1d7c43953923429b111962a9bc7ef43156afce2f5009c069441652b2a66ecb",
+      "textHash": "8316a196",
+      "reconstructedSourceSha256": "190dc75efd83c76f0198d42c431d278111be3dd0c66ad2ff64a2ad8a79d90a71",
+      "words": 181,
+      "rangeCount": 8,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: proof burden, Levi’s distinction, two alternative readings of sale documentation, creditor gift comparison.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "contrast",
+          "heEvidence": "ניסת עליה להביא ראיה",
+          "proposedNote": "The allocation changes on remarriage when the claim is for earlier maintenance.",
+          "heSha256": "5ec9e9ea1ece033c9c0b9401c0e9efbeef6c33f551b39c78cca106498c00ef50",
+          "enSha256": "882c395f5164c5babe453ca78af22c6b63802c61d8d6d9e6afb307238ac2a566",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דילמא דכולי עלמא",
+          "proposedNote": "This is one possible answer to Rav Shimi’s comparison, not an independent final ruling.",
+          "heSha256": "0d49be7eb297c10b015b2f365665211ea58ffcecbf63448abd224be669418c2b",
+          "enSha256": "3716e830c6b65012161fb29e4307417120b4ec40a41f8227125cb9baf0205045",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "רצה בחובו ... במתנה",
+          "proposedNote": "The analogy distinguishes two legal bases for a claim; the practical difference continues on 97a.",
+          "heSha256": "ce2361e1b7027a140eb7164166104a1dd343541e5099c469d17c94546629fdb0",
+          "enSha256": "b0054f6e57b40ca10accce7319a2b88f16c6ee8b23e54e9ceeb69043d4744953",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "97a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0bc5525ed7ee92015b53d5e04de745d2ce4c84e99367605d525f8d4308cecbe4",
+      "proposedDraftSha256": "7d96e86443a45f8939f7b2cf39e7702369a4e0fa079a0cfab60bd6ba0ec5e7fa",
+      "textHash": "e65a3670",
+      "reconstructedSourceSha256": "11e5639c63e1f7b1e729baad25b76b3da5d9c5b575a28c7a91b3a301578eea50",
+      "words": 345,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: sale schedule, own warranty issue, returned sale cases and final rule, court versus outside-court permission and next question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "לשנים עשר חדש ... לששה חדשים",
+          "proposedNote": "The disputed sale intervals differ, but both opinions use monthly payments.",
+          "heSha256": "9e9ceecdb7050801d4c4b78df43634f62a27f1fe54c6c591096a36a9129f8f30",
+          "enSha256": "10a0c0525ab6213b2df925d426d2f11a7d743aa406df5f23c2b026b046b22299",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "סמך לה",
+          "proposedNote": "The additional wording matters to the proof that she cannot recover the property previously sold.",
+          "heSha256": "41d7f268123c0eecdd44150f4a1dc05c6cd889e10e3320fa25bc66bd537dc8f4",
+          "enSha256": "1cec17d586943c9c7efb9b84e8840039000e50f31f214e83943403a13ead4d57",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "contrast",
+          "heEvidence": "זביני בטעות",
+          "proposedNote": "The ship’s proximity supplies a possible existing error, rather than merely a subsequent change in need.",
+          "heSha256": "831f1dc81021c88bcab596cd5e22da524954b07556e9662c23bb30b92faf4629",
+          "enSha256": "380a81c4a440fe2b3806de66047da2e970db8cb4fcc2ae6b4658efa649a36a2d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "97b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2263931afa1292a1034e5c07b06a6b759315d76e21e8c3dc1aeebbbb7edb1cab",
+      "proposedDraftSha256": "032b9954a9596fc98845cb98c331a03386c89ddb90da5bd533c353dec5022998",
+      "textHash": "e3951a0e",
+      "reconstructedSourceSha256": "55fe9a41496c472083456c405091b0e759ce3a1e08a2e40c599c120257a075cd",
+      "words": 343,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: competing court-sale rationales, divorcee and heirs, partial settlement sale, historical priestly status and textual distinctions.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דלא נפיש חן דידה",
+          "proposedNote": "The passage reports historical gender expectations; sexual experience does not tarnish a person or determine worth.",
+          "heSha256": "d062c87af605d05736872184fcdf093a32aa5f1f20a3dbf842f2a4b991d36bbb",
+          "enSha256": "4cc68a80a212ba480a762832ea37514e54ef1f430ba8df4b3074b1ebb05befac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "medical-context",
+          "heAnchor": "שכלו בתוליה",
+          "before": "because when a girl goes through puberty her hymen wears away",
+          "after": "under the text’s historical assumptions about bodily status; this is not a medically reliable indicator of sexual history",
+          "heSha256": "1978189286d169d5850e9ce481b58f95bc766d32fe523cdd7e29f36b5cf9d21b",
+          "enSha256": "812e71acccb5b43c3b8a27273646fed8763deecd6fae1c0fb37003dd0fab1932",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בבתוליה",
+          "proposedNote": "The argument concerns a historical legal reading of a priestly marriage provision, not a medical definition of sexual history.",
+          "heSha256": "dd55c0e7ca2969138e15820701f27caf0a3b163d1358d051cdb8a2f4a08301a4",
+          "enSha256": "ecc1bdce0330f21057619538e1dd5ec43b8ea77cfba4cb92bd801deeda1b5723",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
