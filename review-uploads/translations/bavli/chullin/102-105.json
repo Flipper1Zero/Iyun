@@ -1,0 +1,396 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "102a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "09698c4289e39036fa812b8049705d257c9badc9b7cef924731e3bc12e1e4e0a",
+      "proposedDraftSha256": "b4542a68460b4d2b1362eea4ccdcede2b95012a511f1b237ad8ff256219fe263",
+      "textHash": "3a884c1e",
+      "reconstructedSourceSha256": "635ac9f6757059105415c8989f2e3cf4f24cb7cc9afb4f9b12a72c9a0624d0e6",
+      "words": 359,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs and 23 ranges checked, variant transmission and distinct species classes retained.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "attribution",
+          "status": "draft-correction",
+          "proposedNote": "The pinned source discusses Rabbi Elazar, not Eliezer; retain the exact name from the preceding baraita.",
+          "heSha256": "76accbce1ceaa3a01c42cc4f8a7803d9675e814dfac69f1c42dc91de74d166b6",
+          "enSha256": "6bf552bc1aaf1628cfc628a8c7754043fc19a3330bebfcc3c60a50e0db6c4c39",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "textual-variant",
+          "status": "note-not-correction",
+          "proposedNote": "Singular tahora belongs to Rabbi Meir's domestic-only view and plural to the Rabbis’ broader kosher-species view.",
+          "heSha256": "b64ce16f33da50dc535ea1a1f345fbd54da9a23e0009a5b046496c3c080d02c3",
+          "enSha256": "9ea00b14ef05a94029e7435ac2f31f9cee5825fc996f4b0a391e15363c1f035a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "historical-law",
+          "status": "note-not-correction",
+          "proposedNote": "This is an ancient legal measurement distinction, not a practical procedure involving harm to living animals.",
+          "heSha256": "fafb18d7b0dbbf2ab9f81a45ec21ce1cc7c5a080d0fe0c1d8d7e3e8be1dbe232",
+          "enSha256": "7afa7f6f40f42b388fbce63e27034b049d1954312bf840a263fe6f2116a2532f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "102b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c3526ee031fb6fcb9ac422c13d2a2f04242660d353e6c555f95afa9af85c37a3",
+      "proposedDraftSha256": "034ca7e14735ef2d474bd15b9404accd171d150b96d5f2336aae4a8b49922e2c",
+      "textHash": "816cad70",
+      "reconstructedSourceSha256": "947b3f8ce5915a1d79589531e8624bae6d8aadaf5e966f0fcfb732ce0b316940",
+      "words": 311,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 pairs and 21 ranges read; separate combinations, legal measures and conditional cases verified.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "historical-animal-harm",
+          "status": "note-not-correction",
+          "proposedNote": "The baraita compares ancient liability classifications; no practical animal injury or consumption method is appropriate.",
+          "heSha256": "b702c818f43cfbc97b4ab301c7f23b91f1370df1983845e6f0a7a0ea0fdf2346",
+          "enSha256": "4ad6d41c1908c85ba6d9117978e831141bc06d5f6d01b08b2f079310840d1c71",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "species",
+          "status": "note-not-correction",
+          "proposedNote": "The accepted comparison is to a kosher bird resembling the kelanita, not the actual non-kosher species.",
+          "heSha256": "8739684a917b350391d29ce8dba4881f0266942308850e4f9ce14a4c38ef73d0",
+          "enSha256": "c38d831b24fffd601966f711b80c83d4c8ff9142d1b14ecaaf3d868a400932a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "conditional-inference",
+          "status": "note-not-correction",
+          "proposedNote": "The two intention-based rulings are conditional on the authorities accepting legal significance of intent, not unconditional conclusions.",
+          "heSha256": "41b80147a483b5d8974308c916bb11706c9deff9924417f5383d505c3268647f",
+          "enSha256": "248029d53924f26e4dc4aaf09640d3ea796be07af638dc537ef59fca70e3c014",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "103a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "47cfbe0bc71506843eaa50e6325472327fe834fe5bc45f0cd1ce5cd115b6ad3a",
+      "proposedDraftSha256": "d8dac8c2c90309cfa918c277b625dd19d8902e4d23180b9994760156d8c5bbbf",
+      "textHash": "c9ed1603",
+      "reconstructedSourceSha256": "e2758efa8af04e25d63619b99dd43b960b3f3500c210f5087d186e9d1b2a53a2",
+      "words": 341,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 pairs and 20 ranges read; distinctions among one animal, two animals and three overlapping prohibitions verified.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "alternate-reading",
+          "status": "note-not-correction",
+          "proposedNote": "Abaye’s initial reconstruction and Rava’s alternative assign opposite positions on the prior separate legal standing of limbs.",
+          "heSha256": "033534586b91eb51a0232135089d7da46e26daecbdceb7b1f5611605d5637371",
+          "enSha256": "e385a530be9b604e8184069bf1f26d7b972a632a897149be56be39664b4eb56c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "historical-animal-harm",
+          "status": "note-not-correction",
+          "proposedNote": "Summarize as a hypothetical about simultaneous legal categories, not a method of injuring an animal.",
+          "heSha256": "755779f659f3104eebbbdc9ee8ebf2129064e1f641e031e69aecd212e9d8d4d2",
+          "enSha256": "cdc1a4b68de9fe1f7799992d91c0dd161e9cd40be04b07f708c060d2b98950ee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "attribution",
+          "status": "note-not-correction",
+          "proposedNote": "Two reports are attributed to Rabbi Yoḥanan through distinct transmitters; Rabbi Ami's objection is corroborated by Rabbi Abbahu.",
+          "heSha256": "90fd8e1fc0c9a6a00d1515215a72748a039a18f34cec46d7d3fa356bb27b0018",
+          "enSha256": "58fd068024ced67d4195575fb80dea7439ac24e89e307325b26241b7b3901457",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "103b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ae1f62adedec31bdcc016e131092213687282c037e4b3d7dae49c80a0633cab0",
+      "proposedDraftSha256": "1c8591ac1949acef9e34eb9e9e958aa6221c0cf5a5914ca450590f68dc8f29fd",
+      "textHash": "f31f5cb7",
+      "reconstructedSourceSha256": "c92b1181861244efcaa8de9184a1333736b457392d6c88d732077bede180de4e",
+      "words": 273,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 aligned pairs and 18 ranges read; one raw gap separately verified, no invented pair.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "terminology",
+          "status": "draft-correction",
+          "proposedNote": "Rav Pappa narrows the initial wording from interdental material to material at the gums/palate; both exclude what is between teeth.",
+          "heSha256": "68615a608c964a03d7e64afc84667d3ce32575608fb5862d2c54096682bd5d83",
+          "enSha256": "abd232c158cfa773615645ecda71096528ff26db3ec321ab4fa3bbd9e34cf609",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-law",
+          "status": "note-not-correction",
+          "proposedNote": "This legal measure example involving vomiting is not medical advice or a recommendation to repeat consumption.",
+          "heSha256": "d67cb9943d375bbcd6d19ca128e111521e2482c4e2193fa8c725170db0b467ef",
+          "enSha256": "2e008135453cc421bd9aa7c909c3f9789be4cf8c6a7dba79d49ba9887b893d2f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "The opening mishna does not itself distinguish Torah and rabbinic status of poultry; that is disputed on 104a.",
+          "heSha256": "8b1103de4d30e3d1aed177d60570f7d380d57239ff33339da2585c5c87cf848a",
+          "enSha256": "30dcf4ef1cc8291601e6265961345d6281d8146d33b395ee3aebab2c70d26f9a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": [
+        {
+          "rawIndex": 14,
+          "category": "blank-comparative-English-chapter-closer",
+          "status": "separate-unpaired-source-note",
+          "proposedIndependentCorrection": "We shall return to you, The Sciatic Nerve.",
+          "evidence": "Page index205 H16/E16, raw14 chapter closing formula has blank English, filtered0–13 correspond to raw0–13 and filtered14 to raw15.",
+          "hebrewRawSha256": "c6a839c0f9d2896b5c46625561a4c0abd85625a30c017f0af6dc180d85d27b3b",
+          "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "pairStatus": "unpaired"
+        }
+      ]
+    },
+    "104a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5ad0a3a41f9afa1f4ac6bc4994f75e7cb8f99a5cd776924943be57f2b7ea667a",
+      "proposedDraftSha256": "a84f81eca27d6eb9ff4145d38cdfcba6f1e80c2bacecec2ff066b62a90256722",
+      "textHash": "39d7b6f8",
+      "reconstructedSourceSha256": "903e540f89f5294d772f2bedf7c965b2de855b4f89118f63187883962dc5e41e",
+      "words": 176,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 9 pairs and 10 ranges read; two explanations and vows-category inquiry retained.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "provisional-inference",
+          "status": "note-not-correction",
+          "proposedNote": "Torah-level poultry prohibition is the initial inference, not a statement of consensus; Rav Ashi gives a different reading.",
+          "heSha256": "125a2fe8b984090d623561a20c0ea0c972e40933cdaeff9074b78f21c44c88bd",
+          "enSha256": "1f299cbb3ad825d77b14b98c6601158626e0eeb582c0af30a15304d0f9367a08",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "alternative-attribution",
+          "status": "note-not-correction",
+          "proposedNote": "Rav Ashi’s all-Rabbi-Akiva formulation differs from Rav Yosef’s composite attribution.",
+          "heSha256": "cadb8d52c27d99ecc9c47159aad97cf3055e316931e02cbf5b63b42a8fe36fbf",
+          "enSha256": "bb266ea5bc7c13409697e9b87a150849b4b1f38f13d34b8f0c5bbe70b83ccad0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "104b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cd4448dd116ba3a0b12a93461d1e2c359b99cd8d3809adedace96eaaab3e1af5",
+      "proposedDraftSha256": "ebd09c071fdf60452f5b3e80ffbbae98c94f16ca1f3064d4e03df3d007c43339",
+      "textHash": "9e7cadd9",
+      "reconstructedSourceSha256": "9fbbcd1beea27fdd8ae396c89b25bb205ebd2ed3d4d0f0ff2105f48633a76ff3",
+      "words": 288,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 pairs and 16 ranges read; eating-table restriction, alternative proof and vessel distinction checked.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "category": "scope",
+          "status": "draft-correction",
+          "proposedNote": "Nighttime qualification concerns the stricter ordinary-meat handwashing case, not the permission for poultry and cheese sequentially.",
+          "heSha256": "5f479a836254938fde860d4f8ea2b659d35b7f932c7525f465a7cd11cfc68e98",
+          "enSha256": "1ebfe8cc6cb817d92b82e1829e0bfe36dd0b5fabf602947d7e905bdf4758022c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "provisional-inference",
+          "status": "note-not-correction",
+          "proposedNote": "The hypothesized difference about eating is rejected by Rabbi Yosei's own baraita.",
+          "heSha256": "925ed485d4687ab8049dce8e483807e330e9634a4d5fdeffc1c5d5c0238ef20f",
+          "enSha256": "48c7030a37290f31cd0d61f6c52fe3a1df86b85fb7e99b9392195aa383b712c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "105a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9171011dae998efc4c7b293540fe6ebaaf97367db5011ebc69cdd979e0ceb677",
+      "proposedDraftSha256": "eaaad089f3d00091e9190532e8afcc09f61bde3ddf102b467d8d53ea2e4e9fb2",
+      "textHash": "ff429ee3",
+      "reconstructedSourceSha256": "3fd6ee3170bf0502d589a0c291a90f3b03f11a998b94793fcf690cb0f6a52f5f",
+      "words": 424,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 pairs and 25 ranges reviewed; direction, later final ruling and water categories distinct.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "direction",
+          "status": "draft-correction",
+          "proposedNote": "The corrected question is cheese before meat, not meat before cheese; preserve the rejected original reading.",
+          "heSha256": "23becc980d47fec628a68378af953e8e68c1afc4d5babb6bab9899e0bb7eace3",
+          "enSha256": "7882aab97d2683c64db50e7b42244514c4a85e57f7277ab533c2206c1b999415",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "duration",
+          "status": "note-not-correction",
+          "proposedNote": "Mar Ukva distinguishes meals without stating any numeric interval for his own practice.",
+          "heSha256": "7789668dc8f019afee975f3f7c036170d08e6a3e656cb1a09b2f6676cdb8d2f1",
+          "enSha256": "86fb8dce40cbb1ac7d2ce1e6b7c0ef13cfc904164b7099db2050c75b6f298240",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "historical-hygiene",
+          "status": "note-not-correction",
+          "proposedNote": "Historical ritual handwashing rationale, not an assertion about modern hygiene or water safety.",
+          "heSha256": "c1c609df3bc7ddb345a58d753e47b6270c8d8b303187d7d2e3cff51eb11f5f7e",
+          "enSha256": "a66a661129f33672e05d60a8e5953a8a9098e972843e1841cc35530a34c89bae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "105b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b103677a49135c7774c367b0426762b533fa97b3bdbf823542306cba3f7c7bb6",
+      "proposedDraftSha256": "85cedf58bd6d43f5e50aeaddfbb0adc4a557cf7c443b41f269af9bd1062be751",
+      "textHash": "0dafba2a",
+      "reconstructedSourceSha256": "aa88158ec07e17f997c0b41930d24cd1366f8ba146e4060b9d2c44a3cf062ee7",
+      "words": 546,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 pairs and 35 ranges read, distinct transmission and narrative/historical context retained.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "historical-safety",
+          "status": "note-not-correction",
+          "proposedNote": "Ritual permissibility is not a directive to expose skin to dangerously hot water.",
+          "heSha256": "f3b1b36a19fd01f3b512e709dcecef2b15a9a494861be01958d15e291dde43dd",
+          "enSha256": "931c06f3cf59abe65d663a85a9b0c28c0f5bc32dd66c2c641f0cfc366d498e85",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "historical-health",
+          "status": "note-not-correction",
+          "proposedNote": "The salt claim belongs to historical rationale and cannot be treated as modern toxicology.",
+          "heSha256": "10aaa12c6decd66ba63de02728874af28708aee5dfb14ed39e0fc6c9c7d36e68",
+          "enSha256": "4f70442888d2ed86d78c65b2c306c7e123bc53013490516f40b415cf9e1222e3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "historical-health",
+          "status": "note-not-correction",
+          "proposedNote": "The reported foam associations and remedy are traditional claims, not clinically validated advice.",
+          "heSha256": "b613cf1c7e98637e3f1bec44fd54f2531888ecbaae195392bcd1440c62c43b37",
+          "enSha256": "ff2a6f1252400c4bf9b2cb4a751b0caf5530022a4b7e9cf8375fa429ee06ab72",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "character-identification",
+          "status": "draft-correction",
+          "proposedNote": "The text calls this figure bar shida, a demonic offspring in the aggadic narrative, not simply an unnamed human servant.",
+          "heSha256": "879ab207048f45746ee83fe245ba21df3b154ca01d070b170feb741440fc7282",
+          "enSha256": "76342c10f1c6c7898d1f13bb811a3971970306b57b3c50247755ade6074885f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
