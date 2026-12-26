@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "62a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "374b51f548f6b5c6e6b648739f31e228702e6bc14d281dbef242b5a820455128",
+      "proposedDraftSha256": "b9517808ee8e70509c6abe4112c4ec96c167374054876388e5a1aed9b15251a6",
+      "textHash": "22bcb264",
+      "reconstructedSourceSha256": "5ccf30bd7d7e990e7588551c343ec351c98efa306fcdd6e7efa94fce2364afe2",
+      "words": 240,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 9 pairs and 19 ranges; alternative senunit traditions, crow category and Ameimar's disagreement distinguished.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "contextual-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The opening is Rav Naḥman's continuation from 61b and concerns exclusion of listed prohibited birds, not an unrestricted modern species test.",
+          "heSha256": "426a200c6522dc96815b489bb8bf851b83fa409e1b25fee8536d0c1d95470397",
+          "enSha256": "e4600733dd5f0e91b64cc6d4970010283d928aed806d2a6385305d0535d1fcd1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "technical-term",
+          "status": "note-not-correction",
+          "proposedNote": "Dores is a technical sign, not necessarily exhausted by the English phrase 'claws food'; the ensuing sources give further criteria.",
+          "heSha256": "e16fc127748c539ec867d1cfa69a8d2f5e2bf3ced3bd61d5d479339b37cfc871",
+          "enSha256": "d7aeb1cb643bfdb61d3a34b09222a6e76559eb8f98037f678827c88a542e5180",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "historical-ritual",
+          "status": "note-not-correction",
+          "proposedNote": "Metzora denotes the biblical ritual category, not a confident diagnosis of modern leprosy.",
+          "heSha256": "3f44dc91d6cf1cd868b4e333a21dfcafa147a339afc9b23a6f55d34e942d168a",
+          "enSha256": "52bc85af3449a66fc2d8acc126af9ffca5eda0d03ccdc53b2df76a962ddcff4f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "62b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "497b80c67fc59d8553e18a3f83f0a835d6c15bbb359f23fcbda7c8405de63018",
+      "proposedDraftSha256": "3cff7148bddaa4c78852d175e6853f79c7aebe6c17376422825fc5f52829f234",
+      "textHash": "cdc35b13",
+      "reconstructedSourceSha256": "48871abde7eb948470535866b022a5b82838320748a5f06fa1e1223ef724ed74",
+      "words": 268,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 9 pairs and 30 ranges; distinction of purification water, name qualifications, gizzard ambiguity, and mnemonic versus proof.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "source-explicitness",
+          "status": "note-not-correction",
+          "proposedNote": "The base text cites the hyssop wording; Numbers 19:6 and Nega'im 14:6 are parallel context, not interchangeable explicit references.",
+          "heSha256": "0441488fcde4331acf3bb88349a0b90c1c5add984ac2c0aa24f27b3faeb7dc4f",
+          "enSha256": "6ed95010d91bd0d918901c3225cecd3e6b8390caa98ecbfc368c3cb58e9450d4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "historical-legal-context",
+          "status": "note-not-correction",
+          "proposedNote": "The liability described is an ancient legal classification, not advice to enforce punishment.",
+          "heSha256": "ecac60b1dcf4d8a2b5abecdcd6381e68c4fa0e2e23bf97a9e06823dd61937a6f",
+          "enSha256": "a137f6a442ed3cb535d39f913bfcd5fe89a8c773ff8e92c3d02895b20092e08e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "mnemonic-not-derivation",
+          "status": "draft-correction",
+          "proposedNote": "The Ammonite expression serves only as memory aid for the bird distinction; Ameimar subsequently rejects the earlier permit based on observed behavior.",
+          "heSha256": "65c846381a963611dc19d2179ad9b2ecc110c1f653898924bfea70dd1acaf112",
+          "enSha256": "c439520dfc69055dabf7ad63c22fd9315cc632d4dec488fa16126e05da3628e4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "63a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5331ed89fdd1a7c98152cf7012c9f6dd12a65f79ee400f2c1363ff4034ad5b6c",
+      "proposedDraftSha256": "bd8e0ea245fd466b744b3c9614f428ad8d1491e1a9b5eec46560f6d424924920",
+      "textHash": "2192bd36",
+      "reconstructedSourceSha256": "52345845ed05dcf91e8cadacec1abdc4487309621266d4ffb8b6d0afc7c02a4f",
+      "words": 480,
+      "rangeCount": 53,
+      "oldRangeCount": 53,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 18 pairs and 53 ranges; treat mnemonic as distinct from proof, preserve source names, and trace 26 to provisional 25.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "historical-mnemonic",
+          "status": "note-not-correction",
+          "proposedNote": "The physical description of a priest belongs to ancient ritual law and is used here only as mnemonic; it is not a general judgment about people.",
+          "heSha256": "19772d06cfad016bd97a10bc52cd8deb04bc30a2623fc449b45df875f694af43",
+          "enSha256": "e7c8ef9e7d91c6ab459a3f76ce7908a776c66e33c658915fd9d5cde6daddcf7a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "proposedNote": "The signs of rain and redemption are described as traditional aggadah, not an empirically verified forecast.",
+          "heSha256": "a20bf54854e7a3b0e801d9435100ec7d4ea72c30484eccf870c29b6d2f880326",
+          "enSha256": "a4ecab3f76d11684cd5ade39737c3938ff54bcdb8f63511ecaa5aaf145665432",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "citation-precision",
+          "status": "draft-correction",
+          "proposedNote": "The baseline reference is Leviticus 13:25; the contextual witness cites 13:30, which likewise discusses a deeper appearance. Preserve the pinned reference rather than substituting it silently.",
+          "heSha256": "63cebd833dcb326989805be4b55cab976b9560ffba08929dbe116ee4a1aa8a3e",
+          "enSha256": "83f5f71a426f1f7442fb2b45becfe8f6270b14f0651113295ebc0ac2583baaea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "chain-of-transmission",
+          "status": "note-not-correction",
+          "proposedNote": "Rav Ḥisda reports the teaching of the listener's maternal grandfather; this is the basis of the subsequent arithmetic.",
+          "heSha256": "acb1a9acd6270dd6cdc8ac9c007abc4a6009ed679237cbe30e4cbbf0e8ae0020",
+          "enSha256": "d6ad92b301840c9e56e5eb87caf69c668cf7b44008a5ebb52aab4fdaaa0cdf1c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "63b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "742c2b2448bea8bfdeddb25a34e185a5e0c47c2f63e6267253908c5c2a23b332",
+      "proposedDraftSha256": "893b7582c463992ec17708c858a21f0d5cb91552c25a70a2fcebcd4976e6d0aa",
+      "textHash": "336851ae",
+      "reconstructedSourceSha256": "634d5f6a8c4710a5e5e7c1503fb99c7d4df519c7f317a0e19129163e055fe3bd",
+      "words": 455,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 15 pairs and 34 ranges; trace two count alternatives, name duplication, concise pedagogy, hunter expertise and egg evidence.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "source-explicitness",
+          "status": "draft-correction",
+          "proposedNote": "Ayya is listed in Deuteronomy as well; the argument concerns which name receives the 'after its kinds' expression, not absence of the word ayya itself.",
+          "heSha256": "1eb7f321ed1ac92877b1959707fc8bf931912b857f68918f6bef8efdef2bc9aa",
+          "enSha256": "ac7a66873f8d926cec4852c70229ea349ced664045d8ce2227fb70e79c4144e6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "proposedNote": "The extreme eyesight story is a traditional depiction rather than a literal modern biological measurement.",
+          "heSha256": "63d7cee57742ddeb3a3e561a8b7a1e68212b18d42294eb9fb4d66f2d9753a08b",
+          "enSha256": "50996e23ce44b7228717739be7899f7ec6c27da3ec40895fde9336df71035a1c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "source-explicitness",
+          "status": "note-not-correction",
+          "proposedNote": "The base passage gives counts of fish and grasshoppers without explicitly repeating a status adjective. The contextual witness supplies non-kosher; retain as interpretive context rather than a literal source claim.",
+          "heSha256": "532a278331466fda02b4c365d336a8d63b61789bc3d1acbc8d7c13bdd6e59743",
+          "enSha256": "8e9aeb958cc7a9207e2385e2b19c099aba0ca0ebb301ee5c17943e732f5044b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical-legal-context",
+          "status": "note-not-correction",
+          "proposedNote": "This specific evidence rule does not establish any general claim about the honesty of modern religious groups.",
+          "heSha256": "456a13abc7e436fe3d309f658cb35017b560dda0a4c3d377672f71818541edf1",
+          "enSha256": "b2e9b24e74f4bc7f17f1c73ade3c945c0fc065d8fa458270ad252017556f522c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "64a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e2a4ed87c2862ce743cea79c66f9d8722c6ee216bbb0a287e28fb40878dd1b95",
+      "proposedDraftSha256": "ff384327d8834133fd35cf03ec055352d2ea5fa09d607a27b1166b2b9550577f",
+      "textHash": "31b03036",
+      "reconstructedSourceSha256": "7a5beb9c2719eadaa10f831711590651e83f74c31989c300bab6b84f42446cb5",
+      "words": 211,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 9 pairs and 14 ranges; distinguish provisional signs, rejected answers, asymmetric evidentiary rule and alternative ritual interpretations.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "provisional-evidence",
+          "status": "note-not-correction",
+          "proposedNote": "These signs do not independently establish positive status, as the Gemara explicitly clarifies below.",
+          "heSha256": "72d4aa0da6a784b315d23928aa1734a45850c6f4120a7a61f18d8775749f4489",
+          "enSha256": "cd3fd37e85e7e4185239636842f6b84c91752e6c692b156324991c807ca2075a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "pinned-source-variant",
+          "status": "note-not-correction",
+          "proposedNote": "The exact base reading places the lentil-size expression in parentheses; the comparator interprets it as embryo bulk. Preserve this textual variation.",
+          "heSha256": "9dca75d93ad35dc5165f32eeb3e37da77ee4b68096c6882eee3bcb685093f883",
+          "enSha256": "913a3d0c16202e724f9f6f93476a02db6ff4c2defaaf25ea32d1d85bd6a7ce8a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "historical-legal-context",
+          "status": "note-not-correction",
+          "proposedNote": "The liability distinction is historical legal analysis, not encouragement of punishment.",
+          "heSha256": "02dfdf9a410eb0690d71e23056a8152a783f92015bde7c1223d0719074868854",
+          "enSha256": "5843dcbbf3d124d505967c60c66dbd4a219b6f2c0df8384e646031168633a379",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "64b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "82ce8785509e05a75a4bbbe11684e03484ee4904314609748e854ea3f3abf824",
+      "proposedDraftSha256": "7764aeb0a343decfd3d0e267a7a27cf973667ce319c9dcd6afb4ad1b07f320c3",
+      "textHash": "2a58ddbb",
+      "reconstructedSourceSha256": "229c4005a27f3cae8f9802d7954a12841eee25b7c9bb4832729a1b08770b9961",
+      "words": 185,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 7 pairs and 17 ranges; preserve rabbinic-level distinction, corrected albumen/yolk transmission and successive scriptural counterexamples.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "historical-food-safety",
+          "status": "note-not-correction",
+          "proposedNote": "The ancient egg classifications should not be treated as modern safety advice regarding storage, incubation or contamination.",
+          "heSha256": "b852e3b5b04af4219808fbe3a6de8ed3519b447bc6d07c534085b33da3f655f1",
+          "enSha256": "6c0d66833eae96419466384914939cbe35fd072abae3b22a06ccc7811885f5a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "historical-biological-context",
+          "status": "note-not-correction",
+          "proposedNote": "The blood-spot explanation belongs to this legal discussion; the exact text records a corrected transmission.",
+          "heSha256": "0ca042ec1e5e933f2402ec2d6b66741f2d69a105af14a7a616d2fd8056d44744",
+          "enSha256": "5260e6996751538b7d7b4ee2e3eadcc1f595860a3b34c15daec43c5ae1a7f2ec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "65a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "357dc3dd3b734ed174291167b1e0ad4df1ed4b1b5a71056525fc74fa7a2140a3",
+      "proposedDraftSha256": "892a9f07ce973a5d6561fcb978d66eaf6feebdc0df6bc8b4f6d2e22dc395b71b",
+      "textHash": "38edf03f",
+      "reconstructedSourceSha256": "998401b9559939b67b23a8d730abe9cd374e2aa228819f1ce1a182a05d787def",
+      "words": 260,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 10 pairs and 24 ranges; separate line-splitting proof, behavioral signs, the residence rule, and independent locust interpretations.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "translation-qualification",
+          "status": "draft-correction",
+          "proposedNote": "The base text uses tahor for the three-and-one case without explicit qualification; 'possibly' is contextual and should be distinguished from the literal ruling.",
+          "heSha256": "dc0f19373ddda27a5afe8cb51fb3e937b794807f712aed1ed97adb667040a040",
+          "enSha256": "e446a83e7b31e321de788f0457b6f0792be9936a660d2b6c50080b5d38ff53f8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "source-explicitness",
+          "status": "note-not-correction",
+          "proposedNote": "The first sentence leaves the undeveloped feature implicit; Rabbi Elazar explicitly bases his inference on the jumping-leg expression.",
+          "heSha256": "163fee1830ff580f98854875e4b51ce3643b765f482c26a423c0b75abb1e5223",
+          "enSha256": "45dc24d8721baa7a90084f66247287bbb38852e4a51cbde66fcb098e94ca67e0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "source-reference",
+          "status": "draft-correction",
+          "proposedNote": "The fourfold phrase is in Leviticus 11:22 about grasshoppers; the pinned parenthetical 11:15 refers to the crow and is a citation discrepancy, not a reason to alter source text.",
+          "heSha256": "fe5d13c997783d250a2df7f435daca0e02cf5c8b9f309635596c290e5d39bbdd",
+          "enSha256": "4fe35ebd751be981b58c5f2d3578f4df1abaf8320e7201464954be347b291ff3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "source-variant",
+          "status": "note-not-correction",
+          "proposedNote": "The exact merged text reads nadyan, while another source layer and the comparator give gadyan; preserve the variant rather than harmonize.",
+          "heSha256": "fe5d13c997783d250a2df7f435daca0e02cf5c8b9f309635596c290e5d39bbdd",
+          "enSha256": "4fe35ebd751be981b58c5f2d3578f4df1abaf8320e7201464954be347b291ff3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "65b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b128ea28561c0ab28ee9a69d867b70e91649d1a75ab5de29a213af13f7fc8b17",
+      "proposedDraftSha256": "f25512c723d439e4027be53340b5ee7c3879e25d42583ba8d7934b44979103a6",
+      "textHash": "f5e557d8",
+      "reconstructedSourceSha256": "2a83e0b41c594c8a09b11dfa1b661fc31b75ba7da0b0463bf6296dd028adcd51",
+      "words": 269,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 10 aligned segments and 11 ranges; preserve prior school-specific labels, distinct name and sign requirements, rejected inference and replacement.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "technical-name",
+          "status": "note-not-correction",
+          "proposedNote": "The vineyard 'bird' is the traditional name of an insect here, not a bird in the modern taxonomic sense.",
+          "heSha256": "40c418c08478bda82f2a69b918b74a190f798fd418e93f61a3e8f17852a14b24",
+          "enSha256": "604bf0f6c6b284abbd2db3ad9078bbd835c2b4d1d1f2e3be5905740d71a09b1f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "variant-identification",
+          "status": "note-not-correction",
+          "proposedNote": "The school of Rabbi Yishmael identifies solam as nippul, unlike the preceding baraita. Do not harmonize the two.",
+          "heSha256": "f0384c4d0c77ba7628fe091d0e83737dd366abe3a61491fab88d49d46ad7f511",
+          "enSha256": "b08a941e978cd6f4d46906324862ce123d2527e0baf62b2615416506f8b55b5c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "provisional-inference",
+          "status": "note-not-correction",
+          "proposedNote": "The common-denominator argument is explicitly challenged and replaced by Rav Aḥai's redundancy argument.",
+          "heSha256": "698b7e26156aa3145b4c8c751a891a5f1f731c87f446d387975b6269728b7964",
+          "enSha256": "164b0694a3d74f544ca7103c0e60244ba791be1b7a3164440a6aa505009d4ee8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
