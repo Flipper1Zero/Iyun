@@ -1,0 +1,426 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "62a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "835012a4a8fcd7b940c1067ae00081a82bc4bab35337639513fe1789c71f7c6a",
+      "proposedDraftSha256": "abd00f004143897922e7bb7efa54692cae7a206978bbc3ec1ac64fcf4d5379e3",
+      "textHash": "93898ced",
+      "reconstructedSourceSha256": "be9237a551e541e3408c8a7a99c5ed372feeca31c3c2390426c9402af4818595",
+      "words": 224,
+      "rangeCount": 13,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: historical stain examination, substances and botanical dispute, incomplete examination and timing.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "place-name",
+          "heAnchor": "אנטפטרית",
+          "before": "Anpantrin",
+          "after": "Antipatris",
+          "heSha256": "ef5d90170f813af2bc60582d291e495087b2e4ecc717b6b4e2d3ba56ba42a38e",
+          "enSha256": "d451668f06ae8345848277373157e72e1905639518f0eab6cc216b65a8f67ad1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "יש לו שביעית",
+          "before": "plants whose use is prohibited during the Sabbatical Year",
+          "after": "plants subject to Sabbatical-year rules",
+          "heSha256": "7c1fa864ead0d3929cbc99c553a37588efecbe4b1f0d2b8e6a97da52e47cfeb9",
+          "enSha256": "6cabf2361435eff21808a0965dd1aa24f952fca9207719e150fe6f17a3cc4a04",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "temporal-scope",
+          "heEvidence": "בין תכבוסת ראשונה לשניה",
+          "proposedNote": "Rabbi Zeira distinguishes objects handled between examinations from those handled after the second; the question of owner concern follows on 62b.",
+          "heSha256": "5cbbc72bcb055bff5cb1b2cc336b05534b9afcf34f181911993618139c97658b",
+          "enSha256": "8a03f0407238f3c299841764812b30bab654ef5e2fdb2f966e802fada722bf87",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "62b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a2565b288c204fc8e5b945b75c96741c9b673fbb952b194ff555a652f1848fea",
+      "proposedDraftSha256": "f170c14658dae47c4a622cc0374f10a6627bfcb8f1d2f216cabba6f01cb7b401",
+      "textHash": "90980c29",
+      "reconstructedSourceSha256": "ced795bee075cdb7e60f0acc80a640cd5666050a40967b5c2225855d56e9b4e4",
+      "words": 242,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: concern, known impurity, pottery analogy, competing rulings, rabbinic exceptions and unresolved sentence across folios.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבי לא שנה רבי חייא מנא ליה",
+          "proposedNote": "Reish Lakish challenges the provenance of Rabbi Ḥiyya’s teaching rather than demonstrating its falsity.",
+          "heSha256": "ce0356655e6fbdba44a9445d5f007440bfbee183dcc6aa7ba820ba030d8c2bf4",
+          "enSha256": "5483394251681af35cc6f7496121110244abaa5b1aa1fcc8f8e3e7edfe1c3b5c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "דם תבוסה",
+          "before": "blood of submission",
+          "after": "blood of uncertain status associated with death (dam tevusa)",
+          "heSha256": "8ab0afab3fab202406cb27b7d098008bfd28dbf738d8135e561cbaaaaf72608f",
+          "enSha256": "e3ace8d3d608b1fe957136dfd3b45b94d228b4d920374f5bab65c262df907ce9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "ומר סבר",
+          "proposedNote": "Rabbi Yoḥanan’s condition finishes at the start of 63a.",
+          "heSha256": "3c5a5a12100443022d44d8203fcab07f630b5a7b10d65ee417f7493491cdeb13",
+          "enSha256": "2d800dd898490e0f38d54296a67347992365c57e61d323947ec41b517544a3dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1f7a28e534d76fb8b648bc8381dd630d7c88a5cc99b5090272a6ef35e82ef237",
+      "proposedDraftSha256": "cc22fed45ae02d1250513663763a52f8e6b3e46f31c6abfd3569b93e060a032c",
+      "textHash": "931671fd",
+      "reconstructedSourceSha256": "f83b3869dd50a7255fcce77e508843bea36b764dda117a481ef0a10070f1e6ba",
+      "words": 374,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: historical stain terminology, dozing, lexical proof, unresolved count, ordering, bodily signs and pending answer.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "התם במתנמנם",
+          "proposedNote": "The apparent counterexample is explained as intermittent dozing, not a fully sleepless night.",
+          "heSha256": "3339000c090c0ec245c80a37b133d3eb5526997937fcd208fc3874f98a307b1d",
+          "enSha256": "bbedd0b3b5494af2ab0023f24c753a2b1dd88e5a33b90eaf508504204e02c7a0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "unresolved",
+          "heEvidence": "מאי תיקו",
+          "proposedNote": "The count of motions remains explicitly unresolved.",
+          "heSha256": "a0364622daa3484e1349ba8e086776b201c93c0b1b4ae94530d6f49387199d4d",
+          "enSha256": "cf83f43a62236ee77335d98876eeba916bc5b26d20f6e5f97fdcbb3a2393236a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "ראשונים לכסדרן",
+          "proposedNote": "First denotes the list order, second denotes the actual order of application.",
+          "heSha256": "4688a993b78860ed24789652a0b9df45e49be4147d6ad8af2decefd1c237171a",
+          "enSha256": "29e4f34ae045f4df5d608b2edc7ef0b1dfee98913173545d98bab5648ad65fc6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2f80356d4744d6b5202c122ad450867e10ea60bfca70f77d4ff24a29971cbbbc",
+      "proposedDraftSha256": "c34e43146a12976dde2ff36b146a3e87ba8107e1a624b9b5bc5edffa9ee55958",
+      "textHash": "6c61f22e",
+      "reconstructedSourceSha256": "f10aa9d1d1946ebe8ec3e3945dc34a173f32f518710d93b29ba5350135cde023",
+      "words": 467,
+      "rangeCount": 28,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: kinds of bodily signs, disputed recurrence counts, recalled attribution, day and hour distinction and old versus new presumption.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא לשנות ולא לשלש",
+          "proposedNote": "The apparent one-count ruling is immediately qualified through Abaye’s reminder: the two numerical clauses address different categories.",
+          "heSha256": "f815413e9a220f5d62169d18ce2441c9db348ec8cfb001479218e0d8eaa26521",
+          "enSha256": "fa2a55ac2aa802e5cbea0a5ccf1d387a3afb7d2506f4fb19df0f7018892fcf8d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "historical-legal",
+          "heEvidence": "אותה עונה",
+          "proposedNote": "The textual distinction is between the same traditional day/night interval and an additional one, not a fixed modern medical timing rule.",
+          "heSha256": "a25b7542c9ad587785712392ef68c53a558b49e897b794d570452f61d1d4c692",
+          "enSha256": "b18f26fe8b858a94ad03e85a3c8342b1c85278673565ecc8dd00880771827d74",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "אינה מטהרת מן הוסת",
+          "proposedNote": "The language concerns removal of a previously established ritual-law presumption, not a medical classification.",
+          "heSha256": "b0c7790f7ff65b97073e4733aebff57b1011864a8ea484e3c11ac3cc04240230",
+          "enSha256": "e79411d07591ecb321b73f1d59bfd44a788e1c962b6470005e8fa6ff85d87adb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "64a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "09120e405b318c50a6320113bf72c6e373397086a845a83f8efa1d88df58d401",
+      "proposedDraftSha256": "baef0c432b1923c0d9dee4ae1940ea9cb13ba1f1ca117488480e74df311f60b7",
+      "textHash": "d6093e23",
+      "reconstructedSourceSha256": "803eab82bfc6dd18d13e0fed8cc98b892766e1b879bea0b8613abaaa05a4ee34",
+      "words": 341,
+      "rangeCount": 17,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: progressive dates, competing counts, widow analogy, established and provisional patterns, baraita continuation.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "count",
+          "heAnchor": "קשיא לרב",
+          "before": "he maintains that twice is sufficient to establish a pattern",
+          "after": "he counts the initial observation together with two later shifts",
+          "heSha256": "d6d853b564b7d7192320a7128c01f50d550ff2c7752dc084865eba9ed597d3e6",
+          "enSha256": "b5bd4e6662d79b7d66a44388c55b5da8d76295133024e929dc9608331d83fc20",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "legal-distinction",
+          "heAnchor": "אבל תרי זימני",
+          "before": "a cycle that is established with only two times",
+          "after": "a provisional pattern observed only twice",
+          "heSha256": "1f56c7d64893c9994ed298f60549bd161c3ab109a22ee48e2aa5fe776dd0d623",
+          "enSha256": "cab6fd9ebb637f88ecb1520b27e01fdce290688faff36169e4356a2d4eaa60b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הותר יום שלשים",
+          "proposedNote": "This demonstrates the one-displacement rule for the provisional thirtieth day, not loss of the established twentieth-day presumption.",
+          "heSha256": "56ccca8040a5362746f142cee1579d6822eb7c5fa7345aed345640984a171b23",
+          "enSha256": "e504e52f7ba0714922b06848039ad207b20aa8697f2e3fb6224e61a0dfb89268",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "64b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "650ea900b5cb36bb3ae6d5636c76895a8af8bcd83e39731f73637d91c8a81ddb",
+      "proposedDraftSha256": "bd4fcfb5e651845074add852a7b3e22e981062e2582a9247dd45a8c4eb3e3a89",
+      "textHash": "d2385ba6",
+      "reconstructedSourceSha256": "b0551a4155b0482f0a97b735d775ef6777e9b6144908fcb324c9bb4ba0f16aa6",
+      "words": 397,
+      "rangeCount": 22,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 aligned pairs plus blank English chapter colophon checked: historical fertility metaphor, age classifications, prior observations, time accounting, disagreement and pending baraita.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "דורקטי",
+          "proposedNote": "The fertility association belongs to the historical metaphor; bleeding is not a modern test of fertility or sexual history.",
+          "heSha256": "4b35b802eec69f29c76b68f561b5152614a13ed9f60262002c6e65e4e16a9603",
+          "enSha256": "3847d457a49482159dc4b40264ba73d8fa56d264f5551cb7a0472b7ced05fe69",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-legal",
+          "heEvidence": "תינוקת שלא הגיע זמנה",
+          "proposedNote": "The source addresses historical legal categories involving children. This is not an endorsement or practical guidance.",
+          "heSha256": "ad3f8a0086026ad78a8ec1dd778a32bc8e0a38a66c49f64d8bb6ae3ac402b970",
+          "enSha256": "29b445ebc3c2f1bc6a0a814e760031f1f7994e5b9a5c63082ed89c5c6a3da2a5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "בידוע שחיתה המכה",
+          "proposedNote": "The underlying historical ritual attribution must not be understood as a reliable method for determining injury or healing.",
+          "heSha256": "23fed6d9189dbec91b28e43edce1216d55374412d5efddd2cb2bf2c20e30dcc6",
+          "enSha256": "1397185491ef3209b00e961e7dac9ee554aedb1740597ea8eea9f943bee895e3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Niddah 64b g63–g65",
+        "source": "הדרן עלך האשה",
+        "translationDraft": "We shall return to you, chapter HaIsha.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "61656beea39d2f074c8c3335e88c11d01428bec2fa13853c883b58052e6e18a3"
+      }
+    },
+    "65a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5ea6cd7742638ecfe9bb59814600879fb2f0ce9153d696e767c803b1403db5a2",
+      "proposedDraftSha256": "487ef74cb629a7833df857f6d65fd50c7d4d88d89eaa0876e1f277fa17f0f281",
+      "textHash": "67c6d3c4",
+      "reconstructedSourceSha256": "45d014717a749f3bd3faaeb8418832837c90efe28e4f40c0c9d6d60ea2026bc1",
+      "words": 266,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: historical age distinctions and rejected allocations, Minyamin narrative, teeth exposition, onah and press analogy.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "unit",
+          "heAnchor": "שתים בימי קטנות",
+          "before": "two days during her days as a minor",
+          "after": "two nights during the earlier legal age category",
+          "heSha256": "554582ac846f9ad1be12a01b23bc289f62d99dd61ab4969997688ddf987ba796",
+          "enSha256": "51493341ea35835403c5364c6b4110391fc7906859f5d0392a289cad79b6531d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "sequence",
+          "heAnchor": "קדים שכיב באורחא",
+          "before": "Minyamin ruled incorrectly, based on a misunderstanding of Rav’s statement",
+          "after": "Minyamin died before carrying out his proposed ruling, which misunderstood Rav’s statement",
+          "heSha256": "3887517e9665ac02459e44f57968eb59f61e6177b1cdbc57d713ba4cd38d0331",
+          "enSha256": "7547f3f26c1b87aff602d79c021590e49414816570fc256699c40dad8f15fb16",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "spelling",
+          "heAnchor": "נתמעטו מזונותיו",
+          "before": "diminshes",
+          "after": "diminishes",
+          "heSha256": "e6fcdc69787b706db90938f9b542db2186691f26460f79c0eeb8acea2b052df1",
+          "enSha256": "18f0757a8b4a6e5f30f8342472f87daa532051e725ada1387b7fd5c368850745",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "47ab117087b53aa40a2d2a31acaecf887561c18b2c8899dffdf8fa3a5e4854f1",
+      "proposedDraftSha256": "1d9e8af2206d73b1fe254e8710652d5ad40f4a10fb3a3ac8cad11f1725a7c408",
+      "textHash": "3b3e084d",
+      "reconstructedSourceSha256": "ca00e81528894785f18260edd38cb3eee4858a5bae6e795498c4cd9e7e76df6c",
+      "words": 354,
+      "rangeCount": 26,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: press durations, seasonal reconciliation, contract alternative, later restrictive vote, opposing proof, Meir and Rabbis, continuation.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "name-variant",
+          "heEvidence": "רבי חנה שאונא ואמרי לה רבי חנה בר שאונא",
+          "proposedNote": "Retain both reported forms of the transmitter’s name.",
+          "heSha256": "dce566fc26cfb58d935452a953589b67c452a9fe1b5b003850586f6d9b506c9a",
+          "enSha256": "8fd76041676c4b5b45db128a6b0a22b110f7054e0e5af61122d8f8d360663991",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "מראה דמים משונים",
+          "proposedNote": "The text preserves Rabbi Meir’s disputed historical distinctions; bleeding does not establish sexual history or a medical diagnosis.",
+          "heSha256": "57d061621efd528264a72f219e0629fbba207ea51fbf0af9db449ecf7c376f30",
+          "enSha256": "1a8d92ee696b6d9119f45ff58a786cdc73ffcd2d1f1fb0ad9fc4a4e1122d067a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "historical-legal",
+          "heEvidence": "עד שתתגרש",
+          "proposedNote": "The rule belongs to the historical legal discussion and continues on 66a; it must not be treated as contemporary personal or medical advice.",
+          "heSha256": "e08ffffe44bc18289fce66e94f194f0844e945273bc15e3073ad0c304370f277",
+          "enSha256": "3b66f8dde2e68b314753d5379afa3ea197b9406a39ac64ca2ea4553a12268ef8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
