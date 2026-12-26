@@ -1,0 +1,422 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "82a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ae21137dd76a68ec3ed5674e29da60129b376edec15f83b4d12118b0a005fc29",
+      "proposedDraftSha256": "f8688622a2388092cc931c207f50392f4c99d132ee2fc36bcfea95cb2b9db5c9",
+      "textHash": "56781f9c",
+      "reconstructedSourceSha256": "f9b59c552e45e5f3dfd8e35bdc8526005234819d31cfe667a9e8aa7509fc3ed6",
+      "words": 459,
+      "rangeCount": 26,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs: no blanket order solution, competing parables and expanded verse, corrected formulation, argument on opponent’s reading, two cups and three entry views, competing a fortiori arguments.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל חטאת וכל חטאת",
+          "proposedNote": "Rabbi Akiva’s two expansions are specifically attributed; Rabbi Yosei disputes the broader inclusion.",
+          "heSha256": "8222eefc1d1a0438505058ccb4af9e819150b1e3168f02ae58b669e834755f7b",
+          "enSha256": "a926bd85566cf5ea9fb7133537ed76a01f98678880f8f784ae009d68748a2c12",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לדבריו דרבי עקיבא קאמר",
+          "proposedNote": "Rabbi Yosei spoke on his interlocutor’s premises, not as a replacement for his own interpretation.",
+          "heSha256": "d17e40ef69a60f9162f800773e28ee017aa69bbeb9984bbb18a45ec012ce8988",
+          "enSha256": "0e829137c7f054ab5d5636346899b35e02260b11c9b0390e20a4717d895575cb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "draft-correction",
+          "category": "location",
+          "heAnchor": "מחשבה פוסלת בפנים",
+          "before": "i.e., inside the courtyard?",
+          "after": "i.e., inside the Sanctuary?",
+          "heSha256": "b81552c85a8a821d61321a306aa269987dd11adbdbb71e7ae22433687d4de1d4",
+          "enSha256": "2263307a69b242da6f02ffc6fcd7f475ff62219458ea27fa68a2bf5b28aae794",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "82b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "49f2346d555c8d8e2d1f764c41fb3d785f296101566a310c9d55c532c00a5e5a",
+      "proposedDraftSha256": "5ee099396be1da4128bd5be9e81cec381b504b834d5ea1a9c3515587ca77e060",
+      "textHash": "4dd5a33f",
+      "reconstructedSourceSha256": "9d8ca2d3874b8e418f8d32f61e4406162000139b7b04a6714024e8d499c66c50",
+      "words": 360,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs: restriction on improper place inference and counter-inference, meat versus blood, scriptural comparison and rejected alternate interpretation, linked unresolved dilemmas.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "location",
+          "heAnchor": "מחשבה פוסלת בחוץ",
+          "before": "intent to present the blood outside the Sanctuary not disqualify",
+          "after": "intent to present the blood outside the courtyard not disqualify",
+          "heSha256": "03e491761bf2daf4c882d36cd0db205347f28b5362e641a2d149dbb72ba40b87",
+          "enSha256": "8461f2fc937513991ffffff4f778efb89bfeb462f1e21cabce029b58633072f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "תושב זה קנוי קנין עולם",
+          "proposedNote": "This is an ancient legal distinction involving indenture or servitude, cited for textual comparison only; it is not an endorsement of human ownership.",
+          "heSha256": "ce8317479960c9f17937988b52f23a55e33d92691bc765d11e76edb01c86d88e",
+          "enSha256": "322a67947145145e5a0bf308ca5633ee202de58935b59e74491131497baa79c9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "ואם תימצי לומר",
+          "proposedNote": "The conditional premise leads to additional dilemmas that remain unresolved on the following page.",
+          "heSha256": "1b2e3df9fe82b0650d08b086ca5a82b6bdf3fe6f042f0a983600da54ff72414b",
+          "enSha256": "94ec7ad15256852c34f53e54d2114ff211c73d4f880ca59b02c9a2616f650709",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "83a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a457f70f68c9c7e50b36b93f2150a198a5fbf1261dcafdb26c393f3dde4ed082",
+      "proposedDraftSha256": "ffc73e4e473cbe0a9522e05c6caea82491e4c79d432dc62c923a78fbc0c2a42a",
+      "textHash": "472c7aca",
+      "reconstructedSourceSha256": "adcef085c85c4ed3cc7b253c17b82e3b6fdeffd3a096bcb4fe76f3acd338060a",
+      "words": 330,
+      "rangeCount": 24,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs plus colophon: unresolved dilemmas, alternative analogy principles, Rabbi Yehuda’s implied opinion, new chapter’s distinctions over altar suitability.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The previous linked dilemmas remain unresolved; preserve that status rather than select a definitive answer.",
+          "heSha256": "8acfecaf624446cd8fbc5c6a3cef61dd41b2861f064975e3a7c3da0476ddb129",
+          "enSha256": "26312884baef5de37a20f1e6cf9fd4032fa8c58b53d898e9682043fb2c7f6590",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "מטמאין בגדים",
+          "proposedNote": "The transmission concerns ritual impurity of garments of the participants in this historical category, not physical infection or sanitation.",
+          "heSha256": "633c4594eb708a3a9dde79c0a1dfa9fd25c2bee132022f9aa873dbfb3709eca2",
+          "enSha256": "65e9d4651d67a0ed1d962c5030c67e6c22a1209f76593ec6aaa015353ac8f826",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "מיבעיא ליה לגזירה שוה",
+          "proposedNote": "The Gemara infers Rabbi Yehuda’s alignment with Rabbi Shimon from his use of the phrase for a verbal analogy.",
+          "heSha256": "f9ae018f4f7e99f55b3e5ed6653bad76c7d98d215075b938185e7f7880f9307d",
+          "enSha256": "1f5927a6e47f458940e61c25cb295a8866a8f0c072c2be6fc26d4d6422669be7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Zevachim 83a g207–g211",
+        "source": "הדרן עלך כל הזבחים שנתערבו",
+        "translationDraft": "We shall return to you, chapter Kol Hazevachim Shenitarvu.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "c6b13575c79567ed6cb6ac4682a42f7d3df940bc81bf5e0fcced7b4898538161"
+      }
+    },
+    "83b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "233b01a31c62099f64bed2af0a240e9ab20fd54a18815344876ae31c95218ecf",
+      "proposedDraftSha256": "4c68494bd5744cfb9aa046f0d3ef42a8932a0709040dcbbb8279e4231a956f69",
+      "textHash": "611b1975",
+      "reconstructedSourceSha256": "87ef9a62c0a10dff7a040b36bb46b4746998961491a0d115c510b94d3d5bc9d0",
+      "words": 349,
+      "rangeCount": 41,
+      "oldRangeCount": 41,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: suitability exclusion, comparison with Ulla, alternative scriptural allocations, attributed disagreement over accompaniment and scope, beginning of Reish Lakish summary.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מיחסרו מעשה בגופייהו",
+          "proposedNote": "The distinction concerns an outstanding act upon the material itself versus an independent prerequisite.",
+          "heSha256": "26590bd27238fcf27a2a2d38f6b5e35c729b32b6fd890bed74e0de1401d27ddb",
+          "enSha256": "4fd833437e5c5a4533a693a19dc6a5a0e88e7ec89b0b8c87836bef7027928df2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הבאים בגלל עצמן",
+          "proposedNote": "The baraita’s reason is Rabbi Shimon’s distinction between independent and accompanying offering categories.",
+          "heSha256": "5e47fbd710e302677bd9fe11ad986b557c0b6ad961304a69fe2e4afad08a6cda",
+          "enSha256": "b60a6d78a269639f353cca3ccf5864e0c013c9820d966cf7e8f2560699fac453",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "לדברי רבי יוסי הגלילי ורבי עקיבא",
+          "proposedNote": "The final clause continues on 84a; do not assign its outcome from this side alone.",
+          "heSha256": "c91527893c542b157db7e046cbb595bbc23b8f23e5952f0abd042875ae841f7c",
+          "enSha256": "cc68b282a9496e9e836c75a30bf68a2ca78907f92a3f6436dade1868fce9c1db",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "84a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "284f7ab89498c657b61b521bc27557a9071ee18b3cdd1ce3d6a071a54cff0ad5",
+      "proposedDraftSha256": "fa651a9ef1a4307fc1c1497ba85485b3d835940430730893ee3abb56a107c826",
+      "textHash": "618611dd",
+      "reconstructedSourceSha256": "e72cf49977e7875203bf96d267ca6061f61ee3dfaa52b1bcfc3bfb643b876e47",
+      "words": 322,
+      "rangeCount": 26,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs: independent/accompanying category summary, timing challenge, Mishnah’s inclusion and exclusion rules, competing scriptural readings and unfinished question.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "לדברי רבן גמליאל ורבי יהושע לא תרד",
+          "before": "consumpion",
+          "after": "consumption",
+          "heSha256": "32eaa825b1d858869abeb562b3fb5ac78ce62936807f852c0c31a3b7dbf7d637",
+          "enSha256": "89a7df10bf503cf6f23daa6d4d45c360f67dea3c0d7874337578c5aad35b630c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הטרפה והיוצא דופן",
+          "proposedNote": "Historical ritual eligibility categories, not modern veterinary or medical advice.",
+          "heSha256": "8d1421ecb70999c68a79dae0d72d42ab215d09007a12e821deada56334af659b",
+          "enSha256": "ae2db1e85e8546c88b4793689b0727ff551b6b38cdbfe64c9d446cba8987e712",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "אחר שריבה",
+          "proposedNote": "The distinction between included and excluded cases is completed on the following side.",
+          "heSha256": "885cc9e79c03a752c4754a086c597e44a19c2cbedc45f74b180d3844a0f623fc",
+          "enSha256": "f67ac6c6d152cf0e4f4ed31295465546a5ae48d2b94d34f3b9536611bf5b819b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "84b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b9d269c60521b0170556ed6d39159771a007fef7849bf8e14f3c7ac4eaa3df08",
+      "proposedDraftSha256": "222d7b619ffa785c1c1a2f6fd750457fdbdac6ff5e34f1b110ae4aba637555a9",
+      "textHash": "09807eb1",
+      "reconstructedSourceSha256": "79de373b55ec512d5058aaa8709184dae7e5a5f5b077ee96080d56fab02ae817",
+      "words": 96,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs: sanctity distinction, Rabbi Yehuda’s supports, scripture as central basis rather than analogy, opening disputed liability case.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לן כשר",
+          "proposedNote": "The baraita invokes fit cases as supports; the present overnight-disqualified case is only retained after ascent, not declared initially eligible.",
+          "heSha256": "fc040a7bfaf22f3666e6363b4ff8c973627c8c01082fc52237f263c944053e2d",
+          "enSha256": "ed8b2f6bca3e369ba8c70e197586c03fe699419c47e4354635bece8a98a0f98e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מרצה לפיגולו",
+          "proposedNote": "The legal effect is specific to fixing piggul status, not acceptance as a permitted offering.",
+          "heSha256": "a6f5abd4cc6330b59fa5cf3316443f366d6d82305c3ea6dbb6d0bcdeff6dc089",
+          "enSha256": "69d4565a6f46280427f853285f513b452f24d3d4630dc0a56aac58113cf54981",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "(המעלה בחוץ פטור בחוץ)",
+          "proposedNote": "The parenthesized fragment differs from the final liable wording and is absent from the comparative translation; retain as a textual variant.",
+          "heSha256": "8a0d4eef5e2ed224e5b653543d5660f0934caa70f13c3f12cc3ed0a5855c80d7",
+          "enSha256": "7a04dda4f680286b2bbc3d7d97838543d61fa67200786d047f2304c25a49f2c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "85a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0cfb6483513b7f3c960a7a09a92435a3979205e7ff77412c9748d761e583ac66",
+      "proposedDraftSha256": "5d638eaa636886c16e4b175f45bb766816f7c62c91a1604bd91805d6d512d1bb",
+      "textHash": "7c7da860",
+      "reconstructedSourceSha256": "f1cd64db73223c32bde48076a537711fd03856408b666979918ed95092ae4fdc",
+      "words": 261,
+      "rangeCount": 32,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs: objection to Rabbi Yohanan and alternative defense, Ulla and proposed Mishnah proofs, scope of all, alternate reading of previously fit material and continuation of caution question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "השוחט עוף בפנים",
+          "before": "the halakha with regard to one who slaughters an animal inside the Temple",
+          "after": "the law for one who slaughters a bird inside the Temple",
+          "heSha256": "1d127fdf8f9892d1e8af6447fe088c2179987db4041eac77ead306b0fe286f7d",
+          "enSha256": "db2ff7bfc68d37fbaca32b54217c7733b7b95f8f70c4b55c03552d15803dc579",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיובתא איבעית אימא",
+          "proposedNote": "The text preserves both a rejection and an alternative defense; do not claim unanimous refutation without noting the alternate answer.",
+          "heSha256": "ff8ac076436235db4613528c36b66238e32b61ca610651720aa0c8ad9865cb5d",
+          "enSha256": "e51e5e0aef5cc995382ee0b7b3f26ded1f3804f0f8278def35b06084154396a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "דאי מיתרמי כהן אחרינא",
+          "proposedNote": "The proposed reason is itself challenged on 85b and qualified by a further consideration.",
+          "heSha256": "ed8275b9cea671a8691d5def0107cc3a99c566df3112b95b963963c50e0c1c5c",
+          "enSha256": "882087729bc367be52714bf61b04f20fd0bc38334edcdfbc0502dc70e2044e49",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "85b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c229a51cebbfbde8febe216909a133874f7267e3a5296adfa566d3e7f48cab39",
+      "proposedDraftSha256": "624bc8a79b67c6fa3967ba89ebee9da04c9e10c5a0b8530c939c36d6087f691d",
+      "textHash": "86f1b5b6",
+      "reconstructedSourceSha256": "ee1bcad9d47eb32cbed3cb39f4baed9e0862c4cf2680b0361ae781238c698391",
+      "words": 380,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: earlier caution and honor rationale, alternative transmissions of Rabbi Yohanan’s question, narrow eligibility distinction, non-graphic disqualification categories, differing applicability of Ulla’s rule, Mishnah and opening baraita.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רב נחמן בר יצחק מתני הכי",
+          "proposedNote": "The alternative transmission reverses which question was raised; it does not change the two reported conclusions.",
+          "heSha256": "fa8e5f59b51c81a90becc86d146a738e0d67d01a984ab9d0a27ef2cb63f84e79",
+          "enSha256": "517a76bc745e6c463205c37797bfa6e6cc5eeb5087a1755c3081b6e4cb1b602b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "טומטום ואנדרוגינוס",
+          "proposedNote": "Historical anatomical/ritual classifications in a list concerning birds; not an assessment of people or current terminology about human identity.",
+          "heSha256": "3026e060dcf0d745c1865d9a2cee00523acd6a90489cef56aebdbb05f92dd811",
+          "enSha256": "12e3e79121445820fd22226da329d7492912240cf10e42e8e60ee96ca753ea6a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מאן דמתני אסיפא כל שכן ארישא",
+          "proposedNote": "The two traditions about Ulla are asymmetrical: the broader one implies the narrower, not vice versa.",
+          "heSha256": "5c42bd2eec9c30ba99f143a9c61de3f761b5f174e8a40b90d41e51e9c149b408",
+          "enSha256": "7f2881357a1aeace9508ac05e608838a3fa45e682d34ce470850d0b157eee94d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
