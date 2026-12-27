@@ -530,7 +530,16 @@ try {
         document.querySelectorAll('.bk-he .word')[1].textContent
       );
     });
-    await page.click('.bk-he .word >> nth=1');
+    if (mode === 'data') {
+      ok('the book has exactly one word Tab stop', await page.locator('.bk-he .word[tabindex="0"]').count() === 1);
+      await page.locator('.bk-he .word').first().focus();
+      await page.keyboard.press('ArrowLeft');
+      ok('RTL left arrow moves to the next word', await page.locator(':focus').getAttribute('data-word') === '1');
+      await page.keyboard.press('ArrowRight');
+      ok('RTL right arrow moves back', await page.locator(':focus').getAttribute('data-word') === '0');
+      await page.keyboard.press('ArrowLeft');
+      await page.keyboard.press('Enter');
+    } else await page.click('.bk-he .word >> nth=1');
     await page.waitForSelector('.lex-card:not([hidden])', { timeout: 8000 });
     ok(
       'a tapped word in the book reader opens the card',
@@ -540,7 +549,7 @@ try {
   }
   // 4) the grammar part of the card for a hebrew bible word (data for genesis 1:1 only, as a fixture shaped like texts/oshb/Gen.json)
   for (const mode of ['data', 'missing', 'misaligned']) {
-    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: mode === 'data' ? { width: 390, height: 844 } : { width: 1440, height: 850 } });
     const page = await ctx.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e)));
@@ -577,7 +586,16 @@ try {
         document.querySelectorAll('.bk-he .word')[1].textContent
       );
     });
-    await page.click('.bk-he .word >> nth=1');
+    if (mode === 'data') {
+      ok('the book has exactly one word Tab stop', await page.locator('.bk-he .word[tabindex="0"]').count() === 1);
+      await page.locator('.bk-he .word').first().focus();
+      await page.keyboard.press('ArrowLeft');
+      ok('RTL left arrow moves to the next word', await page.locator(':focus').getAttribute('data-word') === '1');
+      await page.keyboard.press('ArrowRight');
+      ok('RTL right arrow moves back', await page.locator(':focus').getAttribute('data-word') === '0');
+      await page.keyboard.press('ArrowLeft');
+      await page.keyboard.press('Enter');
+    } else await page.click('.bk-he .word >> nth=1');
     await page.waitForSelector('.lex-card:not([hidden])', { timeout: 8000 });
     await page.waitForTimeout(800);
     const text = await page.$eval('.lex-card', (c) => c.innerText);
@@ -596,6 +614,14 @@ try {
           /CC BY 4\.0/.test(text)
       );
       ok('only the tapped word is described', !/feminine, singular, absolute/.test(text));
+      ok('keyboard dictionary opening moves focus to its Close button', await page.locator(':focus').getAttribute('aria-label') === 'Close dictionary');
+      await page.keyboard.press('Escape');
+      ok('Escape closes the dictionary and restores the selected word', await page.locator('.lex-card').isHidden() && await page.locator(':focus').getAttribute('data-word') === '1');
+      await page.keyboard.press('Space');
+      await page.waitForSelector('.lex-card:not([hidden]) .lex-close');
+      await page.locator('.lex-close').focus();
+      await page.keyboard.press('Enter');
+      ok('Space opens and Close restores focus without an extra Tab stop', await page.locator('.lex-card').isHidden() && await page.locator(':focus').getAttribute('data-word') === '1' && await page.locator('.bk-he .word[tabindex="0"]').count() === 1);
     } else {
       ok(
         'no grammar part when the data ' + (mode === 'missing' ? 'is missing' : 'does not line up'),

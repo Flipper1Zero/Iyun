@@ -61,7 +61,7 @@
     return box;
   }
   // wordEl is a .word of the book reader; card is the open dictionary card, adds the grammar part when there is one
-  function fill(card, wordEl) {
+  function fill(card, wordEl, isCurrent) {
     var B = window.IYUN_BOOK,
       A = window.IYUN_OSHB_ALIGN;
     if (!B || !A || !window.IYUN_OSHB_MORPH || !card || !wordEl) return Promise.resolve(false);
@@ -71,6 +71,7 @@
       wi = Number(wordEl.dataset.word);
     if (!file || !chapter || !B.segments[si]) return Promise.resolve(false);
     return load(file).then(function (data) {
+      if (isCurrent && !isCurrent()) return false;
       var verse = data && data[chapter + ':' + (si + 1)];
       if (!verse) return false;
       var words = A.at(B.segments[si].he, verse, wi);
@@ -88,7 +89,8 @@
         close.setAttribute('aria-label', 'Close dictionary');
         close.textContent = '✕';
         close.addEventListener('click', function () {
-          card.hidden = true;
+          if (window.IYUN_LEX) window.IYUN_LEX.close();
+          else card.hidden = true;
         });
         card.insertBefore(close, card.firstChild);
       }
