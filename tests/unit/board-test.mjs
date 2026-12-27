@@ -86,5 +86,32 @@ B.saveSources(st, sm);
 ok('sources save and load back', B.loadSources(st).length === 1);
 m[B.SKEY] = '{bad';
 ok('bad sources json loads empty', B.loadSources(st).length === 0);
+
+/* The Phase 1 editor writes the same legacy arrays, and refuses to replace
+   a newer snapshot or a record belonging to another account. */
+const local = {};
+const store = { getItem: (k) => local[k] ?? null, setItem: (k, v) => { local[k] = v; } };
+const one = B.snapshot(store, B.KEY);
+const two = B.snapshot(store, B.KEY);
+ok('an initial legacy array is saved', B.saveIfCurrent(store, B.KEY, one, l) === 'saved' && Array.isArray(JSON.parse(local[B.KEY])));
+ok('a stale board edit is refused without replacing the newer array',
+  B.saveIfCurrent(store, B.KEY, two, []) === 'changed' && JSON.stringify(B.load(store)) === JSON.stringify(l));
+const v2 = '{"version":2,"boards":[{"name":"Secondary"}]}';
+local[B.KEY] = v2;
+const foreign = B.snapshot(store, B.KEY);
+ok('an unrecognised board record remains byte-for-byte unchanged',
+  B.saveIfCurrent(store, B.KEY, foreign, []) === 'unreadable' && local[B.KEY] === v2);
+const pinA = B.snapshot(store, B.SKEY), pinB = B.snapshot(store, B.SKEY);
+ok('first tab can pin a source', B.saveIfCurrent(store, B.SKEY, pinA, sm) === 'saved');
+ok('stale source edit cannot remove the other tabs pin',
+  B.saveIfCurrent(store, B.SKEY, pinB, []) === 'changed' && B.loadSources(store).length === 1);
+local[B.OWNER] = 'alpha';
+const owned = B.snapshot(store, B.SKEY);
+local[B.OWNER] = 'beta';
+ok('an account switch is refused even when content has not changed',
+  B.saveIfCurrent(store, B.SKEY, owned, []) === 'owner' && B.loadSources(store).length === 1);
+const quota = { getItem: store.getItem, setItem: () => { throw Error('quota'); } };
+ok('a quota failure is reported and cannot alter the prior bytes',
+  B.saveIfCurrent(quota, B.SKEY, B.snapshot(quota, B.SKEY), []) === 'storage' && B.loadSources(store).length === 1);
 console.log(fail ? fail + ' failed' : 'all passed');
 process.exit(fail ? 1 : 0);

@@ -109,6 +109,55 @@ ok(
       () => JSON.parse(localStorage.getItem('iyun.board.sources.v1')).length
     )) === 0
 );
+
+/* Stale writes must not overwrite legacy data or pretend a failed write
+   succeeded. Storage fixtures are synthetic and stay within this context. */
+const otherPage = await ctx.newPage();
+otherPage.on('pageerror', (e) => errs.push(e.message));
+await otherPage.goto(base + '/board.html');
+const firstBox = await page.locator('#bd-canvas').boundingBox();
+await page.mouse.move(firstBox.x + 20, firstBox.y + 20);
+await page.mouse.down();
+await page.mouse.move(firstBox.x + 50, firstBox.y + 50);
+await otherPage.evaluate(() => {
+  const B = window.IYUN_BOARD;
+  const shot = B.snapshot(localStorage, B.KEY);
+  if (B.saveIfCurrent(localStorage, B.KEY, shot, B.add(shot.items, { type:'label', text:'Other tab', x:50, y:50 })) !== 'saved') throw Error('could not save fixture');
+});
+await page.waitForFunction(() => /changed in another tab/.test(document.getElementById('bd-msg').textContent));
+await page.mouse.up();
+ok('a stale gesture cannot overwrite another tabs drawing', (await items()).length === 1 && (await items())[0].text === 'Other tab');
+await otherPage.fill('#bd-src', 'Berakhot 2a');
+await otherPage.click('#bd-src-add');
+await page.waitForFunction(() => document.querySelectorAll('#bd-srcs li').length === 1);
+ok('another tabs pinned source is shown without reloading', (await page.getAttribute('#bd-srcs a', 'href')) === 'gemara.html?tractate=Berakhot&daf=2a');
+await page.evaluate(() => {
+  const original = Storage.prototype.setItem;
+  window.__restoreBoardStorage = () => { Storage.prototype.setItem = original; };
+  Storage.prototype.setItem = function (key, value) {
+    if (key === 'iyun.board.v1') throw Error('synthetic quota');
+    return original.call(this, key, value);
+  };
+});
+await page.selectOption('#bd-tool', 'label');
+await page.fill('#bd-text', 'Must not be saved');
+const quotaBox = await page.locator('#bd-canvas').boundingBox();
+await page.mouse.click(quotaBox.x + 50, quotaBox.y + 50);
+ok('a quota failure preserves the board and says the label was not saved',
+  /could not be saved/.test(await page.textContent('#bd-msg')) && (await items()).length === 1);
+await page.evaluate(() => window.__restoreBoardStorage());
+const incompatible = '{"version":2,"boards":[{"name":"Secondary"}]}';
+await page.evaluate((v) => localStorage.setItem('iyun.board.v1', v), incompatible);
+await page.reload();
+await page.selectOption('#bd-tool', 'label');
+await page.fill('#bd-text', 'Do not overwrite');
+const reloadBox = await page.locator('#bd-canvas').boundingBox();
+await page.mouse.click(reloadBox.x + 50, reloadBox.y + 50);
+ok('unrecognised saved board remains byte-for-byte unchanged on label attempt',
+  /unreadable/.test(await page.textContent('#bd-msg')) &&
+    (await page.evaluate(() => localStorage.getItem('iyun.board.v1'))) === incompatible);
+await otherPage.close();
+
 const over = await page.evaluate(
   () => document.documentElement.scrollWidth - document.documentElement.clientWidth
 );
