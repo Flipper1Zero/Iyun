@@ -1,0 +1,3825 @@
+{
+  "schema": "iyun-source-bound-semantic-bavli-review-v1",
+  "mainHead": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "reviewHead": "0563bcd928b884cb7596ebaf09d7c6a06d09a971",
+  "status": "Machine-assisted draft review; no human signoff; no production changes. Context-sensitive historical passages held; not normative halakhic guidance. No source text or attributed translations republished.",
+  "reviewedPages": [
+    {
+      "tractate": "Shevuot",
+      "daf": "44a",
+      "slug": "shevuot-5ae2dc",
+      "sourceFileSha256": "6a086e269a2d942e731585773c76897807b3987b3660dc6c76012452f4dd7f3e",
+      "sourceURL": "https://orbitdodge.com/texts/daf/shevuot-5ae2dc.json",
+      "sources": {
+        "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+        "rashi": "Rashi, Vilna edition (public domain)",
+        "tosafot": "Tosafot, Vilna edition (public domain)",
+        "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+      },
+      "mainRecordVersion": 3,
+      "mainTextHash": "66d91fba",
+      "humanSignoff": false,
+      "semanticScope": "Whole displayed paired witness read, current main range boundaries inspected; machine editorial draft only.",
+      "pairedSegmentsRead": [
+        {
+          "index": 0,
+          "hebrewWitnessSha256": "39b727c055754b9d2932fb3b75cb3bf3988b0be29da83662ba0cf0c7268168f4",
+          "englishWitnessSha256": "0e91b4b32d7c36c4fa3e6869e370a063e163ce8acf8dedd76a284f8744862bfa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "hebrewWitnessSha256": "7d86d5b96b6d0137552c32e81dc6e2ea1e86bc85335a7d9ce9327aaea36681ee",
+          "englishWitnessSha256": "9b3b44c13b92b90a4a4e480035af8b3f03634cea834d43d9e809d4688e59306e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "hebrewWitnessSha256": "ee0e56541af7a905babe488d50f47c9783948823a818e79541c3c0531a75c120",
+          "englishWitnessSha256": "f3f001a1785b3b72dab636d5c83f94c5711d381c45de0b070599c11627d8461c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "hebrewWitnessSha256": "74f8b2ae91ca0973c3fb9685bc6d28615909a423c735c09df6c4ca00e6224e33",
+          "englishWitnessSha256": "afa3ca927949c72c2e793e8d8fee0023d01521a77e0fb937eaaf2ce1ade0b1da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "hebrewWitnessSha256": "9dd1ba599e08598d8bdbc541556eb6957a1eb1d69d1041b22f2cf5e5eb9372d8",
+          "englishWitnessSha256": "16135aa982307ba2ae6fe092399e735f6059f036b5bce5ea6d591b69d8e07599",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "hebrewWitnessSha256": "c02bc336eb31637d6066a22d77b1cbe60169412a4652d2fecc7633f56b392a8c",
+          "englishWitnessSha256": "8d3b0b197b429913ce6663844fb99f0732e69fe6310ff5a355a9129d7cb3a2c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "sourceSequenceCheck": {
+        "normalizedHebrewSimilarity": 0.98177,
+        "method": "Hebrew letters only, comparison of Vilna and displayed paired witness; heuristic, not exact text alignment"
+      },
+      "mainRangesChecked": [
+        {
+          "start": "g0",
+          "end": "g12",
+          "cat": "question",
+          "anchorSha256": "ac20ee8b67631126302ff64c6cd1f87ae577ed714251022910cd383fe02b8493"
+        },
+        {
+          "start": "g13",
+          "end": "g19",
+          "cat": "answer",
+          "anchorSha256": "794d3b9eb11ed50bba66099a57761e6a8d6e297ca1285ee7d12da842b73935e1"
+        },
+        {
+          "start": "g20",
+          "end": "g25",
+          "cat": "answer",
+          "anchorSha256": "8fc0f6adbe39161aee38ac0eae6d838f1b223a2509bd480849683cfb33b7c153"
+        },
+        {
+          "start": "g26",
+          "end": "g54",
+          "cat": "proof",
+          "anchorSha256": "03bb7a6ea1603dadc6bc9c4b04216e01e2d8fe590cf543501b896e726e1f7c99"
+        },
+        {
+          "start": "g55",
+          "end": "g73",
+          "cat": "question",
+          "anchorSha256": "98b6abf55c32d1e75dc2e9f4cb0abd310ada93c9d9e9a8fdd08197bac01b5fe5"
+        },
+        {
+          "start": "g74",
+          "end": "g90",
+          "cat": "answer",
+          "anchorSha256": "15cc4c9480fa32e5ace5e8ab6d1459ff4266e2018197197b959e11bd87c7289f"
+        },
+        {
+          "start": "g91",
+          "end": "g100",
+          "cat": "statement",
+          "anchorSha256": "e68be6a18eb529f0c76925344d57dba9e2d4124eacad587dea961714c53592b8"
+        }
+      ],
+      "notes": [
+        {
+          "index": 0,
+          "kind": "tentative interpretation",
+          "hebrewWitnessSha256": "39b727c055754b9d2932fb3b75cb3bf3988b0be29da83662ba0cf0c7268168f4",
+          "englishWitnessSha256": "0e91b4b32d7c36c4fa3e6869e370a063e163ce8acf8dedd76a284f8744862bfa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The opening hypothesis from the previous page is rejected immediately; it is not the sugya’s settled explanation of the tannaitic positions."
+        },
+        {
+          "index": 3,
+          "kind": "question and scope correction",
+          "hebrewWitnessSha256": "74f8b2ae91ca0973c3fb9685bc6d28615909a423c735c09df6c4ca00e6224e33",
+          "englishWitnessSha256": "afa3ca927949c72c2e793e8d8fee0023d01521a77e0fb937eaaf2ce1ade0b1da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The argument distinguishes pledges taken at the time of a loan from those taken afterward; the former cannot simply be inferred from Rabbi Yitzhak’s statement."
+        },
+        {
+          "index": 5,
+          "kind": "cross-page continuation",
+          "hebrewWitnessSha256": "c02bc336eb31637d6066a22d77b1cbe60169412a4652d2fecc7633f56b392a8c",
+          "englishWitnessSha256": "8d3b0b197b429913ce6663844fb99f0732e69fe6310ff5a355a9129d7cb3a2c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The view of Rav Yosef continues at the top of 44b; the disagreement about safeguarding is not finished on this side."
+        }
+      ],
+      "proposedRoleBoundaryChanges": [
+        {
+          "oldStarts": [
+            "g55"
+          ],
+          "oldStart": "g55",
+          "oldEnd": "g73",
+          "oldAnchorSha256": "98b6abf55c32d1e75dc2e9f4cb0abd310ada93c9d9e9a8fdd08197bac01b5fe5",
+          "reason": "Existing range combines the initial question with the rhetorical objection.",
+          "parts": [
+            {
+              "cat": "question",
+              "start": "g55",
+              "end": "g59",
+              "originalStudyExplanation": "The Gemara asks whether the cited view is itself disputed by the earlier authorities.",
+              "hebrewAnchorSha256": "86fb9fadd38800cb54d115eec21bd664c8f9649c9134dd2234b80892edb7f598",
+              "arg": "a1"
+            },
+            {
+              "cat": "attack",
+              "start": "g60",
+              "end": "g73",
+              "originalStudyExplanation": "The response questions that inference: the quoted teaching addresses a different timing of the pledge.",
+              "hebrewAnchorSha256": "c6fd2ff5f28b9d6b7bb6a64d4a42a413859366e09484c33e3341d3cbaf878a5e",
+              "arg": "a1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tractate": "Shevuot",
+      "daf": "44b",
+      "slug": "shevuot-5ae2dc",
+      "sourceFileSha256": "6a086e269a2d942e731585773c76897807b3987b3660dc6c76012452f4dd7f3e",
+      "sourceURL": "https://orbitdodge.com/texts/daf/shevuot-5ae2dc.json",
+      "sources": {
+        "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+        "rashi": "Rashi, Vilna edition (public domain)",
+        "tosafot": "Tosafot, Vilna edition (public domain)",
+        "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+      },
+      "mainRecordVersion": 3,
+      "mainTextHash": "b741435d",
+      "humanSignoff": false,
+      "semanticScope": "Whole displayed paired witness read, current main range boundaries inspected; machine editorial draft only.",
+      "pairedSegmentsRead": [
+        {
+          "index": 0,
+          "hebrewWitnessSha256": "5fd70120abf2b56e7de22344e18145db74ceb151192d88418f6f4e41f01cd032",
+          "englishWitnessSha256": "f91769def23b32317a3da7d889be5c227421980fd7d7874b302504600f1e5d57",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "hebrewWitnessSha256": "08cdd9b2d9074c309f07e3896dd4526b69c0fcfb62701dbdc106c090bd51635d",
+          "englishWitnessSha256": "fe8269fd63cfcf552caef379122c56f1d89f639668387f24da44e4ac0f7e142a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "hebrewWitnessSha256": "ebb78ad426ed932f12e30fbbaad452549f1be5e6d2bfc71eebcbd927a4bb3d99",
+          "englishWitnessSha256": "0c672582c0777ccb9bd87a71394fc5844d4ea3e52c61138e5a3c665069fda0ef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "hebrewWitnessSha256": "9e6bbe02bc75b12a74fc8282e38efca012cb9049612a546cbafd1363d77db384",
+          "englishWitnessSha256": "dc99b5bbc9a99c31663379cb15255e52f45cc1b60bbc9f70acf05436936b18c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "hebrewWitnessSha256": "831e81783f6c61232aef315e161d13036bcf3a8658fdfdf2c14e18d4a1205b42",
+          "englishWitnessSha256": "eb067919e052e2c91fa4b16b1634d384b2d5413e3a1fbfa682fd93cc42ab37b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "hebrewWitnessSha256": "8b47a5192e66ce078f80e00bdfe075e8a17eca3950792dcc9e798f4bbaf61dd6",
+          "englishWitnessSha256": "5cf77703381c3d626304361c4bc8bb956826d001d60dfc806461b981cb269d94",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "hebrewWitnessSha256": "eb65603c0dc1238b0c2b79235fd36b09af0b3f4f0926e0344dee3e6af5aaf65c",
+          "englishWitnessSha256": "64cb7c09c4c6807928b8cd202b899549a0bd3189961d193c3857b04f54776ca2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "hebrewWitnessSha256": "9e18f46cc79eb74c343d58afc76222dd68f680dbc948f2f6433d9fcf02ce714b",
+          "englishWitnessSha256": "569b149b971b577383d6ae56fa163764614d2554ed1141355db588107d011a8b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "hebrewWitnessSha256": "6e9fbf9aa87826e0fd2974b69b66befee2a2e564cf4295f640454ee3f3fc4ba5",
+          "englishWitnessSha256": "99e1fe0f04c4fe7e6e5612a5895dd5bf7ed41520c874327d61765bc9f12e3aec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "hebrewWitnessSha256": "14560f5850f212fe07de9adc2de01e88de24c5b6bcb39ae30860e5dd95ed4287",
+          "englishWitnessSha256": "fc9ec9f47a3b054816eee6bfb01bd473448b8d58ed979684a164be76e8847457",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "hebrewWitnessSha256": "ca40a7114c841692c5b07876bddb67464f814105dec3751b839bf650dc1043bf",
+          "englishWitnessSha256": "4dfe779b3b4c0f49bdf28433e5fed13eafab7e5285f5ad5db8618d8316e9a3f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "sourceSequenceCheck": {
+        "normalizedHebrewSimilarity": 0.99084,
+        "method": "Hebrew letters only, comparison of Vilna and displayed paired witness; heuristic, not exact text alignment"
+      },
+      "mainRangesChecked": [
+        {
+          "start": "g0",
+          "end": "g5",
+          "cat": "statement",
+          "anchorSha256": "d948d35b5c0551bcc27bab778148fc551b8ad33468d2dc9a1e6c1e5df11b020f"
+        },
+        {
+          "start": "g6",
+          "end": "g10",
+          "cat": "question",
+          "anchorSha256": "e2afd6827f935936a029bc97f4fab3188b073c8f74426c8b3892e816228399fe"
+        },
+        {
+          "start": "g11",
+          "end": "g25",
+          "cat": "answer",
+          "anchorSha256": "a1477e8f37695829329a0374aeb61910c7d69c0c1d588d271c203a0c3da6b918"
+        },
+        {
+          "start": "g26",
+          "end": "g36",
+          "cat": "statement",
+          "anchorSha256": "3f7c74ea5d8c25e893ed0cb759e4e923d24104496a914b0411f40be572a2d5f7"
+        },
+        {
+          "start": "g37",
+          "end": "g73",
+          "cat": "proof",
+          "anchorSha256": "f9b8017e299dfa3fb1e941661474cd1bd95280d16c8025cd86cff7d61d46a301"
+        },
+        {
+          "start": "g74",
+          "end": "g93",
+          "cat": "question",
+          "anchorSha256": "05bf9600fb499c6f39bf9de166e579fc0d2fc644dd1ca229e1733c99b554057c"
+        },
+        {
+          "start": "g94",
+          "end": "g100",
+          "cat": "attack",
+          "anchorSha256": "4e96274d68565a59c98e450d24b611001c4e5d76045c6bc5b44c0ad43b0bdfc4"
+        },
+        {
+          "start": "g101",
+          "end": "g125",
+          "cat": "answer",
+          "anchorSha256": "26cd437da93dffd76b92f7361dc8c3a59cb8d4dc60916c14c11dd23b8241d6e1"
+        },
+        {
+          "start": "g126",
+          "end": "g149",
+          "cat": "statement",
+          "anchorSha256": "2f48e3e0138b425c97788909907f2a5b1449aafda2950c8087755beb02a69c7d"
+        },
+        {
+          "start": "g150",
+          "end": "g169",
+          "cat": "statement",
+          "anchorSha256": "7d9d05903aa3972888b8e0e8ff93bc1d31c93e861095eeab2571d11a8b920901"
+        },
+        {
+          "start": "g170",
+          "end": "g193",
+          "cat": "statement",
+          "anchorSha256": "b7e586190b2e0a2638964f23d6ce149a213f58566554e04977275da294c88aa7"
+        },
+        {
+          "start": "g194",
+          "end": "g214",
+          "cat": "statement",
+          "anchorSha256": "19fafc76b0dbd6e24af6497f63d0b434a18dca1e1229cb803f2fd98f2b2da10d"
+        },
+        {
+          "start": "g215",
+          "end": "g234",
+          "cat": "statement",
+          "anchorSha256": "34757388dde4f5c5104cb01c4395e119c2a434fdd06d9e7e6dcea68928d1a186"
+        },
+        {
+          "start": "g235",
+          "end": "g257",
+          "cat": "statement",
+          "anchorSha256": "b30fe57b16bbd0e4e1a5e593d364327bdc570aa2c353cc33296991ef3d623ee5"
+        },
+        {
+          "start": "g258",
+          "end": "g278",
+          "cat": "statement",
+          "anchorSha256": "4509c3b428a65824310d095b09310126c40ce1a7c159dc7eb4b4f8cbac82371a"
+        },
+        {
+          "start": "g279",
+          "end": "g283",
+          "cat": "statement",
+          "anchorSha256": "813c9e13578bc787d3b9b3e11e03e4a0e3e031de0a50c030e5e3e27be5f73f0b"
+        }
+      ],
+      "notes": [
+        {
+          "index": 1,
+          "kind": "successive rejected hypotheses",
+          "hebrewWitnessSha256": "08cdd9b2d9074c309f07e3896dd4526b69c0fcfb62701dbdc106c090bd51635d",
+          "englishWitnessSha256": "fe8269fd63cfcf552caef379122c56f1d89f639668387f24da44e4ac0f7e142a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The discussion narrows the proposed difference to the motive of the creditor; it no longer requires attributing a dispute over Rav Yosef’s separate lost-property case."
+        },
+        {
+          "index": 2,
+          "kind": "new proof proposal",
+          "hebrewWitnessSha256": "ebb78ad426ed932f12e30fbbaad452549f1be5e6d2bfc71eebcbd927a4bb3d99",
+          "englishWitnessSha256": "0c672582c0777ccb9bd87a71394fc5844d4ea3e52c61138e5a3c665069fda0ef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The baraita about sabbatical release starts a second attempted comparison with Shmuel. The comparison is rejected, not adopted, at index 5."
+        },
+        {
+          "index": 5,
+          "kind": "resolution scope",
+          "hebrewWitnessSha256": "8b47a5192e66ce078f80e00bdfe075e8a17eca3950792dcc9e798f4bbaf61dd6",
+          "englishWitnessSha256": "5cf77703381c3d626304361c4bc8bb956826d001d60dfc806461b981cb269d94",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The last answer confines the disagreement to part of the debt and gives the pledge a different function; this is independent of Shmuel’s earlier full-debt suggestion."
+        },
+        {
+          "index": 7,
+          "kind": "partial admission",
+          "hebrewWitnessSha256": "9e18f46cc79eb74c343d58afc76222dd68f680dbc948f2f6433d9fcf02ce714b",
+          "englishWitnessSha256": "569b149b971b577383d6ae56fa163764614d2554ed1141355db588107d011a8b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The example’s gold/silver denomination relation illustrates why Rabbi Yehuda sees an initial admission rather than an unqualified denial."
+        },
+        {
+          "index": 8,
+          "kind": "historical civil dispute",
+          "hebrewWitnessSha256": "6e9fbf9aa87826e0fd2974b69b66befee2a2e564cf4295f640454ee3f3fc4ba5",
+          "englishWitnessSha256": "99e1fe0f04c4fe7e6e5612a5895dd5bf7ed41520c874327d61765bc9f12e3aec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 9,
+          "kind": "historical civil dispute",
+          "hebrewWitnessSha256": "14560f5850f212fe07de9adc2de01e88de24c5b6bcb39ae30860e5dd95ed4287",
+          "englishWitnessSha256": "fc9ec9f47a3b054816eee6bfb01bd473448b8d58ed979684a164be76e8847457",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        }
+      ],
+      "proposedRoleBoundaryChanges": [
+        {
+          "oldStarts": [
+            "g37"
+          ],
+          "oldStart": "g37",
+          "oldEnd": "g73",
+          "oldAnchorSha256": "f9b8017e299dfa3fb1e941661474cd1bd95280d16c8025cd86cff7d61d46a301",
+          "reason": "The opening question is logically distinct from the introduced baraita.",
+          "parts": [
+            {
+              "cat": "question",
+              "start": "g37",
+              "end": "g38",
+              "originalStudyExplanation": "Can the earlier teaching be identified with a tannaitic dispute?",
+              "hebrewAnchorSha256": "853b3b71a7842975592acd2bd00dd1dd70c0b6239e7e6a9c287dba1dac023e18",
+              "arg": "a2"
+            },
+            {
+              "cat": "proof",
+              "start": "g39",
+              "end": "g73",
+              "originalStudyExplanation": "A baraita about the sabbatical release supplies the possible comparison.",
+              "hebrewAnchorSha256": "b1cd3c0f20f0c4103561fecc04243742284bf8066ae0859b1254173eccf1baa0",
+              "arg": "a2"
+            }
+          ]
+        },
+        {
+          "oldStarts": [
+            "g94"
+          ],
+          "oldStart": "g94",
+          "oldEnd": "g100",
+          "oldAnchorSha256": "4e96274d68565a59c98e450d24b611001c4e5d76045c6bc5b44c0ad43b0bdfc4",
+          "reason": "This is a proposed reading posed as a question, not an independent rebuttal.",
+          "parts": [
+            {
+              "cat": "question",
+              "start": "g94",
+              "end": "g100",
+              "originalStudyExplanation": "The alternative reading tentatively connects the baraita to Shmuel.",
+              "hebrewAnchorSha256": "4e96274d68565a59c98e450d24b611001c4e5d76045c6bc5b44c0ad43b0bdfc4",
+              "arg": "a2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tractate": "Shevuot",
+      "daf": "45a",
+      "slug": "shevuot-5ae2dc",
+      "sourceFileSha256": "6a086e269a2d942e731585773c76897807b3987b3660dc6c76012452f4dd7f3e",
+      "sourceURL": "https://orbitdodge.com/texts/daf/shevuot-5ae2dc.json",
+      "sources": {
+        "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+        "rashi": "Rashi, Vilna edition (public domain)",
+        "tosafot": "Tosafot, Vilna edition (public domain)",
+        "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+      },
+      "mainRecordVersion": 3,
+      "mainTextHash": "12fc5605",
+      "humanSignoff": false,
+      "semanticScope": "Whole displayed paired witness read, current main range boundaries inspected; machine editorial draft only.",
+      "pairedSegmentsRead": [
+        {
+          "index": 0,
+          "hebrewWitnessSha256": "02ca7849b866a4a0e90ead43bf08329da6879d5becfeb66ec1c436e5d27202b3",
+          "englishWitnessSha256": "ee246db74ba08c70f552b56c8b7e40f085eb31d5734006401250da87ed88a30e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "hebrewWitnessSha256": "3148f8d8452bcb7eaf8abc2ec4119065116c899c2bd2fd2d2328f99bc8099cc2",
+          "englishWitnessSha256": "618c9d5fa287e2a33b98aae4457e5173e2795c847bad9c4b1ba46c2f64c6786e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "hebrewWitnessSha256": "5525d1d3ae3930e2e262b7c9eec9112dfe994dd8c64d955244342c4d4f94fc15",
+          "englishWitnessSha256": "1fb69174cf1c4245419038b0e3073f931ccf3dcbcddbb064f8b2498d76193de2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "hebrewWitnessSha256": "5b0950c3b4754a54168afef13f069775165f0ea455be88cedcc250c73dd416b6",
+          "englishWitnessSha256": "82ff2aba8b07003d51631a7341157fd715db6d370cb7a91d71e00266cc7d6a03",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "hebrewWitnessSha256": "d0bfc4293fef4e86e0dc81ab4636c90b65dc00f351c23207fe8ea27eb7cdc894",
+          "englishWitnessSha256": "25c6c065280422d24168f66a48c9881794d0151249c58442ed23896943578c59",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "hebrewWitnessSha256": "ee0ea87f23b004cce93184d7015e1311313792610570218b2732596a2b389ee8",
+          "englishWitnessSha256": "f6d86d05476182d41a3257edfd820daf3ccc840ce844be795cdb0960d2536ba6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "hebrewWitnessSha256": "f7535970733911a996d0f0faa48e9bc938673cc94fb3322de4408231921cbdf4",
+          "englishWitnessSha256": "16e3938eba58b6e0ba1a367049f775837b33109b0bec3701c35c05648ac2b476",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "hebrewWitnessSha256": "77c121a3cc1e475763e0a085820d7a69a2cff5de4e974822ada2696892b169b1",
+          "englishWitnessSha256": "b167493f76827e6fdc005119ddb097325d74b1da3349c491b3c0b75eb6a33a45",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "hebrewWitnessSha256": "7d37cc9cadfe35246fdf71ab16b29650981ea1bebfe5df975a8e614a5c30ada7",
+          "englishWitnessSha256": "0c185a08fa936d343055d3247de3318dd5059d618a0214593011c9b3c1e8a6fd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "hebrewWitnessSha256": "16920a48ec25a0b921dbc900609427716ae7316a925b08f7d8a52a2552108c6e",
+          "englishWitnessSha256": "ff4cdd9b6c572f6baea22d1ab302c347568aeccb8fd249d5b377e8c2946ff6c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "hebrewWitnessSha256": "2eaf43da6ea8c03c8f87b457626f310f15e87a8bbe9f4352c405695d3d60565a",
+          "englishWitnessSha256": "8eabc4efc3c9ca67a56eeccbcb113f1c46b964d208b4d3cc58663d07e3d9cd37",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "hebrewWitnessSha256": "043ff31d145699213879439d649a8dcaa95f09c9e941bf3e581c4a2deeff0546",
+          "englishWitnessSha256": "afe960093dd8d595b0dda799fc267d09525db02c8fba65ee97bfc31a2c0a7cbb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "hebrewWitnessSha256": "fa72cc5141bf59e34a7bac6962666dc7098a858e793f5f2728d8c6406c280f58",
+          "englishWitnessSha256": "bd0dfcce2f5cf9bfac41baee02ecb82129372e5c2ea4a243028fbdf0a123511e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "hebrewWitnessSha256": "178e5e5b72b189c0c1afc0de35a61d209b08f6ad7e4cc28f2de3610d01e3a33a",
+          "englishWitnessSha256": "267303b819a9c665a0285fee1e9c19840c9d0676d0272db9dfd4d9df627ef78c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "hebrewWitnessSha256": "6452464a2127cc3ab290bd9129827a8a7f29f229649057278af3b312997681d4",
+          "englishWitnessSha256": "5ff791377472781e2c22b69793ff04bb405d9e24dd806b7eb985554761ed6de4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "hebrewWitnessSha256": "64940f9edcc37a5be42e912d41193636a788ef8f86aab2a43bff2c4964c236aa",
+          "englishWitnessSha256": "039f83d0dfd94ddf308081dee11c7c6cd07234b5e0744441ee4e65dd2b82700a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "hebrewWitnessSha256": "d5b3547d001f8866e2af07364e570608f7bc48d459242c6571d66fd700b96dcd",
+          "englishWitnessSha256": "b1fef5fb67810fc51bb57f929dd2a62364863871341db41841d1848ef1628c53",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "sourceSequenceCheck": {
+        "normalizedHebrewSimilarity": 0.98833,
+        "method": "Hebrew letters only, comparison of Vilna and displayed paired witness; heuristic, not exact text alignment"
+      },
+      "mainRangesChecked": [
+        {
+          "start": "g0",
+          "end": "g22",
+          "cat": "statement",
+          "anchorSha256": "49d11b8518d5fa281d090025a1eb8f7f7e587ecea8b57124b539bfad0fa0e790"
+        },
+        {
+          "start": "g23",
+          "end": "g35",
+          "cat": "statement",
+          "anchorSha256": "02663f9ecc2ac04d6d8e751781d62d26d11990cf32f27c65126df9833b816a2d"
+        },
+        {
+          "start": "g36",
+          "end": "g74",
+          "cat": "statement",
+          "anchorSha256": "6f0eded0259dc33ebf866d3d989f133104705301746ea2cc00e328b0ca7ae214"
+        },
+        {
+          "start": "g75",
+          "end": "g93",
+          "cat": "attack",
+          "anchorSha256": "a27554e0c053f57a73b300fdea303b2f0b18111015d1030d09815c1c6a40636b"
+        },
+        {
+          "start": "g94",
+          "end": "g144",
+          "cat": "statement",
+          "anchorSha256": "feafdd5838abf4495f9dde49dc24c0abac46324d875a9d1ba18999b155dc2728"
+        },
+        {
+          "start": "g145",
+          "end": "g197",
+          "cat": "statement",
+          "anchorSha256": "09e204e7dae1902327d44b5517a2d49643600f68d1eccc25dff4b8ca1c1bd356"
+        },
+        {
+          "start": "g198",
+          "end": "g235",
+          "cat": "statement",
+          "anchorSha256": "2e5a2bc2785ce0859fb16ff139600154db75d8832efa861f50613fa10ba0e8fd"
+        },
+        {
+          "start": "g236",
+          "end": "g286",
+          "cat": "statement",
+          "anchorSha256": "98f5da832e40b63314178e592ac391448d5170c6cd5ba8951fd30345866d4b77"
+        },
+        {
+          "start": "g287",
+          "end": "g309",
+          "cat": "statement",
+          "anchorSha256": "a4a9539ed94bd8f98b3826af2bb5152e4856dc2a1198c3e094c84315fc7409ab"
+        },
+        {
+          "start": "g310",
+          "end": "g328",
+          "cat": "statement",
+          "anchorSha256": "494f9bcabf49743ceb5ffa83a4d745a123e113dea940f5f80bc151c45fc206c1"
+        },
+        {
+          "start": "g329",
+          "end": "g334",
+          "cat": "statement",
+          "anchorSha256": "9ad61c1d360a72816857bf87f22844fb611e3f426f15c9caeeb800853a540989"
+        },
+        {
+          "start": "g335",
+          "end": "g336",
+          "cat": "question",
+          "anchorSha256": "9ebcdde6bb04b99bc6d1a574084ca1ed7110df43b536c9d57dea07e1cc754533"
+        },
+        {
+          "start": "g337",
+          "end": "g349",
+          "cat": "proof",
+          "anchorSha256": "b611c78df8eb316f3265fbc8a29925aefabea819347c168fc717d366d498e093"
+        },
+        {
+          "start": "g350",
+          "end": "g353",
+          "cat": "statement",
+          "anchorSha256": "bbfe97fa09785cbde74645230698220553e748e66821501fa36c8d0655a97cae"
+        },
+        {
+          "start": "g354",
+          "end": "g362",
+          "cat": "question",
+          "anchorSha256": "ae469046c09c40d86bc7d97f69b3b6d1b263e954aa544df238e5f177d9122ac0"
+        },
+        {
+          "start": "g363",
+          "end": "g366",
+          "cat": "statement",
+          "anchorSha256": "12e67ccd0d09ce4b874349a09f8261765aa12280d74ab243f9e8a0e8830f944b"
+        },
+        {
+          "start": "g367",
+          "end": "g374",
+          "cat": "attack",
+          "anchorSha256": "034c1c1b09412119948eda03173afbead0b797284e1406e5a1bca7892e68b14c"
+        },
+        {
+          "start": "g375",
+          "end": "g380",
+          "cat": "answer",
+          "anchorSha256": "7be6e9ad22557b46750acc470511ce08c3db382e7bc3b03bca1fb6498478c231"
+        },
+        {
+          "start": "g381",
+          "end": "g384",
+          "cat": "question",
+          "anchorSha256": "fba3a258a5d641e87bb1278f030b5d6562cd04ee847bc406391616f6feaa8386"
+        },
+        {
+          "start": "g385",
+          "end": "g408",
+          "cat": "statement",
+          "anchorSha256": "92c3762c38a01005ed42103a89a765395436db3ab436cfce612f0ce1fdb99d3c"
+        },
+        {
+          "start": "g409",
+          "end": "g412",
+          "cat": "question",
+          "anchorSha256": "efb914ca81dde4312b871efb8ed760ff2d969139badafba17b4cd115e2f08ebc"
+        },
+        {
+          "start": "g413",
+          "end": "g425",
+          "cat": "answer",
+          "anchorSha256": "ddd410919db51ac1daff6abb38c2695f4ec0a33fd9bc55015806058abe38b7f4"
+        },
+        {
+          "start": "g426",
+          "end": "g447",
+          "cat": "question",
+          "anchorSha256": "de9fd5f27ad10b822a23f12fe67ab94784a77b63e592fc4e7e6811ad47f3139c"
+        },
+        {
+          "start": "g448",
+          "end": "g452",
+          "cat": "answer",
+          "anchorSha256": "8b61bc88f4de91b075739453cf29748ace1d769e2c5b90dcc58bcfd566ddd1cc"
+        },
+        {
+          "start": "g453",
+          "end": "g456",
+          "cat": "attack",
+          "anchorSha256": "419f8f2aa63f81dd38d605ce676b887ec7cdbbde51cec578cc6033a3174ea7cf"
+        },
+        {
+          "start": "g457",
+          "end": "g473",
+          "cat": "answer",
+          "anchorSha256": "d061434c2576a1afd9c1d59f8c6621df83bfb739e3e7a9d03c8616a0dc31fee7"
+        }
+      ],
+      "notes": [
+        {
+          "index": 0,
+          "kind": "category transition",
+          "hebrewWitnessSha256": "02ca7849b866a4a0e90ead43bf08329da6879d5becfeb66ec1c436e5d27202b3",
+          "englishWitnessSha256": "ee246db74ba08c70f552b56c8b7e40f085eb31d5734006401250da87ed88a30e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The source distinguishes Scriptural oath categories from the following rabbinically defined categories; the explanation is a historical discussion, not a prescription."
+        },
+        {
+          "index": 1,
+          "kind": "variant attribution",
+          "hebrewWitnessSha256": "3148f8d8452bcb7eaf8abc2ec4119065116c899c2bd2fd2d2328f99bc8099cc2",
+          "englishWitnessSha256": "618c9d5fa287e2a33b98aae4457e5173e2795c847bad9c4b1ba46c2f64c6786e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The Mishnah’s received attribution is reversed in a later transmission on 47a. Keep the received wording and the later report distinct."
+        },
+        {
+          "index": 2,
+          "kind": "role clarification",
+          "hebrewWitnessSha256": "5525d1d3ae3930e2e262b7c9eec9112dfe994dd8c64d955244342c4d4f94fc15",
+          "englishWitnessSha256": "1fb69174cf1c4245419038b0e3073f931ccf3dcbcddbb064f8b2498d76193de2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The employer or father is the payer in the example; the storekeeper is not simply a claimant asserting an arbitrary ledger balance."
+        },
+        {
+          "index": 3,
+          "kind": "opposing view",
+          "hebrewWitnessSha256": "5b0950c3b4754a54168afef13f069775165f0ea455be88cedcc250c73dd416b6",
+          "englishWitnessSha256": "82ff2aba8b07003d51631a7341157fd715db6d370cb7a91d71e00266cc7d6a03",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "Ben Nannas raises the incompatibility of the two accounts, and offers a different arrangement; it is not the initial Mishnah ruling."
+        },
+        {
+          "index": 8,
+          "kind": "terminology",
+          "hebrewWitnessSha256": "7d37cc9cadfe35246fdf71ab16b29650981ea1bebfe5df975a8e614a5c30ada7",
+          "englishWitnessSha256": "0c185a08fa936d343055d3247de3318dd5059d618a0214593011c9b3c1e8a6fd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The phrase about no claim is clarified at 48b as a claim that lacks certainty, not an oath imposed with no allegation whatsoever."
+        },
+        {
+          "index": 11,
+          "kind": "terminology shift",
+          "hebrewWitnessSha256": "043ff31d145699213879439d649a8dcaa95f09c9e941bf3e581c4a2deeff0546",
+          "englishWitnessSha256": "afe960093dd8d595b0dda799fc267d09525db02c8fba65ee97bfc31a2c0a7cbb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The successive formulations of Shmuel distinguish transmitted teachings from rabbinic ordinances; read through index 13 before assigning a final description."
+        },
+        {
+          "index": 14,
+          "kind": "successive responses",
+          "hebrewWitnessSha256": "6452464a2127cc3ab290bd9129827a8a7f29f229649057278af3b312997681d4",
+          "englishWitnessSha256": "5ff791377472781e2c22b69793ff04bb405d9e24dd806b7eb985554761ed6de4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The earlier employment-rationale exchange is not the conclusion. The final answer identifies employer distraction as the reason for the rule."
+        }
+      ],
+      "proposedRoleBoundaryChanges": [
+        {
+          "oldStarts": [
+            "g426"
+          ],
+          "oldStart": "g426",
+          "oldEnd": "g447",
+          "oldAnchorSha256": "de9fd5f27ad10b822a23f12fe67ab94784a77b63e592fc4e7e6811ad47f3139c",
+          "reason": "The existing question merges objection, response, and renewed objection.",
+          "parts": [
+            {
+              "cat": "attack",
+              "start": "g426",
+              "end": "g438",
+              "originalStudyExplanation": "The discussion challenges the first incentive-based rationale from the worker’s perspective.",
+              "hebrewAnchorSha256": "d9c4d1769d82704f06930836600d6991cfbef504a43e9204c0ad4b85d9ce8ec3",
+              "arg": "a6"
+            },
+            {
+              "cat": "defense",
+              "start": "g439",
+              "end": "g442",
+              "originalStudyExplanation": "The response appeals to the employer’s need to hire.",
+              "hebrewAnchorSha256": "1eff996e74eb339b47648e2cf3e86d21e5f962a5a4a055ae0a3b812235fb458f",
+              "arg": "a6"
+            },
+            {
+              "cat": "attack",
+              "start": "g443",
+              "end": "g447",
+              "originalStudyExplanation": "The counterargument points to the worker’s corresponding need.",
+              "hebrewAnchorSha256": "60cb40c51f2cab37c0129fc48fadeb9cab38fc7dbd00412e05837c692728ad61",
+              "arg": "a6"
+            }
+          ]
+        },
+        {
+          "oldStarts": [
+            "g457"
+          ],
+          "oldStart": "g457",
+          "oldEnd": "g473",
+          "oldAnchorSha256": "d061434c2576a1afd9c1d59f8c6621df83bfb739e3e7a9d03c8616a0dc31fee7",
+          "reason": "Five successive question and answer phases are currently one range.",
+          "parts": [
+            {
+              "cat": "answer",
+              "start": "g457",
+              "end": "g461",
+              "originalStudyExplanation": "The oath is explained as addressing the employer’s concern.",
+              "hebrewAnchorSha256": "26e022e470e536f69a765a8543d5d6eccda743668f52af67101bf6a9abb2d3f9",
+              "arg": "a6"
+            },
+            {
+              "cat": "question",
+              "start": "g462",
+              "end": "g464",
+              "originalStudyExplanation": "Why not use witnessed payment instead?",
+              "hebrewAnchorSha256": "3fa18a4a8b9682ca79e17726b13236a0899f65927ac0a7e146317799fe1174ad",
+              "arg": "a6"
+            },
+            {
+              "cat": "answer",
+              "start": "g465",
+              "end": "g467",
+              "originalStudyExplanation": "The response points to the burden of that arrangement.",
+              "hebrewAnchorSha256": "af73363b3575be2f8f00611a20d27e4cb0f5ff7fb68f01c1549b5b279f3f6dd6",
+              "arg": "a6"
+            },
+            {
+              "cat": "question",
+              "start": "g468",
+              "end": "g470",
+              "originalStudyExplanation": "Why not pay when the employment starts?",
+              "hebrewAnchorSha256": "30bd64a175d354d997e7cdf797c1a2375265b61c16772916efb975e5fce0cc6a",
+              "arg": "a6"
+            },
+            {
+              "cat": "answer",
+              "start": "g471",
+              "end": "g473",
+              "originalStudyExplanation": "The response identifies a shared preference for deferred payment.",
+              "hebrewAnchorSha256": "049219251d20871f023b6d146efcc8f9d5ca18a72d83dbc685dcaef1bc207da2",
+              "arg": "a6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tractate": "Shevuot",
+      "daf": "45b",
+      "slug": "shevuot-5ae2dc",
+      "sourceFileSha256": "6a086e269a2d942e731585773c76897807b3987b3660dc6c76012452f4dd7f3e",
+      "sourceURL": "https://orbitdodge.com/texts/daf/shevuot-5ae2dc.json",
+      "sources": {
+        "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+        "rashi": "Rashi, Vilna edition (public domain)",
+        "tosafot": "Tosafot, Vilna edition (public domain)",
+        "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+      },
+      "mainRecordVersion": 3,
+      "mainTextHash": "1519eaa3",
+      "humanSignoff": false,
+      "semanticScope": "Whole displayed paired witness read, current main range boundaries inspected; machine editorial draft only.",
+      "pairedSegmentsRead": [
+        {
+          "index": 0,
+          "hebrewWitnessSha256": "96e110d41206b54dfa5a1beb9c28627355bd2376c92e75e072c05a64666ca829",
+          "englishWitnessSha256": "dd74ec404d1f898d4293c35f88eb17510a3409df5760bbe72df055915ad22c63",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "hebrewWitnessSha256": "59b0b7402c2b5681a3ce2d6793ba84aa6590ed8bb3ae9a99f4f7115ff5c5ca9f",
+          "englishWitnessSha256": "46e515fcab5e54848ecd5feb7b58651917393c12c2578a36ee9626437c5734a0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "hebrewWitnessSha256": "950a40ded80a5bf295917908ebafb0955002fbf0c341f015ed03735d18c52e89",
+          "englishWitnessSha256": "09b5a4b50ea63fb42a17898d0b1a91aeff9640c675938f73dacbb3ff7df6088d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "hebrewWitnessSha256": "f7a933e08a4e6a574882713a2682d55ce529a7b7901eefa42bb7c0aa7f6c822d",
+          "englishWitnessSha256": "00b37f24afba2f079648bd05c3abc53be8e4706f27b830f15c5b723f0c78ea18",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "hebrewWitnessSha256": "9276b04c9e4929f5af03ea4879b5d75a286d023da529748b5099752ac58b17dc",
+          "englishWitnessSha256": "ccba37fe3bad392beb3c6da0ae9082529da8596b05e976f2e8361972cd224a05",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "hebrewWitnessSha256": "f449a1ab8e5b96a22335b15f703ce7cddb958b77840ef593f18fc29d5adad903",
+          "englishWitnessSha256": "4f4e886a95b24afa740ddda0c08ad219fae4465166fc6f3d591baeebe2ff0728",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "hebrewWitnessSha256": "2677af9fb9392ef8c66e7c2a1d94c95c16703f94a6068218835ceee6c2329a4d",
+          "englishWitnessSha256": "7db0263ca42be688298b669b44f8931f1a26085bf10da448c161999a78bcf30a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "hebrewWitnessSha256": "27d069ae1206cb5cc36160910bff3c72726e377d0d4725ab6f06d977863eb81c",
+          "englishWitnessSha256": "78e02a7bef086c41a79d8290a7e023fa6fad14309aabac832ac7107b2f949056",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "hebrewWitnessSha256": "f768d6a6ea707a244b3a79bac70152a6e1df4ce30dda6e1f43b0ff85228d9207",
+          "englishWitnessSha256": "b083dbeccbc05343b50b7660f9907d376d3bccac3ef7ea971a7e7313187b649f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "hebrewWitnessSha256": "31c0bc4be142b7392a4cc0830e76e35ab558e153aa6eeee54554222d84dce2fb",
+          "englishWitnessSha256": "23d4ea7389ad381aed47c782df004a3374eb30045cc086401e07a8c99953182b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "hebrewWitnessSha256": "d3b0c3b006481621bb90e667299a6e9a04d255e23c4f4635e3133c46ad32ba4f",
+          "englishWitnessSha256": "28a9c68d0d67037db6b103dcdb6465f294133ef14f047f76edb29d86311dc1d1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "hebrewWitnessSha256": "1aa76077cef127aa1e727a236a2d284593e3695f104ef4a941cbbd6fe0dc7590",
+          "englishWitnessSha256": "5312fea2ef5f8940d81c39c856f887122d9f21c891ffe6c1d95f258be530b246",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "hebrewWitnessSha256": "09cf425cf59fa132edb87c909de769f64da8b55d28333689eb3ce0b03899ca55",
+          "englishWitnessSha256": "8e97534daea6c0c251fc687ba27ab6a50dcfe3abd87cb341139d7c97a28f5282",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "hebrewWitnessSha256": "d30b35832aa2e2662d887821a99ebb636cc150086c9d296c9072df76011dbb58",
+          "englishWitnessSha256": "901c786979c4e16099335d8d6c2b5825eed0ed38146dedb03dad8630e6231152",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "sourceSequenceCheck": {
+        "normalizedHebrewSimilarity": 0.98374,
+        "method": "Hebrew letters only, comparison of Vilna and displayed paired witness; heuristic, not exact text alignment"
+      },
+      "mainRangesChecked": [
+        {
+          "start": "g0",
+          "end": "g27",
+          "cat": "attack",
+          "anchorSha256": "0c8b7aebff7d832e47d0190f8d72a3da5021e58c8333a6abcee6be9b7061712a"
+        },
+        {
+          "start": "g28",
+          "end": "g45",
+          "cat": "question",
+          "anchorSha256": "0552c396a4bbbaff5022f8736fa5da3c94cfaddeaf2b8707360d46a6f3da3185"
+        },
+        {
+          "start": "g46",
+          "end": "g72",
+          "cat": "answer",
+          "anchorSha256": "2a42252aadffdc152d9b49c06a68d3a4efd5f1a395190da51dfe7108d738e385"
+        },
+        {
+          "start": "g73",
+          "end": "g84",
+          "cat": "question",
+          "anchorSha256": "dafd4841163373d51db5916d8215c9c5c3415deed7af4b4fe334411af05879be"
+        },
+        {
+          "start": "g85",
+          "end": "g102",
+          "cat": "answer",
+          "anchorSha256": "44ae1994d1fe0b74e3a469875b7dd291712970b864efe635bf6c855d1bb7ee2d"
+        },
+        {
+          "start": "g103",
+          "end": "g138",
+          "cat": "statement",
+          "anchorSha256": "ae3399b69b4b983594b7112c4d4f89ed84b3edd6e8676f9af98ba707d55738ea"
+        },
+        {
+          "start": "g139",
+          "end": "g158",
+          "cat": "question",
+          "anchorSha256": "6f6fb870da53306333ec87e7bae79763fe5bcc5476039a9caa635ce76d10c881"
+        },
+        {
+          "start": "g159",
+          "end": "g190",
+          "cat": "statement",
+          "anchorSha256": "4a0a78eba6dd61517affb3bbd6ec8f3cb4db6d63922ce87c11de4f2574b0808c"
+        },
+        {
+          "start": "g191",
+          "end": "g198",
+          "cat": "statement",
+          "anchorSha256": "88297cb44258fb7b73005b7e8118c03034164103b698ea524df1a22d4b7106eb"
+        },
+        {
+          "start": "g199",
+          "end": "g235",
+          "cat": "attack",
+          "anchorSha256": "1b0b80eb7873737d6e27bfd201fd7240427d50d4b422451580914cebd87257c0"
+        },
+        {
+          "start": "g236",
+          "end": "g239",
+          "cat": "answer",
+          "anchorSha256": "a8adaca55766a2e2b146c54ffe5b282d8545b0633b08a1685bdf8456f2b97568"
+        },
+        {
+          "start": "g240",
+          "end": "g257",
+          "cat": "statement",
+          "anchorSha256": "087cdd3f11f1b72187e32f15bc7313ca931ad53b9fd48189ba11dca4817257f3"
+        },
+        {
+          "start": "g258",
+          "end": "g275",
+          "cat": "statement",
+          "anchorSha256": "afa07f75e6a966d881bb615f55aaffc5ec99f89024119caad4af308bce3e9573"
+        },
+        {
+          "start": "g276",
+          "end": "g326",
+          "cat": "proof",
+          "anchorSha256": "225168d1c978f7fcefd5f2023de2b97d7caeb8c40aa6ee9196456c8ef69242f2"
+        },
+        {
+          "start": "g327",
+          "end": "g333",
+          "cat": "attack",
+          "anchorSha256": "0f20d55bb964a05fd40899154320b60c2168230bec9af5d3593a20d32d9d322b"
+        },
+        {
+          "start": "g334",
+          "end": "g338",
+          "cat": "statement",
+          "anchorSha256": "df8eaab03cb3a9fa039e17a9d61fa88014c8e2b92690ff79161ec27a2748df92"
+        }
+      ],
+      "notes": [
+        {
+          "index": 0,
+          "kind": "boundary distinction",
+          "hebrewWitnessSha256": "96e110d41206b54dfa5a1beb9c28627355bd2376c92e75e072c05a64666ca829",
+          "englishWitnessSha256": "dd74ec404d1f898d4293c35f88eb17510a3409df5760bbe72df055915ad22c63",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The fixed rate and remembered payment are distinct issues. The cited source challenges the rationale; the closing response distinguishes the rate."
+        },
+        {
+          "index": 2,
+          "kind": "temporal distinction",
+          "hebrewWitnessSha256": "950a40ded80a5bf295917908ebafb0955002fbf0c341f015ed03735d18c52e89",
+          "englishWitnessSha256": "09b5a4b50ea63fb42a17898d0b1a91aeff9640c675938f73dacbb3ff7df6088d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "This exchange limits the earlier distraction rationale to the time before the statutory payment deadline."
+        },
+        {
+          "index": 5,
+          "kind": "reporting uncertainty",
+          "hebrewWitnessSha256": "f449a1ab8e5b96a22335b15f703ce7cddb958b77840ef593f18fc29d5adad903",
+          "englishWitnessSha256": "4f4e886a95b24afa740ddda0c08ad219fae4465166fc6f3d591baeebe2ff0728",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "Neither proposed account of Reish Lakish’s silence establishes his disagreement; avoid presenting either version as certain."
+        },
+        {
+          "index": 7,
+          "kind": "argument structure",
+          "hebrewWitnessSha256": "27d069ae1206cb5cc36160910bff3c72726e377d0d4725ab6f06d977863eb81c",
+          "englishWitnessSha256": "78e02a7bef086c41a79d8290a7e023fa6fad14309aabac832ac7107b2f949056",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The praised principle is immediately challenged using a different kind of oath; the objection does not establish the outcome."
+        },
+        {
+          "index": 11,
+          "kind": "reported challenge",
+          "hebrewWitnessSha256": "1aa76077cef127aa1e727a236a2d284593e3695f104ef4a941cbbd6fe0dc7590",
+          "englishWitnessSha256": "5312fea2ef5f8940d81c39c856f887122d9f21c891ffe6c1d95f258be530b246",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The quotation introduces Rav Sheshet’s search for a source, whose inferred contradiction is answered at the beginning of 46a."
+        }
+      ],
+      "proposedRoleBoundaryChanges": [
+        {
+          "oldStarts": [
+            "g0"
+          ],
+          "oldStart": "g0",
+          "oldEnd": "g27",
+          "oldAnchorSha256": "0c8b7aebff7d832e47d0190f8d72a3da5021e58c8333a6abcee6be9b7061712a",
+          "reason": "The last five words answer rather than extend the objection.",
+          "parts": [
+            {
+              "cat": "attack",
+              "start": "g0",
+              "end": "g22",
+              "originalStudyExplanation": "A cited teaching challenges the employer-distraction explanation in a different wage dispute.",
+              "hebrewAnchorSha256": "caeb071273f1ae4437946bac24c791104005df10f5020013e07eb72bbb51789f",
+              "arg": "a1"
+            },
+            {
+              "cat": "answer",
+              "start": "g23",
+              "end": "g27",
+              "originalStudyExplanation": "The answer distinguishes memory of the wage rate from memory of payment.",
+              "hebrewAnchorSha256": "773c4ee792b9fd644aa3b5fad0e2cd5833b50f4b08b21dd58095b0daa61711be",
+              "arg": "a1"
+            }
+          ]
+        },
+        {
+          "oldStarts": [
+            "g46"
+          ],
+          "oldStart": "g46",
+          "oldEnd": "g72",
+          "oldAnchorSha256": "2a42252aadffdc152d9b49c06a68d3a4efd5f1a395190da51dfe7108d738e385",
+          "reason": "Three argumentative roles were grouped under answer.",
+          "parts": [
+            {
+              "cat": "answer",
+              "start": "g46",
+              "end": "g52",
+              "originalStudyExplanation": "The answer cites the presumption about timely payment.",
+              "hebrewAnchorSha256": "f7df9053ba6cec416331834f7738ae319d2266b3b688130ce8ef57a8aeed70d0",
+              "arg": "a1"
+            },
+            {
+              "cat": "attack",
+              "start": "g53",
+              "end": "g58",
+              "originalStudyExplanation": "The Gemara recalls its earlier rationale of distraction.",
+              "hebrewAnchorSha256": "0159d648858599fdf6bc39e3d96ec357030c107a158a38aba457ad5328e4bce5",
+              "arg": "a1"
+            },
+            {
+              "cat": "defense",
+              "start": "g59",
+              "end": "g72",
+              "originalStudyExplanation": "The response distinguishes the time periods.",
+              "hebrewAnchorSha256": "a0db0da3ebb45a88d7a75af528e4bc09fe17a0c8005814e5a8e9fcca2cfda792",
+              "arg": "a1"
+            }
+          ]
+        },
+        {
+          "oldStarts": [
+            "g139"
+          ],
+          "oldStart": "g139",
+          "oldEnd": "g158",
+          "oldAnchorSha256": "6f6fb870da53306333ec87e7bae79763fe5bcc5476039a9caa635ce76d10c881",
+          "reason": "Question and the two reported answers deserve separate ranges.",
+          "parts": [
+            {
+              "cat": "question",
+              "start": "g139",
+              "end": "g142",
+              "originalStudyExplanation": "Does the reported agreement imply Reish Lakish disagreed?",
+              "hebrewAnchorSha256": "d6f4bc15eb36062f4358bbafa91491b00180c1f451eb7393bb6f53868776cfaf",
+              "arg": "a3"
+            },
+            {
+              "cat": "answer",
+              "start": "g143",
+              "end": "g158",
+              "originalStudyExplanation": "Two possible accounts of his silence leave the inference uncertain.",
+              "hebrewAnchorSha256": "a49fcb57e55437fe2953041985c6c9345af4d5e0450caab7f0eeddb156d6537a",
+              "arg": "a3"
+            }
+          ]
+        },
+        {
+          "oldStarts": [
+            "g199",
+            "g236"
+          ],
+          "oldStart": "g199",
+          "oldEnd": "g239",
+          "oldAnchorSha256": "1a362df35091b8ebf3b8050157f5e6a2936e1eb09f407e48219f33d519596a77",
+          "reason": "Separates two objections and responses, including the last word of the second objection which had been assigned to the answer.",
+          "parts": [
+            {
+              "cat": "attack",
+              "start": "g199",
+              "end": "g223",
+              "originalStudyExplanation": "Rava questions how the usual custodian oath can ever arise under the preceding evidentiary account.",
+              "hebrewAnchorSha256": "8bc8f280822beb21fdcdff1e17fb2832ef1586318f4be9b869d1ef979493fcfb",
+              "arg": "a4"
+            },
+            {
+              "cat": "defense",
+              "start": "g224",
+              "end": "g226",
+              "originalStudyExplanation": "Rami bar Hama invokes witnesses to the original event.",
+              "hebrewAnchorSha256": "fc0d0e2b84413ec8a7433a36cdb89fbf70fca1ffdc27292f220afdf1e03ff582",
+              "arg": "a4"
+            },
+            {
+              "cat": "attack",
+              "start": "g227",
+              "end": "g236",
+              "originalStudyExplanation": "Rava raises another difficulty with that distinction.",
+              "hebrewAnchorSha256": "dc27345145ae107aa49b6841bfa3dd2a07e5b5405bfccac119b0ad934f5df5bd",
+              "arg": "a4"
+            },
+            {
+              "cat": "answer",
+              "start": "g237",
+              "end": "g239",
+              "originalStudyExplanation": "The final answer distinguishes the documented case.",
+              "hebrewAnchorSha256": "dda462e8d75912303bc6b2287909222c5d186b44e0e172fba37e0bbd0f38e31c",
+              "arg": "a4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tractate": "Shevuot",
+      "daf": "46a",
+      "slug": "shevuot-5ae2dc",
+      "sourceFileSha256": "6a086e269a2d942e731585773c76897807b3987b3660dc6c76012452f4dd7f3e",
+      "sourceURL": "https://orbitdodge.com/texts/daf/shevuot-5ae2dc.json",
+      "sources": {
+        "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+        "rashi": "Rashi, Vilna edition (public domain)",
+        "tosafot": "Tosafot, Vilna edition (public domain)",
+        "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+      },
+      "mainRecordVersion": 3,
+      "mainTextHash": "da73069a",
+      "humanSignoff": false,
+      "semanticScope": "Whole displayed paired witness read, current main range boundaries inspected; machine editorial draft only.",
+      "pairedSegmentsRead": [
+        {
+          "index": 0,
+          "hebrewWitnessSha256": "8c96a2e91f5d0e129b53fa12fc44ac2a54022a28bc9f5f435b9efa165556d0b1",
+          "englishWitnessSha256": "f674d9244cc46c5f13efcad0aac98b1df08c697f5b150da4ac2187f57245579e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "hebrewWitnessSha256": "0408517e18f4e1e61b400e68e62e280c22df9bc5e8f440ba50995dbec3f10c03",
+          "englishWitnessSha256": "1bf96f304771aebc025f40f071ea73bbfe42e95be20d96d5619e1e4fa1b75680",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "hebrewWitnessSha256": "298e443561281bc6f641d400be80acbd02ca182c25a596e4200087791fb4c332",
+          "englishWitnessSha256": "8a10010a352d762d9880fc244d485abcd315a7cf27f23784a36f821befab323e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "hebrewWitnessSha256": "a8326a47c9915a822bfdde97455320bf085440090289c465b45c3ae47893380f",
+          "englishWitnessSha256": "a9025970cd768fe9e762ddbc85e3f69d8a9087a8e560964ef4d3fccda315159e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "hebrewWitnessSha256": "f66e08db398454073b39881250bc88b5bec72e9b29607e6bbe2dcf5d33a3a114",
+          "englishWitnessSha256": "1e4355e63de54b9e9130742b72a38991ff03c4f8f56609e50a578ae846eae33c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "hebrewWitnessSha256": "5ea19ce3f910dea97eaee796f5a381af1a1a98015ada49c231e5a295f2930b96",
+          "englishWitnessSha256": "16eb32f72e538c1c9efea79b42974f01f251c5fa057265884f5749f010f09a96",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "hebrewWitnessSha256": "ec0bb86437867192bf4a406a2972c36de66324db7dd945b1bb53598f1571fa38",
+          "englishWitnessSha256": "5b5667715e6b91946d2c300a3a00cc7e3d6003979ea11298713ce188f7992b44",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "hebrewWitnessSha256": "423bedf0786c08904d4e67b59b15bc1ba454c6401c16a23c1ce4eab956184e21",
+          "englishWitnessSha256": "19add10f12318e370cfe003dce491b388aa0b72165555344f9ebce384eac1aa1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "hebrewWitnessSha256": "57f5211bd0ffc1b9a2e356a91c52704c442ad01d2a155da06d6a6bb0129e3e1d",
+          "englishWitnessSha256": "600a95330a6763c1af6a45cd3350ec3dccaeaccbcc2abb3b426c86f44f02aa3a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "hebrewWitnessSha256": "e2b8e4520c2bd00af663a67d3fdf36b547c56fec2160955e7a5130d3e9989f5c",
+          "englishWitnessSha256": "9a7a97e6cc9fc4b44e0d71952ae315f48be09d5be06af6a63c429389dbd9de24",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "hebrewWitnessSha256": "278ca8e729715576c076b1c40f1431630770832ee807a0bd5b1b30e053be468f",
+          "englishWitnessSha256": "c46c5983118e544012d9fc70c5bf3434b50373519f58ba0aea4a068c60cc62ca",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "hebrewWitnessSha256": "1df323845bd8e3c98afc7f8c212ebf0a2f2d32c4406fd823df634ca77a1b2d54",
+          "englishWitnessSha256": "62c372b1d589e6148ab395ddeb98d3eb829e2f0dd8b24cb908bf2eacf9b5235b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "hebrewWitnessSha256": "2a4d4e34e30f069e57399da8dd1ced0dbfe402101466d676d4218fde9b47ac82",
+          "englishWitnessSha256": "ccde2798502a208e6c78684cc795bbc92e8f6acb6e86e009957bdc2306139890",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "hebrewWitnessSha256": "eaf1e6ba47d35e2fb6684331c7f81f236b64d2665698905f70c679c46b25501d",
+          "englishWitnessSha256": "6d9982e448cf3d8a9dfd324932e4f4271d284dfcb3acb61779fc650a1c577222",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "hebrewWitnessSha256": "87a1c45d96e168c67b0fb7066edc66877400b76c0242a2cd10695289e558c4b7",
+          "englishWitnessSha256": "771603087c093970332b452b805aeca937779bb711c98d32f22c7d603dd34f4a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "hebrewWitnessSha256": "dd0b6dfb0c11ec680859ca0b61c235a4c5b2bfcbaf8bc9adf1ca5923ab1c150b",
+          "englishWitnessSha256": "71b047105ae1891670dc5002b317a082ab8318209f3cbcb882cca82e667d2348",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "sourceSequenceCheck": {
+        "normalizedHebrewSimilarity": 0.98225,
+        "method": "Hebrew letters only, comparison of Vilna and displayed paired witness; heuristic, not exact text alignment"
+      },
+      "mainRangesChecked": [
+        {
+          "start": "g0",
+          "end": "g9",
+          "cat": "answer",
+          "anchorSha256": "d3526e5091e545fc9c2a8013d7de64c503638f49ad32a6f3bab6387c187973f5"
+        },
+        {
+          "start": "g10",
+          "end": "g47",
+          "cat": "statement",
+          "anchorSha256": "8bedd80d6053e364f3306593aad49bf08361420d5b6e4e069da502f54f1eb639"
+        },
+        {
+          "start": "g48",
+          "end": "g66",
+          "cat": "question",
+          "anchorSha256": "e5cfe1d5d1fab7ea2f20fbe7fc48391265f9e08aa4eb1cf4e01c19e2c686cba1"
+        },
+        {
+          "start": "g67",
+          "end": "g81",
+          "cat": "answer",
+          "anchorSha256": "d2f67d0f4df825b8348bd398b5937b75294447f853f4909f1b425729c5d45a04"
+        },
+        {
+          "start": "g82",
+          "end": "g123",
+          "cat": "attack",
+          "anchorSha256": "78ee57022d36aad422e86c22f61bd1a5318780a3e6fc159eed713ba76c1629df"
+        },
+        {
+          "start": "g124",
+          "end": "g143",
+          "cat": "answer",
+          "anchorSha256": "d7bdbb5279466848bcada72e9391ae0a126455fb4deccade265ace0d7d426466"
+        },
+        {
+          "start": "g144",
+          "end": "g162",
+          "cat": "question",
+          "anchorSha256": "167e2aeb22ba281159fbdcd5e10da32c4076c2677c8b4d31ba6983fe55da747b"
+        },
+        {
+          "start": "g163",
+          "end": "g165",
+          "cat": "answer",
+          "anchorSha256": "e1ec8482a07b568e828b7e4ac49bd76b7ed6679f93310d6994060b18b8056e2e"
+        },
+        {
+          "start": "g166",
+          "end": "g233",
+          "cat": "proof",
+          "anchorSha256": "7e8a79b8a29766d694a7041ec72a38e755524082334b529224d95f7c6cfea03f"
+        },
+        {
+          "start": "g234",
+          "end": "g260",
+          "cat": "attack",
+          "anchorSha256": "f238e30ff2c2a9ba636fc9c2b024e324b3d3aee9a6486ae9f9d46d80a4e51b46"
+        },
+        {
+          "start": "g261",
+          "end": "g280",
+          "cat": "question",
+          "anchorSha256": "d877b6689ab8ad3914f31f598fc3e7efa534851df9ec929d289144c303b57aa8"
+        },
+        {
+          "start": "g281",
+          "end": "g310",
+          "cat": "answer",
+          "anchorSha256": "a5263343bc1d53f21b6291a5f224d4c6776aec9edd281d47b168530073a10c78"
+        },
+        {
+          "start": "g311",
+          "end": "g319",
+          "cat": "statement",
+          "anchorSha256": "9dbbf3306142a1bf0f55286abea0e13fe0c4962bf0df23b4927a3867281ffb17"
+        },
+        {
+          "start": "g320",
+          "end": "g356",
+          "cat": "attack",
+          "anchorSha256": "3d118bcb7207c08e8de5d9c645d34347471c9ce0c30ff792705545cec59d2ac3"
+        },
+        {
+          "start": "g357",
+          "end": "g360",
+          "cat": "question",
+          "anchorSha256": "514b45abb5289b95a3e587db21c420218f6812d8da17b3a067f75a544bbc8959"
+        },
+        {
+          "start": "g361",
+          "end": "g373",
+          "cat": "answer",
+          "anchorSha256": "a6fec9850cef8d2d33f515697116707da8f9131f015f81ee02306d125980e97e"
+        },
+        {
+          "start": "g374",
+          "end": "g382",
+          "cat": "statement",
+          "anchorSha256": "afedd2dff4ebddbe66b37c1dda11c8517ae187ef7e8404ef359da42140e1bac4"
+        }
+      ],
+      "notes": [
+        {
+          "index": 0,
+          "kind": "cross-page solution",
+          "hebrewWitnessSha256": "8c96a2e91f5d0e129b53fa12fc44ac2a54022a28bc9f5f435b9efa165556d0b1",
+          "englishWitnessSha256": "f674d9244cc46c5f13efcad0aac98b1df08c697f5b150da4ac2187f57245579e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "Rav Nahman bar Yitzhak’s response differentiates evidence sufficient for payment from evidence enabling an oath."
+        },
+        {
+          "index": 2,
+          "kind": "disjunctive explanation",
+          "hebrewWitnessSha256": "298e443561281bc6f641d400be80acbd02ca182c25a596e4200087791fb4c332",
+          "englishWitnessSha256": "8a10010a352d762d9880fc244d485abcd315a7cf27f23784a36f821befab323e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The proof requirement and the employer’s oath represent different possible resolutions, not mutually required steps."
+        },
+        {
+          "index": 6,
+          "kind": "identifying a tradition",
+          "hebrewWitnessSha256": "ec0bb86437867192bf4a406a2972c36de66324db7dd945b1bb53598f1571fa38",
+          "englishWitnessSha256": "5b5667715e6b91946d2c300a3a00cc7e3d6003979ea11298713ce188f7992b44",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The Gemara asks which Rabbi Yehuda source is meant; it proceeds to the baraita rather than treating the Mishnah wording as complete."
+        },
+        {
+          "index": 12,
+          "kind": "final distinction",
+          "hebrewWitnessSha256": "2a4d4e34e30f069e57399da8dd1ced0dbfe402101466d676d4218fde9b47ac82",
+          "englishWitnessSha256": "ccde2798502a208e6c78684cc795bbc92e8f6acb6e86e009957bdc2306139890",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The difference between the authorities rests on separate views of when the transferred oath serves its rationale, not a single ranking of leniency."
+        },
+        {
+          "index": 13,
+          "kind": "context-sensitive historical dispute",
+          "hebrewWitnessSha256": "eaf1e6ba47d35e2fb6684331c7f81f236b64d2665698905f70c679c46b25501d",
+          "englishWitnessSha256": "6d9982e448cf3d8a9dfd324932e4f4271d284dfcb3acb61779fc650a1c577222",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 14,
+          "kind": "context-sensitive historical dispute",
+          "hebrewWitnessSha256": "87a1c45d96e168c67b0fb7066edc66877400b76c0242a2cd10695289e558c4b7",
+          "englishWitnessSha256": "771603087c093970332b452b805aeca937779bb711c98d32f22c7d603dd34f4a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 15,
+          "kind": "context-sensitive historical dispute",
+          "hebrewWitnessSha256": "dd0b6dfb0c11ec680859ca0b61c235a4c5b2bfcbaf8bc9adf1ca5923ab1c150b",
+          "englishWitnessSha256": "71b047105ae1891670dc5002b317a082ab8318209f3cbcb882cca82e667d2348",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        }
+      ],
+      "proposedRoleBoundaryChanges": []
+    },
+    {
+      "tractate": "Shevuot",
+      "daf": "46b",
+      "slug": "shevuot-5ae2dc",
+      "sourceFileSha256": "6a086e269a2d942e731585773c76897807b3987b3660dc6c76012452f4dd7f3e",
+      "sourceURL": "https://orbitdodge.com/texts/daf/shevuot-5ae2dc.json",
+      "sources": {
+        "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+        "rashi": "Rashi, Vilna edition (public domain)",
+        "tosafot": "Tosafot, Vilna edition (public domain)",
+        "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+      },
+      "mainRecordVersion": 3,
+      "mainTextHash": "79ae2e84",
+      "humanSignoff": false,
+      "semanticScope": "Whole displayed paired witness read, current main range boundaries inspected; machine editorial draft only.",
+      "pairedSegmentsRead": [
+        {
+          "index": 0,
+          "hebrewWitnessSha256": "5476bb19f6a2ea202242e8348c25ffdfa9cc06879959ab42194ae2c5b29ed9c5",
+          "englishWitnessSha256": "4829e7215ddbd04e291a23af63521f5408ee3399156408fa8aeda733ce32bd25",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "hebrewWitnessSha256": "35ee5d18d6634f2caa90e4126efadd13f956b5b5d1d94839dd6253246ca333a6",
+          "englishWitnessSha256": "0909986bb1a628c2c2e551bdf4c7980e019a08355f09084f81afb275c958b7d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "hebrewWitnessSha256": "b1f3d5b0c3170c81ff28039ef20cc513460826e165b6ec946aefe6c428e2f3c1",
+          "englishWitnessSha256": "365d9beff3a69ca005eac5d82ccda8102b4ad50303e86fd7eb6ddce4adfe63f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "hebrewWitnessSha256": "55c8ee7aaa1dfb716589168b4d4f76f4ce24252ffa22f3b9a41ae9faecfdc69f",
+          "englishWitnessSha256": "5e32213135db8569e2de11b15bc5ed01a54caa7d15bbdac57b3c0bf28c83307f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "hebrewWitnessSha256": "4e179627069b1b4ea03e16704c17a9dadb6b4087bcd49984398a9dfaf9ee455b",
+          "englishWitnessSha256": "ec2cab61c2c93e44a704fa2c2d0c31f1692b56c38e187c06f3d74171eebfdc68",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "hebrewWitnessSha256": "a8ce2074967037552a72e74edd9085e21c6c7e8e57c5b8ef80818fff67b5f8fd",
+          "englishWitnessSha256": "859a2220a204ff26160d0cf5e0712f27ec73df650d99d61a77f67c34509ff66c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "hebrewWitnessSha256": "a3797bc238a014487d8feefcdf892e5f0750ba32fb9027e16bfe4968ec737983",
+          "englishWitnessSha256": "3dcf5069f7d7bf66916eede634525c914603da22096c956024a2eb0326438a25",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "hebrewWitnessSha256": "77e5e6468d80d62365f9f881b87d48924de6d38bb55d055e2f72a16d7949e45b",
+          "englishWitnessSha256": "9cde4b1e6c62eddb7606c5dfc577e1280f73f1e784554ed2550ddb9e3ad159f7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "hebrewWitnessSha256": "6952e7d611fe96f17af1a01320f02f95ebdded12a21c51157caa0868c4f390f1",
+          "englishWitnessSha256": "17814d17f4e4ea4fd21ed78f00efdd42ecbb469cd5c2d8292149c2036621780b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "hebrewWitnessSha256": "d81befc83a18fe69ec46e092b0894c3aec1d2a7c17f6648184ae0080faad5600",
+          "englishWitnessSha256": "074bcd3c6d16f8b2d98ca102eb4fa1cbde37684583875fe466287ddf2574d024",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "hebrewWitnessSha256": "a5eb6ae83e8a52daad929d7665a2a8e010c05b08b06c1d90d6f12647dadb7b51",
+          "englishWitnessSha256": "efeb4fb00784fbd7f5a8496f470e5142e7cc5f1cd610e6f21bf7351340264ff7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "sourceSequenceCheck": {
+        "normalizedHebrewSimilarity": 0.99774,
+        "method": "Hebrew letters only, comparison of Vilna and displayed paired witness; heuristic, not exact text alignment"
+      },
+      "mainRangesChecked": [
+        {
+          "start": "g0",
+          "end": "g40",
+          "cat": "statement",
+          "anchorSha256": "841df0f76e1027fd3621b89b71c15cc7f5495d63d54f4e024bf19846cacadbf9"
+        },
+        {
+          "start": "g41",
+          "end": "g74",
+          "cat": "statement",
+          "anchorSha256": "b516d6f85611d5e6ef097395b481b5336aa4bc231f42778cc436e27341cabc34"
+        },
+        {
+          "start": "g75",
+          "end": "g88",
+          "cat": "statement",
+          "anchorSha256": "3dee75b4df0c556a923764556dcf515bc528a5ac53e4e9745a7657ba655ac633"
+        },
+        {
+          "start": "g89",
+          "end": "g116",
+          "cat": "proof",
+          "anchorSha256": "4df84427266ae3767190d596aa4cbc1bf4df28ae8cce450df86215a31cd7b0b3"
+        },
+        {
+          "start": "g117",
+          "end": "g126",
+          "cat": "statement",
+          "anchorSha256": "a4c38b7f0241d68cae7586c6821259e2c0c581faec56d0f7667ce1d304c8d726"
+        },
+        {
+          "start": "g127",
+          "end": "g133",
+          "cat": "question",
+          "anchorSha256": "96161b3112965562af994232f960d70d6bbb8a80868a8ce8a2fa66f9a9497d86"
+        },
+        {
+          "start": "g134",
+          "end": "g144",
+          "cat": "question",
+          "anchorSha256": "4a47c3961e5d5db8dcf7804909b07f0c201a3374e497b7cc7e9af98db2820b88"
+        },
+        {
+          "start": "g145",
+          "end": "g160",
+          "cat": "answer",
+          "anchorSha256": "ba81a78e123f1836eb9c7f079a5130e40bb0bbe01822c40ee80c82add79fde71"
+        },
+        {
+          "start": "g161",
+          "end": "g183",
+          "cat": "statement",
+          "anchorSha256": "0a91d4a0a4f6db4ee968b6113486e7ec2e5221caa8c8d2cf0334f064c0b87120"
+        },
+        {
+          "start": "g184",
+          "end": "g187",
+          "cat": "attack",
+          "anchorSha256": "2e5ffef04f33d9bff0c06503fe66c6e5fc31f263831b55bf73b4fb883a2a1251"
+        },
+        {
+          "start": "g188",
+          "end": "g197",
+          "cat": "answer",
+          "anchorSha256": "bd86521dd52c57f503da08ab53c2e9d85a8fbdba5a8ad87ee14c7b33d388eaae"
+        },
+        {
+          "start": "g198",
+          "end": "g203",
+          "cat": "attack",
+          "anchorSha256": "30936466103768f388398325a850994a3fe1fdbe5cfd9e1ce6a3be69b30923b4"
+        },
+        {
+          "start": "g204",
+          "end": "g209",
+          "cat": "statement",
+          "anchorSha256": "89c8ca6bb947fab56d754e4f574dedcb5dbcf041aeb5af234af52076104cec12"
+        },
+        {
+          "start": "g210",
+          "end": "g213",
+          "cat": "question",
+          "anchorSha256": "a3b5dcb685d0bb1af25107f81cc6c5af9adb38e7ba2830c70c61adee423bfbba"
+        },
+        {
+          "start": "g214",
+          "end": "g233",
+          "cat": "answer",
+          "anchorSha256": "d59a95ea7623910516545e8cb27337886eb06833748edeb643af9e3e032fb2a9"
+        },
+        {
+          "start": "g234",
+          "end": "g237",
+          "cat": "question",
+          "anchorSha256": "738fb3f127a46a0d3ad8f6f71f5e2478ba5fa8a30a0ef1ea78b689cd88d8d1b2"
+        },
+        {
+          "start": "g238",
+          "end": "g256",
+          "cat": "answer",
+          "anchorSha256": "c9aa439f15e4024bba29e97ff6bd27fa0f0d64f4e4219662b4b414e7ac15bc2b"
+        },
+        {
+          "start": "g257",
+          "end": "g269",
+          "cat": "question",
+          "anchorSha256": "0e82d0aa735b9ea65a045e1a5c5abdc5946757fa0d6866e5bbbf8ee8706b20c0"
+        }
+      ],
+      "notes": [
+        {
+          "index": 3,
+          "kind": "unresolved category",
+          "hebrewWitnessSha256": "55c8ee7aaa1dfb716589168b4d4f76f4ce24252ffa22f3b9a41ae9faecfdc69f",
+          "englishWitnessSha256": "5e32213135db8569e2de11b15bc5ed01a54caa7d15bbdac57b3c0bf28c83307f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The question concerning additional representatives is left unresolved; the text’s final teiku should not be rendered as a decision."
+        },
+        {
+          "index": 4,
+          "kind": "evidentiary example",
+          "hebrewWitnessSha256": "4e179627069b1b4ea03e16704c17a9dadb6b4087bcd49984398a9dfaf9ee455b",
+          "englishWitnessSha256": "ec2cab61c2c93e44a704fa2c2d0c31f1692b56c38e187c06f3d74171eebfdc68",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 0,
+          "kind": "context-sensitive historical dispute",
+          "hebrewWitnessSha256": "5476bb19f6a2ea202242e8348c25ffdfa9cc06879959ab42194ae2c5b29ed9c5",
+          "englishWitnessSha256": "4829e7215ddbd04e291a23af63521f5408ee3399156408fa8aeda733ce32bd25",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 1,
+          "kind": "context-sensitive historical dispute",
+          "hebrewWitnessSha256": "35ee5d18d6634f2caa90e4126efadd13f956b5b5d1d94839dd6253246ca333a6",
+          "englishWitnessSha256": "0909986bb1a628c2c2e551bdf4c7980e019a08355f09084f81afb275c958b7d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 2,
+          "kind": "context-sensitive historical dispute",
+          "hebrewWitnessSha256": "b1f3d5b0c3170c81ff28039ef20cc513460826e165b6ec946aefe6c428e2f3c1",
+          "englishWitnessSha256": "365d9beff3a69ca005eac5d82ccda8102b4ad50303e86fd7eb6ddce4adfe63f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 5,
+          "kind": "context-sensitive historical dispute",
+          "hebrewWitnessSha256": "a8ce2074967037552a72e74edd9085e21c6c7e8e57c5b8ef80818fff67b5f8fd",
+          "englishWitnessSha256": "859a2220a204ff26160d0cf5e0712f27ec73df650d99d61a77f67c34509ff66c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 6,
+          "kind": "context-sensitive historical dispute",
+          "hebrewWitnessSha256": "a3797bc238a014487d8feefcdf892e5f0750ba32fb9027e16bfe4968ec737983",
+          "englishWitnessSha256": "3dcf5069f7d7bf66916eede634525c914603da22096c956024a2eb0326438a25",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 9,
+          "kind": "oath tense distinction",
+          "hebrewWitnessSha256": "d81befc83a18fe69ec46e092b0894c3aec1d2a7c17f6648184ae0080faad5600",
+          "englishWitnessSha256": "074bcd3c6d16f8b2d98ca102eb4fa1cbde37684583875fe466287ddf2574d024",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The initial response distinguishes knowingly false speech at the moment of swearing from a later failure. Index 10 immediately tests the distinction with past-tense speech."
+        },
+        {
+          "index": 10,
+          "kind": "cross-page continuation",
+          "hebrewWitnessSha256": "a5eb6ae83e8a52daad929d7665a2a8e010c05b08b06c1d90d6f12647dadb7b51",
+          "englishWitnessSha256": "efeb4fb00784fbd7f5a8496f470e5142e7cc5f1cd610e6f21bf7351340264ff7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The response is grammatically incomplete at the end of 46b and continues in the first three words of 47a."
+        }
+      ],
+      "proposedRoleBoundaryChanges": []
+    },
+    {
+      "tractate": "Shevuot",
+      "daf": "47a",
+      "slug": "shevuot-5ae2dc",
+      "sourceFileSha256": "6a086e269a2d942e731585773c76897807b3987b3660dc6c76012452f4dd7f3e",
+      "sourceURL": "https://orbitdodge.com/texts/daf/shevuot-5ae2dc.json",
+      "sources": {
+        "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+        "rashi": "Rashi, Vilna edition (public domain)",
+        "tosafot": "Tosafot, Vilna edition (public domain)",
+        "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+      },
+      "mainRecordVersion": 3,
+      "mainTextHash": "b677f0d7",
+      "humanSignoff": false,
+      "semanticScope": "Whole displayed paired witness read, current main range boundaries inspected; machine editorial draft only.",
+      "pairedSegmentsRead": [
+        {
+          "index": 0,
+          "hebrewWitnessSha256": "cdc56b07fe729a2d574219f66db7269af0fc44c4bf24b6818a5c241615ba26e3",
+          "englishWitnessSha256": "992450b2a4e75375c563c7eecc5603066a2060bddea0a14269bb191228394031",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "hebrewWitnessSha256": "3467eae0e8047dff49a766a311763df7a1f1466edc874417b5f217be245e32bd",
+          "englishWitnessSha256": "87ac16af98f748ba0c948cd46b0d0e8c1f1d37d438da5e970bbb99a0bb876b41",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "hebrewWitnessSha256": "29ff95737264cf5ac98ee7b386f175feb3ff4e07b53f441754ed7049b7caefab",
+          "englishWitnessSha256": "3b43572a3d03edd554c41bbefc0c18d1cf7d8cb0e635a250946f2c044ac56bb0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "hebrewWitnessSha256": "15bd2aae85baaac81c1ab01f7b2ada487692f1b8364fbb10ea538fa52377a5c6",
+          "englishWitnessSha256": "df5c899db90223207144427836f518278a8dc8659a7fa044fb425032e1a97c63",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "hebrewWitnessSha256": "098f1ba2bc7359e13515cde937adb618d723eec94e7ccf79edd6bf31fd519b2a",
+          "englishWitnessSha256": "3259f6e43a521e7770469378487ef3899bf5a3db089e323386867b6a4cd4b64a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "hebrewWitnessSha256": "b4cdfc7d4a5f994569aa9a1c4284eb7108cc5f3e536f4fec96c89e08e4d60754",
+          "englishWitnessSha256": "5855f6893d95ab4a58b946e983583e7236dade1df52fe1eb61fb79ac50df6a24",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "hebrewWitnessSha256": "763963d2e03631ad0eb84df3d9782699873eee96b8efcee1aa6c48b8690b25d2",
+          "englishWitnessSha256": "22a4e4c595fd1f6ced453247c15b94cdd34da683f06175ab096c968ad282e81f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "hebrewWitnessSha256": "345c83e9a6188578ea01cb7f5296ed4e9c0d2be1a5a81fb25bc2900c476e648d",
+          "englishWitnessSha256": "99fa82e347e15cefbb70ed68c2ca9eec11affca972a7443143690151514f54dd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "hebrewWitnessSha256": "e705a85e7b6c96078d1694635aa64edac3032549eedd5a0d39189f516560385a",
+          "englishWitnessSha256": "981c86b3cb5c8f4ba324f08871519ce438573648681161f9850f5c0d7fc86c77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "hebrewWitnessSha256": "6d3eb800616f9c0b551e12451e8a54f0cbbcb2b7b215d541eb0daecbe1fe2744",
+          "englishWitnessSha256": "4dac75969a447ca2e4e9f484c4f2b16e2a3f8b45c24bf0031bf70de8028961c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "hebrewWitnessSha256": "afd94c8033a6cdd3a9d7d3ecd7b8fe38a5d7e208c846796f2378b8e3e27b211a",
+          "englishWitnessSha256": "2d200343fd304d987acdcf251e7b1763e4bec768b511a5b9b8abf262d04edaef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "hebrewWitnessSha256": "5162db642fafa872e6d97190030eedb99ed04673b18368bf79e06051f3e09cc5",
+          "englishWitnessSha256": "6aac49ade7c29d662d80ce656155024cd080357ec780771fd1d3428befe898c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "hebrewWitnessSha256": "d7d230f2cd352f21c749d3b1c9f5b4e7bbd5f09d44f0f97c80f5870677ead5a6",
+          "englishWitnessSha256": "cc6307f29685e947338f42379f0c35a19ac0fa1907c241c4e270568205a6ec03",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "sourceSequenceCheck": {
+        "normalizedHebrewSimilarity": 0.9768,
+        "method": "Hebrew letters only, comparison of Vilna and displayed paired witness; heuristic, not exact text alignment"
+      },
+      "mainRangesChecked": [
+        {
+          "start": "g0",
+          "end": "g2",
+          "cat": "statement",
+          "anchorSha256": "6ebeca7b775ea4283b2a906ea1111d35f82e9153c863c173fa763e48de6fe93a"
+        },
+        {
+          "start": "g3",
+          "end": "g7",
+          "cat": "statement",
+          "anchorSha256": "f615e5c22784665ade49d2da6f4f749b4bcebbf8b1b4c07af658cf376c0d25ac"
+        },
+        {
+          "start": "g8",
+          "end": "g11",
+          "cat": "question",
+          "anchorSha256": "32f222fc58aac004c2348722dd017a49ce1459ed96fd997fe04c12896378881f"
+        },
+        {
+          "start": "g12",
+          "end": "g17",
+          "cat": "answer",
+          "anchorSha256": "1f6466033469ed093bfbfcbc24aa1b613c96acb5272625f52584759c6e63f8a5"
+        },
+        {
+          "start": "g18",
+          "end": "g20",
+          "cat": "statement",
+          "anchorSha256": "db4f6b8cb65f30df9e48630cbffb1e4f030e85453daa2fe8a2d3bc7c7d96409c"
+        },
+        {
+          "start": "g21",
+          "end": "g34",
+          "cat": "question",
+          "anchorSha256": "3917f6f3233a37248c14bd84007fbce32e0976e4bcc543d466b2573565f2b8a6"
+        },
+        {
+          "start": "g35",
+          "end": "g78",
+          "cat": "statement",
+          "anchorSha256": "50b4b6a3942937c9875be6a9a358279a0560ce30a5ddd3cd29fa0f37e3a3d4f8"
+        },
+        {
+          "start": "g79",
+          "end": "g82",
+          "cat": "question",
+          "anchorSha256": "314e694163b737c1cef30601e130354b7bc11a1441ffa669faf6d613e9d16e8a"
+        },
+        {
+          "start": "g83",
+          "end": "g99",
+          "cat": "answer",
+          "anchorSha256": "f712738c90435995425450ffdefcfa99d3ac6ec629d11da81f82882ba16c3176"
+        },
+        {
+          "start": "g100",
+          "end": "g116",
+          "cat": "answer",
+          "anchorSha256": "ef2314a746f2218747febe0bb973ef56017d38892df08f75f2aba2a490f826a0"
+        },
+        {
+          "start": "g117",
+          "end": "g144",
+          "cat": "proof",
+          "anchorSha256": "7f40508af40abd582c98e3aad12105e43c24816849f90fde3d3112962319ccac"
+        },
+        {
+          "start": "g145",
+          "end": "g171",
+          "cat": "statement",
+          "anchorSha256": "94f82c449153c0ba2e8b65dd9c7e1514b517debd380131025a4e994d2d009edd"
+        },
+        {
+          "start": "g172",
+          "end": "g200",
+          "cat": "statement",
+          "anchorSha256": "2dda5a3cb358991b31e916d4ebdd2e8fe4cfe3aca5a753594a0dadc7a75dfc87"
+        },
+        {
+          "start": "g201",
+          "end": "g229",
+          "cat": "statement",
+          "anchorSha256": "fc4e5dd1b0665d70d6415331b19d8cdbc72a31d5615c9d414bbb7b5719200c4c"
+        },
+        {
+          "start": "g230",
+          "end": "g245",
+          "cat": "answer",
+          "anchorSha256": "a5dee84a0beb71cb78d52e20b40b7df13e997e4b98c296c0abb51f88b49736c7"
+        },
+        {
+          "start": "g246",
+          "end": "g265",
+          "cat": "proof",
+          "anchorSha256": "156d8870b8072dc1d5ef06ff26a3ca113d9b51b0a07cfa7c9e7bf42340977adf"
+        },
+        {
+          "start": "g266",
+          "end": "g267",
+          "cat": "question",
+          "anchorSha256": "9c7034c10fb1eadadf8dc73a42def28c42c645801af7f565165da6a6a6355622"
+        },
+        {
+          "start": "g268",
+          "end": "g288",
+          "cat": "attack",
+          "anchorSha256": "882006941c8fe42c6aa43f3043dcf1d9252af63d9d2c2ef318ff92a2f86bff0b"
+        },
+        {
+          "start": "g289",
+          "end": "g303",
+          "cat": "answer",
+          "anchorSha256": "0ab8c734f5cae2a0201cccc1b2c21ad19b8410f266e1865f0e490cf636a6746d"
+        }
+      ],
+      "notes": [
+        {
+          "index": 2,
+          "kind": "attribution uncertainty",
+          "hebrewWitnessSha256": "29ff95737264cf5ac98ee7b386f175feb3ff4e07b53f441754ed7049b7caefab",
+          "englishWitnessSha256": "3b43572a3d03edd554c41bbefc0c18d1cf7d8cb0e635a250946f2c044ac56bb0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "Rav Nahman’s answers do not establish a reading of the Mishnah; the received alternate attribution is reported in the next segment."
+        },
+        {
+          "index": 3,
+          "kind": "alternate transmission",
+          "hebrewWitnessSha256": "15bd2aae85baaac81c1ab01f7b2ada487692f1b8364fbb10ea538fa52377a5c6",
+          "englishWitnessSha256": "df5c899db90223207144427836f518278a8dc8659a7fa044fb425032e1a97c63",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The two versions differ over whether Oshaya is part of Zevid’s patronymic or his cited authority; preserve both versions."
+        },
+        {
+          "index": 4,
+          "kind": "interpretive alternatives",
+          "hebrewWitnessSha256": "098f1ba2bc7359e13515cde937adb618d723eec94e7ccf79edd6bf31fd519b2a",
+          "englishWitnessSha256": "3259f6e43a521e7770469378487ef3899bf5a3db089e323386867b6a4cd4b64a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "Sinai and the initially obligated litigant are competing interpretations of the Mishnah’s expression, and must not be merged."
+        },
+        {
+          "index": 5,
+          "kind": "parallel argument",
+          "hebrewWitnessSha256": "b4cdfc7d4a5f994569aa9a1c4284eb7108cc5f3e536f4fec96c89e08e4d60754",
+          "englishWitnessSha256": "5855f6893d95ab4a58b946e983583e7236dade1df52fe1eb61fb79ac50df6a24",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The orphans passage reappears on 48a; this instance is evidence for Rav Pappa’s identification of the Babylonian position."
+        },
+        {
+          "index": 7,
+          "kind": "historical legal example",
+          "hebrewWitnessSha256": "345c83e9a6188578ea01cb7f5296ed4e9c0d2be1a5a81fb25bc2900c476e648d",
+          "englishWitnessSha256": "99fa82e347e15cefbb70ed68c2ca9eec11affca972a7443143690151514f54dd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 8,
+          "kind": "historical legal example",
+          "hebrewWitnessSha256": "e705a85e7b6c96078d1694635aa64edac3032549eedd5a0d39189f516560385a",
+          "englishWitnessSha256": "981c86b3cb5c8f4ba324f08871519ce438573648681161f9850f5c0d7fc86c77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 9,
+          "kind": "historical legal example",
+          "hebrewWitnessSha256": "6d3eb800616f9c0b551e12451e8a54f0cbbcb2b7b215d541eb0daecbe1fe2744",
+          "englishWitnessSha256": "4dac75969a447ca2e4e9f484c4f2b16e2a3f8b45c24bf0031bf70de8028961c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 10,
+          "kind": "speaker continuity",
+          "hebrewWitnessSha256": "afd94c8033a6cdd3a9d7d3ecd7b8fe38a5d7e208c846796f2378b8e3e27b211a",
+          "englishWitnessSha256": "2d200343fd304d987acdcf251e7b1763e4bec768b511a5b9b8abf262d04edaef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "Rava introduces the argument from the exclusion of heirs and the subsequent hypothetical continues across to 47b."
+        }
+      ],
+      "proposedRoleBoundaryChanges": [
+        {
+          "oldStarts": [
+            "g21"
+          ],
+          "oldStart": "g21",
+          "oldEnd": "g34",
+          "oldAnchorSha256": "3917f6f3233a37248c14bd84007fbce32e0976e4bcc543d466b2573565f2b8a6",
+          "reason": "The conversation contains two questions with distinct replies.",
+          "parts": [
+            {
+              "cat": "question",
+              "start": "g21",
+              "end": "g26",
+              "originalStudyExplanation": "Rava asks Rav Nahman about attribution of the Mishnah.",
+              "hebrewAnchorSha256": "8699f1bb055f34566a50c562c215fd73ce1aa65c6c70b233359ddb073af399a3",
+              "arg": "a2"
+            },
+            {
+              "cat": "answer",
+              "start": "g27",
+              "end": "g29",
+              "originalStudyExplanation": "Rav Nahman states uncertainty.",
+              "hebrewAnchorSha256": "40dfe05a1f74d20299bf70284bf6aedf49ada29fc800aa21163a9bb406c23d4d",
+              "arg": "a2"
+            },
+            {
+              "cat": "question",
+              "start": "g30",
+              "end": "g31",
+              "originalStudyExplanation": "Rava asks how the matter is resolved.",
+              "hebrewAnchorSha256": "3ffd70689304ab73b2d50988b75e584a4cd7c77e5b0a4181461c783ef5d00bab",
+              "arg": "a2"
+            },
+            {
+              "cat": "answer",
+              "start": "g32",
+              "end": "g34",
+              "originalStudyExplanation": "Rav Nahman again states uncertainty.",
+              "hebrewAnchorSha256": "40dfe05a1f74d20299bf70284bf6aedf49ada29fc800aa21163a9bb406c23d4d",
+              "arg": "a2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tractate": "Shevuot",
+      "daf": "47b",
+      "slug": "shevuot-5ae2dc",
+      "sourceFileSha256": "6a086e269a2d942e731585773c76897807b3987b3660dc6c76012452f4dd7f3e",
+      "sourceURL": "https://orbitdodge.com/texts/daf/shevuot-5ae2dc.json",
+      "sources": {
+        "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+        "rashi": "Rashi, Vilna edition (public domain)",
+        "tosafot": "Tosafot, Vilna edition (public domain)",
+        "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+      },
+      "mainRecordVersion": 3,
+      "mainTextHash": "e5015f5e",
+      "humanSignoff": false,
+      "semanticScope": "Whole displayed paired witness read, current main range boundaries inspected; machine editorial draft only.",
+      "pairedSegmentsRead": [
+        {
+          "index": 0,
+          "hebrewWitnessSha256": "7fd645cca5eff414c15615db98eb13939f091e2632a3471286ec6f1aa1110258",
+          "englishWitnessSha256": "168380fcc74cf566158128350e82ee2e7d51ea4f652f9542b44241197e7ebedf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "hebrewWitnessSha256": "99f7f5328ab30b39d00cfcc73b5599104716c327a6fac4464fe313dd51894644",
+          "englishWitnessSha256": "9baf0db43b7a3df31e0782e7945f6e2c278d460167771e4725a46dc6ef34231f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "hebrewWitnessSha256": "637dc7438ef54aa0a4f3037a8c38ea17c7e4a8a647fb0821427050e51a050ad8",
+          "englishWitnessSha256": "d7b605d553125be1eb46db7dda501886c7d1f174deed3108663c995d649524b9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "hebrewWitnessSha256": "04417973145e10f92db62975a125a876380f5be0fffbdcfdec6bb44af044a75e",
+          "englishWitnessSha256": "30a02b9ca6424ba2e7a125d93b1a68a8a086090ade9a9351b27e65e1eb4080cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "hebrewWitnessSha256": "6a96618e75949d45b5676c025b159d1fa6ecf3ae72d503233308c116b226d333",
+          "englishWitnessSha256": "090d35aaa07df2f3f06ed2f13c6e8464b36af797dc5ccbe0784334cd46568d7f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "hebrewWitnessSha256": "cb49501520742c4b37a58b2796bf05e424c6e62984a7514b49ee79742b4397f6",
+          "englishWitnessSha256": "f127cc8135d0705080dac2d3e4a4a0fdd22db83bc457ea92ef00e2b13b9234f2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "hebrewWitnessSha256": "99bf896eac1127b98665e30010f46d992125ee1ff0c393fd1646e911b1bd313b",
+          "englishWitnessSha256": "0aa58c550fe2556118cce05275d78b0562064e0fa0af9964ec3e0f3b2023efbe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "hebrewWitnessSha256": "459045218f69d487ebf2703dd794b6dc196a5ab6a0d75f6b362c29891b44a182",
+          "englishWitnessSha256": "30d9d0b86470e175fc998c0979c86b487d7880fd453d83008c89692a9a23f438",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "hebrewWitnessSha256": "349306e83d516647f804c9ebae6e4450c29884c8a645bfa04a0277069dc4939c",
+          "englishWitnessSha256": "57be2970f30830dcd2437e61b701dba7f5761c65f4f8e61eeb9ec8ab3b9aa525",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "hebrewWitnessSha256": "8dc4cb2d00ccccaca8980e14af51a81e94a49c44dffa9021d2823ae1dcaf1161",
+          "englishWitnessSha256": "d08ebe34acdcb157f39b3c47fb3f8ad7aa5b1843a701d4ff8d4741d2e0557170",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "hebrewWitnessSha256": "91eb25cb55d765f05fd48d80160af9490539ec0080d96ad947197c9e88e25df0",
+          "englishWitnessSha256": "162906940dceff565ab578428f4e41b194e8c610f8964e642d13f6428f12ea9c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "hebrewWitnessSha256": "5f347be9fe33a67548cdc8de3a5c4ab6e1dbe516a9286a7018b9f39757a0700b",
+          "englishWitnessSha256": "e5234b2d730195226926f5685497ca42ea7708bccc186a1282004fc035d24721",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "hebrewWitnessSha256": "541463ffad33fd6178ed062bd082b926a99a2820a94f29b21f139804efaa5061",
+          "englishWitnessSha256": "17bc9d7207d78e483479ab0162e2107c2d5afd9e815f19ed006fb5af2cbba281",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "sourceSequenceCheck": {
+        "normalizedHebrewSimilarity": 0.97783,
+        "method": "Hebrew letters only, comparison of Vilna and displayed paired witness; heuristic, not exact text alignment"
+      },
+      "mainRangesChecked": [
+        {
+          "start": "g0",
+          "end": "g26",
+          "cat": "statement",
+          "anchorSha256": "393caf6ceaefd6e931b7a6ab5f7f40b3fa291fcd147a0cf0e00eaa74ba3bac01"
+        },
+        {
+          "start": "g27",
+          "end": "g37",
+          "cat": "question",
+          "anchorSha256": "a70ee7d7278b20b78550c24fbb5cefc0f7fca4e4fd957f6f252fde5bd58e66b8"
+        },
+        {
+          "start": "g38",
+          "end": "g52",
+          "cat": "answer",
+          "anchorSha256": "52c66fba23d92b3c1d062e14e90adfb6ec23efdd945910893a19ab2e0030bdd5"
+        },
+        {
+          "start": "g53",
+          "end": "g69",
+          "cat": "statement",
+          "anchorSha256": "777ca8261e77800e33ef81fde27c86ac1e9e9b1b71e20614b3daa677a0f2e0f3"
+        },
+        {
+          "start": "g70",
+          "end": "g83",
+          "cat": "statement",
+          "anchorSha256": "e0b7f344507a55800699fd5a514cf1186ccd5e97fb8be26f6340d4cd6b38ceec"
+        },
+        {
+          "start": "g84",
+          "end": "g106",
+          "cat": "statement",
+          "anchorSha256": "a75947c0a5493ff6b7424ae177295eb34006d1658c923179ef479aae8325b083"
+        },
+        {
+          "start": "g107",
+          "end": "g110",
+          "cat": "statement",
+          "anchorSha256": "f733b07f8755f08db0b23fae311de987c044847ab954896822a7e661657e28f7"
+        },
+        {
+          "start": "g111",
+          "end": "g117",
+          "cat": "question",
+          "anchorSha256": "632ed9344f2a5800e5f8f72c706b3cb12262aae162c326d4f463dce81098ad19"
+        },
+        {
+          "start": "g118",
+          "end": "g128",
+          "cat": "answer",
+          "anchorSha256": "f8481f852cc2e6cbf61c6fa6993d808e90c19f804c8aeb30f9cb12c70a002bfb"
+        },
+        {
+          "start": "g129",
+          "end": "g147",
+          "cat": "question",
+          "anchorSha256": "61f016fae47e5a4d1685dd4aaa81d611bdc06339bb1bd6b3eb9e073727973707"
+        },
+        {
+          "start": "g148",
+          "end": "g159",
+          "cat": "answer",
+          "anchorSha256": "224ff199a6598f65f97ed738e07df1e8fc46a348322848d33df83ca0989e236f"
+        },
+        {
+          "start": "g160",
+          "end": "g188",
+          "cat": "statement",
+          "anchorSha256": "c4cf16c4e957f1239c06caf20016803dcfa8a53ece30c86a3b031087f18efaf3"
+        },
+        {
+          "start": "g189",
+          "end": "g212",
+          "cat": "answer",
+          "anchorSha256": "222e4b0dc7d528b2c50711ff1ba08aaac47864709df2cf7af7b53d9b4cb67ce4"
+        },
+        {
+          "start": "g213",
+          "end": "g221",
+          "cat": "question",
+          "anchorSha256": "2873a886e103d7e80a412cc6716b3e6caae2d0eac1214827d71186b36a9c63ac"
+        },
+        {
+          "start": "g222",
+          "end": "g226",
+          "cat": "attack",
+          "anchorSha256": "c76d6ed6e6bb2aa5349648f0818dd48083df78623ef4de9cc355f21d3903f133"
+        }
+      ],
+      "notes": [
+        {
+          "index": 0,
+          "kind": "witness attribution mismatch",
+          "hebrewWitnessSha256": "7fd645cca5eff414c15615db98eb13939f091e2632a3471286ec6f1aa1110258",
+          "englishWitnessSha256": "168380fcc74cf566158128350e82ee2e7d51ea4f652f9542b44241197e7ebedf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The displayed English introduces Rabba although the previous page explicitly names Rava and this Hebrew has no new attribution. Existing main already flags the discrepancy; retain the original edition and mark the speaker for qualified correction."
+        },
+        {
+          "index": 2,
+          "kind": "alternate interpretation",
+          "hebrewWitnessSha256": "637dc7438ef54aa0a4f3037a8c38ea17c7e4a8a647fb0821427050e51a050ad8",
+          "englishWitnessSha256": "d7b605d553125be1eb46db7dda501886c7d1f174deed3108663c995d649524b9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The verse is used to support a different teaching from the one used by Rabbi Abba; follow the debate’s attribution precisely."
+        },
+        {
+          "index": 3,
+          "kind": "sensitive historical exegesis",
+          "hebrewWitnessSha256": "04417973145e10f92db62975a125a876380f5be0fffbdcfdec6bb44af044a75e",
+          "englishWitnessSha256": "30a02b9ca6424ba2e7a125d93b1a68a8a086090ade9a9351b27e65e1eb4080cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 4,
+          "kind": "exegetical wordplay",
+          "hebrewWitnessSha256": "6a96618e75949d45b5676c025b159d1fa6ecf3ae72d503233308c116b226d333",
+          "englishWitnessSha256": "090d35aaa07df2f3f06ed2f13c6e8464b36af797dc5ccbe0784334cd46568d7f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "This is a rabbinic reading connecting the word to two expressions, not an alternative ordinary dictionary definition."
+        },
+        {
+          "index": 5,
+          "kind": "rhetorical comparison",
+          "hebrewWitnessSha256": "cb49501520742c4b37a58b2796bf05e424c6e62984a7514b49ee79742b4397f6",
+          "englishWitnessSha256": "f127cc8135d0705080dac2d3e4a4a0fdd22db83bc457ea92ef00e2b13b9234f2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The verse and subsequent proverb use geographic association as an explanatory comparison; the wording is not a claim about modern river measurements."
+        },
+        {
+          "index": 7,
+          "kind": "tentative inference",
+          "hebrewWitnessSha256": "459045218f69d487ebf2703dd794b6dc196a5ab6a0d75f6b362c29891b44a182",
+          "englishWitnessSha256": "30d9d0b86470e175fc998c0979c86b487d7880fd453d83008c89692a9a23f438",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The argument about the intended addressee of the oath is answered in the following segment, and does not establish rejection by Rabbi Yehuda HaNasi."
+        },
+        {
+          "index": 11,
+          "kind": "unresolved case distinction",
+          "hebrewWitnessSha256": "5f347be9fe33a67548cdc8de3a5c4ab6e1dbe516a9286a7018b9f39757a0700b",
+          "englishWitnessSha256": "e5234b2d730195226926f5685497ca42ea7708bccc186a1282004fc035d24721",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The two-lender case is a comparison with the Mishnah’s separate claimant structure. The opposite party arrangement is posed as a question and remains unresolved."
+        }
+      ],
+      "proposedRoleBoundaryChanges": [
+        {
+          "oldStarts": [
+            "g213"
+          ],
+          "oldStart": "g213",
+          "oldEnd": "g221",
+          "oldAnchorSha256": "2873a886e103d7e80a412cc6716b3e6caae2d0eac1214827d71186b36a9c63ac",
+          "reason": "Maintains the explicit terminal uncertainty separately from the question.",
+          "parts": [
+            {
+              "cat": "question",
+              "start": "g213",
+              "end": "g220",
+              "originalStudyExplanation": "The Gemara presents a remaining case whose result is uncertain.",
+              "hebrewAnchorSha256": "1371a7365d843f9e921ff004d3f3ed1e1aeeea8f87259a7121acf6c7484729cb",
+              "arg": "a5"
+            },
+            {
+              "cat": "answer",
+              "start": "g221",
+              "end": "g221",
+              "originalStudyExplanation": "The text leaves the matter unresolved.",
+              "hebrewAnchorSha256": "13e7634c5f29a6d44b503d91385c2f6bafc8f9ecbcba66473e18a1d4e759d85d",
+              "arg": "a5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tractate": "Shevuot",
+      "daf": "48a",
+      "slug": "shevuot-5ae2dc",
+      "sourceFileSha256": "6a086e269a2d942e731585773c76897807b3987b3660dc6c76012452f4dd7f3e",
+      "sourceURL": "https://orbitdodge.com/texts/daf/shevuot-5ae2dc.json",
+      "sources": {
+        "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+        "rashi": "Rashi, Vilna edition (public domain)",
+        "tosafot": "Tosafot, Vilna edition (public domain)",
+        "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+      },
+      "mainRecordVersion": 3,
+      "mainTextHash": "efc2eb54",
+      "humanSignoff": false,
+      "semanticScope": "Whole displayed paired witness read, current main range boundaries inspected; machine editorial draft only.",
+      "pairedSegmentsRead": [
+        {
+          "index": 0,
+          "hebrewWitnessSha256": "26412f6b0da590d0ffcc95edeb3e5a25f6cd5335303f0157101f0a8b66a851bc",
+          "englishWitnessSha256": "7439f78c1563bfad207e7f358e92939e6c31c402930c75a7cb244bf1d43f3898",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "hebrewWitnessSha256": "e4d19fd5a66d88fb59e4869a4ebfb1ccdc01d1e39c76dac7ce6cd0e512d2531f",
+          "englishWitnessSha256": "3348b0d92f4ef487bf90d1d7bb6e4c5f8259c7055e0d885d1a74af24a90dc39c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "hebrewWitnessSha256": "ba5f3fc64c04ca59900603daeab2f6b2e50fbe4f7c939146dff361378d66c3e6",
+          "englishWitnessSha256": "2a311817dbbb0e82a8dc17422e499ffa71ce2f7f69d29e9fd937cd26d95bf5fd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "hebrewWitnessSha256": "6a388c3d10183c122c4fe190ee6c932a6c568eb2f7da56d0aef46ddd16d13e6a",
+          "englishWitnessSha256": "7d617e77a3edd70d2dfd4f89e5ceaa066da8e7eee801f6454aa42c1b21473214",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "hebrewWitnessSha256": "9e912c046f629961b07202e219b8dd7a659acf0308deb28df63feac26d3a8bfa",
+          "englishWitnessSha256": "e06ec6e00cc018949db8dd5ed0c814f1d54162929fbf82fb8014c20cccb50929",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "hebrewWitnessSha256": "e1fbaab8ae0153adbd3a37e54583ed7825b0abc5cb854b67985c13e2aa7ca5de",
+          "englishWitnessSha256": "8ccacc2cb181e9686b320083260a950b56348ce62433ecf125da2ed1a4d9cb03",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "hebrewWitnessSha256": "891c18d722d389456cbf67226f6e87c81e39f7855c4e76cce0d352871de5d890",
+          "englishWitnessSha256": "8584bb943f162f6a8870d5b081aaac87712438b765e760eefa6b3d6434915c0f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "hebrewWitnessSha256": "d7bbdbcd6525bbb52de0ae4f6d06ed5fd5be2fc77e97ea74967cbeca64d35ff1",
+          "englishWitnessSha256": "b6758791d00838d75ef16ea06eb9ff64c2e4de411fc03395ca402c447fe06c24",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "hebrewWitnessSha256": "cf6adf8c66324b8791d9aa245922937c4d86151bad12f41e44909c44fcf9a455",
+          "englishWitnessSha256": "1d36883b6ada7b201580dc05f7949019025e429d2e430db8500c6844dbd6e1a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "hebrewWitnessSha256": "b84dd4ff751df1b20a16953f1c3d9e2e5701919784cd6817e7c107c3991f8e2d",
+          "englishWitnessSha256": "eece4c67b7f83a55a193c6b766ad44141e9edadfd09dfbf0cacafa960e4caa81",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "hebrewWitnessSha256": "7bef9bd144880ad40a77a03caee2194b3a7bdb579643fca18baef89e8e343176",
+          "englishWitnessSha256": "18535d2f40444dd3a3af73ab9ef084ef2a30d491ff65d2e8e4e8fe87a69e99b7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "hebrewWitnessSha256": "124b1dfe68e62ae1240892000ea3531cf013f4bdd4ffebf496c4be5581f293ef",
+          "englishWitnessSha256": "5d551535b147b3b5f05a6136db3d3ed891bfe58011f4d4ad5516728a25b9d654",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "hebrewWitnessSha256": "a460f360df185840511e28204e25fe34fd31b2b904c4e26dd889893f6458279e",
+          "englishWitnessSha256": "c2848cfd927dd059bd9b7dca848c8827bcc1d6e2f18a82a4d5761cc7111fab8d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "hebrewWitnessSha256": "460e0a41a6b187e73a7c09c6e5aece02fed3959afa958e2aa3d28914c95bda07",
+          "englishWitnessSha256": "1c63aaf5a4d0fec9e72ca067b0d62cb7a511ba2a561f9374abb9d3ee6d385321",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "hebrewWitnessSha256": "e182a1ca262932e7ca643f08ff99af9bb5a7bb3f9f8787f74da47e4d2b07efe9",
+          "englishWitnessSha256": "02a6b7ff811ea815e30739da1cb30e78856ddd73bddc6097a9463e323aad1cc4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "hebrewWitnessSha256": "b2fbaee7c2a3ff2ba938aa872c439762cd2602a657e3a1bf13edaead79160c71",
+          "englishWitnessSha256": "6fdfe8972f296bb0176ce2b69e3bc161a6418643ce1acfaa40ced9689dd6f7e9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "sourceSequenceCheck": {
+        "normalizedHebrewSimilarity": 0.97877,
+        "method": "Hebrew letters only, comparison of Vilna and displayed paired witness; heuristic, not exact text alignment"
+      },
+      "mainRangesChecked": [
+        {
+          "start": "g0",
+          "end": "g20",
+          "cat": "statement",
+          "anchorSha256": "45086fe5e178b832c771354cad1f84b35fb95441f3e690339c7b06d81ef25f6b"
+        },
+        {
+          "start": "g21",
+          "end": "g24",
+          "cat": "question",
+          "anchorSha256": "96127f2d09bcc31ac6cca08edd1f708b64b337c2e3d2043f42f45f7b76dc6f03"
+        },
+        {
+          "start": "g25",
+          "end": "g43",
+          "cat": "answer",
+          "anchorSha256": "48d6f868d389e6fb832a1ac19360ecfeb54fe35e5ec677894c0705f2e65370eb"
+        },
+        {
+          "start": "g44",
+          "end": "g71",
+          "cat": "statement",
+          "anchorSha256": "c013e5306e5f247025386b0ebdce022b8613e61ad92a458da5a0be6a05864a13"
+        },
+        {
+          "start": "g72",
+          "end": "g111",
+          "cat": "answer",
+          "anchorSha256": "792fd8f40b0c677832fe722822faf410e4abe36a63a56a4d0f321edfe27ccbbc"
+        },
+        {
+          "start": "g112",
+          "end": "g120",
+          "cat": "statement",
+          "anchorSha256": "b362db3d44ad22e1194d6a6c83c32753cda62fbedc034100c71f42119da96c81"
+        },
+        {
+          "start": "g121",
+          "end": "g129",
+          "cat": "question",
+          "anchorSha256": "4002315b3824076d285c693343a561da4520ce6cb2a9315c70216ab28773a32c"
+        },
+        {
+          "start": "g130",
+          "end": "g139",
+          "cat": "answer",
+          "anchorSha256": "3c31195abe52ebc28ad04a0c9ee47942a515aca69123d6de563bca4d7b6cd51f"
+        },
+        {
+          "start": "g140",
+          "end": "g166",
+          "cat": "statement",
+          "anchorSha256": "2e22d9b52b63605a7fd2bdfcd0f16fce51d1572d0db90e19a863264fca831025"
+        },
+        {
+          "start": "g167",
+          "end": "g175",
+          "cat": "question",
+          "anchorSha256": "2f6761afa11e4f0dc3509575f5056f9c3b3d7ddf0ee89d1797a9080897c6e879"
+        },
+        {
+          "start": "g176",
+          "end": "g181",
+          "cat": "answer",
+          "anchorSha256": "d479f5ebb419db39f4bfe3889c4dda57f0d6da77c1c87e3593d60f4e0e437bbd"
+        },
+        {
+          "start": "g182",
+          "end": "g232",
+          "cat": "statement",
+          "anchorSha256": "c2a4cd416978d9c3d5d97a06078d29dfd128c870222ecf9fe0a3132ddbea17ac"
+        },
+        {
+          "start": "g233",
+          "end": "g252",
+          "cat": "attack",
+          "anchorSha256": "dc85a4f6db9f41b1c4d255134521efc2e530cbbe1a18b9a81b50411c3af29d58"
+        },
+        {
+          "start": "g253",
+          "end": "g267",
+          "cat": "statement",
+          "anchorSha256": "7fa23162dd1ff87416a85da494a024ccbb79fbedb27dc95395109296a739653a"
+        },
+        {
+          "start": "g268",
+          "end": "g276",
+          "cat": "question",
+          "anchorSha256": "3736d68fb6433d218dde1653ce61f9e00e1853e2b8bb81cdc95adf4d2f9cac06"
+        },
+        {
+          "start": "g277",
+          "end": "g285",
+          "cat": "answer",
+          "anchorSha256": "403e0318e5f14152367f16f755a3a57561194f47c2393e11cdbec27402ec0fbd"
+        },
+        {
+          "start": "g286",
+          "end": "g297",
+          "cat": "attack",
+          "anchorSha256": "635e5b8f085be5347e087298230d938638b6e29e51e6df88a599d274673b5393"
+        },
+        {
+          "start": "g298",
+          "end": "g302",
+          "cat": "answer",
+          "anchorSha256": "04986d5bbb6ab4f3ffa8aa5b06de84e3a0aff519e954db2acc39771e5dc3b4e8"
+        },
+        {
+          "start": "g303",
+          "end": "g313",
+          "cat": "attack",
+          "anchorSha256": "633a9d8d6b1b78b0dfab0bd44b305656fdc8838f6554fcbbbb0bcf9bf2dc2e91"
+        },
+        {
+          "start": "g314",
+          "end": "g319",
+          "cat": "answer",
+          "anchorSha256": "744185ed2c9f76cd769500952365d5f92baf3e0dd77de0bfc057aaa41eb801e4"
+        },
+        {
+          "start": "g320",
+          "end": "g329",
+          "cat": "attack",
+          "anchorSha256": "c9a92e453aef0e250d3ee63231461207e40fd95cd5f3a6c40cfefc4d4cf5a11d"
+        },
+        {
+          "start": "g330",
+          "end": "g338",
+          "cat": "answer",
+          "anchorSha256": "b01076bc8b100972bd652d48f020e65435547e6863a80fb0016274a5578d3bc9"
+        },
+        {
+          "start": "g339",
+          "end": "g348",
+          "cat": "attack",
+          "anchorSha256": "b772fa95acc077851fbee26204f0a590d1f9aa088a78533c2bd263a24eed2456"
+        }
+      ],
+      "notes": [
+        {
+          "index": 1,
+          "kind": "narrowed proof",
+          "hebrewWitnessSha256": "e4d19fd5a66d88fb59e4869a4ebfb1ccdc01d1e39c76dac7ce6cd0e512d2531f",
+          "englishWitnessSha256": "3348b0d92f4ef487bf90d1d7bb6e4c5f8259c7055e0d885d1a74af24a90dc39c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "Rava interprets the additional testimony as concerning the new moon; the argument is not an acceptance of unrelated monetary testimony."
+        },
+        {
+          "index": 3,
+          "kind": "parallel-cases rationale",
+          "hebrewWitnessSha256": "6a388c3d10183c122c4fe190ee6c932a6c568eb2f7da56d0aef46ddd16d13e6a",
+          "englishWitnessSha256": "7d617e77a3edd70d2dfd4f89e5ceaa066da8e7eee801f6454aa42c1b21473214",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The first aspect of the necessity argument compares different characteristics of the transactions; the converse follows at index 4."
+        },
+        {
+          "index": 7,
+          "kind": "reported communications",
+          "hebrewWitnessSha256": "d7bbdbcd6525bbb52de0ae4f6d06ed5fd5be2fc77e97ea74967cbeca64d35ff1",
+          "englishWitnessSha256": "b6758791d00838d75ef16ea06eb9ff64c2e4de411fc03395ca402c447fe06c24",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "Two separate inquiries precede Rabbi Ami’s proposed distinction; the second should not be attributed to Rabbi Elazar."
+        },
+        {
+          "index": 9,
+          "kind": "rejected condition",
+          "hebrewWitnessSha256": "b84dd4ff751df1b20a16953f1c3d9e2e5701919784cd6817e7c107c3991f8e2d",
+          "englishWitnessSha256": "eece4c67b7f83a55a193c6b766ad44141e9edadfd09dfbf0cacafa960e4caa81",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "Rav Nahman objects to making prior adjudication decisive, so the preceding compromise should not be shown as settled."
+        },
+        {
+          "index": 10,
+          "kind": "variant attribution continuity",
+          "hebrewWitnessSha256": "7bef9bd144880ad40a77a03caee2194b3a7bdb579643fca18baef89e8e343176",
+          "englishWitnessSha256": "18535d2f40444dd3a3af73ab9ef084ef2a30d491ff65d2e8e4e8fe87a69e99b7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The real case’s division ruling is reconciled with Rav Nahman’s discussion of a different opinion; the two are not necessarily contradictory."
+        },
+        {
+          "index": 11,
+          "kind": "historical marital and inheritance case",
+          "hebrewWitnessSha256": "124b1dfe68e62ae1240892000ea3531cf013f4bdd4ffebf496c4be5581f293ef",
+          "englishWitnessSha256": "5d551535b147b3b5f05a6136db3d3ed891bfe58011f4d4ad5516728a25b9d654",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 12,
+          "kind": "historical marital and inheritance case",
+          "hebrewWitnessSha256": "a460f360df185840511e28204e25fe34fd31b2b904c4e26dd889893f6458279e",
+          "englishWitnessSha256": "c2848cfd927dd059bd9b7dca848c8827bcc1d6e2f18a82a4d5761cc7111fab8d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 13,
+          "kind": "historical marital and inheritance case",
+          "hebrewWitnessSha256": "460e0a41a6b187e73a7c09c6e5aece02fed3959afa958e2aa3d28914c95bda07",
+          "englishWitnessSha256": "1c63aaf5a4d0fec9e72ca067b0d62cb7a511ba2a561f9374abb9d3ee6d385321",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 14,
+          "kind": "historical marital and inheritance case",
+          "hebrewWitnessSha256": "e182a1ca262932e7ca643f08ff99af9bb5a7bb3f9f8787f74da47e4d2b07efe9",
+          "englishWitnessSha256": "02a6b7ff811ea815e30739da1cb30e78856ddd73bddc6097a9463e323aad1cc4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        }
+      ],
+      "proposedRoleBoundaryChanges": [
+        {
+          "oldStarts": [
+            "g320"
+          ],
+          "oldStart": "g320",
+          "oldEnd": "g329",
+          "oldAnchorSha256": "c9a92e453aef0e250d3ee63231461207e40fd95cd5f3a6c40cfefc4d4cf5a11d",
+          "reason": "The original caption mistakenly says the wife’s heirs administer the oath; the Hebrew identifies the husband’s heirs as imposing it.",
+          "parts": [
+            {
+              "cat": "attack",
+              "start": "g320",
+              "end": "g329",
+              "originalStudyExplanation": "A source concerning the husband’s heirs imposing an oath on the wife or her successors is offered as a difficulty.",
+              "hebrewAnchorSha256": "c9a92e453aef0e250d3ee63231461207e40fd95cd5f3a6c40cfefc4d4cf5a11d",
+              "arg": "a6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tractate": "Shevuot",
+      "daf": "48b",
+      "slug": "shevuot-5ae2dc",
+      "sourceFileSha256": "6a086e269a2d942e731585773c76897807b3987b3660dc6c76012452f4dd7f3e",
+      "sourceURL": "https://orbitdodge.com/texts/daf/shevuot-5ae2dc.json",
+      "sources": {
+        "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+        "rashi": "Rashi, Vilna edition (public domain)",
+        "tosafot": "Tosafot, Vilna edition (public domain)",
+        "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+      },
+      "mainRecordVersion": 3,
+      "mainTextHash": "5225460e",
+      "humanSignoff": false,
+      "semanticScope": "Whole displayed paired witness read, current main range boundaries inspected; machine editorial draft only.",
+      "pairedSegmentsRead": [
+        {
+          "index": 0,
+          "hebrewWitnessSha256": "10a697f8d28cb0e1f44f52c73a69c0643e4eb21deaadd130b0f2df5c4881b25d",
+          "englishWitnessSha256": "2678007993d2a98ad5cf1edbf5aa6bc8c5703e65bf743817876fbcf765c11e00",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "hebrewWitnessSha256": "c544fa2cdf8b8771faf89a833cc696c125390c61ddcf0222ffcebfa73aaf72e9",
+          "englishWitnessSha256": "d80464dfb430f53229c69a361d449c13c3971ec7efb78b894962f7b77c65c152",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "hebrewWitnessSha256": "36a35728025ea33734fcedd2e8b52c5d3202aebc6b31b25e175a5994055e6c67",
+          "englishWitnessSha256": "6e1336038e32669206bd1d23a4b4c2a1032fb74a8763a348af38dbe230529802",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "hebrewWitnessSha256": "9462b0f6eeb2ba6ee558887d626e9639788da6c893de7c6ba154a455efc454b3",
+          "englishWitnessSha256": "6ea44a2cc8d048093e35e15cbb6dacd4b38cd40c49d18e665401878417c635ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "hebrewWitnessSha256": "23fff2e7772bea494b9e847d8139372e7338cf01b0e0b6d8c2d50815b920be61",
+          "englishWitnessSha256": "1bed4a81555325bd30a14c759850f20c84cb3a1366fd10ffdf8952c167ac4c9d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "hebrewWitnessSha256": "36d3767879abdc8d1acb82de23c4bd92caea1535d4fd107df49794d45d530702",
+          "englishWitnessSha256": "2088e788c0e5ab389c22ff07e01421b6a88ef6ddf385e7b7f2764022826dacb4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "hebrewWitnessSha256": "7d5e1cdea4c159db9a1edcd598aae85a7cb15949ea3cb142d95e77301f5e1398",
+          "englishWitnessSha256": "390df4b532fc298a725b5f16b8c287d1386bbb580e61a9dcf4204e34b6592a65",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "hebrewWitnessSha256": "e00984616bd820f0dbd56b0fd2157bdc77e9aaea432e5dd5a6b56eab2fc9cdaf",
+          "englishWitnessSha256": "5b9f0038f09f015d404cf76b195dc8ee79ea81288f0b7fa03bf4e52a80136fd1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "hebrewWitnessSha256": "f70ce28461b85a725a52aab96396a9464c108e3266657a5914098d2b63f7da2f",
+          "englishWitnessSha256": "653140940fe435bcd0293c010828c7f229eaa1230c967a9015e3c92aeb4a150f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "hebrewWitnessSha256": "6d1bb95db61a4f12c2334f4d483f7f43e94c35434d2c6a0055105b90e4dddc26",
+          "englishWitnessSha256": "5f27e3b6c5de81a46cd8a53fcf76db2f8ac3c6c21123959b90ff15f940f597cc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "hebrewWitnessSha256": "3fa47c3e762e7ad8256738930309933c32cf7ee20e20d6d04aebb2c5a3d5c90e",
+          "englishWitnessSha256": "8a846fc8815a37907584222af8efeebd71e379d573376bc67557c87c480f8737",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "hebrewWitnessSha256": "23b904322664e8d1e5036d820edf4fc8f76d468928431a8449c4e75979bb9800",
+          "englishWitnessSha256": "a8109eaebdb73421297e6e7b6b7071aa89ce998f477d81f6c53aeb7bda47ca72",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "hebrewWitnessSha256": "807017902e56472d0e772f6b1966782ebbdb8f6553e46ffa1869180257ae227a",
+          "englishWitnessSha256": "6b13a25e71d9ab86109ad2831b019fe04d3e3ebc252fd6b3d9efd4e36b2f30ec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "hebrewWitnessSha256": "eff99eac22f92513c9ad44894170d12485b431dbd0c96f622f15d52c58e8039f",
+          "englishWitnessSha256": "368d19adef26011d875e2cd2c48bd7787a36d7b9900c37f6c8f62df10821a19c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "hebrewWitnessSha256": "4e151df5e5d94b9df625f37bba47de21780721e2ffe5427b6bac5b14b7a92084",
+          "englishWitnessSha256": "05f81bde0ce157fd2b36ab863ecbabc99e748082433cd0da053381f68280a698",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "hebrewWitnessSha256": "3a2a1fc6de816b0f10417ff844c5e64aa8065413dbeb97b046dc0e271942bc20",
+          "englishWitnessSha256": "8e4b7e56197206349f8c2ec7d374b7efacdd94b85968e2a2a530ba4229cbcf4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "hebrewWitnessSha256": "3f6760169adb1dbab8dcc18863ed047755fbc957a0e59f338393bdee52622c0d",
+          "englishWitnessSha256": "f9dc2e68ce2443911286cc0fb9f57520b3a7ab7e4269e633728aa077113cc42e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "hebrewWitnessSha256": "facc43f7f5fe554bd3d451b67772a2d2050906bc38b2d920ad27640fcdb2b7cd",
+          "englishWitnessSha256": "9dda1a3aaf3481ad8086e940bd43c346293d9df0e3dea52bea25fb502ddde153",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "hebrewWitnessSha256": "92c5582f481aa458d960f5ef86453d25ede2291c3f1206d4ebb1352145d2432f",
+          "englishWitnessSha256": "5cd134fd8dbf5c7ff6818afa4724b5cd07a16de0fbc6a6e23902bcd5f6c4d820",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "sourceSequenceCheck": {
+        "normalizedHebrewSimilarity": 0.98821,
+        "method": "Hebrew letters only, comparison of Vilna and displayed paired witness; heuristic, not exact text alignment"
+      },
+      "mainRangesChecked": [
+        {
+          "start": "g0",
+          "end": "g30",
+          "cat": "attack",
+          "anchorSha256": "7e80f35cc65d8542db2c5bb85da8c002079d56151931c7f80805b650c77825e9"
+        },
+        {
+          "start": "g31",
+          "end": "g45",
+          "cat": "answer",
+          "anchorSha256": "22a7011eea013fc25a6a2e9ddba24d653e5a87eed94f59e691d65e52b1325c06"
+        },
+        {
+          "start": "g46",
+          "end": "g95",
+          "cat": "statement",
+          "anchorSha256": "02daa7b0f9e66527cea8d80ca9ccb201dfe32676c0fe79338adf701c356ecbf8"
+        },
+        {
+          "start": "g96",
+          "end": "g103",
+          "cat": "statement",
+          "anchorSha256": "3c740a201963de573467787bcca096ce5e03ca334c1da2f7e27c9ccd1f6136a0"
+        },
+        {
+          "start": "g104",
+          "end": "g124",
+          "cat": "attack",
+          "anchorSha256": "149c92bd67431cdc514fa578d8fa2072c6b68690b859c8cae98c1c53c918e590"
+        },
+        {
+          "start": "g125",
+          "end": "g133",
+          "cat": "statement",
+          "anchorSha256": "4c0447322999089dee04d0edb01ebbebb2848dfb14732b359ad6dd2ed7b64aa4"
+        },
+        {
+          "start": "g134",
+          "end": "g152",
+          "cat": "attack",
+          "anchorSha256": "f491e3eaef5292cd4751bc15533919e0ae3c80e971a10301bbd6346e9eb7fa1d"
+        },
+        {
+          "start": "g153",
+          "end": "g175",
+          "cat": "statement",
+          "anchorSha256": "29e489948813b901c10edfbf62fdc9656e523b3b1e3b28031d1b9dc248089528"
+        },
+        {
+          "start": "g176",
+          "end": "g208",
+          "cat": "statement",
+          "anchorSha256": "dcaaebd4c9af046b3ed6b54eae7c3a3d52007eb9d6b2fd7e8dc92f9eeb67d59e"
+        },
+        {
+          "start": "g209",
+          "end": "g241",
+          "cat": "statement",
+          "anchorSha256": "c9e53fefc7d2e33b906b825f2170333b3d59f2cbe1d3d202caf46e22bf1cab16"
+        },
+        {
+          "start": "g242",
+          "end": "g243",
+          "cat": "statement",
+          "anchorSha256": "b92e9fefde183afba437a324383ab2a5c876f494f475403f6e0d4b56f76f299f"
+        },
+        {
+          "start": "g244",
+          "end": "g248",
+          "cat": "question",
+          "anchorSha256": "70af377d6dc4d08c962017c4d4a015d4f1d878af0781150ef4e829b417732df5"
+        },
+        {
+          "start": "g249",
+          "end": "g258",
+          "cat": "answer",
+          "anchorSha256": "e0ba8f699ac0f61ca5d0563c4cc88de44ffdc2eed9bf817b0659e290298d06b5"
+        },
+        {
+          "start": "g259",
+          "end": "g279",
+          "cat": "proof",
+          "anchorSha256": "6602b90c9baf4b87deddccf7fed5756bb0a85752765f8c26c94bd671322abdeb"
+        },
+        {
+          "start": "g280",
+          "end": "g286",
+          "cat": "question",
+          "anchorSha256": "4dd46b972ecbb8f5f9790f8892d3a86a8c86ce5f6856d4d677ccde1cff37db3a"
+        },
+        {
+          "start": "g287",
+          "end": "g300",
+          "cat": "statement",
+          "anchorSha256": "0a79af1d8fbc46a84a82a98649fd28b2d4ad0720a8e230dcdca33a1aaedeb83b"
+        },
+        {
+          "start": "g301",
+          "end": "g307",
+          "cat": "question",
+          "anchorSha256": "13e00b7847fa74a1411a56ac8bc3f93f552fbe1a3c9b4de6a76b59c4cee4d1b2"
+        },
+        {
+          "start": "g308",
+          "end": "g311",
+          "cat": "answer",
+          "anchorSha256": "5d4c07307986f799f9424d9e47b00a6e4f2502f817ee10b1df4c9e6300351adb"
+        },
+        {
+          "start": "g312",
+          "end": "g314",
+          "cat": "statement",
+          "anchorSha256": "6a3787827c8e0369b85954d02a523dab34a7b5e28e8b93763c63f6903566309d"
+        },
+        {
+          "start": "g315",
+          "end": "g319",
+          "cat": "question",
+          "anchorSha256": "2132ced74576aeaffe01b34db1ddb10fbbd0a8249fa0933a5a1daec6520b0145"
+        },
+        {
+          "start": "g320",
+          "end": "g346",
+          "cat": "proof",
+          "anchorSha256": "100ae1a665d341f7e447564601ef158d45d7232111128fe39f755fd3fae7bdec"
+        },
+        {
+          "start": "g347",
+          "end": "g367",
+          "cat": "answer",
+          "anchorSha256": "924c800e5e92310e25d902bf9045562c6914de920eb38015472f90bd2691e4eb"
+        },
+        {
+          "start": "g368",
+          "end": "g386",
+          "cat": "question",
+          "anchorSha256": "d4a897451b294c447b500e7d71e223b3f33093900d259d6a4034473f32120aab"
+        },
+        {
+          "start": "g387",
+          "end": "g390",
+          "cat": "statement",
+          "anchorSha256": "da9f7f432ce99844bc5369d75c28054084e13af9819f30f13bb0c545fbe2a1b1"
+        }
+      ],
+      "notes": [
+        {
+          "index": 2,
+          "kind": "authority restriction",
+          "hebrewWitnessSha256": "36a35728025ea33734fcedd2e8b52c5d3202aebc6b31b25e175a5994055e6c67",
+          "englishWitnessSha256": "6e1336038e32669206bd1d23a4b4c2a1032fb74a8763a348af38dbe230529802",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "Rav Yosef’s answer invokes Beit Shammai in order to reconcile the baraita, not to assert consensus."
+        },
+        {
+          "index": 3,
+          "kind": "scope restriction",
+          "hebrewWitnessSha256": "9462b0f6eeb2ba6ee558887d626e9639788da6c893de7c6ba154a455efc454b3",
+          "englishWitnessSha256": "6ea44a2cc8d048093e35e15cbb6dacd4b38cd40c49d18e665401878417c635ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "Rav Nahman’s position distinguishes refusing to overturn the prior view from refusing to extend it beyond its original context."
+        },
+        {
+          "index": 6,
+          "kind": "competing positions",
+          "hebrewWitnessSha256": "7d5e1cdea4c159db9a1edcd598aae85a7cb15949ea3cb142d95e77301f5e1398",
+          "englishWitnessSha256": "390df4b532fc298a725b5f16b8c287d1386bbb580e61a9dcf4204e34b6592a65",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "Rav Hama reports the treatment of an already-issued decision following either authority; this is not a newly unanimous ruling."
+        },
+        {
+          "index": 9,
+          "kind": "uncertain claim",
+          "hebrewWitnessSha256": "6d1bb95db61a4f12c2334f4d483f7f43e94c35434d2c6a0055105b90e4dddc26",
+          "englishWitnessSha256": "5f27e3b6c5de81a46cd8a53fcf76db2f8ac3c6c21123959b90ff15f940f597cc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The initial formulation is clarified as an uncertain allegation rather than literally no claim."
+        },
+        {
+          "index": 13,
+          "kind": "measurement scope correction",
+          "hebrewWitnessSha256": "eff99eac22f92513c9ad44894170d12485b431dbd0c96f622f15d52c58e8039f",
+          "englishWitnessSha256": "368d19adef26011d875e2cd2c48bd7787a36d7b9900c37f6c8f62df10821a19c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The closing response says the disputed portion, not necessarily the total claim, is the intended measure in the statement being analyzed."
+        },
+        {
+          "index": 16,
+          "kind": "rejected inference",
+          "hebrewWitnessSha256": "3f6760169adb1dbab8dcc18863ed047755fbc957a0e59f338393bdee52622c0d",
+          "englishWitnessSha256": "f9dc2e68ce2443911286cc0fb9f57520b3a7ab7e4269e633728aa077113cc42e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The suggested alternative only addresses extension from an original Scriptural oath; the explicit baraita in the next segment makes this inference unnecessary."
+        },
+        {
+          "index": 17,
+          "kind": "logical conclusion",
+          "hebrewWitnessSha256": "facc43f7f5fe554bd3d451b67772a2d2050906bc38b2d920ad27640fcdb2b7cd",
+          "englishWitnessSha256": "9dda1a3aaf3481ad8086e940bd43c346293d9df0e3dea52bea25fb502ddde153",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The last phrase expresses the resulting inference and assent, not another unresolved question."
+        }
+      ],
+      "proposedRoleBoundaryChanges": [
+        {
+          "oldStarts": [
+            "g368",
+            "g387"
+          ],
+          "oldStart": "g368",
+          "oldEnd": "g390",
+          "oldAnchorSha256": "84174404375c297e97d88f2ddb8f4413e18b6dd0484561a2b50dfdaa5a3ef93f",
+          "reason": "Separates the objection, conclusion, and next attribution.",
+          "parts": [
+            {
+              "cat": "attack",
+              "start": "g368",
+              "end": "g383",
+              "originalStudyExplanation": "The Gemara objects that the proposed reverse case is already stated explicitly.",
+              "hebrewAnchorSha256": "38294414a258da4c8321efca662488bbc3603413a045b3bdbe6b800dac1746bc"
+            },
+            {
+              "cat": "answer",
+              "start": "g384",
+              "end": "g387",
+              "originalStudyExplanation": "The conclusion draws and confirms the inference about the rabbinically instituted oath.",
+              "hebrewAnchorSha256": "73952b6bf2c0fdb3708b591d287d2fac3d72e1bcd1009edfab81354c947f6382"
+            },
+            {
+              "cat": "statement",
+              "start": "g388",
+              "end": "g390",
+              "originalStudyExplanation": "Rav Huna’s introduction continues at the top of the next page.",
+              "hebrewAnchorSha256": "b1215ffcbddfde78f946df3d99aec120292601ec88bee26cff29dd3cf1927d5c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tractate": "Shevuot",
+      "daf": "49a",
+      "slug": "shevuot-5ae2dc",
+      "sourceFileSha256": "6a086e269a2d942e731585773c76897807b3987b3660dc6c76012452f4dd7f3e",
+      "sourceURL": "https://orbitdodge.com/texts/daf/shevuot-5ae2dc.json",
+      "sources": {
+        "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+        "rashi": "Rashi, Vilna edition (public domain)",
+        "tosafot": "Tosafot, Vilna edition (public domain)",
+        "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+      },
+      "mainRecordVersion": 3,
+      "mainTextHash": "6fb9690e",
+      "humanSignoff": false,
+      "semanticScope": "Whole displayed paired witness read, current main range boundaries inspected; machine editorial draft only.",
+      "pairedSegmentsRead": [
+        {
+          "index": 0,
+          "hebrewWitnessSha256": "65f0b0523384dee9f8d1969179ae516442a7e8ff95d5bffe40cb433a7d4df487",
+          "englishWitnessSha256": "2c92e3c0e1b497cc655f14bd8b3a1b0929994ad3f89752d65381d71decdf1eae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "hebrewWitnessSha256": "644b0771f8bc0bb782dc4a42c2026cdbdd5eaafc7fd9b3ef36de007fbce3d32f",
+          "englishWitnessSha256": "e1366508adc8a0bb7eeb76b435f778837616d4653060a783652dc7bf373ed89e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "hebrewWitnessSha256": "90585f83978139d4af8845827cfb4cd7e21ed4d39ffe6d232bab89d3473c3566",
+          "englishWitnessSha256": "739c5c7098895267a754e589f2f05eb726b3db1ae769ffc419c3e42eaa178187",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "hebrewWitnessSha256": "4cbbea2e8fad2499d76faf42ca469b52c32ad2f08620f84d8f5a19d0444873d0",
+          "englishWitnessSha256": "2076eb6b6812c3b5bca84b15f3ac85c5d5d5e79c3263be7c44f0b6386d135828",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "hebrewWitnessSha256": "6e17a0faec489e80133f268950c4deab24fa640230a38e746b4c4c746b406ca8",
+          "englishWitnessSha256": "479211d69eda79bc73689fef7c4d57122919c121b0cd89484b8398a4fc94f9b8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "hebrewWitnessSha256": "df258c68a8dd8502af4f8cca827f31b90b097bc507845cc2e349fd55ec9dda76",
+          "englishWitnessSha256": "fcc171f1cc5c4e383c3a4983c5fd6a33f1d7f47a08c29e15cc0a56c9c59daf47",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "hebrewWitnessSha256": "5301f8bdb7a93f83f7c797f1d023a7d8761c172e6d96b2222fde2c2ca494c583",
+          "englishWitnessSha256": "e1f2e6e3de2305f77be0809fcca0def3a5954ce268955fe582296117cbd1a1a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "hebrewWitnessSha256": "12698595a6704c050e8e77b37e3e94f0a4e339a542ab032ea8c9d3e12a6f9f2b",
+          "englishWitnessSha256": "59f8f112892e1c9533d21c192470de0c2eba7c5a91f357fd2122b2b5e4ce1afe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "hebrewWitnessSha256": "8ceda7d8ed49937e95b7d81fe99619b99562863bc4160cbb426e205837eff3ed",
+          "englishWitnessSha256": "5ef6514c3fe1c78d080c513159a1e856aece4690ca29694c92a6d9903e62ed3e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "hebrewWitnessSha256": "5111a58699ba4dd3249cec669efdd72d2b40dbca67468c5c6a213e8f63107804",
+          "englishWitnessSha256": "e7e9f87b51aed6d759e3fef115affa152b038578669754aa65cae38635eb587f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "hebrewWitnessSha256": "070ef95b8647d6505389475516c16dbb98cb0e5bd844fb1748f5f520cd923bf8",
+          "englishWitnessSha256": "fa8cf0764486f20b1f27f373856a4fbb4db6e4ae7876dd1cd87adf27eaeb5683",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "sourceSequenceCheck": {
+        "normalizedHebrewSimilarity": 0.98401,
+        "method": "Hebrew letters only, comparison of Vilna and displayed paired witness; heuristic, not exact text alignment"
+      },
+      "mainRangesChecked": [
+        {
+          "start": "g0",
+          "end": "g14",
+          "cat": "statement",
+          "anchorSha256": "05d0846a263aaae4b79c670f4f85988e230bdf6d58897ee8e383a77e4a680370"
+        },
+        {
+          "start": "g15",
+          "end": "g16",
+          "cat": "question",
+          "anchorSha256": "fcdda45a84b0b5b78b6a9d5dbe4f41dac0c7619cca5ceee77b4a2b1ce01f62b6"
+        },
+        {
+          "start": "g17",
+          "end": "g20",
+          "cat": "answer",
+          "anchorSha256": "70065ac274d70fe4f33aaeee260c8af85f02c905bf9855403dde4ca1e026d905"
+        },
+        {
+          "start": "g21",
+          "end": "g23",
+          "cat": "statement",
+          "anchorSha256": "1aa340108e0c613ca9520128a9d54f41f365332452ee1388b20c7eef3c3043a5"
+        },
+        {
+          "start": "g24",
+          "end": "g25",
+          "cat": "question",
+          "anchorSha256": "146a33a52500c1f74d02aea2d8cb57b1c5371d48ef6bb41e9a94dffc89f71eb0"
+        },
+        {
+          "start": "g26",
+          "end": "g40",
+          "cat": "proof",
+          "anchorSha256": "df315328ee2dfa096b351667154563ad1937ad7666f3e9584561623404ef5f11"
+        },
+        {
+          "start": "g41",
+          "end": "g54",
+          "cat": "statement",
+          "anchorSha256": "2260f9a356c05f5427129fd8b2a0bbcdb125f59bf2dfad9e2d32a08dcea8a167"
+        },
+        {
+          "start": "g55",
+          "end": "g78",
+          "cat": "statement",
+          "anchorSha256": "8ab188b34896b90510dccc40965d3ca89381a7f7b87ec22e1bd90c7fcef975af"
+        },
+        {
+          "start": "g79",
+          "end": "g135",
+          "cat": "statement",
+          "anchorSha256": "a4630a6fef57c32ca0968c089ebff98f7ed6905b314cf84d2744f7c25f79d342"
+        },
+        {
+          "start": "g136",
+          "end": "g159",
+          "cat": "statement",
+          "anchorSha256": "3db0e2f47e5c62461925f7a4f2bed3395f3b4b7b4db57eb2a28f31221549305c"
+        },
+        {
+          "start": "g160",
+          "end": "g181",
+          "cat": "statement",
+          "anchorSha256": "9d54942696f44977d160542e9121be3edd6f64d36273da8c595517e81fb25b15"
+        },
+        {
+          "start": "g182",
+          "end": "g203",
+          "cat": "statement",
+          "anchorSha256": "81546e294a5b949c07189095a08511fbcd684d5f8e80bae2b1f32d9cbfc15b1a"
+        },
+        {
+          "start": "g204",
+          "end": "g241",
+          "cat": "statement",
+          "anchorSha256": "de1a3ce7bf3917804917aeaef5495ab2a6900a075d5143ccf30432528f99e902"
+        },
+        {
+          "start": "g242",
+          "end": "g247",
+          "cat": "statement",
+          "anchorSha256": "12f6add96a4584356cbc18b7f56b239135edb3697f30effa3fb5418e599d06fd"
+        }
+      ],
+      "notes": [
+        {
+          "index": 0,
+          "kind": "unresolved direction of distinction",
+          "hebrewWitnessSha256": "65f0b0523384dee9f8d1969179ae516442a7e8ff95d5bffe40cb433a7d4df487",
+          "englishWitnessSha256": "2c92e3c0e1b497cc655f14bd8b3a1b0929994ad3f89752d65381d71decdf1eae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The text distinguishes the formulations by the court initiating a discussion; it does not explicitly identify the direction of each view in this short phrase."
+        },
+        {
+          "index": 1,
+          "kind": "exegetical wordplay",
+          "hebrewWitnessSha256": "644b0771f8bc0bb782dc4a42c2026cdbdd5eaafc7fd9b3ef36de007fbce3d32f",
+          "englishWitnessSha256": "e1366508adc8a0bb7eeb76b435f778837616d4653060a783652dc7bf373ed89e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The argument relies on the dual meaning of the word devar; identify the statement as the source of the teaching and retain its verse reference."
+        },
+        {
+          "index": 2,
+          "kind": "new chapter",
+          "hebrewWitnessSha256": "90585f83978139d4af8845827cfb4cd7e21ed4d39ffe6d232bab89d3473c3566",
+          "englishWitnessSha256": "739c5c7098895267a754e589f2f05eb726b3db1ae769ffc419c3e42eaa178187",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The chapter boundary introduces four custodial categories; the following discussion distinguishes the number of categories from the number of liability patterns."
+        },
+        {
+          "index": 5,
+          "kind": "oath category distinction",
+          "hebrewWitnessSha256": "df258c68a8dd8502af4f8cca827f31b90b097bc507845cc2e349fd55ec9dda76",
+          "englishWitnessSha256": "fcc171f1cc5c4e383c3a4983c5fd6a33f1d7f47a08c29e15cc0a56c9c59daf47",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The Mishnah’s exemption in such cases concerns the particular deposit-oath category, not every possible issue involving a false oath; 49b reopens this distinction."
+        },
+        {
+          "index": 7,
+          "kind": "context-sensitive historical dispute",
+          "hebrewWitnessSha256": "12698595a6704c050e8e77b37e3e94f0a4e339a542ab032ea8c9d3e12a6f9f2b",
+          "englishWitnessSha256": "59f8f112892e1c9533d21c192470de0c2eba7c5a91f357fd2122b2b5e4ce1afe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 8,
+          "kind": "context-sensitive historical dispute",
+          "hebrewWitnessSha256": "8ceda7d8ed49937e95b7d81fe99619b99562863bc4160cbb426e205837eff3ed",
+          "englishWitnessSha256": "5ef6514c3fe1c78d080c513159a1e856aece4690ca29694c92a6d9903e62ed3e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 9,
+          "kind": "context-sensitive historical dispute",
+          "hebrewWitnessSha256": "5111a58699ba4dd3249cec669efdd72d2b40dbca67468c5c6a213e8f63107804",
+          "englishWitnessSha256": "e7e9f87b51aed6d759e3fef115affa152b038578669754aa65cae38635eb587f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "held-metadata-only; specialist review",
+          "holdReason": "Context-sensitive historical case; no public explanatory draft."
+        },
+        {
+          "index": 10,
+          "kind": "cross-page continuation",
+          "hebrewWitnessSha256": "070ef95b8647d6505389475516c16dbb98cb0e5bd844fb1748f5f520cd923bf8",
+          "englishWitnessSha256": "fa8cf0764486f20b1f27f373856a4fbb4db6e4ae7876dd1cd87adf27eaeb5683",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The question to the borrower is unfinished here; the response starts at the opening of 49b."
+        }
+      ],
+      "proposedRoleBoundaryChanges": []
+    },
+    {
+      "tractate": "Shevuot",
+      "daf": "49b",
+      "slug": "shevuot-5ae2dc",
+      "sourceFileSha256": "6a086e269a2d942e731585773c76897807b3987b3660dc6c76012452f4dd7f3e",
+      "sourceURL": "https://orbitdodge.com/texts/daf/shevuot-5ae2dc.json",
+      "sources": {
+        "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+        "rashi": "Rashi, Vilna edition (public domain)",
+        "tosafot": "Tosafot, Vilna edition (public domain)",
+        "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+      },
+      "mainRecordVersion": 3,
+      "mainTextHash": "026a571f",
+      "humanSignoff": false,
+      "semanticScope": "Whole displayed paired witness read, current main range boundaries inspected; machine editorial draft only.",
+      "pairedSegmentsRead": [
+        {
+          "index": 0,
+          "hebrewWitnessSha256": "7bbb2a22f79c89246a55819a8170b195b2088afab8609e916094265c453049c2",
+          "englishWitnessSha256": "943e58e137811b75eb972861206939a87470ac36ad7281d5b2a84841ebc6f61f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "hebrewWitnessSha256": "593308266d29cc362dbb258ed1d714b438edb04d252ac1fe226cfbbf7b2d8e88",
+          "englishWitnessSha256": "503032ccfcc62786d912721fed8776cc45aa46bbcf621b9717607cf6e11cf9b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "hebrewWitnessSha256": "dbb5049671bfe526b11d8cf299292d3e433d1ce9e11fa756ffd50f2f1710468b",
+          "englishWitnessSha256": "48de60989789fc9a56ff41190de1f7bd093cace9195addab525e974b75fd41aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "hebrewWitnessSha256": "1f0ea0e2b4e96420f62ad9b32e34b5cccadeff8e48038d33b751e8e59f452311",
+          "englishWitnessSha256": "f93f7c1881b58d174c23ca9577ec4ce98679e7f7c66b0e7d5a3f0b8768829f11",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "hebrewWitnessSha256": "234d8073245f5b3086d3cb1713f48022ea0a28b5e18811572838899111a2885b",
+          "englishWitnessSha256": "935e46af85a3b18ea461048bd17b33d5f8d84a9e6c0f6a9988c18bfb03e229f7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "hebrewWitnessSha256": "cef9e8a4645e18a172cbdc31405b7cdcb9cbcf3aefe12656cb25e8e69a3916d5",
+          "englishWitnessSha256": "bb6226be7812fab6b14e41dc3e56192437cc06f766d4a00630b6786cfd69e9a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "hebrewWitnessSha256": "c110c468ebc1dd28d46dc1457fab00a78638f9e7d828b8fd217d61a62830bda3",
+          "englishWitnessSha256": "c65930f4299febd3653a63d7ee7784ddb40b95d05f155281ff798944ff647fb1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "hebrewWitnessSha256": "5f13fbff56372593c4cf5acead913012f36a47233eb261b7ee88aad971c296d7",
+          "englishWitnessSha256": "ddff2184b5f06ca886d971bf17909c2e05359b3255f211aa9e52c582243ee7cb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "hebrewWitnessSha256": "759848c0adff0f7909c832e558fc33c53cbddb9c604af75001bd8739613b2ec7",
+          "englishWitnessSha256": "5c0fc2f585d59c7254cc412d8768908aaccd48165da996225458002e7f405f3b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "hebrewWitnessSha256": "6908348303dd7b99b99dbe49489b62a170789e6facafdbe6de1de2bc9d226e45",
+          "englishWitnessSha256": "e7cab00592a50b356964f922068cee6d465d419251395adc6479d4139a181c61",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "hebrewWitnessSha256": "f84c2add46634698113760197ca142e02e15a794f27fd529a5e5b46ff01a3ecb",
+          "englishWitnessSha256": "286abaa47642713800c73fd51795e568bed30917fe31b4f9e262dbac0cd881e4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "hebrewWitnessSha256": "90a0f6eba37c1a060f7ffcfdc4730e449446ab24e9782ebb67f264d2bcd31649",
+          "englishWitnessSha256": "f6a32d7e8a0ecbd44c6c28ab81a95cba3f49e9699eda1dd94f95ee1432d8dcc9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "hebrewWitnessSha256": "c5042b71c95add3ae09aa8ae62a2cb0618957f75907cbb780bf0c548d1dd297a",
+          "englishWitnessSha256": "0ad3199ddd655a2df1477667ec0050db9c4958e3fae4084f989eb72bb99d4433",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "hebrewWitnessSha256": "574c593dfd522d895f777d4b4c321650da9f12da26563e2ead79a79c65f59925",
+          "englishWitnessSha256": "9646e1529e46b52050d16473ec03e9178e784500bff20714071d9f20c6a88770",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "hebrewWitnessSha256": "2702b5e9c47817c6ef0c56d21012e8957307f88b90bc31273a8714d1c17ec5e7",
+          "englishWitnessSha256": "2ee6ef3570ea846d6cfb1e65920a8507da7f6ba6f80db9ad77f80a1fe0577bdd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "sourceSequenceCheck": {
+        "normalizedHebrewSimilarity": 0.9768,
+        "method": "Hebrew letters only, comparison of Vilna and displayed paired witness; heuristic, not exact text alignment"
+      },
+      "mainRangesChecked": [
+        {
+          "start": "g0",
+          "end": "g73",
+          "cat": "statement",
+          "anchorSha256": "3597bb5cad1077415262b72439b3fc3a4d3d55079ca67f1d969c49f9d96a251e"
+        },
+        {
+          "start": "g74",
+          "end": "g134",
+          "cat": "statement",
+          "anchorSha256": "0d6834ac4def1f841cac6068f41cdd12ed3e83d28b0c63ed313431cba315a876"
+        },
+        {
+          "start": "g135",
+          "end": "g160",
+          "cat": "statement",
+          "anchorSha256": "ad18897f8d6dd7afab1c20fb8017b9243d1856933e3ac15024d5f80c96f319a8"
+        },
+        {
+          "start": "g161",
+          "end": "g165",
+          "cat": "question",
+          "anchorSha256": "3db40b8cc7b2ffa0181250dc1104272411f99a89fb16414114bf5c9618416725"
+        },
+        {
+          "start": "g166",
+          "end": "g174",
+          "cat": "answer",
+          "anchorSha256": "820d650b31bdb0c2647a9786be00d1be471431ab2070bf1f550afdf66fbae011"
+        },
+        {
+          "start": "g175",
+          "end": "g191",
+          "cat": "attack",
+          "anchorSha256": "cc32189dc99f6b9bea83258473626e5480393b4ce3aa850b36654a715d9fd080"
+        },
+        {
+          "start": "g192",
+          "end": "g198",
+          "cat": "question",
+          "anchorSha256": "781969dcaa24a99a448006b80f5f34651c4a02a3a6c132feec82532ad0dafeb5"
+        },
+        {
+          "start": "g199",
+          "end": "g208",
+          "cat": "answer",
+          "anchorSha256": "1e4484131b3953cacb2c21956b8bf60a5e90fa4f70b379d72c4da4b9d38bbde9"
+        },
+        {
+          "start": "g209",
+          "end": "g233",
+          "cat": "attack",
+          "anchorSha256": "6e70c5835e6e56879ab26617f3ea3ab4085bcd6cc1d0806775769e405ff48b65"
+        },
+        {
+          "start": "g234",
+          "end": "g238",
+          "cat": "question",
+          "anchorSha256": "446f764558c2f21f32089bd80f3cfbd3a1318dcb3acb570332efec5f2aed51cf"
+        },
+        {
+          "start": "g239",
+          "end": "g247",
+          "cat": "answer",
+          "anchorSha256": "75353f3b438e96eaae935459115d707a220019a26d030eee96c616b9d76d99f4"
+        },
+        {
+          "start": "g248",
+          "end": "g271",
+          "cat": "statement",
+          "anchorSha256": "fecdd92ea05a97a87c42f5bfd048df53c0e847d12664485959c4afd88a421813"
+        },
+        {
+          "start": "g272",
+          "end": "g288",
+          "cat": "statement",
+          "anchorSha256": "28c03d99ab6d5e86d9eb5bc40b83305d782a7e0f9bddc5b84b31cc4368bdd908"
+        },
+        {
+          "start": "g289",
+          "end": "g290",
+          "cat": "question",
+          "anchorSha256": "1c24f5c36b06895957f1228a1dc3e8fc5b7f30ec3fb5ad423def9d1f40952568"
+        },
+        {
+          "start": "g291",
+          "end": "g299",
+          "cat": "answer",
+          "anchorSha256": "ecfd41d97a006ad1cd35af56313e2d014686d47b370bab3c03fd281820d2e674"
+        },
+        {
+          "start": "g300",
+          "end": "g330",
+          "cat": "attack",
+          "anchorSha256": "775cb70e52995bc19a66dabea2aa6763b92e9531a112cdf9cf42a4380f007d5a"
+        },
+        {
+          "start": "g331",
+          "end": "g379",
+          "cat": "answer",
+          "anchorSha256": "0cf69d99637159697e6d1f4e69c3ba14a5a0ced207e883f06a00139d96bcc25e"
+        },
+        {
+          "start": "g380",
+          "end": "g415",
+          "cat": "proof",
+          "anchorSha256": "a7992f93b753f182b5b8829cad541f5eb78fdee97ef8951d09a9e3e326787454"
+        },
+        {
+          "start": "g416",
+          "end": "g450",
+          "cat": "statement",
+          "anchorSha256": "8cf81ba58063f894cf07ed0c20697e1bda7224c86172bba3338f9b6bb6636096"
+        }
+      ],
+      "notes": [
+        {
+          "index": 4,
+          "kind": "scope of category",
+          "hebrewWitnessSha256": "234d8073245f5b3086d3cb1713f48022ea0a28b5e18811572838899111a2885b",
+          "englishWitnessSha256": "935e46af85a3b18ea461048bd17b33d5f8d84a9e6c0f6a9988c18bfb03e229f7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The two generalizations concern the specific deposit-oath consequence explored in the Mishnah, rather than a general endorsement of false speech."
+        },
+        {
+          "index": 5,
+          "kind": "clarified question",
+          "hebrewWitnessSha256": "cef9e8a4645e18a172cbdc31405b7cdcb9cbcf3aefe12656cb25e8e69a3916d5",
+          "englishWitnessSha256": "bb6226be7812fab6b14e41dc3e56192437cc06f766d4a00630b6786cfd69e9a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "Rav Nahman explains that the initial question is about the renter’s classification, not whether any authority denies four named categories."
+        },
+        {
+          "index": 6,
+          "kind": "citation/form distinction",
+          "hebrewWitnessSha256": "c110c468ebc1dd28d46dc1457fab00a78638f9e7d828b8fd217d61a62830bda3",
+          "englishWitnessSha256": "c65930f4299febd3653a63d7ee7784ddb40b95d05f155281ff798944ff647fb1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The current Hebrew introduces the cited tradition with a formula normally denoting a learned Mishnah, while the English calls it a baraita. Check the source against parallel presentations before editing the credited edition. The reversal of attribution is clearly part of the reply, not the challenge."
+        },
+        {
+          "index": 8,
+          "kind": "scope caveat",
+          "hebrewWitnessSha256": "759848c0adff0f7909c832e558fc33c53cbddb9c604af75001bd8739613b2ec7",
+          "englishWitnessSha256": "5c0fc2f585d59c7254cc412d8768908aaccd48165da996225458002e7f405f3b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "Rav and Shmuel’s dispute concerns the alternative oath category and should be read with the specified exceptions in Rabbi Elazar’s final statement."
+        },
+        {
+          "index": 11,
+          "kind": "source-witness contradiction",
+          "hebrewWitnessSha256": "90a0f6eba37c1a060f7ffcfdc4730e449446ab24e9782ebb67f264d2bcd31649",
+          "englishWitnessSha256": "f6a32d7e8a0ecbd44c6c28ab81a95cba3f49e9699eda1dd94f95ee1432d8dcc9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The displayed English labels Rav as exempt in the voluntary oath example, immediately contradicting the explicit attribution in index 10. Existing main flags it; preserve attribution pending qualified editorial confirmation."
+        },
+        {
+          "index": 14,
+          "kind": "source-witness scope discrepancy",
+          "hebrewWitnessSha256": "2702b5e9c47817c6ef0c56d21012e8957307f88b90bc31273a8714d1c17ec5e7",
+          "englishWitnessSha256": "2ee6ef3570ea846d6cfb1e65920a8507da7f6ba6f80db9ad77f80a1fe0577bdd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+          "status": "machine-assisted review note; not approved",
+          "originalEditorialNote": "The displayed English describes the final theft/loss exception as the assertion, whereas the prior Mishnah classification and final denial explanation make the actual liability condition decisive. Main already documents this; retain the exact witness hashes for review."
+        }
+      ],
+      "proposedRoleBoundaryChanges": [
+        {
+          "oldStarts": [
+            "g175",
+            "g192"
+          ],
+          "oldStart": "g175",
+          "oldEnd": "g198",
+          "oldAnchorSha256": "fa537abd9cb3d9321c737fdfadea1099d154a490f996c00df9d12630477a16de",
+          "reason": "A response introducing the clarified question began within the objection.",
+          "parts": [
+            {
+              "cat": "attack",
+              "start": "g175",
+              "end": "g186",
+              "originalStudyExplanation": "Rava questions whether the initial attribution could imply another authority denies the four categories.",
+              "hebrewAnchorSha256": "45beff3e345d398f0f62727ed13cd1a3eaffe1ce3cbdaf6daf273200fe90f658",
+              "arg": "a1"
+            },
+            {
+              "cat": "answer",
+              "start": "g187",
+              "end": "g198",
+              "originalStudyExplanation": "Rav Nahman restates the intended question as about the renter’s classification.",
+              "hebrewAnchorSha256": "2c0fd0dc5fb61a74baca8ba007090b245673c2e0dc7d384f4d7a1573e5de8c30",
+              "arg": "a1"
+            }
+          ]
+        },
+        {
+          "oldStarts": [
+            "g209"
+          ],
+          "oldStart": "g209",
+          "oldEnd": "g233",
+          "oldAnchorSha256": "6e70c5835e6e56879ab26617f3ea3ab4085bcd6cc1d0806775769e405ff48b65",
+          "reason": "The closing answer was merged into the challenge.",
+          "parts": [
+            {
+              "cat": "attack",
+              "start": "g209",
+              "end": "g228",
+              "originalStudyExplanation": "A cited contrary attribution challenges the preceding identification.",
+              "hebrewAnchorSha256": "1479f8bc52d5aebcae0a51a4a1010167cbab4d66a826faaf0b28dc8106103c1a",
+              "arg": "a1"
+            },
+            {
+              "cat": "answer",
+              "start": "g229",
+              "end": "g233",
+              "originalStudyExplanation": "The response reports that Rabba bar Avuh transmitted the opinions in the reverse order.",
+              "hebrewAnchorSha256": "0da30c18a4292ae7e6ad4448f7edda62250955c043514e90d71160da40246ee4",
+              "arg": "a1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "newUniquePrimarySides": 12,
+    "pairedSegments": 162,
+    "notes": 82,
+    "heldNotes": 22,
+    "proposedCorrectionWindows": 15,
+    "proposedParts": 38,
+    "mainRangesChecked": 214
+  }
+}
