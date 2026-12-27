@@ -56,7 +56,25 @@ try {
       return m && { status: m.status, ranges: m.ranges.length, withArg: m.ranges.filter((r) => r.arg).length, how: m.argSource || '' };
     }, daf);
     ok(label + 'the draft map loads', !!info && info.ranges > 3, JSON.stringify(info));
-    ok(label + 'it is a draft and says how its argument groups were made', !!info && info.status === 'draft' && (!info.withArg || /no one has checked/.test(info.how)));
+    // Method descriptions vary between draft generators. Verify the actual
+    // reader discloses that method and independently says no person signed off.
+    const provenance = await page.evaluate(() => {
+      const chip = window.IYUN_REVIEW_CHIP;
+      const status = chip.state();
+      chip.open();
+      const dialog = document.querySelector('.rc-dialog');
+      const result = {
+        status: status && status.key,
+        disclaimer: dialog.querySelector('.rc-now')?.textContent || '',
+        method: dialog.querySelector('.rc-arg-source')?.textContent || '',
+      };
+      chip.close();
+      return result;
+    });
+    ok(label + 'it is a draft and says how its argument groups were made', !!info && info.status === 'draft' &&
+      (!info.withArg || (Boolean(info.how.trim()) && provenance.method === 'Argument-group method: ' + info.how)) &&
+      ['draft', 'ai', 'flagged'].includes(provenance.status) && /no person has reviewed/i.test(provenance.disclaimer),
+      JSON.stringify(provenance));
     ok(label + 'argument groups exist for this daf', !!info && info.withArg > 3);
     // turn the map on with the round A button, then read phrase by phrase
     await page.click('#fabAnnotate');

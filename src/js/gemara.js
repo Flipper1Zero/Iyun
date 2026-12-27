@@ -1807,7 +1807,7 @@
       } else {
         text = 'Draft translation · not reviewed';
         title =
-          'Machine-assisted wording that goes with the markup. Nobody has checked it against the Hebrew yet.';
+          'Machine-assisted wording that goes with the markup. It has not been signed off by a person.';
         cls = 'xl-prov xl-prov-draft';
       }
     } else {
@@ -2206,7 +2206,7 @@
   }
   // keeps the address bar on the amud we are showing (reload used to land on the old one), b/c the first load rewrites the entry and every step after that adds one, so back returns to the amud you came from
   var urlMode = 'replace';
-  // the address bar carries the phrase the reader picked (?phrase=3 is the 3rd range), so the link can be shared and a reload keeps it, and the number is the one in the strip's "3 / 14" counter
+  // the address bar carries the canonical translation segment (?phrase=3 is the third segment); a separate range identifies the draft markup selection.
   function syncPhraseUrl(num) {
     if (!window.history || !history.replaceState || urlMode === 'none' || !(num > 0)) return;
     var u = new URL(window.location.href);

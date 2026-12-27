@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var LADDER = [
-    ['draft', 'Draft', 'A machine-assisted draft. Nobody has checked it against the Hebrew.'],
+    ['draft', 'Draft', 'A machine-assisted draft. A person has not signed it off.'],
     [
       'ai',
       'AI-checked',
@@ -141,8 +141,17 @@
     else if (s.key === 'ai')
       now.textContent =
         s.actor + ' checked it and agreed. That is not a review: no person has reviewed it.';
-    else now.textContent = 'This is a draft. Nobody has checked it yet.';
+    else now.textContent = 'This is a machine-assisted draft. No person has reviewed and signed it off.';
     dialog.appendChild(now);
+    // Keep the method on the record separate from review status: automated checks
+    // never confer human sign-off, even when the draft is source-aligned.
+    var rec = window.IYUN_DEFAULT_MARKS && window.IYUN_DEFAULT_MARKS[window.IYUN_DAF_ID];
+    if (rec && typeof rec.argSource === 'string' && rec.argSource.trim()) {
+      var method = document.createElement('p');
+      method.className = 'rc-arg-source';
+      method.textContent = 'Argument-group method: ' + rec.argSource;
+      dialog.appendChild(method);
+    }
     var cov = document.createElement('dl');
     cov.className = 'rc-cov';
     cov.setAttribute('aria-label', 'What this daf has');
