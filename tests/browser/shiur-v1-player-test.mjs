@@ -89,8 +89,8 @@ try {
   await seek(16.1); // original 25.1, supporting phrase ends at 27.4.
   await page.click('#lost-button');
   check("I'm lost shows the current Gemara and English", /מִשָּׁעָה/.test(await help.textContent()) && /From the time the priests go in to eat/.test(await help.textContent()));
-  check("I'm lost does not mark the answer finished early", /still open/.test(await meaning.textContent()) && !/From the time the priests go in to eat/.test(await meaning.textContent()));
-  check('help transcript and computer meaning are separate', await help.locator('h5:text-is("Transcript")').count()===1 && /No rabbi has checked them./.test(await meaning.textContent()));
+  check("I'm lost does not mark the answer finished early", /still open/.test((await meaning.allTextContents()).join(' ')) && !/From the time the priests go in to eat/.test((await meaning.allTextContents()).join(' ')));
+  check('help transcript and computer meaning are separate', await help.locator('h5:text-is("Transcript")').count()===1 && /No rabbi has checked them./.test((await meaning.allTextContents()).join(' ')));
   check('completed previous step offers Hear it', await meaning.locator('h6:text-is("A question")').count()===1 && await help.getByRole('button',{name:/Hear it/}).count()===1);
   await help.getByRole('button',{name:/Hear it/}).click();
   check('Hear it seeks to the earlier clean interval', await page.waitForFunction(()=>{const t=document.getElementById('audio').currentTime;return t>=4&&t<6.5;}).then(()=>true));
@@ -101,10 +101,10 @@ try {
   const evidenceTranscript = help.locator('h5:text-is("Transcript") + p');
   check('incomplete evidence shows completed transcript words but not future speech', /Mishaah/.test(await evidenceTranscript.textContent()) && !/shehakohanim/.test(await evidenceTranscript.textContent()));
   check('incomplete evidence immediately shows source excerpt and exact location', /still in progress/.test(await help.textContent()) && /Berakhot 2a · segment 0 · words 5–8/.test(await help.textContent()) && /מִשָּׁעָה/.test(await help.textContent()));
-  check('incomplete evidence meaning does not reveal future speech', !/From the time the priests go in to eat/.test(await meaning.textContent()));
+  check('incomplete evidence meaning does not reveal future speech', !/From the time the priests go in to eat/.test((await meaning.allTextContents()).join(' ')));
   await page.click('#last-button');
   check('previous replay uses the original time range', /original timeline/.test(await help.textContent()));
-  check('past meaning only while supporting phrase unfinished', !/priests go in/.test(await meaning.textContent()) && /No rabbi has checked them./.test(await meaning.textContent()));
+  check('past meaning only while supporting phrase unfinished', !/priests go in/.test((await meaning.allTextContents()).join(' ')) && /No rabbi has checked them./.test((await meaning.allTextContents()).join(' ')));
   check('clean timeline cut is acknowledged', /seconds were skipped/.test(await help.textContent()));
   await help.getByRole('button',{name:'Hear the previous 20 seconds of clean sound'}).click();
   const clean = help.locator('section:has(> h5:text-is("Clean replay evidence"))');
@@ -114,9 +114,25 @@ try {
   await seek(18.6); // original 27.6, evidence completed but reading line remains current
   await page.click('#evidence-button');
   check('completed evidence opens exact text location', /Berakhot 2a · segment 0 · words 5–8/.test(await help.textContent()));
+  check('completed reading translation is Gemara excerpt, not AI meaning', /From the time the priests go in to eat/.test(await help.textContent()) && !/From the time the priests go in to eat/.test((await meaning.allTextContents()).join(' ')) && /Mishaah/.test(await evidenceTranscript.textContent()));
   await seek(19.1);
   await page.click('#lost-button');
-  check('answered state appears after completion', /answered/.test(await meaning.textContent()));
+  check('answered state appears after completion', /answered/.test((await meaning.allTextContents()).join(' ')));
+  await page.click('#last-button');
+  check('completed reading lines are excerpted separately, not labeled AI', /From when do we read Shema in the evenings\?/.test(await help.textContent()) && /From the time the priests go in to eat/.test(await help.textContent()) && !/From when do we read Shema in the evenings\?|From the time the priests go in to eat/.test((await meaning.allTextContents()).join(' ')));
+  await help.getByRole('button',{name:'Hear the previous 20 seconds of clean sound'}).click();
+  check('completed reading lines in clean replay are excerpted separately', /From the time the priests go in to eat/.test(await clean.textContent()) && !/From the time the priests go in to eat/.test(await clean.locator('section:has(> h5:text-is("What it means"))').textContent()));
+  await seek(8);
+  await page.click('#last-button');
+  await page.click('#return-button');
+  check('repeated last replay returns to original 19.1, not intermediate 8', Math.abs(await page.evaluate(()=>document.getElementById('audio').currentTime)-19.1)<.2);
+  await seek(19.1);
+  await page.click('#lost-button');
+  await help.getByRole('button',{name:/Hear it/}).click();
+  check('earlier Hear it reaches its mapped clean interval', await page.waitForFunction(()=>{const t=document.getElementById('audio').currentTime;return t>=4&&t<6.5;}).then(()=>true));
+  await page.click('#last-button');
+  await page.click('#return-button');
+  check('last replay after earlier Hear it returns to original 19.1', Math.abs(await page.evaluate(()=>document.getElementById('audio').currentTime)-19.1)<.2);
   check('Golem resting and no new question controls', /Golem is resting/.test(await page.locator('#player').textContent()));
   check('no unexpected route requests', requests.every(x=>x.startsWith(route) && ['player','player.css','player.js','iyun-shiur.js','status','shiur.json','clean.wav'].includes(x.slice(route.length)) || x==='/favicon.ico'));
   check('no browser script errors', issues.length===0);

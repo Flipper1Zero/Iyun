@@ -72,7 +72,7 @@ seek(4.6);
 check('one source snippet word highlighted by actual timing',current(e['source-pieces']).length===1);
 function descendants(container){return [container,...container.children.flatMap(descendants)];}
 function findText(container,tag,value){return descendants(container).find(n=>n.tag===tag&&n.textContent===value);}
-function explanation(container){return descendants(container).find(n=>n.tag==='section'&&n.children.some(c=>c.tag==='h5'&&c.textContent==='What it means'));}
+function explanation(container){const sections=descendants(container).filter(n=>n.tag==='section'&&n.children.some(c=>c.tag==='h5'&&c.textContent==='What it means'));return sections.length?{textContent:sections.map(n=>n.textContent).join(' ')}:undefined;}
 function transcriptText(container){
   const i=container.children.findIndex(n=>n.tag==='h5'&&n.textContent==='Transcript');
   return i>=0?container.children[i+1].textContent:'';
@@ -105,9 +105,62 @@ check('return restores prior clean time',e.audio.currentTime===16.8&&e.audio.pau
 seek(18.6);
 e['evidence-button'].emit('click');
 check('completed evidence exposes exact sample source location',/Berakhot 2a · segment 0 · words 5–8/.test(help.textContent));
+check('completed reading translation is only in Gemara excerpt, not AI meaning',
+  /From the time the priests go in to eat/.test(help.textContent)&&
+  !/From the time the priests go in to eat/.test(explanation(help).textContent)&&
+  /Mishaah/.test(transcriptText(help)));
 seek(19.1);
 e['lost-button'].emit('click');
 check('answered state only after phrase',/answered/.test(explanation(help).textContent));
+// A second replay can begin from another playback position; the return
+// destination is the pre-replay location, not the intermediate playhead.
+e['last-button'].emit('click');
+check('completed reading lines stay in replay excerpts, not AI meaning',
+  /From when do we read Shema in the evenings\?/.test(help.textContent)&&
+  /From the time the priests go in to eat/.test(help.textContent)&&
+  !/From when do we read Shema in the evenings\?|From the time the priests go in to eat/.test(explanation(help).textContent)&&
+  /Mishaah/.test(transcriptText(help)));
+findText(help,'button','Hear the previous 20 seconds of clean sound').emit('click');
+const finishedClean=descendants(help).find(n=>n.tag==='section'&&n.children.some(c=>c.tag==='h5'&&c.textContent==='Clean replay evidence'));
+check('clean replay separates completed readings from AI meaning',
+  /From when do we read Shema in the evenings\?/.test(finishedClean.textContent)&&
+  /From the time the priests go in to eat/.test(finishedClean.textContent)&&
+  !/From when do we read Shema in the evenings\?|From the time the priests go in to eat/.test(explanation(finishedClean).textContent));
+seek(8);
+e['last-button'].emit('click');
+e['return-button'].emit('click');
+check('repeated last replay returns to original 19.1, not intermediate 8',e.audio.currentTime===19.1&&e.audio.paused);
+seek(19.1);
+e['lost-button'].emit('click');
+findText(help,'button','Hear it').emit('click');
+check('earlier Hear it begins at clean 4',e.audio.currentTime===4);
+e['last-button'].emit('click');
+e['return-button'].emit('click');
+check('last replay after earlier Hear it still returns to 19.1',e.audio.currentTime===19.1&&e.audio.paused);
+// Clone synthetic fixture in memory only; no new real recording or frozen data.
+const provenance=structuredClone(synthetic), prior=provenance.lost[4].path[0];
+provenance.lost[4].path.push(
+  {...prior,kind:'Translation',by:'translation',say:provenance.text.pieces[0].en},
+  {...prior,kind:'Follow-up',by:'computer',say:'Synthetic computer-labelled follow-up.'},
+  {...prior,kind:'Person',by:'person',say:'Synthetic human-labelled remark.'},
+  {...prior,kind:'Translation again',by:'translation',say:provenance.text.pieces[1].en}
+);
+provenance.lost[4].just.push('l4');
+const prov=(await setup(true,provenance)).elements;
+prov.audio.currentTime=19.1;prov.audio.emit('seeked');prov['lost-button'].emit('click');
+const provHelp=prov['help-content'];
+const translation=descendants(provHelp).find(n=>n.tag==='section'&&n.children.some(c=>c.tag==='h5'&&c.textContent==='Translation of the text'));
+const human=descendants(provHelp).find(n=>n.tag==='section'&&n.children.some(c=>c.tag==='h5'&&c.textContent==='Human explanation'));
+check('translation path provenance is separate from computer meaning',
+  !!translation&&/From when do we read Shema in the evenings\?/.test(translation.textContent)&&
+  !/From when do we read Shema in the evenings\?|From the time the priests go in to eat/.test(explanation(provHelp).textContent)&&
+  /The Mishnah asks/.test(explanation(provHelp).textContent));
+check('person path provenance is separate without implying rabbinic review',
+  !!human&&/Synthetic human-labelled remark./.test(human.textContent)&&/no rabbinic review is implied/.test(human.textContent)&&
+  !/Synthetic human-labelled remark./.test(explanation(provHelp).textContent));
+const mixedOrder=provHelp.children.filter(n=>n.tag==='section').map(n=>n.children.find(c=>c.tag==='h5')?.textContent);
+check('mixed provenance groups preserve chronological path order',
+  JSON.stringify(mixedOrder)===JSON.stringify(['What it means','Translation of the text','What it means','Human explanation','Translation of the text','What it means']));
 const returned=structuredClone(synthetic);
 returned.lost[3].now.wentBack=true;
 const back=(await setup(true,returned)).elements;

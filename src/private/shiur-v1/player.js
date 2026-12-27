@@ -105,8 +105,8 @@
   function completedLine(p, item, cutoff) {
     // Even when a line is listed in a card, never trust it to be completed
     // until the associated speech interval itself is complete.
-    if (!item || !item.from || item.from.said[1] > cutoff + .001) return;
-    add(p, 'p', item.line || 'No translation is available for this reading line.');
+    if (!item || item.kind === 'reading' || !item.from || item.from.said[1] > cutoff + .001) return;
+    if (item.line) add(p, 'p', item.line);
   }
   function transcript(p, words, cutoff) {
     add(p, 'h5', 'Transcript');
@@ -127,6 +127,25 @@
       add(p, 'p', Z.text.book + ' ' + loc.page + ' · segment ' + loc.seg +
         ' · words ' + loc.from + '–' + loc.to, 'muted');
     }
+  }
+  function readingExcerpts(p, lines, cutoff) {
+    // A reading line is the Gemara and its translation, not an AI
+    // explanation. Show its prepared source separately in replay help.
+    const ids = new Set();
+    for (const item of lines) {
+      if (item.kind !== 'reading' || item.from.said[1] > cutoff + .001) continue;
+      for (const id of item.from.text) ids.add(id);
+    }
+    const pieces = [...ids].map(lookup).filter(Boolean);
+    if (!pieces.length) return;
+    add(p, 'h5', 'Gemara excerpt');
+    for (const piece of pieces) excerpt(p, piece, true);
+  }
+  function earlierStep(container, item, cutoff) {
+    const step = add(container, 'section');
+    add(step, 'h6', item.kind);
+    add(step, 'p', item.say);
+    hearStep(step, item, cutoff);
   }
   function hearStep(p, item, cutoff) {
     // Only replay the clean mapping of a completed earlier step.
@@ -162,13 +181,28 @@
     } else add(p, 'p', 'The text has not started yet.');
     const recent = h.last(Z, audio.currentTime, 20);
     transcript(p, recent.words, t);
-    const explanations = meaning(p);
-    for (const item of card.path) if (item.done <= t + .001) {
-      const step = add(explanations, 'section');
-      add(step, 'h6', item.kind);
-      add(step, 'p', item.say);
-      hearStep(step, item, t);
+    // Keep previous steps in chronological order. Consecutive steps of
+    // the same provenance share a section, never borrowing another label.
+    let group = null, previous = null;
+    for (const item of card.path) {
+      if (item.done > t + .001) continue;
+      if (item.by !== previous) {
+        if (item.by === 'computer') group = meaning(p);
+        else {
+          group = add(p, 'section');
+          if (item.by === 'translation') {
+            add(group, 'h5', 'Translation of the text');
+            add(group, 'p', 'Text translation, not a computer-generated explanation.', 'muted');
+          } else {
+            add(group, 'h5', 'Human explanation');
+            add(group, 'p', 'Identified as a person’s words in the prepared data; no rabbinic review is implied.', 'muted');
+          }
+        }
+        previous = item.by;
+      }
+      earlierStep(group, item, t);
     }
+    const explanations = meaning(p);
     for (const id of card.just) completedLine(explanations, Z.lines.find(x => x.id === id), t);
     if (card.question) add(explanations, 'p', 'Question: ' +
       (card.question.state === 'answered' && card.question.done <= t + .001 ? 'answered' : 'still open'));
@@ -184,11 +218,12 @@
     audio.pause();
     const now = audio.currentTime, result = h.last(Z, now, 20);
     const p = resetHelp('Previous 20 seconds of the original');
-    place = now;
+    if (place == null) place = now;
     $('return-button').hidden = false;
     const cutoff = result.to;
     add(p, 'p', time(result.from) + '–' + time(cutoff) + ' (original timeline)');
     transcript(p, result.words, cutoff);
+    readingExcerpts(p, result.lines, cutoff);
     const explanations = meaning(p);
     for (const item of result.lines) completedLine(explanations, item, cutoff);
     if (result.pending) add(p, 'p', 'The next explanation is available when the statement finishes.', 'muted');
@@ -202,6 +237,7 @@
         const section = add(p, 'section');
         add(section, 'h5', 'Clean replay evidence');
         transcript(section, other.words, other.to);
+        readingExcerpts(section, other.lines, other.to);
         const cleanMeaning = meaning(section);
         for (const item of other.lines) completedLine(cleanMeaning, item, other.to);
         if (other.pending) add(section, 'p', 'The next explanation is not finished.', 'muted');
@@ -234,7 +270,8 @@
       }
     }
     const explanations = meaning(p);
-    if (ended) completedLine(explanations, line, t);
+    if (ended && line.kind === 'reading') add(explanations, 'p', 'The text and its translation are shown above.', 'muted');
+    else if (ended) completedLine(explanations, line, t);
     else add(explanations, 'p', 'The explanation is available when the statement finishes.', 'muted');
 
   }
