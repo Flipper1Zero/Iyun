@@ -441,6 +441,51 @@
         // storage is full: the set-aside copy stays where it is and is tried again at the next sign-in
       }
     });
+    // A prior conflict's recovery copy must not disappear unless the live value
+    // contains every entry from both copies. The usual merge may cap a list or
+    // choose the live entry for a duplicate id; leave the recovery copy alone
+    // in those cases. Only this account's explicitly private keys are eligible.
+    function containsAll(merged, original) {
+      try {
+        const m = JSON.parse(merged), o = JSON.parse(original);
+        if (Array.isArray(m) && Array.isArray(o)) {
+          const counts = new Map();
+          for (const item of m) {
+            const repr = JSON.stringify(item);
+            counts.set(repr, (counts.get(repr) || 0) + 1);
+          }
+          return o.every((item) => {
+            const repr = JSON.stringify(item), n = counts.get(repr) || 0;
+            if (!n) return false;
+            counts.set(repr, n - 1);
+            return true;
+          });
+        }
+        if (m && o && typeof m === 'object' && typeof o === 'object' && !Array.isArray(m) && !Array.isArray(o))
+          return Object.keys(o).every((key) =>
+            Object.prototype.hasOwnProperty.call(m, key) && JSON.stringify(m[key]) === JSON.stringify(o[key])
+          );
+      } catch {}
+      return merged === original;
+    }
+    LOCAL_PRIVATE.forEach((k) => {
+      const primary = pre + k,
+        spill = primary + '.guest',
+        saved = localStorage.getItem(spill),
+        live = localStorage.getItem(k);
+      if (saved == null || localStorage.getItem(primary) != null) return;
+      try {
+        if (live == null) localStorage.setItem(k, saved);
+        else if (live !== saved) {
+          const m = mergePrivate(k, live, saved);
+          if (m.spill != null || !containsAll(m.value, live) || !containsAll(m.value, saved)) return;
+          localStorage.setItem(k, m.value);
+        }
+        localStorage.removeItem(spill);
+      } catch {
+        // Keep the recovery copy if storage is full, and retry for this account.
+      }
+    });
   }
   function prepareOwner(user) {
     const previous = localStorage.getItem('iyun.cloud.owner');
