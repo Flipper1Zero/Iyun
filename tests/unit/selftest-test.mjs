@@ -1,5 +1,7 @@
 // test yourself: choosing cards, marking, recording, weak cards, limits, run: node tests/unit/selftest-test.mjs
 import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import vm from 'node:vm';
 const require = createRequire(import.meta.url);
 const T = require('../../src/js/selftest.js');
 let failed = 0;
@@ -96,5 +98,47 @@ ok(
 );
 T.clear(st);
 ok('history can be cleared', T.load(st).length === 0);
+// Exercise the page's handlers with a minimal DOM and synthetic storage. The browser suite
+ // also checks ordinary storage events; these tests cover the race before one is delivered.
+ const pageSource = fs.readFileSync(new URL('../../src/js/selftest-page.js', import.meta.url), 'utf8');
+ function pageFixture() {
+   const nodes = {};
+   class Element {
+     constructor() { this.value = ''; this.textContent = ''; this.hidden = false; this.events = {}; }
+     appendChild() {}
+     replaceChildren() {}
+     focus() {}
+     setAttribute() {}
+     addEventListener(name, fn) { this.events[name] = fn; }
+   }
+   const get = id => nodes[id] ||= new Element();
+   const state = mem();
+   const cards = { a: { id: 'a', kind: 'manual', front: 'Q', back: 'A' } };
+   let reloaded = false;
+   const window = {
+     IYUN_SELFTEST: T,
+     IYUN_CHAZARAH: { shared: () => ({ load: () => ({ cards: JSON.parse(JSON.stringify(cards)) }) }) },
+     addEventListener() {},
+   };
+   vm.runInNewContext(pageSource, {
+     window, localStorage: state, location: { reload() { reloaded = true; } },
+     document: { getElementById: get, createElement: () => new Element() },
+   });
+   return { get, cards, state, click: id => get(id).events.click(), reloaded: () => reloaded };
+ }
+ const edited = pageFixture();
+ edited.click('st-start');
+ edited.cards.a.back = 'new answer';
+ edited.click('st-show');
+ ok('a changed answer is rechecked before reveal even without a storage event',
+   edited.get('st-run').hidden && !edited.get('st-back').textContent);
+ const switched = pageFixture();
+ switched.click('st-start');
+ switched.click('st-show');
+ switched.state.setItem('iyun.cloud.owner', 'different-account');
+ switched.click('st-known');
+ ok('a stale tab cannot record a test into a different account',
+   switched.reloaded() && !switched.get('st-front').textContent && T.load(switched.state).length === 0);
+
 console.log(failed ? failed + ' failed' : 'all passed');
 process.exit(failed ? 1 : 0);
