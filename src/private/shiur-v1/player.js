@@ -108,6 +108,41 @@
     if (!item || !item.from || item.from.said[1] > cutoff + .001) return;
     add(p, 'p', item.line || 'No translation is available for this reading line.');
   }
+  function transcript(p, words, cutoff) {
+    add(p, 'h5', 'Transcript');
+    add(p, 'p', words.filter(w => w.b <= cutoff + .001).map(w => w.t).join(' ') ||
+      'No completed transcript words are available yet.');
+  }
+  function meaning(p) {
+    const section = add(p, 'section');
+    add(section, 'h5', 'What it means');
+    add(section, 'p', 'Computer-generated explanations. No rabbi has checked them.', 'muted');
+    return section;
+  }
+  function excerpt(p, piece, includeLocation) {
+    const he = add(p, 'p', piece.he, 'hebrew');
+    he.lang = 'he'; he.dir = 'rtl';
+    add(p, 'p', piece.en || 'Translation unavailable.');
+    if (includeLocation) for (const loc of piece.at) {
+      add(p, 'p', Z.text.book + ' ' + loc.page + ' · segment ' + loc.seg +
+        ' · words ' + loc.from + '–' + loc.to, 'muted');
+    }
+  }
+  function hearStep(p, item, cutoff) {
+    // Only replay the clean mapping of a completed earlier step.
+    const start = h.toClean(Z, item.hear), end = h.toClean(Z, Math.min(item.done, cutoff));
+    const hear = add(p, 'button', 'Hear it');
+    hear.type = 'button';
+    hear.setAttribute('aria-label', 'Hear it · ' + item.kind + ' · original ' + time(item.hear));
+    if (start.cut || end.cut) add(p, 'p', 'Some original audio may have been cut; this replays only the available clean sound.', 'muted');
+    hear.disabled = !(end.t > start.t);
+    hear.addEventListener('click', () => {
+      if (hear.disabled) return;
+      if (place == null) place = audio.currentTime;
+      $('return-button').hidden = false;
+      playReplay(start.t, end.t);
+    });
+  }
   function lost() {
     audio.pause();
     replayEnd = null;
@@ -115,13 +150,27 @@
     const p = resetHelp("I'm lost · " + time(t));
     if (!card) { add(p, 'p', 'No prepared help is available before this point.'); return; }
     if (card.now) {
-      // Do not show the full title, answer or source from a step that
-      // is still being read. The excerpt remains available separately.
       add(p, 'p', 'Current stage: ' + card.now.kind);
+      if (card.now.wentBack) add(p, 'p', 'We went back to this part of the text.');
+      // The frozen format marks now.text as the source currently under
+      // discussion. The source itself is not hypothetical later speech.
+      add(p, 'h5', 'Gemara excerpt');
+      for (const id of card.now.text) {
+        const piece = lookup(id);
+        if (piece) excerpt(p, piece, true);
+      }
     } else add(p, 'p', 'The text has not started yet.');
-    for (const item of card.path) if (item.done <= t + .001) add(p, 'p', item.say);
-    for (const id of card.just) completedLine(p, Z.lines.find(x => x.id === id), t);
-    if (card.question) add(p, 'p', 'Question: ' +
+    const recent = h.last(Z, audio.currentTime, 20);
+    transcript(p, recent.words, t);
+    const explanations = meaning(p);
+    for (const item of card.path) if (item.done <= t + .001) {
+      const step = add(explanations, 'section');
+      add(step, 'h6', item.kind);
+      add(step, 'p', item.say);
+      hearStep(step, item, t);
+    }
+    for (const id of card.just) completedLine(explanations, Z.lines.find(x => x.id === id), t);
+    if (card.question) add(explanations, 'p', 'Question: ' +
       (card.question.state === 'answered' && card.question.done <= t + .001 ? 'answered' : 'still open'));
   }
   function playReplay(start, end) {
@@ -139,8 +188,9 @@
     $('return-button').hidden = false;
     const cutoff = result.to;
     add(p, 'p', time(result.from) + '–' + time(cutoff) + ' (original timeline)');
-    add(p, 'p', 'Transcript: ' + result.words.filter(w => w.b <= cutoff + .001).map(x => x.t).join(' '));
-    for (const item of result.lines) completedLine(p, item, cutoff);
+    transcript(p, result.words, cutoff);
+    const explanations = meaning(p);
+    for (const item of result.lines) completedLine(explanations, item, cutoff);
     if (result.pending) add(p, 'p', 'The next explanation is available when the statement finishes.', 'muted');
     if (result.cut > .001) {
       add(p, 'p', result.cut.toFixed(1) + ' seconds were skipped in the clean audio. The original is unavailable in the synthetic preview.', 'muted');
@@ -151,8 +201,9 @@
         // Display the same bounded evidence for the alternate replay.
         const section = add(p, 'section');
         add(section, 'h5', 'Clean replay evidence');
-        add(section, 'p', 'Transcript: ' + other.words.filter(w => w.b <= other.to + .001).map(w => w.t).join(' '));
-        for (const item of other.lines) completedLine(section, item, other.to);
+        transcript(section, other.words, other.to);
+        const cleanMeaning = meaning(section);
+        for (const item of other.lines) completedLine(cleanMeaning, item, other.to);
         if (other.pending) add(section, 'p', 'The next explanation is not finished.', 'muted');
         clean.disabled = true;
         playReplay(other.at, other.until);
@@ -166,31 +217,26 @@
     replayEnd = null;
     const t = originalNow(), p = resetHelp('Where is this from?');
     add(p, 'p', 'Prepared evidence · original ' + time(line.from.said[0]) + '–' + time(line.from.said[1]));
-    // During a line, only evidence already heard is shown. Never hand
-    // the complete later statement to the learner as a help answer.
+    // Spoken words are bounded by the current playhead and the evidence
+    // interval. The referenced Gemara excerpt is safe to show immediately.
     const ended = line.from.said[1] <= t + .001;
-    if (!ended) {
-      add(p, 'p', 'The supporting statement is still in progress. Seek to its end to reveal prepared evidence.');
-      return;
-    }
-    add(p, 'p', 'Transcript: ' + Z.words.filter(w => w.a >= line.from.said[0] - .001 &&
-      w.b <= line.from.said[1] + .001).map(w => w.t).join(' '));
+    transcript(p, Z.words.filter(w => w.a >= line.from.said[0] - .001 &&
+      w.b <= line.from.said[1] + .001), t);
+    if (!ended) add(p, 'p', 'The supporting statement is still in progress. Only the words already completed are shown.');
+    add(p, 'h5', 'Gemara excerpt');
     if (!line.from.text.length) {
       add(p, 'p', 'The computer is not sure of a text source.');
-      return;
-    }
-    add(p, 'p', line.from.direct ? 'Matched source excerpt' : 'Computer-suggested source; not an exact quotation.');
-    for (const id of line.from.text) {
-      const piece = lookup(id);
-      if (!piece) continue;
-      const he = add(p, 'p', piece.he, 'hebrew');
-      he.lang = 'he'; he.dir = 'rtl';
-      if (piece.en) add(p, 'p', piece.en);
-      for (const loc of piece.at) {
-        add(p, 'p', Z.text.book + ' ' + loc.page + ' · segment ' + loc.seg +
-          ' · words ' + loc.from + '–' + loc.to, 'muted');
+    } else {
+      add(p, 'p', line.from.direct ? 'Matched source excerpt' : 'Computer-suggested source; not an exact quotation.');
+      for (const id of line.from.text) {
+        const piece = lookup(id);
+        if (piece) excerpt(p, piece, true);
       }
     }
+    const explanations = meaning(p);
+    if (ended) completedLine(explanations, line, t);
+    else add(explanations, 'p', 'The explanation is available when the statement finishes.', 'muted');
+
   }
   function wire() {
     for (const event of ['timeupdate','loadedmetadata','seeked','play','ended']) audio.addEventListener(event, refresh);

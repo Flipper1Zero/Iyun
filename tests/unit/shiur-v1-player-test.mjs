@@ -37,7 +37,7 @@ class Element {
 const ids=['preview-status','player','audio','position','recording-title','cuts','explanation','explanation-he',
   'source-pieces','source-version','transcript','evidence-button','lost-button','last-button','return-button','close-help',
   'help','help-title','help-content'];
-async function setup(allowed){
+async function setup(allowed, bundle=synthetic){
   const elements=Object.fromEntries(ids.map(k=>[k,new Element()]));
   elements.player.hidden=true;
   const document={getElementById:k=>elements[k],createElement:t=>new Element(t),
@@ -47,7 +47,7 @@ async function setup(allowed){
   const fetch=async(url)=>{
     calls.push(url);
     if(url.endsWith('/status'))return{ok:allowed,json:async()=>({enabled:true,preview:true,synthetic:true,originalAvailable:false})};
-    if(url.endsWith('/shiur.json'))return{ok:true,json:async()=>synthetic};
+    if(url.endsWith('/shiur.json'))return{ok:true,json:async()=>bundle};
     throw Error('unexpected request '+url);
   };
   vm.runInNewContext(script,{window,document,fetch});
@@ -70,21 +70,49 @@ seek(4.2);
 check('ornamental null key not highlighted',current(e['source-pieces']).length===0);
 seek(4.6);
 check('one source snippet word highlighted by actual timing',current(e['source-pieces']).length===1);
+function descendants(container){return [container,...container.children.flatMap(descendants)];}
+function findText(container,tag,value){return descendants(container).find(n=>n.tag===tag&&n.textContent===value);}
+function explanation(container){return descendants(container).find(n=>n.tag==='section'&&n.children.some(c=>c.tag==='h5'&&c.textContent==='What it means'));}
+function transcriptText(container){
+  const i=container.children.findIndex(n=>n.tag==='h5'&&n.textContent==='Transcript');
+  return i>=0?container.children[i+1].textContent:'';
+}
 seek(16.1);
 e['lost-button'].emit('click');
-check("I'm lost is spoiler-free",/still open/.test(e['help-content'].textContent)&&!/priests go in/.test(e['help-content'].textContent));
-e['evidence-button'].emit('click');
-check('incomplete evidence hidden',/still in progress/.test(e['help-content'].textContent));
-e['last-button'].emit('click');
-check('last 20 seconds original range includes cut and no future answer',/original timeline/.test(e['help-content'].textContent)&&/seconds were skipped/.test(e['help-content'].textContent)&&!/priests go in/.test(e['help-content'].textContent));
+const help=e['help-content'];
+check("I'm lost shows current Hebrew and translation",/מִשָּׁעָה/.test(help.textContent)&&/From the time the priests go in to eat/.test(help.textContent));
+check("I'm lost preserves an open question and hides incomplete computer explanation",
+  /still open/.test(explanation(help).textContent)&&!/From the time the priests go in to eat/.test(explanation(help).textContent));
+check('help transcript and computer-generated meaning are separated', !!findText(help,'h5','Transcript')&&/Computer-generated explanations. No rabbi has checked them./.test(explanation(help).textContent));
+check("earlier steps retain their kind and Hear it control",!!findText(help,'h6','A question')&&!!findText(help,'button','Hear it'));
+findText(help,'button','Hear it').emit('click');
+check('Hear it starts at earlier mapped clean time',e.audio.currentTime===4&&!e.audio.paused);
 e['return-button'].emit('click');
-check('return restores prior clean time',e.audio.currentTime===16.1&&e.audio.paused);
+check('return restores position after Hear it',e.audio.currentTime===16.1&&e.audio.paused);
+seek(16.8);
+e['evidence-button'].emit('click');
+check('incomplete evidence shows completed word not future speech',/Mishaah/.test(transcriptText(help))&&!/shehakohanim/.test(transcriptText(help))&&/still in progress/.test(help.textContent));
+check('incomplete evidence shows exact Gemara and location immediately',/Berakhot 2a · segment 0 · words 5–8/.test(help.textContent)&&/מִשָּׁעָה/.test(help.textContent)&&/From the time the priests go in to eat/.test(help.textContent));
+check('incomplete evidence does not show future computer meaning',!/From the time the priests go in to eat/.test(explanation(help).textContent));
+e['last-button'].emit('click');
+check('last 20 seconds original range includes cut and no future answer',/original timeline/.test(help.textContent)&&/seconds were skipped/.test(help.textContent)&&!/priests go in/.test(explanation(help).textContent));
+check('last 20 seconds meaning is labeled separately',!!findText(help,'h5','Transcript')&&/Computer-generated explanations. No rabbi has checked them./.test(explanation(help).textContent));
+findText(help,'button','Hear the previous 20 seconds of clean sound').emit('click');
+const cleanSection=descendants(help).find(n=>n.tag==='section'&&n.children.some(c=>c.tag==='h5'&&c.textContent==='Clean replay evidence'));
+check('clean replay has separate transcript and labeled meaning',!!findText(cleanSection,'h5','Transcript')&&/No rabbi has checked them./.test(explanation(cleanSection).textContent)&&!/priests go in/.test(explanation(cleanSection).textContent));
+e['return-button'].emit('click');
+check('return restores prior clean time',e.audio.currentTime===16.8&&e.audio.paused);
 seek(18.6);
 e['evidence-button'].emit('click');
-check('evidence exposes exact sample source location',/Berakhot 2a · segment 0 · words 5–8/.test(e['help-content'].textContent));
+check('completed evidence exposes exact sample source location',/Berakhot 2a · segment 0 · words 5–8/.test(help.textContent));
 seek(19.1);
 e['lost-button'].emit('click');
-check('answered state only after phrase',/answered/.test(e['help-content'].textContent));
+check('answered state only after phrase',/answered/.test(explanation(help).textContent));
+const returned=structuredClone(synthetic);
+returned.lost[3].now.wentBack=true;
+const back=(await setup(true,returned)).elements;
+back.audio.currentTime=16.1;back.audio.emit('seeked');back['lost-button'].emit('click');
+check('wentBack is reported for a cloned synthetic card',/We went back to this part of the text/.test(back['help-content'].textContent));
 e.audio.emit('error');
 check('audio error hides and clears authorized content',e.player.hidden&&e.transcript.textContent===''&&e['help-content'].textContent==='');
 console.log('All deterministic player assertions passed.');
