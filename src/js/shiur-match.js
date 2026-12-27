@@ -321,13 +321,13 @@
   // who speaks at each second, from a transcript that names its speakers: the same shape shiur-voices.js gives
   function speakers(heard) {
     if (!heard.some(function (x) { return x.who !== undefined; })) return null;
-    var time = {}, first = {}, each = [];
+    var time = Object.create(null), first = Object.create(null), each = [];
     heard.forEach(function (x) {
       if (x.who === undefined) return;
       time[x.who] = (time[x.who] || 0) + x.end - x.start;
       (first[x.who] = first[x.who] || []).push(Math.floor(x.start));
     });
-    var order = Object.keys(time).sort(function (a, b) { return time[b] - time[a]; }), number = {};
+    var order = Object.keys(time).sort(function (a, b) { return time[b] - time[a]; }), number = Object.create(null);
     order.forEach(function (k, i) { number[k] = i; });
     heard.forEach(function (x) { for (var s = Math.floor(x.start); s <= Math.floor(x.end); s++) if (each[s] == null || s === Math.floor(x.start)) each[s] = x.who === undefined ? -1 : number[x.who]; });
     for (var i = 0; i < each.length; i++) if (each[i] === undefined) each[i] = null;
@@ -338,6 +338,9 @@
     var read = reading(words, 0), out = [], each = voices.each, now = null;
     each.forEach(function (w, i) {
       if (w === null) return;
+      // A voice the model cannot assign is not evidence of somebody else speaking.
+      // A skipped interval must never span an uncertain second.
+      if (!Number.isInteger(w) || w < 0 || w >= voices.voices.length) { now = null; return; }
       var away = keep.indexOf(w) < 0 && !read(i + 0.2, i + 0.8);
       if (!away) { now = null; return; }
       if (now && i - now.to <= 2) now.to = i + 1; else out.push((now = { from: i, to: i + 1, kind: 'voice' }));
