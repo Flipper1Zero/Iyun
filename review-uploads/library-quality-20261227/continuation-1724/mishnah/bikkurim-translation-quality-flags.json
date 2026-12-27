@@ -1,0 +1,87 @@
+{
+  "title": "Mishnah Bikkurim translation quality flags",
+  "readerFileSHA256": "27fd7843241153c08e30bb39371d50601e6cd7c04be3a4cb418560c0590114d8",
+  "sourceLicense": {
+    "title": "Torat Emet 357",
+    "license": "CC-BY-NC; Public Domain",
+    "source": "http://www.toratemetfreeware.com/index.html?downloads",
+    "mixed": true,
+    "parts": [
+      {
+        "title": "Torat Emet 357",
+        "source": "http://www.toratemetfreeware.com/index.html?downloads",
+        "license": "CC-BY-NC"
+      },
+      {
+        "title": "Version of the Gemara - vocalized",
+        "source": "https://www.nli.org.il/he/books/NNL_ALEPH002036659",
+        "license": "Public Domain"
+      }
+    ]
+  },
+  "englishSourceLicense": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org",
+    "nc": false
+  },
+  "status": "Candidate flags; no human approval; preserve named source edition. Sensitive material described only as mismatch metadata.",
+  "records": [
+    {
+      "reference": "Mishnah Bikkurim 1:1",
+      "sourceHeSHA256": "9adbcda99263e0da4c72b1db3a16f14c1cc79165d05ed5606e1a159ea9054d9a",
+      "sourceEnSHA256": "f63416f86eb3607f459af8c11c5a67f7fc8a0f0977c5e203bc8b2aa245bd6253",
+      "kind": "horticultural terminology",
+      "finding": "The English describes a tree leaning and an awkward road-related planting phrase; the underlying Hebrew uses a specific horticultural action. Verify both occurrences and the related boundary case.",
+      "state": "review candidate; no replacement translation or approved correction"
+    },
+    {
+      "reference": "Mishnah Bikkurim 1:10",
+      "sourceHeSHA256": "5ef379ab9300f105fe9ab91f5868f43736ef8d99520706211b42d3359cf3e930",
+      "sourceEnSHA256": "aca2b66d879af45fb44c4ac8327b296dc9b9352c6b01111aea94564ce212ef04",
+      "kind": "scope of regional clause",
+      "finding": "The placement of the English parenthetical could attach the regional phrase only to the last produce category; inspect whether it should qualify the whole list.",
+      "state": "review candidate; no replacement translation or approved correction"
+    },
+    {
+      "reference": "Mishnah Bikkurim 3:1",
+      "sourceHeSHA256": "15699737f94da4324041d6f5b7f206120c7e203c045aafbadea293206f794e7e",
+      "sourceEnSHA256": "27ce9d15f3b72283059f758c6ad201c6adf6d31be52885c7113269ecc32ef6f7",
+      "kind": "fruit identification",
+      "finding": "The first fruit example is a fig in the Hebrew, while the English calls it a date. Review the fruit name against a qualified editor.",
+      "state": "review candidate; no replacement translation or approved correction"
+    },
+    {
+      "reference": "Mishnah Bikkurim 3:6",
+      "sourceHeSHA256": "c5b9cb3e62f01b689dadc138574bb630a6f69a03cc63e8f07d8e0360cc1411b4",
+      "sourceEnSHA256": "1f0ce4303112e0fc95100550a2c94da6a55d039924e931330acc1e9068b41db4",
+      "kind": "object and possessive referent",
+      "finding": "The English assigns a singular body-part noun to the person, whereas the Hebrew plural possessive refers naturally to the container’s edges. Verify the referent before correction.",
+      "state": "review candidate; no replacement translation or approved correction"
+    },
+    {
+      "reference": "Mishnah Bikkurim 4:3",
+      "sourceHeSHA256": "d8abc570bed26c817a0a73e07f3e7ac7351b69cee5f971391a8e80ef5afca8fa",
+      "sourceEnSHA256": "4ac0b767fc56b74d99ba0fa895c06e1dfa435724c4a35222a889e2a7c84aa735",
+      "kind": "witness content mismatch",
+      "finding": "The Hebrew and English enumerate materially different items in this context-sensitive historical unit; hold whole unit and reconcile exact edition identity before considering any rewrite.",
+      "state": "review candidate; no replacement translation or approved correction"
+    },
+    {
+      "reference": "Mishnah Bikkurim 4:4",
+      "sourceHeSHA256": "77ab81268cece816c6eaf49028a9b73058793a6afec1411fddeedbd9ce7ea54e",
+      "sourceEnSHA256": "22c6098c5da0e0a6377d83297050dc1ef11555f809e77339b8471453eb843b6f",
+      "kind": "witness content mismatch",
+      "finding": "Some category descriptions in the English do not correspond to the adjacent printed Hebrew. Hold entire historical unit; compare named editions and request specialist review.",
+      "state": "review candidate; no replacement translation or approved correction"
+    },
+    {
+      "reference": "Mishnah Bikkurim 4:5",
+      "sourceHeSHA256": "6233853aa57c439e1b28e4348b07f695e56139100bdffb8ceec0467c3f0faf79",
+      "sourceEnSHA256": "f31d416dfbd65c8e82506012e1f686b88e87a9835b8c2b4e02acac69e4b838a0",
+      "kind": "witness content mismatch",
+      "finding": "The English opening list contains claims absent from the displayed Hebrew and omits others present there. Hold the whole unit instead of deriving replacement text by assumption.",
+      "state": "review candidate; no replacement translation or approved correction"
+    }
+  ]
+}

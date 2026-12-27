@@ -1,0 +1,66 @@
+{
+  "title": "Mishnah Challah translation quality flags",
+  "readerFileSHA256": "27786b3f7ddf0ad837593da12bf9adb2788a1ee233c1cd6f950ea603ecad07f6",
+  "sourceLicense": {
+    "title": "Torat Emet 357",
+    "license": "CC-BY-NC",
+    "source": "http://www.toratemetfreeware.com/index.html?downloads"
+  },
+  "englishSourceLicense": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org",
+    "nc": false
+  },
+  "status": "Candidate flags; no human approval; preserve named source edition. Sensitive material described only as mismatch metadata.",
+  "records": [
+    {
+      "reference": "Mishnah Challah 1:1",
+      "sourceHeSHA256": "95e76d91b9d3570bbb9819645edb76b03b0890dcb55f13799bb96df9e6f22313",
+      "sourceEnSHA256": "57bc6c486d122b367032149d135a1427c4c6bd9bf973f7c750c273b57f976987",
+      "kind": "explanatory chronology",
+      "finding": "The English explanatory bracket describes a harvest from a different year while the surrounding sentence is about new grain. Verify the intended calendar wording and distinction before editing.",
+      "state": "review candidate; no replacement translation or approved correction"
+    },
+    {
+      "reference": "Mishnah Challah 1:2",
+      "sourceHeSHA256": "49d3725368baadb0266e8c09a0ed40a50ee15b88a32727317c403348fc75d436",
+      "sourceEnSHA256": "47a42f8dd2eb74757086dcf583d7cc301e781c8e5ccb3cc2b05f4ae181663a8a",
+      "kind": "scope of terminology",
+      "finding": "The English wording narrows the Sages’ general grain term to a single species, although the Hebrew refers back to the whole opening group; check the word choice.",
+      "state": "review candidate; no replacement translation or approved correction"
+    },
+    {
+      "reference": "Mishnah Challah 1:4",
+      "sourceHeSHA256": "fa31bd0fc539360e950eacd6e098540f8eeab26dc40d02a47e32ebefff557d00",
+      "sourceEnSHA256": "0a34d0b238465b72204c292694bc3b830426d01c06f572801a7e58a59eab5d01",
+      "kind": "quantity interpretation",
+      "finding": "The English bracket interprets the quantity as harvest yield; the Hebrew names a quantity of grain without explicitly describing a harvest yield. Check against a qualified reader.",
+      "state": "review candidate; no replacement translation or approved correction"
+    },
+    {
+      "reference": "Mishnah Challah 2:5",
+      "sourceHeSHA256": "5d17a3f217748152ac9d7dd1a2910770869f9e716b0d7e29dcc8dcac366de702",
+      "sourceEnSHA256": "e5a68da78a86f423940dc468d99ca267cf73bf1ff85fa52645fc36c5109f2fe4",
+      "kind": "idiom and referent",
+      "finding": "The closing response has an idiomatic contrast between damaging oneself and benefiting others; verify the explanatory English bracket and referents.",
+      "state": "review candidate; no replacement translation or approved correction"
+    },
+    {
+      "reference": "Mishnah Challah 3:4",
+      "sourceHeSHA256": "a400095ebfee6a377b08794e132e1986cf000f3822f0f3c0ea3ffbca9fb34fee",
+      "sourceEnSHA256": "ee9634ce7dab24b87ff990b3c65cf3a2e79929180d180e447cc0ecefa06d23fe",
+      "kind": "case timing and omitted element",
+      "finding": "The second English case mentions redemption after reaching a threshold, but the Hebrew also specifies a prior consecration at that stage; check that both legal events are represented in the same order.",
+      "state": "review candidate; no replacement translation or approved correction"
+    },
+    {
+      "reference": "Mishnah Challah 4:8",
+      "sourceHeSHA256": "0fdceb4cab4e4476148058d7733c1f179f01cb911daada3ceb7c0182f6ff8d4b",
+      "sourceEnSHA256": "68d216fa990348e2687dc341d1d298654be159e47ab2e037da1fb9121c63decc",
+      "kind": "regional terminology",
+      "finding": "The final region uses directional wording that may be misleading in the English gloss. Compare the geographic terminology in a reviewed source before assigning a modern boundary.",
+      "state": "review candidate; no replacement translation or approved correction"
+    }
+  ]
+}
