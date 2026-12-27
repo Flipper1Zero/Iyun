@@ -41,3 +41,10 @@ The full list of what is left is in `docs/implementation/TODO.md`.
 - Learning journal (`journal.html`), Teaching board (`board.html`), Test preparation (`bechina.html`) and Monthly Tehillim (`tehillim.html`) are built, tested and in CI, see their tracker rows for what is not built.
 - The monthly Tehillim division in `tehillim.js` was written from memory of the common printed table, a person who knows it needs to confirm it before it is called verified.
 - Not started because they need a checked schedule source, a server, or AI spending that has not been approved: Rambam, Chitas and Tanya cycles, live following on the board, TCH-04 and TCH-05 beyond what exists, research tools RES-02 to RES-08, Golem improvements AI-02 to AI-07, Iyun Studio COL-02, media MED-01 to MED-05.
+
+## Account recovery and deletion events re-checked (2026-12-26)
+
+- The reported private-storage `.guest` recovery gap still reproduces on main. An account now restores an empty live slot, drops a byte-identical recovery copy, or recovers both copies only when no entry would disappear. Conflicting duplicate ids, capped lists, and quota failures retain the recovery copy. The full isolation harness passed 90 checks in an in-memory run; three new checks failed on the unchanged client.
+- Account deletion had no Node room notifications and the Worker only told members of deleted owned rooms. Both now notify surviving members of owned rooms (`roomgone`) and joined rooms (`roomchange`) after deletion succeeds. The real deletion functions, with synthetic SQLite and a D1 test double, failed the new expectations before the change and passed after it. The API suite now checks room-specific events after deletion instead of an always-passing assertion; full Node/Worker integration and CI remain to be run.
+- The grade-delete gate is already present on both servers; the classroom head count is intentional in [CLASSROOMS.md](../CLASSROOMS.md). No changes to these rules.
+- Service worker v422-account-recovery-events. This branch does not touch the learning tools or text corpora, and nothing is deployed.
