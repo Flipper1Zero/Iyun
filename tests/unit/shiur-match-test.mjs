@@ -119,6 +119,16 @@ const told = M.speakers(talkers);
 ok('a transcript that names speakers gives the voices, the one heard most first', told.voices.length === 2 && told.each[2] === 0 && told.each[7] === 1 && told.each[12] === 0 && told.voices[0].name === '', JSON.stringify(told));
 ok('WebVTT and Deepgram speakers are read too', M.readTranscript('WEBVTT\n\n00:02.000 --> 00:03.000\n<v Rabbi Levi>hello there')[0].who === 'Rabbi Levi' && M.readTranscript('{"results":{"channels":[{"alternatives":[{"words":[{"word":"x","start":1,"end":2,"speaker":1}]}]}]}}')[0].who === '1');
 ok('a transcript without speakers gives no voices, also when each word has a confidence beside it', M.speakers(srt) === null && M.speakers(M.readTranscript('{"words":[["a",0,1,0.25],["b",1,2,0.99]]}')) === null);
+const unusualNames = M.speakers(M.readTranscript(JSON.stringify({ words: [
+  { word: 'test', start: 0, end: 2, speaker: 'constructor' },
+  { word: 'again', start: 2, end: 3, speaker: '__proto__' }
+] })));
+ok('arbitrary transcript speaker names cannot collide with object properties', unusualNames.voices.length === 2 &&
+  unusualNames.voices[0].name === 'constructor' && unusualNames.voices[1].name === '__proto__');
+const unknownVoices = { heard: [{ word: 'word', start: 0, end: 9 }], voices: { voices: [{}, {}], each: [0, -1, -1, 0, 1, 1, -1, 1, 1] }, keepVoices: [0], result: { words: [] }, own: {} };
+const skippedVoices = M.parts(unknownVoices, 9, { voice: true, pause: false }).filter(x => x.skip);
+ok('unassigned speech neither gets skipped nor bridges known other-voice intervals',
+  JSON.stringify(skippedVoices.map(x => [x.from, x.to])) === '[[4,6],[7,9]]', JSON.stringify(skippedVoices));
 const all = { heard: [{ word: 'x', start: 0, end: 60 }], voices: { voices: [{}, {}], each: Array.from({ length: 60 }, (_, i) => (i >= 10 && i < 16) || (i >= 30 && i < 34) ? 1 : i === 50 ? 1 : 0) }, asides: [{ from: 40, to: 48, kind: 'aside' }], result: { runs: [{ start: 0, end: 60 }], words: [30, 31, 32, 33].map((t) => ({ start: t, end: t + 0.9 })) }, own: { fixes: [], skips: [], keeps: [] } };
 const on = (skip, own) => M.parts({ ...all, own: { ...all.own, ...own } }, 60, skip).filter((x) => x.skip).map((x) => x.kind + x.from).join();
 ok('other voices are skipped, one lone second is not, nor a voice reading the text', on({ voice: true }) === 'voice10', on({ voice: true }));
