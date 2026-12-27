@@ -69,7 +69,33 @@ ok('a set can be edited', lib.get(set.id).title === 'Renamed' && lib.get(set.id)
 let threw = false;
 try { lib.create('empty', []); } catch (e) { threw = true; }
 ok('an empty set is refused', threw);
-lib.remove(set.id);
+// Simulate two open tabs: A has a snapshot, B adds/renames before A starts a write.
+const tabA = S.create({ storage: store }), tabB = S.create({ storage: store });
+const stale = tabA.get(set.id);
+const fresh = tabB.update(set.id, { title: 'Edited elsewhere', cards: [
+  ...stale.cards, { t: 'new', d: 'new definition' }
+] }, stale);
+const starred = tabA.setStar(set.id, stale.cards[0].id, true);
+ok('starring an old deck changes only that card, preserves newer title and fourth card',
+  starred.title === 'Edited elsewhere' && starred.cards.length === 4 &&
+  starred.cards[0].star && starred.cards[3].id === fresh.cards[3].id);
+let staleEdit = false;
+try { tabA.update(set.id, { title: 'old edit', cards: stale.cards }, stale); } catch (e) { staleEdit = /another tab/.test(e.message); }
+ok('stale edit is rejected without overwriting newer state', staleEdit && tabB.get(set.id).cards.length === 4 && tabB.get(set.id).title === 'Edited elsewhere');
+let staleDelete = false;
+try { tabA.remove(set.id, stale); } catch (e) { staleDelete = /another tab/.test(e.message); }
+ok('stale delete is rejected without dropping the newer set', staleDelete && !!tabB.get(set.id));
+const saved = tabB.get(set.id);
+const edited = tabB.update(set.id, { cards: saved.cards.slice(1) }, saved);
+let deletedStar = false;
+try { tabA.setStar(set.id, stale.cards[0].id, false); } catch (e) { deletedStar = /gone/.test(e.message); }
+ok('starring a card deleted in another tab does not resurrect it', deletedStar && tabB.get(set.id).cards.length === 3);
+const prior = JSON.stringify(edited);
+const failing = S.create({ storage: { getItem: store.getItem, setItem: () => { throw new Error('quota'); } } });
+let failedStar = false;
+try { failing.setStar(set.id, edited.cards[0].id, true); } catch (e) { failedStar = /quota/.test(e.message); }
+ok('failed star write leaves the stored set unchanged', failedStar && JSON.stringify(tabB.get(set.id)) === prior);
+lib.remove(set.id, tabB.get(set.id));
 ok('a set can be deleted', lib.list().length === 0);
 m[S.KEY] = '{broken';
 ok('damaged storage reads as empty', lib.list().length === 0);

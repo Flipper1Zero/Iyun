@@ -190,6 +190,14 @@
         return { id: c.id || uid() + i, t: clip(c.t, MAX_TERM), d: clip(c.d, MAX_DEF), star: !!c.star };
       }).filter(function (c) { return c.t && c.d; });
     }
+    // A form opened in another tab may hold an older snapshot. Refuse to
+    // replace or delete its new version, rather than silently losing changes.
+    function requireCurrent(set, expected) {
+      if (!set) throw new Error('That set is gone.');
+      if (expected && JSON.stringify(set) !== JSON.stringify(expected)) {
+        throw new Error('This set changed in another tab. Copy any unsaved edits, then reopen the set.');
+      }
+    }
     return {
       list: function () { return load().sets; },
       get: function (id) {
@@ -205,9 +213,9 @@
         save(d);
         return set;
       },
-      update: function (id, patch) {
+      update: function (id, patch, expected) {
         var d = load(), set = d.sets.filter(function (s) { return s.id === id; })[0];
-        if (!set) throw new Error('That set is gone.');
+        requireCurrent(set, expected);
         if (patch.title != null) set.title = clip(patch.title, MAX_TITLE) || set.title;
         if (patch.cards) {
           var clean = cleanCards(patch.cards);
@@ -218,8 +226,23 @@
         save(d);
         return set;
       },
-      remove: function (id) {
+      setStar: function (id, cardId, star) {
+        var d = load(), set = d.sets.filter(function (s) { return s.id === id; })[0];
+        requireCurrent(set);
+        var card = set.cards.find(function (c) { return c.id === cardId; });
+        if (!card) throw new Error('That card is gone. Reopen the set.');
+        // Update only the current card. A previously opened deck is not the
+        // source of truth for edits or additional cards made in another tab.
+        if (card.star !== !!star) {
+          card.star = !!star;
+          set.updated = new Date().toISOString();
+          save(d);
+        }
+        return set;
+      },
+      remove: function (id, expected) {
         var d = load();
+        if (expected) requireCurrent(d.sets.find(function (s) { return s.id === id; }), expected);
         d.sets = d.sets.filter(function (s) { return s.id !== id; });
         save(d);
       }

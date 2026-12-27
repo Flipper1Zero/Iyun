@@ -74,6 +74,9 @@ const front = await page.textContent('.ss-flash');
 await page.click('.ss-flash');
 const back = await page.textContent('.ss-flash');
 ok('flipping shows the other side', front !== back && /recite|blessing|truth|lie|kindness/.test(back), front + '|' + back);
+ok('new flashcard has keyboard focus after flip', await page.evaluate(() => document.activeElement.classList.contains('ss-flash')));
+await page.keyboard.press('Space');
+ok('Space flips the replacement card back without another click', await page.textContent('.ss-flash') === front);
 await page.click('button:text-is("Next")');
 ok('next moves on', /Card 2 of 5/.test(await page.textContent('#ss-stage')));
 await page.click('#ss-flash-star');
@@ -119,6 +122,60 @@ ok('Chazarah lists them', /first/.test(await page.textContent('#chz-cards')));
 // the set survives a reload and is kept on this device only
 await page.goto(base + '/sets.html');
 ok('sets survive a reload', /Berachos words/.test(await page.textContent('#ss-sets')));
+
+// Two tabs share the learner's own local set. Starring an older deck must
+// never replace another tab's new cards, title or independent stars.
+const other = await ctx.newPage();
+other.on('pageerror', (e) => errs.push(e.message));
+await other.goto(base + '/sets.html');
+await page.click('#ss-sets button:has-text("Berachos words")');
+await other.click('#ss-sets button:has-text("Berachos words")');
+await other.click('#ss-mode-edit');
+await other.fill('#ss-edit-title', 'Concurrent edit');
+await other.fill('#ss-edit-text', 'one\tfirst\ntwo\tsecond\nthree\tthird');
+await other.click('button:text-is("Save changes")');
+ok('second tab added a card', /Saved 3 cards/.test(await other.textContent('#ss-stage')));
+await page.click('#ss-flash-star');
+ok('first tab star preserves newer set and refreshes title/count', /Concurrent edit/.test(await page.textContent('#ss-set-title')) &&
+  /3 cards/.test(await page.textContent('#ss-set-count')) && /Unstar/.test(await page.textContent('#ss-flash-star')));
+const readConcurrent = () => page.evaluate(() => {
+  const s = JSON.parse(localStorage.getItem(window.IYUN_SETS.KEY)).sets.find((s) => s.title === 'Concurrent edit');
+  return s && { title: s.title, cards: s.cards.map((c) => ({ t: c.t, star: c.star })) };
+});
+const concurrent = await readConcurrent();
+ok('persisted set has the addition and the intended single star', concurrent && concurrent.cards.length === 3 &&
+  concurrent.cards[0].t === 'one' && concurrent.cards[0].star && concurrent.cards[2].t === 'three');
+// The second tab's editor still has its snapshot before this star.
+await other.fill('#ss-edit-text', 'unsubmitted\tkeep this text');
+await other.click('button:text-is("Save changes")');
+ok('stale editor shows conflict and keeps typed work', /another tab/.test(await other.textContent('#ss-stage')) &&
+  await other.inputValue('#ss-edit-text') === 'unsubmitted\tkeep this text' &&
+  JSON.stringify(await readConcurrent()) === JSON.stringify(concurrent));
+// A stale list delete also cannot destroy a newly edited set.
+await page.click('#ss-back');
+await other.reload();
+await other.click('#ss-sets button:has-text("Concurrent edit")');
+await other.click('#ss-mode-edit');
+await other.fill('#ss-edit-title', 'Newest title');
+await other.click('button:text-is("Save changes")');
+page.once('dialog', (d) => d.accept());
+await page.locator('#ss-sets li').filter({ hasText: 'Concurrent edit' }).getByRole('button', { name: 'Delete', exact: true }).click();
+ok('stale delete is rejected and new version listed', /another tab/.test(await page.textContent('#ss-msg')) &&
+  /Newest title/.test(await page.textContent('#ss-sets')));
+await page.click('#ss-sets button:has-text("Newest title")');
+// Quota error on an attempted star change must be visible and leave
+// the card in its last saved state.
+await page.evaluate(() => {
+  const setItem = Storage.prototype.setItem;
+  Storage.prototype.setItem = function (k, v) {
+    if (k === window.IYUN_SETS.KEY) throw new DOMException('No space left', 'QuotaExceededError');
+    return setItem.call(this, k, v);
+  };
+});
+await page.click('#ss-flash-star');
+ok('failed star save keeps previous state and shows failure', /No space left/.test(await page.textContent('#ss-stage')) &&
+  /Unstar/.test(await page.textContent('#ss-flash-star')));
+await other.close();
 // phone width
 ok('no sideways scroll at 375px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 ok('no script errors or failed files', errs.length === 0, errs.join(' | '));

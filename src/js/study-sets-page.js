@@ -38,8 +38,13 @@
       open.setAttribute('dir', 'auto');
       li.append(open, ' ', btn('Delete', function () {
         if (!window.confirm('Delete “' + s.title + '”? This cannot be undone.')) return;
-        lib.remove(s.id);
-        drawList();
+        try {
+          lib.remove(s.id, s);
+          drawList();
+        } catch (e) {
+          drawList();
+          say('ss-msg', e.message);
+        }
       }));
       ul.append(li);
     });
@@ -153,7 +158,13 @@
       card.setAttribute('dir', 'auto');
       card.textContent = flipped ? back : front;
       card.setAttribute('aria-label', (flipped ? 'Answer: ' : 'Question: ') + (flipped ? back : front) + '. Press to flip.');
-      card.addEventListener('click', function () { flipped = !flipped; draw(); card.focus(); });
+      card.addEventListener('click', function () {
+        flipped = !flipped;
+        draw();
+        // draw replaces the old element; keep the new card focused for
+        // repeated keyboard activation.
+        box.querySelector('.ss-flash').focus();
+      });
       box.append(card);
       var s = $('ss-flash-star');
       if (s) s.textContent = c.star ? 'Unstar' : 'Star';
@@ -173,9 +184,24 @@
         var b = btn('Star', function () {
           var list = visible();
           if (!list[i]) return;
-          list[i].star = !list[i].star;
-          save(deck);
-          draw();
+          var card = list[i];
+          try {
+            current = lib.setStar(current.id, card.id, !card.star);
+            // Keep this sitting's shuffled order, but use the latest cards
+            // and append any cards another tab added.
+            var fresh = new Map(current.cards.map(function (c) { return [c.id, c]; }));
+            deck = deck.flatMap(function (c) {
+              if (!fresh.has(c.id)) return [];
+              var next = fresh.get(c.id);
+              fresh.delete(c.id);
+              return [next];
+            }).concat(Array.from(fresh.values()));
+            $('ss-set-title').textContent = current.title;
+            $('ss-set-count').textContent = current.cards.length + ' cards';
+            draw();
+          } catch (e) {
+            info.textContent = e.message;
+          }
         });
         b.id = 'ss-flash-star';
         return b;
@@ -195,13 +221,6 @@
       })
     );
     stage.append(el('p', 'small muted', 'Press the card to flip it. With a card focused, Space or Enter flips.'));
-    function save(list) {
-      // stars live on the set, the shuffled order is only for this sitting
-      var byId = {};
-      list.forEach(function (c) { byId[c.id] = c; });
-      current.cards.forEach(function (c) { if (byId[c.id]) c.star = byId[c.id].star; });
-      try { lib.update(current.id, { cards: current.cards }); } catch (e) { info.textContent = e.message; }
-    }
     draw();
   }
 
@@ -432,12 +451,25 @@
       el('p'),
       btn('Save changes', function () {
         var r = S.parseTerms(ta.value);
-        // keep the star on cards whose term is unchanged
-        var stars = {};
-        current.cards.forEach(function (c) { if (c.star) stars[c.t + '\u0001' + c.d] = 1; });
-        r.cards.forEach(function (c) { c.star = !!stars[c.t + '\u0001' + c.d]; });
+        // Preserve the identity and star of each unchanged term/meaning
+        // pair, including duplicates with independent starred states.
+        var previous = new Map();
+        function pair(c) { return JSON.stringify([c.t, c.d]); }
+        current.cards.forEach(function (c) {
+          var k = pair(c);
+          if (!previous.has(k)) previous.set(k, []);
+          previous.get(k).push(c);
+        });
+        r.cards.forEach(function (c) {
+          var matches = previous.get(pair(c));
+          if (matches && matches.length) {
+            var old = matches.shift();
+            c.id = old.id;
+            c.star = old.star;
+          }
+        });
         try {
-          current = lib.update(current.id, { title: title.value, cards: r.cards });
+          current = lib.update(current.id, { title: title.value, cards: r.cards }, current);
           $('ss-set-title').textContent = current.title;
           $('ss-set-count').textContent = current.cards.length + ' cards';
           msg.textContent = 'Saved ' + current.cards.length + ' cards' + (r.skipped ? ' (' + r.skipped + ' lines skipped).' : '.');
