@@ -1,0 +1,73 @@
+{
+  "method": "Normalized Hebrew word-sequence heuristic against current paired witness, NOT semantic or verified omission; editorial candidate only. Inline citations, variant spelling and segment differences can affect ratio.",
+  "screened": 5207,
+  "counts": {
+    "overlap<.65": 3,
+    "run>=40": 3,
+    "tail>=20": 1
+  },
+  "byTractate": {
+    "Zevachim": {
+      "overlap<.65": 1
+    },
+    "Moed Katan": {
+      "run>=40": 1,
+      "overlap<.65": 1
+    },
+    "Megillah": {
+      "run>=40": 2,
+      "tail>=20": 1,
+      "overlap<.65": 1
+    }
+  },
+  "risks": [
+    {
+      "tractate": "Zevachim",
+      "daf": "71a",
+      "englishEdition": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+      "vilnaNormalizedWords": 17,
+      "witnessNormalizedWords": 17,
+      "matchedWords": 11,
+      "normalizedOverlapRatio": 0.6471,
+      "unmatchedVilnaTail": 0,
+      "unmatchedWitnessTail": 0,
+      "largestUnmatchedVilnaRun": 3
+    },
+    {
+      "tractate": "Moed Katan",
+      "daf": "3a",
+      "englishEdition": "William Davidson Edition - English · CC-BY-NC (non-commercial)",
+      "vilnaNormalizedWords": 417,
+      "witnessNormalizedWords": 411,
+      "matchedWords": 152,
+      "normalizedOverlapRatio": 0.3645,
+      "unmatchedVilnaTail": 0,
+      "unmatchedWitnessTail": 254,
+      "largestUnmatchedVilnaRun": 215
+    },
+    {
+      "tractate": "Megillah",
+      "daf": "2a",
+      "englishEdition": "Daf Shevui · CC0",
+      "vilnaNormalizedWords": 520,
+      "witnessNormalizedWords": 517,
+      "matchedWords": 394,
+      "normalizedOverlapRatio": 0.7577,
+      "unmatchedVilnaTail": 0,
+      "unmatchedWitnessTail": 0,
+      "largestUnmatchedVilnaRun": 49
+    },
+    {
+      "tractate": "Megillah",
+      "daf": "14b",
+      "englishEdition": "Daf Shevui · CC0",
+      "vilnaNormalizedWords": 453,
+      "witnessNormalizedWords": 295,
+      "matchedWords": 292,
+      "normalizedOverlapRatio": 0.6446,
+      "unmatchedVilnaTail": 113,
+      "unmatchedWitnessTail": 0,
+      "largestUnmatchedVilnaRun": 113
+    }
+  ]
+}

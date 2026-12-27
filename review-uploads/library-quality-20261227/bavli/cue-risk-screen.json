@@ -1,0 +1,101 @@
+{
+  "method": "Project cue-rule heuristic: exact Hebrew marker at range start with differing role; quoted markers, role nuance and mixed clauses can cause false positives. Not semantic review.",
+  "counts": {
+    "main start role cue": 2204,
+    "upload start role cue": 2229,
+    "main risk": 116,
+    "upload risk": 121,
+    "main risk with missing QA": 11,
+    "upload risk with missing QA": 11
+  },
+  "risks": [
+    {
+      "tractate": "Yevamot",
+      "daf": "8a",
+      "start": "g272",
+      "end": "g285",
+      "expectedCue": "question",
+      "actual": "answer"
+    },
+    {
+      "tractate": "Yevamot",
+      "daf": "47b",
+      "start": "g301",
+      "end": "g306",
+      "expectedCue": "question",
+      "actual": "answer"
+    },
+    {
+      "tractate": "Yevamot",
+      "daf": "60a",
+      "start": "g269",
+      "end": "g289",
+      "expectedCue": "question",
+      "actual": "proof"
+    },
+    {
+      "tractate": "Yevamot",
+      "daf": "109b",
+      "start": "g142",
+      "end": "g162",
+      "expectedCue": "question",
+      "actual": "answer"
+    },
+    {
+      "tractate": "Sanhedrin",
+      "daf": "20a",
+      "start": "g426",
+      "end": "g448",
+      "expectedCue": "attack",
+      "actual": "defense"
+    },
+    {
+      "tractate": "Sanhedrin",
+      "daf": "28a",
+      "start": "g295",
+      "end": "g308",
+      "expectedCue": "question",
+      "actual": "proof"
+    },
+    {
+      "tractate": "Sanhedrin",
+      "daf": "56a",
+      "start": "g350",
+      "end": "g369",
+      "expectedCue": "question",
+      "actual": "proof"
+    },
+    {
+      "tractate": "Sanhedrin",
+      "daf": "58b",
+      "start": "g269",
+      "end": "g278",
+      "expectedCue": "question",
+      "actual": "answer"
+    },
+    {
+      "tractate": "Sanhedrin",
+      "daf": "65b",
+      "start": "g84",
+      "end": "g102",
+      "expectedCue": "attack",
+      "actual": "answer"
+    },
+    {
+      "tractate": "Shevuot",
+      "daf": "4b",
+      "start": "g88",
+      "end": "g111",
+      "expectedCue": "question",
+      "actual": "answer"
+    },
+    {
+      "tractate": "Chullin",
+      "daf": "140a",
+      "start": "g329",
+      "end": "g355",
+      "expectedCue": "question",
+      "actual": "proof"
+    }
+  ]
+}
