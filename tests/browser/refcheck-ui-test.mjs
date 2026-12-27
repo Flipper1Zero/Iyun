@@ -96,6 +96,12 @@ ok('a verified Chumash verse is checked in its displayed Hebrew line',
   (await page.getAttribute('#rc-else a','href')).includes('seg=1'),t);
 t = await run('Bereishit 1:2','בראשית ברא אלהים');
 ok('a quotation from another verse does not match the requested line',/Not found/.test(t),t);
+t = await run('Yerushalmi Berachos 6:2','בירך על פירות האילן בורא פרי האדמה');
+ok('a halachah of the Yerushalmi is checked in its own lines',/Found word for word/.test(t) && (await page.getAttribute('#rc-else a','href')).includes('halakhah=2'),t);
+t = await run('Yerushalmi Berachos 6:3','בירך על פירות האילן בורא פרי האדמה');
+ok('and words of another halachah are not found in it',!/Found word for word/.test(t),t);
+t = await run('Yerushalmi Berachos 6:9','בירך על פירות');
+ok('a halachah that is not there is said so',/no halachah 9/.test(t),t);
 t = await run('Shabbat 2a', 'קורין את שמע');
 ok(
   'a tractate this library holds is checked too',

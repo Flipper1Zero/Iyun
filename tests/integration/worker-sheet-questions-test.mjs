@@ -2,9 +2,10 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { freePort } from '../../scripts/lib/free-port.mjs';
+import { spawnTree } from '../../scripts/lib/spawn-tree.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const wrangler = path.join(root, 'node_modules/.bin/wrangler');
 let failed = 0,
@@ -19,7 +20,7 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'worker-sq-'));
 ok('migrations apply', spawnSync(wrangler, ['d1', 'migrations', 'apply', 'DB', '--local', '--persist-to', dir], { cwd: root }).status === 0);
 const port = await freePort(),
   base = 'http://127.0.0.1:' + port;
-const w = spawn(wrangler, ['dev', '--local', '--port', String(port), '--inspector-port', String(await freePort()), '--persist-to', dir, '--var', 'CLASSROOMS_ENABLED:1', '--var', 'SHEET_QUESTIONS_ENABLED:1'], { cwd: root, stdio: 'ignore' });
+const w = spawnTree(wrangler, ['dev', '--local', '--port', String(port), '--inspector-port', String(await freePort()), '--persist-to', dir, '--var', 'CLASSROOMS_ENABLED:1', '--var', 'SHEET_QUESTIONS_ENABLED:1'], { cwd: root, stdio: 'ignore' });
 try {
   for (let i = 0; i < 120; i++) {
     try {

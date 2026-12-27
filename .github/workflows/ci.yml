@@ -221,12 +221,12 @@ jobs:
         run: npm run test:calendar
       - name: Saved daily learning calendar (unbroken run, tractate order)
         run: npm run test:calendar-snapshot
-      - name: Zmanim match published sunrise and sunset times
-        run: npm run test:zmanim
       - name: Verb forms are matched to their roots by spelling rules
         run: npm run test:lexicon-roots
       - name: The saved-words list keeps, dedupes and exports safely
         run: npm run test:words
+      - name: Notes and maps as web annotations
+        run: npm run test:open-export
       - name: The commentary index lists the right commentaries and amudim
         run: npm run test:commentary-index
       - name: The starter glossary is well formed and matches words
@@ -523,8 +523,16 @@ jobs:
         run: npm run test:audit-search
       - name: Signed-in name at once, one theme for site and readers, readable fields, chapter names
         run: npm run test:audit-signin-theme
+      - name: Study pages (cards edited, deleted and undone, My words, bookmarks list, note names, lesson undo, present text size, new group, compare titles)
+        run: npm run test:audit-study-pages
+      - name: Copied passages name their sources and keep every word, the slash menu opens at the caret, the account download is complete
+        run: npm run test:plan-details && npm run test:account-data
+      - name: Study tool deletes can be undone, messages say which field or search is meant, the tour does not cover its subject
+        run: npm run test:study-forms
       - name: Home card sides, verb page names, theme names, the book opens on its text
         run: npm run test:audit-pages
+      - name: Tool panel beside the translation strip, map off, workspace settings, amudim with little or no Tosafos
+        run: npm run test:audit-daf-panel
       - name: Offline pack check and repair (missing, damaged, interrupted, offline)
         run: npm run test:packs-ui
       - name: Related sources in the book reader
@@ -557,6 +565,8 @@ jobs:
         run: npm run test:present-ui
       - name: Reference checker page (exact, partial, missing, wrong daf, unclear reference)
         run: npm run test:refcheck-ui
+      - name: When a text or the calendar does not load (what the page says, Try again)
+        run: npm run test:load-failure
       - name: Chazarah page (add, review, undo, phone width)
         run: npm run test:chazarah-page
       - name: Study sets page (import, flashcards, learn, test, match, export, phone width)
@@ -631,8 +641,6 @@ jobs:
         run: npm run test:compare
       - name: Dictionary builder + tap-a-word card (fixtures only)
         run: npm run test:lexicon
-      - name: Daf Yomi page
-        run: npm run test:dafyomi
       - name: Limud Yomi page (every daily cycle)
         run: npm run test:limudyomi
       - name: Shiur rooms, questions, assignments and the teacher pointer

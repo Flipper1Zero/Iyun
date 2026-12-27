@@ -41,7 +41,7 @@
     ['II Chronicles', 36],
   ];
   var NACH_START = Date.UTC(2007, 10, 1);
-  // amud yomi (dirshu): began 16 october 2023, one amud a day through shas as printed (5,406 amudim, starting each tractate at 2a), then starts again at berachot 2a
+  // amud yomi (dirshu): began 16 october 2023, one amud a day through shas as printed (5,406 amudim, starting at 2a except for the three that run on from meilah), then starts again at berachot 2a
   var SHAS = [
     ['Berachot', 125],
     ['Shabbat', 312],
@@ -84,6 +84,8 @@
     ['Midot', 8],
     ['Niddah', 143],
   ];
+  // meilah ends on 22a, and the small tractates printed after it carry its numbers on: kinnim 22b to 25a, tamid 25b to 33b, midot 34a to 37b. Counted here in amudim after 2a
+  var OFFSET = { Kinnim: 41, Tamid: 47, Midot: 64 };
   var AMUD_START = Date.UTC(2023, 9, 16);
   // the cycle's tractate names where this site spells them differently
   var SITE_NAME = {
@@ -124,6 +126,7 @@
     for (var i = 0; i < SHAS.length; i++) {
       if (n < SHAS[i][1]) {
         var name = SHAS[i][0];
+        n += OFFSET[name] || 0;
         return {
           tractate: SITE_NAME[name] || name,
           cycleName: name,

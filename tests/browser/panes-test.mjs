@@ -182,6 +182,13 @@ try {
   await bp.goto(BASE + '/gemara.html?tractate=Berakhot&daf=3a');
   await bp.waitForTimeout(1000);
   ok('a valid daf link has no persistent notice', (await bp.$('#dafMissingNote')) === null);
+  // the ways people write a daf: these used to open 2a and say that the daf was not in the edition
+  for (const [typed, tractate, want] of [['5', 'Berakhot', '5a'], ['3B', 'Shabbat', '3b'], ['7:', 'Shabbat', '7b'], ['7.', 'Berakhot', '7a']]) {
+    await bp.goto(BASE + '/gemara.html?tractate=' + tractate + '&daf=' + encodeURIComponent(typed));
+    await bp.waitForFunction(() => /\d[ab]/.test(document.title));
+    const at = await bp.evaluate(() => ({ title: document.title, daf: new URLSearchParams(location.search).get('daf'), note: !!document.getElementById('dafMissingNote') }));
+    ok('daf=' + typed + ' opens ' + want, at.title.includes(' ' + want + ' ') && at.daf === want && !at.note, JSON.stringify(at));
+  }
   ok(
     'a valid daf link shows no notice',
     (await bp.evaluate(() => document.getElementById('toast').textContent)) === ''
@@ -203,6 +210,71 @@ try {
   await rp.waitForTimeout(1000);
   ok('a different daf starts at the top', (await rp.evaluate(() => window.scrollY)) === 0);
   await rp.close();
+  // the Map button and the amud arrows stand beside the text, with the control center closed and open, in the daf and in the reading view
+  console.log('Buttons beside the daf');
+  const gp = await d.newPage();
+  await gp.goto(BASE + '/gemara.html?tractate=Shabbat&daf=10a');
+  await gp.waitForSelector('#colMain .w', { timeout: 20000 });
+  const covered = () =>
+    gp.evaluate(() =>
+      [...document.querySelectorAll('.fab-annotate, .page-rail')]
+        .filter((e) => e.getClientRects().length)
+        .flatMap((e) => {
+          const r = e.getBoundingClientRect();
+          const n = [...document.querySelectorAll('.w, .cw')].filter((x) => {
+            const q = x.getBoundingClientRect();
+            return q.width && q.left < r.right - 2 && q.right > r.left + 2 && q.top < r.bottom - 2 && q.bottom > r.top + 2;
+          }).length;
+          return n ? [(e.id || e.className) + ' over ' + n + ' words'] : [];
+        })
+    );
+  for (const view of ['daf', 'reading']) {
+    const found = [];
+    let seen = 0;
+    for (const open of [false, true]) {
+      await gp.evaluate(([v, o]) => {
+        document.body.classList.contains('reading-mode') !== (v === 'reading') && document.querySelector(v === 'reading' ? '#qsReading' : '#qsDafView').click();
+        document.body.classList.contains('control-hidden') === o && document.querySelector('#controlToggle').click();
+      }, [view, open]);
+      for (const w of [910, 1024, 1280, 1440, 1920]) {
+        await gp.setViewportSize({ width: w, height: 800 });
+        await gp.waitForTimeout(350);
+        seen += await gp.evaluate(() => (document.querySelector('.fab-annotate').getClientRects().length ? 1 : 0));
+        // the page is laid out again after a resize, which takes longer on a busy machine
+        let over = await covered();
+        for (let i = 0; over.length && i < 15; i++) {
+          await gp.waitForTimeout(200);
+          over = await covered();
+        }
+        found.push(...over.map((c) => `${w}${open ? ' open' : ''}: ${c}`));
+      }
+    }
+    ok(`the Map button and the amud arrows cover no word (${view}, 910 to 1920, control center closed and open)`, seen === 10 && !found.length, seen + ' ' + found.join('; '));
+  }
+  await gp.close();
+  // a link to one pasuk or mishnah opens on it, also after the targum and the commentaries were laid out beside the text
+  console.log('Link to one line of a book');
+  for (const [size, where] of [[{ width: 1280, height: 900 }, 'desktop'], [{ width: 390, height: 844 }, 'phone']])
+    for (const [name, query, line] of [['a pasuk', 'name=Bereishit&category=Tanach&ref=44&seg=18', 17], ['a mishnah', 'name=Shabbat&category=Mishnah&ref=1&seg=9', 8]]) {
+      const lp = await d.newPage();
+      await lp.setViewportSize(size);
+      await lp.goto(BASE + '/book.html?' + query);
+      const at = '.verse[data-segment="' + line + '"]';
+      await lp.waitForSelector(at, { timeout: 20000 });
+      await lp.waitForTimeout(2000);
+      const top = () => lp.$eval(at, (e) => Math.round(e.getBoundingClientRect().top));
+      const y = await top();
+      ok(`${name} is in view when its link opens (${where})`, y > 40 && y < size.height * 0.75, String(y));
+      if (where === 'desktop') {
+        await lp.mouse.move(400, 500);
+        await lp.mouse.wheel(0, -300);
+        await lp.waitForTimeout(400);
+        await lp.evaluate(() => (document.querySelector('#bookText').style.paddingBottom = '90px'));
+        await lp.waitForTimeout(400);
+        ok(`and it lets go when the reader scrolls (${name})`, (await top()) > y + 150, y + ' then ' + (await top()));
+      }
+      await lp.close();
+    }
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await d.close();
   await ctx.close();

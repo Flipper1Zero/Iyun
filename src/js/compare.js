@@ -129,8 +129,9 @@
       Object.keys(titles)
         .sort()
         .forEach(function (t) {
+          // the names shown everywhere else on the site; the library's own titles still open when typed
           var o = document.createElement('option');
-          o.value = t;
+          o.value = window.IYUN_DISPLAY ? window.IYUN_DISPLAY.title(t) : t;
           list.appendChild(o);
         });
     })
@@ -149,17 +150,24 @@
   }
   $('pick').addEventListener('submit', function (e) {
     e.preventDefault();
-    var title = $('pickTitle').value.trim();
+    var typed = $('pickTitle').value.trim();
     if (!titles) {
       say('compare.loading', 'The library is still loading, try again in a second.');
       return;
     }
-    if (!titles[title]) {
+    var found = window.IYUN_REF.titles(typed, Object.keys(titles));
+    if (!found.length) {
       say('compare.unknown', 'That title is not in the library. Pick one from the list.');
       return;
     }
+    if (found.length > 1) {
+      // more than one book goes by that name, so nothing is guessed
+      say('compare.several', 'More than one title goes by that name. Type the full one:');
+      $('pickMsg').append(' ' + found.slice(0, 6).join('; '));
+      return;
+    }
     say();
-    state.b = addressFor(title);
+    state.b = addressFor(found[0]);
     show('b');
     syncUrl();
   });

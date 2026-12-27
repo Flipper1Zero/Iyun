@@ -23,7 +23,7 @@ const PAGES = {
   gemara: '/gemara.html?tractate=Berakhot&daf=2a',
   chumash: '/book.html?name=Genesis&category=Tanach&ref=1',
   rambam: '/book.html?name=Mishneh%20Torah%2C%20Foundations%20of%20the%20Torah&category=Halacha&group=Popular&ref=1',
-  'daf-yomi': '/daf-yomi.html',
+  'limud-yomi': '/limud-yomi.html',
   notes: '/notes.html',
   chavruta: '/chavruta.html',
   write: '/write.html',

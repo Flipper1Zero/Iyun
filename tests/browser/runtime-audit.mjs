@@ -29,7 +29,7 @@ for (let i=0;i<pages.length;i++) {
   if (pages[i].startsWith('gemara.html?')) pages[i]+='&dafShards=0';
 }
 pages.push('gemara.html?tractate=Berakhot&daf=46a','gemara.html?tractate=Shabbat&daf=10b');
-const keyPages = new Set(['index.html','gemara.html','book.html','chazarah.html','daf-yomi.html']);
+const keyPages = new Set(['index.html','gemara.html','book.html','chazarah.html','limud-yomi.html']);
 const delay = ms => new Promise(r=>setTimeout(r,ms));
 // only Chromium can report which bytes of a script or style ran; other engines still do every load, check and interaction
 const canCover = chromium.name() === 'chromium';

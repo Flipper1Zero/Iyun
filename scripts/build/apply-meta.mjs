@@ -26,6 +26,10 @@ const pages = {
       'Every Bavli tractate in the traditional Vilna page layout: Gemara with Rashi and Tosafos, synced English where available, search, bookmarks and notes.' +
       UNOFFICIAL,
   },
+  'contact.html': {
+    title: 'Contact · Iyun',
+    desc: 'Write to the people who run Iyun: a question, a mistake in a text, a bug, an idea or help with your account.',
+  },
   'compare.html': {
     title: 'Compare sefarim · Iyun',
     desc: 'Read two texts side by side, each with its own place in the text.' + UNOFFICIAL,
@@ -35,12 +39,6 @@ const pages = {
     title: 'Markup · Iyun',
     desc:
       'Color-code words in Bereishit with semantic palettes and see the structure of the passage.' +
-      UNOFFICIAL,
-  },
-  'daf-yomi.html': {
-    title: 'Daf Yomi · Iyun',
-    desc:
-      'Today\u2019s Daf Yomi, the coming week, and what you have and have not learned recently.' +
       UNOFFICIAL,
   },
   'limud-yomi.html': {
@@ -103,7 +101,7 @@ const pages = {
   'wordlab.html': {
     title: 'Word Lab · Iyun',
     desc:
-      'Words you saved from the dictionary, with the meaning you chose, your own notes and where you met each word, and practice cards in Chazarah.' +
+      'The words you saved, with their meaning, your own notes and where you met each word, and practice cards in Chazarah.' +
       UNOFFICIAL,
   },
   'refcheck.html': {

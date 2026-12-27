@@ -87,6 +87,30 @@ try {
     ok(width + ': the text had the free width, up to the width of the page', wide > o.page || wide === 1080, wide + ' ' + o.page);
     ok(width + ': open, the panel, the apps button and the strip stay clear of each other', o.strip <= o.fab[0] && o.fab[1] <= o.panel && o.sideways <= 0, JSON.stringify(o));
   }
+  // the chapter list and the strip under the text do not share a place, with the panel closed or open
+  for (const width of [820, 1024, 1200, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(BASE + '/book.html?name=Genesis&category=Tanach&ref=1');
+    await page.waitForSelector('.bk-row, .verse');
+    const covered = () =>
+      page.evaluate(() => {
+        const list = document.querySelector('.sections');
+        list.scrollTop = list.scrollHeight;
+        const strip = document.querySelector('.translation-strip').getBoundingClientRect(),
+          links = [...list.querySelectorAll('a')].filter((a) => {
+            const r = a.getBoundingClientRect(),
+              at = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            return r.bottom <= innerHeight && r.top >= 60 && at && !a.contains(at);
+          });
+        return { covered: links.map((a) => a.textContent), all: list.querySelectorAll('a').length, wide: Math.round(strip.width) };
+      });
+    const closed = await covered();
+    ok(width + ': every chapter in the list can be reached', closed.all >= 50 && !closed.covered.length && closed.wide > 400, JSON.stringify(closed));
+    if (width < 1151) continue; // there the panel lies over the page
+    await page.click('#settingsToggle');
+    const open = await covered();
+    ok(width + ': also with the panel open', !open.covered.length && open.wide > 400, JSON.stringify(open));
+  }
 } finally {
   await b.close();
   srv.kill();

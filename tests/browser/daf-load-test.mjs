@@ -115,6 +115,35 @@ try {
       grab('daf-palette.js') === grab('daf-data.js')
     );
   }
+  // the page stands in its own colours while the daf is on its way: the default page, a theme picked on the site, and one kept only by the reader
+  for (const [name, key, value] of [
+    ['nothing chosen', 'x', {}],
+    ['the blue site theme', 'iyun.workspace.appearance.v1', { theme: 'blue', themePicked: true }],
+    ['night', 'iyun.workspace.appearance.v1', { theme: 'night', themePicked: true }],
+    ['sepia', 'iyun.workspace.appearance.v1', { theme: 'sepia', themePicked: true }],
+    ['a theme kept by the reader', 'iyun.daf.prefs.v4', { theme: 'night' }],
+  ]) {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    await ctx.addInitScript(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [key, value]);
+    const page = await ctx.newPage();
+    let release;
+    const held = new Promise((r) => (release = r));
+    await page.route(/\/(gemara|daf-data|daf-loader)\.js|\/texts\//, async (route) => {
+      await held;
+      await route.continue().catch(() => {});
+    });
+    await page.goto(BASE + '/gemara.html?tractate=Shabbat&daf=10a', { waitUntil: 'commit' });
+    await page.waitForSelector('.loading-note', { state: 'attached' });
+    await page.waitForTimeout(300);
+    const paint = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const before = await paint();
+    release();
+    await page.waitForSelector('#colMain .w', { timeout: 20000 });
+    await page.waitForTimeout(400);
+    const after = await paint();
+    ok('the page waits in the colours of the daf (' + name + ')', before === after, before + ' then ' + after);
+    await ctx.close();
+  }
   ok(
     'the other spelling gets the same annotations as Berakhot',
     counts['Berakhot'] > 0 && counts['Berachos (another spelling)'] === counts['Berakhot'],

@@ -224,7 +224,8 @@ try {
     await page.goto(BASE + '/book.html?name=Genesis&category=Tanach&ref=1&seg=2');
     await page.waitForSelector('.bk-row', { timeout: 15000 });
     await page.waitForTimeout(800);
-    const sb = await page.evaluate(() => window.__sb);
+    // 'instant' is the jump that holds a linked line in place while the page is laid out: it never glides, whatever the setting
+    const sb = (await page.evaluate(() => window.__sb)).filter((x) => x !== 'instant');
     ok(
       'scripted scroll uses ' + want + ' with motion ' + reduce,
       sb.length > 0 && sb.every((b) => b === want),
@@ -241,7 +242,7 @@ try {
       hasTouch: true,
     });
     const page = await ctx.newPage();
-    for (const url of ['index.html', 'about.html', 'daf-yomi.html', 'compare.html']) {
+    for (const url of ['index.html', 'about.html', 'limud-yomi.html', 'compare.html']) {
       await page.goto(BASE + '/' + url);
       await page.waitForTimeout(500);
       const small = await page.evaluate(() =>
@@ -352,7 +353,7 @@ try {
       } catch (e) {}
     });
     const page = await ctx.newPage();
-    for (const url of ['index.html', 'about.html', 'daf-yomi.html', 'privacy.html']) {
+    for (const url of ['index.html', 'about.html', 'limud-yomi.html', 'privacy.html']) {
       await page.goto(BASE + '/' + url);
       await page.waitForTimeout(500);
       const r = await page.evaluate(() => ({
@@ -572,7 +573,7 @@ try {
     );
     await ctx.close();
   }
-  // sheet templates: a hevruta worksheet and a shiur outline add their prompts as text blocks, fill an empty title, and never overflow the sheet
+  // sheet templates: a chavruta worksheet and a shiur outline add their prompts as text blocks, fill an empty title, and never overflow the sheet
   {
     const ctx = await browser.newContext({
       viewport: { width: 390, height: 800 },
@@ -591,7 +592,7 @@ try {
     await page.click('#addTemplate');
     const area = await page.$$eval('#blocks textarea', (t) => t.map((x) => x.value));
     ok(
-      'the hevruta worksheet adds eight prompts as text blocks, from the first read to a question for next time',
+      'the chavruta worksheet adds eight prompts as text blocks, from the first read to a question for next time',
       area.length === 8 &&
         /^Before you read:/.test(area[0]) &&
         /^The question:/.test(area[3]) &&
@@ -600,7 +601,7 @@ try {
     );
     ok(
       'and sets the title when it was empty',
-      (await page.inputValue('#sheetTitle')) === 'Hevruta worksheet'
+      (await page.inputValue('#sheetTitle')) === 'Chavruta worksheet'
     );
     await page.fill('#sheetTitle', 'My own title');
     await page.selectOption('#sheetTemplate', 'shiur');
@@ -923,6 +924,40 @@ try {
     await page.click('text=Review in Chazarah');
     await page.waitForSelector('#chz-start');
     ok('the link opens Chazarah with the card in it', /4 /.test(await page.textContent('#chz-summary')) || /new/.test(await page.textContent('#chz-summary')));
+    await ctx.close();
+  }
+  // the book page while its text is still on the way: on a phone the Control Center once covered it until the scripts ran, and the credit and the buttons jumped when the text came (IY-T120)
+  for (const width of [390, 1280]) {
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width, height: 844 } });
+    const page = await ctx.newPage();
+    const held = [];
+    let hold = true;
+    await page.route(/\/(book\.js|texts\/b\/)/, (r) => (hold ? held.push(r) : r.continue()));
+    await page.addInitScript(() => {
+      window.__shift = 0;
+      if (PerformanceObserver.supportedEntryTypes.includes('layout-shift'))
+        new PerformanceObserver((l) => l.getEntries().forEach((e) => (window.__shift += e.hadRecentInput ? 0 : e.value))).observe({ type: 'layout-shift', buffered: true });
+    });
+    await page.goto(BASE + '/book.html?name=Bereishit&category=Tanach', { waitUntil: 'commit' });
+    await page.waitForSelector('#bookTitle');
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.reader-tools')).display === 'flex');
+    await page.waitForTimeout(400);
+    const spots = () => page.evaluate(() => ['findToggle', 'citeBtn', 'shareBtn', 'sheetBtn'].map((id) => { const r = document.getElementById(id).getBoundingClientRect(); return Math.round(r.x) + ',' + Math.round(r.y); }).join(' '));
+    ok(width + 'px: the Control Center does not cover the page while it loads', await page.locator('#controls').isHidden());
+    ok(width + 'px: the credit waits for the text', !(await page.locator('.attribution').isVisible()));
+    ok(width + 'px: a button that is not ready is not offered', !(await page.locator('#commentToggle').isVisible()));
+    const before = await spots();
+    hold = false;
+    for (const r of held) await r.continue();
+    await page.waitForSelector('.bk-row');
+    await page.waitForSelector('#commentToggle:visible');
+    await page.waitForTimeout(500);
+    const after = await spots();
+    ok(width + 'px: the buttons stay where they were when the text comes', before === after, before + ' / ' + after);
+    ok(width + 'px: the credit is there with the text', await page.locator('.attribution').isVisible());
+    // on a wide page Onkelos and Rashi open the verses up as each arrives, so only the phone is held to the figure
+    const shift = await page.evaluate(() => window.__shift);
+    if (width === 390) ok(width + 'px: the page hardly moves while loading', shift < 0.1, shift.toFixed(3));
     await ctx.close();
   }
 } catch (e) {

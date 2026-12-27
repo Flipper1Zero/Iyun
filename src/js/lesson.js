@@ -79,6 +79,17 @@
       )
     );
   }
+  // puts back a lesson that was just deleted, in its old place and with its old date
+  function restore(storage, l, index) {
+    var c = clean(l),
+      list = load(storage);
+    if (!c) return false;
+    if (list.some(function (x) { return x.id === c.id; })) return true;
+    if (list.length >= MAX_LESSONS) return false;
+    list.splice(Math.max(0, Math.min(index, list.length)), 0, c);
+    storage.setItem(KEY, JSON.stringify(list));
+    return true;
+  }
   // a copy to reuse as a template, new id and a title that says it is a copy
   function duplicate(l, id) {
     var c = clean(l);
@@ -175,6 +186,7 @@
     load: load,
     save: save,
     remove: remove,
+    restore: restore,
     duplicate: duplicate,
     move: move,
     totalMinutes: totalMinutes,

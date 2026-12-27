@@ -41,7 +41,7 @@ run('review-record.mjs', {
   kind: 'ai-check',
   tractate: 'Berakhot',
   daf: '2a',
-  actor: 'ChatGPT',
+  actor: 'AI check',
   verdict: 'agrees',
 });
 assert.equal(rec().status, 'draft', 'an AI check must never approve a daf');
@@ -62,7 +62,7 @@ fails(
     kind: 'ai-check',
     tractate: 'Berakhot',
     daf: '2a',
-    actor: 'ChatGPT',
+    actor: 'AI check',
     verdict: 'issues',
     issues: [{ range: 999, problem: 'role' }],
   },
@@ -74,7 +74,7 @@ fails(
     kind: 'ai-check',
     tractate: 'Berakhot',
     daf: '2a',
-    actor: 'ChatGPT',
+    actor: 'AI check',
     verdict: 'agrees',
     issues: [{ range: 0, problem: 'role' }],
   },
@@ -82,7 +82,7 @@ fails(
 );
 fails(
   'review-record.mjs',
-  { kind: 'approved', tractate: 'Berakhot', daf: '2a', actor: 'ChatGPT', verdict: 'agrees' },
+  { kind: 'approved', tractate: 'Berakhot', daf: '2a', actor: 'AI check', verdict: 'agrees' },
   'kind must be'
 );
 assert.equal(events().length, 1, 'refused checks are not recorded');
@@ -113,7 +113,7 @@ assert.equal(events().at(-1).kind, 'human-signoff');
 // reviewed dapim can't be ai checked again
 fails(
   'review-record.mjs',
-  { kind: 'ai-check', tractate: 'Berakhot', daf: '2a', actor: 'ChatGPT', verdict: 'agrees' },
+  { kind: 'ai-check', tractate: 'Berakhot', daf: '2a', actor: 'AI check', verdict: 'agrees' },
   'only drafts'
 );
 // x08: a second, different reviewer adds an independent signed sign-off to the same version, the first reviewer cannot count twice and an unsigned second sign-off is refused

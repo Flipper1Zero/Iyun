@@ -123,10 +123,15 @@
       }
       .banner {
         border: 1px solid #2fd06b88;
-        background: #0a3a2a99;
+        background: color-mix(in srgb, #2fd06b 14%, var(--pg-card));
+        color: var(--pg-ink);
         border-radius: 10px;
         padding: 10px 14px;
         margin: 10px 0;
+      }
+      .banner a,
+      #classCollectNote a {
+        text-decoration: underline;
       }
       .members {
         display: flex;

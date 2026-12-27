@@ -22,7 +22,7 @@
     chet: ['chet', 'het', 'cheis', 'chess', 'heth', 'khet'],
     tet: ['tet', 'tes', 'teis', 'teth'],
     yod: ['yod', 'yud', 'yodh'],
-    kaf: ['kaf', 'chaf', 'khaf', 'kof'],
+    kaf: ['kaf', 'chaf', 'khaf', 'kof', 'chof'],
     lamed: ['lamed', 'lamid', 'lamedh'],
     mem: ['mem'],
     nun: ['nun'],
@@ -33,7 +33,7 @@
     qof: ['qof', 'kuf', 'kof', 'quf', 'koof'],
     resh: ['resh', 'reish', 'raysh'],
     shin: ['shin', 'sin'],
-    tav: ['tav', 'sav', 'taf', 'tof', 'tuv', 'saf', 'taw'],
+    tav: ['tav', 'sav', 'taf', 'tof', 'tuv', 'saf', 'taw', 'sof', 'sov'],
   };
   function key(s) {
     return String(s || '')

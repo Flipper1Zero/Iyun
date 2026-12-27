@@ -81,14 +81,22 @@ ok(
 // walk the whole cycle: every amud once, tractates in order, only three tractates this site lacks
 let seen = 0,
   off = [];
-const names = new Set();
+const names = new Set(),
+  ends = {};
 for (let i = 0; i < 5406; i++) {
   const d = new Date(Date.UTC(2023, 9, 16) + i * 864e5),
     r = C.amudYomi(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
   seen++;
   names.add(r.tractate);
+  (ends[r.cycleName] = ends[r.cycleName] || [r.daf + r.side])[1] = r.daf + r.side;
   if (!r.onSite && !off.includes(r.cycleName)) off.push(r.cycleName);
 }
+// the small tractates after meilah carry its page numbers on, as printed (IY-T156)
+ok(
+  'kinnim, tamid and midot run on from meilah, and the next begins again at 2a',
+  ['Meilah', 'Kinnim', 'Tamid', 'Midot', 'Niddah'].map((n) => (ends[n] || []).join('-')).join(' ') === '2a-22a 22b-25a 25b-33b 34a-37b 2a-73a',
+  JSON.stringify(ends)
+);
 ok('a full cycle visits 5,406 distinct days', seen === 5406);
 ok(
   'the readings not on this site are only Shekalim, Kinnim and Midot',

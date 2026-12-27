@@ -18,6 +18,58 @@
       .replace(/\s+/g, ' ')
       .trim();
   }
+  // the text as printed, for the snippets: only tags, entities and vowels are taken out, so an abbreviation keeps its marks (א"ר, רש"י); normalize() of this is normalize() of the text itself
+  function displayHe(text) {
+    var t = String(text || '');
+    if (t.normalize) t = t.normalize('NFKC');
+    return t
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/&#?\w+;/g, ' ')
+      .replace(/[\u05BE\u05C0\u05C3]/g, ' ')
+      .replace(/[\u0591-\u05C7]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  // normalize() letter by letter with where each kept letter stands in the shown text, as normalizeEnMap does for english; text from an index of bare letters comes out as it went in
+  function normalizeHeMap(shown) {
+    var parts = [],
+      map = [],
+      space = true,
+      isLetter = function (code) {
+        return code >= 0x5d0 && code <= 0x5ea;
+      },
+      isMark = function (code) {
+        return code === 0x22 || code === 0x27 || code === 0x5f3 || code === 0x5f4 || code === 0x2018 || code === 0x2019 || code === 0x201c || code === 0x201d;
+      };
+    for (var i = 0; i < shown.length; i++) {
+      var code = shown.charCodeAt(i);
+      if (isLetter(code)) {
+        parts.push(shown[i]);
+        map.push(i);
+        space = false;
+        continue;
+      }
+      // quote marks inside a word are dropped, anything else ends the word
+      if (isMark(code) && i && isLetter(shown.charCodeAt(i - 1))) {
+        var j = i;
+        while (isMark(shown.charCodeAt(j))) j++;
+        if (isLetter(shown.charCodeAt(j))) {
+          i = j - 1;
+          continue;
+        }
+      }
+      if (!space) {
+        parts.push(' ');
+        map.push(i);
+        space = true;
+      }
+    }
+    if (parts[parts.length - 1] === ' ') {
+      parts.pop();
+      map.pop();
+    }
+    return { text: parts.join(''), map: map };
+  }
   function wordsOf(text) {
     var n = normalize(text);
     return n ? n.split(' ') : [];
@@ -300,7 +352,9 @@
   var LANGS = {
     he: {
       normalize: normalize,
-    NORMALIZER_VERSION: NORMALIZER_VERSION,
+      display: displayHe,
+      normalizeMap: normalizeHeMap,
+      NORMALIZER_VERSION: NORMALIZER_VERSION,
       wordsOf: wordsOf,
       queryWords: queryWords,
       shardKey: shardKey,
@@ -522,11 +576,13 @@
                 found = anyOrder ? L.findAllWords(text, anyOrder) : null,
                 at = anyOrder ? (found ? found.at : -1) : L.findPhrase(text, phrase),
                 len = anyOrder && found ? found.len : phrase.length;
-              // english matches are found in the normalized text and cut from the shown text
+              // matches are found in the normalized text and cut from the shown text
               if (at >= 0 && aligned) {
                 var end = aligned.map[at + len - 1] + 1;
                 at = aligned.map[at];
                 len = end - at;
+                // the mark that closes a shortened word (וכו', ר') belongs to it
+                if (lang !== 'en' && /['\u05F3\u2019]/.test(shown.charAt(at + len))) len++;
                 text = shown;
               }
               if (at >= 0) {

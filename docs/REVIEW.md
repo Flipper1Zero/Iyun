@@ -5,7 +5,7 @@ Every daf starts as a machine-assisted draft. A draft only becomes reviewed when
 | State       | Meaning                                                              |
 | ----------- | -------------------------------------------------------------------- |
 | reviewed    | a named person checked every range against the Hebrew and signed off |
-| AI-checked  | an AI (ChatGPT etc) checked it and agreed, still waiting on a person |
+| AI-checked  | an AI checked it and agreed, still waiting on a person |
 | AI flagged  | an AI checked it and listed problems, waiting on a person            |
 | draft       | nobody has checked it                                                |
 | not drafted | no markup yet                                                        |
@@ -26,7 +26,7 @@ The Hebrew text is never edited by any of this. Only the status fields of an ann
   "kind": "ai-check",
   "tractate": "Yoma",
   "daf": "77a",
-  "actor": "ChatGPT",
+  "actor": "AI check",
   "verdict": "agrees",
   "issues": [],
   "note": ""

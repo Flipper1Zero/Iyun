@@ -9,20 +9,6 @@
     var(--sky-nebula) center/1400px 1400px,
     linear-gradient(180deg, #05074a, #04063a 55%, #0a0540);
 }
-/* home page hero: use the generated sky instead of the plain dot grid */
-.space-bg .stars {
-  background: var(--sky-stars) 0 0/900px 900px;
-  opacity: 0.9;
-}
-.space-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--sky-nebula) center/1400px 1400px;
-  opacity: 0.55;
-  mix-blend-mode: screen;
-  pointer-events: none;
-}
 /* readers: night theme sits on the sky, day and sepia stay on plain paper */
 :root[data-theme='night'] body,
 body[data-theme='night'] {

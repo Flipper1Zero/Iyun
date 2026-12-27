@@ -283,10 +283,38 @@
     say('A copy was saved. You are now editing the copy.');
   });
   $('ls-delete').addEventListener('click', function () {
-    S.remove(localStorage, cur);
+    // what is on the page can be ahead of what was saved, so undo brings back both
+    var was = JSON.parse(JSON.stringify(model())),
+      list = S.load(localStorage),
+      index = list.findIndex(function (l) {
+        return l.id === was.id;
+      }),
+      saved = index >= 0 ? list[index] : null;
+    // an empty plan that was never saved has nothing to delete
+    if (!saved && !was.title.trim() && !was.blocks.length) return say('There is nothing to delete.');
+    try {
+      S.remove(localStorage, cur);
+    } catch (e) {
+      return say('Could not delete. Browser storage is full or blocked.');
+    }
     load(null);
     renderList();
-    say('Deleted.');
+    say((saved ? 'Deleted' : 'Cleared') + ' “' + (was.title.trim() || 'Untitled') + '”. ');
+    var undo = el('button', 'btn secondary', 'Undo');
+    undo.type = 'button';
+    undo.addEventListener('click', function () {
+      var back = false;
+      try {
+        back = !saved || S.restore(localStorage, saved, index);
+      } catch (e) {}
+      if (!back) return say('Could not bring it back. Browser storage or the collection is full.');
+      load(was);
+      renderList();
+      say('The lesson is back.');
+      $('ls-title').focus();
+    });
+    $('ls-msg').appendChild(undo);
+    undo.focus();
   });
   $('ls-print').addEventListener('click', function () {
     if (S.problems(model()).length) return say('Fix the problems listed above before printing.');

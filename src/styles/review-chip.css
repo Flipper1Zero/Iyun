@@ -28,6 +28,13 @@
   color: #7a4a00;
   border-color: #b9770e;
 }
+:root[data-theme='night'] .review-chip[data-state='reviewed'] {
+  color: #74dca0;
+  border-color: #74dca0;
+}
+:root[data-theme='night'] .review-chip:is([data-state='ai'], [data-state='flagged']) {
+  color: #ffd27a;
+}
 .review-chip::before {
   content: '';
   width: 8px;

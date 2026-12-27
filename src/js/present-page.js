@@ -47,6 +47,8 @@
       ol.appendChild(li);
     });
     $('pr-blocks').style.fontSize = sizes[size] + '%';
+    $('pr-smaller').disabled = size === 0;
+    $('pr-bigger').disabled = size === sizes.length - 1;
     $('pr-pos').textContent = 'Block ' + shown + ' of ' + view.blocks.length;
     $('pr-prev').disabled = shown <= 1;
     $('pr-next').disabled = shown >= view.blocks.length;
