@@ -1783,6 +1783,8 @@ export default {
   async fetch(req, env, ctx) {
     const p = new URL(req.url).pathname;
     try {
+      // The frozen V1 player is a local-only synthetic preview; there are no production assets or permissions yet.
+      if (p === '/api/shiur-v1' || p.startsWith('/api/shiur-v1/')) return fail(404, 'API route not found.');
       if (p.startsWith('/api/')) return await api(req, env);
       if (p === '/__upload') return await upload(req, env);
       if (p === '/__release') return await releaseUpload(req, env);

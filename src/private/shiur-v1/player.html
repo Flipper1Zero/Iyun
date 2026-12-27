@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Shiur player preview · Iyun</title>
+  <link rel="stylesheet" href="/api/shiur-v1/sample/player.css">
+  <script defer src="/api/shiur-v1/sample/iyun-shiur.js"></script>
+  <script defer src="/api/shiur-v1/sample/player.js"></script>
+</head>
+<body>
+  <main class="preview">
+    <header>
+      <p class="eyebrow">Iyun · private experimental preview</p>
+      <h1>Shiur player</h1>
+      <p id="preview-status" role="status" aria-live="polite">Checking access…</p>
+    </header>
+    <section id="player" hidden aria-labelledby="recording-title">
+      <p class="notice"><strong>Synthetic recording only.</strong> The audio is a tone, not a person speaking. The prepared words and explanations are made up for testing. No rabbi has approved the explanations.</p>
+      <h2 id="recording-title"></h2>
+      <p id="position"></p>
+      <audio id="audio" controls preload="metadata" aria-label="Clean synthetic recording"></audio>
+      <p class="muted">Clean recording · Original audio is not supplied with this synthetic fixture.</p>
+      <p class="muted" id="cuts"></p>
+      <section class="panel" aria-labelledby="current-heading">
+        <h3 id="current-heading">Current explanation</h3>
+        <p class="muted">Prepared computer explanation; not a verbatim transcript.</p>
+        <p id="explanation" class="explanation"></p>
+        <p id="explanation-he" lang="he" dir="rtl"></p>
+        <button type="button" id="evidence-button">Where is this from?</button>
+      </section>
+      <div class="columns">
+        <section class="panel" aria-labelledby="source-heading">
+          <h3 id="source-heading">Prepared text excerpts</h3>
+          <p id="source-version" class="muted"></p>
+          <p class="muted">Only excerpts in the sample. This does not verify any current library edition or highlight the live daf.</p>
+          <div id="source-pieces"></div>
+        </section>
+        <section class="panel" aria-labelledby="speech-heading">
+          <h3 id="speech-heading">What the transcript contains</h3>
+          <p class="muted">Synthetic transcript, not an authoritative record.</p>
+          <div id="transcript"></div>
+        </section>
+      </div>
+      <section class="panel" aria-labelledby="help-heading">
+        <h3 id="help-heading">Learning help</h3>
+        <div class="buttons">
+          <button type="button" id="lost-button">I'm lost</button>
+          <button type="button" id="last-button">What did he just say?</button>
+          <button type="button" id="return-button" hidden>Return to my place</button>
+          <button type="button" id="close-help" hidden>Close help</button>
+        </div>
+        <div id="help" hidden tabindex="-1" aria-labelledby="help-title">
+          <h4 id="help-title"></h4>
+          <div id="help-content"></div>
+        </div>
+        <p>Golem is resting. Prepared explanations, playback and help do not use a live AI.</p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
