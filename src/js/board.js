@@ -104,7 +104,42 @@
   function saveSources(storage, list) {
     storage.setItem(SKEY, JSON.stringify(cleanSources(list)));
   }
+
+  // Phase 1: continue writing legacy arrays, never replace an unrecognised record.
+  // Check the exact bytes rendered by the editor before a write (or account change).
+  // This is an optimistic guard, not a transaction with older uncoordinated tabs.
+  var OWNER = 'iyun.cloud.owner';
+  function snapshot(storage, key) {
+    var owner;
+    try {
+      owner = storage.getItem(OWNER);
+      var raw = storage.getItem(key),
+        parsed = JSON.parse(raw === null ? '[]' : raw);
+      if ((key !== KEY && key !== SKEY) || !Array.isArray(parsed) || storage.getItem(OWNER) !== owner)
+        return { valid: false, owner: owner, items: [] };
+      return { valid: true, key: key, raw: raw, owner: owner, items: key === KEY ? clean(parsed) : cleanSources(parsed) };
+    } catch (e) {
+      return { valid: false, owner: owner, items: [] };
+    }
+  }
+  function saveIfCurrent(storage, key, expected, list) {
+    if (!expected || !expected.valid || expected.key !== key) return 'unreadable';
+    if (key !== KEY && key !== SKEY) return 'unreadable';
+    try {
+      if (storage.getItem(OWNER) !== expected.owner) return 'owner';
+      var value = JSON.stringify(key === KEY ? clean(list) : cleanSources(list));
+      if (storage.getItem(key) !== expected.raw) return 'changed';
+      if (storage.getItem(OWNER) !== expected.owner) return 'owner';
+      storage.setItem(key, value);
+      return 'saved';
+    } catch (e) {
+      return 'storage';
+    }
+  }
   var api = {
+    OWNER: OWNER,
+    snapshot: snapshot,
+    saveIfCurrent: saveIfCurrent,
     SKEY: SKEY,
     MAX_SOURCES: MAX_SOURCES,
     cleanSources: cleanSources,

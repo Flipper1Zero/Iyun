@@ -131,6 +131,68 @@ ok('no sideways scroll at 375px', over <= 0, over + 'px');
 await page.reload();
 await page.click('#st-clear');
 ok('earlier tests can be cleared', /No tests yet/.test(await page.textContent('#st-hist')));
+// The setup panel retains its previous notice while hidden during a new test.
+// Wait for the visible setup state and cleared question, not just its old notice.
+const waitForCardInvalidation = () => page.waitForFunction(() => {
+  const setup = document.getElementById('st-setup');
+  const run = document.getElementById('st-run');
+  return !setup.hidden && run.hidden &&
+    /Your cards changed/.test(document.getElementById('st-pool').textContent) &&
+    document.getElementById('st-front').textContent === '' &&
+    document.getElementById('st-back').textContent === '';
+});
+// The open test must follow a second tab's saved cards, not keep deleted or changed questions.
+const other = await ctx.newPage();
+await other.goto(base + '/selftest.html');
+await other.evaluate(() => window.IYUN_CHAZARAH.shared().addManual('fifth front', 'fifth back'));
+await page.waitForFunction(() => /5 cards can be tested/.test(document.getElementById('st-pool').textContent));
+ok('setup follows a new card saved in another tab', await page.isEnabled('#st-start'));
+await page.click('#st-start');
+const first = await page.textContent('#st-front');
+await other.evaluate((front) => {
+  const z = window.IYUN_CHAZARAH.shared();
+  const card = Object.values(z.load().cards).find(c => c.front === front);
+  z.remove(card.id);
+}, first);
+await waitForCardInvalidation();
+ok('deleting a question aborts the stale test and clears its text',
+  await page.isHidden('#st-run') && await page.textContent('#st-front') === '' &&
+  await page.textContent('#st-back') === '' &&
+  await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.tests.v1')).length === 0));
+await page.click('#st-start');
+const edited = await page.textContent('#st-front');
+ok('a new test starts after the deleted question', await page.isVisible('#st-run') && !!edited);
+await other.evaluate((front) => {
+  const z = window.IYUN_CHAZARAH.shared();
+  const card = Object.values(z.load().cards).find(c => c.front === front);
+  z.edit(card.id, 'updated question', 'updated answer');
+}, edited);
+await waitForCardInvalidation();
+ok('editing a selected question invalidates its earlier wording',
+  await page.isVisible('#st-setup') && await page.isHidden('#st-run') &&
+  await page.textContent('#st-front') === '' && await page.textContent('#st-back') === '' &&
+  await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.tests.v1')).length === 0));
+await other.close();
+// A quota error must not strand the learner on the last question.
+await page.evaluate(() => {
+  const original = Storage.prototype.setItem;
+  Storage.prototype.setItem = function(k, v) {
+    if (k === 'iyun.tests.v1') throw new Error('simulated quota');
+    return original.call(this, k, v);
+  };
+});
+await page.click('#st-start');
+let sawEditedQuestion = false;
+for (let i = 0; i < 4; i++) {
+  const front = await page.textContent('#st-front');
+  await page.click('#st-show');
+  if (front === 'updated question' && await page.textContent('#st-back') === 'updated answer')
+    sawEditedQuestion = true;
+  await page.click('#st-known');
+}
+ok('the next test contains the new question and answer', sawEditedQuestion);
+ok('a failed history write still shows a score and a clear save warning',
+  /You knew 4 of 4 cards.*could not be saved/.test(await page.textContent('#st-score')));
 ok('no script errors or failed files', errs.length === 0, errs.join(' | '));
 await b.close();
 srv.close();

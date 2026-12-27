@@ -25,6 +25,8 @@ Open Sans, Frank Ruhl Libre, Noto Rashi Hebrew, and Assistant. Each font's licen
 
 - [MiniSearch](https://github.com/lucaong/minisearch) 7.1.2 (MIT, Copyright 2022 Luca Ongaro) is vendored in `vendor/minisearch.js`. Its license is in `vendor/minisearch.LICENSE.txt`.
 - [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) 6.0.1 (MIT, Copyright 2026 Open Spaced Repetition) is vendored in `vendor/ts-fsrs.umd.js` (the package's own UMD build, unmodified) and used by `chazarah.js` for spaced-repetition scheduling. Its license is in `vendor/ts-fsrs.LICENSE.txt`.
+- [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.31.1 (MIT, Copyright Microsoft Corporation) is vendored in `vendor/voice/` (`ort.js`, `ort-glue.js`, `ort.wasm`; renamed, otherwise the package's own build). It runs the voice model in Audio sync. Its license is in `vendor/voice/ort.LICENSE.txt`.
+- The voice model `vendor/voice/speaker.onnx` is CAM++ from Alibaba's [3D-Speaker](https://github.com/modelscope/3D-Speaker), [`iic/speech_campplus_sv_en_voxceleb_16k`](https://www.modelscope.cn/models/iic/speech_campplus_sv_en_voxceleb_16k/summary) (Apache-2.0), in the ONNX form published by [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx). **Changed by Iyun**: the weights are stored as 8-bit numbers with a scale for each channel, to make the file smaller. It was trained on the VoxCeleb2 recordings (CC BY 4.0). Its license is in `vendor/voice/speaker.LICENSE.txt`.
 - [axe-core](https://github.com/dequelabs/axe-core) (MPL-2.0) is a development dependency. It is used only by `npm run test:a11y`. We do not ship it.
 
 ## Annotations (`annotations/`)

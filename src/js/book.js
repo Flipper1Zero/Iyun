@@ -35,6 +35,7 @@
     active = 0,
     picked = false, // true once the reader picks a line, so + sheet never adds line 1 by default
     words = [],
+    wordCursor = null,
     tool = '',
     armed = '',
     punct = '';
@@ -344,6 +345,7 @@
         history.replaceState(null, '', at);
       }
       segments = lines;
+      wordCursor = null;
       const openEnglish = lines.some((l) => l.en);
       active = 0;
       picked = false;
@@ -444,6 +446,7 @@
   // one span per word, with the verse number in front, marks and punctuation are stored per word under "segment:word" keys, so they are read here and applied to each word
   function render() {
     const root = $('bookText');
+    const restoreWordFocus = root.contains(document.activeElement) && document.activeElement.classList.contains('word');
     root.replaceChildren();
     words = [];
     const marks = read(key('marks'), {}),
@@ -477,13 +480,44 @@
         const raw = vowels ? token : token.replace(/[\u0591-\u05c7]/g, '');
         w.textContent = raw + (punctuation[si + ':' + wi] || '');
         if (marks[si + ':' + wi]) w.dataset.mark = marks[si + ':' + wi];
-        w.onclick = () => onWordClick(si, wi);
+        w.setAttribute('role', 'button');
+        w.tabIndex = -1;
+        w.onfocus = () => setWordCursor(w);
+        w.onclick = () => {
+          setWordCursor(w);
+          onWordClick(si, wi);
+        };
+        w.onkeydown = (e) => {
+          if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+          if (!['ArrowLeft', 'ArrowRight', 'Enter', ' '].includes(e.key)) return;
+          e.preventDefault();
+          e.stopPropagation(); // the document arrows move by verse, not by word
+          if (e.key === 'Enter' || e.key === ' ') return w.click();
+          const at = words.indexOf(w) + (e.key === 'ArrowLeft' ? 1 : -1);
+          if (words[at]) words[at].focus();
+        };
         row.append(w, document.createTextNode(' '));
         words.push(w);
       });
       root.append(row, document.createTextNode(' '));
     });
     root.style.fontSize = $('size').value + 'px';
+    const target = words.find((w) => w.dataset.segment + ':' + w.dataset.word === wordCursor) || words[0];
+    if (target) {
+      setWordCursor(target);
+      // book-layout.js moves the newly rendered verse nodes into rows in a mutation observer.
+      if (restoreWordFocus) requestAnimationFrame(() => {
+        if (target.isConnected && document.activeElement === document.body) target.focus();
+      });
+    }
+  }
+
+  // A book can hold thousands of words: give the text one Tab stop, and move it with the RTL arrow keys.
+  function setWordCursor(w) {
+    const previous = words.find((n) => n.tabIndex === 0);
+    if (previous && previous !== w) previous.tabIndex = -1;
+    w.tabIndex = 0;
+    wordCursor = w.dataset.segment + ':' + w.dataset.word;
   }
 
   // with a tool armed, a click edits that word, otherwise the click just moves to its line
