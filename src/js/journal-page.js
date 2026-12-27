@@ -20,14 +20,16 @@
     });
     return n;
   }
+  var narrowMap = window.matchMedia('(max-width: 600px)');
   function shortLabel(t) {
-    return t.length > 20 ? t.slice(0, 19) + '…' : t;
+    var cap = narrowMap.matches ? 14 : 20;
+    return t.length > cap ? t.slice(0, cap - 1) + '…' : t;
   }
   // draws the linked texts and the shared tags as an svg picture; the list below is the accessible text form
   function drawVisual(all) {
     var box = $('jr-map-visual'),
-      graph = J.mapGraph(all),
-      layout = J.mapLayout(graph, 720, 420);
+      graph = J.mapGraph(all, narrowMap.matches),
+      layout = J.mapLayout(graph, narrowMap.matches ? 360 : 720, 420);
     box.textContent = '';
     if (!layout.nodes.length) {
       box.hidden = true;
@@ -35,11 +37,12 @@
     }
     box.hidden = false;
     var summary =
-      layout.nodes.length +
-      (layout.nodes.length === 1 ? ' text' : ' texts') +
+      (graph.totalNodes > layout.nodes.length ? layout.nodes.length + ' of ' + graph.totalNodes : layout.nodes.length) +
+      (graph.totalNodes === 1 ? ' text' : ' texts') +
       ', ' +
-      layout.edges.length +
-      (layout.edges.length === 1 ? ' connection' : ' connections');
+      (graph.candidateEdges > layout.edges.length ? layout.edges.length + ' of ' + graph.candidateEdges : layout.edges.length) +
+      (graph.candidateEdges === 1 ? ' connection' : ' connections');
+    box.appendChild(el('p', 'Showing ' + summary + ' among the displayed texts. The most-linked and most-recent texts are shown first; the full linked-text list is below.'));
     var svg = svgEl('svg', {
       viewBox: '0 0 ' + layout.width + ' ' + layout.height,
       role: 'img',
@@ -67,7 +70,7 @@
         ': ' +
         n.count +
         (n.count === 1 ? ' entry' : ' entries') +
-        (n.tags.length ? '; tags: ' + n.tags.join(', ') : '');
+        (n.tags.length ? '; tags: ' + n.tags.slice(0, 5).join(', ') + (n.tags.length > 5 ? ' (+' + (n.tags.length - 5) + ' more)' : '') : '');
       g.appendChild(title);
       g.appendChild(svgEl('circle', { cx: n.x, cy: n.y, r: n.r }));
       var label = svgEl('text', { x: n.x, y: n.y + n.r + 16, 'text-anchor': 'middle' });
@@ -100,6 +103,19 @@
   }
   function say(t) {
     $('jr-msg').textContent = t;
+  }
+  // the message says what was deleted and offers it back until something else is said
+  function deleted(text, entry) {
+    var b = el('button', 'Undo');
+    b.type = 'button';
+    b.className = 'btn secondary';
+    b.addEventListener('click', function () {
+      J.save(localStorage, entry);
+      draw();
+      fill(entry);
+      say('Brought back.');
+    });
+    $('jr-msg').replaceChildren(text + ' ', b);
   }
   function shown() {
     return J.filter(J.load(localStorage), { tag: $('jr-tag').value, query: $('jr-q').value });
@@ -158,7 +174,12 @@
       mu.appendChild(li);
     });
     list.textContent = '';
-    shown().forEach(function (e) {
+    var found = shown();
+    if (all.length && found.length !== all.length)
+      $('jr-summary').textContent = found.length
+        ? found.length + ' of ' + all.length + ' entries match.'
+        : 'No entry matches. Clear the search or the tag to see all ' + all.length + '.';
+    found.forEach(function (e) {
       var li = el('li'),
         b = el('button', e.date + (e.place ? ' · ' + e.place : ''));
       b.type = 'button';
@@ -170,6 +191,7 @@
       li.appendChild(b);
       if (e.link) {
         var a = el('a', 'Open ' + (e.linkLabel || 'the text'));
+        a.className = 'tap-line';
         a.href = e.link;
         li.appendChild(el('p')).appendChild(a);
       }
@@ -219,10 +241,14 @@
     $('jr-text').focus();
   });
   $('jr-delete').addEventListener('click', function () {
+    var gone = J.load(localStorage).find(function (e) {
+      return e.id === cur;
+    });
     J.remove(localStorage, cur);
     fill(null);
     draw();
-    say('Deleted.');
+    if (gone) deleted('The entry of ' + gone.date + ' was deleted.', gone);
+    else say('Cleared.');
   });
   $('jr-filter').addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -251,6 +277,10 @@
     a.click();
     a.remove();
   });
+  if (narrowMap.addEventListener)
+    narrowMap.addEventListener('change', function () { drawVisual(J.load(localStorage)); });
+  else if (narrowMap.addListener)
+    narrowMap.addListener(function () { drawVisual(J.load(localStorage)); });
   fill(null);
   draw();
 })();

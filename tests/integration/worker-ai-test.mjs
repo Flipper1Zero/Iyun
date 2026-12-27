@@ -3,9 +3,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { freePort } from '../../scripts/lib/free-port.mjs';
+import { spawnTree } from '../../scripts/lib/spawn-tree.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const wrangler = path.join(root, 'node_modules/.bin/wrangler');
 if (!fs.existsSync(wrangler)) {
@@ -73,7 +74,7 @@ async function scenario(name, vars, run) {
     'AI_BASE_URL:http://127.0.0.1:' + stubPort + '/v1',
   ];
   for (const [k, v] of Object.entries(vars)) args.push('--var', k + ':' + v);
-  const w = spawn(wrangler, args, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+  const w = spawnTree(wrangler, args, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = '';
   w.stdout.on('data', (d) => (log += d));
   w.stderr.on('data', (d) => (log += d));

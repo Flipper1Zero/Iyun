@@ -118,6 +118,18 @@ ok(
   'stored under the private key',
   await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.journal.v1')).length === 2)
 );
+// Exercise the maximum-size journal without adding real personal or source data.
+await page.evaluate(() => localStorage.setItem('iyun.journal.v1', JSON.stringify(Array.from({ length: 1000 }, (_, i) => ({
+  id: 'large-' + i, date: '2026-04-01', text: 'synthetic', tags: ['same'],
+  link: 'book.html?name=Fixture&ref=' + String(i).padStart(4, '0'), linkLabel: 'Fixture ' + i,
+})))));
+await page.reload();
+ok('all 1000 links remain in the accessible list on mobile', await page.locator('#jr-map li a').count() === 1000);
+ok('mobile visual summary is limited and transparent', await page.locator('.jr-map-node').count() === 6 && await page.locator('.jr-map-edge').count() === 8 && /6 of 1000 texts, 8 of 15 connections/.test(await page.textContent('#jr-map-visual')));
+ok('mobile SVG does not make the document wider', await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+await page.setViewportSize({ width: 1280, height: 900 });
+await page.waitForFunction(() => document.querySelectorAll('.jr-map-node').length === 10);
+ok('wide graph is still bounded, and every link is kept', await page.locator('.jr-map-edge').count() === 18 && await page.locator('#jr-map li a').count() === 1000 && /10 of 1000 texts, 18 of 45 connections/.test(await page.textContent('#jr-map-visual')));
 ok('no script errors or failed files', errs.length === 0, errs.join(' | '));
 await b.close();
 srv.close();

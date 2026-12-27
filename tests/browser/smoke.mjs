@@ -765,7 +765,8 @@ try {
   }
   // a new amud should open at the top even tho the window (not .reader) scrolls on a phone
   await pm.goto(BASE + '/gemara.html?tractate=Shabbat&daf=10a');
-  await wait(1200);
+  // a page still loading is too short to scroll, so wait for the daf itself and not for a time
+  await pm.waitForFunction(() => window.IYUN_READER?.daf()?.dafEn === '10a' && document.documentElement.scrollHeight > 2400);
   await pm.evaluate(() => window.scrollTo(0, 1500));
   await wait(150);
   const scrolledDown = await pm.evaluate(() => window.scrollY);

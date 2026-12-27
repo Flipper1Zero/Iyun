@@ -566,7 +566,8 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
 /* highlight for the phrase currently read in the translation, it sits on top of any markup color */
 .w.xl-active,
 .cw.xl-active {
-  background: color-mix(in srgb, #ffe94d 72%, transparent);
+  --reading: color-mix(in srgb, #ffe94d 72%, transparent);
+  background: var(--reading);
   box-shadow: none;
   border-radius: 4px;
   box-decoration-break: clone;
@@ -574,11 +575,13 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
 }
 :root[data-theme='sepia'] .w.xl-active,
 :root[data-theme='sepia'] .cw.xl-active {
-  background: color-mix(in srgb, #ffe94d 62%, #f5eed8);
+  --reading: color-mix(in srgb, #ffe94d 62%, #f5eed8);
+  background: var(--reading);
 }
 :root[data-theme='night'] .w.xl-active,
 :root[data-theme='night'] .cw.xl-active {
-  background: color-mix(in srgb, #ffe94d 30%, #1a2038);
+  --reading: color-mix(in srgb, #ffe94d 30%, #1a2038);
+  background: var(--reading);
 }
 /* the rest of the argument being read: the same highlight, much lighter, under the strong one on the phrase itself */
 .w.xl-arg {
@@ -731,7 +734,11 @@ body.svt-off .w.xl-arg {
 }
 .fab-label {
   font: 600 11px/1 system-ui, sans-serif;
-  color: var(--ink-soft);
+  color: var(--ink);
+  /* it floats over the daf, so it brings its own ground: a marked word can be under it */
+  background: var(--page);
+  padding: 2px 4px;
+  border-radius: 4px;
 }
 .fab-annotate:focus-visible {
   outline: none;
@@ -839,15 +846,6 @@ body.control-hidden .xlation {
 .xlation-expanded .xl-text {
   max-height: min(55vh, 560px);
   text-align: left;
-}
-a.xl-source {
-  color: var(--ink-soft);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--ink-soft) 45%, transparent);
-  text-underline-offset: 2px;
-}
-a.xl-source:hover {
-  color: var(--accent);
 }
 .xl-cue {
   display: inline-block;
@@ -1014,6 +1012,7 @@ body.control-hidden .markbar {
   align-items: center;
   gap: 6px;
   padding: 3px 7px;
+  min-height: 24px;
   border: 1px solid transparent;
   border-radius: 6px;
   cursor: pointer;
@@ -1074,6 +1073,28 @@ body.control-hidden .markbar {
     width: min(1080px, calc(100vw - 40px));
     transform: translateX(-50%);
   }
+  /* an open tool panel takes its width from the strip, so the english and both arrows stay in reach, and the narrower strip may have more lines */
+  body:has(> .tool-panel:not([hidden])) {
+    --tool-w: calc(min(var(--workspace-tool-width, 340px), 45vw) + 15px);
+  }
+  body:has(> .tool-panel:not([hidden])) :is(.xlation, .markbar) {
+    /* the far edge stays where it was, only the side of the panel gives way */
+    left: max(20px, calc(50vw - 540px));
+    right: max(calc(max(var(--tool-w), var(--strip-end, 0px)) + 20px), calc(50vw - 540px));
+    width: auto;
+    transform: none;
+  }
+  body:not(.control-hidden) {
+    --strip-end: var(--control-w, 300px);
+  }
+  html[data-workspace-side='left'] body:has(> .tool-panel:not([hidden])) :is(.xlation, .markbar) {
+    left: max(calc(var(--tool-w) + 20px), calc(50vw - 540px));
+    right: max(calc(var(--strip-end, 0px) + 20px), calc(50vw - 540px));
+  }
+  body:has(> .tool-panel:not([hidden])) .xlation:not(.xlation-expanded) .xl-text {
+    -webkit-line-clamp: 6;
+    line-clamp: 6;
+  }
   /* the floating bar has two rows b/c its tools, phrase notes and the status badge do not fit in one at any desktop width */
   :root {
     --mb-h: 88px;
@@ -1103,6 +1124,17 @@ body.control-hidden .markbar {
   }
   body.quick-open .markbar {
     bottom: 148px;
+  }
+  /* beside an open tool the bar is as tall as its rows, and the strip stands on it (--mb-now is measured in gemara.js) */
+  body:has(> .tool-panel:not([hidden])) .markbar {
+    height: auto;
+    min-height: var(--mb-h);
+  }
+  body:has(> .tool-panel:not([hidden])) .xlation {
+    bottom: calc(70px + var(--mb-now, var(--mb-h)));
+  }
+  body.quick-open:has(> .tool-panel:not([hidden])) .xlation {
+    bottom: calc(158px + var(--mb-now, var(--mb-h)));
   }
 }
 
@@ -1358,14 +1390,6 @@ body.full-daf-view .perek {
 .tool-list button {
   text-align: left;
 }
-.tool-chip {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  border-radius: 2px;
-  background: var(--c);
-  margin-right: 6px;
-}
 .argument-flow {
   display: flex;
   flex-direction: column;
@@ -1457,6 +1481,9 @@ body.control-hidden .control {
 }
 .ctl-block {
   margin-bottom: 22px;
+}
+.control :is(button, select) {
+  font-family: inherit; /* they were left in the browser's own type */
 }
 .ctl-title {
   font-size: 12px;
@@ -1983,8 +2010,8 @@ body.control-hidden .control {
   color: var(--ink);
 }
 .sr-snip mark {
-  background: color-mix(in srgb, #f4cf1a 60%, transparent);
-  color: inherit;
+  background: #f8e27a;
+  color: #1d2838;
   padding: 0 2px;
   border-radius: 3px;
 }
@@ -1993,10 +2020,13 @@ body.control-hidden .control {
   font-size: 12px;
   color: var(--ink-soft);
 }
-.w.search-hit,
-.cw.search-hit {
-  background: color-mix(in srgb, #f4cf1a 55%, transparent);
-  border-radius: 3px;
+/* a found word: the rules that hide or tint the markup set the ground of a word with !important, so this has to outrank them (the id in :is() is only for its weight), or the hit cannot be seen on an annotated daf; the printed page stays plain */
+@media screen {
+  :is(.w, .cw, #_).search-hit {
+    background: #f8e27a !important;
+    color: #1d2838;
+    border-radius: 3px;
+  }
 }
 
 .bm-list {
@@ -2331,7 +2361,7 @@ body.reading-mode .pk-opener {
 /* "marking: proof" pill, shows while a category chip is armed */
 .marking-pill {
   position: fixed;
-  top: 60px;
+  bottom: var(--pill-bottom, 130px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 31;
@@ -2380,8 +2410,16 @@ body.is-marking .col-main .w {
 }
 
 /* night: the light blue accent + darkened chip colors were too low contrast */
-:root[data-theme='night'] .mb-modes button.active {
+:root[data-theme='night'] :is(.mb-modes button.active, .qs-group button.active, #toolContent button.active, .segmented button[aria-pressed='true'], .mb-more[aria-expanded='true'], .shiur-bar .shiur-play) {
   color: #0b0f1a;
+}
+:root[data-theme='night'] :is(.learned-btn, .learned-toggle)[aria-pressed='true'],
+:root[data-theme='night'] #qsLearned.active {
+  color: #74dca0;
+}
+:root[data-theme='sepia'] :is(.learned-btn, .learned-toggle)[aria-pressed='true'],
+:root[data-theme='sepia'] #qsLearned.active {
+  color: #146c37;
 }
 :root[data-theme='night'] .mb-cat {
   color: color-mix(in srgb, var(--c) 45%, #fff);
@@ -2398,7 +2436,7 @@ body.is-marking .col-main .w {
   color: var(--accent);
 }
 
-/* phone: amud buttons sit in a solid band above the strip so the last visible line is never under a button, scroll padding keeps searched or focused text clear of the bars, and while the marking pill shows the page leaves room at the top */
+/* phone: amud buttons sit in a solid band above the strip so the last visible line is never under a button, scroll padding keeps searched or focused text clear of the bars, and while the marking pill shows there is room for it too */
 @media (max-width: 900px) {
   .mobile-amud {
     height: 56px;
@@ -2411,12 +2449,15 @@ body.is-marking .col-main .w {
     scroll-padding-top: 66px;
     scroll-padding-bottom: calc(var(--amud-bar-bottom, 220px) + 64px);
   }
-  body.is-marking .reader {
-    padding-top: 66px;
-  }
   html:has(body.is-marking) {
-    scroll-padding-top: 122px;
+    scroll-padding-bottom: calc(var(--amud-bar-bottom, 220px) + 120px);
   }
+}
+/* room under the daf, so its last line can be scrolled clear of the marking pill */
+body.is-marking .reader::after {
+  content: '';
+  display: block;
+  height: 56px;
 }
 /* phone: every amud in the checklist + the offline button are full size tap targets */
 @media (max-width: 700px) {
@@ -2467,19 +2508,23 @@ body.is-marking .col-main .w {
   color: inherit;
 }
 .col-main .w[data-hl='yellow'] {
-  background: #ffe66dcc;
+  --hl: #ffe66dcc;
+  background: var(--hl);
   color: #1a1a1a;
 }
 .col-main .w[data-hl='green'] {
-  background: #9be59bcc;
+  --hl: #9be59bcc;
+  background: var(--hl);
   color: #1a1a1a;
 }
 .col-main .w[data-hl='blue'] {
-  background: #8fd0ffcc;
+  --hl: #8fd0ffcc;
+  background: var(--hl);
   color: #1a1a1a;
 }
 .col-main .w[data-hl='pink'] {
-  background: #ffb3d1cc;
+  --hl: #ffb3d1cc;
+  background: var(--hl);
   color: #1a1a1a;
 }
 body.is-highlighting .col-main .w {
@@ -2584,7 +2629,6 @@ body.is-highlighting .col-main .w {
     color: #000 !important;
   }
   .reader,
-  .reader-main,
   main {
     display: block !important;
     height: auto !important;
@@ -2789,7 +2833,7 @@ body .chipus-fab[aria-pressed='true'] {
 .layer-credit {
   margin-top: 0.6em;
   font: 12px/1.4 var(--ui-font, system-ui, sans-serif);
-  color: var(--muted, #6b7280);
+  color: var(--ink-soft);
   direction: ltr;
   text-align: start;
 }
@@ -2865,6 +2909,27 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
 /* night: the same phrase on a yellow role colour (question) needs a lighter mix, the light text on it stays at 4.5 or better */
 :root[data-theme='night'] body:has(.daf-head) .col-main .w.xl-active[data-cat] {
   background: color-mix(in srgb, var(--c) 36%, var(--panel));
+}
+
+/* argument map off: the phrase being read is one plain highlight, whatever roles its words have (its ends are rounded by the rules above) */
+@media screen {
+  .svt-off .w.xl-active {
+    border-radius: 0;
+  }
+  body.svt-off .w.xl-active[data-cat]:not([data-hl]) {
+    background: var(--reading) !important;
+    background-clip: border-box !important;
+  }
+  body.svt-off .w.xl-active[data-cat] {
+    border-block: 0;
+  }
+  body.svt-off .col-main .w.xl-active[data-cue] {
+    text-decoration: none;
+  }
+  /* and a word the reader highlighted keeps the reader's colour, not the role's */
+  body.svt-off .col-main .w[data-cat][data-hl] {
+    background: var(--hl) !important;
+  }
 }
 
 /* Reserve the mobile phrase strip while the text loads. */
@@ -2945,13 +3010,35 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
   text-align-last: justify;
 }
 /* where the gemara has widened under a commentary its box lies over that commentary, only the words take the pointer */
-.daf-grid.tw .col-main.tw-wide,
-.daf-grid.tw .col-main.tw-wide .seg,
-.daf-grid.tw .tw-ext {
+.col-main.tw-wide,
+.col-main.tw-wide .seg,
+.tw-ext {
   pointer-events: none;
 }
-.daf-grid.tw .col-main.tw-wide :is(.w, .tw-ref) {
+.col-main.tw-wide :is(.w, .tw-ref) {
   pointer-events: auto;
+}
+/* an amud without Rashi or Tosafos: a small line in the interface type, so it does not look like commentary */
+.comm-absent::before {
+  content: attr(aria-label);
+  display: block;
+  padding: 6px 0;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+  font: 14px/1.4 'Open Sans', system-ui, sans-serif;
+  direction: ltr;
+  text-align: left;
+  text-align-last: left;
+}
+html[data-ui-lang='he'] .comm-absent::before {
+  direction: rtl;
+  text-align: right;
+  text-align-last: right;
+}
+@media print {
+  .comm-absent {
+    display: none;
+  }
 }
 /* the lines must break in the same places at every zoom (a smaller window, paper), the columns are measured once */
 .daf.tw-page {
@@ -3128,4 +3215,43 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
   font-size: 1.45em;
   font-weight: 700;
   line-height: 1;
+}
+
+/* shown in place of the daf when its text did not load */
+.daf-retry {
+  display: block;
+  width: max-content;
+  min-height: 44px;
+  margin: 0 auto 40px;
+  padding: 8px 18px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  color: inherit;
+  background: none;
+  font: 600 15px/1.4 'Open Sans', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+/* short messages drawn in a dark red or green, which cannot be read on the night theme's navy */
+:root[data-theme='night'] :is(.jump-msg, .bm-row button.bm-del:hover) {
+  color: #ffb4ab;
+}
+:root[data-theme='night'] .top-ico.done {
+  color: #74dca0;
+}
+
+/* a line under a switch that says why it is off */
+.row-note {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+.switch-row:has(input:disabled) {
+  cursor: default;
+}
+/* reading view with the control center open: room for the Map button and the amud arrows beside the column */
+@media (min-width: 901px) {
+  body.reading-mode:not(.control-hidden) .reader {
+    padding-inline: 60px;
+  }
 }

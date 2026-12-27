@@ -18,7 +18,7 @@ pages are previews with sample text; in production the same design carries the r
 | Gemara / Chumash / Rambam reader workspace | the real readers `gemara.html`, `book.html` (traditional layouts kept), tool panels restyled in `reader-iy.css` |
 | Markup, Flowcharts, Audio sync, Punctuation, Media | the tool panels inside both readers |
 | Notes, Chavruta, Chaburahs | `notes.html`, `chavruta.html` |
-| Daily learning pages | `daf-yomi.html` (Daf Yomi, other cycles, Shnayim Mikra, zmanim) |
+| Daily learning pages | `limud-yomi.html` (`daf-yomi.html` was removed on 2026-12-25) |
 | About, Privacy, Terms, Review, Reference | the same pages, on the shared shell; `reference.html` is new |
 
 Where the production site differs from the prototype on purpose: the prototype's "Open Iyun" button is the

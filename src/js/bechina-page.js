@@ -27,6 +27,19 @@
   function say(t) {
     $('bc-msg').textContent = t;
   }
+  // the message says what was deleted and offers it back until something else is said
+  function deleted(text, entry) {
+    var b = el('button', 'Undo');
+    b.type = 'button';
+    b.className = 'btn secondary';
+    b.addEventListener('click', function () {
+      X.save(localStorage, entry);
+      draw();
+      fill(entry);
+      say('Brought back.');
+    });
+    $('bc-msg').replaceChildren(text + ' ', b);
+  }
   function addTopic(t) {
     var box = $('bc-topics');
     if (box.children.length >= X.MAX_TOPICS) return;
@@ -38,6 +51,7 @@
     name.maxLength = X.LIMITS.topic;
     name.value = (t && t.name) || '';
     name.setAttribute('aria-label', 'Topic ' + n);
+    name.placeholder = 'Topic';
     X.READY.forEach(function (label, i) {
       var o = el('option', label);
       o.value = String(i);
@@ -60,9 +74,11 @@
     qi.maxLength = X.LIMITS.question;
     qi.value = (q && q.q) || '';
     qi.setAttribute('aria-label', 'Question ' + n);
+    qi.placeholder = 'Question';
     ki.maxLength = X.LIMITS.key;
     ki.value = (q && q.key) || '';
     ki.setAttribute('aria-label', 'Your answer to question ' + n);
+    ki.placeholder = 'Your answer';
     // earlier results travel with the row so saving again keeps them
     row.dataset.history = JSON.stringify((q && q.history) || []);
     row.appendChild(qi);
@@ -171,10 +187,14 @@
     fill(null);
   });
   $('bc-delete').addEventListener('click', function () {
+    var gone = X.load(localStorage).find(function (e) {
+      return e.id === cur;
+    });
     X.remove(localStorage, cur);
     fill(null);
     draw();
-    say('Deleted.');
+    if (gone) deleted(gone.name + ' deleted.', gone);
+    else say('Cleared.');
   });
   $('bc-copy').addEventListener('click', function () {
     var ex = X.clean(read());

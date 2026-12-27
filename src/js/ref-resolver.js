@@ -34,7 +34,8 @@
         enc(b.group || '') +
         '&ref=' +
         enc(b.ref) +
-        (b.seg ? '&seg=' + enc(b.seg) : ''),
+        // a chapter of the yerushalmi is divided into halachos, and those into lines, so its second number is not a line
+        (b.seg ? (b.category === 'Talmud Yerushalmi' ? '&halakhah=' : '&seg=') + enc(b.seg) : ''),
     };
   }
   // a commentator's name typed before a cite ("tosafot berakhot 2a", "rashi bereishit 1", "רש"י בראשית א") names that commentary on the place, on the daf rashi and tosafot are printed beside the gemara so the daf itself opens, any other commentator opens "<name> on <tractate or book>" in the book reader, [canonical, english spellings, hebrew spellings, on the daf page]
@@ -193,6 +194,26 @@
       return { status: 'unverified', label: label, candidates: out, message: 'Title recognized; the exact location has not been checked against the edition.' };
     return { status: c.kind === 'daf' ? 'exact' : 'section', label: label, candidates: out, message: '' };
   }
+  // spelling-blind the way the header search is (site.js): quote marks, kh and ch, doubled letters
+  function looseTitle(t) {
+    return String(t).toLowerCase().replace(/[\u0591-\u05C7'"\u2019\u05F3\u05F4]/g, '').replace(/kh/g, 'ch').replace(/([a-z])\1+/g, '$1').replace(/[^a-z0-9\u05D0-\u05EA]/g, '');
+  }
+  // the library titles a typed name stands for: the title itself, then the title in another case, then any name the site shows or knows it by ("Rashi on Bereishis" is Rashi on Genesis), more than one is for the caller to ask about
+  function titles(typed, all) {
+    typed = String(typed || '').trim().replace(/\s+/g, ' ');
+    if (!typed) return [];
+    if (all.indexOf(typed) >= 0) return [typed];
+    var low = typed.toLowerCase(),
+      hit = all.filter(function (name) { return name.toLowerCase() === low; });
+    if (hit.length || !root.IYUN_DISPLAY || !root.IYUN_DISPLAY.names) return hit;
+    hit = all.filter(function (name) {
+      return root.IYUN_DISPLAY.names(name).some(function (alias) { return alias.toLowerCase() === low; });
+    });
+    if (hit.length) return hit;
+    // the author's name can be spelled both ways too (Tosafos on Brachos), so the shown titles are compared last
+    var loose = looseTitle(root.IYUN_DISPLAY.title(typed));
+    return loose ? all.filter(function (name) { return looseTitle(root.IYUN_DISPLAY.title(name)) === loose; }) : [];
+  }
   // Resolve against the actual available edition, not generic numeric bounds.
   async function verify(input, ctx) {
     ctx = ctx || {};
@@ -205,15 +226,7 @@
         try {
           var index = await lib.load(), title = match[1], books = index.books || {};
           if (!Object.prototype.hasOwnProperty.call(books, title)) {
-            var typed = title.toLowerCase();
-            var matches = Object.keys(books).filter(function (name) {
-              return name.toLowerCase() === typed;
-            });
-            if (!matches.length && root.IYUN_DISPLAY && root.IYUN_DISPLAY.names) {
-              matches = Object.keys(books).filter(function (name) {
-                return root.IYUN_DISPLAY.names(name).some(function (alias) { return alias.toLowerCase() === typed; });
-              });
-            }
+            var matches = titles(title, Object.keys(books));
             if (matches.length > 1) return {status:'ambiguous',label:result.label,candidates:[],message:'More than one indexed edition matches this title. Use the full edition name.'};
             title = matches.length === 1 ? matches[0] : '';
           }
@@ -231,19 +244,29 @@
       return { status: 'unavailable', label: result.label, candidates: [], message: message };
     }
     if (!lib) return result;
-    // Folio numbering is not interchangeable with a Yerushalmi perek/halachah citation.
-    if (c.work === 'Talmud Yerushalmi') return unavailable('This Yerushalmi chapter or halachah is not mapped to the reader edition.');
     try {
       var info = c.work === 'Library' || c.work === 'Commentary' ? { title: c.title } : await lib.resolve(c.work, c.title);
       if (!info || !info.title || info.collection) return unavailable('The exact edition is not available.');
       var record = await lib.book(info.title);
-      var item = (record.outline || []).find(function (o) { return String(o.id) === c.section; });
+      var yerushalmi = c.work === 'Talmud Yerushalmi',
+        ids = (record.outline || []).map(function (o) { return o.id; });
+      // the chapters of the yerushalmi are stored as 1a, 1b, 2a
+      var item = (record.outline || []).find(function (o) {
+        return yerushalmi && lib.chapterOf ? String(lib.chapterOf(info.title, ids, o.id)) === c.section : String(o.id) === c.section;
+      });
       if (!item) return unavailable('This edition has no section ' + c.section + '.');
       if (c.segment != null) {
         var section = await lib.section(record, item);
         var count = (section.he || []).length || (section.en || []).length;
-        if (!Number.isInteger(c.segment) || c.segment < 1 || c.segment > count)
+        if (yerushalmi) {
+          if (!lib.lineOf || !lib.lineOf(section.starts, String(c.segment))) return unavailable('This chapter has no halachah ' + c.segment + '.');
+        } else if (!Number.isInteger(c.segment) || c.segment < 1 || c.segment > count)
           return unavailable('This section has no line or verse ' + c.segment + '.');
+      }
+      if (yerushalmi) {
+        c.section = String(item.id);
+        // the lines of the halachah, for a check of the words in it
+        if (c.segment != null) c.lines = [section.starts[c.segment - 1], section.starts[c.segment]];
       }
       c.verified = true;
       c.edition = info.title;
@@ -331,7 +354,7 @@
     if (p && p[6] && !PARASHA_PREFIX.test(String(text || '').trim())) p = null;
     return p ? { name: p[0], book: p[1], chapter: p[2], verse: p[3], ref: p[1] + ' ' + p[2] + ':' + p[3] } : null;
   }
-  var api = { resolve: resolve, verify: verify, parasha: parasha };
+  var api = { resolve: resolve, verify: verify, titles: titles, parasha: parasha };
   root.IYUN_REF = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

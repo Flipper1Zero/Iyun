@@ -83,9 +83,9 @@ try {
   );
   const bad = await search('Berachos 99a');
   ok(
-    'a daf that does not exist is explained, with a way forward',
+    'a daf that does not exist is explained, with the last one offered',
     /no 99a/.test(await page.textContent('#searchResults')) &&
-      /gemara\.html\?tractate=Berakhot&daf=2a/.test(bad[0]?.href || ''),
+      /gemara\.html\?tractate=Berakhot&daf=64a$/.test(bad[0]?.href || ''),
     JSON.stringify(bad[0])
   );
   await search('zzzqq');
@@ -199,14 +199,16 @@ try {
   // rows show the reader's display names (bereishis, shemos), the catalog keys stay bereishit, shemot
   ok('"chumash" lists the five books of the Torah in order', JSON.stringify(chumash.slice(0, 5)) === JSON.stringify(['Bereishis', 'Shemos', 'Vayikra', 'Bamidbar', 'Devarim']), JSON.stringify(chumash));
   ok('"onkelos" finds the Torah books it is read in', (await firstBook('onkelos'))[0] === 'Bereishis');
+  for (const q of ['avot de rabbi natan', "avos d'rabbi nosson", 'אבות דרבי נתן'])
+    ok('"' + q + '" finds Avot D’Rabbi Natan', (await firstBook(q))[0] === "Avot D'Rabbi Natan");
   // a basic work the library lacks says so in one line, with no unrelated books (ml-52)
-  for (const q of ['chovos halevavos', 'chofetz chaim']) {
+  for (const q of ['chovos halevavos', 'chofetz chaim', 'igros moshe', 'minchat chinuch', 'ketzos']) {
     await search(q);
     await page.waitForTimeout(1500);
     const line = await page.$eval('#searchResults [role=group][aria-label="Not in the library"]', (g) => g.innerText).catch(() => '');
     ok('"' + q + '" says it is not in the library yet', /not in the library yet/.test(line), line);
     const rows = await page.$$eval('#searchResults [role=group][aria-label=Books] [role=option]', (a) => a.map((x) => x.innerText.split('\n')[0]));
-    ok('"' + q + '" shows only books about it', rows.every((t) => /Chafetz Chaim|Chovot/.test(t)), JSON.stringify(rows));
+    ok('"' + q + '" shows only books about it', rows.every((t) => /Chafetz Chaim|Chovot|Igros|Minchas Chinuch|Ketzos/.test(t)), JSON.stringify(rows));
   }
   for (const [q, href] of [
     ['rambam teshuva 3', 'book.html?name=Mishneh%20Torah%2C%20Repentance&category=Library&group=&ref=3'],
@@ -378,6 +380,10 @@ try {
   );
   r = await book('name=Brachot&category=Talmud%20Yerushalmi&group=Zeraim&ref=46a');
   ok('nor onto the Yerushalmi', /no section/.test(r.note), JSON.stringify(r));
+  // "6:2" in the Yerushalmi is halachah 2, which is several lines into the chapter
+  await page.goto(BASE + '/book.html?name=Brachot&category=Talmud%20Yerushalmi&group=Zeraim&ref=6&halakhah=2');
+  await page.waitForFunction(() => /&seg=\d+/.test(location.search));
+  ok('a halachah of the Yerushalmi opens at its first line', await page.evaluate(() => { const at = Number(new URLSearchParams(location.search).get('seg')); const row = document.querySelectorAll('.bk-row')[at - 1]; return at > 2 && /בירך על פירות האילן/.test(row.textContent.replace(/[\u0591-\u05C7\u200d]/g, '')); }), page.url());
   r = await book('name=Bereishit&category=Tanach&ref=99');
   ok('a Tanach chapter that does not exist says so', /no section/.test(r.note), JSON.stringify(r));
   r = await book('name=Siddur%20Ashkenaz&category=Tefilla');

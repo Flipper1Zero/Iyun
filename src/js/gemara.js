@@ -125,6 +125,11 @@
       });
     return name + ' ' + id.slice(i + 1);
   }
+  // the same with the tractate named as on the rest of the page (Shabbos, Berachos); the plain label stays the one that is saved
+  function shownLabel(id) {
+    var m = /^(.*) (\S+)$/.exec(dafLabel(id));
+    return m && window.IYUN_DISPLAY ? window.IYUN_DISPLAY.title(m[1]) + ' ' + m[2] : dafLabel(id);
+  }
   window.IYUN_DAF_LABEL = dafLabel;
   window.IYUN_DAF_NOW = function () {
     return { name: D.masechetEn === 'Berachot' ? 'Berakhot' : D.masechetEn, daf: D.dafEn };
@@ -174,6 +179,17 @@
   }
   function saveMarks() {
     writeStored(LS_MARK, allMarks);
+    offerExport();
+  }
+  // the draft download is for a reader who has marked this daf; for anyone else it only led to a message about unmarked words
+  function offerExport() {
+    var b = $('exportMarkup'),
+      mk = currentMarks(),
+      seeded = mk.__seeded || {};
+    if (b)
+      b.hidden = !Object.keys(mk).some(function (k) {
+        return k.slice(0, 2) !== '__' && mk[k] !== seeded[k];
+      });
   }
   function $(id) {
     return document.getElementById(id);
@@ -403,7 +419,7 @@
         .then(function (f) {
           nikudData[slug] = f;
           if (R.nikudLayerName && f.edition) R.nikudLayerName.textContent = f.edition.name;
-          if (suggestSlug(D) === slug) renderMain();
+          if (suggestSlug(D) === slug) redrawMain();
         })
         .catch(function () {
           delete nikudData[slug];
@@ -431,7 +447,7 @@
         .then(function (f) {
           suggestData[slug] = f;
           if (R.suggestRow) R.suggestRow.title = f.source || '';
-          if (suggestSlug(D) === slug) renderMain();
+          if (suggestSlug(D) === slug) redrawMain();
         })
         .catch(function () {
           delete suggestData[slug];
@@ -439,9 +455,20 @@
     });
   }
 
+  // the nikud switch works only on a text that has nikud, on any other it would turn on and change nothing
+  function syncNikud() {
+    var has = tokens.some(function (tk) {
+      return /[\u05B0-\u05BC\u05C1\u05C2\u05C7]/.test(tk.h);
+    });
+    R.nikud.disabled = !has;
+    R.nikud.checked = has && prefs.nikud;
+    $('nikudNone').hidden = has;
+    $('qsVowels').hidden = !has;
+  }
   function renderMain() {
     var c = R.colMain;
     c.innerHTML = '';
+    syncNikud();
     if (D.perekFirstWord) c.appendChild(ornament());
     var mk = currentMarks();
     var suggested = suggestedFor(D);
@@ -508,6 +535,12 @@
     markEdges();
     applyMode();
     if (window.IYUN_PN) window.IYUN_PN.decorate(D.id);
+  }
+  // the gemara column on its own, on a page already laid out: the frame of a mid-amud chapter and the room it has taken beside it go back where they were
+  function redrawMain() {
+    renderMain();
+    if (D.perekFirstWord || twWanted()) placePerek();
+    gemaraWide.forEach(drawWide);
   }
   // a marker band runs through the spaces inside one range and is rounded only where the range really starts and ends, a neighbour in the same range keeps its edge square, a different range or an unmarked word makes a rounded end so adjacent ranges stay apart
   function markEdges() {
@@ -639,6 +672,73 @@
       });
       R.dafBottom.appendChild(rest);
     }
+  }
+  // where a commentary ends before the gemara does, the gemara widens into its place, as the printer did: its text reaches over the empty column and an empty float keeps the lines beside the commentary as they were
+  var gemaraWide = [];
+  function drawWide(w) {
+    var seg = R.colMain.querySelector('.seg'),
+      margin = 'margin-' + w.side,
+      height = w.height;
+    seg.style[margin] = -w.by + 'px';
+    R.colMain.classList.add('tw-wide');
+    var frame = R.colMain.querySelector(':scope > .perek');
+    if (frame && height < 12) frame.style[margin] = -w.by + 'px'; // nothing beside the frame either: it stands over the middle of the wider text
+    height -= seg.offsetTop - (seg.offsetParent === R.colMain ? 0 : R.colMain.offsetTop); // the opening-word frame may stand above the text
+    if (height <= 0) return;
+    var f = el('span', 'tw-ext');
+    f.setAttribute('aria-hidden', 'true');
+    f.style.cssText = 'float:' + w.side + ';width:' + w.by + 'px;height:' + height + 'px';
+    seg.insertBefore(f, seg.firstChild);
+  }
+  function widenGemara(side, by, height) {
+    var w = { side: side, by: by, height: height };
+    gemaraWide.push(w);
+    drawWide(w);
+  }
+  function narrowGemara() {
+    gemaraWide = [];
+    R.colMain.querySelectorAll('.tw-ext').forEach(function (f) {
+      f.remove();
+    });
+    R.colMain.querySelectorAll('.seg, :scope > .perek').forEach(function (e) {
+      e.style.margin = '';
+    });
+    R.colMain.classList.remove('tw-wide');
+  }
+  // the usual page: the columns are filled beside the gemara, and each one that ends early gives its place to the gemara. the gemara gets shorter each time, so the other column is filled again to its new height. -> what is left for the band below
+  function fillBeside(sides) {
+    var line = parseFloat(window.getComputedStyle(R.colMain).lineHeight) || 28;
+    var room = !document.body.classList.contains('show-margins') && !document.body.classList.contains('full-daf-view') && R.colMain.querySelector('.seg');
+    var grid = window.getComputedStyle(R.grid),
+      by = (parseFloat(grid.gridTemplateColumns) || 0) + (parseFloat(grid.columnGap) || 0);
+    if (room) {
+      // each column keeps its own place when a commentary is switched off
+      R.colMain.style.gridArea = '1 / 2';
+      sides.forEach(function (c) {
+        c.col.style.gridArea = c.side === 'right' ? '1 / 1' : '1 / 3';
+      });
+    }
+    for (;;) {
+      var maxH = R.colMain.offsetHeight,
+        early = null;
+      sides.forEach(function (c) {
+        c.over = fillColumn(c.col, c.nodes, maxH);
+        c.end = c.col.offsetHeight;
+        if (room && !c.wide && !c.over.length && maxH - c.end >= 2 * line && (!early || c.end < early.end)) early = c;
+      });
+      if (!early) return;
+      early.wide = true;
+      widenGemara(early.side, by, early.end ? early.end + 6 : 0);
+    }
+  }
+  // an amud with no Rashi or no Tosafos says so where it would stand. the words are drawn by the style sheet from the label, so they are never part of the text that is searched, copied or printed
+  function absentNote(key, words) {
+    var n = el('div', 'comm-absent');
+    n.setAttribute('role', 'note');
+    n.dataset.i18nTitle = key;
+    n.dataset.i18nOrigTitle = words;
+    n.setAttribute('aria-label', window.IYUN_I18N && window.IYUN_I18N.lang() === 'he' ? window.IYUN_I18N.t(key, words) : words);
+    return n;
   }
   // wrapped traditional layout (labs): the gemara sits in the middle with rashi and tosafot running beside it and then widening underneath it, like the printed vilna page, the words stay the live nodes (same keys, same handlers) so only where they sit changes
   // share of the page width the gemara takes: about a third, and more only on a page whose gemara would otherwise run on far below both commentaries
@@ -793,9 +893,10 @@
     });
     R.grid.style.minHeight = '';
     R.grid.style.gridTemplateColumns = '';
-    R.colMain.classList.remove('tw-wide');
+    narrowGemara();
+    R.colMain.style.gridArea = '';
     [R.colRashi, R.colTosafot].forEach(function (c) {
-      c.style.gridColumn = '';
+      c.style.gridArea = '';
       c.classList.remove('tw-runs-on');
     });
     R.dafBottom.style.fontSize = '';
@@ -980,30 +1081,11 @@
     });
     var top = sides.length ? Math.round(lh * lines) + 8 : 0;
     var gemBottom = 0;
-    function widen(side, by, height) {
-      var seg = R.colMain.querySelector('.seg');
-      seg.style['margin-' + side] = -by + 'px';
-      R.colMain.classList.add('tw-wide');
-      var frame = R.colMain.querySelector(':scope > .perek');
-      if (frame && height < 12) frame.style['margin-' + side] = -by + 'px'; // nothing beside the frame either: it stands over the middle of the wider text
-      height -= seg.offsetTop; // the opening-word frame may stand above the text
-      if (height <= 0) return;
-      var f = el('span', 'tw-ext');
-      f.setAttribute('aria-hidden', 'true');
-      f.style.cssText = 'float:' + side + ';width:' + by + 'px;height:' + height + 'px';
-      seg.insertBefore(f, seg.firstChild);
-    }
     // set the page with the gemara at this share of the width. where a commentary ends before the gemara does, the gemara widens into its place, as the printer did. -> how far the gemara runs on below both of them
     function setPage(share) {
       var gemW = Math.round(W * share),
         free = one ? W - gemW : Math.round((W - gemW) / 2);
-      R.colMain.querySelectorAll('.tw-ext').forEach(function (f) {
-        f.remove();
-      });
-      R.colMain.querySelectorAll('.seg, :scope > .perek').forEach(function (e) {
-        e.style.margin = '';
-      });
-      R.colMain.classList.remove('tw-wide');
+      narrowGemara();
       R.colMain.style.width = gemW + 'px';
       R.colMain.style.left = padL + (one ? (sides[0].side === 'right' ? 0 : W - gemW) : Math.round((W - gemW) / 2)) + 'px';
       R.colMain.style.top = top + 'px';
@@ -1029,7 +1111,7 @@
         })
         .forEach(function (c) {
           if (gemBottom - c.end < gl) return;
-          widen(c.side, free, Math.max(0, c.end + 6 - top));
+          widenGemara(c.side, free, Math.max(0, c.end + 6 - top));
           c.short = true;
           gemBottom = top + R.colMain.offsetHeight;
           run = gemBottom - c.end;
@@ -1123,6 +1205,17 @@
     }
     twCatchword();
   }
+  // a font is only fetched when something on screen uses it (the commentary is hidden in reading mode), so a page measured before it came is laid out once more
+  var firstFonts = false,
+    fontRedraw = false;
+  function redrawForFonts() {
+    if (!firstFonts || fontRedraw || !document.fonts || document.fonts.status !== 'loading') return;
+    fontRedraw = true;
+    document.fonts.ready.then(function () {
+      fontRedraw = false;
+      renderDaf();
+    });
+  }
   function renderDaf() {
     layoutColumns();
     twReset();
@@ -1143,9 +1236,6 @@
     // a chapter the source marks as opening in the middle of the amud is framed there, not above the end of the chapter before
     if (D.perekFirstWord) placePerek();
     // rashi + tosafot have to stop here, in reading mode they sit under the gemara so nothing gets cut off
-    var maxH = isReadingMode() ? 0 : R.colMain.offsetHeight;
-    var rOver = [],
-      tOver = [];
     var rNodes = buildWordNodes(D.rashi, 'rashi'),
       tNodes = buildWordNodes(D.tosafot, 'tosafot');
     // the first lines of each commentary go in a band across the top, above the gemara, and the rest continues beside it: the printed daf wraps the commentary around the gemara
@@ -1155,16 +1245,23 @@
     R.topTosafot.innerHTML = '';
     if (topH && prefs.showRashi) rNodes = fillColumn(R.topRashi, rNodes, topH);
     if (topH && prefs.showTosafot) tNodes = fillColumn(R.topTosafot, tNodes, topH);
-    if (prefs.showRashi) rOver = fillColumn(R.colRashi, rNodes, maxH);
-    else R.colRashi.innerHTML = '';
-    if (prefs.showTosafot) tOver = fillColumn(R.colTosafot, tNodes, maxH);
-    else R.colTosafot.innerHTML = '';
-    renderBand(rOver, tOver);
+    var amudB = /b$/.test(D.dafEn || '');
+    var rashi = { col: R.colRashi, nodes: prefs.showRashi ? rNodes : [], over: [], side: amudB ? 'left' : 'right' },
+      tosafot = { col: R.colTosafot, nodes: prefs.showTosafot ? tNodes : [], over: [], side: amudB ? 'right' : 'left' };
+    if (isReadingMode())
+      [rashi, tosafot].forEach(function (c) {
+        fillColumn(c.col, c.nodes, 0);
+      });
+    else fillBeside([rashi, tosafot]);
+    renderBand(rashi.over, tosafot.over);
+    if (prefs.showRashi && !D.rashi.length) (topH ? R.topRashi : R.colRashi).appendChild(absentNote('daf.noRashi', 'This text has no Rashi on this amud.'));
+    if (prefs.showTosafot && !D.tosafot.length) (topH ? R.topTosafot : R.colTosafot).appendChild(absentNote('daf.noTosafos', 'This text has no Tosafos on this amud.'));
     renderMargins();
     var n = (D.translations || []).length;
     if (n) highlightSegment(((prefs.xi % n) + n) % n, false);
     // a redraw (fonts loading, resize) wipes the search marks, so put them back w/o scrolling again
     if (hitQuery) applySearchHits(hitQuery, true);
+    redrawForFonts();
   }
   function renderMargins() {
     R.colEin.innerHTML = '';
@@ -1268,7 +1365,7 @@
     savePrefs();
     renderCats();
   }
-  // while a chip is armed word taps mark words instead of showing the translation (easy to miss) so a pill near the top says whats being marked + has a stop button
+  // while a chip is armed word taps mark words instead of showing the translation (easy to miss) so a pill above the bottom bars says whats being marked + has a stop button
   function updateMarkingPill() {
     var pill = $('markingPill'),
       cat = prefs.activeCat && catById(prefs.activeCat);
@@ -1278,6 +1375,7 @@
     if (!cat) return;
     $('markingName').textContent = cat.label;
     $('markingChip').style.background = cat.color;
+    placeAmudBar();
   }
   if ($('markingStop'))
     $('markingStop').addEventListener('click', function () {
@@ -1404,6 +1502,11 @@
       URL.revokeObjectURL(url);
     }, 1000);
   }
+  // a word as it is printed, for messages; its key means nothing to a reader
+  function wordText(key) {
+    var w = R.colMain.querySelector('.w[data-key="' + key + '"]');
+    return w ? '“' + w.textContent.trim() + '”' : 'in the chapter heading';
+  }
   // downloads the reader's own marking as a draft annotation file for review
   function exportMarkup() {
     var collected = marksToRanges(),
@@ -1413,9 +1516,9 @@
       $('annotationHint').textContent =
         'Mark every word before exporting a complete draft. Missing: ' +
         missing.length +
-        ' words (first: ' +
-        missing[0] +
-        ').';
+        ' words. The first is ' +
+        wordText(missing[0]) +
+        '.';
       return;
     }
     var defaults = DEFMARKS[D.id];
@@ -2054,9 +2157,12 @@
   });
 
   function updateNav() {
+    offerExport();
     if (R.railDaf) R.railDaf.textContent = D.dafEn;
     if (R.mobileAmudLabel) R.mobileAmudLabel.textContent = D.dafEn;
-    if ($('topDafName')) $('topDafName').textContent = window.IYUN_DISPLAY?.title(currentTractate()) || currentTractate();
+    var shown = window.IYUN_DISPLAY?.title(currentTractate()) || currentTractate();
+    if ($('topDafName')) $('topDafName').textContent = shown;
+    document.title = shown + ' ' + D.dafEn + ' · Iyun';
     if (R.dafPicker) R.dafPicker.value = D.id;
     var first = curIdx === 0,
       last = curIdx === DAFS.length - 1;
@@ -2211,7 +2317,7 @@
     document.documentElement.setAttribute('data-theme', prefs.theme);
     document.body.classList.toggle('control-hidden', prefs.controlHidden);
     applyTextSizes();
-    R.nikud.checked = prefs.nikud;
+    syncNikud();
     if (R.punct) R.punct.checked = prefs.punct !== false;
     if (R.suggest) R.suggest.checked = !!prefs.suggested;
     if (R.punctPartsRow) R.punctPartsRow.hidden = !prefs.suggested;
@@ -2604,6 +2710,20 @@
     return (s || '').replace(NIKUD_RE, '').replace(/["'׳״]/g, '');
   }
 
+  // the text without vowels but with the marks of its abbreviations (א"ר), and where each letter of normHeb() of it stands, so a match is cut from the text as printed
+  function shownHeb(s) {
+    var shown = (s || '').replace(NIKUD_RE, ''),
+      norm = '',
+      map = [];
+    for (var i = 0; i < shown.length; i++)
+      if (!/["'׳״]/.test(shown[i])) {
+        norm += shown[i];
+        map.push(i);
+      }
+    map.push(shown.length);
+    return { shown: shown, norm: norm, map: map };
+  }
+
   // search covers the open tractate (from data already loaded) or every tractate (prebuilt index in daf-search.js, only loads the first time it is used), and the results are a listbox that works w/ arrows + enter (search-list.js)
   var searchList = $('searchList'),
     searchStatus = $('searchStatus'),
@@ -2641,7 +2761,7 @@
     // daf-loader.js names the tractate in the placeholder, so keep that for "this tractate"
     if (herePlaceholder === null) herePlaceholder = sEl.input.placeholder;
     sEl.input.placeholder = scopeAll
-      ? 'Search every tractate: Gemara, Rashi, Tosafot…'
+      ? 'Search every tractate: Gemara, Rashi, Tosafos…'
       : herePlaceholder;
     if (here) here.setAttribute('aria-pressed', scopeAll ? 'false' : 'true');
     if (all) all.setAttribute('aria-pressed', scopeAll ? 'true' : 'false');
@@ -2674,7 +2794,10 @@
     return dafSearchLoading;
   }
   var searchTimer;
-  function runSearch() {
+  var HERE_PAGE = 80;
+  function runSearch(from) {
+    // from: how many matches are on the list already, for "Show more results"
+    from = Number(from) || 0;
     var raw = sEl.input.value.trim(),
       run = ++searchRun;
     if (allResult) allResult.cancel(); // stop the old search's file loop right away
@@ -2691,7 +2814,7 @@
     }
     var q = normHeb(raw);
     var hits = [],
-      MAX = 80;
+      MAX = from + HERE_PAGE + 1; // one more than is shown tells whether there are more
     for (var i = 0; i < DAFS.length && hits.length < MAX; i++) {
       var d = DAFS[i];
       var fields = [['GEMARA', (d.mishnah ? d.mishnah + ' ' : '') + d.gemara]];
@@ -2702,28 +2825,33 @@
         fields.push(['TOSAFOT', c.dh + ' ' + c.text]);
       });
       for (var f = 0; f < fields.length && hits.length < MAX; f++) {
-        var norm = normHeb(fields[f][1]);
-        var idx = norm.indexOf(q);
-        if (idx >= 0) hits.push({ dafIdx: i, id: d.id, src: fields[f][0], norm: norm, idx: idx });
+        var idx = normHeb(fields[f][1]).indexOf(q);
+        if (idx >= 0) hits.push({ dafIdx: i, id: d.id, src: fields[f][0], text: fields[f][1], idx: idx });
       }
     }
-    renderResults(hits, q);
+    var more = hits.length === MAX;
+    if (more) hits.pop();
+    renderResults(hits, q, from, more);
   }
-  function renderResults(hits, q) {
-    searchList.innerHTML = '';
+  function renderResults(hits, q, from, more) {
+    if (!from) searchList.innerHTML = '';
+    else if (searchList.querySelector('.sr-more')) searchList.querySelector('.sr-more').remove();
     searchStatus.textContent = hits.length
-      ? hits.length + (hits.length >= 80 ? '+' : '') + ' match' + (hits.length > 1 ? 'es' : '')
+      ? hits.length + (more ? '+' : '') + ' match' + (hits.length > 1 ? 'es' : '')
       : /[A-Za-z]/.test(searchBoxText()) && !/[\u0590-\u05FF]/.test(searchBoxText())
         ? 'No matches. This search reads the Hebrew text (Gemara, Rashi, Tosafos), so try Hebrew letters. The search on the home page also reads the English.'
         : 'No matches.';
     var frag = document.createDocumentFragment();
-    hits.forEach(function (h) {
-      var s = Math.max(0, h.idx - 28),
-        e = Math.min(h.norm.length, h.idx + q.length + 34);
-      var item = resultItem(dafLabel(h.id), h.src, {
-        before: (s > 0 ? '…' : '') + h.norm.slice(s, h.idx),
-        match: h.norm.slice(h.idx, h.idx + q.length),
-        after: h.norm.slice(h.idx + q.length, e) + (e < h.norm.length ? '…' : ''),
+    hits.slice(from).forEach(function (h) {
+      var t = shownHeb(h.text),
+        at = t.map[h.idx],
+        end = t.map[h.idx + q.length - 1] + 1,
+        s = t.map[Math.max(0, h.idx - 28)],
+        e = t.map[Math.min(t.norm.length, h.idx + q.length + 34)];
+      var item = resultItem(shownLabel(h.id), h.src, {
+        before: (s > 0 ? '…' : '') + t.shown.slice(s, at),
+        match: t.shown.slice(at, end),
+        after: t.shown.slice(end, e) + (e < t.shown.length ? '…' : ''),
       });
       item.addEventListener('click', function () {
         closeSearch();
@@ -2733,8 +2861,19 @@
       });
       frag.appendChild(item);
     });
+    if (more) {
+      var next = el('div', 'sr-item sr-more', 'Show more results');
+      next.setAttribute('role', 'option');
+      next.addEventListener('click', function () {
+        runSearch(hits.length);
+      });
+      frag.appendChild(next);
+    }
     searchList.appendChild(frag);
-    if (listbox) listbox.reset();
+    if (listbox) {
+      if (from) listbox.refresh();
+      else listbox.reset();
+    }
   }
   // one hit in the list, text goes in w/ textContent so nothing in the data can turn into markup
   function resultItem(label, source, snip, lang) {
@@ -2742,7 +2881,7 @@
     item.setAttribute('role', 'option');
     var head = el('div', 'sr-head');
     head.appendChild(el('span', 'sr-daf', label));
-    head.appendChild(el('span', 'sr-src', source));
+    head.appendChild(el('span', 'sr-src', source.replace('TOSAFOT', 'TOSAFOS'))); // named as over the column
     item.appendChild(head);
     var text = el('div', 'sr-snip');
     if (lang === 'en') text.dir = 'ltr';
@@ -2810,7 +2949,7 @@
         if (oldMore) oldMore.remove();
         hits.forEach(function (h) {
           var item = resultItem(
-            h.tractate + ' ' + h.daf,
+            (window.IYUN_DISPLAY ? window.IYUN_DISPLAY.title(h.tractate) : h.tractate) + ' ' + h.daf,
             h.source + (h.lang === 'en' ? ' (English)' : ''),
             h.snippet,
             h.lang
@@ -2952,8 +3091,17 @@
     return bookmarks.indexOf(D.id) >= 0;
   }
   function updateBookmarkBtn() {
-    if (sEl.bmBtn) sEl.bmBtn.classList.toggle('on', isBookmarked());
-    $('qsBookmark').classList.toggle('active', isBookmarked());
+    var on = isBookmarked();
+    // the pressed state is what a screen reader says, the title is what a mouse shows
+    if (sEl.bmBtn) {
+      sEl.bmBtn.classList.toggle('on', on);
+      sEl.bmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      sEl.bmBtn.setAttribute('aria-label', on ? 'Bookmarked' : 'Bookmark');
+      sEl.bmBtn.title = on ? 'Bookmarked. Press to remove the bookmark' : 'Bookmark this daf';
+    }
+    $('qsBookmark').classList.toggle('active', on);
+    $('qsBookmark').setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('qsBookmark').textContent = on ? 'Bookmarked' : 'Bookmark';
   }
   function toggleBookmark() {
     // other tabs may have added bookmarks since this one loaded, so merge from storage first
@@ -2998,7 +3146,7 @@
     }
     bookmarks.forEach(function (id) {
       var row = el('div', 'bm-row');
-      var go = el('button', 'bm-go', dafLabel(id));
+      var go = el('button', 'bm-go', shownLabel(id));
       go.addEventListener('click', function () {
         jumpToId(id);
       });
@@ -3043,7 +3191,7 @@
   if (sEl.input)
     sEl.input.addEventListener('input', function () {
       clearTimeout(searchTimer);
-      searchTimer = setTimeout(runSearch, 120);
+      searchTimer = setTimeout(function () { runSearch(); }, 120);
     });
   if (sEl.bmBtn) sEl.bmBtn.addEventListener('click', toggleBookmark);
   if (sEl.notes)
@@ -3112,11 +3260,13 @@
     var readerWidth = R.reader
       ? R.reader.clientWidth
       : document.querySelector('.reader').clientWidth;
+    // beside the daf on a wide screen stand the Map button (left) and the amud arrows (right): with the control center open the daf used to run under both
+    var gutters = window.innerWidth > 900 ? 120 : 32;
     document.documentElement.style.setProperty(
       '--daf-scale',
       isReadingMode()
         ? 1
-        : Math.min(1, Math.max(0.2, Math.min(window.innerWidth * (twTablet() ? 1 : 0.882), readerWidth - 32) / (twWanted() && twTablet() ? TW_SHEET_TABLET : TW_SHEET)))
+        : Math.min(1, Math.max(0.2, Math.min(window.innerWidth * (twTablet() ? 1 : 0.882), readerWidth - gutters) / (twWanted() && twTablet() ? TW_SHEET_TABLET : TW_SHEET)))
     );
   }
   applyPrefs();
@@ -3172,6 +3322,7 @@
   }
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () {
+      firstFonts = true;
       renderDaf();
     });
   }
@@ -3259,7 +3410,7 @@
     },
     // the gemara column again, without moving the reader or closing what is open
     redraw: function () {
-      renderMain();
+      redrawMain();
     },
     refresh: function () {
       renderDaf();
@@ -3281,23 +3432,33 @@
 
   // phone: the amud buttons float just above whatever bottom bar is showing, and the strip grows + shrinks w/ each phrase, so this watches its real size instead of a fixed offset
   function placeAmudBar() {
-    var bar = $('mobileAmud');
-    if (!bar || getComputedStyle(bar).display === 'none') return;
-    var top = window.innerHeight;
+    var bar = $('mobileAmud'),
+      top = window.innerHeight,
+      rootStyle = document.documentElement.style;
     [R.xlation, R.markbar].forEach(function (n) {
       if (!n || n.style.display === 'none' || getComputedStyle(n).visibility === 'hidden') return;
       var r = n.getBoundingClientRect();
       if (r.height) top = Math.min(top, r.top);
     });
-    document.documentElement.style.setProperty(
-      '--amud-bar-bottom',
-      Math.max(8, Math.round(window.innerHeight - top + 8)) + 'px'
-    );
+    var free = Math.max(8, Math.round(window.innerHeight - top + 8));
+    if (bar && getComputedStyle(bar).display !== 'none') {
+      rootStyle.setProperty('--amud-bar-bottom', free + 'px');
+      free += bar.offsetHeight;
+    }
+    // the marking pill goes above all of them, so it covers neither the heading nor the tabs
+    rootStyle.setProperty('--pill-bottom', free + 'px');
   }
   if (window.ResizeObserver) {
     var barWatch = new ResizeObserver(placeAmudBar);
     barWatch.observe(R.xlation);
+    // an open tool panel makes the strip narrower. in the next frame, since showing More changes the width being watched
+    new ResizeObserver(function () {
+      requestAnimationFrame(fitStrip);
+    }).observe(R.xlText);
     barWatch.observe(R.markbar);
+    new ResizeObserver(function () {
+      if (R.markbar.offsetHeight) document.documentElement.style.setProperty('--mb-now', R.markbar.offsetHeight + 'px');
+    }).observe(R.markbar, { box: 'border-box' });
   }
   window.addEventListener('resize', placeAmudBar);
   placeAmudBar();
@@ -3370,25 +3531,44 @@
       'gemara.html?tractate=' + encodeURIComponent(name) + '&daf=' + encodeURIComponent(D.dafEn)
     );
   }
+  var dafArea = R.grid.parentElement;
   function passageFromSelection() {
     var sel = window.getSelection();
     if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
     var range = sel.getRangeAt(0);
-    if (!R.grid.contains(range.commonAncestorContainer)) return null;
-    var nodes = R.grid.querySelectorAll('.w, .cw');
+    // the first lines of rashi and tosafot and the tail under the page are printed outside the grid
+    if (!dafArea.contains(range.commonAncestorContainer)) return null;
+    var nodes = Array.prototype.filter.call(dafArea.querySelectorAll('.w, .cw'), function (n) {
+      return range.intersectsNode(n);
+    });
+    if (!nodes.length) return null;
+    // a selection from the top lines of rashi down into its column also crosses tosafot in the page, only the commentary it starts and ends in is meant
+    var only = nodes[0].dataset.src;
+    if (only && nodes[nodes.length - 1].dataset.src === only)
+      nodes = nodes.filter(function (n) {
+        return n.dataset.src === only;
+      });
     var heParts = [],
       enParts = [],
       seen = {},
       segOrder = [],
       segPicked = {},
-      seenComment = {};
+      seenComment = {},
+      credits = [];
+    // every english that ends up in the copy names its own source, a comment is often by another translator than the gemara
+    function credit(text) {
+      if (text && credits.indexOf(text) < 0) credits.push(text);
+    }
     var tokenIndex = {};
     tokens.forEach(function (tk, i) {
       tokenIndex[tk.key] = i;
     });
     nodes.forEach(function (node) {
-      if (!range.intersectsNode(node) || seen[node.dataset.key || node.textContent]) return;
-      seen[node.dataset.key || node.textContent] = true;
+      // a gemara word has a key of its own; a comment's words have none, and a word said twice is copied twice
+      if (node.dataset.key) {
+        if (seen[node.dataset.key]) return;
+        seen[node.dataset.key] = true;
+      }
       heParts.push((node.textContent || '').trim());
       if (node.classList.contains('w')) {
         // gemara words use the english of the translation segment each word falls in
@@ -3401,6 +3581,7 @@
           if (!segPicked[segIdx]) {
             segPicked[segIdx] = 0;
             segOrder.push(segIdx);
+            credit(seg.credit);
             enParts.push(null); // filled in below once we know how much was selected
           }
           segPicked[segIdx]++;
@@ -3411,7 +3592,10 @@
         seenComment[commentKey] = true;
         var list = node.dataset.src === 'rashi' ? D.rashi : D.tosafot;
         var c = list[+node.dataset.ci];
-        if (c && c.en) enParts.push(c.en);
+        if (c && c.en) {
+          enParts.push(c.en);
+          credit(c.enCredit);
+        }
       }
     });
     if (!heParts.length) return null;
@@ -3431,7 +3615,7 @@
       he: heParts.join(' '),
       en: enParts.join(' '),
       url: gemaraUrlForHere(),
-      license: D.translations[0] && D.translations[0].credit ? D.translations[0].credit : '',
+      license: credits.join('; '),
     };
   }
   // cuts english to about max chars at a word break + adds an ellipsis
@@ -3547,7 +3731,7 @@
     tool('Share', function () {
       var data = {
         title: block.ref,
-        text: (block.en ? block.he + '\n' + block.en : block.he) + '\n— ' + block.ref,
+        text: (block.en ? block.he + '\n' + block.en : block.he) + '\n— ' + block.ref + (block.en && block.license ? '\nEnglish: ' + block.license : ''),
         url: new URL(block.url, location.href).href,
       };
       if (navigator.share)
@@ -3576,6 +3760,12 @@
       );
       window.getSelection().removeAllRanges();
     });
+    // a word or a short phrase goes to the learner's own list, as it stands on the page
+    if (window.IYUN_WORDS && window.IYUN_WORDS.picked(block.he))
+      tool('Save word', function () {
+        showToast(window.IYUN_WORDS.savePicked(block.he, { url: block.url, label: block.ref }));
+        window.getSelection().removeAllRanges();
+      });
     // the words are collected now, b/c some phones clear the selection before the click lands
     var noteWords = [],
       selNow = window.getSelection();
@@ -3646,13 +3836,13 @@
   }
   var mouseDown = false,
     selTimer = null;
-  R.grid.addEventListener('mousedown', function () {
+  dafArea.addEventListener('mousedown', function () {
     mouseDown = true;
   });
   document.addEventListener('mouseup', function () {
     mouseDown = false;
   });
-  R.grid.addEventListener('mouseup', function (e) {
+  dafArea.addEventListener('mouseup', function (e) {
     if (e.button !== 0) return;
     setTimeout(function () {
       offerSheet(true);
@@ -3669,7 +3859,7 @@
       offerSheet(false);
     }, 450);
   });
-  R.grid.addEventListener(
+  dafArea.addEventListener(
     'touchend',
     function () {
       clearTimeout(selTimer);

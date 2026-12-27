@@ -286,7 +286,7 @@
     if (storage.getItem(BM_KEY) !== raw) storage.setItem(BM_KEY, raw);
     return changed;
   }
-  // chazarah (iyun.chazarah.v1): cards joined by id, the card with the later review wins, deletions are remembered (a tombstone beats a card made before it), the review log is the union
+  // chazarah (iyun.chazarah.v1): cards joined by id, the schedule comes from the card with the later review and the wording from the later edit, deletions are remembered (a tombstone beats a card made, edited or restored before it), the review log is the union
   var CHZ_KEY = 'iyun.chazarah.v1';
   function chzState(v) {
     var ok = v && typeof v === 'object' && v.v === 1 && v.cards && typeof v.cards === 'object';
@@ -294,6 +294,14 @@
   }
   function lastTouch(c) {
     return (c && c.sched && c.sched.last_review) || '';
+  }
+  // the last time the learner made, reworded or brought back a card
+  function lastKept(c) {
+    return [c.created, c.edited, c.restored].filter(function (t) { return typeof t === 'string'; }).sort().pop() || '';
+  }
+  function withWording(c, from) {
+    if (String(from.edited || '') <= String(c.edited || '')) return c;
+    return Object.assign({}, c, { front: from.front, back: from.back, orig: from.orig, edited: from.edited });
   }
   var CHZ_MAX_CARDS = 3000;
   function mergeChazarah(saved, incoming) {
@@ -310,9 +318,12 @@
         if (id === '__proto__' || id === 'constructor' || id === 'prototype' || id.length > 80 || Object.keys(out.cards).length >= CHZ_MAX_CARDS) return;
         var c = cards[id];
         if (!c || typeof c !== 'object' || !c.sched || typeof c.sched !== 'object' || typeof c.front !== 'string' || c.front.length > 600 || (c.back != null && String(c.back).length > 2100)) return;
-        if (out.deleted[id] && out.deleted[id] >= String(c.created || '')) return;
+        if (out.deleted[id] && out.deleted[id] >= lastKept(c)) return;
         var have = out.cards[id];
-        if (!have || lastTouch(c) > lastTouch(have) || (lastTouch(c) === lastTouch(have) && (c.sched.reps || 0) > (have.sched.reps || 0))) out.cards[id] = c;
+        if (!have) return void (out.cards[id] = c);
+        var later = lastTouch(c) > lastTouch(have) || (lastTouch(c) === lastTouch(have) && (c.sched.reps || 0) > (have.sched.reps || 0));
+        var win = withWording(later ? c : have, later ? have : c), back = [c.restored, have.restored].filter(Boolean).sort().pop();
+        out.cards[id] = back && win.restored !== back ? Object.assign({}, win, { restored: back }) : win;
       });
     });
     var seen = {};

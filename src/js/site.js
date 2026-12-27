@@ -23,6 +23,13 @@
     span.style.transition = 'width .95s cubic-bezier(.2,.75,.2,1) .5s';
     requestAnimationFrame(() => requestAnimationFrame(() => (span.style.width = target)));
   }
+  // the Mishnah, the Tosefta and the two Talmuds share their names, so a visit says which one it was; a plain name is the Gemara
+  const SHARED = { Mishnah: 'Mishnah ', Tosefta: 'Tosefta ', 'Talmud Yerushalmi': 'Yerushalmi ' };
+  const visitTitle = (r) => {
+    const name = showTitle(r.title);
+    const which = (r.kind === 'book' && SHARED[r.category]) || '';
+    return (name.startsWith(which) ? '' : which) + name + ' ' + r.ref;
+  };
   // tab is 'Talmud' or 'Talmud Yerushalmi' for the library row, nothing for the home card (whatever was opened last)
   function resumeLink(className, tab) {
     const last = latestVisit(tab);
@@ -34,7 +41,7 @@
     kicker.className = 'resume-kicker';
     kicker.textContent = window.IYUN_I18N?.t('home.resume','Continue learning') || 'Continue learning';
     const strong = document.createElement('strong');
-    strong.textContent = showTitle(last.title) + ' ' + last.ref;
+    strong.textContent = visitTitle(last);
     a.append(kicker, strong);
     if (last.kind !== 'daf') return a;
     const sum = progress.summary(last.title);
@@ -98,7 +105,7 @@
     list.slice(0, 3).forEach((r) => {
       const a = document.createElement('a');
       a.href = progress.visitHref(r);
-      a.textContent = showTitle(r.title) + ' ' + r.ref;
+      a.textContent = visitTitle(r);
       row.append(a);
     });
     const clear = document.createElement('button');
@@ -629,6 +636,8 @@
       } catch {}
       entries.forEach((x) => {
         x.he = he[x.name] || '';
+        // shekalim has no Bavli, so its bare name is listed under the Yerushalmi's hebrew title; the mishnah and tosefta have their own
+        if (/^תלמוד ירושלמי /.test(x.he) && /^(Mishnah|Tosefta)$/.test(x.cat)) x.he = he[x.cat + ' ' + x.name] || x.he;
       });
       const ms = new window.MiniSearch({
         fields: ['name', 'he', 'cat', 'group', 'aliases'],
@@ -678,6 +687,23 @@
       return named.length ? named : searchTitles(place[1]);
     }
     return searchTitles(q);
+  }
+  // "rosh berachos", "rif on shabbos": the volume of a commentary that is filed in a folder, which the index leaves out
+  function commentaryOn(q) {
+    const names = (t) => (window.IYUN_DISPLAY?.names ? window.IYUN_DISPLAY.names(t) : [t]).map(looseKey);
+    const words = q.trim().split(/\s+/);
+    for (let k = 1; k < words.length; k++) {
+      const who = looseKey(words.slice(0, k).join(' ')),
+        on = looseKey(words.slice(k).join(' ').replace(/^on\s+/i, ''));
+      if (!on) continue;
+      for (const [key, volumes] of Object.entries(window.IYUN_DIRECTORIES || {})) {
+        const [cat, group, parent] = key.split('|');
+        if (cat !== 'Commentaries' || !names(parent).includes(who)) continue;
+        const name = volumes.find((v) => names(v.includes(' on ') ? v.split(' on ').pop() : v.replace(parent + ' ', '')).includes(on));
+        if (name) return [{ cat, group, parent, name }];
+      }
+    }
+    return [];
   }
   function searchTitles(q) {
     // quote marks only mean "exact words" to the text search, left in they made the query long enough for typo matching and "Shema" in quotes listed Shem MiShmuel (if-033)
@@ -761,7 +787,7 @@
       if (c.work === 'Commentary')
         return 'Commentary · ' + (c.kind === 'book' ? 'opens at the start' : c.verse ? 'opens at the chapter, look for verse ' + c.verse : c.kind);
       const kind = c.work === 'Talmud Yerushalmi' ? 'Yerushalmi' : c.work;
-      return kind + ' · ' + c.kind + (c.verified === false ? ' · location not verified' : '');
+      return kind + (c.kind === kind.toLowerCase() ? '' : ' · ' + c.kind);
     };
     if (r.status === 'unavailable') {
       // text that does not look like a citation is an ordinary search word, so it gets no message
@@ -774,7 +800,12 @@
       group.append(msg);
       const t = J.parseDafJump(raw, {});
       const info = t && J.tractates.find((x) => x.name === t.tractate);
-      if (info) group.append(option('gemara.html?tractate=' + encodeURIComponent(info.name) + '&daf=' + encodeURIComponent(info.first), 'Open ' + info.name + ' ' + info.first + ' instead', 'Talmud Bavli · ' + info.he));
+      if (info) {
+        // past the end leads to the last daf, before the beginning (tamid starts at 25b) to the first
+        const at = (d) => parseInt(d, 10) * 2 + (/b$/.test(d) ? 1 : 0),
+          near = at(t.daf) > at(info.last) ? info.last : info.first;
+        group.append(option('gemara.html?tractate=' + encodeURIComponent(info.name) + '&daf=' + encodeURIComponent(near), 'Open ' + showTitle(info.name) + ' ' + near + ' instead', 'Talmud Bavli · ' + info.he));
+      }
       return { group };
     }
     if (r.status === 'ambiguous') {
@@ -784,8 +815,26 @@
       msg.textContent = 'This could be more than one text. Choose one:';
       group.append(msg);
     }
-    r.candidates.forEach((c) => group.append(option(c.url, showRef(c.ref), sub(c))));
+    r.candidates.forEach((c) => {
+      const a = option(c.url, c.layer ? showTitle(c.layer) + ' on ' + showRef(c.ref.replace(/^[^,]+, /, '')) : showRef(c.ref), sub(c));
+      group.append(a);
+      if (c.verified === false) checkPlace(c, a.querySelector('small'));
+    });
     return { group, found: r.candidates.length > 0 };
+  }
+  // looks the pasuk or mishnah up in the library's own edition and says what it found, or that it could not look
+  function checkPlace(c, small) {
+    const R = window.IYUN_REF,
+      library = window.IYUN_LIB;
+    if (!R?.verify || !library) return;
+    // the Mishnah and the Talmuds share names, so the work is named too
+    const work = c.work === 'Mishnah' ? 'Mishnah ' : c.work === 'Talmud Yerushalmi' ? 'Yerushalmi ' : '';
+    R.verify(work + c.ref, { catalog, library })
+      .then((v) => {
+        if (v.status === 'unavailable') small.textContent += ' · ' + v.message;
+        else if (v.candidates.some((x) => x.verified && x.url === c.url)) small.textContent += ' · Checked against the edition in the library';
+      })
+      .catch(() => {});
   }
   // "rambam teshuva 3", "orach chaim 1", "tanya 12": a book found by its name plus a section number, offered as a Go to once the library confirms that edition has that section (ml-24)
   function bookSectionJump(raw, run, root) {
@@ -842,6 +891,18 @@
     ['Moreh Nevukhim', 'Moreh Nevuchim', 'Moreh Nevuchim', 'Guide for the Perplexed', 'Guide of the Perplexed', 'מורה נבוכים'],
     ['Emunot veDeot', 'Emunos vDeos', 'Emunot vDeot', 'Emunos veDeos', 'אמונות ודעות'],
     ['Chovot HaLevavot', 'Chovos HaLevavos', 'Chovos Halevovos', 'Duties of the Heart', 'חובות הלבבות'],
+    ['Pirkei DeRabbi Eliezer', "Pirkei D'Rabbi Eliezer", 'Pirkei de Rabbi Eliezer', 'פרקי דרבי אליעזר'],
+    ['Sefer HaIkkarim', 'Ikkarim', 'Sefer Ikkarim', 'ספר העיקרים', 'ספר העקרים'],
+    ['Minchas Chinuch', 'Minchat Chinuch', 'מנחת חינוך'],
+    ['Ketzos HaChoshen', 'Ketzot HaChoshen', 'Ketzos', 'קצות החושן', 'קצות החשן'],
+    ['Nesivos HaMishpat', 'Netivot HaMishpat', 'נתיבות המשפט'],
+    ["Shev Shma'atta", 'Shev Shmatta', 'Shev Shmaatsa', 'Shev Shemateta', 'שב שמעתתא'],
+    ['Chayei Adam', 'Chayyei Adam', 'חיי אדם'],
+    ['Ben Ish Chai', 'Ben Ish Hai', 'בן איש חי'],
+    ['Kaf HaChaim', 'Kaf HaChayim', 'כף החיים'],
+    ['Chazon Ish', 'חזון איש'],
+    ['Igros Moshe', 'Igrot Moshe', 'Iggerot Moshe', 'Iggros Moshe', 'אגרות משה'],
+    ['Kehillos Yaakov', 'Kehilot Yaakov', 'קהילות יעקב', 'קהלות יעקב'],
     // these are on the menus but their editions may not be shared, so the public build leaves them out
     ['Shulchan Arukh, Orach Chayim', 'Orach Chayim', 'Orach Chaim', 'Shulchan Aruch Orach Chaim', 'Shulchan Aruch OC', 'אורח חיים', 'שולחן ערוך אורח חיים'],
     ["Shulchan Arukh, Yoreh De'ah", 'Yoreh Deah', 'Shulchan Aruch Yoreh Deah', 'Shulchan Aruch YD', 'יורה דעה', 'שולחן ערוך יורה דעה'],
@@ -876,7 +937,7 @@
       return;
     }
     const scope = $('homeSearchScope').value;
-    let hits = scope==='talmud' ? [] : findBooks(raw);
+    let hits = scope==='talmud' ? [] : commentaryOn(raw).concat(findBooks(raw));
     const missing = scope==='talmud' ? null : missingWork(raw);
     if (missing) {
       // only books that are about that work stay (a commentary on it, tikkunei zohar), the rest were loose matches
@@ -893,6 +954,15 @@
     const jump = scope==='talmud' ? null : citeJump(raw);
     if (jump) root.append(jump.group);
     else if (scope !== 'talmud' && !parashaJump(raw, run, root)) bookSectionJump(raw, run, root);
+    // shekalim has no Bavli; the Yerushalmi in its place is cut by chapter, so a daf cannot be pointed to
+    if (hits.length && /^(shekalim|sh'?kalim|שקלים)\s+(דף\s+)?\S+$/i.test(raw) && !jump && !/:\d|^\S+\s+\d+$/.test(raw)) {
+      const p = document.createElement('p');
+      p.className = 'site-search-wait';
+      p.textContent = 'Shekalim is only in the Yerushalmi. It is arranged here by chapter, not by daf.';
+      const go = resultGroup('Go to');
+      go.append(p, bookHitLink({ cat: 'Talmud Yerushalmi', group: 'Moed', name: 'Shekalim' }, true, false));
+      root.prepend(go);
+    }
     $('searchHint').textContent =
       scope==='talmud' || hits.length || jump || missing ? '' : scope==='books' ? 'No sefer matches. Try another spelling.' : 'No book matches. Try another spelling, or search the text below.';
     if (hits.length) {
@@ -1013,7 +1083,7 @@
     snip.append(h.snippet.before, mark, h.snippet.after);
     const small = document.createElement('small');
     small.textContent =
-      h.source.charAt(0) + h.source.slice(1).toLowerCase() + (h.lang === 'en' ? ' (English)' : '');
+      (h.source === 'TOSAFOT' ? 'Tosafos' : h.source.charAt(0) + h.source.slice(1).toLowerCase()) + (h.lang === 'en' ? ' (English)' : '');
     a.append(strong, snip, small);
     return a;
   }

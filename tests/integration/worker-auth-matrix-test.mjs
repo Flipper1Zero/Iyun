@@ -2,9 +2,10 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { freePort } from '../../scripts/lib/free-port.mjs';
+import { spawnTree } from '../../scripts/lib/spawn-tree.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const wrangler = path.join(root, 'node_modules/.bin/wrangler');
 let failed = 0,
@@ -24,7 +25,7 @@ async function run(label, vars) {
     base = 'http://127.0.0.1:' + port;
   const args = ['dev', '--local', '--port', String(port), '--inspector-port', String(await freePort()), '--persist-to', dir];
   for (const [k, v] of Object.entries(vars)) args.push('--var', k + ':' + v);
-  const w = spawn(wrangler, args, { cwd: root, stdio: 'ignore' });
+  const w = spawnTree(wrangler, args, { cwd: root, stdio: 'ignore' });
   try {
     for (let i = 0; i < 120; i++) {
       try {

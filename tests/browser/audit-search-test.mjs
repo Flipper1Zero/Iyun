@@ -38,7 +38,7 @@ try {
   const ask = async (q, want) => {
     await page.fill('#searchInput', q);
     const read = () => page.evaluate(() => {
-      const rows = (label) => [...document.querySelectorAll('#searchResults [aria-label="' + label + '"] a')].map((a) => ({ t: a.querySelector('strong').textContent, u: a.getAttribute('href') }));
+      const rows = (label) => [...document.querySelectorAll('#searchResults [aria-label="' + label + '"] a')].map((a) => ({ t: a.querySelector('strong').textContent, s: a.querySelector('small')?.textContent || '', u: a.getAttribute('href') }));
       return { go: rows('Go to'), books: rows('Books'), hint: document.getElementById('searchHint').textContent };
     });
     // the index and a checked place both arrive a moment after typing
@@ -69,6 +69,26 @@ try {
   await check('a title that ends in a number is still found by it', 'Radbaz Volume 1', has('Teshuvot HaRadbaz Volume 1'));
   await check('Rambam leads with the Mishneh Torah', 'Rambam', (r) => r.books[0]?.t.startsWith('Mishneh Torah') && r.books.length > 5);
   await check('no book is listed twice', 'Sefer Yetzirah', (r) => r.books.length > 1 && r.books.filter((x) => /Gra Version/.test(x.t)).length === 1);
+  // the recorded search cases that still fell short
+  const first = (name) => (r) => r.books[0]?.t.startsWith(name);
+  for (const [q, name] of [['Rosh Berachos', 'Rosh on Berachos'], ['Rif Berachos', 'Rif on Berachos'], ['Rif on Shabbos', 'Rif on Shabbos'], ['Rashba Kesubos', 'Rashba on Kesubos'], ['Hilkhot Teshuvah', 'Hilchos Teshuvah'], ['Megillas Esther', 'Esther'], ['מגילת אסתר', 'Esther'], ['רש"י', 'Rashi']])
+    await check(q + ' lists ' + name + ' first', q, first(name));
+  await check('a commentator beside the daf is named in the same spelling', 'Tosafos Berachos 2a', to('Tosafos on Berachos 2a', /tractate=Berakhot&daf=2a/));
+  await check('a daf past the end leads to the last one, named as everywhere else', 'Berachos 64b', (r) => /^Open Berachos 64a/.test(r.go[0]?.t || ''));
+  await check('a daf of Shekalim leads to the Yerushalmi', 'Shekalim 2a', (r) => /^Shekalim/.test(r.go[0]?.t || '') && /Yerushalmi/.test(decodeURIComponent(r.go[0].u)));
+  await check('a Mishnah of Shekalim is not taken for a daf', 'Shekalim 1:1', (r) => r.books.length > 1 && !r.go.some((x) => /^Shekalim \(Talmud Yerushalmi\)$/.test(x.t)));
+  // a pasuk or a mishnah is looked up in the library's edition; it used to say "location not verified" for every one
+  const says = (text, sub) => (r) => r.go.some((x) => x.t === text && sub.test(x.s));
+  const found = /· Checked against the edition in the library$/;
+  await check('a pasuk is looked up', 'Bereishis 1:1', says('Bereishis 1:1', found));
+  await check('a perek of Tehillim in Hebrew is looked up', 'תהלים כג', says('Tehillim 23', found));
+  await check('a mishnah is looked up, and "Mishnah" is said once', 'Mishnah Sanhedrin 10:1', says('Sanhedrin 10:1', /^Mishnah · Checked/));
+  await check('a pasuk that does not exist says so', 'Bereishis 1:99', says('Bereishis 1:99', /no line or verse 99/));
+  await page.route('**/texts/**', (r) => r.abort());
+  await page.route('**/api/**', (r) => r.abort());
+  await check('a text that cannot be loaded is not said to be checked, or missing', 'Shoftim 3:4', says('Shoftim 3:4', /^Tanach · verse · The edition could not be checked/));
+  await page.unroute('**/texts/**');
+  await page.unroute('**/api/**');
   await check('one letter asks for more', 'א', (r) => !r.books.length && /two letters/.test(r.hint));
 } finally {
   await b.close();

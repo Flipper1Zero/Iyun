@@ -3,6 +3,18 @@
   'use strict';
   var params = new URLSearchParams(window.location.search),
     want = params.get('tractate');
+  // the daf as a person writes it in a link: 5 is 5a, 3A is 3a, 5. and 5: are its two sides. The address is put right before anything reads it; what is not a daf at all is left for the notice
+  (function () {
+    var m = /^\s*0*([1-9]\d{0,2})\s*([ab.:])?\s*$/i.exec(params.get('daf') || '');
+    if (!m) return;
+    var side = (m[2] || 'a').toLowerCase(),
+      daf = m[1] + (side === ':' || side === 'b' ? 'b' : 'a');
+    if (daf === params.get('daf')) return;
+    var url = new URL(window.location.href);
+    url.searchParams.set('daf', daf);
+    window.history.replaceState(window.history.state, '', url);
+    params.set('daf', daf);
+  })();
   function isBerakhot(n) {
     return !n || /^(Berakhot|Brachot)$/i.test(n);
   }
@@ -42,7 +54,8 @@
     }
     return studyRequests.get(id);
   };
-  function fail(msg) {
+  // retry: offer to load the page again, for a failure a second try can mend
+  function fail(msg, retry) {
     document.body.removeAttribute('data-reader-loading');
     document.body.classList.remove('loading-bar-closed');
     var grid = document.getElementById('dafGrid');
@@ -51,7 +64,21 @@
       var p = document.createElement('p');
       p.style.cssText = 'padding:40px;text-align:center';
       p.textContent = msg;
+      // the message is english, the page around it runs right to left
+      p.dir = 'ltr';
+      p.lang = 'en';
+      p.setAttribute('role', 'alert');
       grid.appendChild(p);
+      if (retry) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'daf-retry';
+        b.dir = 'ltr';
+        b.lang = 'en';
+        b.textContent = 'Try again';
+        b.addEventListener('click', function () { location.reload(); });
+        grid.appendChild(b);
+      }
     }
   }
   function json(url) {
@@ -251,7 +278,7 @@
       if (!window.IYUN_DAF_STORE) await fillBerakhotEnglish(names);
     } else {
       if (!names) {
-        fail('This tractate’s text could not be loaded. Please try again in a moment.');
+        fail('This tractate’s text could not be loaded. Check your connection and try again.', true);
         return;
       }
       var hit = names.names[want],
@@ -288,7 +315,7 @@
         window.IYUN_TRACTATE = title;
         window.IYUN_DAF_PREFIX = file + ':';
         window.IYUN_DAF_SOURCES = doc.sources;
-        document.title = 'Iyun · ' + (window.IYUN_DISPLAY?.title(title) || title) + ' · Daf';
+        document.title = (window.IYUN_DISPLAY?.title(title) || title) + ' · Iyun'; // the reader adds the daf when it draws one
         var si = document.getElementById('searchInput');
         if (si) si.placeholder = 'Search ' + (window.IYUN_DISPLAY?.title(title) || title) + ' — Gemara, Rashi, Tosafos…';
         setHint(
@@ -304,10 +331,12 @@
             ' Shakla v’Tarya coverage is shown per daf; you can mark any daf.'
         );
       } catch (e) {
+        console.warn('daf load failed:', e.message);
         fail(
           navigator.onLine === false
             ? 'This tractate could not be loaded because you are offline and it is not saved on this device. When you are back online, open it and use Save for offline in the Control Center.'
-            : 'This tractate could not be loaded: ' + e.message
+            : 'This tractate’s text could not be loaded. Check your connection and try again.',
+          true
         );
         return;
       }
@@ -366,8 +395,11 @@
   main().catch(function (e) {
     // offline and a script was never saved: say so instead of naming a file
     if (navigator.onLine === false)
-      fail('You are offline, and this reader has not been saved on this device yet. Reconnect and open it once, then it will open without a connection.');
-    else fail(String(e.message || e));
+      fail('You are offline, and this reader has not been saved on this device yet. Reconnect and open it once, then it will open without a connection.', true);
+    else {
+      console.warn('daf load failed:', e);
+      fail('The reader could not be loaded. Check your connection and try again.', true);
+    }
     window.dispatchEvent(new Event('iyun:tour-ready'));
   });
 })();

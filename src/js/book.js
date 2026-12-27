@@ -230,6 +230,10 @@
       }
     } catch (e) {
       $('bookTitle').textContent = 'Text unavailable';
+      // the message is english, the page's text runs right to left
+      $('bookText').dir = 'ltr';
+      $('bookText').lang = 'en';
+      document.body.dataset.format = 'error'; // no longer loading: nothing more is on its way
       // a title the site does not carry (withheld for rights, or not in the open library) is not a connection problem, so it says so and offers no retry
       const notCarried = e && e.message === NOT_IN_LIBRARY;
       $('bookText').textContent = notCarried
@@ -313,7 +317,7 @@
     if (tool && tool !== 'sync') closeTool();
     section = id;
     const url = new URL(location.href);
-    ['seg', 'com', 'find'].forEach((p) => (params.delete(p), url.searchParams.delete(p)));
+    ['seg', 'com', 'find', 'halakhah'].forEach((p) => (params.delete(p), url.searchParams.delete(p)));
     url.searchParams.set('ref', id);
     history.replaceState(null, '', url);
     await loadSection();
@@ -329,10 +333,21 @@
       const lines = await linesOf(section);
       if (item.id !== section) return; // another section was opened while this one loaded
       if (!lines.length) throw Error('No text in this section');
+      // a halachah of the yerushalmi ("6:2") is the line it starts at in its chapter; from here on the address names that line
+      if (params.has('halakhah')) {
+        const line = lib.lineOf((await lib.section(rec, item)).starts, params.get('halakhah'));
+        params.delete('halakhah');
+        params.set('seg', String(line || lines.length + 1));
+        const at = new URL(location.href);
+        at.searchParams.delete('halakhah');
+        at.searchParams.set('seg', params.get('seg'));
+        history.replaceState(null, '', at);
+      }
       segments = lines;
       const openEnglish = lines.some((l) => l.en);
       active = 0;
       picked = false;
+      beside.clear();
       // a text with no english cannot show a translation, so the box says so and is off, instead of ticked with nothing behind it
       const box = $('translation');
       if (box) {
@@ -345,7 +360,7 @@
       }
       render();
       renderPhrase();
-      $('sourceInfo').textContent = sourceSummary();
+      showSource();
       noteField.load();
       updateBookmark();
       sectionList();
@@ -363,12 +378,30 @@
       }
       recordBookVisit(seg > 0 && seg <= segments.length ? seg : picked ? active + 1 : 0);
       window.dispatchEvent(new CustomEvent('iyun:book-loaded', { detail: { section, canonical } }));
+      if (picked && !resume?.word) landOnSegment(); // a place kept on this device is brought back to the word by reader-keep-place.js
     } catch (e) {
       showSectionError(e);
     }
   }
 
   // the source line under the text: the license of each language and how many lines have english
+  // the editions printed beside the text (targum, rashi), which book-layout.js adds when it lays them out
+  const beside = new Map();
+  function showSource() {
+    $('sourceInfo').textContent = sourceSummary();
+    // paper has no Source panel, so the page itself says where its text is from
+    const u = new URL(location.pathname, location.origin);
+    u.search = new URLSearchParams({ name: displayName, category, ref: section });
+    $('printSource').textContent = showTitle(displayName) + ' ' + sectionName(section) + '. ' + sourceSummary() + ' ' + u;
+  }
+  // first: the targum is named before the commentary, whichever of the two files arrives first
+  function creditBeside(name, version, first) {
+    const others = first ? [...beside].filter(([n]) => n !== name) : [];
+    if (first) beside.clear();
+    beside.set(name, lib.licenseText(version, 'edition not stated'));
+    others.forEach(([n, credit]) => beside.set(n, credit));
+    showSource();
+  }
   function sourceSummary() {
     const hebrewPart = 'Hebrew: ' + lib.licenseText(rec.heV, 'not available for this title') + '. ';
     const englishPart = rec.enV
@@ -384,6 +417,7 @@
     return (
       hebrewPart +
       englishPart +
+      [...beside].map(([name, credit]) => ' ' + name + ': ' + credit + '.').join('') +
       ' Text from the open Sefaria-Export dataset; no live service is used.'
     );
   }
@@ -476,7 +510,32 @@
   }
 
   function recordBookVisit(segment) {
-    window.IYUN_PROGRESS?.recordVisit?.({kind:'book',title:displayName,category,group,ref:section,segment,at:Date.now()});
+    // one book can be opened by several names and categories, the menu's own keeps one line for it in the recent list
+    const place = lib.catalogPlace(canonical) || { name: displayName, category, group };
+    window.IYUN_PROGRESS?.recordVisit?.({kind:'book',title:place.name,category:place.category,group:place.group,ref:section,segment,at:Date.now()});
+  }
+  // a link to one line (or continuing where you were) scrolls to it before the targum and the commentaries are laid out beside the text, and they push it down the page: it is held in view while they arrive, until the reader does anything
+  let endLanding = null;
+  function landOnSegment() {
+    endLanding?.();
+    const at = active,
+      acts = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    const hold = () => {
+      if (active !== at) return endLanding?.();
+      document.querySelector('.verse[data-segment="' + at + '"]')?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    };
+    const watch = new ResizeObserver(hold);
+    const timer = setTimeout(() => endLanding?.(), 6000);
+    endLanding = () => {
+      endLanding = null;
+      watch.disconnect();
+      clearTimeout(timer);
+      acts.forEach((n) => window.removeEventListener(n, stop, true));
+    };
+    const stop = () => endLanding?.();
+    acts.forEach((n) => window.addEventListener(n, stop, true));
+    hold();
+    watch.observe($('bookText'));
   }
   // makes line i the active one, only the tab that moved sends the change to others (broadcast), so a tab that is following does not echo it back
   function goSegment(i, broadcast = true) {
@@ -641,7 +700,11 @@
     updateBookmark();
   };
   function updateBookmark() {
-    $('bookmark').classList.toggle('on', read('iyun.book.bookmarks', []).includes(sectionRef()));
+    const on = read('iyun.book.bookmarks', []).includes(sectionRef());
+    $('bookmark').classList.toggle('on', on);
+    $('bookmark').setAttribute('aria-pressed', String(on));
+    $('bookmark').setAttribute('aria-label', on ? 'Bookmarked' : 'Bookmark this section');
+    $('bookmark').title = on ? 'Bookmarked. Press to remove the bookmark' : 'Bookmark this section';
   }
 
   const apps = [
@@ -1102,6 +1165,7 @@
     get section() {
       return section;
     },
+    creditBeside,
     get canonical() {
       return canonical;
     },

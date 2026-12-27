@@ -104,7 +104,7 @@ Legend: **You** = needs the owner; **People** = a Hebrew editor, reviewers or st
 
 ### Phase 3: people (People)
 
-1. Review dapim so markup can ship: ChatGPT checks, then a named person signs off with `npm run annotation...`. Start with Berakhot (PR #1). Until then the live site shows no argument markup.
+1. Review dapim so markup can ship: an AI check, then a named person signs off with `npm run annotation...`. Start with Berakhot (PR #1). Until then the live site shows no argument markup.
 2. A Hebrew editor's pass: the `compare.*` strings in `i18n.js`, the classroom text on the privacy and terms pages.
 3. A student trial with real students on real phones; a screen-reader and magnification pass on the new features (Live follow, study cards, Control Center gear, print).
 

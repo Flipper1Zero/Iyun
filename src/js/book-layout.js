@@ -127,9 +127,12 @@
         if (myGen !== gen) return;
         var node = rec.he;
         if (!node) return;
+        var shown = false;
         rows.forEach(function (row, i) {
           var lines = flat(node[i]);
           if (!lines.length) return;
+          if (!shown) B.creditBeside(spec.title, rec.heV, spec.cls !== 'rashi');
+          shown = true;
           var box = comment(spec.cls, spec.label, lines, spec.lead);
           if (row.mgBlock) {
             // on the mikraot gedolot page the verse letter comes before each verse's text, the targum sits beside its verse and rashi goes in the block's two columns
@@ -193,7 +196,9 @@
         return o.id;
       }),
       // "2a" of the Rosh is chapter 3
-      number = /^\d+$/.test(B.section) ? Number(B.section) : window.IYUN_LIB.chapterOf(B.canonical, ids, B.section),
+      // and "Text, 63" is only how the data names chapter 63
+      text = /^Text, (\d+)$/.exec(B.section),
+      number = /^\d+$/.test(B.section) ? Number(B.section) : text ? Number(text[1]) : window.IYUN_LIB.chapterOf(B.canonical, ids, B.section),
       he = rec.heTitle || '';
     h1.replaceChildren();
     var top = el(
@@ -202,7 +207,7 @@
       he
         ? he +
             (number
-              ? sectionWord(rec) +
+              ? (text && ids.length > 160 && sectionWord(rec) !== ' סימן ' ? ' ' : sectionWord(rec)) + // hundreds of numbered pieces are not chapters: only the number
                 heNum(number)
               : ' ' + B.section)
         : B.displayName + ' ' + B.section

@@ -20,7 +20,7 @@ ok(
 );
 ok(
   'the page has the site name and the main pages in a labelled nav',
-  /<header>.*class="brand".*<nav aria-label="Site">.*Library.*Daf Yomi.*Notes.*Chavruta/s.test(html)
+  /<header>.*class="brand".*<nav aria-label="Site">.*Library.*href="\/limud-yomi\.html">Daily Learning.*Notes.*Chavruta/s.test(html)
 );
 ok('it links to the search', /href="\/#search"/.test(html));
 ok('and the way home', /href="\/">Home</.test(html));

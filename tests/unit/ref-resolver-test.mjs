@@ -183,5 +183,18 @@ if (rashiMissing.length) {
     console.log('  ✗ portions that do not open a real verse: ' + bad.join('; '));
   } else console.log('  ✓ all 49 portions open a verse that exists in the library');
 }
+{
+  const { titles } = require(clientPath(root, 'ref-resolver.js'));
+  const all = ['Rashi on Genesis', 'Rashi on Exodus', 'Genesis', 'Tosafot on Berakhot', 'Berakhot', 'Mishnah Berakhot', 'Jerusalem Talmud Berakhot'];
+  for (const [q, exp] of [
+    ['Rashi on Bereishis', 'Rashi on Genesis'], ['Rashi on Bereishit', 'Rashi on Genesis'], ['Rashi on Genesis', 'Rashi on Genesis'], ['rashi on  bereshit', 'Rashi on Genesis'],
+    ['Tosafos on Berachos', 'Tosafot on Berakhot'], ['Berachos', 'Berakhot'], ['Mishnah Berachos', 'Mishnah Berakhot'], ['Yerushalmi Berachos', 'Jerusalem Talmud Berakhot'], ['Rashi', ''], ['', ''],
+  ]) {
+    total++;
+    const got = titles ? titles(q, all).join(' / ') : 'no titles()';
+    if (got !== exp) failed++;
+    console.log((got === exp ? '  ✓ ' : '  ✗ ') + JSON.stringify(q) + ' names ' + (got || 'nothing'));
+  }
+}
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

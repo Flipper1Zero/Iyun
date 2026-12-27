@@ -25,52 +25,6 @@ body.page {
   color: var(--pg-accent);
 }
 
-/* page header and nav */
-.page-head {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 14px 22px;
-  border-bottom: 1px solid var(--pg-line);
-  background: #050a31cc;
-  backdrop-filter: blur(6px);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.page-head .brand {
-  font-family: 'Frank Ruhl Libre', serif;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #fff;
-  text-decoration: none;
-  font-size: 22px;
-  white-space: nowrap;
-}
-
-.page-head nav {
-  margin-left: auto;
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  font-size: 13px;
-  flex-wrap: wrap;
-}
-
-.page-head nav a {
-  color: var(--pg-muted);
-  text-decoration: none;
-}
-
-.page-head nav a:hover, .page-head nav a[aria-current='page'] {
-  color: #fff;
-}
-
-.page-head .lang-toggle {
-  color: var(--pg-muted);
-}
-
 [hidden] {
   display: none !important;
 }
@@ -264,29 +218,6 @@ body.page {
 
 /* phone layout */
 @media (max-width: 640px) {
-  .page-head {
-    padding: 10px 14px;
-    gap: 10px;
-  }
-  .page-head .brand {
-    font-size: 20px;
-  }
-  .page-head {
-    flex-wrap: wrap;
-  }
-  /* the strip used to scroll sideways with a hidden scrollbar, which cut the language button off the screen on a 390 px phone: it wraps instead */
-  .page-head nav {
-    gap: 6px 11px;
-    font-size: 12px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    flex: 1 1 0;
-    min-width: 0;
-  }
-  .page-head nav a, .page-head nav button {
-    white-space: nowrap;
-    flex: none;
-  }
   .page-main {
     padding: 26px 16px 56px;
   }
@@ -298,7 +229,7 @@ body.page {
     background: #fff !important;
     color: #000 !important;
   }
-  .page-head, .page-foot, .skip-link, .toast, .btn, button, textarea, input, select, #actions, #reportBox, .page-main > nav, aside {
+  .page-foot, .skip-link, .toast, .btn, button, textarea, input, select, #actions, #reportBox, .page-main > nav, aside {
     display: none !important;
   }
   .page-main {
@@ -477,17 +408,6 @@ body.iy.page .drill-choice:disabled {
     background: var(--pg-bg);
     color-scheme: dark;
   }
-  .page-head {
-    background: var(--pg-bg);
-    border-color: var(--pg-line);
-    backdrop-filter: none;
-    padding-inline: clamp(14px, 4vw, 56px);
-    min-height: 62px;
-  }
-  .page-head .brand {
-    font-size: 26px;
-    letter-spacing: .02em;
-  }
   .page-main {
     padding-top: 48px;
   }
@@ -512,7 +432,7 @@ body.iy.page .drill-choice:disabled {
     color: var(--pg-ink);
   }
   .page :is(input[type='text'], input[type='search'], input[type='email'], input[type='password'], textarea, select) {
-    background: var(--pg-bg);
+    background-color: var(--pg-bg);
     border-color: #526c8a;
     color: var(--pg-ink);
     border-radius: 6px;
@@ -533,9 +453,6 @@ body.iy.page .drill-choice:disabled {
     }
     .page .card {
       padding: 16px;
-    }
-    .page-head {
-      padding-inline: 14px;
     }
   }
   @media (prefers-reduced-motion:reduce) {
@@ -564,9 +481,6 @@ body.iy.page .drill-choice:disabled {
     border-color: var(--pg-line);
   }
   .page a.btn.secondary {
-    color: var(--pg-ink);
-  }
-  .page-head nav a:hover {
     color: var(--pg-ink);
   }
   .page-main code {
@@ -747,7 +661,7 @@ body.iy.page .btn.danger {
 
 /* every box that is typed or picked in, named by what it is not: a field with no type, and date, time and number fields, used to miss this and stayed the browser's grey */
 body.iy.page input:not([type=checkbox], [type=radio], [type=range], [type=color], [type=file], [type=submit], [type=button], [type=image], [type=hidden]), body.iy.page textarea, body.iy.page select {
-  background: var(--bg);
+  background-color: var(--bg); /* only the colour: the arrow of a select is its background image (iyun.css) */
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -839,7 +753,7 @@ body.iy.page .room-workspace-nav button[aria-pressed=true] {
 }
 
 @media print {
-  .iy-head, .mobile-nav, .foot, .preview-note {
+  .iy-head, .mobile-nav, .foot {
     display: none !important;
   }
 }
@@ -1223,6 +1137,9 @@ body.iy.page .acct-more {
 body.iy.page .acct-card .small.is-bad, body.iy.page .acct-form .small.is-bad {
   color: #f0a2ad;
 }
+html:is([data-appearance='light'], [data-appearance='sepia']) body.iy.page :is(.acct-card, .acct-form) .small.is-bad {
+  color: #a3182c;
+}
 
 body.iy.page .acct-form .small {
   min-height: 1.2em;
@@ -1254,7 +1171,7 @@ body.iy.page .acct-form .small {
 /* the contact page: the form sits in a card like the other forms, the button and its status share a line */
 body.iy.page .contact-page { max-width: 720px; }
 body.iy.page .contact-card { display: grid; gap: 8px; justify-items: start; padding: 20px; }
-body.iy.page .contact-card select, body.iy.page .contact-card textarea, body.iy.page .contact-card input { width: 100%; max-width: 520px; padding: 10px 12px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+body.iy.page .contact-card select, body.iy.page .contact-card textarea, body.iy.page .contact-card input { width: 100%; max-width: 520px; padding: 10px 12px; background-color: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
 body.iy.page .contact-card label { margin-top: 8px; font-size: 13px; color: var(--muted); }
 body.iy.page .contact-card .small { margin: 0; }
 body.iy.page .contact-actions { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 8px 0 0; }
@@ -1308,6 +1225,7 @@ body.iy.page .quiz-own {
 /* worksheet page: the preview is what prints, the key starts on its own page */
 .ws-line { border-bottom: 1px solid currentColor; height: 1.8em; margin-top: 0.2em; }
 .ws-q { margin: 1em 0; }
+.ws-q input[type=radio] { width: 24px; height: 24px; vertical-align: middle; }
 .ws-q textarea, .ws-q input:not([type=radio]) { max-width: 100%; box-sizing: border-box; }
 #ws-sheet, #ws-key, #ws-sheet *, #ws-key * { color: #000; }
 #ws-sheet, #ws-key { border: 1px solid var(--line, #888); padding: 1em; margin: 1em 0; background: #fff; color: #000; }
@@ -1333,8 +1251,13 @@ body.iy.page .quiz-own {
 }
 
 /* presentation view: large readable blocks, a marked block stays visible on a projector */
-.pr-bar { display: flex; flex-wrap: wrap; gap: 0.5em; align-items: center; margin-bottom: 1em; }
-.pr-blocks { padding-inline-start: 1.5em; line-height: 1.5; }
+.pr-bar { display: flex; flex-wrap: wrap; gap: 0.5em; align-items: center; margin-bottom: 1em; font-size: 14px; }
+/* the size A+ and A- count from: 20px on a 1440 screen, where the usual step (150%) is 30px, less on a phone */
+.present-page #pr-stage { font-size: clamp(0.875rem, 0.78rem + 0.52vw, 1.75rem); }
+.pr-blocks { padding-inline-start: 1.5em; line-height: 1.5; overflow-wrap: anywhere; }
+/* the page's own text sizes would keep every block at 14px whatever the buttons say */
+body.iy.page.present-page .page-main .pr-block { font-size: inherit; }
+body.iy.page.present-page .page-main .pr-block .small { font-size: 0.7em; }
 .pr-block { margin: 0.8em 0; padding: 0.4em 0.6em; border-radius: 6px; cursor: pointer; }
 .pr-text { white-space: pre-wrap; }
 .pr-mark { outline: 4px solid currentColor; outline-offset: 2px; }
@@ -1351,7 +1274,12 @@ body.iy.page .quiz-own {
 .jr-map-node .jr-map-count { fill: var(--muted, #626970); font-size: 12px; }
 
 /* teaching board: the canvas keeps its 16 to 9 shape and never scrolls the page sideways */
-.bd-tools { display: flex; flex-wrap: wrap; gap: 0.5em 0.75em; align-items: center; }
+.bd-tools { display: flex; flex-wrap: wrap; gap: 0.5em 0.75em; align-items: center; margin-bottom: 14px; }
+/* one row of tools over the board, not a column of full-width boxes that pushes it down the page */
+body.iy.page .bd-tools select { width: auto; }
+body.iy.page .bd-tools input { flex: 1 1 160px; min-width: 0; max-width: 280px; }
+/* opening a chart scrolls to it: its heading stays clear of the bar at the top */
+#fc-work { scroll-margin-top: 90px; }
 .bd-wrap { max-width: 100%; background: #0b1448; }
 .bd-wrap canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
 .bd-wrap:fullscreen canvas { height: 100%; object-fit: contain; }
@@ -1437,4 +1365,60 @@ body.iy .ss-flash {
 .nc-version h4 {
   margin: 0 0 0.35rem;
   font-size: 0.95rem;
+}
+.chz-edit :is(input, textarea) { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; }
+.page-main .bookmark-list { list-style: none; padding: 0; }
+/* a group of fields in the study tools: the site's own line and room between the rows */
+.page-main fieldset {
+  min-width: 0;
+  margin: 0 0 18px;
+  padding: 6px 16px 16px;
+  border: 1px solid var(--line, #d8d0bd);
+  border-radius: 8px;
+}
+.page-main fieldset legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+.cd-answer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+.cd-answer > * {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+}
+.page-main :is(input, textarea)::placeholder {
+  color: var(--muted, #5f6775);
+  opacity: 1;
+}
+/* a row of buttons wraps in line, with room between the rows */
+.page-main p:has(> .btn + .btn) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.page-main p:has(> .btn + .btn)[hidden] {
+  display: none;
+}
+body.iy.page .page-main p:has(> .btn + .btn) > .btn:not(:first-child) {
+  margin-inline: 0;
+}
+
+/* a link that stands on a line of its own, tall enough for a finger */
+.tap-line {
+  display: inline-block;
+  padding-block: 6px;
+}
+
+#ss-test-rev {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
 }
