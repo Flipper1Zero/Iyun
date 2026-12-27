@@ -106,7 +106,11 @@ ok(
 blocked = false;
 await page.click('#pc .pack-button');
 await waitSaved();
-ok('after retrying, the tractate is saved', true);
+ok(
+  'after retrying, the tractate is saved',
+  /is saved on this device/.test(await text()) &&
+    !!(await page.evaluate((title) => window.IYUN_PACKS.status(title), T))
+);
 ok(
   'the check button appears once saved',
   await page.isVisible('#pc button:has-text("Check saved copy")')
@@ -151,7 +155,24 @@ const body = await page.evaluate(
 ok('the stored bytes are the real ones again', !/damaged/.test(body));
 // offline: intact copy still checks; a missing file cannot be repaired and the rest is kept
 await ctx.setOffline(true);
-ok('an intact copy checks out with no connection', /complete and unchanged/.test(await check()));
+// Reload just the controller, as on a cold offline reader, to discard its
+// previous in-memory pack list. This fixture blocks service workers, so the
+// list cannot be returned from another cache.
+await page.addScriptTag({ content: fs.readFileSync(clientPath(root, 'offline-packs.js'), 'utf8') });
+await page.evaluate((t) => {
+  document.getElementById('pc').remove();
+  const c = window.IYUN_PACKS.control(t);
+  c.id = 'pc';
+  document.body.prepend(c);
+}, T);
+await waitSaved();
+ok('a cold offline reader still exposes the saved pack controls',
+  await page.isVisible('#pc button:has-text("Remove offline copy")') &&
+  await page.isVisible('#pc button:has-text("Check saved copy")'));
+const offlineCheck = await check();
+ok('an intact copy checks out with no connection', /complete and unchanged/.test(offlineCheck));
+ok('the offline result identifies the saved manifest, not the current online version',
+  /stored manifest.*online version was not checked/.test(offlineCheck));
 await page.evaluate(async (u) => {
   const c = await caches.open('iyun-packs');
   await c.delete(new URL(u, location.href).href);

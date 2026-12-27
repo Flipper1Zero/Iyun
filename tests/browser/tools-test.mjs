@@ -137,9 +137,21 @@ try {
       const a = document.querySelector('.audio-sync audio');
       return a && a.readyState >= 1 && a.duration > 1;
     });
-    ok('a recording from disk loads (blob playback is allowed)', true);
+    const loaded = await page.evaluate(() => {
+      const a = document.querySelector('.audio-sync audio');
+      return a ? { ready: a.readyState, duration: a.duration } : null;
+    });
+    ok(
+      'a recording from disk loads (blob playback is allowed)',
+      loaded && loaded.ready >= 1 && loaded.duration > 1,
+      JSON.stringify(loaded)
+    );
     await page.waitForFunction(() => /Waveform ready/.test(document.querySelector('.audio-sync .ws-status').textContent));
-    ok('its waveform is drawn locally', true);
+    ok(
+      'its waveform is drawn locally',
+      /Waveform ready/.test(await page.textContent('.audio-sync .ws-status')) &&
+        (await page.locator('.audio-sync canvas').count()) === 1
+    );
     await page.evaluate(() => { document.querySelector('.audio-sync audio').currentTime = 0.5; });
     await page.click('.audio-sync button:has-text("Link this passage here")');
     let cues = Object.values(await saved(page, 'iyun.daf.audio-cues.v1'))[0];
@@ -172,7 +184,12 @@ try {
     await page.click('.sync-by-hand > summary');
     await page.setInputFiles('.audio-sync input[type=file]', bad);
     await page.waitForFunction(() => /does not look like an audio file|cannot play/.test(document.querySelector('.audio-sync .ws-status').textContent));
-    ok('a file that is not audio is explained', true);
+    ok(
+      'a file that is not audio is explained',
+      /does not look like an audio file|cannot play/.test(
+        await page.textContent('.audio-sync .ws-status')
+      )
+    );
     ok('no script errors', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
@@ -239,7 +256,10 @@ try {
     ok('a slow question can be cancelled, and is not saved', (await page.locator('#chipusHost .chipus-turn').count()) === 2);
     await ask('fail please');
     await page.waitForFunction(() => /unavailable/.test(document.querySelector('#chipusHost .ws-status').textContent));
-    ok('an error is shown in words', true);
+    ok(
+      'an error is shown in words',
+      /unavailable/.test(await page.textContent('#chipusHost .ws-status'))
+    );
     const stored = JSON.stringify(await saved(page, 'iyun.golem.v1'));
     ok('the conversation is saved on this device', stored.includes('Answer to: Who is the first speaker?'));
     await page.evaluate(() => {
@@ -317,7 +337,10 @@ try {
     fs.writeFileSync(bad, JSON.stringify({ app: 'something-else' }));
     await page.setInputFiles(section + ' input[type=file]', bad);
     await page.waitForFunction(() => /not an Iyun layout/.test(document.querySelector('.reader-workspace-settings .ws-status').textContent));
-    ok('a file that is not a layout is refused', true);
+    ok(
+      'a file that is not a layout is refused',
+      /not an Iyun layout/.test(await page.textContent('.reader-workspace-settings .ws-status'))
+    );
     fs.writeFileSync(bad, JSON.stringify({ app: 'iyun-workspace', version: 1, settings: { width: 99999, side: 'left', pins: ['nope', 'markup'], shortcuts: { markup: '!!' } } }));
     await page.setInputFiles(section + ' input[type=file]', bad);
     await page.waitForFunction(() => /imported/.test(document.querySelector('.reader-workspace-settings .ws-status').textContent));
@@ -344,6 +367,46 @@ try {
     const link = page.locator('#chz-source a');
     ok('Chazarah offers a link back to the daf', (await link.count()) === 1 && /^gemara\.html\?tractate=Berakhot&daf=2a$/.test(await link.getAttribute('href')));
     ok('no script errors', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+
+  console.log('Chaburahs remember the original daf');
+  {
+    const { ctx, page, errors } = await openDaf('networks');
+    const key = 'iyun.daf.networks.v1';
+    await page.evaluate(k => localStorage.setItem(k, JSON.stringify({ 'Test group': [0] })), key);
+    await page.reload();
+    await page.waitForSelector('#toolPanel:not([hidden])');
+    const list = page.locator('#toolContent');
+    ok('legacy passage has no invented daf or action',
+      /Saved passage 1 \(original daf unknown; not linked\)/.test(await list.textContent()) &&
+      await list.getByRole('button', { name: /Saved passage 1/ }).count() === 0);
+    await list.getByRole('button', { name: 'Add current passage' }).click();
+    await list.getByRole('button', { name: 'Add current passage' }).click();
+    let records = (await saved(page, key))['Test group'];
+    ok('saving preserves the legacy number and adds the current daf once',
+      records.length === 2 && records[0] === 0 && records[1].amud === '2a' &&
+      records[1].tractate === 'Berakhot' && records[1].segment === 0);
+    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2b&tool=networks');
+    await page.waitForSelector('#toolPanel:not([hidden])');
+    const prior = list.getByRole('link', { name: 'Open Berakhot 2a, passage 1' });
+    ok('on a different daf the saved passage opens its own daf rather than this one',
+      await prior.count() === 1 &&
+      /daf=2a/.test(await prior.getAttribute('href')) &&
+      await list.getByRole('button', { name: /^Berakhot 2a, passage 1/ }).count() === 0);
+    await list.getByRole('button', { name: 'Add current passage' }).click();
+    records = (await saved(page, key))['Test group'];
+    ok('the same phrase number on a second daf saves independently',
+      records.length === 3 && records[1].amud === '2a' && records[2].amud === '2b' &&
+      records[1].segment === records[2].segment);
+    await prior.click();
+    await page.waitForSelector('#toolPanel:not([hidden])');
+    const here = list.getByRole('button', { name: /^Berakhot 2a, passage 1/ });
+    await page.evaluate(() => window.IYUN_READER.goSegment(1));
+    await here.click();
+    ok('the original daf and exact saved phrase are restored',
+      await page.evaluate(() => window.IYUN_READER.daf().dafEn === '2a' && window.IYUN_READER.segment() === 0));
+    ok('no script errors in Chaburahs', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
 

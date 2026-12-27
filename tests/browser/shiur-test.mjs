@@ -149,12 +149,21 @@ try {
     'the student sees the assignment live, with the note',
     /bring one question/.test(await B.page.textContent('#shiurPanel'))
   );
-  ok('the owner sees nobody shared yet', true);
+  await A.page.click('text=See who shared');
+  await A.page.waitForSelector('text=Nobody has shared progress yet.', { timeout: 5000 });
+  ok(
+    'the owner sees nobody shared yet',
+    /Nobody has shared progress yet\./.test(await A.page.textContent('#shiurPanel'))
+  );
   await B.page.click('text=I have read this (tell the group owner)');
   await B.page.waitForSelector('text=Undo: I have read this');
   await A.page.click('text=See who shared');
   await A.page.waitForSelector('text=student (done)', { timeout: 5000 });
-  ok('after the student opts in, the owner sees their name', true);
+  ok(
+    'after the student opts in, the owner sees their name',
+    /student \(done\)/.test(await A.page.textContent('#shiurPanel')) &&
+      /1 of \d+ shared/.test(await A.page.textContent('#shiurPanel'))
+  );
   // the owner can download the shared progress as a csv file
   const [csvDownload] = await Promise.all([
     A.page.waitForEvent('download'),
@@ -180,7 +189,10 @@ try {
   );
   await B.page.click('text=Ask');
   await A.page.waitForSelector('#shiurPanel >> text=why ערבין', { timeout: 8000 });
-  ok('the owner sees the question live', true);
+  ok(
+    'the owner sees the question live',
+    /why ערבין/.test(await A.page.textContent('#shiurPanel'))
+  );
   ok(
     'markup in a question stays text',
     (await A.page.$('#shiurPanel img')) === null &&
@@ -197,7 +209,11 @@ try {
   ok('and Send reply once there is text', await A.page.isVisible('#shiurPanel >> text=Send reply'));
   await A.page.click('#shiurPanel >> text=Send reply');
   await B.page.waitForSelector('.sr-answered', { timeout: 8000 });
-  ok('the student sees it marked answered', true);
+  ok(
+    'the student sees it marked answered',
+    (await B.page.$('.sr-answered')) !== null &&
+      /answered/.test(await B.page.textContent('.sr-answered'))
+  );
   await B.page.waitForSelector('.sr-reply', { timeout: 8000 });
   ok(
     'and the written reply under their question',
@@ -220,7 +236,10 @@ try {
     null,
     { timeout: 8000 }
   );
-  ok('the teacher can edit the reply and the student sees the change', true);
+  ok(
+    'the teacher can edit the reply and the student sees the change',
+    /Edited: look at the second line\./.test(await B.page.textContent('.sr-reply'))
+  );
   await A.page.click('#shiurPanel >> text=Remove reply');
   await B.page.waitForFunction(() => !document.querySelector('.sr-reply'), null, { timeout: 8000 });
   ok('and remove it', (await B.page.$('.sr-answered')) !== null);
@@ -310,7 +329,10 @@ try {
   await B.page.waitForFunction(() => window.IYUN_READER.daf().dafEn === '2b', null, {
     timeout: 10000,
   });
-  ok('when the leader turns to 2b the follower does too', true);
+  ok(
+    'when the leader turns to 2b the follower does too',
+    (await B.page.evaluate(() => window.IYUN_READER.daf().dafEn)) === '2b'
+  );
   ok(
     'the chip names who is being followed',
     /following teacher/.test(await B.page.textContent('#dafLiveChip')),
@@ -318,7 +340,10 @@ try {
   );
   await A.page.evaluate(() => window.IYUN_READER.goSegment(3));
   await B.page.waitForFunction(() => window.IYUN_READER.segment() === 3, null, { timeout: 10000 });
-  ok('and when the leader moves to phrase 4 the follower follows', true);
+  ok(
+    'and when the leader moves to phrase 4 the follower follows',
+    (await B.page.evaluate(() => window.IYUN_READER.segment())) === 3
+  );
   await B.page.evaluate(() => window.IYUN_CLOUD.setLiveMode('off'));
   await A.page.evaluate(() => window.IYUN_READER.openDaf('3a'));
   await B.page.waitForTimeout(1500);

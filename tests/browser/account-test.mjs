@@ -45,7 +45,7 @@ try {
   const shown = (sel) => page.evaluate((s) => { const e = document.querySelector(s); return !!e && e.offsetParent !== null && !e.closest('[hidden]'); }, sel);
   await page.goto(BASE + '/#signin');
   await page.waitForSelector('#accountDialog:not([hidden])');
-  ok('#signin opens the dialog', true);
+  ok('#signin opens the dialog', await page.isVisible('#accountDialog'));
   ok('sign in shows email and password only', !(await shown('#accountName')) && (await shown('#accountEmail')) && (await shown('#accountPassword')) && !(await shown('#accountAge')) && !(await shown('#accountRoleRow')));
   ok('the address bar no longer holds #signin', (await page.evaluate(() => location.hash)) === '');
   const text = await page.innerText('#accountDialog');
@@ -109,11 +109,17 @@ try {
   await page.fill('#acctPwNew', 'another long one');
   await page.click('#acctPwForm button');
   await page.waitForFunction(() => /incorrect/.test(document.getElementById('acctPwMsg').textContent));
-  ok('a wrong current password is refused', true);
+  ok(
+    'a wrong current password is refused',
+    /incorrect/.test(await page.textContent('#acctPwMsg'))
+  );
   await page.fill('#acctPwOld', 'correct horse battery');
   await page.click('#acctPwForm button');
   await page.waitForFunction(() => document.getElementById('acctPwMsg').textContent === 'Password changed.');
-  ok('the password changes with the right one', true);
+  ok(
+    'the password changes with the right one',
+    (await page.textContent('#acctPwMsg')) === 'Password changed.'
+  );
   // a very long name on a phone is cut short in the header, and the menu opens and stays open there
   await page.goto(BASE + '/account.html');
   await page.waitForSelector('#acctSignedIn:not([hidden])');

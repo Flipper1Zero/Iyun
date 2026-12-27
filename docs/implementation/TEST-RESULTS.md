@@ -56,3 +56,5 @@ test:build-integrity 15, publish-policy 41, rights 39, isolation 38, punctuation
 
 
 | 2026-12-14 | Review index generator fixtures | 9/9 pass | Executed old and proposed generator with synthetic records and an explicit signed-gate test double. Old counted three recorded sign-offs; new counted one accepted fixture and kept two in the queue. Four real-signature assertions added to test:publish-policy; not run locally. |
+
+| 2026-12-26 | Journal map test (synthetic, 1,000-entry limit) | 35/35 Node checks pass | Existing graph and data behavior preserved; bounded wide and narrow graph, deterministic ordering, every displayed connected node has an edge. Mobile/desktop browser suite extended; CI pending. |

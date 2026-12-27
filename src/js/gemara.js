@@ -612,17 +612,35 @@
     show(fit);
     return nodes.slice(fit);
   }
-  // opt-in labs switch for the traditional daf layout, it is off for everyone until it is asked for with ?traditional=1 (remembered on this device) and ?traditional=0 turns it off again, nothing in the settings panel shows it yet
+  // Opt-in traditional daf layout: the address can override the device preference.
   var LS_TRAD = 'iyun.labs.traditionalDaf';
   function traditionalOn() {
+    var q = new URLSearchParams(location.search).get('traditional');
     try {
-      var q = new URLSearchParams(location.search).get('traditional');
       if (q === '1') localStorage.setItem(LS_TRAD, '1');
       else if (q === '0') localStorage.removeItem(LS_TRAD);
       return localStorage.getItem(LS_TRAD) === '1';
     } catch (e) {
-      return false;
+      // A private browsing window may forbid storage; the explicit URL still works.
+      return q === '1';
     }
+  }
+  function setTraditionalLayout(on) {
+    var u = new URL(location.href);
+    // Keep phrase and range deep links, but replace the explicit override rather than
+    // allowing an old ?traditional=1/0 to undo the reader's new choice on redraw.
+    u.searchParams.set('traditional', on ? '1' : '0');
+    history.replaceState(history.state, '', u);
+    traditionalOn();
+  }
+  function syncTraditionalControls() {
+    var toggle = $('traditionalLayout');
+    if (toggle) toggle.checked = traditionalOn();
+    // Only this identified folio has a verified public-domain facsimile link.
+    // Do not confuse the printed image with the reader's canonical text or reuse it for other dapim.
+    var facsimile = $('traditionalFacsimile');
+    if (facsimile)
+      facsimile.hidden = !(/^(Berakhot|Berachot|Berachos)$/.test(D.masechetEn || '') && D.dafEn === '2a');
   }
   // like the printed vilna page, rashi and tosafot that run longer than the gemara continue in a full-width band at the bottom
   function renderBand(rOver, tOver) {
@@ -1217,6 +1235,7 @@
     });
   }
   function renderDaf() {
+    syncTraditionalControls();
     layoutColumns();
     twReset();
     $('daf').classList.toggle('tw-narrow', twWanted() && twTablet());
@@ -1807,7 +1826,7 @@
       } else {
         text = 'Draft translation · not reviewed';
         title =
-          'Machine-assisted wording that goes with the markup. Nobody has checked it against the Hebrew yet.';
+          'Machine-assisted wording that goes with the markup. It has not been signed off by a person.';
         cls = 'xl-prov xl-prov-draft';
       }
     } else {
@@ -2206,7 +2225,7 @@
   }
   // keeps the address bar on the amud we are showing (reload used to land on the old one), b/c the first load rewrites the entry and every step after that adds one, so back returns to the amud you came from
   var urlMode = 'replace';
-  // the address bar carries the phrase the reader picked (?phrase=3 is the 3rd range), so the link can be shared and a reload keeps it, and the number is the one in the strip's "3 / 14" counter
+  // the address bar carries the canonical translation segment (?phrase=3 is the third segment); a separate range identifies the draft markup selection.
   function syncPhraseUrl(num) {
     if (!window.history || !history.replaceState || urlMode === 'none' || !(num > 0)) return;
     var u = new URL(window.location.href);
@@ -2608,6 +2627,15 @@
     savePrefs();
     renderDaf();
   });
+  if ($('traditionalLayout'))
+    $('traditionalLayout').addEventListener('change', function () {
+      setTraditionalLayout(this.checked);
+      applyTextSizes();
+      updateDafScale();
+      updateQuickSettings();
+      renderDaf();
+      placeAmudBar();
+    });
   if (R.showMargins)
     R.showMargins.addEventListener('change', function () {
       prefs.showMargins = R.showMargins.checked;

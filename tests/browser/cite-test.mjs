@@ -309,21 +309,42 @@ try {
   await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=46a&phrase=5');
   await page.waitForSelector('#colMain .w');
   await page.waitForTimeout(1000);
+  // A source segment keeps its number even if editorial markup subdivides it.
+  // Verify the canonical segment anchor and exact rendered range, not mutable draft English.
+  const selection = () => page.evaluate(() => {
+    const reader = window.IYUN_READER;
+    const segment = reader.segment();
+    const range = reader.range();
+    const daf = reader.daf();
+    const words = reader.tokens();
+    const anchor = words[daf.translations[segment]?._range?.[0]]?.key;
+    const active = [...document.querySelectorAll('#colMain .xl-active[data-key]')].map(w => w.dataset.key);
+    const params = new URL(location.href).searchParams;
+    return { segment, range, anchor, active, phrase: params.get('phrase'), rangeParam: params.get('range') };
+  });
+  const fifth = await selection();
   ok(
-    '?phrase=5 opens on the 5th phrase',
-    /guest asks that the host avoid shame/.test(await strip()),
-    await strip()
+    '?phrase=5 opens on canonical segment five and highlights its starting word',
+    fifth.segment === 4 && fifth.phrase === '5' && Boolean(fifth.anchor) && fifth.active.includes(fifth.anchor) &&
+      fifth.range !== null && fifth.rangeParam === String(fifth.range + 1),
+    JSON.stringify(fifth)
   );
   await page.click('#colMain .w >> nth=100');
   await page.waitForTimeout(400);
   const tapped = await page.evaluate(() => new URLSearchParams(location.search).get('phrase'));
   ok('tapping another phrase puts its number in the address', tapped === '4', tapped);
   const tappedText = await strip();
+  const tappedSelection = await selection();
   await page.reload();
   await page.waitForSelector('#colMain .w');
   await page.waitForTimeout(1000);
   // the same phrase, whatever the draft explanation says today (the wording of the drafts changes as they are revised)
-  ok('a reload keeps that phrase', (await strip()) === tappedText && /Yohanan/.test(await strip()), await strip());
+  const reloadedSelection = await selection();
+  ok('a reload keeps that phrase and the exact independently numbered draft range',
+    (await strip()) === tappedText && tappedSelection.segment === 3 &&
+    tappedSelection.range !== null && tappedSelection.rangeParam === String(tappedSelection.range + 1) &&
+    tappedSelection.active.length > 0 && JSON.stringify(reloadedSelection) === JSON.stringify(tappedSelection),
+    JSON.stringify({ tappedSelection, reloadedSelection }));
   await page.click('#railNext');
   await page.waitForTimeout(600);
   ok(

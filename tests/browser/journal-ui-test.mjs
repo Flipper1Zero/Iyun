@@ -95,6 +95,13 @@ ok(
   'the map link opens the daf',
   /^gemara\.html\?tractate=Berakhot&daf=2a$/.test(await page.getAttribute('#jr-map a', 'href'))
 );
+ok(
+  'the visual map draws the linked text as a node',
+  (await page.locator('#jr-map-visual svg').count()) === 1 &&
+    (await page.locator('#jr-map-visual .jr-map-node').count()) === 1 &&
+    /Berakhot 2a/.test(await page.textContent('#jr-map-visual')) &&
+    /Knowledge map: 1 text/.test(await page.getAttribute('#jr-map-visual svg', 'aria-label'))
+);
 ok('the list shows an open link', (await page.locator('#jr-list a').count()) === 1);
 const over = await page.evaluate(
   () => document.documentElement.scrollWidth - document.documentElement.clientWidth
@@ -103,9 +110,26 @@ ok('no sideways scroll at 375px', over <= 0, over + 'px');
 await page.click('#jr-delete');
 ok('delete removes one', /^2 entries/.test(await page.textContent('#jr-summary')));
 ok(
+  'the visual map hides when no linked text is left',
+  await page.locator('#jr-map-visual').evaluate((n) => n.hidden) &&
+    (await page.locator('#jr-map-visual svg').count()) === 0
+);
+ok(
   'stored under the private key',
   await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.journal.v1')).length === 2)
 );
+// Exercise the maximum-size journal without adding real personal or source data.
+await page.evaluate(() => localStorage.setItem('iyun.journal.v1', JSON.stringify(Array.from({ length: 1000 }, (_, i) => ({
+  id: 'large-' + i, date: '2026-04-01', text: 'synthetic', tags: ['same'],
+  link: 'book.html?name=Fixture&ref=' + String(i).padStart(4, '0'), linkLabel: 'Fixture ' + i,
+})))));
+await page.reload();
+ok('all 1000 links remain in the accessible list on mobile', await page.locator('#jr-map li a').count() === 1000);
+ok('mobile visual summary is limited and transparent', await page.locator('.jr-map-node').count() === 6 && await page.locator('.jr-map-edge').count() === 8 && /6 of 1000 texts, 8 of 15 connections/.test(await page.textContent('#jr-map-visual')));
+ok('mobile SVG does not make the document wider', await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+await page.setViewportSize({ width: 1280, height: 900 });
+await page.waitForFunction(() => document.querySelectorAll('.jr-map-node').length === 10);
+ok('wide graph is still bounded, and every link is kept', await page.locator('.jr-map-edge').count() === 18 && await page.locator('#jr-map li a').count() === 1000 && /10 of 1000 texts, 18 of 45 connections/.test(await page.textContent('#jr-map-visual')));
 ok('no script errors or failed files', errs.length === 0, errs.join(' | '));
 await b.close();
 srv.close();

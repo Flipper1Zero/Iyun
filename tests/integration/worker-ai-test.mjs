@@ -55,7 +55,8 @@ async function scenario(name, vars, run) {
   }
   ok(
     'local D1 migrations 0001-0011 apply',
-    /0011_ai_spend/.test(mig.stdout + mig.stderr) || mig.status === 0
+    mig.status === 0 && /0011_ai_spend/.test(mig.stdout + mig.stderr),
+    (mig.stdout + mig.stderr).slice(-300)
   );
   const port = await freePort(),
     insp = await freePort();

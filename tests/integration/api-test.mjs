@@ -1557,6 +1557,14 @@ try {
   const sid2 = (
     await B.call('POST', 'sheets', { title: 'B sheet', blocks: [{ type: 'note', text: 'hi' }] })
   ).json.id;
+  // The deleted account both owns a room and is a member of another room.
+  const ownedByBen = (await B.call('POST', 'rooms', { name: 'Owned by Ben' })).json.room;
+  ok('the account to delete owns another group', !!ownedByBen?.id);
+  if (!ownedByBen) throw Error('Account deletion group setup failed');
+  ok('the remaining account joins the group to be deleted',
+    (await A.call('POST', 'rooms/join', { code: ownedByBen.code })).status === 200);
+  await wait(300);
+  const eventsBeforeDelete = A.events.length;
   ok(
     'delete account with the right password',
     (await B.call('DELETE', 'account', { password: 'password-ben' })).status === 200
@@ -1568,8 +1576,18 @@ try {
     'their messages are gone from the group',
     (await A.call('GET', 'rooms/' + room.id + '/messages')).json.messages.length === 0
   );
-  await wait(300);
-  ok('the group is told the member left', A.got('roomchange') || true);
+  // Only events emitted after the successful deletion count. Earlier join/leave
+  // events must not accidentally make this check pass.
+  const saw = (type, rid) => A.events.slice(eventsBeforeDelete).some(
+    e => e.type === type && e.data?.roomId === rid
+  );
+  for (let i = 0; i < 20 && !(saw('roomchange', room.id) && saw('roomgone', ownedByBen.id)); i++)
+    await wait(150);
+  ok('the joined group is told the member left', saw('roomchange', room.id));
+  ok('members are told when a deleted account owned their group', saw('roomgone', ownedByBen.id));
+  const remainingRooms = (await A.call('GET', 'rooms')).json.rooms;
+  ok('the surviving group stays but the owned group disappears',
+    remainingRooms.some(r => r.id === room.id) && !remainingRooms.some(r => r.id === ownedByBen.id));
   A.close();
 } catch (e) {
   ok('api test completed', false, e.stack || String(e));

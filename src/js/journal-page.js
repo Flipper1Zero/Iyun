@@ -13,6 +13,81 @@
     if (text != null) n.textContent = text;
     return n;
   }
+  function svgEl(tag, attrs) {
+    var n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      n.setAttribute(k, attrs[k]);
+    });
+    return n;
+  }
+  var narrowMap = window.matchMedia('(max-width: 600px)');
+  function shortLabel(t) {
+    var cap = narrowMap.matches ? 14 : 20;
+    return t.length > cap ? t.slice(0, cap - 1) + '…' : t;
+  }
+  // draws the linked texts and the shared tags as an svg picture; the list below is the accessible text form
+  function drawVisual(all) {
+    var box = $('jr-map-visual'),
+      graph = J.mapGraph(all, narrowMap.matches),
+      layout = J.mapLayout(graph, narrowMap.matches ? 360 : 720, 420);
+    box.textContent = '';
+    if (!layout.nodes.length) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    var summary =
+      (graph.totalNodes > layout.nodes.length ? layout.nodes.length + ' of ' + graph.totalNodes : layout.nodes.length) +
+      (graph.totalNodes === 1 ? ' text' : ' texts') +
+      ', ' +
+      (graph.candidateEdges > layout.edges.length ? layout.edges.length + ' of ' + graph.candidateEdges : layout.edges.length) +
+      (graph.candidateEdges === 1 ? ' connection' : ' connections');
+    box.appendChild(el('p', 'Showing ' + summary + ' among the displayed texts. The most-linked and most-recent texts are shown first; the full linked-text list is below.'));
+    var svg = svgEl('svg', {
+      viewBox: '0 0 ' + layout.width + ' ' + layout.height,
+      role: 'img',
+      'aria-label': 'Knowledge map: ' + summary + ' from your journal links.',
+      focusable: 'false',
+    });
+    var edgeGroup = svgEl('g', { class: 'jr-map-edges' });
+    layout.edges.forEach(function (e) {
+      edgeGroup.appendChild(
+        svgEl('line', {
+          class: 'jr-map-edge',
+          x1: e.x1,
+          y1: e.y1,
+          x2: e.x2,
+          y2: e.y2,
+        })
+      );
+    });
+    svg.appendChild(edgeGroup);
+    layout.nodes.forEach(function (n) {
+      var g = svgEl('g', { class: 'jr-map-node' });
+      var title = svgEl('title');
+      title.textContent =
+        n.label +
+        ': ' +
+        n.count +
+        (n.count === 1 ? ' entry' : ' entries') +
+        (n.tags.length ? '; tags: ' + n.tags.slice(0, 5).join(', ') + (n.tags.length > 5 ? ' (+' + (n.tags.length - 5) + ' more)' : '') : '');
+      g.appendChild(title);
+      g.appendChild(svgEl('circle', { cx: n.x, cy: n.y, r: n.r }));
+      var label = svgEl('text', { x: n.x, y: n.y + n.r + 16, 'text-anchor': 'middle' });
+      label.textContent = shortLabel(n.label);
+      g.appendChild(label);
+      var count = svgEl('text', {
+        class: 'jr-map-count',
+        x: n.x,
+        y: n.y + n.r + 31,
+        'text-anchor': 'middle',
+      });
+      count.textContent = String(n.count);
+      g.appendChild(count);
+      svg.appendChild(g);
+    });
+    box.appendChild(svg);
+  }
   function today() {
     var d = new Date();
     return (
@@ -83,6 +158,7 @@
       : 'You have not written anything yet.';
     var map = J.textMap(all),
       mu = $('jr-map');
+    drawVisual(all);
     mu.textContent = '';
     $('jr-map-note').textContent = map.length
       ? ''
@@ -201,6 +277,10 @@
     a.click();
     a.remove();
   });
+  if (narrowMap.addEventListener)
+    narrowMap.addEventListener('change', function () { drawVisual(J.load(localStorage)); });
+  else if (narrowMap.addListener)
+    narrowMap.addListener(function () { drawVisual(J.load(localStorage)); });
   fill(null);
   draw();
 })();

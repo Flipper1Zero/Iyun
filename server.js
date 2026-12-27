@@ -732,6 +732,10 @@ async function deleteAccount(req, res, u) {
     actual = (await scrypt(String(d.password || ''), row.salt, 64)).toString('hex');
   if (!crypto.timingSafeEqual(Buffer.from(actual, 'hex'), Buffer.from(row.hash, 'hex')))
     return error(res, 401, 'Password is incorrect.');
+  // Snapshot the remaining members before the cascade removes their membership rows.
+  const mates = db.prepare(
+    'SELECT r.id AS room_id,r.owner_id,m.user_id FROM rooms r JOIN room_members m ON m.room_id=r.id WHERE r.owner_id=?1 AND m.user_id<>?1 UNION ALL SELECT r.id,r.owner_id,m.user_id FROM room_members mine JOIN rooms r ON r.id=mine.room_id JOIN room_members m ON m.room_id=r.id WHERE mine.user_id=?1 AND r.owner_id<>?1 AND m.user_id<>?1'
+  ).all(u.id);
   // messages and owned groups do not cascade from the user row, so remove them by hand
   inTransaction(() => {
     // their reports go too, and the reported sheets get their count back
@@ -743,6 +747,8 @@ async function deleteAccount(req, res, u) {
     db.prepare('DELETE FROM rooms WHERE owner_id=?').run(u.id);
     db.prepare('DELETE FROM users WHERE id=?').run(u.id);
   });
+  for (const mate of mates)
+    emit(mate.user_id, mate.owner_id === u.id ? 'roomgone' : 'roomchange', { roomId: mate.room_id });
   return send(res, 200, { ok: true }, { 'set-cookie': CLEAR_SESSION_COOKIE });
 }
 

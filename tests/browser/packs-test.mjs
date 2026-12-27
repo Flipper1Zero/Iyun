@@ -365,6 +365,87 @@ console.log('Integrity: checksums, verify and repair (MED-06)');
   ok('a version 1 list without checksums still downloads (size check only)', (await packs.verify('Meilah')).ok);
 }
 
+
+{
+  // A newly opened offline reader cannot get texts/packs.json. Previously
+  // both check and remove failed in that situation, despite a committed pack.
+  const caches = fakeCaches(), net = fakeFetch();
+  const online = Packs.makePacks({ caches, fetch: net.fetch, base: BASE });
+  await online.download('Tamid');
+  await online.download('Meilah');
+  const cache = await caches.open(Packs.CACHE);
+  const offline = Packs.makePacks({ caches, fetch: async () => { throw Error('offline'); }, base: BASE });
+  let checked;
+  try { checked = await offline.verify('Tamid'); } catch {}
+  ok('cold offline verification uses the committed manifest', checked?.ok && checked.fromSavedManifest);
+  await cache.delete(BASE + 'texts/daf/tamid.json');
+  try { checked = await offline.verify('Tamid'); } catch {}
+  ok('cold offline verification identifies an evicted file', checked?.missing?.some(f => f.url === 'texts/daf/tamid.json'));
+  let refused = false;
+  try { await offline.repair('Tamid'); } catch { refused = true; }
+  ok('cold offline repair does not falsely claim it repaired a missing file', refused);
+  let removed = false;
+  try { removed = await offline.remove('Tamid'); } catch {}
+  ok('removing a saved copy does not require a network list', removed && !(await offline.status('Tamid')));
+  ok('offline removal preserves another pack and its shared reader files',
+    !!(await cache.match(BASE + 'gemara.js')) && !!(await cache.match(BASE + 'texts/daf/meilah.json')));
+  // Old shared assets from a previous release should not be left behind.
+  await cache.put(BASE + 'obsolete-reader.js', new Response('old'));
+  try { removed = await offline.remove('Meilah'); } catch { removed = false; }
+  ok('the last offline removal also clears old shared assets', removed && !(await cache.keys()).length);
+}
+{
+  const caches = fakeCaches(), net = fakeFetch();
+  const online = Packs.makePacks({ caches, fetch: net.fetch, base: BASE });
+  await online.download('Tamid');
+  const cache = await caches.open(Packs.CACHE), key = BASE + 'pack-info/Tamid.json';
+  const info = await (await cache.match(key)).json();
+  delete info.verification; // a saved pack from an older client
+  await cache.put(key, new Response(JSON.stringify(info)));
+  const offline = Packs.makePacks({ caches, fetch: async () => { throw Error('offline'); }, base: BASE });
+  let refused = false;
+  try { await offline.verify('Tamid'); } catch { refused = true; }
+  ok('legacy offline packs without a checksum snapshot do not claim verification', refused);
+  let removed = false;
+  try { removed = await offline.remove('Tamid'); } catch {}
+  ok('legacy saved packs remain removable without the network', removed && !(await cache.keys()).length);
+}
+{
+  const { createHash, webcrypto } = await import('node:crypto');
+  const hash = body => createHash('sha256').update(body).digest('hex');
+  const file = 'texts/daf/test.json';
+  let current = 'old';
+  let manifests = 0;
+  const fetch = async url => {
+    const rel = url.replace(BASE, '').replace(/[?&]offline-pack=1$/, '');
+    if (rel === 'texts/packs.json') {
+      manifests++;
+      return new Response(JSON.stringify({version:2, shared:[], sharedBytes:0, tractates:{
+        Test:{files:[{url:file,bytes:current.length,sha256:hash(current)}],bytes:current.length}
+      }}));
+    }
+    return new Response(current);
+  };
+  const caches = fakeCaches(), pack = Packs.makePacks({ caches, fetch, base: BASE, crypto: webcrypto });
+  await pack.size('Test'); // page loaded with the old release's list
+  current = 'new'; // a new release activates before the save
+  let stopped = false;
+  try { await pack.download('Test'); } catch { stopped = true; }
+  ok('a mid-page release change stops the mismatched download', stopped && !(await pack.status('Test')));
+  let saved = false;
+  try { saved = !!(await pack.download('Test')); } catch {}
+  ok('retry fetches the updated manifest and saves the new release', saved && manifests >= 2);
+  current = 'next';
+  const next = Packs.makePacks({ caches, fetch, base: BASE, crypto: webcrypto });
+  let repaired = false;
+  try { repaired = (await next.repair('Test')).ok; } catch {}
+  const cold = Packs.makePacks({ caches, fetch: async () => { throw Error('offline'); }, base: BASE, crypto: webcrypto });
+  let checked;
+  try { checked = await cold.verify('Test'); } catch {}
+  ok('repair updates the stored checksum snapshot for a later offline check',
+    repaired && checked?.ok && checked.fromSavedManifest);
+}
+
 console.log('The built pack list');
 if (fs.existsSync(path.join(root, 'texts', 'names.json'))) {
   const built = buildPackList();
@@ -480,7 +561,11 @@ try {
     null,
     { timeout: 30000 }
   );
-  ok('saving finishes and says so', true);
+  ok(
+    'saving finishes and says so',
+    /is saved/.test(await page.textContent('#packSlot .pack-status')),
+    await page.textContent('#packSlot .pack-status')
+  );
   ok(
     'the button now offers to remove it',
     (await page.textContent('#packSlot .pack-button')) === 'Remove offline copy'

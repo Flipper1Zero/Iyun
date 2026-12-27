@@ -112,8 +112,105 @@
         return m[k];
       })
       .sort(function (a, b) {
-        return b.count - a.count || (a.last < b.last ? 1 : a.last > b.last ? -1 : 0);
+        return b.count - a.count || (a.last < b.last ? 1 : a.last > b.last ? -1 : a.url < b.url ? -1 : a.url > b.url ? 1 : 0);
       });
+  }
+  // The picture is deliberately a summary, not an all-pairs graph. First select
+  // the most-linked, most-recent texts (stable URL tie break); then compute connections
+  // only inside that bounded set. The full textMap remains available below the picture.
+  var MAP_LIMITS = { wideNodes: 10, narrowNodes: 6, wideEdges: 18, narrowEdges: 8 };
+  function mapGraph(list, narrow) {
+    var all = textMap(list);
+    var nodes = all.slice(0, narrow ? MAP_LIMITS.narrowNodes : MAP_LIMITS.wideNodes);
+    var tagSets = new Map();
+    nodes.forEach(function (n) {
+      tagSets.set(n.url, new Set());
+    });
+    list.forEach(function (e) {
+      var own = tagSets.get(e.link);
+      if (own) e.tags.forEach(function (t) { own.add(t); });
+    });
+    nodes = nodes.map(function (m) {
+      return {
+        url: m.url,
+        label: m.label,
+        count: m.count,
+        last: m.last,
+        tags: Array.from(tagSets.get(m.url)).sort(),
+      };
+    });
+    var candidates = [];
+    for (var i = 0; i < nodes.length; i++) {
+      for (var j = i + 1; j < nodes.length; j++) {
+        var shared = nodes[i].tags.filter(function (t) { return tagSets.get(nodes[j].url).has(t); });
+        if (shared.length) candidates.push({ i: i, j: j, a: nodes[i].url, b: nodes[j].url, tags: shared });
+      }
+    }
+    // Most shared tags first; ties follow the stable node order. Give each connected
+    // node its strongest edge before filling the remaining space with strongest edges.
+    candidates.sort(function (a, b) { return b.tags.length - a.tags.length || a.i - b.i || a.j - b.j; });
+    var limit = narrow ? MAP_LIMITS.narrowEdges : MAP_LIMITS.wideEdges, selected = new Set(), edges = [];
+    function add(e) {
+      if (!e || selected.has(e) || edges.length >= limit) return;
+      selected.add(e);
+      edges.push({ a: e.a, b: e.b, tags: e.tags });
+    }
+    nodes.forEach(function (_, n) {
+      add(candidates.find(function (e) { return e.i === n || e.j === n; }));
+    });
+    candidates.forEach(add);
+    return { nodes: nodes, edges: edges, totalNodes: all.length, candidateEdges: candidates.length };
+  }
+  // deterministic positions for the map: one node in the middle, two side by side, three or more on a ring, sized by how many entries link the text
+  function mapLayout(graph, width, height) {
+    width = width || 720;
+    height = height || 420;
+    var nodes = (graph && graph.nodes) || [],
+      n = nodes.length,
+      cx = width / 2,
+      cy = height / 2,
+      rx = Math.max(80, width * (width <= 360 ? 0.25 : 0.34)),
+      ry = Math.max(70, height * 0.32),
+      pos = {};
+    var placed = nodes.map(function (node, i) {
+      var r = Math.round(Math.min(26, 10 + node.count * 3)),
+        x,
+        y;
+      if (n === 1) {
+        x = cx;
+        y = cy;
+      } else if (n === 2) {
+        x = cx + (i ? 1 : -1) * rx * 0.65;
+        y = cy;
+      } else {
+        var a = -Math.PI / 2 + (2 * Math.PI * i) / n;
+        x = cx + rx * Math.cos(a);
+        y = cy + ry * Math.sin(a);
+      }
+      x = Math.round(x);
+      y = Math.round(y);
+      pos[node.url] = { x: x, y: y, r: r };
+      return {
+        url: node.url,
+        label: node.label,
+        count: node.count,
+        last: node.last,
+        tags: node.tags,
+        x: x,
+        y: y,
+        r: r,
+      };
+    });
+    var edges = ((graph && graph.edges) || [])
+      .map(function (e) {
+        var a = pos[e.a],
+          b = pos[e.b];
+        return a && b
+          ? { a: e.a, b: e.b, tags: e.tags, x1: a.x, y1: a.y, x2: b.x, y2: b.y }
+          : null;
+      })
+      .filter(Boolean);
+    return { width: width, height: height, nodes: placed, edges: edges };
   }
   function filter(list, opt) {
     var tag = opt && opt.tag,
@@ -170,6 +267,9 @@
     remove: remove,
     tagCounts: tagCounts,
     textMap: textMap,
+    MAP_LIMITS: MAP_LIMITS,
+    mapGraph: mapGraph,
+    mapLayout: mapLayout,
     filter: filter,
     streak: streak,
     toText: toText,

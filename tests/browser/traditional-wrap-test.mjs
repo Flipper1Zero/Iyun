@@ -133,6 +133,33 @@ try {
     ok(daf + ': the daf words and their keys are the same with it', on.w === plain.w && on.keys === plain.keys, on.w + ' vs ' + plain.w);
     await cctx.close();
   }
+  // A reader can actually find and set the mode, rather than needing to know a URL.
+  const uctx = await b.newContext({ viewport: { width: 1440, height: 1000 } });
+  const up = await uctx.newPage();
+  await up.goto(base + '/gemara.html?tractate=Berakhot&daf=2a&traditional=0&phrase=5');
+  await up.waitForSelector('#colMain .w', { timeout: 20000 });
+  await up.evaluate(() => document.fonts.ready);
+  const keyList = () => up.locator('#colMain .w[data-key]').evaluateAll((ws) => ws.map((w) => w.dataset.key).join(','));
+  const expectedKeys = await keyList();
+  await up.locator('#controlToggle').click();
+  const toggle = up.locator('#traditionalLayout');
+  await toggle.waitFor({ state: 'visible' });
+  ok('the traditional layout control starts off', !(await toggle.isChecked()));
+  const scan = up.locator('#traditionalFacsimile a');
+  ok('Berakhot 2a identifies and links to the original printed facsimile', await scan.isVisible() && await scan.getAttribute('href') === 'https://commons.wikimedia.org/wiki/File:Berakhot2a.jpg');
+  const phraseBefore = new URL(up.url()).searchParams.get('phrase');
+  await toggle.check();
+  await up.waitForSelector('#dafGrid.tw');
+  ok('checking the control changes the actual reader layout and stores it', (await up.evaluate(() => localStorage.getItem('iyun.labs.traditionalDaf'))) === '1');
+  ok('checking the control keeps the daf and phrase deep link and all word keys', new URL(up.url()).searchParams.get('daf') === '2a' && new URL(up.url()).searchParams.get('phrase') === phraseBefore && new URL(up.url()).searchParams.get('traditional') === '1' && await keyList() === expectedKeys);
+  await toggle.uncheck();
+  await up.waitForSelector('#dafGrid:not(.tw)');
+  ok('the control turns off even when the URL previously said 1', new URL(up.url()).searchParams.get('traditional') === '0' && (await up.evaluate(() => localStorage.getItem('iyun.labs.traditionalDaf'))) === null && await keyList() === expectedKeys);
+  await toggle.check();
+  await up.goto(base + '/gemara.html?tractate=Berakhot&daf=2b');
+  await up.waitForSelector('#dafGrid.tw', { timeout: 20000 });
+  ok('the same device remembers the choice on another amud, but does not show the wrong facsimile', (await toggle.isChecked()) && !(await scan.isVisible()) && (await up.locator('#traditionalFacsimile').getAttribute('hidden')) !== null);
+  await uctx.close();
   // a phone-sized window keeps the reading layout
   const mctx = await b.newContext({ viewport: { width: 390, height: 800 } });
   const mp = await mctx.newPage();
