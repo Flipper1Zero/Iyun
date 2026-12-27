@@ -709,6 +709,68 @@ for (const mode of ['pull', 'progress put', 'first sync']) {
   await c.signIn('x','y');
   ok('repeated sign-in does not duplicate the sync timer', b.timers.length===1);
 }
+
+{
+  const recovery = 'iyun.stash.user-a.iyun.golem.v1.guest';
+  const st = { [recovery]: 'guest text' };
+  const b = browser(st);
+  await b.cloud().ready;
+  b.setMe(B);
+  await b.cloud().signIn('x', 'y');
+  ok('recovery copy remains hidden from another account', st['iyun.golem.v1'] === undefined && st[recovery] === 'guest text');
+  b.setMe(A);
+  await b.cloud().signIn('x', 'y');
+  ok('the right account restores a recovery copy into an empty slot', st['iyun.golem.v1'] === 'guest text' && st[recovery] === undefined);
+}
+{
+  const key = 'iyun.words.v1', recovery = 'iyun.stash.user-a.' + key;
+  const st = { [key]: '[{"id":"a"}]', [recovery + '.guest']: '[{"id":"b"}]' };
+  const b = browser(st);
+  await b.cloud().ready;
+  b.setMe(A);
+  await b.cloud().signIn('x', 'y');
+  ok('compatible recovery joins the live list without losing either entry',
+    JSON.parse(st[key]).map(w => w.id).sort().join() === 'a,b' && st[recovery + '.guest'] === undefined);
+}
+{
+  const key = 'iyun.words.v1', spill = 'iyun.stash.user-a.' + key + '.guest';
+  const live = '[{"id":"a","meaning":"first"}]', saved = '[{"id":"a","meaning":"second"}]';
+  const st = { [key]: live, [spill]: saved };
+  const b = browser(st);
+  await b.cloud().ready;
+  b.setMe(A);
+  await b.cloud().signIn('x', 'y');
+  ok('different meanings with the same id are not silently discarded', st[key] === live && st[spill] === saved);
+}
+{
+  const key = 'iyun.words.v1', spill = 'iyun.stash.user-a.' + key + '.guest';
+  const live = JSON.stringify(Array.from({ length: 500 }, (_, n) => ({ id: 'word-' + n })));
+  const saved = '[{"id":"other"}]', st = { [key]: live, [spill]: saved };
+  const b = browser(st);
+  await b.cloud().ready;
+  b.setMe(A);
+  await b.cloud().signIn('x', 'y');
+  ok('the list limit cannot delete an entry during recovery', st[key] === live && st[spill] === saved);
+}
+{
+  const key = 'iyun.golem.v1', spill = 'iyun.stash.user-a.' + key + '.guest';
+  const st = { [key]: 'same text', [spill]: 'same text' };
+  const b = browser(st);
+  await b.cloud().ready;
+  b.setMe(A);
+  await b.cloud().signIn('x', 'y');
+  ok('a byte-identical recovery copy is removed without changing the live copy', st[key] === 'same text' && st[spill] === undefined);
+}
+{
+  const key = 'iyun.golem.v1', spill = 'iyun.stash.user-a.' + key + '.guest';
+  const st = { [spill]: 'guest text' };
+  const b = browser(st, { quota: k => k === key });
+  await b.cloud().ready;
+  b.setMe(A);
+  await b.cloud().signIn('x', 'y');
+  ok('a full storage slot retains the recovery copy for another sign-in', st[key] === undefined && st[spill] === 'guest text');
+}
+
 // X04: a change made on this device after its last sync survives a reload instead of being replaced by the older server copy
 {
   const server = { 'iyun.book.berakhot.2a.notes': 'first note', 'iyun.sheet.draft': [{ t: 'old block' }] };
