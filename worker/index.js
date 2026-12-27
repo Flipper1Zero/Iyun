@@ -662,16 +662,10 @@ async function api(req, env) {
       row = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(u.id).first();
     if (!row || !same(await hashPw(String(d.password || ''), row.salt), row.hash))
       return fail(401, 'Password is incorrect.');
-    // find the other members of rooms this user owns, so they can be told once the delete succeeds
-    const owned = (
-      await env.DB.prepare('SELECT id FROM rooms WHERE owner_id=?').bind(u.id).all()
-    ).results.map((x) => x.id);
-    // lookups run in parallel b/c one query per owned room in turn adds a round trip each for a teacher with many rooms
-    const memberLists = await Promise.all(owned.map((rid) => roomUsers(env, rid))),
-      mates = [];
-    owned.forEach((rid, i) => {
-      for (const x of memberLists[i]) if (x !== u.id) mates.push([x, rid]);
-    });
+    // Snapshot remaining members of both owned and joined rooms before the delete.
+    const mates = (await env.DB.prepare(
+      'SELECT r.id AS room_id,r.owner_id,m.user_id FROM rooms r JOIN room_members m ON m.room_id=r.id WHERE r.owner_id=?1 AND m.user_id<>?1 UNION ALL SELECT r.id,r.owner_id,m.user_id FROM room_members mine JOIN rooms r ON r.id=mine.room_id JOIN room_members m ON m.room_id=r.id WHERE mine.user_id=?1 AND r.owner_id<>?1 AND m.user_id<>?1'
+    ).bind(u.id).all()).results;
     // messages and owned rooms are not removed by a cascade from users, so delete them by hand, batch() runs the deletes in one transaction
     // the person's reports go too, and the sheets they reported get their count back so the admin queue does not show a reporter who no longer exists
     const reported = (
@@ -688,7 +682,9 @@ async function api(req, env) {
       env.DB.prepare('DELETE FROM rooms WHERE owner_id=?').bind(u.id),
       env.DB.prepare('DELETE FROM users WHERE id=?').bind(u.id),
     ]);
-    await Promise.all(mates.map(([x, rid]) => emit(env, x, 'roomgone', { roomId: rid })));
+    await Promise.all(mates.map((mate) =>
+      emit(env, mate.user_id, mate.owner_id === u.id ? 'roomgone' : 'roomchange', { roomId: mate.room_id })
+    ));
     return json(
       200,
       { ok: true },
