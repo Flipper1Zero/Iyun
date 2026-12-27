@@ -1,0 +1,188 @@
+{
+  "status": "Append-only public-safe source-bound machine-assisted draft checkpoint, no human signoff or live changes",
+  "priorHead": "26b4cbb289bacf6b2f79ccfeb7a775f93b2f43ca",
+  "mainHead": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "bavliFullSemanticFiles": [
+    "bavli/chullin/chullin-128a-133b-full-semantic-review.json.gz",
+    "bavli/chullin/chullin-134a-134b-full-semantic-review.json",
+    "bavli/chullin-late/semantic-review.json.gz",
+    "bavli/sanhedrin/sanhedrin-012b-022a-semantic-review.json.gz",
+    "bavli/shevuot/shevuot-17a-19b-primary-review.json.gz",
+    "bavli/shevuot/shevuot-20a-23b-primary-review.json.gz",
+    "bavli/shevuot/shevuot-6b-16b-primary-review.json.gz",
+    "bavli/yevamot/semantic-review.json.gz"
+  ],
+  "bavli": {
+    "newUniqueSides": 103,
+    "pairedSegments": 1717,
+    "cumulativePrimarySides": 4941,
+    "remaining": {
+      "Yevamot": 193,
+      "Chullin": 0,
+      "Sanhedrin": 183,
+      "Shevuot": 32
+    },
+    "partialChullinSupplementalSides": 28,
+    "roleWindows": 127,
+    "roleParts": 225
+  },
+  "tanachFiles": [
+    "tanach/beshalach-learning-draft.json",
+    "tanach/bo-learning-draft.json",
+    "tanach/mishpatim-learning-draft.json",
+    "tanach/yitro-learning-draft.json"
+  ],
+  "tanach": {
+    "sourceVerses": 415,
+    "spans": 104,
+    "holds": 33,
+    "cumulativeVerses": 2193,
+    "cumulativeSpans": 466,
+    "cumulativeHolds": 128,
+    "next": "Exodus 25:1 Terumah"
+  },
+  "mishnahFiles": [
+    "mishnah/mishnah-beitzah-learning-draft.json",
+    "mishnah/mishnah-rosh-hashanah-learning-draft.json",
+    "mishnah-extra/mishnah-ta-anit-learning-draft.json"
+  ],
+  "mishnah": {
+    "units": 111,
+    "spans": 222,
+    "holds": 44,
+    "flags": 27,
+    "cumulativeUnits": 400,
+    "cumulativeSpans": 848,
+    "cumulativeHolds": 158
+  },
+  "commentary": {
+    "OnkelosGenesis24": {
+      "pairs": 67,
+      "spans": 12,
+      "holds": 1,
+      "flags": 13
+    }
+  },
+  "yerushalmi": {
+    "ShabbatChangedAnchors": {
+      "reviewed": 16,
+      "draftUnits": 13,
+      "wholeUnitHolds": 3,
+      "spans": 43,
+      "heldSpans": 8,
+      "flags": 8
+    },
+    "cumulativeRecentDriftRechecks": 65
+  },
+  "files": {
+    "bavli/chullin/chullin-128a-133b-full-semantic-review.json.gz": {
+      "sha256": "f58ed00d4d73edc97b6687c303590a192970a4df905ee5c07b023b38cb17b88d",
+      "bytes": 28953,
+      "canonicalSha256": "96eda97a040376952e3b8626c8ca937de7a757114d6829b9921441ebfd9cf42e"
+    },
+    "bavli/chullin/chullin-128a-141b-page-semantic-review.json.gz": {
+      "sha256": "a825e94196ef1199268c46c592b47b59ec2a420e3713523c09c6afef76775f01",
+      "bytes": 62611,
+      "canonicalSha256": "4e419d58ed2193043750b87e5b61c423eada4e2002c27007116469cb4edd0d46"
+    },
+    "bavli/chullin/chullin-134a-134b-full-semantic-review.json": {
+      "sha256": "4b8410d42f8f2986adea32aa523d32109da169ab2289c89930ecda75c4c984f7",
+      "bytes": 32341
+    },
+    "bavli/chullin-late/semantic-review.json.gz": {
+      "sha256": "4e2c28e7d10cf0d402a6e9c3355676ac7e7a7be77106a662eb07232f823f4999",
+      "bytes": 34288,
+      "canonicalSha256": "5baba60abd4aa1ba9638ff1c8375b1fda548d129db6668011123a7dfd4d229b1"
+    },
+    "bavli/chullin-late/validation.json": {
+      "sha256": "1d838c90c43f439dbc49a8814440a1ddf93301035d012e1abc4106882d999532",
+      "bytes": 1863
+    },
+    "bavli/remaining-primary-queue.json": {
+      "sha256": "3b8fff9a4083ca87b3ff970fbf817e6247b145866b6f81519eddc6947489b785",
+      "bytes": 12485
+    },
+    "bavli/sanhedrin/sanhedrin-012b-022a-semantic-review.json.gz": {
+      "sha256": "26b7717e5340f38b1b32cba8b7495948a7bda55af58eb84d8983390a9a6e8932",
+      "bytes": 41700,
+      "canonicalSha256": "8c7998fd52026577627f2d70133b8a7d57e7aced8262f2d618be4ab99f92d0b6"
+    },
+    "bavli/shevuot/shevuot-17a-19b-primary-review.json.gz": {
+      "sha256": "22f8c811360181e8c17ca9230619f4705547915a8adc3de20149f9da0d06570b",
+      "bytes": 14370,
+      "canonicalSha256": "9aa8a8ded63d5fa3eedf427898349356961a30c0c925e4ce8f7535c5ad12809b"
+    },
+    "bavli/shevuot/shevuot-20a-23b-primary-review.json.gz": {
+      "sha256": "57fa75d805268e32c520da1974d839bba57ca698f24a967de9583fac44ec9e19",
+      "bytes": 21683,
+      "canonicalSha256": "4c00133f28caa95e427f084e3dd1606692fd0df8e77e935390bcde381ed99a77"
+    },
+    "bavli/shevuot/shevuot-6b-16b-primary-review.json.gz": {
+      "sha256": "e1119bc255b5749734e9643e17fe806e2f88a73e7485ec43e8135aec5948f704",
+      "bytes": 48765,
+      "canonicalSha256": "54c0bbee167d2cf67a95d8cbba0770eda8421113e7f7b3d61f592cde6b6992d4"
+    },
+    "bavli/yevamot/role-proposals.json.gz": {
+      "sha256": "9f4d8c7ebcdffbda85e1d0a22d9997c909a9fa0317a520e871bd610721c0842d",
+      "bytes": 8482,
+      "canonicalSha256": "456f093e268d8dd4dee0a9de41be17aa82207a9185d45a9495ffbc05de25d4c6"
+    },
+    "bavli/yevamot/semantic-review.json.gz": {
+      "sha256": "0f528361f488d97cf43eb4d25800670418f240086c7bc07512da1df56110e86d",
+      "bytes": 38486,
+      "canonicalSha256": "f39cd8c8f1b4c097269eaf821cf642aa640844bd1a3e751bf77dd321f25bdeec"
+    },
+    "bavli/yevamot/validation.json": {
+      "sha256": "61dc7353624e578a8750ea767284e99eb51b8eff7f29abe9745aa7d264e6cc77",
+      "bytes": 2550
+    },
+    "commentary/onkelos-genesis24.json": {
+      "sha256": "d6b4be42f3e3d3956bca8ef9fbab4ceda1afd121ba385e8a55cd7a1a08195196",
+      "bytes": 23329
+    },
+    "mishnah/mishnah-beitzah-learning-draft.json": {
+      "sha256": "d53f71f24c6265c604b0444900390db7bedb5e6495b97ec0a5d1ddac7e6f6ec5",
+      "bytes": 38854
+    },
+    "mishnah/mishnah-quality-ledger.json": {
+      "sha256": "d7a655a6a66933913837b082363aa7b5a31bea30e891d21565899c87cfe28c23",
+      "bytes": 948
+    },
+    "mishnah/mishnah-rosh-hashanah-learning-draft.json": {
+      "sha256": "38d3b0ef2817111c1b17417081443cd2b6bf9c910d64355250dbda39241f23df",
+      "bytes": 36630
+    },
+    "mishnah-extra/mishnah-quality-ledger.json": {
+      "sha256": "05c8ccf3884fb06f86abdf421fadfeb48d1bc6a1c6137f4ef78f169240274ab9",
+      "bytes": 539
+    },
+    "mishnah-extra/mishnah-ta-anit-learning-draft.json": {
+      "sha256": "d677644cd742028a546f26bdb1a6c0da732889f08562e2786351b8a93e978588",
+      "bytes": 34052
+    },
+    "tanach/beshalach-learning-draft.json": {
+      "sha256": "cf2568e5f7ec8eed83c5eb2de1c9f60a217c627b67f0416e062a41c937c5f669",
+      "bytes": 37826
+    },
+    "tanach/bo-learning-draft.json": {
+      "sha256": "8573247bc337e122b7b9347d94258bcda61a7b4e952f0dfb1cb73a81a05b8b0c",
+      "bytes": 34891
+    },
+    "tanach/mishpatim-learning-draft.json": {
+      "sha256": "2750489a0842c086f8a5a0c5e8af56dd3b4073685b6ab7f8ac843df25b0272f2",
+      "bytes": 39745
+    },
+    "tanach/yitro-learning-draft.json": {
+      "sha256": "aaf022558582950eea287b5cc99013a6ee2fda7ed0fb7b4fe9bd1e7c08bc5460",
+      "bytes": 26182
+    },
+    "validate-continuation.py": {
+      "sha256": "4c2afd66f37ee66ef6ae500cf1c62c9362e29ede7df0db14d4eaa5fbe978b47f",
+      "bytes": 2778
+    },
+    "yerushalmi/shabbat-changed-anchors.json": {
+      "sha256": "6a150b1bc5e73270783d858fcd5f3afe99db56d370d7888017dd9f4caff4c272",
+      "bytes": 21375
+    }
+  }
+}
