@@ -1,0 +1,582 @@
+{
+  "title": "Yerushalmi Berakhot changed Hebrew anchor pass",
+  "status": "Machine-assisted editorial review only; no human approval, no raw-source replacements",
+  "source_snapshot": "Local Dec 25 Iyun built edition and Dec 21 archive audit",
+  "source_file_sha256": "a6f9259f587658a9fd49f8ddec8ff987222ad2203b407679b046f786efd60674",
+  "hebrew_source": {
+    "title": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+    "license": "CC-BY",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI"
+  },
+  "english_source": {
+    "title": "The Jerusalem Talmud, translation and commentary by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+    "license": "CC-BY",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI",
+    "nc": false
+  },
+  "coverage": {
+    "flagged_units": 13,
+    "freshly_read_units": 13,
+    "proposed_units": 10,
+    "held_units": 3,
+    "proposed_contiguous_spans": 34,
+    "alignment_flags": 4,
+    "prior_proposal_overlap": 0,
+    "human_reviewed": 0
+  },
+  "records": [
+    {
+      "ref": "Jerusalem Talmud Berakhot 3:3:10",
+      "indices": [
+        2,
+        2,
+        9
+      ],
+      "current_he_sha256": "5d20a575fc95da447867ff13be5ef3f9dd399d02df8381e02772dfb8fda7ed54",
+      "current_en_sha256": "29e8a8d6272f8e1c52e77018f024d7bc88511bc39dd0c491b42e5c02583012ca",
+      "old_he_sha256": "6b10e6149b90e9a3e63fd2f37c23d7240c39b7af11056d3ff2ae44a32d114acd",
+      "old_span_end_utf16": 510,
+      "current_length_utf16": 509,
+      "source_drift": "old whole-unit span exceeds current text; do not reuse offset",
+      "status": "AI-proposed review only; no human signoff",
+      "disposition": "proposed_fresh_span_boundaries",
+      "spans": [
+        {
+          "start": 0,
+          "end": 154,
+          "span_sha256": "dde055430cb415515cb08c76d6f59af940e496062b8d7f7efa420e9ebc46055c",
+          "kind": "question and initial distinction",
+          "speaker": "anonymous discussion",
+          "original_study_explanation": "The sugya contrasts the frequency of blessings attached to two festival obligations."
+        },
+        {
+          "start": 154,
+          "end": 323,
+          "span_sha256": "fb0f0f2a49096d1ad660efaae18720d7a3c0c57611ce97c1132e83c6bb5232ff",
+          "kind": "proposed explanation",
+          "speaker": "R. Yose; R. Aha",
+          "original_study_explanation": "The pair suggest the contrast reflects whether the obligation recurs at night."
+        },
+        {
+          "start": 323,
+          "end": 412,
+          "span_sha256": "4db7c70e234873dc37cec511f701f4206ac258cc981e44e48a2386a9ec176bb7",
+          "kind": "counterexample",
+          "speaker": "R. Yaakov the Southerner",
+          "original_study_explanation": "Torah study also applies both day and night, testing that distinction."
+        },
+        {
+          "start": 412,
+          "end": 509,
+          "span_sha256": "113026c136d7decb37409325f1d94ec3f500a958b9ddd7a774feda1eb5e5ae6a",
+          "kind": "refined distinction",
+          "speaker": "anonymous discussion",
+          "original_study_explanation": "The discussion distinguishes an obligation that eventually ends from the continuing obligation to study."
+        }
+      ],
+      "translation_alignment_notes": [],
+      "alignment_status": "coordinate coherent; see specific witness flags if listed"
+    },
+    {
+      "ref": "Jerusalem Talmud Berakhot 3:4:6",
+      "indices": [
+        2,
+        3,
+        5
+      ],
+      "current_he_sha256": "72ec5f742ba1367777da72ec6a2e6a6e714c821e4fa20c3963f5aaee76fadaf1",
+      "current_en_sha256": "97f6cbb94228affd109b160e73527ca14cbb36e20710a2d471000026750b1f5c",
+      "old_he_sha256": "2a17751d73118e1e388b83435ef9318bdddd3d25b9f9b8acb23be772762ff775",
+      "old_span_end_utf16": 192,
+      "current_length_utf16": 191,
+      "source_drift": "old whole-unit span exceeds current text; do not reuse offset",
+      "status": "AI-proposed review only; no human signoff",
+      "disposition": "held_metadata_only",
+      "hold_reason": "Sensitive historical personal-conduct discussion; independently checked witnesses, but no public explanatory prose."
+    },
+    {
+      "ref": "Jerusalem Talmud Berakhot 3:5:17",
+      "indices": [
+        2,
+        4,
+        16
+      ],
+      "current_he_sha256": "d36c807c05b31dc7ed315fe4374d660428ddf3cb3a689d1845997db96bef8775",
+      "current_en_sha256": "60680713f742c44eb0afe48866dad14b0b675e4c9489b6a7f063a37034723e01",
+      "old_he_sha256": "2bc145379e40c0892227707d240571bd8d9833d7a3c6fcfc774d64289f49c14e",
+      "old_span_end_utf16": 883,
+      "current_length_utf16": 882,
+      "source_drift": "old whole-unit span exceeds current text; do not reuse offset",
+      "status": "AI-proposed review only; no human signoff",
+      "disposition": "held_metadata_only",
+      "hold_reason": "Sensitive historical bodily-conduct terminology and a scriptural interpretive gloss; no public explanatory prose."
+    },
+    {
+      "ref": "Jerusalem Talmud Berakhot 4:1:25",
+      "indices": [
+        3,
+        0,
+        24
+      ],
+      "current_he_sha256": "0f154fcc7de225cbe3785d5c545aa36c47b0ed5a4f8f8287a4d949d8cc4c8d23",
+      "current_en_sha256": "368d9ffd4ceaf764018fa3873a0a3afc89488928908ce9e32e898e0a2586d9dd",
+      "old_he_sha256": "70e6d2d3e2a03d7d846c579a43eb04bf819eca33e7ae7c7d77c27d6bf61b8c0b",
+      "old_span_end_utf16": 963,
+      "current_length_utf16": 962,
+      "source_drift": "old whole-unit span exceeds current text; do not reuse offset",
+      "status": "AI-proposed review only; no human signoff",
+      "disposition": "proposed_fresh_span_boundaries",
+      "spans": [
+        {
+          "start": 0,
+          "end": 109,
+          "span_sha256": "6a218f1e67005aa26c84f906ac2993f4a4a581feef22f3f47b70f2805842687d",
+          "kind": "question and initial opinion",
+          "speaker": "R. Abba and Rav Huna reporting Rav",
+          "original_study_explanation": "The first view allows the closing fast-day prayer to substitute for the evening prayer."
+        },
+        {
+          "start": 109,
+          "end": 188,
+          "span_sha256": "bc155156368325cfa41ac80b4336ffddcb19f72794880ae70d72c8be258b3c75",
+          "kind": "first challenge",
+          "speaker": "R. Abba",
+          "original_study_explanation": "How would the separate mention marking the end of the sacred day be incorporated?"
+        },
+        {
+          "start": 188,
+          "end": 361,
+          "span_sha256": "0cf860e42bdffe7482dd603f30858737742670a7ed918068baeb4bf3cdab320a",
+          "kind": "second challenge and exchange",
+          "speaker": "R. Yonah and R. Abba",
+          "original_study_explanation": "A second objection concerns substitution of a shorter sequence for a longer sequence. The exchange distinguishes this from an already voiced contradiction."
+        },
+        {
+          "start": 361,
+          "end": 565,
+          "span_sha256": "cd5e35fe85549d45b2c84fa346fefc3d4033f652eda6412e7744a3bea8a6f542",
+          "kind": "evaluation of objections",
+          "speaker": "R. Yose",
+          "original_study_explanation": "The fast explains the leniency concerning length; the concern about distinguishing the sacred day remains."
+        },
+        {
+          "start": 565,
+          "end": 769,
+          "span_sha256": "9c2e2bd10ae78a4e3d7410ecb76fb84bc5c879cbd324705df1147eb4a5513780",
+          "kind": "contrary reports",
+          "speaker": "R. Abba bar Mamal; R. Simon reporting R. Yehoshua ben Levi",
+          "original_study_explanation": "The later reports reject the proposed substitution."
+        },
+        {
+          "start": 769,
+          "end": 962,
+          "span_sha256": "feb125d277fabe94f82d563fcc44cfccca9428417af22944aa1eb8fc22ed7626",
+          "kind": "supporting teaching",
+          "speaker": "R. Yose bar R. Bun citing R. Hiyya",
+          "original_study_explanation": "An inclusive list of occasions for the ordinary evening prayer provides additional support."
+        }
+      ],
+      "translation_alignment_notes": [],
+      "alignment_status": "coordinate coherent; see specific witness flags if listed"
+    },
+    {
+      "ref": "Jerusalem Talmud Berakhot 4:4:6",
+      "indices": [
+        3,
+        3,
+        5
+      ],
+      "current_he_sha256": "bca147dafc31b50400233c13f3c18fc450e3b8ca2f7e4d14a0e5901745a4d9b3",
+      "current_en_sha256": "9fb4fa352ae106a4b4f35b7deba6379e8a7f9b855a6f42d3799180ed4dc4fef8",
+      "old_he_sha256": "73772df3b4b967518691cd2b4949c40916daa94622e8cd7f4c3c39370e8b9b34",
+      "old_span_end_utf16": 417,
+      "current_length_utf16": 416,
+      "source_drift": "old whole-unit span exceeds current text; do not reuse offset",
+      "status": "AI-proposed review only; no human signoff",
+      "disposition": "held_metadata_only",
+      "hold_reason": "Historical danger and illness discussion; no practical-risk or medical interpretation exported."
+    },
+    {
+      "ref": "Jerusalem Talmud Berakhot 6:1:1",
+      "indices": [
+        5,
+        0,
+        0
+      ],
+      "current_he_sha256": "3adadb80d5781ccfdc006f66c1ac2fbce757328f2c76b604d333f659a5e891b9",
+      "current_en_sha256": "3ff25d9784bc0a02690c56febef1c725d54ca88b2e854bb2da27ebfa7fce4272",
+      "old_he_sha256": "22cede46fd2fda3ef141d864f3cd9862836fddbc0ca66c362a90529d087e67f9",
+      "old_span_end_utf16": 406,
+      "current_length_utf16": 405,
+      "source_drift": "old whole-unit span exceeds current text; do not reuse offset",
+      "status": "AI-proposed review only; no human signoff",
+      "disposition": "proposed_fresh_span_boundaries",
+      "spans": [
+        {
+          "start": 0,
+          "end": 166,
+          "span_sha256": "7005dd5b60d11c41539c19966589ba65ccf5eb38625f8c7080a43cde1c93efdf",
+          "kind": "basic rule and exception",
+          "speaker": "Mishnah",
+          "original_study_explanation": "The blessing category for fruit from trees is contrasted with the special treatment of wine."
+        },
+        {
+          "start": 166,
+          "end": 299,
+          "span_sha256": "0395321a7a7f385742905d23896b2dfee8e1e68e9c01d8c581059b293e177dca",
+          "kind": "parallel rule and exception",
+          "speaker": "Mishnah",
+          "original_study_explanation": "The category for produce from the ground is contrasted with bread."
+        },
+        {
+          "start": 299,
+          "end": 405,
+          "span_sha256": "85e72f47a8c59c758d2f1e639b6ebfff641816185e6c4fbcd83ce06c5c9c40ec",
+          "kind": "disagreement concerning vegetables",
+          "speaker": "Mishnah; R. Yehudah",
+          "original_study_explanation": "R. Yehudah favors a more specific category for greens than the initial position."
+        }
+      ],
+      "translation_alignment_notes": [],
+      "alignment_status": "coordinate coherent; see specific witness flags if listed"
+    },
+    {
+      "ref": "Jerusalem Talmud Berakhot 6:1:26",
+      "indices": [
+        5,
+        0,
+        25
+      ],
+      "current_he_sha256": "06e988642a0dce85bd3a8713cef306360f23103f713eb1d0220959c7f3d6d75c",
+      "current_en_sha256": "79088eda8735a1f4d0f3a66c4fa177a52f9276cc4be806d890c19b4d5f5d1d11",
+      "old_he_sha256": "ea6c667721a5ec1c78f8c656806ab02c42971dc252a0f42a89065458a351d27b",
+      "old_span_end_utf16": 340,
+      "current_length_utf16": 339,
+      "source_drift": "old whole-unit span exceeds current text; do not reuse offset",
+      "status": "AI-proposed review only; no human signoff",
+      "disposition": "proposed_fresh_span_boundaries",
+      "spans": [
+        {
+          "start": 0,
+          "end": 86,
+          "span_sha256": "4de98dc6c74f0dbdd2b7f6bde80a629a730153f35eaa1744c823bcab1c1c0e44",
+          "kind": "first position",
+          "speaker": "R. Yaakov bar Aha reporting Shmuel",
+          "original_study_explanation": "Palm growth is classified with produce of trees."
+        },
+        {
+          "start": 86,
+          "end": 154,
+          "span_sha256": "e4dda8ac13d7f1f56c80ec9f310d0331305a8f3a78fd88a4523c1f4af9db2d0c",
+          "kind": "second position",
+          "speaker": "R. Halafta ben Shaul",
+          "original_study_explanation": "Another teaching places it under the general food blessing."
+        },
+        {
+          "start": 154,
+          "end": 207,
+          "span_sha256": "ed3a38c607b0acd7f1e5798f00d5784f3c06950bc0a6f29df07c905a486f980f",
+          "kind": "third position",
+          "speaker": "R. Yehoshua",
+          "original_study_explanation": "A third view proposes a distinct category for greens."
+        },
+        {
+          "start": 207,
+          "end": 339,
+          "span_sha256": "8c43ae7881aa31b2dbf8e12d7e03fb337e3103c848ce43733da6535d5f9db25d",
+          "kind": "counterteaching",
+          "speaker": "teaching of R. Hoshaiah",
+          "original_study_explanation": "A specified list of plants challenges the third classification; the unit does not explicitly settle the dispute."
+        }
+      ],
+      "translation_alignment_notes": [],
+      "alignment_status": "coordinate coherent; see specific witness flags if listed"
+    },
+    {
+      "ref": "Jerusalem Talmud Berakhot 6:8:1",
+      "indices": [
+        5,
+        7,
+        0
+      ],
+      "current_he_sha256": "9255c28f8041d145f1f96b8be68f3d76f7ecccc914ffe43c2ed6b9ebc1879fa3",
+      "current_en_sha256": "a3ae0a02f4ffed996f94a6b7f84bcb120e17d18814d6b84304300d5811143cde",
+      "old_he_sha256": "15cc44c28215d977ac5c2e1ebeed0a4f6248531617291f05222e210d26d8189c",
+      "old_span_end_utf16": 374,
+      "current_length_utf16": 373,
+      "source_drift": "old whole-unit span exceeds current text; do not reuse offset",
+      "status": "AI-proposed review only; no human signoff",
+      "disposition": "proposed_fresh_span_boundaries",
+      "spans": [
+        {
+          "start": 0,
+          "end": 163,
+          "span_sha256": "125f22f19e71fcc374b1de2e11c0e64212d87d92079c0ed2f5c0131b6aedbd58",
+          "kind": "disagreement over after-blessings",
+          "speaker": "Rabban Gamliel; Sages",
+          "original_study_explanation": "The positions differ on whether three particular fruits occasion a full sequence or an abbreviated version."
+        },
+        {
+          "start": 163,
+          "end": 259,
+          "span_sha256": "5d0181f4c3482f6caee06077091063b2b6c1f7cf2e1014b4b039d884b9e76a40",
+          "kind": "additional criterion",
+          "speaker": "R. Akiva",
+          "original_study_explanation": "The role of the dish as the meal itself becomes relevant to the dispute."
+        },
+        {
+          "start": 259,
+          "end": 373,
+          "span_sha256": "bf0a0a2f8dfe3af5c094a68f6ace1f714c184ad05ef3f7929221cfacd322312c",
+          "kind": "separate dispute about water",
+          "speaker": "Mishnah; R. Tarfon",
+          "original_study_explanation": "The text closes with distinct views about a blessing for water consumed to satisfy thirst."
+        }
+      ],
+      "translation_alignment_notes": [
+        {
+          "kind": "display typography",
+          "note": "The current English appears to join the speaker designation for the Sages with the speech verb without a space."
+        }
+      ],
+      "alignment_status": "coordinate coherent; see specific witness flags if listed"
+    },
+    {
+      "ref": "Jerusalem Talmud Berakhot 9:1:6",
+      "indices": [
+        8,
+        0,
+        5
+      ],
+      "current_he_sha256": "674ee97df326ccf5b9c95115721e8770204c6224c51ad177b33b89602c83bc27",
+      "current_en_sha256": "db8dc561abdcef8ecd5453e7920b95b8dfb7e2d3d3d40ddad1c8679aaadd4d25",
+      "old_he_sha256": "2535f0672bb96bfdcb3fdd505c5ed7deaae8ea3fa115db3a6615146e6c98665c",
+      "old_span_end_utf16": 960,
+      "current_length_utf16": 959,
+      "source_drift": "old whole-unit span exceeds current text; do not reuse offset",
+      "status": "AI-proposed review only; no human signoff",
+      "disposition": "proposed_fresh_span_boundaries",
+      "spans": [
+        {
+          "start": 0,
+          "end": 320,
+          "span_sha256": "7e5b508b8739f52e4d06615be07bec7a1dfc482b1ca618916e2c50250460e281",
+          "kind": "incident and principle",
+          "speaker": "R. Yohanan; R. Yonatan",
+          "original_study_explanation": "The sages object to a prayer leader adding extra titles to an established blessing."
+        },
+        {
+          "start": 320,
+          "end": 628,
+          "span_sha256": "c535c4a08ace4b831d6f0ce502170293822385f0e9fe224458d9397141ba6757",
+          "kind": "scriptural limits on description",
+          "speaker": "Rav Huna reporting Rav; R. Abbahu reporting R. Yohanan",
+          "original_study_explanation": "Two passages from Job are invoked to underscore the limits of enumerating divine power."
+        },
+        {
+          "start": 628,
+          "end": 765,
+          "span_sha256": "da7d0cb57f5765168783c3786f816fd9989a44c695e7f1a1104ba578261695ab",
+          "kind": "contrasting readings",
+          "speaker": "R. Samuel bar Nahman; R. Bun",
+          "original_study_explanation": "The juxtaposed readings of a rhetorical Psalm question contrast human speech with the difficulty of encompassing divine power."
+        },
+        {
+          "start": 765,
+          "end": 959,
+          "span_sha256": "c8fe8bdc1d74b166fd48a378ac4bed1287469224094a078128e7ac9de013064c",
+          "kind": "concluding interpretive analogy",
+          "speaker": "Yaakov of Kefar Navoraia; anonymous conclusion",
+          "original_study_explanation": "Silence is offered as fitting praise; the comparison involves a gem whose value cannot adequately be appraised."
+        }
+      ],
+      "translation_alignment_notes": [
+        {
+          "kind": "lexical witness clarification",
+          "note": "The last Hebrew phrase describes speaking in praise of the priceless gem; the English witness instead casts it as personal adornment. A learner should see why praise itself is portrayed as diminishing the gem."
+        }
+      ],
+      "alignment_status": "coordinate coherent; see specific witness flags if listed"
+    },
+    {
+      "ref": "Jerusalem Talmud Berakhot 9:1:10",
+      "indices": [
+        8,
+        0,
+        9
+      ],
+      "current_he_sha256": "50832f0c7cf4ef06f88c1c3b9e31ba3e4491eb557e34a213d2583c6e3f8bf72c",
+      "current_en_sha256": "c423cb5c7ca241e6d2fd881d8a1b33d51cf82cf65920791354c78a780f702b7f",
+      "old_he_sha256": "2ef06850e8e680590bac1e05ffbccc51b14b7cb6c01a6d0716c758b91c5cfef3",
+      "old_span_end_utf16": 345,
+      "current_length_utf16": 344,
+      "source_drift": "old whole-unit span exceeds current text; do not reuse offset",
+      "status": "AI-proposed review only; no human signoff",
+      "disposition": "proposed_fresh_span_boundaries",
+      "spans": [
+        {
+          "start": 0,
+          "end": 168,
+          "span_sha256": "4a7227bb8dd8c441fb484365d8525c882a8582fd0868b7e31eed38f9b80e2493",
+          "kind": "challenge and grammatical reply",
+          "speaker": "questioners; R. Simlai in preceding context",
+          "original_study_explanation": "The verse gives several divine designations but its predicate is singular."
+        },
+        {
+          "start": 168,
+          "end": 344,
+          "span_sha256": "5c285d4771fae0f98dcec46a63366472e5264fb7ba00f2eb2f9a1d067ac35893",
+          "kind": "students request fuller explanation",
+          "speaker": "students; R. Simlai",
+          "original_study_explanation": "Several imperial titles are used as an analogy for distinct descriptions belonging to one person."
+        }
+      ],
+      "translation_alignment_notes": [],
+      "alignment_status": "coordinate coherent; see specific witness flags if listed"
+    },
+    {
+      "ref": "Jerusalem Talmud Berakhot 9:1:11",
+      "indices": [
+        8,
+        0,
+        10
+      ],
+      "current_he_sha256": "912ed325dfba0506866a6c4b6224c88288740550c33fd1e7ea59630ab3b76b42",
+      "current_en_sha256": "ce91612744c68da1ee7721ef0dad0fb12dc2dcb07ebed30a851d7f826cf4cd3a",
+      "old_he_sha256": "756210cf92e7f895d6502f7c00016d4c5121a29774a7121f9d8330706e6da9ed",
+      "old_span_end_utf16": 369,
+      "current_length_utf16": 368,
+      "source_drift": "old whole-unit span exceeds current text; do not reuse offset",
+      "status": "AI-proposed review only; no human signoff",
+      "disposition": "proposed_fresh_span_boundaries",
+      "spans": [
+        {
+          "start": 0,
+          "end": 186,
+          "span_sha256": "86224c39b6e121316dc62814b38caf3bffd2344b8e08ba1cb6aa7ea78dd387e5",
+          "kind": "parallel challenge and grammatical reply",
+          "speaker": "questioners; R. Simlai in preceding context",
+          "original_study_explanation": "The new prooftext repeats the argument through singular rather than plural verbs."
+        },
+        {
+          "start": 186,
+          "end": 368,
+          "span_sha256": "0910359e2ea1200b55bcc79df8e56d0446c917892150b15cc783ec902442e21e",
+          "kind": "students request fuller explanation",
+          "speaker": "students; R. Simlai",
+          "original_study_explanation": "The analogy here invokes professional titles that may all refer to a single individual."
+        }
+      ],
+      "translation_alignment_notes": [
+        {
+          "kind": "reference correction",
+          "note": "The prooftext is Psalm 50:1 by the current named Tanakh edition; the English apparatus labels it 50:2. Check edition numbering before changing the reader link.",
+          "supporting_ref": "Psalms 50:1",
+          "supporting_he_sha256": "c4c96e6e2f9aff6b384d597c036d5984172adb35036a62911e1b6ad0c1cb5123",
+          "comparison_ref": "Psalms 50:2",
+          "comparison_he_sha256": "b1956f52410c3298c3c1cd9c2437d9d791b368384f5d77e5db826e1eabbc8723",
+          "source_file_sha256": "13e912c0fa5fc94b780a8e3e221ea395ed960c239e24d067b63b4157ffc07f51",
+          "source_edition": {
+            "title": "Miqra according to the Masorah",
+            "license": "CC-BY-SA",
+            "source": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+          }
+        }
+      ],
+      "alignment_status": "coordinate coherent; see specific witness flags if listed"
+    },
+    {
+      "ref": "Jerusalem Talmud Berakhot 9:1:12",
+      "indices": [
+        8,
+        0,
+        11
+      ],
+      "current_he_sha256": "d88b89e9741064886b2c0d41d22b0f67341fab6af3b131488b37d8c46981a587",
+      "current_en_sha256": "c55cf1dfbcddcd498c1fadde76360fcf7145a621d5221f79deda0174eed90193",
+      "old_he_sha256": "6549bdc60cb93c72b0a20d59691338329e05625f3fcff9f9d7c9cec5e1c21a54",
+      "old_span_end_utf16": 859,
+      "current_length_utf16": 857,
+      "source_drift": "old whole-unit span exceeds current text; do not reuse offset",
+      "status": "AI-proposed review only; no human signoff",
+      "disposition": "proposed_fresh_span_boundaries",
+      "spans": [
+        {
+          "start": 0,
+          "end": 148,
+          "span_sha256": "7a2b691d6ae4b960a45f4a43bd4123c21831b5e86e30770e015a0042cf0fe419",
+          "kind": "grammatical challenge and reply",
+          "speaker": "questioners; R. Simlai in preceding context",
+          "original_study_explanation": "Although the adjective is plural in form, the pronouns provide evidence for a single subject."
+        },
+        {
+          "start": 148,
+          "end": 290,
+          "span_sha256": "46fc3b0bc8a22fccc86624138c12e8dedd59f3e5e90c90dd4fe6af1587a77223",
+          "kind": "students request fuller explanation",
+          "speaker": "students; R. Yitzhak",
+          "original_study_explanation": "The ensuing teaching explains the plurality through different manifestations of holiness."
+        },
+        {
+          "start": 290,
+          "end": 505,
+          "span_sha256": "ee556daf96d051c5c8b2770d500dd6e6c1d2b613c9ad05fab4a7cecbbc7c08e6",
+          "kind": "attributed thematic list",
+          "speaker": "R. Yudan reporting R. Aha",
+          "original_study_explanation": "The list introduces aspects in which divine action is described with holiness."
+        },
+        {
+          "start": 505,
+          "end": 857,
+          "span_sha256": "2e390a8dc929bf43f1ad1a774ec7b0abdb9042e42ae9574774a85ee6314e16a5",
+          "kind": "supporting prooftexts",
+          "speaker": "continuation of attributed teaching",
+          "original_study_explanation": "Several biblical citations are grouped around the aspects listed earlier; the argument concerns one subject with multiple holy attributes."
+        }
+      ],
+      "translation_alignment_notes": [
+        {
+          "kind": "possible witness omission",
+          "note": "The initial Hebrew list explicitly includes the divine way; the English initial list does not reproduce that item, although the later prooftext does. Preserve both existing witnesses and require specialist review."
+        }
+      ],
+      "alignment_status": "coordinate coherent; see specific witness flags if listed"
+    },
+    {
+      "ref": "Jerusalem Talmud Berakhot 9:5:22",
+      "indices": [
+        8,
+        4,
+        21
+      ],
+      "current_he_sha256": "70ead9eee489fd3719fddd0b9dbcda0b81d7117427c68889226419403259cf51",
+      "current_en_sha256": "3919f28748c18cebafb4ba15c1fe2bdf9e02e0f0535e481404d05702407638e2",
+      "old_he_sha256": "c2d8d7703cb20a07bd1dfa646c76ec79cba333b5586964c762db81c1544c4e27",
+      "old_span_end_utf16": 163,
+      "current_length_utf16": 162,
+      "source_drift": "old whole-unit span exceeds current text; do not reuse offset",
+      "status": "AI-proposed review only; no human signoff",
+      "disposition": "proposed_fresh_span_boundaries",
+      "spans": [
+        {
+          "start": 0,
+          "end": 96,
+          "span_sha256": "371f532013fa1db66721e466bc9d4450f3ff9a33dd8ff6167017975d39491ebb",
+          "kind": "closing teaching",
+          "speaker": "R. Eleazar reporting R. Hanina",
+          "original_study_explanation": "The tractate closes by linking Torah scholars to the growth of peace."
+        },
+        {
+          "start": 96,
+          "end": 162,
+          "span_sha256": "39ca196be7dca7a21becebcd0abdb3627aedf0d0b5fc39aabcf8515b2affc13c",
+          "kind": "scriptural support",
+          "speaker": "anonymous question and proof",
+          "original_study_explanation": "Isaiah 54:13 supplies an association between learning and peace."
+        }
+      ],
+      "translation_alignment_notes": [],
+      "alignment_status": "coordinate coherent; see specific witness flags if listed"
+    }
+  ]
+}
