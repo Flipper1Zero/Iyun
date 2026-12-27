@@ -1,0 +1,228 @@
+{
+  "title": "Yerushalmi Demai changed Hebrew anchor pass",
+  "status": "Machine-assisted editorial review only; no human approval; no raw-source replacement or practical ruling",
+  "source_snapshot": "Local Dec 25 Iyun built edition and Dec 21 archive audit",
+  "source_file_sha256": "dcc4e93b416bc8c2f73191083134b5bec16e668b08046f56b797da7872a4a91f",
+  "hebrew_source": {
+    "title": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+    "license": "CC-BY",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI"
+  },
+  "english_source": {
+    "title": "The Jerusalem Talmud, translation and commentary by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+    "license": "CC-BY",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI",
+    "nc": false
+  },
+  "coverage": {
+    "flagged_units": 5,
+    "freshly_read_units": 5,
+    "proposed_units": 5,
+    "held_units": 0,
+    "proposed_contiguous_spans": 12,
+    "held_subspans": 2,
+    "alignment_flags": 2,
+    "prior_proposal_overlap": 0,
+    "human_reviewed": 0
+  },
+  "records": [
+    {
+      "ref": "Jerusalem Talmud Demai 2:4:1",
+      "indices": [
+        1,
+        3,
+        0
+      ],
+      "current_he_sha256": "499179c45b599edc4c57412100be19d2e426a7295152d4541a8766e32c7ce0ab",
+      "current_en_sha256": "6f1e7bd6e07f8046234525508e97dd86713c6c0713ac1fcc70ed190e66275f8f",
+      "old_he_sha256": "86e5c0f2a24240250ecc5ce35e7ba4bebce9d9c86fa4582f8ca4534674a0d9dc",
+      "old_span_end_utf16": 328,
+      "current_length_utf16": 327,
+      "source_drift": "old whole-unit span exceeds current text; do not reuse offset",
+      "status": "AI-proposed review only; no human approval",
+      "disposition": "proposed exact-anchor replacement",
+      "spans": [
+        {
+          "start": 0,
+          "end": 105,
+          "span_sha256": "6dfac325d9919c6552e92b3459a710ab3dd11891d04f11217969e1aa23847827",
+          "kind": "mishnah classification",
+          "speaker": "Mishnah",
+          "original_study_explanation": "Identifies bakers as a distinct group in the context of produce with uncertain tithe history."
+        },
+        {
+          "start": 105,
+          "end": 327,
+          "span_sha256": "bd4e9c57e46c4a9267c701bd03f1dabd3a91489e98fde7a6a38a4d4394a53c12",
+          "kind": "channel comparison",
+          "speaker": "Mishnah",
+          "original_study_explanation": "Contrasts retail shops and larger-volume traders, then gives examples of the latter group."
+        }
+      ],
+      "translation_alignment_notes": [
+        "The English ends with two grain-trade labels; the Hebrew list names a wholesale merchant group and grain sellers. Check the occupational terminology."
+      ],
+      "alignment_status": "candidate flags, not approved"
+    },
+    {
+      "ref": "Jerusalem Talmud Demai 4:3:3",
+      "indices": [
+        3,
+        2,
+        2
+      ],
+      "current_he_sha256": "c9b3180a6e682ce7b77c37fbed2df77d19621bcc6e034d7e7c89e156b6129f3a",
+      "current_en_sha256": "4da732a7a792af4e1db17a466b6cfbac58f988b5d279d2f947ddb496c6313eaf",
+      "old_he_sha256": "f21dbe89359ea28f9390f7fdc63ff4cf8b68153fc87ebd08587f5dba5bb54047",
+      "old_span_end_utf16": 608,
+      "current_length_utf16": 607,
+      "source_drift": "old whole-unit span exceeds current text; do not reuse offset",
+      "status": "AI-proposed review only; no human approval",
+      "disposition": "proposed exact-anchor replacement",
+      "spans": [
+        {
+          "start": 0,
+          "end": 50,
+          "span_sha256": "dfb4e5971198ca53ea9ff2a0e9f49fb2ed662fb5f24c7f6addd47cdba3b9ffcd",
+          "kind": "preceding teaching",
+          "speaker": "anonymous teaching",
+          "original_study_explanation": "Begins with observed behavior as evidence of a person's trustworthiness."
+        },
+        {
+          "start": 50,
+          "end": 225,
+          "span_sha256": "651ac3dfad20c430ffad47448b118d5411c360ac8ef94b229b87690bcf9b0c0e",
+          "kind": "competing views",
+          "speaker": "R. Eliezer and Sages",
+          "original_study_explanation": "The opinions differ about which direction an inference of reliability can run between two tithe categories."
+        },
+        {
+          "start": 225,
+          "end": 359,
+          "span_sha256": "e4e1a3db3e46d72143717c4f76474514ff56e522c78fc2f1602e2344753ab7f8",
+          "kind": "explanatory question",
+          "speaker": "anonymous discussion",
+          "original_study_explanation": "Asks whether Rabbi Eliezer relies on proper ordering or on a presumption inferred from the observed behavior."
+        },
+        {
+          "start": 359,
+          "end": 607,
+          "span_sha256": "f87fb95f0f9305957f2709dc231f8dcfc9649206ea39d23895b9196bb9ae6150",
+          "kind": "challenge and inference",
+          "speaker": "anonymous discussion",
+          "original_study_explanation": "An earlier teaching on the naming of another tithe is brought into the comparison; the conclusion argues by comparing incentives."
+        }
+      ],
+      "translation_alignment_notes": [
+        "The English omission of a connecting verb in the Sages’ statement is a likely copy-edit issue; verify the current witness before correction."
+      ],
+      "alignment_status": "candidate flags, not approved"
+    },
+    {
+      "ref": "Jerusalem Talmud Demai 4:5:5",
+      "indices": [
+        3,
+        4,
+        4
+      ],
+      "current_he_sha256": "c739283a2907d36ee4bd449be7c49e995238281c3c457db8c30c3bb0c971aa8c",
+      "current_en_sha256": "99cf620fa82e0c4968e11accd96f00f037e9e28ed3f6cc2baf58f4f121668942",
+      "old_he_sha256": "b33dafc816051a6df457f4008102522f498483dc2fe6db6e7b600098bb3ee45c",
+      "old_span_end_utf16": 140,
+      "current_length_utf16": 139,
+      "source_drift": "old whole-unit span exceeds current text; do not reuse offset",
+      "status": "AI-proposed review only; no human approval",
+      "disposition": "proposed exact-anchor replacement",
+      "spans": [
+        {
+          "start": 0,
+          "end": 139,
+          "span_sha256": "c739283a2907d36ee4bd449be7c49e995238281c3c457db8c30c3bb0c971aa8c",
+          "kind": "competing explanation",
+          "speaker": "R. Judah and Sages",
+          "original_study_explanation": "Presents alternative reasons for a communal trade issue: maintaining local livelihoods versus finding supplies elsewhere."
+        }
+      ],
+      "translation_alignment_notes": [],
+      "alignment_status": "co-read; no specific alignment flag"
+    },
+    {
+      "ref": "Jerusalem Talmud Demai 6:2:11",
+      "indices": [
+        5,
+        1,
+        10
+      ],
+      "current_he_sha256": "6245b01580997986419a0fc56cb05ee82ac6d7dcd4b1f10918ebf793db1c15d0",
+      "current_en_sha256": "9669168dc4faebaefc92e54b49505141fdbc99c6ee53c18f05e4869962e7ce52",
+      "old_he_sha256": "1149ab2059dd589b4643c3c0000adfe88bb6717546bb4ad77a934e747790e12e",
+      "old_span_end_utf16": 1143,
+      "current_length_utf16": 1142,
+      "source_drift": "old whole-unit span exceeds current text; do not reuse offset",
+      "status": "AI-proposed review only; no human approval",
+      "disposition": "proposed exact-anchor replacement",
+      "spans": [
+        {
+          "start": 0,
+          "end": 291,
+          "span_sha256": "69b333b033a3871e81f104d8024ba2cd84af913476a241d6db159d74150d5d1e",
+          "kind": "property-condition question",
+          "speaker": "anonymous discussion and cited teachers",
+          "original_study_explanation": "Compares a sale involving a retained tithe interest with later transfer and reacquisition, then records competing teachings."
+        },
+        {
+          "start": 291,
+          "end": 997,
+          "span_sha256": "649c378de751ec406426e09c65cf97eac100fc9f71fc98322bd68f8465d6fe2b",
+          "kind": "held",
+          "hold_reason": "context-sensitive historical marriage and property analogies; no practical legal advice"
+        },
+        {
+          "start": 997,
+          "end": 1142,
+          "span_sha256": "511bd9b7b6a0d7d614f9782313a6fd4cf1371e80e6b0cde03a50142303dc9f29",
+          "kind": "distinguishing response",
+          "speaker": "R. Samuel bar Avduma",
+          "original_study_explanation": "The final response distinguishes the transactions by whether control left one or both parties."
+        }
+      ],
+      "translation_alignment_notes": [],
+      "alignment_status": "co-read; no specific alignment flag"
+    },
+    {
+      "ref": "Jerusalem Talmud Demai 6:6:1",
+      "indices": [
+        5,
+        5,
+        0
+      ],
+      "current_he_sha256": "33436730ac93b7033f1c5d536192f9b4ee7d4e3d52d30decbd6b9a2ebfb0028a",
+      "current_en_sha256": "9a34b42c60fcabf5da8ae11c05dd6e6760f2f849523d0d9ff20968c7119537d2",
+      "old_he_sha256": "d8e9a26e5fd8715093798b466e144b69f5e1f7bd8ee943b0729952d2a4f271a7",
+      "old_span_end_utf16": 732,
+      "current_length_utf16": 731,
+      "source_drift": "old whole-unit span exceeds current text; do not reuse offset",
+      "status": "AI-proposed review only; no human approval",
+      "disposition": "proposed exact-anchor replacement",
+      "spans": [
+        {
+          "start": 0,
+          "end": 386,
+          "span_sha256": "5ef5db39be21606856ebea606c5f23d74a45cd65d038d51dbe3b2e90c4fafa97",
+          "kind": "division comparison",
+          "speaker": "Mishnah",
+          "original_study_explanation": "Compares division of similar or different produce categories among co-owners, partners, and heirs."
+        },
+        {
+          "start": 386,
+          "end": 731,
+          "span_sha256": "a702f0e5277c71115586a9084f6c0fd96d77245af0a05b473c40d68a54b4c3fa",
+          "kind": "held",
+          "hold_reason": "historical community-status distinction; no practical ruling"
+        }
+      ],
+      "translation_alignment_notes": [],
+      "alignment_status": "co-read; no specific alignment flag"
+    }
+  ]
+}
