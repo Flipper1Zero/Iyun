@@ -229,20 +229,6 @@
         );
       });
     }
-    // deletes the shared files unless another saved tractate still needs them
-    function dropSharedIfUnused(cache, shared, except) {
-      return readSaved().then(function (left) {
-        var others = left.filter(function (info) {
-          return info.title !== except;
-        });
-        if (others.length) return;
-        return Promise.all(
-          shared.map(function (f) {
-            return cache.delete(abs(f.url || f));
-          })
-        );
-      });
-    }
     // saves one tractate, onProgress(doneBytes, totalBytes) gets called as it goes, if anything fails whatever this download added is removed again and the promise rejects
     function download(title, onProgress) {
       onProgress = onProgress || function () {};
@@ -317,6 +303,9 @@
                       return f.url;
                     })
                     .concat(plan.annotations ? [plan.annotations] : []),
+                  // Keep the hash/size snapshot with the committed pack. The public list may
+                  // be unavailable on a cold offline open.
+                  verification: plan.own.concat(plan.shared),
                   savedAt: Date.now(),
                 };
                 return replace(
@@ -340,74 +329,94 @@
                   .then(function () { return info; });
               })
               .catch(function (e) {
+                // A release can change the list while this page is open. Fetch a
+                // new list on retry rather than failing the same old checksum.
+                listPromise = null;
                 return recover().then(function () { throw e; });
               });
           });
         });
       });
     }
-    // removes one tractate, the readers shared files go too once no other pack needs them
+    // Remove from the committed metadata, not a network list that might not be
+    // available or may describe a different release. Keep the info entry until
+    // cleanup succeeds so a storage failure can be retried.
     function remove(title) {
-      return exclusive(function () {
-        return Promise.all([list(), open()]).then(function (both) {
-          var cache = both[1];
-          return readInfo(cache, title).then(function (info) {
-            if (!info) return false;
-            return Promise.all(
-              info.files.map(function (url) {
-                return cache.delete(abs(url));
-              })
-            )
-              .then(function () {
-                return cache.delete(abs(infoKey(title)));
-              })
-              .then(function () {
-                return dropSharedIfUnused(cache, both[0].shared, title);
-              })
-              .then(function () {
-                return true;
-              });
+      return exclusive(async function () {
+        var cache = await open(), info = await readInfo(cache, title);
+        if (!info) return false;
+        var others = (await readSaved()).filter(function (other) { return other.title !== title; });
+        var key = abs(infoKey(title));
+        if (!others.length) {
+          // This cache belongs only to offline packs. The last removal also
+          // clears any old shared files not present in today's pack list.
+          for (var item of await cache.keys())
+            if (item.url !== key) await cache.delete(item);
+        } else {
+          var needed = new Set();
+          others.forEach(function (other) {
+            other.files.forEach(function (url) { needed.add(abs(url)); });
+            (other.verification || []).forEach(function (f) { needed.add(abs(f.url)); });
           });
-        });
+          for (var url of info.files.map(abs))
+            if (!needed.has(url)) await cache.delete(url);
+        }
+        await cache.delete(key);
+        return true;
       });
     }
-    // reads what is stored for a saved tractate and reports what is wrong, files the browser evicted (missing) and files whose bytes no longer match the list (corrupt), nothing is changed
+    // Read the committed checksum snapshot when the public list cannot be
+    // loaded. Old packs lack that snapshot: keep them removable, but don't
+    // call them verified without an evidence-bearing manifest.
+    function savedVerification(info) {
+      var entries = info.verification;
+      return Array.isArray(entries) && entries.length && entries.every(function (f) {
+        return f && typeof f.url === 'string' && Number.isSafeInteger(f.bytes) && f.bytes >= 0 &&
+          (f.sha256 == null || /^[a-f0-9]{64}$/.test(f.sha256));
+      }) ? entries : null;
+    }
     function verify(title) { return exclusive(function () { return readVerify(title); }); }
-    function readVerify(title) {
-      return Promise.all([list(), open()]).then(function (both) {
-        var plan = planPack(both[0], title),
-          cache = both[1];
+    async function readVerify(title, forRepair) {
+      var cache = await open(), info = await readInfo(cache, title);
+      if (!info) return { title: title, saved: false, ok: false, missing: [], corrupt: [] };
+      var catalog, files, plan, fromSavedManifest = false;
+      try { catalog = await list(); }
+      catch (error) {
+        files = savedVerification(info);
+        if (!files) throw Error('Connect to the internet to check this older saved copy.');
+        fromSavedManifest = true;
+      }
+      if (!fromSavedManifest) {
+        plan = planPack(catalog, title);
         if (!plan) throw new Error(title + ' has no offline pack.');
-        return readInfo(cache, title).then(function (info) {
-          if (!info) return { title: title, saved: false, ok: false, missing: [], corrupt: [] };
-          var files = plan.own.concat(plan.shared),
-            missing = [],
-            corrupt = [];
-          return Promise.all(
-            files.map(function (f) {
-              return cache.match(abs(f.url)).then(function (hit) {
-                if (!hit) {
-                  missing.push(f);
-                  return;
-                }
-                return verifyStored(f, hit).catch(function () {
-                  corrupt.push(f);
-                });
-              });
-            })
-          ).then(function () {
-            return { title: title, saved: true, ok: !missing.length && !corrupt.length, missing: missing, corrupt: corrupt };
-          });
-        });
-      });
+        files = plan.own.concat(plan.shared);
+      }
+      var missing = [], corrupt = [];
+      await Promise.all(files.map(async function (f) {
+        var hit = await cache.match(abs(f.url));
+        if (!hit) missing.push(f);
+        else {
+          try { await verifyStored(f, hit); }
+          catch (_) { corrupt.push(f); }
+        }
+      }));
+      var result = { title: title, saved: true, ok: !missing.length && !corrupt.length,
+        missing: missing, corrupt: corrupt, fromSavedManifest: fromSavedManifest };
+      if (forRepair) {
+        result.plan = plan;
+        result.info = info;
+      }
+      return result;
     }
     // downloads again only the missing or corrupt files of a saved tractate, each verified before it replaces anything, a failed file leaves the old copy alone and the promise rejects
     function repair(title, onProgress) {
       onProgress = onProgress || function () {};
       return exclusive(function () {
-        return readVerify(title).then(function (v) {
+        return readVerify(title, true).then(function (v) {
           var bad = v.missing.concat(v.corrupt);
-          if (!v.saved || !bad.length) return v;
+          if (!v.saved || !bad.length)
+            return { title: title, saved: v.saved, ok: v.ok, repaired: [], missing: v.missing, corrupt: v.corrupt };
+          if (v.fromSavedManifest) throw Error('Connect to the internet to repair the saved copy.');
           return open().then(function (cache) {
             var done = 0,
               total = bad.reduce(function (n, f) {
@@ -435,7 +444,23 @@
                 });
             }
             return one(0).then(function () {
+              var plan = v.plan, info = Object.assign({}, v.info, {
+                bytes: plan.bytes,
+                files: Array.from(new Set(v.info.files.concat(plan.own.map(function (f) {
+                  return f.url;
+                }), plan.annotations ? [plan.annotations] : []))),
+                verification: plan.own.concat(plan.shared)
+              });
+              return cache.put(abs(infoKey(title)), new Response(JSON.stringify(info), {
+                headers: { 'content-type': 'application/json' }
+              }));
+            }).then(function () {
               return { title: title, saved: true, ok: true, repaired: bad.map(function (f) { return f.url; }), missing: [], corrupt: [] };
+            }).catch(function (error) {
+              // If old release metadata caused a mismatch, the next check will
+              // retrieve the current list rather than reuse it indefinitely.
+              listPromise = null;
+              throw error;
             });
           });
         });
@@ -516,7 +541,8 @@
       api
         .verify(title)
         .then(function (v) {
-          if (v.ok) return 'The saved copy of ' + title + ' is complete and unchanged.';
+          if (v.ok) return 'The saved copy of ' + title + ' is complete and unchanged.' +
+            (v.fromSavedManifest ? ' Checked against its stored manifest; the online version was not checked.' : '');
           text.textContent = 'Repairing ' + (v.missing.length + v.corrupt.length) + ' file(s)…';
           return api.repair(title).then(function (r) {
             return r.ok ? 'Repaired ' + r.repaired.length + ' file(s). The saved copy is complete.' : 'Some files could not be repaired. Your connection may be down; the rest still works. Try again later.';
@@ -571,18 +597,19 @@
       note.hidden = true;
     }
     function refresh() {
-      return Promise.all([api.list(), api.status(title)])
-        .then(function (both) {
-          if (!both[0].tractates[title]) {
-            box.hidden = true;
-            return;
-          }
-          if (both[1]) return showSaved(both[1]);
-          return api.size(title).then(showNotSaved);
-        })
-        .catch(function () {
-          box.hidden = true; // no pack list on this host
+      return api.status(title).then(function (info) {
+        if (info) {
+          box.hidden = false;
+          return showSaved(info);
+        }
+        return api.size(title).then(function (sizes) {
+          if (!sizes) { box.hidden = true; return; }
+          box.hidden = false;
+          return showNotSaved(sizes);
         });
+      }).catch(function () {
+        box.hidden = true; // no saved copy and no pack list available
+      });
     }
     button.addEventListener('click', function () {
       if (busy) return;
