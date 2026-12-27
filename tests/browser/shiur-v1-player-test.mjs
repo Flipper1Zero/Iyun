@@ -133,6 +133,36 @@ try {
   await page.click('#last-button');
   await page.click('#return-button');
   check('last replay after earlier Hear it returns to original 19.1', Math.abs(await page.evaluate(()=>document.getElementById('audio').currentTime)-19.1)<.2);
+  // Exercise bounded replay with elapsed native media time. Faster
+  // playback keeps this deterministic without faking a timeupdate.
+  await seek(19.1);
+  await page.evaluate(()=>{document.getElementById('audio').playbackRate=8;});
+  await page.click('#last-button');
+  await page.waitForFunction(()=>{const a=document.getElementById('audio');return a.paused&&a.currentTime>=19.08;},null,{timeout:15000});
+  check('replay auto-stop preserves Return',await page.locator('#return-button').isVisible());
+  await page.evaluate(()=>document.getElementById('audio').dispatchEvent(new Event('timeupdate')));
+  check('post-auto-pause timeupdate preserves Return',await page.locator('#return-button').isVisible());
+  await page.click('#return-button');
+  check('Return after auto-stop reaches original position',Math.abs(await page.evaluate(()=>document.getElementById('audio').currentTime)-19.1)<.2);
+  await page.click('#last-button');
+  await page.waitForFunction(()=>{const a=document.getElementById('audio');return a.paused&&a.currentTime>=19.08;},null,{timeout:15000});
+  await page.evaluate(async()=>{const a=document.getElementById('audio');a.playbackRate=1;await a.play();});
+  const newPlace=await page.waitForFunction(()=>{
+    const a=document.getElementById('audio');
+    if(a.currentTime>19.3&&document.getElementById('return-button').hidden){a.pause();return a.currentTime;}
+    return false;
+  },null,{timeout:10000}).then(x=>x.jsonValue());
+  check('normal listening past saved place hides Return',newPlace>19.3);
+  await page.click('#last-button');
+  await page.click('#return-button');
+  check('new replay after ordinary listening returns to new place',Math.abs(await page.evaluate(()=>document.getElementById('audio').currentTime)-newPlace)<.2);
+  await seek(19.1);
+  await page.click('#last-button');
+  await seek(21.2);
+  check('manual seek past saved place during replay clears Return',await page.locator('#return-button').isHidden());
+  await page.click('#last-button');
+  await page.click('#return-button');
+  check('new replay after manual seek returns to new place',Math.abs(await page.evaluate(()=>document.getElementById('audio').currentTime)-21.2)<.2);
   check('Golem resting and no new question controls', /Golem is resting/.test(await page.locator('#player').textContent()));
   check('no unexpected route requests', requests.every(x=>x.startsWith(route) && ['player','player.css','player.js','iyun-shiur.js','status','shiur.json','clean.wav'].includes(x.slice(route.length)) || x==='/favicon.ico'));
   check('no browser script errors', issues.length===0);

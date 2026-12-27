@@ -8,6 +8,7 @@
   const $ = id => document.getElementById(id);
   const audio = $('audio');
   let Z, line, sourceWords = [], transcriptWords = [], place = null, replayEnd = null;
+  let programmaticSeek = null, programmaticSeeking = false, replayStopped = false;
 
   function node(tag, content, className) {
     const e = document.createElement(tag);
@@ -49,8 +50,57 @@
     transcriptWords = [];
     Z = null;
   }
-  function refresh() {
+  function clearPlace() {
+    place = null;
+    $('return-button').hidden = true;
+  }
+  function forgetSeek() {
+    programmaticSeek = null;
+    programmaticSeeking = false;
+  }
+  function isProgrammaticTarget() {
+    return programmaticSeek != null && Math.abs(audio.currentTime - programmaticSeek) < .05;
+  }
+  function updateReplay(event) {
+    const type = event && event.type;
+    if (type === 'seeking' || type === 'seeked') {
+      // Native seeking/seeked also fire for our assignments to currentTime.
+      // A matching replay seek is not a learner leaving their saved place.
+      if (isProgrammaticTarget() || (type === 'seeked' && programmaticSeeking)) {
+        if (type === 'seeking') programmaticSeeking = true;
+        else forgetSeek();
+        return;
+      }
+      // A learner seek cancels the bounded replay. If they intentionally
+      // move past their place, any later replay should remember the new one.
+      forgetSeek();
+      replayEnd = null;
+      replayStopped = false;
+      if (place != null && audio.currentTime > place + .001) clearPlace();
+      return;
+    }
+    if (audio.seeking) return;
+    // A play event while a bounded replay is active is its own start.
+    // Only resuming ordinary playback clears the auto-stop marker.
+    if (type === 'play' && replayEnd == null && !audio.paused) replayStopped = false;
+    if (replayEnd != null) {
+      // This is still a bounded replay, even if timeupdate overshoots its end.
+      // Auto-pausing must never discard the saved return destination.
+      if (audio.currentTime >= replayEnd || type === 'ended') {
+        audio.pause();
+        replayEnd = null;
+        replayStopped = true;
+      }
+      return;
+    }
+    // A timeupdate following our auto-pause is not continued listening.
+    // Only ordinary playback actually advancing beyond the saved place clears it.
+    if (((type === 'timeupdate' && !audio.paused) || (type === 'ended' && !replayStopped)) &&
+        place != null && audio.currentTime > place + .001) clearPlace();
+  }
+  function refresh(event) {
     if (!Z) return;
+    updateReplay(event);
     const t = originalNow();
     $('position').textContent = 'Clean ' + time(audio.currentTime) + ' / ' +
       time(Z.recording.sound.clean.seconds) + ' · Original position ' + time(t);
@@ -66,10 +116,6 @@
     const readings = Z.reading.filter(x => x.a <= t && t < x.b);
     for (const w of sourceWords) setCurrent(w.e, w.key !== null && readings.some(x => x.text === w.id && x.word === w.index));
     for (const w of transcriptWords) setCurrent(w.e, w.word.a <= t && t < w.word.b);
-    if (replayEnd != null && audio.currentTime >= replayEnd) {
-      audio.pause();
-      replayEnd = null;
-    }
   }
   function mountSources() {
     $('source-version').textContent = Z.text.book + ' · ' + Z.text.library.version +
@@ -210,12 +256,18 @@
   function playReplay(start, end) {
     if (!(end > start)) return;
     audio.pause();
-    audio.currentTime = start;
     replayEnd = end;
+    replayStopped = false;
+    forgetSeek();
+    if (Math.abs(audio.currentTime - start) > .001 || audio.seeking) {
+      programmaticSeek = start;
+      audio.currentTime = start;
+    }
     audio.play().catch(() => { replayEnd = null; });
   }
   function last() {
     audio.pause();
+    replayEnd = null;
     const now = audio.currentTime, result = h.last(Z, now, 20);
     const p = resetHelp('Previous 20 seconds of the original');
     if (place == null) place = now;
@@ -276,7 +328,7 @@
 
   }
   function wire() {
-    for (const event of ['timeupdate','loadedmetadata','seeked','play','ended']) audio.addEventListener(event, refresh);
+    for (const event of ['timeupdate','loadedmetadata','seeking','seeked','play','ended']) audio.addEventListener(event, refresh);
     audio.addEventListener('ended', () => { replayEnd = null; clearSelection(); });
     audio.addEventListener('error', () => disable('The preview audio is unavailable. Reload to try again.'));
     $('lost-button').addEventListener('click', lost);
@@ -284,9 +336,11 @@
     $('evidence-button').addEventListener('click', evidence);
     $('return-button').addEventListener('click', () => {
       audio.pause(); replayEnd = null;
-      if (place != null) audio.currentTime = place;
-      place = null;
-      $('return-button').hidden = true;
+      replayStopped = false;
+      forgetSeek();
+      const destination = place;
+      clearPlace();
+      if (destination != null) audio.currentTime = destination;
       $('last-button').focus();
     });
     $('close-help').addEventListener('click', () => {

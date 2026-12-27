@@ -61,7 +61,8 @@ check('denial hides player and makes status request only',denied.elements.player
 const {elements:e,calls}=await setup(true);
 check('authorized synthetic sample only',!e.player.hidden&&e['recording-title'].textContent===synthetic.title&&calls.length===2);
 check('audio set only to gated route and never autoplayed',e.audio.src==='/api/shiur-v1/sample/clean.wav'&&e.audio.paused);
-function seek(t){e.audio.currentTime=t;e.audio.emit('seeked');}
+function mediaSeekEvents(){e.audio.seeking=true;e.audio.emit('seeking');e.audio.seeking=false;e.audio.emit('seeked');}
+function seek(t){e.audio.currentTime=t;mediaSeekEvents();}
 function current(container){
  const walk=n=>[...(n.classList.contains('is-current')?[n]:[]),...n.children.flatMap(walk)];
  return walk(container);
@@ -137,6 +138,52 @@ check('earlier Hear it begins at clean 4',e.audio.currentTime===4);
 e['last-button'].emit('click');
 e['return-button'].emit('click');
 check('last replay after earlier Hear it still returns to 19.1',e.audio.currentTime===19.1&&e.audio.paused);
+// A bounded replay should preserve Return even when a timeupdate passes
+// its exact end and another timeupdate is delivered after the automatic pause.
+seek(19.1);
+e['last-button'].emit('click');
+mediaSeekEvents(); // Programmatic seek to the replay start.
+check('programmatic replay seek does not clear Return',!e['return-button'].hidden);
+e.audio.currentTime=19.32;e.audio.emit('timeupdate');
+check('replay stops on overshoot without clearing Return',e.audio.paused&&!e['return-button'].hidden);
+e.audio.emit('timeupdate');
+check('timeupdate after automatic pause preserves Return',!e['return-button'].hidden);
+e['return-button'].emit('click');
+check('overshoot Return goes back to exact original saved place',e.audio.currentTime===19.1&&e.audio.paused);
+// Actual continued ordinary playback beyond the old place abandons it.
+e['last-button'].emit('click');mediaSeekEvents();
+e.audio.currentTime=19.32;e.audio.emit('timeupdate');
+await e.audio.play();e.audio.emit('play');
+e.audio.currentTime=20.2;e.audio.emit('timeupdate');
+check('continued ordinary playback beyond old place clears Return',e['return-button'].hidden);
+e['last-button'].emit('click');mediaSeekEvents();
+e['return-button'].emit('click');
+check('after continued playback a new replay returns to 20.2',e.audio.currentTime===20.2&&e.audio.paused);
+// Native scrubbing past the saved place cancels the active bounded replay.
+seek(19.1);
+e['last-button'].emit('click');mediaSeekEvents();
+seek(21.2);
+check('deliberate seek past place while replay active clears Return',e['return-button'].hidden);
+check('deliberate seek past place cancels replay rather than auto-pausing',!e.audio.paused);
+e['last-button'].emit('click');mediaSeekEvents();
+e['return-button'].emit('click');
+check('after deliberate seek a new replay returns to 21.2',e.audio.currentTime===21.2&&e.audio.paused);
+// Natural media EOF may deliver ended while paused, without a final
+// non-paused timeupdate. Bounded replay EOF must still preserve Return.
+seek(24.9);
+e['last-button'].emit('click');mediaSeekEvents();
+e.audio.currentTime=25;e.audio.pause();e.audio.emit('ended');
+check('bounded replay reaching natural media end preserves Return',!e['return-button'].hidden);
+e.audio.emit('timeupdate');
+check('paused timeupdate after replay EOF preserves Return',!e['return-button'].hidden);
+e['return-button'].emit('click');
+check('return after replay EOF restores saved place',e.audio.currentTime===24.9);
+e['last-button'].emit('click');mediaSeekEvents();
+e.audio.currentTime=24.91;e.audio.emit('timeupdate');
+check('bounded replay stopping just before EOF preserves Return',e.audio.paused&&!e['return-button'].hidden);
+await e.audio.play();e.audio.emit('play');
+e.audio.currentTime=25;e.audio.pause();e.audio.emit('ended');
+check('ordinary resumed listening ending while paused clears Return',e['return-button'].hidden);
 // Clone synthetic fixture in memory only; no new real recording or frozen data.
 const provenance=structuredClone(synthetic), prior=provenance.lost[4].path[0];
 provenance.lost[4].path.push(
