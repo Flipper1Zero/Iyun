@@ -847,45 +847,131 @@
     if (!liveChannel) paragraph('This browser does not support BroadcastChannel.');
   }
 
-  // local groups of passages, each group is a list of phrase indexes
+  // Local chaburahs: a phrase number is only meaningful together with its daf.
+  // The old plain numbers have no provenance. Keep them, but never attach them to the current daf.
   function renderNetworks() {
     paragraph('Organize local passages here, or create a shared group with an invite code below.');
-    var groups = read('iyun.daf.networks.v1', {});
+    var key = 'iyun.daf.networks.v1';
+    function freshGroups() {
+      var value = read(key, {});
+      return Object.assign(Object.create(null), value && typeof value === 'object' && !Array.isArray(value) ? value : {});
+    }
+    var groups = freshGroups();
     var name = node('input');
     name.placeholder = 'Group or class name';
     var createBar = row();
     createBar.appendChild(name);
     var list = node('div', 'tool-list');
+    var notice = node('p', 'small muted');
+    notice.setAttribute('role', 'status');
+    function saveGroups() {
+      try {
+        localStorage.setItem(key, JSON.stringify(groups));
+        notice.textContent = '';
+        return true;
+      } catch (e) {
+        notice.textContent = 'Could not save this change to your browser.';
+        groups = freshGroups();
+        return false;
+      }
+    }
+    function reference() {
+      var d = reader.daf(), index = currentSegment();
+      if (!Number.isSafeInteger(index) || index < 0 || !d.translations[index]) return null;
+      return {
+        daf: d.id,
+        tractate: d.masechetEn === 'Berachot' ? 'Berakhot' : d.masechetEn,
+        amud: d.dafEn,
+        segment: index,
+      };
+    }
+    function located(ref) {
+      return ref && typeof ref === 'object' &&
+        typeof ref.daf === 'string' && typeof ref.tractate === 'string' &&
+        ref.tractate.length > 0 && ref.tractate.length <= 120 &&
+        typeof ref.amud === 'string' && /^\d{1,3}[ab]$/.test(ref.amud) &&
+        Number.isSafeInteger(ref.segment) && ref.segment >= 0;
+    }
+    function sameDaf(ref) {
+      var now = reader.daf(), tractate = now.masechetEn === 'Berachot' ? 'Berakhot' : now.masechetEn;
+      return ref.daf === currentId() && ref.tractate === tractate && ref.amud === now.dafEn;
+    }
     button(createBar, 'Create group', function () {
       var title = name.value.trim();
       if (!title) return;
-      groups = read('iyun.daf.networks.v1', groups);
-      if (!groups[title]) groups[title] = [];
-      write('iyun.daf.networks.v1', groups);
+      groups = freshGroups();
+      if (!Object.prototype.hasOwnProperty.call(groups, title)) {
+        groups[title] = [];
+        if (!saveGroups()) return;
+      }
       name.value = '';
       show();
     });
+    content.appendChild(notice);
     content.appendChild(list);
     function show() {
       list.replaceChildren();
+      groups = freshGroups();
       Object.keys(groups).forEach(function (title) {
         var heading = node('h3', null, title);
         list.appendChild(heading);
+        if (!Array.isArray(groups[title])) {
+          list.appendChild(node('p', 'small muted', 'Saved group data could not be read.'));
+          return;
+        }
         button(list, 'Add current passage', function () {
-          groups = read('iyun.daf.networks.v1', groups);
-          if (!groups[title]) groups[title] = [];
-          if (groups[title].indexOf(currentSegment()) < 0) groups[title].push(currentSegment());
-          write('iyun.daf.networks.v1', groups);
+          groups = freshGroups();
+          if (!Array.isArray(groups[title])) return show();
+          var ref = reference();
+          if (!ref) {
+            notice.textContent = 'There is no text for the current passage.';
+            return;
+          }
+          if (!groups[title].some(function (saved) {
+            return located(saved) && sameDaf(saved) && saved.segment === ref.segment;
+          })) {
+            groups[title].push(ref);
+            saveGroups();
+          }
           show();
         });
-        groups[title].forEach(function (index) {
-          button(list, snippet(index), function () {
-            reader.goSegment(index);
-            closeTool();
-          });
+        groups[title].forEach(function (entry) {
+          if (!located(entry)) {
+            var legacy = Number.isSafeInteger(entry) && entry >= 0 ? 'Saved passage ' + (entry + 1) : 'Saved passage';
+            list.appendChild(node('p', 'small muted', legacy + ' (original daf unknown; not linked).'));
+            return;
+          }
+          var label = entry.tractate + ' ' + entry.amud + ', passage ' + (entry.segment + 1);
+          if (sameDaf(entry)) {
+            if (!reader.daf().translations[entry.segment]) {
+              list.appendChild(node('p', 'small muted', label + ' (passage unavailable).'));
+              return;
+            }
+            button(list, label + ' · ' + snippet(entry.segment), function () {
+              if (!sameDaf(entry) || !reader.daf().translations[entry.segment]) return show();
+              reader.goSegment(entry.segment);
+              closeTool();
+            });
+          } else {
+            // Open the correct daf and the tool. The reader can then select the exact
+            // saved passage itself, without guessing how the URL's phrase numbering maps.
+            var link = node('a', 'ws-btn', 'Open ' + label);
+            link.href = 'gemara.html?tractate=' + encodeURIComponent(entry.tractate) +
+              '&daf=' + encodeURIComponent(entry.amud) + '&tool=networks';
+            list.appendChild(link);
+          }
         });
       });
     }
+    function changed(event) {
+      if (event.type === 'iyun:daf' || !event.key || event.key === key) show();
+    }
+    window.addEventListener('iyun:daf', changed);
+    window.addEventListener('storage', changed);
+    list._cleanup = function () {
+      window.removeEventListener('iyun:daf', changed);
+      window.removeEventListener('storage', changed);
+    };
     show();
     var shared = node('div', 'tool-list');
     content.appendChild(shared);

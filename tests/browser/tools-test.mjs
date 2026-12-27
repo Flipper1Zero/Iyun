@@ -347,6 +347,46 @@ try {
     await ctx.close();
   }
 
+  console.log('Chaburahs remember the original daf');
+  {
+    const { ctx, page, errors } = await openDaf('networks');
+    const key = 'iyun.daf.networks.v1';
+    await page.evaluate(k => localStorage.setItem(k, JSON.stringify({ 'Test group': [0] })), key);
+    await page.reload();
+    await page.waitForSelector('#toolPanel:not([hidden])');
+    const list = page.locator('#toolContent');
+    ok('legacy passage has no invented daf or action',
+      /Saved passage 1 \(original daf unknown; not linked\)/.test(await list.textContent()) &&
+      await list.getByRole('button', { name: /Saved passage 1/ }).count() === 0);
+    await list.getByRole('button', { name: 'Add current passage' }).click();
+    await list.getByRole('button', { name: 'Add current passage' }).click();
+    let records = (await saved(page, key))['Test group'];
+    ok('saving preserves the legacy number and adds the current daf once',
+      records.length === 2 && records[0] === 0 && records[1].amud === '2a' &&
+      records[1].tractate === 'Berakhot' && records[1].segment === 0);
+    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2b&tool=networks');
+    await page.waitForSelector('#toolPanel:not([hidden])');
+    const prior = list.getByRole('link', { name: 'Open Berakhot 2a, passage 1' });
+    ok('on a different daf the saved passage opens its own daf rather than this one',
+      await prior.count() === 1 &&
+      /daf=2a/.test(await prior.getAttribute('href')) &&
+      await list.getByRole('button', { name: /^Berakhot 2a, passage 1/ }).count() === 0);
+    await list.getByRole('button', { name: 'Add current passage' }).click();
+    records = (await saved(page, key))['Test group'];
+    ok('the same phrase number on a second daf saves independently',
+      records.length === 3 && records[1].amud === '2a' && records[2].amud === '2b' &&
+      records[1].segment === records[2].segment);
+    await prior.click();
+    await page.waitForSelector('#toolPanel:not([hidden])');
+    const here = list.getByRole('button', { name: /^Berakhot 2a, passage 1/ });
+    await page.evaluate(() => window.IYUN_READER.goSegment(1));
+    await here.click();
+    ok('the original daf and exact saved phrase are restored',
+      await page.evaluate(() => window.IYUN_READER.daf().dafEn === '2a' && window.IYUN_READER.segment() === 0));
+    ok('no script errors in Chaburahs', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+
   console.log('Rashi and Tosafot side by side');
   {
     const { ctx, page, errors } = await openDaf('rashitos');
