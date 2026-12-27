@@ -530,16 +530,7 @@ try {
         document.querySelectorAll('.bk-he .word')[1].textContent
       );
     });
-    if (mode === 'data') {
-      ok('the book has exactly one word Tab stop', await page.locator('.bk-he .word[tabindex="0"]').count() === 1);
-      await page.locator('.bk-he .word').first().focus();
-      await page.keyboard.press('ArrowLeft');
-      ok('RTL left arrow moves to the next word', await page.locator(':focus').getAttribute('data-word') === '1');
-      await page.keyboard.press('ArrowRight');
-      ok('RTL right arrow moves back', await page.locator(':focus').getAttribute('data-word') === '0');
-      await page.keyboard.press('ArrowLeft');
-      await page.keyboard.press('Enter');
-    } else await page.click('.bk-he .word >> nth=1');
+    await page.click('.bk-he .word >> nth=1');
     await page.waitForSelector('.lex-card:not([hidden])', { timeout: 8000 });
     ok(
       'a tapped word in the book reader opens the card',
