@@ -24,7 +24,7 @@ The test suite is 22 scripts, all run in CI (`.github/workflows/ci.yml`). Each f
 | Deploying `main` | No Cloudflare credentials in this environment. The live site is still the old `v7` build | Someone with the repository secrets |
 | Draft markup is public behind a "Draft · not reviewed" badge | A publishing policy call | Site owner |
 | Classrooms and invites for real students | Off by default; the age, consent and school-authorization text is a draft ([POLICY-DRAFTS.md](../POLICY-DRAFTS.md)) and needs legal review | Site owner, with legal advice |
-| Hebrew wording for the compare page, right-to-left mirroring | Wording is ChatGPT's; wiring follows once strings exist | ChatGPT, then code |
+| Hebrew wording for the compare page, right-to-left mirroring | Wording comes first; wiring follows once strings exist | Wording, then code |
 | Berakhot chapter starts | The source has no chapter markup and none was invented | Needs a trustworthy source |
 | Real phone, screen reader and teacher testing | No automated test can stand in; see [TESTING.md](../TESTING.md) | People |
 

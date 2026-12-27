@@ -20,7 +20,7 @@ ok(
 );
 ok(
   'the page has the site name and the main pages in a labelled nav',
-  /<header>.*class="brand".*<nav aria-label="Site">.*Library.*Daf Yomi.*Notes.*Chavruta/s.test(html)
+  /<header>.*class="brand".*<nav aria-label="Site">.*Library.*href="\/limud-yomi\.html">Daily Learning.*Notes.*Chavruta/s.test(html)
 );
 ok('it links to the search', /href="\/#search"/.test(html));
 ok('and the way home', /href="\/">Home</.test(html));
@@ -34,5 +34,7 @@ ok(
 const found = { ...env, SITE: { ...env.SITE, get: async (key) => (key.startsWith('__') ? null : { body: 'x', httpEtag: '"x"', writeHttpMetadata() {} }) } };
 const policy = async (file) => (await worker.fetch(new Request('https://x.test/' + file), found)).headers.get('content-security-policy');
 ok('only the voice finder may run WebAssembly', /script-src 'self' 'wasm-unsafe-eval';/.test(await policy('shiur-voices.js')) && /script-src 'self';/.test(await policy('shiur-sync.js')) && /script-src 'self';/.test(await policy('gemara.html')), await policy('shiur-voices.js'));
+const status = async (file) => (await worker.fetch(new Request('https://x.test/' + file), found)).status;
+ok('only the two public voice model binaries are served', (await status('vendor/voice/ort.wasm')) === 200 && (await status('vendor/voice/speaker.onnx')) === 200 && (await status('texts/another.onnx')) === 404 && (await status('vendor/voice/other.wasm')) === 404);
 console.log(failed ? `\n${failed} checks failed` : '\nAll checks passed');
 process.exit(failed ? 1 : 0);

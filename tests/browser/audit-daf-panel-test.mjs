@@ -67,6 +67,8 @@ try {
       box: [s.left, s.right, panel.left].map(Math.round).join(),
     };
   });
+  // a wider panel can wrap the markup bar onto a second row, and the page lifts the strip clear of it before it draws, so measure what was drawn
+  const drawn = (page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
   for (const width of [1024, 1280, 1440, 1920]) {
     const page = await open(width, 'Berakhot', '2a');
     const tools = await page.$$eval('#appsList .app-item', (bs) => bs.map((x) => x.dataset.workspaceTool));
@@ -107,10 +109,12 @@ try {
           document.documentElement.style.setProperty('--workspace-tool-width', (p.width || 340) + 'px');
           document.documentElement.dataset.workspaceSide = p.side || 'right';
         }, prefs);
+        await drawn(page);
         const r = await strip(page);
         ok('and with ' + name, r.prev && r.next && r.whole && r.apart, JSON.stringify(r));
       }
       await page.evaluate(() => { document.documentElement.dataset.workspaceSide = 'right'; document.body.classList.remove('control-hidden'); });
+      await drawn(page);
       const r = await strip(page);
       ok('and with the gear panel open', r.prev && r.next && r.whole && r.apart, JSON.stringify(r));
       await page.evaluate(() => document.body.classList.add('control-hidden'));

@@ -1609,9 +1609,9 @@ const NOT_FOUND_PAGE =
   'footer{margin-top:auto;padding:18px 22px;border-top:1px solid #dedbd2}footer nav{justify-content:center}@media(prefers-color-scheme:dark){body{background:#192838;color:#e8eaf0}a{color:#8ac4f7}.brand,nav a{color:#e8eaf0}header,footer{border-color:#354354}}' +
   'main{max-width:620px;margin:0 auto;padding:64px 22px;text-align:center}h1{font-weight:400;font-size:2rem;margin:0 0 .5rem}' +
   '.btn{display:inline-block;margin:10px 0 4px;padding:11px 22px;border-radius:6px;background:#175d98;color:#fff;text-decoration:none;font-weight:600}</style></head><body>' +
-  '<header><a class="brand" href="/">Iyun</a><nav aria-label="Site"><a href="/#library">Library</a><a href="/tools.html">Study tools</a><a href="/daf-yomi.html">Daf Yomi</a><a href="/notes.html">Notes</a><a href="/chavruta.html">Chavruta</a></nav></header>' +
+  '<header><a class="brand" href="/">Iyun</a><nav aria-label="Site"><a href="/#library">Library</a><a href="/tools.html">Study tools</a><a href="/limud-yomi.html">Daily Learning</a><a href="/notes.html">Notes</a><a href="/chavruta.html">Chavruta</a></nav></header>' +
   '<main id="main"><h1>We couldn’t find that page</h1><p>The address may be mistyped, or the text isn’t in the open library.</p>' +
-  '<p><a class="btn" href="/#search">Search the library</a></p><p><a href="/">Home</a> · <a href="/#library">Browse the library</a> · <a href="/daf-yomi.html">Today’s daf</a></p></main><footer><nav aria-label="Footer"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></nav></footer></body></html>';
+  '<p><a class="btn" href="/#search">Search the library</a></p><p><a href="/">Home</a> · <a href="/#library">Browse the library</a> · <a href="/limud-yomi.html">Daily Learning</a></p></main><footer><nav aria-label="Footer"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></nav></footer></body></html>';
 // serves files from r2, plus the json index and lookups under /texts/
 async function serveStatic(req, env, ctx) {
   if (req.method !== 'GET' && req.method !== 'HEAD')
@@ -1624,6 +1624,9 @@ async function serveStatic(req, env, ctx) {
   }
   // keys starting with __ are reserved for internal routes like /__upload
   if (key.includes('..') || key.startsWith('__')) return new Response('Not found', { status: 404 });
+  // Model binaries are available only at the two known public voice-finder paths.
+  if (/\.(wasm|onnx)$/i.test(key) && key !== 'vendor/voice/ort.wasm' && key !== 'vendor/voice/speaker.onnx')
+    return new Response('Not found', { status: 404 });
   // reviewer-only drafts live under private/, the api hands them out after its own checks, the static route never does
   if (key.startsWith('private/')) return new Response('Not found', { status: 404 });
   const release = await activeRelease(env.SITE);

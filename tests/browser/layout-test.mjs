@@ -242,7 +242,7 @@ try {
       hasTouch: true,
     });
     const page = await ctx.newPage();
-    for (const url of ['index.html', 'about.html', 'daf-yomi.html', 'compare.html']) {
+    for (const url of ['index.html', 'about.html', 'limud-yomi.html', 'compare.html']) {
       await page.goto(BASE + '/' + url);
       await page.waitForTimeout(500);
       const small = await page.evaluate(() =>
@@ -353,7 +353,7 @@ try {
       } catch (e) {}
     });
     const page = await ctx.newPage();
-    for (const url of ['index.html', 'about.html', 'daf-yomi.html', 'privacy.html']) {
+    for (const url of ['index.html', 'about.html', 'limud-yomi.html', 'privacy.html']) {
       await page.goto(BASE + '/' + url);
       await page.waitForTimeout(500);
       const r = await page.evaluate(() => ({

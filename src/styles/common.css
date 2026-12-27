@@ -425,7 +425,7 @@ input[type='search']::-webkit-search-cancel-button {
   html[data-ui-density='compact'] .page .card { padding:12px; }
   html[data-ui-motion='off'] *,html[data-ui-motion='off'] *::before,html[data-ui-motion='off'] *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
   .study-workspace-nav { display:flex; flex-wrap:wrap; gap:12px 24px; border-block:1px solid var(--pg-line); margin:28px 0; padding:14px 0; }
-  .study-notes :is(#notesH,#words,#sheet,#publishedSheets), #shnayimMikra { scroll-margin-top:120px; }
+  .study-notes :is(#notesH,#words,#sheet,#publishedSheets) { scroll-margin-top:120px; }
   .study-chavruta .chav { max-width:1240px; gap:30px; }
   .study-chavruta .room-item { background:var(--pg-card); color:var(--pg-ink); border-radius:6px; }
   .study-chavruta .room-item[aria-current='true'] { border-color:var(--pg-accent); background:var(--pg-card); }
@@ -433,15 +433,6 @@ input[type='search']::-webkit-search-cancel-button {
   .study-chavruta .msg .bubble { background:var(--pg-card); color:var(--pg-ink); }
   .study-chavruta .msg.mine .bubble { background:#175d98; color:white; }
   .study-chavruta .msg .ref { color:var(--pg-accent); }
-  .shnayim-verse { padding:18px 0; border-bottom:1px solid var(--pg-line); }
-  .shnayim-verse h3 { font-size:14px; color:var(--pg-muted); }
-  .shnayim-reading { padding:14px 0; }
-  .shnayim-reading label { display:flex; align-items:center; gap:8px; }
-  .shnayim-reading input { accent-color:var(--pg-accent); width:18px; height:18px; }
-  .shnayim-reading p { margin:8px 0; }
-  .shnayim-rashi summary { cursor:pointer; color:var(--pg-accent); padding:6px 0; }
-  .shnayim-rashi p { margin:6px 0; }
-  .shnayim-reading:has(input:checked) { border-inline-start:3px solid var(--pg-accent); padding-inline-start:12px; }
   .study-phrase-nav { display:grid; grid-template-columns:1fr 1fr; padding-bottom:14px; border-bottom:1px solid var(--rule); }
   .study-mark-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
   .tool-panel[data-study-tool] :is(#toolContent,#toolBody) { display:flex; flex-direction:column; gap:12px; overflow-wrap:anywhere; }
@@ -465,8 +456,6 @@ input[type='search']::-webkit-search-cancel-button {
   html:is([data-appearance='light'],[data-appearance='sepia']) :is(.chip.aiflagged,.review-dapim a.i) { color:#8a3210; }
   html:is([data-appearance='light'],[data-appearance='sepia']) :is(.review-form input:not([type='checkbox']),.dr-check input[type='text']) { background:var(--pg-bg); }
   .page .dy-list li { border-color:var(--pg-line); }
-  .page #shnayimWorkspace .row { margin-block:16px; }
-  .page #shnayimProgress { padding:10px 0; border-bottom:1px solid var(--pg-line); }
 }
 
 /* shared settings use the actual current palette, and never cover a printed sheet */
@@ -477,14 +466,6 @@ input[type='search']::-webkit-search-cancel-button {
   .study-sheet #blocks>.card { background:transparent; border:0; border-bottom:1px solid var(--pg-line); border-radius:0; padding-inline:0; }
   .study-sheet #blocks .he-text { font-size:clamp(22px,3vw,30px); }
   .study-sheet #title { max-width:22ch; }
-  .study-daily #dyToday .dy-name { font:400 clamp(30px,4vw,44px) 'Frank Ruhl Libre',serif; }
-  .study-daily #dyToday { padding:clamp(18px,3vw,28px); }
-  .study-daily #dyToday .row { gap:10px; }
-  .study-daily #shnayimMikra { margin-block:40px; }
-  .study-daily .study-workspace-nav { margin-block:16px 28px; }
-  .study-daily .shnayim-reading { display:grid; grid-template-columns:150px minmax(0,1fr); align-items:start; gap:18px; }
-  .study-daily .shnayim-reading label { margin:10px 0; }
-  @media(max-width:600px) { .study-daily .shnayim-reading { grid-template-columns:1fr; gap:0; } }
 }
 @media print { .study-workspace-nav { display:none !important; } }
 

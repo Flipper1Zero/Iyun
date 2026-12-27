@@ -35,7 +35,7 @@ Decision from the owner: no API key is used for now, so AI stays off and nothing
 ## Only the owner can do
 
 - Deploy through the manual Deploy workflow (migration 0011 applies then).
-- Licensing decisions and permission emails (Sefaria, Dicta and others), not sent by Claude.
+- Licensing decisions and permission emails (Sefaria, Dicta and others); the owner sends these.
 - Register reviewers, until then no annotations, punctuation or nikud ship.
 - Revoke the old Cloudflare token, upload the social preview picture, lawyer review, real phone testing.
 - CODEOWNERS and branch protection settings.

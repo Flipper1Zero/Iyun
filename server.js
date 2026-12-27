@@ -1622,13 +1622,16 @@ function isBlockedPath(decoded) {
   if (decoded.includes('\0') || decoded.includes('\\') ||
       decoded.split('/').some((x) => x.startsWith('.'))) return true;
   if (/^\/annotations\/(reviewers|review-ledger)\.json$/.test(decoded)) return true;
+  // Only the two existing local voice-model binaries are browser assets.
+  if (/\.(wasm|onnx)$/i.test(decoded))
+    return decoded !== '/vendor/voice/ort.wasm' && decoded !== '/vendor/voice/speaker.onnx';
   if (/^\/(fonts|icons|vendor|texts|annotations|punctuation|nikud|margins)\//.test(decoded))
-    return !/\.(html|css|js|json|svg|png|ico|webp|woff2|webmanifest|txt|xml|wasm|onnx)$/.test(decoded);
+    return !/\.(html|css|js|json|svg|png|ico|webp|woff2|webmanifest|txt|xml)$/.test(decoded);
   return decoded === '/server.js' ||
     !/^\/[^/]+\.(html|css|js|svg|png|ico|webp|webmanifest|txt|xml)$/.test(decoded);
 }
 // streams a file from disk, head gets the headers only
-function sendFile(req, res, file) {
+function sendFile(req, res, file, voiceWorker) {
   fs.stat(file, (err, stat) => {
     if (err || !stat.isFile()) return error(res, 404, 'Not found.');
     // gzip the text types when the browser takes it, the big json/js files shrink about 5x (production gets this from cloudflare)
@@ -1648,7 +1651,7 @@ function sendFile(req, res, file) {
       'x-frame-options': 'SAMEORIGIN',
       'permissions-policy': 'camera=(), microphone=(), geolocation=()',
       // the voice finder is the one script that runs WebAssembly; a worker has its own policy, so no page is loosened
-      'content-security-policy': path.basename(file) === 'shiur-voices.js' ? CSP.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'") : CSP,
+      'content-security-policy': voiceWorker ? CSP.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'") : CSP,
     });
     if (req.method === 'HEAD') res.end();
     else if (gz)
@@ -1684,7 +1687,7 @@ function staticFile(req, res, url) {
   let real;
   try { real = fs.realpathSync(file); } catch { return error(res, 404, 'Not found.'); }
   if (!real.startsWith(fs.realpathSync(staticRoot) + path.sep)) return error(res, 404, 'Not found.');
-  sendFile(req, res, real);
+  sendFile(req, res, real, decoded === '/shiur-voices.js');
 }
 http
   .createServer((req, res) => {

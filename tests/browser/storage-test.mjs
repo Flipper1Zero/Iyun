@@ -41,7 +41,7 @@ const pages = [
   'index.html',
   'gemara.html?tractate=Berakhot&daf=46a',
   'book.html?name=Bereishit&category=Tanach&group=Torah&ref=1',
-  'daf-yomi.html',
+  'limud-yomi.html',
   'notes.html',
   'markup.html',
   'sheet.html',

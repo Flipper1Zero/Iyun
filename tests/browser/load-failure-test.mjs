@@ -75,15 +75,15 @@ try {
     await through();
     await ctx.close();
   }
-  const card = (page, name) => page.evaluate((n) => [...document.querySelectorAll('.limud-card')].find((c) => c.querySelector('h3').textContent === n).querySelector('.limud-ref').textContent, name);
+  const card = (page, name) => page.evaluate((n) => [...document.querySelectorAll('.ly-row')].find((c) => c.querySelector('.ly-name').textContent === n).querySelector('.ly-ref').textContent, name);
   {
     const { page, ctx, through } = await cut('limud-yomi.html', 'hold');
-    await page.waitForSelector('.limud-card');
+    await page.waitForSelector('.ly-row');
     ok('limud: while the calendar is on its way the cards say so', (await card(page, 'Daf Yomi')) === 'Loading…', await card(page, 'Daf Yomi'));
     ok('limud: and the page does not say it failed', !/did not load/.test(await page.textContent('#ldStatus')));
     ok('limud: a cycle worked out on the device is there at once', /Psalms|Tehillim/.test(await card(page, 'Tehillim')), await card(page, 'Tehillim'));
     await through();
-    await page.waitForFunction(() => /\d/.test([...document.querySelectorAll('.limud-card')].find((c) => c.querySelector('h3').textContent === 'Daf Yomi').querySelector('.limud-ref').textContent));
+    await page.waitForFunction(() => /\d/.test([...document.querySelectorAll('.ly-row')].find((c) => c.querySelector('.ly-name').textContent === 'Daf Yomi').querySelector('.ly-ref').textContent));
     ok('limud: the reading comes with the calendar', true);
     await ctx.close();
   }
@@ -96,7 +96,7 @@ try {
     ok('limud: the same on another day', (await card(page, 'Mishnah Yomi')) === 'Could not be loaded');
     await through();
     await page.click('#ldStatus button');
-    await page.waitForFunction(() => /\d/.test([...document.querySelectorAll('.limud-card')].find((c) => c.querySelector('h3').textContent === 'Daf Yomi')?.querySelector('.limud-ref').textContent || ''));
+    await page.waitForFunction(() => /\d/.test([...document.querySelectorAll('.ly-row')].find((c) => c.querySelector('.ly-name').textContent === 'Daf Yomi')?.querySelector('.ly-ref').textContent || ''));
     ok('limud: Try again brings the readings', true);
     await ctx.close();
   }

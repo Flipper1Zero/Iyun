@@ -14,7 +14,7 @@ To see current counts, run `npm run annotations:worklist -- --all=1`. To check h
 
 ## Quality passes brought in from the old review branch (2026-12-21)
 
-The branch `codex/shakla-quality-review` (pull request 1, an unrelated history, never merged) held a range-by-range reading of the drafts. It was brought in as data only, with `node scripts/editorial/apply-review-uploads.mjs`, which takes the highest-version record per daf that still validates against the text the reader shows and never marks anything reviewed.
+The old review branch (pull request 1, an unrelated history, never merged) held a range-by-range reading of the drafts. It was brought in as data only, with `node scripts/editorial/apply-review-uploads.mjs`, which takes the highest-version record per daf that still validates against the text the reader shows and never marks anything reviewed.
 
 | What | Dapim |
 | ---- | ----: |
