@@ -1,0 +1,346 @@
+{
+  "status": "Append-only draft checkpoint, exact source review; no human signoff or live changes",
+  "priorHead": "ac82056c988e4f78a79164335269e428fb291d1d",
+  "mainHead": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "bavliFullSemanticFiles": [
+    "bavli/sanhedrin/sanhedrin-022b-037a-semantic-review.json.gz",
+    "bavli/sanhedrin-extra/sanhedrin-37b-42b-semantic-review.json.gz",
+    "bavli/sanhedrin-extra/sanhedrin-43a-45b-semantic-review.json.gz",
+    "bavli/shevuot1/shevuot-24a-31b-primary-review.json.gz",
+    "bavli/shevuot2/shevuot-32a-39b-semantic-review.json.gz",
+    "bavli/yevamot/semantic-review.json.gz",
+    "bavli/yevamot-48a-57b/yevamot-48a-57b-semantic-review.json.gz",
+    "bavli/yevamot-58a-67b/semantic-review.json.gz",
+    "bavli/yevamot-extra/semantic-review.json.gz",
+    "bavli/yevamot-later/yevamot-40b-47b-primary-review.json.gz"
+  ],
+  "bavli": {
+    "newUniqueSides": 150,
+    "pairedSegments": 2773,
+    "cumulativePrimarySides": 5091,
+    "remaining": {
+      "Yevamot": 122,
+      "Chullin": 0,
+      "Sanhedrin": 136,
+      "Shevuot": 0
+    },
+    "note": "Role review windows, exact per-batch validation, and additional review holds in each batch file; no scholarly certification."
+  },
+  "tanachFiles": [
+    "tanach/acharei-mot-learning-draft.json",
+    "tanach/kedoshim-learning-draft.json",
+    "tanach/ki-tisa-learning-draft.json",
+    "tanach/metzora-learning-draft.json",
+    "tanach/pekudei-learning-draft.json",
+    "tanach/shemini-learning-draft.json",
+    "tanach/tazria-learning-draft.json",
+    "tanach/terumah-learning-draft.json",
+    "tanach/tetzaveh-learning-draft.json",
+    "tanach/tzav-learning-draft.json",
+    "tanach/vayakhel-learning-draft.json",
+    "tanach/vayikra-learning-draft.json"
+  ],
+  "tanach": {
+    "sourceVerses": 1150,
+    "spans": 230,
+    "holds": 103,
+    "cumulativeVerses": 3343,
+    "cumulativeSpans": 696,
+    "cumulativeHolds": 231,
+    "portions": [
+      "acharei-mot",
+      "kedoshim",
+      "ki-tisa",
+      "metzora",
+      "pekudei",
+      "shemini",
+      "tazria",
+      "terumah",
+      "tetzaveh",
+      "tzav",
+      "vayakhel",
+      "vayikra"
+    ]
+  },
+  "mishnahFiles": [
+    "mishnah/mishnah-maasrot-learning-draft.json",
+    "mishnah/mishnah-moed-katan-learning-draft.json",
+    "mishnah/mishnah-orlah-learning-draft.json",
+    "mishnah-extra/mishnah-chagigah-learning-draft.json"
+  ],
+  "mishnah": {
+    "units": 122,
+    "spans": 201,
+    "holds": 55,
+    "flags": 28,
+    "cumulativeUnits": 522,
+    "cumulativeSpans": 1049,
+    "cumulativeHolds": 213
+  },
+  "commentary": {
+    "OnkelosGenesis25": {
+      "pairs": 34,
+      "spans": 9,
+      "holds": 1,
+      "flags": 11
+    }
+  },
+  "yerushalmi": {
+    "EruvinChangedAnchors": {
+      "reviewed": 13,
+      "draftUnits": 12,
+      "wholeUnitHolds": 1,
+      "spans": 43,
+      "heldSpans": 2,
+      "flags": 8
+    },
+    "cumulativeRecentDriftRechecks": 78
+  },
+  "genreFiles": [
+    "genre/iggeret-haramban-99fca1-source-review.json",
+    "genre/seder-olam-rabbah-cb9855-source-review.json",
+    "genre/sefer-hachinukh-dc925c-source-review.json",
+    "genre/shalom-aleichem-cb0a73-source-review.json",
+    "genre/tzava-at-harivash-4ed1d0-source-review.json"
+  ],
+  "genre": [
+    {
+      "title": "Iggeret HaRamban",
+      "category": "Musar",
+      "counts": {
+        "pairs": 14,
+        "notes": 14,
+        "flags": 5
+      },
+      "note": "Exact licensed named-source only, not live-reader parity"
+    },
+    {
+      "title": "Seder Olam Rabbah",
+      "category": "Midrash",
+      "counts": {
+        "heCoordinates": 33,
+        "enPopulated": 6,
+        "enMissing": 27,
+        "partialEnglishCoordinates": 4,
+        "pairedContextHeld": 2
+      },
+      "note": "Exact licensed named-source only, not live-reader parity"
+    },
+    {
+      "title": "Sefer HaChinukh",
+      "category": "Halakhah",
+      "counts": {
+        "reviewedPairs": 13,
+        "safeNotes": 4,
+        "holds": 9,
+        "flags": 6
+      },
+      "note": "Exact licensed named-source only, not live-reader parity"
+    },
+    {
+      "title": "Shalom Aleichem",
+      "category": "Liturgy",
+      "counts": {
+        "pairs": 4,
+        "notes": 4,
+        "flags": 2
+      },
+      "note": "Exact licensed named-source only, not live-reader parity"
+    },
+    {
+      "title": "Tzava'at HaRivash",
+      "category": "Chasidut",
+      "counts": {
+        "reviewedPairs": 17,
+        "safeNotes": 11,
+        "holds": 6,
+        "flags": 7
+      },
+      "note": "Exact licensed named-source only, not live-reader parity"
+    }
+  ],
+  "files": {
+    "bavli/remaining-primary-queue.json": {
+      "sha256": "9644ba51dadedb6c2d3fb9e9720f85d9ba015a3188af381e757fa2f2cb2abfe0",
+      "bytes": 13337
+    },
+    "bavli/sanhedrin/sanhedrin-022b-037a-semantic-review.json.gz": {
+      "sha256": "ff2588e50ffe05538cb94713b0c74cbc704f8b3792a8a25e50341cb26fb9e0dc",
+      "bytes": 77360,
+      "canonicalSha256": "058d9c928ede409e88e1106b9f1fb1e26923ddd0d0b1a94136c3cf48937979cd"
+    },
+    "bavli/sanhedrin/validation.json": {
+      "sha256": "1ee39861af890a0ef5ff16c3b5956d974cdeec4a181dbec6efb89ac8746fa02e",
+      "bytes": 318
+    },
+    "bavli/sanhedrin-extra/sanhedrin-37b-42b-semantic-review.json.gz": {
+      "sha256": "51fbd33fddcd2c5118dd29cef638c1192ef955b54c8ae7a42bb69a3b62cc1a97",
+      "bytes": 24971,
+      "canonicalSha256": "16c95bf332db3fdbdc808b6a8be118525f230b04ac36f996295025f3f0b643ec"
+    },
+    "bavli/sanhedrin-extra/sanhedrin-43a-45b-semantic-review.json.gz": {
+      "sha256": "3d3d96a156c09007ff742192f38d76f1a0c5743cfbc8859baac060d95c031d15",
+      "bytes": 12528,
+      "canonicalSha256": "360312f246a35a9b0f8a97c2ed68ace92e3995c22aba28ea4d19dc3a21c7d27f"
+    },
+    "bavli/shevuot1/shevuot-24a-31b-primary-review.json.gz": {
+      "sha256": "64b9d0b0876899d9a2c04ef6a17c600b360af1e6441342a0a0846f804709ac2d",
+      "bytes": 38652,
+      "canonicalSha256": "a7a2e6ffc207eb671b275943004ebc163db7f1adcfa53eddb3b9ba93fbaa5261"
+    },
+    "bavli/shevuot2/shevuot-32a-39b-semantic-review.json.gz": {
+      "sha256": "c27511ed80a0a2d7ddc4482a84ec95c97966113cc3872d74809952b442b0d243",
+      "bytes": 49606,
+      "canonicalSha256": "d3c9ac6a3d2fd4f684ec6a74146d00f90a35d3301966edceeffc6d50d44493ec"
+    },
+    "bavli/shevuot2/validation.json": {
+      "sha256": "757688e8696d7354c481f2384dd5be9e083c8ea3d75704659166cb38689d3125",
+      "bytes": 4051
+    },
+    "bavli/yevamot/semantic-review.json.gz": {
+      "sha256": "fdd01bee15941025cd9a7d721fc3b6caefb9a03a2fb2f05701536a6ccdba18b6",
+      "bytes": 44212,
+      "canonicalSha256": "d3ef32b699958773e70c83a9d3a180fd48a90d09a1beb8b5ee673ec18344257d"
+    },
+    "bavli/yevamot/validation.json": {
+      "sha256": "6d267537cdb54a46f82eb73037e43ec011dc53af7eab12ff907692e38c5130cc",
+      "bytes": 3102
+    },
+    "bavli/yevamot-48a-57b/validation.json": {
+      "sha256": "9c7d260827bf2a92202c7262fbe2295b11b84b8767691527dd302d52c1f021f7",
+      "bytes": 2517
+    },
+    "bavli/yevamot-48a-57b/yevamot-48a-57b-semantic-review.json.gz": {
+      "sha256": "a9a1c65ee8cfefabb980375ef4785fb0eb14e91a5a18997cf91e1f09afd554c2",
+      "bytes": 35005,
+      "canonicalSha256": "37d6b66ac3bafa16aa9241ce90a76c1a6fb76a56cedbb9370c330f21e4ed7ee4"
+    },
+    "bavli/yevamot-58a-67b/semantic-review.json.gz": {
+      "sha256": "40fdf8fba2fd506251828c6645b84539bca0b007de3d77137a2853c9449ce56e",
+      "bytes": 10247,
+      "canonicalSha256": "0df575f28d08311abac9bd6e90454cd95dce3135e62dd0c542f2a34bc297ab83"
+    },
+    "bavli/yevamot-58a-67b/validation.json": {
+      "sha256": "b108af52f9a2862e5558446cde0950d08654199e8f5790ca4467f9316aed70ca",
+      "bytes": 878
+    },
+    "bavli/yevamot-extra/semantic-review.json.gz": {
+      "sha256": "8648afdbab6db7cd1f8abee42913df3ae441e409ee98bae354108a8d425e6115",
+      "bytes": 13464,
+      "canonicalSha256": "5afa156d6d5be481a7e4a38a493a35477bfd4bf9b84a5a2e877a5ecdde26df83"
+    },
+    "bavli/yevamot-extra/validation.json": {
+      "sha256": "9b706d3f2c2b715df022b4f8dab837378ebba62bd300c6c8c4f5dd33e2b96aae",
+      "bytes": 761
+    },
+    "bavli/yevamot-later/yevamot-40b-47b-primary-review.json.gz": {
+      "sha256": "f395d3c02b35aff2223a640b4f70f8505bad6fc3b3b721559914695bb50a7783",
+      "bytes": 33543,
+      "canonicalSha256": "5d33cd3cdd886a9f66fbe90481811af171f3b92c596532b12b7f1dacd3d3e4a4"
+    },
+    "commentary/onkelos-genesis25.json": {
+      "sha256": "f1d8b49737279f86ab675f2a9243abecf82d1bf06cc01704551a393c8e764905",
+      "bytes": 13813
+    },
+    "genre/iggeret-haramban-99fca1-source-review.json": {
+      "sha256": "e0bd5afb350737fd1268882192939ea773d49f286d4651f1375ab78d12916dde",
+      "bytes": 8125
+    },
+    "genre/seder-olam-rabbah-cb9855-source-review.json": {
+      "sha256": "2592d55997e316b0f27fa1c1ba8e65b2ea5530a8e54dfc073f97b5dc033ff719",
+      "bytes": 12862
+    },
+    "genre/sefer-hachinukh-dc925c-source-review.json": {
+      "sha256": "ce68124cd0e198d5a99c4ba83ce90b40654fcf97561b8516ada4ca98bb72cb28",
+      "bytes": 7471
+    },
+    "genre/shalom-aleichem-cb0a73-source-review.json": {
+      "sha256": "2eba0e29266bf59d0276ef2956f5296ff5dbe5027beae1f73d7dda18715f6f17",
+      "bytes": 3365
+    },
+    "genre/tzava-at-harivash-4ed1d0-source-review.json": {
+      "sha256": "45ff825c0fafd064de8feb3f3c79c293f80691046ea63dab263fcebb60c3e3e6",
+      "bytes": 10215
+    },
+    "mishnah/mishnah-maasrot-learning-draft.json": {
+      "sha256": "539cb5974094a05c31841e53194fee1409567afd2a3773b374b8023335da291f",
+      "bytes": 38149
+    },
+    "mishnah/mishnah-moed-katan-learning-draft.json": {
+      "sha256": "69613ce416ff7c1fb514b5c4b59f990250b93332d75d1fbcc7d1b5f862f03028",
+      "bytes": 21974
+    },
+    "mishnah/mishnah-orlah-learning-draft.json": {
+      "sha256": "17b9077a76cc512dcabea59bfde78b9c1a2daefa7846d36619d2d1497e4d8936",
+      "bytes": 28608
+    },
+    "mishnah/mishnah-quality-ledger.json": {
+      "sha256": "5331419f9b068d3a08c1a2c97f4983d3cafb135333c841677c29fd61aa9f70ac",
+      "bytes": 1338
+    },
+    "mishnah-extra/mishnah-chagigah-learning-draft.json": {
+      "sha256": "da1f7943e3ca5a403510c40d489bc42fea5ac7ea9a18a9cc92a566ac843cdbe1",
+      "bytes": 22160
+    },
+    "mishnah-extra/mishnah-quality-ledger.json": {
+      "sha256": "3742668cea08ced3b4d32daa9306971b82797f618f8ec1c5b8520b450fe1470a",
+      "bytes": 540
+    },
+    "tanach/acharei-mot-learning-draft.json": {
+      "sha256": "7946cbaa46e6079ad0327bb5753477d9f547d8a6ffc5d80d6208ac68b4cc2de2",
+      "bytes": 25400
+    },
+    "tanach/kedoshim-learning-draft.json": {
+      "sha256": "8ceb2836375d24d1ee7fc331c08c3ae6f3139a3ffb6a1f27a8275ddfcd30b48b",
+      "bytes": 23903
+    },
+    "tanach/ki-tisa-learning-draft.json": {
+      "sha256": "942941fbc30cf88409622dfba4ae70aa713a0cbb7140c84bc8f5f1adc4862ea7",
+      "bytes": 46013
+    },
+    "tanach/metzora-learning-draft.json": {
+      "sha256": "4514db6574aff87796570cc58d4f9e91555559ad276dc005f1ce33d91c1852f3",
+      "bytes": 27549
+    },
+    "tanach/pekudei-learning-draft.json": {
+      "sha256": "42f9d30d19408ee79496412a627c6067fe0548718951889c767f42e09dd33d00",
+      "bytes": 30564
+    },
+    "tanach/shemini-learning-draft.json": {
+      "sha256": "8c457b04ff6935ece1b130528925b7f75460ae8d94f0a8d1ca86d9509aee5f2f",
+      "bytes": 30084
+    },
+    "tanach/tazria-learning-draft.json": {
+      "sha256": "de232c2a4b968bda0841c40a0cbfae8c9653eb6c85a4560345f41bc553a89624",
+      "bytes": 21228
+    },
+    "tanach/terumah-learning-draft.json": {
+      "sha256": "ef45416367e196e5d8c86aa53aa02d6e66dfcc5d3923ffef59b5dc810f01edee",
+      "bytes": 30108
+    },
+    "tanach/tetzaveh-learning-draft.json": {
+      "sha256": "3be3786df7576b60c6ce52a2c42b022efe69b9bf0183a97d838eba810fb9b5d2",
+      "bytes": 31854
+    },
+    "tanach/tzav-learning-draft.json": {
+      "sha256": "e0e3f9e1482211d3b8565a11dfd2a970344b2ca1f8dfbdafea490ce74f17a62d",
+      "bytes": 29859
+    },
+    "tanach/vayakhel-learning-draft.json": {
+      "sha256": "e722418f5054900a31ceed979a0e765855f66f389ce50179775603660ee9b818",
+      "bytes": 38401
+    },
+    "tanach/vayikra-learning-draft.json": {
+      "sha256": "2f30e61c90751a963170af5e582245470a0ce6f90ee82bc81a8b12838020accf",
+      "bytes": 36418
+    },
+    "validate-continuation.py": {
+      "sha256": "82cefad05773bd2f572e540a8c3cdaf0cdfb2f450c6d14daec428c1006e0a69c",
+      "bytes": 2733
+    },
+    "yerushalmi/eruvin-changed-anchors.json": {
+      "sha256": "621adc7fcd0fd1429a6826448115554ea7d31d39804260e846f3db09c283cecb",
+      "bytes": 19659
+    }
+  }
+}
