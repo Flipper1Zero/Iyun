@@ -1,0 +1,88 @@
+{
+  "status": "Separate fresh current Hebrew-English verification of earlier claimed overlap refs; not historical comparison, no rebind, no incremental coverage of 6508 or 5315 queues",
+  "source": {
+    "title": "Jerusalem Talmud Shekalim",
+    "sha256": "7551c8c0259314d51f0e33b05c5fe6db1237b1efafc67114d48d0391d9f9fbf6",
+    "heEdition": {
+      "title": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+      "license": "CC-BY",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI"
+    },
+    "enEdition": {
+      "title": "The Jerusalem Talmud, translation and commentary by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+      "license": "CC-BY",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI",
+      "nc": false
+    }
+  },
+  "records": [
+    {
+      "ref": "Jerusalem Talmud Shekalim 1:1:2",
+      "indices": [
+        0,
+        0,
+        1
+      ],
+      "priorIssues": [
+        "eng-witness-hash-mismatch",
+        "he-hash-mismatch",
+        "invalid-current-span-bound"
+      ],
+      "priorHebrewSha256": "7c39de861e2fb81bbb8e2da23bef97c95ad134e77161695c2ff0fe60fb3bdf24",
+      "priorEnglishSha256": "b405d7dc3c64ef9db792de1a3142165060f702d17abf60e5165e00cf9b14e797",
+      "heSha256": "c230cb4459246de6f1a43f190e96c996756ee2e48a66bb09a1e06371a108c821",
+      "enSha256": "3d351ae4433735704b69cdc5bd6c2976750bbb2671e9b64622ea249781fdb160",
+      "utf16Length": 1194,
+      "status": "draft-machine-assisted",
+      "priorEvidenceStatus": "aggregate prior claim only; historical text and rebind remain unestablished",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1194,
+          "kind": "learning-note",
+          "status": "draft-machine-assisted",
+          "anchorSha256": "c230cb4459246de6f1a43f190e96c996756ee2e48a66bb09a1e06371a108c821",
+          "note": "The Adar announcement anticipates the Nisan funding cycle; sanctuary chronology and a linked biblical expression establish the annual timing."
+        }
+      ]
+    },
+    {
+      "ref": "Jerusalem Talmud Shekalim 1:3:1",
+      "indices": [
+        0,
+        2,
+        0
+      ],
+      "priorIssues": [
+        "eng-witness-hash-mismatch",
+        "he-hash-mismatch",
+        "invalid-current-span-bound"
+      ],
+      "priorHebrewSha256": "af2b0d066142b54cc01188abd7953a589af50dc09cf361efc04db5cfab852181",
+      "priorEnglishSha256": "f56d364106f0e36bf72cb838da3e536b373d7a9db242843da8901cc61a391d8c",
+      "heSha256": "d2f1ccf5ce4a105ed1afc4d648f17f76ee2c63bbd32df55c5bc804cca5e84cc2",
+      "enSha256": "5fbab544cb7a367ca4b658b50de3604a49da02d180158b62cf1a66624f19087e",
+      "utf16Length": 829,
+      "status": "held-context",
+      "priorEvidenceStatus": "aggregate prior claim only; historical text and rebind remain unestablished",
+      "spans": [
+        {
+          "start": 0,
+          "end": 829,
+          "kind": "context-hold",
+          "status": "held-context",
+          "anchorSha256": "d2f1ccf5ce4a105ed1afc4d648f17f76ee2c63bbd32df55c5bc804cca5e84cc2",
+          "holdReason": "Historical temple collection and differentiated obligations include enslaved and freed people; preserve as contextual historical legal study."
+        }
+      ]
+    }
+  ],
+  "flags": [],
+  "counts": {
+    "newRereads": 2,
+    "records": 2,
+    "holds": 1,
+    "flags": 0,
+    "newCoverage": 0
+  }
+}

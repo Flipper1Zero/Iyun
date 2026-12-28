@@ -1,0 +1,75 @@
+{
+  "status": "Provenance reconciliation only; no new paired semantic review or old English wording claim; do not count twice or rebind",
+  "queueSha256": "2a375b4186ffd1aef4c5d9627165236735f0cf3793149c3615da64b8c23cba05",
+  "archiveSha256": "7291595d5bae936988b60eb5cd729b86b578f6d3d45bca764360e1014b78c9c8",
+  "records": [
+    {
+      "ref": "Jerusalem Talmud Makkot 1:1:3",
+      "indices": [
+        0,
+        0,
+        2
+      ],
+      "sourceFileSha256": "c14dcb63b65e326a2305b3855b04093280d42d1c5d608a6837007b3a1622d1c5",
+      "archiveSha256": "7291595d5bae936988b60eb5cd729b86b578f6d3d45bca764360e1014b78c9c8",
+      "archiveEntry": "makkot.json",
+      "archiveRecordIndex": 2,
+      "archiveRecordCanonicalSha256": "714412b394a18667745a06db75b74f4e93162fc3d55947a56c1938392eeb59f8",
+      "archiveHebrewSha256": "54727e325cb5c12819b360d41894e0d6ca079e6e85adce15659ed3efebf1f03c",
+      "archiveEnglishSha256": "4794a896b3b23f37ff18781ffc0671e25d4e0de94aad3c4ece5131fe684ff5b3",
+      "archiveEnglishIndices": [
+        0,
+        0,
+        2
+      ],
+      "archiveWitnessStatus": "same-path",
+      "archiveStatus": "draft",
+      "heSha256": "54727e325cb5c12819b360d41894e0d6ca079e6e85adce15659ed3efebf1f03c",
+      "enSha256": "e34790f1a79f228fa983479e87e227277c7371eb9d4eba6deea6efb237a1f2fd",
+      "currentUtf16Length": 159,
+      "issues": [
+        "eng-witness-hash-mismatch"
+      ],
+      "previousChangedHebrewAnchor": false,
+      "previousTargetedReviewIdentity": true,
+      "priorEvidence": [
+        {
+          "kind": "proposed_translations",
+          "file": "yerushalmi-final/proposed-corrections.json",
+          "fileSha256": "75626a2ff8ee6b2f39300623e6f05fafc6acd59f07a7a7255fdd6e8355ca1004",
+          "recordIndex": 17,
+          "recordCanonicalSha256": "215d4c0bcaf679a7d6b777d971e49e0e65f28427149f0eec24f0b42cc2156cb9",
+          "status": "AI-proposed; human Torah reviewer required; never replace raw source",
+          "heSha256": "54727e325cb5c12819b360d41894e0d6ca079e6e85adce15659ed3efebf1f03c",
+          "enSha256": "e34790f1a79f228fa983479e87e227277c7371eb9d4eba6deea6efb237a1f2fd",
+          "match": "exact-current-pair"
+        },
+        {
+          "kind": "proposed_notes",
+          "file": "yerushalmi-final/proposed-corrections.json",
+          "fileSha256": "75626a2ff8ee6b2f39300623e6f05fafc6acd59f07a7a7255fdd6e8355ca1004",
+          "recordIndex": 1,
+          "recordCanonicalSha256": "f88098140a4b29f7249561db365bae7fa916e90e0a422fede645d86cd54e857f",
+          "status": "AI proposed; no human review",
+          "heSha256": "54727e325cb5c12819b360d41894e0d6ca079e6e85adce15659ed3efebf1f03c",
+          "enSha256": "e34790f1a79f228fa983479e87e227277c7371eb9d4eba6deea6efb237a1f2fd",
+          "match": "exact-current-pair"
+        }
+      ],
+      "provenanceStatus": "exact-archive-and-current-hashes-verified",
+      "currentPairEvidenceStatus": "previous-exact-pair-evidence-verified",
+      "newCurrentPairedReread": false,
+      "oldEnglishTextEstablished": false,
+      "oldNewEnglishSemanticComparison": false,
+      "newCoverageCount": 0,
+      "status": "reconciliation-only-hold",
+      "reason": "Previously recorded current-pair evidence exactly matches; not a new reread or coverage increment. Hebrew hash unchanged; this does not establish old English content. English digest differs; archived wording unavailable and no comparison or publication approval established."
+    }
+  ],
+  "counts": {
+    "records": 1,
+    "priorExactPairEvidence": 1,
+    "priorEvidenceNotLocated": 0,
+    "newCoverage": 0
+  }
+}

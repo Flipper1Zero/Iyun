@@ -1,0 +1,64 @@
+{
+  "status": "Provenance reconciliation only; no new paired semantic review or old English wording claim; do not count twice or rebind",
+  "queueSha256": "2a375b4186ffd1aef4c5d9627165236735f0cf3793149c3615da64b8c23cba05",
+  "archiveSha256": "7291595d5bae936988b60eb5cd729b86b578f6d3d45bca764360e1014b78c9c8",
+  "records": [
+    {
+      "ref": "Jerusalem Talmud Chagigah 1:1:2",
+      "indices": [
+        0,
+        0,
+        1
+      ],
+      "sourceFileSha256": "23a5ea07ae5fb0212f39cb755c11046e7bbc774f0e3feea356186f5589e9d1f7",
+      "archiveSha256": "7291595d5bae936988b60eb5cd729b86b578f6d3d45bca764360e1014b78c9c8",
+      "archiveEntry": "chagigah.json",
+      "archiveRecordIndex": 1,
+      "archiveRecordCanonicalSha256": "5284e249fa97824433d2c5affef4eeb3cff218dc2fb47f6be1f505f94da00f3c",
+      "archiveHebrewSha256": "7d7da9a4000f13840eb1312561b6684a7d8120617c0302057977a6fa0a1f7135",
+      "archiveEnglishSha256": "117d478e45eeee32d61dadf312cf51df04ca73d6e34d1aed1ebe47d1947dca94",
+      "archiveEnglishIndices": [
+        0,
+        0,
+        1
+      ],
+      "archiveWitnessStatus": "present",
+      "archiveStatus": "draft",
+      "heSha256": "7d7da9a4000f13840eb1312561b6684a7d8120617c0302057977a6fa0a1f7135",
+      "enSha256": "4f2902421c71dc796e123a7001328ccb125eb30047d7b0013736c49b9a009f2d",
+      "currentUtf16Length": 213,
+      "issues": [
+        "eng-witness-hash-mismatch"
+      ],
+      "previousChangedHebrewAnchor": false,
+      "previousTargetedReviewIdentity": true,
+      "priorEvidence": [
+        {
+          "kind": "proposed_notes",
+          "file": "yerushalmi-final/proposed-corrections.json",
+          "fileSha256": "75626a2ff8ee6b2f39300623e6f05fafc6acd59f07a7a7255fdd6e8355ca1004",
+          "recordIndex": 3,
+          "recordCanonicalSha256": "e6f80622e654ebc8c224b492b10b8609265163a18ab267f0166b0e43af843a95",
+          "status": "AI proposed; no human review",
+          "heSha256": "7d7da9a4000f13840eb1312561b6684a7d8120617c0302057977a6fa0a1f7135",
+          "enSha256": "4f2902421c71dc796e123a7001328ccb125eb30047d7b0013736c49b9a009f2d",
+          "match": "exact-current-pair"
+        }
+      ],
+      "provenanceStatus": "exact-archive-and-current-hashes-verified",
+      "currentPairEvidenceStatus": "previous-exact-pair-evidence-verified",
+      "newCurrentPairedReread": false,
+      "oldEnglishTextEstablished": false,
+      "oldNewEnglishSemanticComparison": false,
+      "newCoverageCount": 0,
+      "status": "reconciliation-only-hold",
+      "reason": "Previously recorded current-pair evidence exactly matches; not a new reread or coverage increment. Hebrew hash unchanged; this does not establish old English content. English digest differs; archived wording unavailable and no comparison or publication approval established."
+    }
+  ],
+  "counts": {
+    "records": 1,
+    "priorExactPairEvidence": 1,
+    "priorEvidenceNotLocated": 0,
+    "newCoverage": 0
+  }
+}
