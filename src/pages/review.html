@@ -40,7 +40,7 @@
       </p>
 
       <section class="review-summary" aria-labelledby="progress-h">
-        <h2 id="progress-h">Progress</h2>
+        <h2 id="progress-h">Progress · Bavli Shakla v’Tarya</h2>
         <div
           class="review-bar"
           id="overallBar"
@@ -48,6 +48,54 @@
           aria-label="Overall review progress"
         ></div>
         <p id="overallText" class="small">Loading…</p>
+        <p class="small">The percentage above counts human approval of Bavli argument maps.
+          Drafts and automated checks are tracked separately. Translation checks have their own scope.</p>
+        <details>
+          <summary>Work in progress outside the published ledger</summary>
+          <p class="small">The December 27, 2026 library review recorded machine-assisted checks for
+            4,753 of 5,349 Bavli sides. Some checks compared drafts only. These records still need
+            to be matched to the current editions before they can count here.</p>
+          <p class="small">The same checkpoint found 31 Hebrew Rashi comments on Chumash without
+            English counterparts and three gaps in Yerushalmi. These are leads to investigate,
+            not a live count of missing translations.
+            <a href="https://github.com/Flipper1Zero/Iyun/blob/86af05b92ece374ae91f28cb37f0e18442779ea3/review-uploads/library-quality-20261227/README.md">Read the review notes</a></p>
+        </details>
+      </section>
+
+      <section id="libraryReview" aria-labelledby="library-h">
+        <h2 id="library-h">Library translations</h2>
+        <p class="small" id="libTotals" role="status">Loading the library…</p>
+        <details id="libTools">
+          <summary>Check a translation</summary>
+          <p class="small">Choose a sefer and section to compare the two texts. A matching position
+            can still contain a wrong translation. Flag a line to download a report for the maintainers.
+            Nothing is submitted or approved here.</p>
+          <div class="review-form">
+            <label>Find a sefer <input type="search" id="libQuery" placeholder="Title or familiar name" /></label>
+            <label>Collection <select id="libGroup"><option value="">All collections</option></select></label>
+            <label>English edition
+              <select id="libFilter">
+                <option value="">All titles</option>
+                <option value="available">English listed</option>
+                <option value="missing">No English listed</option>
+                <option value="held">English withheld</option>
+                <option value="unknown">Availability unknown</option>
+              </select>
+            </label>
+            <label>Sefer <select id="libBook"></select></label>
+            <label>Section <select id="libSection" disabled></select></label>
+          </div>
+          <p id="libStatus" class="small" role="status"></p>
+          <p id="libEdition" class="small"></p>
+          <div class="dr-actions">
+            <button class="btn" id="libPrev" disabled>Previous section</button>
+            <button class="btn" id="libNext" disabled>Next section</button>
+          </div>
+          <p id="libCounts" class="small" role="status"></p>
+          <label><input type="checkbox" id="libGaps" /> Show only gaps</label>
+          <div id="libPairs" class="dr-ranges"></div>
+          <button class="btn" id="libMore" hidden>Show more lines</button>
+        </details>
       </section>
 
       <section aria-labelledby="how-h">
@@ -163,6 +211,9 @@
     <script src="notes-sync.js"></script>
     <script src="cloud.js"></script>
     <script src="pwa.js"></script>
+    <script src="catalog.js"></script>
+    <script src="catalog-directories.js"></script>
+    <script src="library.js"></script>
     <script src="review.js"></script>
   </body>
 </html>

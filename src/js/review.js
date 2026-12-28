@@ -540,6 +540,200 @@
       filename +
       '. Send it to the maintainers; they apply it from there.';
   });
+  // This queue reads only books in the reader's own index. An edition listing
+  // is never evidence of an accurate translation or a signed review.
+  if ($('libraryReview')) setupTranslations();
+
+  async function setupTranslations() {
+    const lib = window.IYUN_LIB;
+    const book = $('libBook'), section = $('libSection'), status = $('libStatus');
+    const prev = $('libPrev'), next = $('libNext'), more = $('libMore');
+    const gaps = $('libGaps'), pairs = $('libPairs');
+    const labels = {
+      available: 'English listed', missing: 'No English listed',
+      held: 'English withheld', unknown: 'Availability unknown',
+    };
+    let record, entries = [], generation = 0, lines = [], cursor = 0;
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+    function reset() {
+      generation++;
+      pairs.replaceChildren();
+      lines = [];
+      cursor = 0;
+      gaps.disabled = true;
+      more.hidden = true;
+      prev.disabled = next.disabled = true;
+      $('libCounts').textContent = '';
+      return generation;
+    }
+    function renderLine(line) {
+      if (line.node) { pairs.append(line.node); return; }
+      const node = element('article', '', 'dr-range' + (line.gap ? ' problem' : ''));
+      node.append(element('strong', 'Line ' + line.number));
+      const he = element('p', line.he || 'Hebrew missing', line.he ? 'dr-he' : 'dr-flag');
+      if (line.he) { he.lang = 'he'; he.dir = 'rtl'; }
+      node.append(he, element('p', line.en || (record.enWithheld ? 'English withheld' : 'English missing'),
+        line.en ? '' : 'dr-flag'));
+      const detail = element('details', '');
+      detail.append(element('summary', 'Report a problem'));
+      // Construct the form on demand, keeping a long section inexpensive.
+      detail.addEventListener('toggle', function () {
+        if (!detail.open || detail.querySelector('form')) return;
+        const form = element('form', '', 'review-form');
+        const kind = element('select', '');
+        for (const value of ['Translation', 'Alignment', 'Missing text', 'Source or edition', 'Other'])
+          kind.add(new Option(value, value));
+        if (line.gap) kind.value = record.enWithheld ? 'Source or edition' : 'Missing text';
+        const note = element('textarea', '');
+        note.required = true;
+        note.maxLength = 1500;
+        const reason = element('label', 'Problem'), explanation = element('label', 'What needs checking?');
+        reason.append(kind);
+        explanation.append(note);
+        const save = element('button', 'Download issue report', 'btn');
+        save.type = 'submit';
+        const msg = element('p', '', 'small');
+        msg.setAttribute('role', 'status');
+        form.append(reason, explanation, save, msg);
+        detail.append(form);
+        const context = {
+          kind: 'library-translation-issue', schema: 1, title: book.value,
+          section: section.value, line: line.number,
+          hebrewEdition: record.heV?.title || null, englishEdition: record.enV?.title || null,
+        };
+        form.addEventListener('submit', async function (event) {
+          event.preventDefault();
+          if (!note.value.trim()) { msg.textContent = 'Describe the problem first.'; return; }
+          const report = { ...context, problem: kind.value, note: note.value.trim() };
+          try {
+            const bytes = new TextEncoder().encode(JSON.stringify([line.he, line.en]));
+            const digest = await crypto.subtle.digest('SHA-256', bytes);
+            report.pairSha256 = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+            downloadJson('translation-' + report.pairSha256.slice(0, 12) + '.json', report);
+            msg.textContent = 'Report downloaded. Send the file to the maintainers for review.';
+          } catch {
+            msg.textContent = 'Could not prepare the report. Keep your note and try again over HTTPS.';
+          }
+        });
+      });
+      node.append(detail);
+      line.node = node;
+      pairs.append(node);
+    }
+    function appendLines() {
+      let shown = 0;
+      while (cursor < lines.length && shown < 25) {
+        const line = lines[cursor++];
+        if (!gaps.checked || line.gap) { renderLine(line); shown++; }
+      }
+      more.hidden = cursor === lines.length;
+    }
+    gaps.onchange = function () {
+      // Keep in-progress notes attached to their original source lines.
+      pairs.replaceChildren();
+      cursor = 0;
+      appendLines();
+    };
+    more.onclick = appendLines;
+    async function openSection() {
+      const token = reset();
+      const item = record.outline[section.selectedIndex];
+      status.textContent = 'Loading section…';
+      try {
+        const data = await lib.section(record, item);
+        if (generation !== token) return;
+        lines = data.pairs.map(({ he, en }, i) => ({
+          he, en, number: i + 1, gap: !he.trim() || !en.trim(),
+        }));
+        const missingHe = lines.filter(x => !x.he.trim()).length;
+        const missingEn = lines.filter(x => !x.en.trim()).length;
+        status.textContent = book.value + ' · ' + section.value;
+        $('libCounts').textContent = lines.length + ' lines · ' +
+          lines.filter(x => !x.gap).length + ' with both texts · ' + missingHe +
+          ' without Hebrew · ' + missingEn + (record.enWithheld ? ' with English withheld' : ' without English');
+        cursor = 0;
+        gaps.disabled = false;
+        gaps.checked = false;
+        appendLines();
+      } catch {
+        if (generation === token) status.textContent = 'Could not load this section. Try another section or reconnect.';
+      }
+      if (generation === token) {
+        prev.disabled = section.selectedIndex <= 0;
+        next.disabled = section.selectedIndex >= section.length - 1;
+      }
+    }
+    section.onchange = openSection;
+    prev.onclick = () => { section.selectedIndex--; openSection(); };
+    next.onclick = () => { section.selectedIndex++; openSection(); };
+    async function openBook() {
+      const token = reset();
+      section.replaceChildren();
+      section.disabled = true;
+      $('libEdition').textContent = '';
+      if (!book.value) { status.textContent = book.options[0].text; return; }
+      status.textContent = 'Loading ' + book.value + '…';
+      try {
+        const rec = await lib.book(book.value);
+        if (generation !== token) return;
+        if (!rec.outline?.length) throw Error('No sections');
+        record = rec;
+        for (const item of rec.outline) section.add(new Option(item.id, item.id));
+        section.disabled = false;
+        $('libEdition').textContent = 'Hebrew · ' + lib.licenseText(rec.heV, 'edition unavailable') +
+          ' / English · ' + (rec.enWithheld ? 'withheld' : lib.licenseText(rec.enV, 'edition unavailable'));
+        await openSection();
+      } catch {
+        if (generation === token) status.textContent = 'This title is unavailable. Choose another or reconnect.';
+      }
+    }
+    book.onchange = openBook;
+    function filter() {
+      const query = $('libQuery').value.trim().toLowerCase();
+      const group = $('libGroup').value, mode = $('libFilter').value;
+      const matches = entries.filter(e => (!group || e.group === group) &&
+        (!mode || mode === e.mode) && e.search.includes(query));
+      book.replaceChildren(new Option(matches.length ? 'Choose from ' + matches.length + ' titles' : 'No titles match', ''));
+      for (const e of matches) book.add(new Option(e.title + ' · ' + labels[e.mode], e.title));
+      book.disabled = !matches.length;
+      openBook();
+    }
+    try {
+      const [names, rights] = await Promise.all([
+        lib.load(), fetchJson('texts/rights-manifest.json').catch(() => null),
+      ]);
+      const commentary = new Set(Object.values(names.commentaries || {}).flat());
+      for (const [title, slug] of Object.entries(names.books)) {
+        const info = rights?.books?.[slug];
+        if (info?.action === 'withhold') continue;
+        const mode = info?.action === 'strip-en' ? 'held' : info?.action !== 'ship' ? 'unknown' :
+          info.en && info.en.present !== false ? 'available' : 'missing';
+        const place = lib.catalogPlace(title);
+        const group = commentary.has(title) ? 'Commentaries' : place?.category || 'Other works';
+        entries.push({ title, group, mode, search: (title + ' ' + (place?.name || '')).toLowerCase() });
+      }
+      entries.sort((a, b) => a.title.localeCompare(b.title));
+      const groups = [...new Set(entries.map(e => e.group))].sort();
+      for (const group of groups) $('libGroup').add(new Option(group, group));
+      const totals = [entries.length + ' titles'];
+      for (const [key, label] of Object.entries(labels)) {
+        const n = entries.filter(e => e.mode === key).length;
+        if (n) totals.push(n + ' ' + label);
+      }
+      $('libTotals').textContent = totals.join(' / ') + '. Edition listings do not measure accuracy or completeness.';
+      $('libQuery').oninput = $('libGroup').onchange = $('libFilter').onchange = filter;
+      filter();
+    } catch {
+      $('libTotals').textContent = 'Library index unavailable. Reconnect and reload to try again.';
+      $('libTools').hidden = true;
+    }
+  }
+
   function downloadJson(filename, data) {
     var blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }),
       a = document.createElement('a');

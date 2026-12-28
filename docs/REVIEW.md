@@ -51,3 +51,22 @@ Open the daf on `review.html?tractate=...&daf=...`, mark every range Correct or 
 `npm run annotations:revoke -- revoke.json` with `{"tractate":"Yoma","daf":"77a","actor":"Name","reason":"why"}` puts the daf back to draft. The old reviewer and the sign-off event stay in the ledger.
 
 Test it with `npm run test:review`.
+
+## Checking library translations
+
+Open **Library translations → Check a translation** on the same review page. The
+title list comes from the current reader index. The rights manifest identifies
+English editions and withheld English. Missing manifest entries remain unknown.
+A title with English metadata can still have untranslated or misaligned lines.
+
+Select the actual edition and section by choosing a title and checking the displayed
+credits. Compare lines in context, including each side of a gap. Download individual
+issue reports before changing sections. Nothing is uploaded, saved to an account,
+or signed off. The gap filter preserves open forms within the current section.
+
+A library-translation-issue file identifies a one-based line in the reader's
+section pairs. Before using a report, confirm the title, section and editions,
+then compare pairSha256 against SHA-256 of UTF-8 JSON.stringify([he, en]) for that
+exact pair. Hold stale or ambiguous reports for rechecking. Reports contain a
+user note, so avoid private information or copying restricted text. They are
+separate from the Bavli annotation ledger and cannot grant publication approval.

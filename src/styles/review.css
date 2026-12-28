@@ -259,3 +259,30 @@ body[data-reviewer='out'] .review-dapim .rv { display: none !important; }
 body[data-reviewer='in'] .review-gate { display: none; }
 .review-gate { border: 1px solid var(--pg-line, #314969); border-radius: 10px; padding: 14px 20px 6px; margin: 22px 0; }
 .review-gate h2 { margin-top: 4px; }
+
+.review-main summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#libraryReview, #libraryReview .dr-range {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#libraryReview .review-form label, #libraryReview input[type='search'],
+#libraryReview select, #libraryReview textarea {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#libraryReview select, #libraryReview textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--pg-line);
+  background: #050a31;
+  color: var(--pg-ink);
+  font: inherit;
+}
+#libraryReview .dr-actions { margin-bottom: 12px; }
+#libraryReview [hidden] { display: none; }
+#libraryReview .dr-range p { margin: 6px 0; }
