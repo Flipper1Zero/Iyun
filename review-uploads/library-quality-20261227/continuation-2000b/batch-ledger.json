@@ -1,0 +1,590 @@
+{
+  "status": "Review-only draft source-hash checkpoint; current witness semantic reads not old archive reconciliation or scholarly signoff",
+  "priorHead": "f8ba83991a99112bcebfdeabb2e904054c560e8d",
+  "mainHead": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "englishFiles": [
+    "english/pesachim/first-60-fresh-review.json",
+    "english/pesachim2/second-60-fresh-review.json",
+    "english/pesachim3/third-60-fresh-review.json",
+    "english/sanhedrin/001-060.json.gz",
+    "english/sanhedrin2/061-120.json.gz",
+    "english/sanhedrin3/121-180.json.gz",
+    "english/shabbat2/shabbat-32-92-current-witness.json",
+    "english/shabbat3/shabbat-92-152-current-witness.json",
+    "english/shabbat4/shabbat-152-212-current-witness.json",
+    "english/shevuot2/shevuot-current-english-review-32-91.json.gz",
+    "english/shevuot3/shevuot-current-english-review-92-151.json.gz"
+  ],
+  "englishQueue": "queues/yerushalmi-english-witness-queue.json.gz",
+  "english": {
+    "records": 660,
+    "spans": 660,
+    "heldSpans": 411,
+    "flags": 254,
+    "cumulativeFresh": 724,
+    "remainingFresh": 5784,
+    "separateOverlapCount": 156,
+    "byTractate": {
+      "Pesachim": 180,
+      "Sanhedrin": 180,
+      "Shabbat": 180,
+      "Shevuot": 120
+    }
+  },
+  "tanachFiles": [
+    "tanach/i-samuel-01-learning-draft.json",
+    "tanach/i-samuel-02-learning-draft.json",
+    "tanach/i-samuel-03-learning-draft.json",
+    "tanach/i-samuel-04-learning-draft.json",
+    "tanach/i-samuel-05-learning-draft.json",
+    "tanach/i-samuel-06-learning-draft.json",
+    "tanach/i-samuel-07-learning-draft.json",
+    "tanach/i-samuel-08-learning-draft.json",
+    "tanach/i-samuel-09-learning-draft.json",
+    "tanach/i-samuel-10-learning-draft.json",
+    "tanach/i-samuel-11-learning-draft.json",
+    "tanach/i-samuel-12-learning-draft.json",
+    "tanach/i-samuel-13-learning-draft.json",
+    "tanach/i-samuel-14-learning-draft.json",
+    "tanach/i-samuel-15-learning-draft.json",
+    "tanach/i-samuel-16-learning-draft.json",
+    "tanach/i-samuel-17-learning-draft.json",
+    "tanach/i-samuel-18-learning-draft.json",
+    "tanach/i-samuel-19-learning-draft.json",
+    "tanach/i-samuel-20-learning-draft.json",
+    "tanach/i-samuel-21-learning-draft.json",
+    "tanach/i-samuel-22-learning-draft.json",
+    "tanach/i-samuel-23-learning-draft.json",
+    "tanach/i-samuel-24-learning-draft.json",
+    "tanach/i-samuel-25-learning-draft.json",
+    "tanach/i-samuel-26-learning-draft.json",
+    "tanach/i-samuel-27-learning-draft.json",
+    "tanach/i-samuel-28-learning-draft.json",
+    "tanach/i-samuel-29-learning-draft.json",
+    "tanach/i-samuel-30-learning-draft.json",
+    "tanach/i-samuel-31-learning-draft.json",
+    "tanach/joshua-01-learning-draft.json",
+    "tanach/joshua-02-learning-draft.json",
+    "tanach/joshua-03-learning-draft.json",
+    "tanach/joshua-04-learning-draft.json",
+    "tanach/joshua-05-learning-draft.json",
+    "tanach/joshua-06-learning-draft.json",
+    "tanach/joshua-07-learning-draft.json",
+    "tanach/joshua-08-learning-draft.json",
+    "tanach/joshua-09-learning-draft.json",
+    "tanach/joshua-10-learning-draft.json",
+    "tanach/joshua-11-learning-draft.json",
+    "tanach/joshua-12-learning-draft.json",
+    "tanach/joshua-13-learning-draft.json",
+    "tanach/joshua-14-learning-draft.json",
+    "tanach/joshua-15-learning-draft.json",
+    "tanach/joshua-16-learning-draft.json",
+    "tanach/joshua-17-learning-draft.json",
+    "tanach/joshua-18-learning-draft.json",
+    "tanach/joshua-19-learning-draft.json",
+    "tanach/joshua-20-learning-draft.json",
+    "tanach/joshua-21-learning-draft.json",
+    "tanach/joshua-22-learning-draft.json",
+    "tanach/joshua-23-learning-draft.json",
+    "tanach/joshua-24-learning-draft.json",
+    "tanach/judges-01-learning-draft.json",
+    "tanach/judges-02-learning-draft.json",
+    "tanach/judges-03-learning-draft.json",
+    "tanach/judges-04-learning-draft.json",
+    "tanach/judges-05-learning-draft.json",
+    "tanach/judges-06-learning-draft.json",
+    "tanach/judges-07-learning-draft.json",
+    "tanach/judges-08-learning-draft.json",
+    "tanach/judges-09-learning-draft.json",
+    "tanach/judges-10-learning-draft.json",
+    "tanach/judges-11-learning-draft.json",
+    "tanach/judges-12-learning-draft.json",
+    "tanach/judges-13-learning-draft.json",
+    "tanach/judges-14-learning-draft.json",
+    "tanach/judges-15-learning-draft.json",
+    "tanach/judges-16-learning-draft.json",
+    "tanach/judges-17-learning-draft.json",
+    "tanach/judges-18-learning-draft.json",
+    "tanach/judges-19-learning-draft.json",
+    "tanach/judges-20-learning-draft.json",
+    "tanach/judges-21-learning-draft.json"
+  ],
+  "tanach": {
+    "sourceVerses": 2087,
+    "spans": 262,
+    "holds": 134,
+    "placeholderCoordinates": 2,
+    "cumulativeVerses": 7933,
+    "cumulativeSpans": 1399,
+    "cumulativeHolds": 597,
+    "cumulativePlaceholderCoordinates": 2,
+    "placeholderRefs": [
+      "Joshua 21:36",
+      "Joshua 21:37"
+    ]
+  },
+  "mishnahFiles": [
+    "mishnah/mishnah-eruvin-learning-draft.json.gz",
+    "mishnah/mishnah-pesachim-learning-draft.json.gz",
+    "mishnah/mishnah-shabbat-chapters-1-4-learning-draft.json",
+    "mishnah/mishnah-shabbat-chapters-15-24-learning-draft.json",
+    "mishnah/mishnah-shabbat-chapters-5-14-learning-draft.json",
+    "mishnah/mishnah-terumot-learning-draft.json.gz"
+  ],
+  "mishnah": {
+    "units": 425,
+    "spans": 425,
+    "holds": 152,
+    "flags": 35,
+    "cumulativeUnits": 1415,
+    "cumulativeSpans": 1942,
+    "cumulativeHolds": 587
+  },
+  "genreFiles": [
+    "genre/orchot-chaim-l-harosh-54fc49-source-review.json",
+    "genre/sefer-hachinukh-dc925c-source-review.json",
+    "genre/tzava-at-harivash-4ed1d0-source-review.json"
+  ],
+  "genre": [
+    {
+      "title": "Orchot Chaim L'HaRosh",
+      "hebrew": 154,
+      "englishNonempty": 153,
+      "pairedCandidateSlots": 153,
+      "missing": 1,
+      "topicalDrafts": 0,
+      "holds": 0,
+      "flags": 2
+    },
+    {
+      "title": "Sefer HaChinukh",
+      "hebrew": 30,
+      "englishNonempty": 30,
+      "pairedCandidateSlots": 30,
+      "missing": 0,
+      "topicalDrafts": 6,
+      "holds": 24,
+      "flags": 1
+    },
+    {
+      "title": "Tzava'at HaRivash",
+      "hebrew": 21,
+      "englishNonempty": 21,
+      "pairedCandidateSlots": 21,
+      "missing": 0,
+      "topicalDrafts": 9,
+      "holds": 12,
+      "flags": 3
+    }
+  ],
+  "coverageFiles": [
+    "coverage/tanach-placeholder-audit.json"
+  ],
+  "files": {
+    "coverage/tanach-placeholder-audit.json": {
+      "sha256": "5d28f1dd53df1a6982a7a3adde849571cdb8a54db2506ccde191cc8d1c5a6157",
+      "bytes": 32138
+    },
+    "english/pesachim/first-60-fresh-review.json": {
+      "sha256": "837ed2c9b3505b624dc922782a3b9a577d94a59c5a62b428dc5ce98c1a60a5a2",
+      "bytes": 36476
+    },
+    "english/pesachim2/second-60-fresh-review.json": {
+      "sha256": "dd5786a53b5887eb2c3f1fd98fa286979f22126fb03bb86596d2f25ec7743aa5",
+      "bytes": 37431
+    },
+    "english/pesachim3/third-60-fresh-review.json": {
+      "sha256": "d140976d8ea9b3f4cba5366efa093419c681b9f80469eaffa6fae5634ef4b82c",
+      "bytes": 37264
+    },
+    "english/sanhedrin/001-060.json.gz": {
+      "sha256": "38ec0b8468759f5411cc7ebf14c145a8802b2b236a27ea3d25de3e5d690b638f",
+      "bytes": 13848,
+      "canonicalSha256": "7b142b85eb98ef1164063527e9cdd4b3b4bf5e529f1b51512d36a3f7badae3a1"
+    },
+    "english/sanhedrin2/061-120.json.gz": {
+      "sha256": "a758a8b03d356aec204fd0b637fdbf260337efe1538652ef416feaf9d9188e3c",
+      "bytes": 13562,
+      "canonicalSha256": "79b436c0d2ee1b2c78334c41e6ddcafad1a311abe8183ed3843279b8c90b8adf"
+    },
+    "english/sanhedrin3/121-180.json.gz": {
+      "sha256": "5eb459c81ddfd5462eecdf3185ca3199ef78fcb182d47bf93fe14d8e1e799449",
+      "bytes": 13662,
+      "canonicalSha256": "3cc88fcba71ddb6970f8eede4bcca448626dabc6075543e193f3a6555b994962"
+    },
+    "english/shabbat2/shabbat-32-92-current-witness.json": {
+      "sha256": "df09b1e59928f4e3ada3ae067a71a09c2072c1f9f2ac78700f408f081d652fe3",
+      "bytes": 51637
+    },
+    "english/shabbat3/shabbat-92-152-current-witness.json": {
+      "sha256": "e442fdfa054ecd131e748e09570a10485c2b6aba0e7f7c379f70cbe7810d9bd0",
+      "bytes": 49714
+    },
+    "english/shabbat4/shabbat-152-212-current-witness.json": {
+      "sha256": "5130f994dc059c8b5adec5c8b5f973259454abda6ec41cb7ddf2132bf5536aee",
+      "bytes": 52482
+    },
+    "english/shevuot2/shevuot-current-english-review-32-91.json.gz": {
+      "sha256": "c97f387c752c0bba5aeef498887f779c91cd1f2421532c920057710e8b7b2ca2",
+      "bytes": 12836,
+      "canonicalSha256": "827a826770a6cbccd6de2881d3d7876cdab1bf3f510f7fd50482d3de38c2476a"
+    },
+    "english/shevuot3/shevuot-current-english-review-92-151.json.gz": {
+      "sha256": "63dca8c907fbc1a8815c958d808fee9632246d506770453c37b917305019dc30",
+      "bytes": 13456,
+      "canonicalSha256": "fb23f40ee43faeed9a105e1241dc685a887690b780e2519af42a485fecd304f4"
+    },
+    "genre/orchot-chaim-l-harosh-54fc49-source-review.json": {
+      "sha256": "dcfd78ad5341fa8d277feb65d128f0137df8f1b633cb1d0b219578a8feb30df9",
+      "bytes": 58831
+    },
+    "genre/sefer-hachinukh-dc925c-source-review.json": {
+      "sha256": "7726e5c4b37fcf0ef8ddc96290a502a62fd86e744b294712eca4e447bec4ffb4",
+      "bytes": 16804
+    },
+    "genre/tzava-at-harivash-4ed1d0-source-review.json": {
+      "sha256": "b459fd1c71eef585f3ae88b219af56c7592a88dba788f58568012162ee1763f2",
+      "bytes": 12377
+    },
+    "mishnah/mishnah-eruvin-learning-draft.json.gz": {
+      "sha256": "b195c17c88ed3302e774113811ce4d4667f3b3c218fa35dab7fb4a293521d9c7",
+      "bytes": 14281,
+      "canonicalSha256": "62b537f26585a1e28931a2bf0ec09112d45a55e2c75a39b6cd0db6e960dd3b43"
+    },
+    "mishnah/mishnah-pesachim-learning-draft.json.gz": {
+      "sha256": "bc0fade7e3d262ef002dd443a4f74e400126102372adf1054cda150f09794c45",
+      "bytes": 12466,
+      "canonicalSha256": "6a32369e18f0147068e36a69375217a3ce8d51072ac8107204eb61f39481225a"
+    },
+    "mishnah/mishnah-shabbat-chapters-1-4-learning-draft.json": {
+      "sha256": "4d00722f791c21d45cc58cdb5d7aa38483c8f6d75211d67124044a2bc0feb4cd",
+      "bytes": 19306
+    },
+    "mishnah/mishnah-shabbat-chapters-15-24-learning-draft.json": {
+      "sha256": "ac9a1bf1475ea1b99ccaa3d4543933b49391b82a930b52ceedaf87c5339df8f8",
+      "bytes": 41194
+    },
+    "mishnah/mishnah-shabbat-chapters-5-14-learning-draft.json": {
+      "sha256": "846561e7683a9d87cf8a6d7c27e0d85c92a1cb45e7f078f69129718899204331",
+      "bytes": 45694
+    },
+    "mishnah/mishnah-terumot-learning-draft.json.gz": {
+      "sha256": "13f935fe1b0569c9c40a4f2e2f6c1d1dabbba5ba84a578abaa4e68c906659000",
+      "bytes": 14599,
+      "canonicalSha256": "0584423ecd52bb96fc40c659b9b123c98b8626bcce54dba693a1d58c2d9d066e"
+    },
+    "queues/yerushalmi-english-witness-queue.json.gz": {
+      "sha256": "223d5c92681f4b699a4d1495993f9e4fa61f9231cd89a78324c7bc8035065f96",
+      "bytes": 299186,
+      "canonicalSha256": "d30d040055bdcaf275740807c011d0062c441dbca7b396fb60742e546dd7d2d0"
+    },
+    "tanach/i-samuel-01-learning-draft.json": {
+      "sha256": "e3bec2e15c8b15a6bad7d1499e2224466f0683cdf8659b83bcab6383e6d6c662",
+      "bytes": 9229
+    },
+    "tanach/i-samuel-02-learning-draft.json": {
+      "sha256": "ba73819908abaf09687d5b0cd527f14c9f1b371396e159986d9fce6d68c64e0a",
+      "bytes": 11738
+    },
+    "tanach/i-samuel-03-learning-draft.json": {
+      "sha256": "50c1982b926279627bb8ccbce61ba186c14c50413c932f38599305fb272e2f75",
+      "bytes": 7245
+    },
+    "tanach/i-samuel-04-learning-draft.json": {
+      "sha256": "a43f6bff502ec15bdea54ef52e3f75e24f8248b22db5ba6db6131f08ee639209",
+      "bytes": 7038
+    },
+    "tanach/i-samuel-05-learning-draft.json": {
+      "sha256": "24944c24c282f82e2c08efef4284b5992edb67d8927845b9de8b2cf77012e342",
+      "bytes": 4552
+    },
+    "tanach/i-samuel-06-learning-draft.json": {
+      "sha256": "7e6a1998475bcf6fe6cbe44d5c577e744b02aed021cf9bfe8e2f5e8868ea70dc",
+      "bytes": 7494
+    },
+    "tanach/i-samuel-07-learning-draft.json": {
+      "sha256": "9b17ac9eeb0f5d468ea0ff9a5f84bdcc255dcb4aa3beacecebc004e810d4adeb",
+      "bytes": 6809
+    },
+    "tanach/i-samuel-08-learning-draft.json": {
+      "sha256": "58713ae075d941b66d08135ed42d50617975307a49aa597b1188dc142bf2e11c",
+      "bytes": 7501
+    },
+    "tanach/i-samuel-09-learning-draft.json": {
+      "sha256": "6f0ba96bcad6a110d8ab0f05c349fd570dd674e3601d3b80a82ccabb1e36da84",
+      "bytes": 8965
+    },
+    "tanach/i-samuel-10-learning-draft.json": {
+      "sha256": "86ab644ba319b42edc935158f3ecdacb5077276c8c1b1874d4c91ada93e824d6",
+      "bytes": 8986
+    },
+    "tanach/i-samuel-11-learning-draft.json": {
+      "sha256": "835c1e8a8496d28a60f82841dc5dc7423dec0a630bba233d58e1d915fe4720fd",
+      "bytes": 5321
+    },
+    "tanach/i-samuel-12-learning-draft.json": {
+      "sha256": "c319efd73e429e900e512891bbdd283262c71f19709151e2e0ec4bed02a78d60",
+      "bytes": 8849
+    },
+    "tanach/i-samuel-13-learning-draft.json": {
+      "sha256": "6ca21477624ab0f2b68c514157f6278e4fcc75e70f1a9b4d89558e8f4ff4d3f2",
+      "bytes": 7981
+    },
+    "tanach/i-samuel-14-learning-draft.json": {
+      "sha256": "8674814acfc64458fe7081a07fdb8a89736bbcbe81d274162631d31c4fcb99a3",
+      "bytes": 13808
+    },
+    "tanach/i-samuel-15-learning-draft.json": {
+      "sha256": "0de802bdd6c11b86ce08d116c24dc420370e191ff86f08d3919e06a18c926435",
+      "bytes": 10613
+    },
+    "tanach/i-samuel-16-learning-draft.json": {
+      "sha256": "2dd3093bb56866503e021833f3d38690ddff464fa6aa81150a52564a84d2e3ea",
+      "bytes": 7531
+    },
+    "tanach/i-samuel-17-learning-draft.json": {
+      "sha256": "d896d754779d38f82f3f1a2cd9630db00909c0030293899862a9c1a99d08f3f2",
+      "bytes": 15728
+    },
+    "tanach/i-samuel-18-learning-draft.json": {
+      "sha256": "61725d2879f9167e6da958f6094bab98d07ff770b2c5a4be814a43164fc1afd5",
+      "bytes": 8883
+    },
+    "tanach/i-samuel-19-learning-draft.json": {
+      "sha256": "b962795c1d4f2cafb7594a3b6faaa06aaf566a348384adbeaebcb190d677800d",
+      "bytes": 7865
+    },
+    "tanach/i-samuel-20-learning-draft.json": {
+      "sha256": "2f90b482aca0913282610de1fe429c07424473e52aacca0a82c58eddfaa69d74",
+      "bytes": 11699
+    },
+    "tanach/i-samuel-21-learning-draft.json": {
+      "sha256": "d41ee921cde74fddf612a4e0bf48403c00161d9c7ef1c93763a925aed04f9e50",
+      "bytes": 5558
+    },
+    "tanach/i-samuel-22-learning-draft.json": {
+      "sha256": "1d53a829b13fb9fede4a213db7b946e96d5fad600af63a8385bec283c0e11022",
+      "bytes": 7157
+    },
+    "tanach/i-samuel-23-learning-draft.json": {
+      "sha256": "059053c998b3e532f0fa27a4d252744dd4b1192fe6f3869787d52ea82a686e0a",
+      "bytes": 8584
+    },
+    "tanach/i-samuel-24-learning-draft.json": {
+      "sha256": "e511826d2df23c71ff0df82b4f0e9a2b0e650ea99b9316dcd3ce6096c65b0c59",
+      "bytes": 7456
+    },
+    "tanach/i-samuel-25-learning-draft.json": {
+      "sha256": "e08760741ba6f47d5bfad5293647ea064d6b02460894c3835c6420c36f4a85d8",
+      "bytes": 13015
+    },
+    "tanach/i-samuel-26-learning-draft.json": {
+      "sha256": "88f78bbfd26a7bee1024b3e198027f39bd29e7920a7a9196d279c327ed8d6999",
+      "bytes": 7878
+    },
+    "tanach/i-samuel-27-learning-draft.json": {
+      "sha256": "39f67e24d1df712dbd7fcc6de1f88c47e91cf4a046f2724749719381b89b1d46",
+      "bytes": 4604
+    },
+    "tanach/i-samuel-28-learning-draft.json": {
+      "sha256": "a885479890c28bceed2efd54e5717eb099e13f64b3b33638da56635ba1b66531",
+      "bytes": 7417
+    },
+    "tanach/i-samuel-29-learning-draft.json": {
+      "sha256": "0360194c12d7079bbc9a06e542e099d8bc15bf0c2c670029a7283c7993642503",
+      "bytes": 4093
+    },
+    "tanach/i-samuel-30-learning-draft.json": {
+      "sha256": "d3f1f2eb009431c54df6e12b9d5c66f67f0d219d008dbe84751b9630a3f4a688",
+      "bytes": 9115
+    },
+    "tanach/i-samuel-31-learning-draft.json": {
+      "sha256": "5bcea9823aef677d3d9762a20a662c3b980a9744f407aecc1ebab74ec84e5308",
+      "bytes": 4605
+    },
+    "tanach/joshua-01-learning-draft.json": {
+      "sha256": "60b5c855f121093d743bfd6836739f4b7055783a2ea0ebf64d2e6a4e8385e033",
+      "bytes": 6595
+    },
+    "tanach/joshua-02-learning-draft.json": {
+      "sha256": "bf665a98f705bf2794abfc73c13107c2cadfcdc9085e5bda2f702ff9a516f2b9",
+      "bytes": 7262
+    },
+    "tanach/joshua-03-learning-draft.json": {
+      "sha256": "3a560629d3e1d525f046d8b54f3270359c839172ca7d99b5fd9af5456a5d9014",
+      "bytes": 6404
+    },
+    "tanach/joshua-04-learning-draft.json": {
+      "sha256": "d3c9cb2ee5d40105dc6f863ab2b32ce3d362cb40d1b23574f4b263d744d267e1",
+      "bytes": 8348
+    },
+    "tanach/joshua-05-learning-draft.json": {
+      "sha256": "d374e5b72dc81c179dc8a4415ce2bd073f46039ddd77b62a9d45297eb9aecb6a",
+      "bytes": 5711
+    },
+    "tanach/joshua-06-learning-draft.json": {
+      "sha256": "8ae762943c06744283ce66cd2f0f1af75edff117d5e609545a17341327772a17",
+      "bytes": 8317
+    },
+    "tanach/joshua-07-learning-draft.json": {
+      "sha256": "24beb2f10e4070c1f5281d22d4e67afbefc8f1a51abd62a11c36e8118158c83c",
+      "bytes": 8265
+    },
+    "tanach/joshua-08-learning-draft.json": {
+      "sha256": "1f5d290cc26ffd28b4e2a9c90fb19cf33eca86b416cefe6d12955789557dfb33",
+      "bytes": 10338
+    },
+    "tanach/joshua-09-learning-draft.json": {
+      "sha256": "25ab990ad1ee71b73dc004414edd7e0641321ea9a41c9963847c4f6ebe722788",
+      "bytes": 8459
+    },
+    "tanach/joshua-10-learning-draft.json": {
+      "sha256": "cc1c1e3dd92319d8ffd43f0b4570936591ab15694d275871c15001b00c3aaf31",
+      "bytes": 11752
+    },
+    "tanach/joshua-11-learning-draft.json": {
+      "sha256": "8283fd56000244e86126324c02221349f441c8d63593dec353f71efb0f0db344",
+      "bytes": 7170
+    },
+    "tanach/joshua-12-learning-draft.json": {
+      "sha256": "ff63f19dcba0a6260871ca1cb89a8121437e5cbc059cf7f32493d138e801f12e",
+      "bytes": 7380
+    },
+    "tanach/joshua-13-learning-draft.json": {
+      "sha256": "118473973d4cc611a5ad043fbc3c0da6c4df575c2c24e4479ecba7f566afc9d2",
+      "bytes": 10599
+    },
+    "tanach/joshua-14-learning-draft.json": {
+      "sha256": "3ad4e573b2484957c606548b95a3bc49c6aae8416744741c332bd64f872f4919",
+      "bytes": 5548
+    },
+    "tanach/joshua-15-learning-draft.json": {
+      "sha256": "97227c2097153b14525bb6cd593035487e420d494c0bcbf275054893abf9a80a",
+      "bytes": 18900
+    },
+    "tanach/joshua-16-learning-draft.json": {
+      "sha256": "3e896d5ebe268e5a751b384ddfa75b22608cc287de735568b788ff8d25e7d617",
+      "bytes": 4300
+    },
+    "tanach/joshua-17-learning-draft.json": {
+      "sha256": "cc6125b798a7059efe9616a0150826e40f002fe6b42810cafb1a9ebd0ba58d1e",
+      "bytes": 7007
+    },
+    "tanach/joshua-18-learning-draft.json": {
+      "sha256": "13c753a347d0e1c7ce6b7f66cad2911904ea9892ba3260ec9507d3c02e4810a4",
+      "bytes": 9057
+    },
+    "tanach/joshua-19-learning-draft.json": {
+      "sha256": "04561fcf69fdafbcdb527cfffc200d4fc7a477722f79198a74220ad4e5434db9",
+      "bytes": 15372
+    },
+    "tanach/joshua-20-learning-draft.json": {
+      "sha256": "54dcd9e455e9b09edfb798002152c8dc8ee386c8514b2048213fd03b8f6d112f",
+      "bytes": 4240
+    },
+    "tanach/joshua-21-learning-draft.json": {
+      "sha256": "a19a599f6721102502caf1794cb80c7b310f247488dc1dc27961e6e2a2a9d3b7",
+      "bytes": 14933
+    },
+    "tanach/joshua-22-learning-draft.json": {
+      "sha256": "85d90559ef757350f42dfa2a74eee5c3c46a4f91c8cb7398274bdbf8fb1930ee",
+      "bytes": 11246
+    },
+    "tanach/joshua-23-learning-draft.json": {
+      "sha256": "6e1484df856ef7175a663dd4fce2b9649390ccf3f7528f0550743b0e5729b6dc",
+      "bytes": 7023
+    },
+    "tanach/joshua-24-learning-draft.json": {
+      "sha256": "1ee4a45275b4dd9176d269732a67d62483c657e361c29bb1f2cb4c2fea434018",
+      "bytes": 11174
+    },
+    "tanach/judges-01-learning-draft.json": {
+      "sha256": "22a2b99d982bcd974d10e4ca4e334e6c484e92a5fd96aae1673a164b917e2dab",
+      "bytes": 10694
+    },
+    "tanach/judges-02-learning-draft.json": {
+      "sha256": "f21bb52f888d97a217ccdbbede456fa4705c4af039398669b846a199494bb551",
+      "bytes": 8165
+    },
+    "tanach/judges-03-learning-draft.json": {
+      "sha256": "de1560392a50ea1c3eb663b3d2ea9c09e32f17a46fbe2e7b26a7ecc135e2cb6a",
+      "bytes": 9301
+    },
+    "tanach/judges-04-learning-draft.json": {
+      "sha256": "904609736038468ad7238e12bc81e7182fc26a202e05795cb7a650f487eebd2a",
+      "bytes": 7554
+    },
+    "tanach/judges-05-learning-draft.json": {
+      "sha256": "fa884256707cb8200d97d90be256c5a6ee57090c221a0ee9b0dd7aae52db36dc",
+      "bytes": 9718
+    },
+    "tanach/judges-06-learning-draft.json": {
+      "sha256": "1a6891e897910afb2fe9ce3944bdbd81637682b68c3e9c3922b427d4dc0f130e",
+      "bytes": 11949
+    },
+    "tanach/judges-07-learning-draft.json": {
+      "sha256": "e4eb6e3f05d06fdfb6851ed4d04cdb8af77490fae9619f9a7db5fc761d85bd92",
+      "bytes": 7305
+    },
+    "tanach/judges-08-learning-draft.json": {
+      "sha256": "3095cf792a87b67357082280ded877949faac8071939a0fa71b38bbe37f05832",
+      "bytes": 10770
+    },
+    "tanach/judges-09-learning-draft.json": {
+      "sha256": "f4f102bea987d419c421c22610bf6fbbc6a8f77479cfa787cd9408d8cbdc748f",
+      "bytes": 15380
+    },
+    "tanach/judges-10-learning-draft.json": {
+      "sha256": "fce0510608a34fb6c9f74a08cfe4430294d99c3a0c1664f8e33c3c19cbfa53e0",
+      "bytes": 6551
+    },
+    "tanach/judges-11-learning-draft.json": {
+      "sha256": "7cb5546b2a9acc8073dcdb9ba5848f834caa40b4d5e61262d8689ce061107e98",
+      "bytes": 11682
+    },
+    "tanach/judges-12-learning-draft.json": {
+      "sha256": "28cb048f65b0bd691e657aade9fe8ea6f11f9d5e96e7a4663526561f19a75754",
+      "bytes": 5279
+    },
+    "tanach/judges-13-learning-draft.json": {
+      "sha256": "a70ff8fbc7af114d8bfc2a808e861bd2bc33d400eb1a91ab637a03ad1f76685e",
+      "bytes": 8143
+    },
+    "tanach/judges-14-learning-draft.json": {
+      "sha256": "e5d47c3fe1acc988e6e89c710199c2e8becba879b1a23182c4b27c53ae720edb",
+      "bytes": 6696
+    },
+    "tanach/judges-15-learning-draft.json": {
+      "sha256": "9ffbe7b1880882e4ef6e90bf9ac85e2b3348d414da4c1acd12d6a32a8a2b0c2f",
+      "bytes": 6498
+    },
+    "tanach/judges-16-learning-draft.json": {
+      "sha256": "fd9c46be4af11e92450771b62d80993dcb67bb1ce836e0d14538425392063c1c",
+      "bytes": 9029
+    },
+    "tanach/judges-17-learning-draft.json": {
+      "sha256": "2ae08950de0a4908ecb264f35f5cc5fb7e72139512fbde485cd854f88f7123b8",
+      "bytes": 5126
+    },
+    "tanach/judges-18-learning-draft.json": {
+      "sha256": "f55abe56e2a1e6154da00be9b65e7414062c177594cc1dd12dc3240d596c6dfe",
+      "bytes": 9328
+    },
+    "tanach/judges-19-learning-draft.json": {
+      "sha256": "77c19e9e3fed1e8849c27833bcc462c33a249e687ab72db06f0e5888dd011023",
+      "bytes": 8520
+    },
+    "tanach/judges-20-learning-draft.json": {
+      "sha256": "4462f3f2569508fbf39d39bba1709c267f101368b2939a840c042e38275fd491",
+      "bytes": 12798
+    },
+    "tanach/judges-21-learning-draft.json": {
+      "sha256": "779c2e51d8bfa37c032a607e1b935a3c61ffb2d42bbc25fc67b0d91ec2d4d7cf",
+      "bytes": 7916
+    },
+    "validate-continuation.py": {
+      "sha256": "9d729a21fa983fd99f9ef4d3fc7e746d2092e3d71877efaae30aa4343d0f6665",
+      "bytes": 1190
+    }
+  }
+}
