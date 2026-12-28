@@ -193,9 +193,9 @@ const pages = {
     desc: 'What this site stores, where, and how to delete it.' + UNOFFICIAL,
   },
   'review.html': {
-    title: 'Review the drafts · Iyun',
+    title: 'Library progress · Iyun',
     desc:
-      "Progress on reviewing the machine-assisted Shakla v'Tarya drafts, and how to help check them." +
+      "Browse sefarim and commentaries and follow review progress across the library." +
       UNOFFICIAL,
   },
   'terms.html': {

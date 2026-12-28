@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Review the drafts · Iyun</title>
+    <title>Library progress · Iyun</title>
     <!--meta:start-->
-  <meta name="description" content="Progress on reviewing the machine-assisted Shakla v'Tarya drafts, and how to help check them. Free and open-source.">
+  <meta name="description" content="Browse sefarim and commentaries and follow review progress across the library. Free and open-source.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#050a31">
   <link rel="canonical" href="https://orbitdodge.com/review.html">
@@ -15,10 +15,10 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Iyun">
   <meta property="og:type" content="website"><meta property="og:site_name" content="Iyun · Torah study">
-  <meta property="og:title" content="Review the drafts · Iyun"><meta property="og:description" content="Progress on reviewing the machine-assisted Shakla v'Tarya drafts, and how to help check them. Free and open-source.">
+  <meta property="og:title" content="Library progress · Iyun"><meta property="og:description" content="Browse sefarim and commentaries and follow review progress across the library. Free and open-source.">
   <meta property="og:url" content="https://orbitdodge.com/review.html"><meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://orbitdodge.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Torah study: an open book under a star on a night sky">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Review the drafts · Iyun"><meta name="twitter:description" content="Progress on reviewing the machine-assisted Shakla v'Tarya drafts, and how to help check them. Free and open-source.">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Library progress · Iyun"><meta name="twitter:description" content="Browse sefarim and commentaries and follow review progress across the library. Free and open-source.">
   <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png"><meta name="twitter:image:alt" content="Torah study: an open book under a star on a night sky">
   <!--meta:end-->
     <link rel="stylesheet" href="fonts/fonts.css" />
@@ -31,6 +31,46 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <script src="shell.js"></script>
     <main id="main" class="page-main review-main">
+      <div id="libraryProgress">
+      <h1>Library progress</h1>
+
+      <section class="review-summary" aria-labelledby="lib-progress-h">
+        <h2 id="lib-progress-h">Shakla v’Tarya progress · Talmud Bavli</h2>
+        <div
+          class="review-bar"
+          id="lib-overallBar"
+          role="img"
+          aria-label="4,753 amudim with review records and 596 with drafts only"
+        ></div>
+        <p id="lib-overallText" class="small">4,753 of 5,349 amudim (88.9%) have a machine-assisted review record.</p>
+      </section>
+
+      <section aria-labelledby="lib-list-h">
+        <h2 id="lib-list-h">Library</h2>
+        <div class="review-legend small ledger" role="group" aria-label="Library review status">
+          <span class="chip reviewed">Reviewed by a person · 0</span>
+          <span class="chip aichecked" id="machineCount">Machine-assisted · …</span>
+        </div>
+        <div class="catalog-filters">
+          <input type="search" id="query" aria-label="Search the library" placeholder="Search for a sefer or commentary" />
+          <select id="type" aria-label="Type of work"><option value="">All works</option><option value="base">Base texts</option><option value="com">Commentaries</option></select>
+
+          <select id="statusFilter" aria-label="Review status"><option value="">All review statuses</option><option value="machine">Machine-assisted</option><option value="person">Reviewed by a person</option></select>
+        </div>
+        <button class="btn" id="clearAll" hidden>Clear filters</button>
+        <p id="results" class="small" role="status">Loading the library…</p>
+        <div id="lib-tractates" class="review-list"></div>
+        <div id="lib-dafList" class="review-dapim" hidden></div>
+      </section>
+
+
+      <section aria-labelledby="lib-how-h">
+        <h2 id="lib-how-h">Would you like to help?</h2>
+        <p>Tell us which sefer or translation you’d like to work on.</p>
+        <a class="btn" href="contact.html">Contact us</a>
+      </section>
+      </div>
+      <div id="dafTools" hidden>
       <h1>Review the drafts</h1>
       <p class="lead">
         Iyun marks the argument structure of the Talmud (Shakla v’Tarya) in six roles: statement,
@@ -154,6 +194,7 @@
         </form>
         <p class="small" id="soMsg" role="status"></p>
       </section>
+      </div>
     </main>
     <div data-iy-footer></div>
     <script src="i18n.js"></script>
@@ -163,6 +204,9 @@
     <script src="notes-sync.js"></script>
     <script src="cloud.js"></script>
     <script src="pwa.js"></script>
+    <script src="catalog.js"></script>
+    <script src="catalog-directories.js"></script>
+    <script src="library.js"></script>
     <script src="review.js"></script>
   </body>
 </html>

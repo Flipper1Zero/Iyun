@@ -259,3 +259,36 @@ body[data-reviewer='out'] .review-dapim .rv { display: none !important; }
 body[data-reviewer='in'] .review-gate { display: none; }
 .review-gate { border: 1px solid var(--pg-line, #314969); border-radius: 10px; padding: 14px 20px 6px; margin: 22px 0; }
 .review-gate h2 { margin-top: 4px; }
+
+.review-list {grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+.review-list button {min-width:0}
+.review-dapim a {max-width:100%; overflow-wrap:anywhere; margin:3px 3px 3px 0}
+.review-dapim h3 {margin-top:0!important}
+.review-dapim {scroll-margin-top:90px}
+.catalog-filters {display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+.catalog-filters input {flex:2 1 215px;min-width:0}
+.catalog-filters select {flex:1 1 136px;min-width:0}
+.catalog-filters>* {max-width:100%;box-sizing:border-box}
+.review-main .review-legend {display:flex;flex-wrap:wrap;gap:4px}
+.review-summary .review-bar {margin-top:6px}
+.review-main .small {font-size:13px}
+.review-main #results {margin:6px 0}
+.review-main #lib-dafList .btn {margin-top:12px}
+body.iy:is([data-theme=light],[data-theme=sepia]) .review-dapim {background:var(--paper)}
+body.iy:is([data-theme=light],[data-theme=sepia]) :is(.chip.reviewed,.review-dapim a.r){color:#14512e}
+body.iy:is([data-theme=light],[data-theme=sepia]) :is(.chip.missing,.review-dapim a.m){color:var(--ink)}
+body.iy:is([data-theme=light],[data-theme=sepia]) .review-bar .m{background:#52678433}
+.review-dapim .works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:8px;margin:12px 0}
+.review-dapim .works a{display:flex;flex-direction:column;align-items:start;text-align:start;justify-content:space-between;gap:5px;padding:10px 12px;margin:0;min-width:0}
+.review-dapim .works strong{font-size:14px;line-height:1.45}
+.review-dapim .works span{font-size:12px}
+.review-dapim .works a:hover{border-color:var(--pg-accent)}
+body.iy:is([data-theme=light],[data-theme=sepia]) :is(.works a.a,.chip.aichecked){color:#194771}
+.review-list .review-bar .m,.review-summary .review-bar .m{background:transparent}
+.review-list .review-bar,.review-summary .review-bar{background:var(--line)}
+.review-main .chip{margin:0;line-height:1.65;font-weight:500}
+.review-list button .small{display:block}
+.review-list button .chip{margin-top:7px}
+body.iy:is([data-theme=light],[data-theme=sepia]) .review-main .chip.missing{background:#556d8712;border-color:var(--line)}
+.review-main .catalog-filters #statusFilter{flex-basis:190px}
+#libraryProgress .review-list button { overflow-wrap: anywhere; }
