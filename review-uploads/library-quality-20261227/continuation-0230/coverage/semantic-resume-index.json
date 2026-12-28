@@ -1,0 +1,100 @@
+{
+  "status": "Compact durable semantic queue resume index. Coordinate order is authoritative for this checkpoint; only fetch exact prior authorized named source URLs, exact edition/license and raw file SHA. Then flatten source coordinates and calculate each raw Hebrew/English hash; verify canonical row digest. Never rebind or substitute changed edition. No raw source texts or corrections.",
+  "queueStatus": "Remaining exact nonempty same-coordinate candidates across recent named title inventories; not confirmed semantic alignment. Prior notes removed only by both exact hashes.",
+  "queueFileCanonicalDigest": "abc5fb6a7829aa5c1ef3aca0c818e5fa75a1c8638ca0e4f268f2040cce448264",
+  "totalPending": 108279,
+  "titleCount": 272,
+  "files": [
+    {
+      "file": "semantic-resume-001.json",
+      "titleCount": 90,
+      "coordinates": 7935,
+      "canonicalSha256": "486e27fac5c97d1c36cae2ef784fd41c54a84cd9c244ed9946a64faacaab0787"
+    },
+    {
+      "file": "semantic-resume-002.json",
+      "titleCount": 45,
+      "coordinates": 7998,
+      "canonicalSha256": "41f1a0788962dfd3d3442afe8964169ec3e968f8751659e4383a44f581c85307"
+    },
+    {
+      "file": "semantic-resume-003.json",
+      "titleCount": 30,
+      "coordinates": 7769,
+      "canonicalSha256": "a737369752440539d3c8e18e956672e96fe506708ed731bb8bab2a79c240f131"
+    },
+    {
+      "file": "semantic-resume-004.json",
+      "titleCount": 24,
+      "coordinates": 7847,
+      "canonicalSha256": "f24fdb96743e6d242ac95e6dca16ef55824bf90845287bd6bba331c45cdd2193"
+    },
+    {
+      "file": "semantic-resume-005.json",
+      "titleCount": 19,
+      "coordinates": 7960,
+      "canonicalSha256": "f1b2c29027068069dd338c4621a30a57c7857d71490d227cbc67b7bb13fd5d70"
+    },
+    {
+      "file": "semantic-resume-006.json",
+      "titleCount": 15,
+      "coordinates": 7502,
+      "canonicalSha256": "097302d890178499d5b1aef5eb8ec188293e4d40f6e90d13cb2c90a4c5cc9c00"
+    },
+    {
+      "file": "semantic-resume-007.json",
+      "titleCount": 12,
+      "coordinates": 7659,
+      "canonicalSha256": "c40a830275eca801bc529fef8a1ca0362584a53b9e121ca6c2c11221cbe2e7a8"
+    },
+    {
+      "file": "semantic-resume-008.json",
+      "titleCount": 9,
+      "coordinates": 7393,
+      "canonicalSha256": "95cbffa3d3fe5d696ad9e84cfe18abcb1bbb8ae8471f8542d7f7d6ab4c055043"
+    },
+    {
+      "file": "semantic-resume-009.json",
+      "titleCount": 7,
+      "coordinates": 7231,
+      "canonicalSha256": "9bd1b794cff16e6502430a61941fdc27ab2111fdd0d894f5894eb3b0b6a3f769"
+    },
+    {
+      "file": "semantic-resume-010.json",
+      "titleCount": 6,
+      "coordinates": 7424,
+      "canonicalSha256": "3463ecf48fe9fdf52a80fc9dfc6f6c15ea3baad931c31f527b00e52b004157e6"
+    },
+    {
+      "file": "semantic-resume-011.json",
+      "titleCount": 5,
+      "coordinates": 7668,
+      "canonicalSha256": "d324e196bbb62040332680f592e0d1d143bcec3b4f73e1c13b13973cf9c22dfa"
+    },
+    {
+      "file": "semantic-resume-012.json",
+      "titleCount": 4,
+      "coordinates": 7853,
+      "canonicalSha256": "da0cba71ea27a34b94f66c87622882fe807f520e90074498a0e58ce5fa8f8228"
+    },
+    {
+      "file": "semantic-resume-013.json",
+      "titleCount": 3,
+      "coordinates": 7582,
+      "canonicalSha256": "7d4e3540a7e74f7d3209c2304e35ac8f5dd46f070f7dee4368e2f2ed57f32da9"
+    },
+    {
+      "file": "semantic-resume-014.json",
+      "titleCount": 2,
+      "coordinates": 5515,
+      "canonicalSha256": "38f9fffbf1ed77b756d715902e4d049fd8abd8745ae87bf7033c3a4005772320"
+    },
+    {
+      "file": "semantic-resume-015.json",
+      "titleCount": 1,
+      "coordinates": 2943,
+      "canonicalSha256": "37fa73376151d001a8f2ae2fcd3b1075591be2266c1da8ff91e27a686f06671a"
+    }
+  ],
+  "canonicalization": "UTF-8 JSON, ensure_ascii=false, separators comma/colon, sort_keys=true; row keys coordinate,heSha256,enSha256; row ordering as specified."
+}
