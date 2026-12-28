@@ -10,18 +10,17 @@ try {
   page.setDefaultTimeout(5000);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
-  const books = { Genesis: 'gen', 'Rashi on Genesis': 'rashi', Other: 'other', Hidden: 'hidden', Slow: 'slow' };
+  const books = { Genesis: 'gen', 'Rashi on Genesis': 'rashi', Other: 'other', Slow: 'slow' };
   const sample = {
     outline: [{id: '1', i: 0}, {id: '2', i: 1}],
     he: [['א','ב','ג'],['ד']], en: [['One','','Three'],['Four']],
     heV: {title: 'Source'}, enV: {title: 'Translation'},
   };
   const files = {
-    'texts/names.json': {books, names: {Bereishit: {title: 'Genesis'}}, commentaries: {Genesis: ['Rashi on Genesis']}},
-    'texts/rights-manifest.json': {books: {
-      gen: {action:'ship', en:{edition:'Translation'}}, rashi: {action:'strip-en'},
-      other: {action:'ship'}, hidden: {action:'withhold'},
-    }},
+    'texts/names.json': {
+      books, names: {Bereishit: {title: 'Genesis'}}, commentaries: {Genesis: ['Rashi on Genesis']},
+      reviewEnglish: {gen:'available', rashi:'held', other:'missing'},
+    },
     'annotations/index.json': {total:{draft:5349,reviewed:0,missing:0}, tractates:[], queue:[]},
     'annotations/review-state.json': {},
     'texts/b/gen.json': sample,
@@ -88,8 +87,7 @@ try {
   await el('Book').selectOption('Other');
   await el('More').click();
   assert.equal(await el('Pairs').locator('article').count(),50);
-  delete files['texts/rights-manifest.json'];
-  delete files['texts/names.json'].books.Hidden;
+  delete files['texts/names.json'].reviewEnglish;
   await visit();
   assert.match(await el('Totals').innerText(), /4 Availability unknown/);
   assert.deepEqual(errors,[]);

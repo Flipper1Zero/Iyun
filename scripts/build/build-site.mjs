@@ -341,6 +341,19 @@ function applyRights() {
     writeIndex(buildIndex(tr, { lang: 'en' }), path.join(tdir, 'search-en'));
     writeIndex(buildIndex(tr), path.join(tdir, 'search'));
   }
+  // Only list translation availability for titles left after rights filtering.
+  // Include it before calculating the offline checksum for names.json.
+  if (fs.existsSync(nf)) {
+    const names = JSON.parse(fs.readFileSync(nf, 'utf8'));
+    names.reviewEnglish = Object.create(null);
+    for (const slug of Object.values(names.books || {})) {
+      const decision = m.books[slug];
+      if (decision?.action === 'strip-en') names.reviewEnglish[slug] = 'held';
+      else if (decision?.action === 'ship')
+        names.reviewEnglish[slug] = decision.en.present ? 'available' : 'missing';
+    }
+    writeDist(nf, JSON.stringify(names));
+  }
   // always regenerate the offline pack list from the final distributed files, so its sizes and sha256 values describe exactly what ships
   if (fs.existsSync(path.join(tdir, 'packs.json'))) writeDist(path.join(tdir, 'packs.json'), JSON.stringify(buildPackList(dist)));
   // the public copy of the manifest, what each shipped edition is and under which license (attribution), withheld books are listed by title only

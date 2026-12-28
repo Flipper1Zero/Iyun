@@ -704,15 +704,11 @@
       openBook();
     }
     try {
-      const [names, rights] = await Promise.all([
-        lib.load(), fetchJson('texts/rights-manifest.json').catch(() => null),
-      ]);
+      const names = await lib.load();
       const commentary = new Set(Object.values(names.commentaries || {}).flat());
       for (const [title, slug] of Object.entries(names.books)) {
-        const info = rights?.books?.[slug];
-        if (info?.action === 'withhold') continue;
-        const mode = info?.action === 'strip-en' ? 'held' : info?.action !== 'ship' ? 'unknown' :
-          info.en && info.en.present !== false ? 'available' : 'missing';
+        const availability = names.reviewEnglish?.[slug];
+        const mode = Object.hasOwn(labels, availability) ? availability : 'unknown';
         const place = lib.catalogPlace(title);
         const group = commentary.has(title) ? 'Commentaries' : place?.category || 'Other works';
         entries.push({ title, group, mode, search: (title + ' ' + (place?.name || '')).toLowerCase() });
