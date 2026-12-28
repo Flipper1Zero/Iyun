@@ -274,15 +274,7 @@ body[data-reviewer='in'] .review-gate { display: none; }
   max-width: 100%;
   box-sizing: border-box;
 }
-#libraryReview select, #libraryReview textarea {
-  width: 100%;
-  padding: 8px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--pg-line);
-  background: #050a31;
-  color: var(--pg-ink);
-  font: inherit;
-}
+#libraryReview select, #libraryReview textarea { width: 100%; }
 #libraryReview .dr-actions { margin-bottom: 12px; }
 #libraryReview [hidden] { display: none; }
 #libraryReview .dr-range p { margin: 6px 0; }
