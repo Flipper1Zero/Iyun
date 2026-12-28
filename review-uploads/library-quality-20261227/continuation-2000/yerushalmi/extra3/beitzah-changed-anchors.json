@@ -1,0 +1,87 @@
+{
+  "status": "Machine-assisted exact current paired reread; older stale anchor not reused; no human signoff or source edits. Sensitive historical contexts held metadata-only.",
+  "source": {
+    "title": "Jerusalem Talmud Beitzah",
+    "sha256": "766407854d70ef6c28d9a7710f66add4d087388b9714a11722e3f2d2a0f0bfc8",
+    "heEdition": {
+      "title": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+      "license": "CC-BY",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI"
+    },
+    "enEdition": {
+      "title": "The Jerusalem Talmud, translation and commentary by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+      "license": "CC-BY",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI",
+      "nc": false
+    }
+  },
+  "records": [
+    {
+      "ref": "Jerusalem Talmud Beitzah 1:1:8",
+      "indices": [
+        0,
+        0,
+        7
+      ],
+      "priorIssues": [
+        "he-hash-mismatch",
+        "invalid-current-span-bound"
+      ],
+      "priorHebrewSha256": "be11967bff27f9016958d1a34b18d2b8f7140a11e7b001cb964f95d69cc7fd81",
+      "heSha256": "8e2da9aab454fdc5245ac95783c43646880e6b7fdd317b38c485238f52e147a4",
+      "enSha256": "cd4637ee9bd41b1390db2b6b8defdcc8c27b592ff6427a4647da24c9ad6c3cf8",
+      "utf16Length": 1423,
+      "status": "held-context",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1423,
+          "kind": "variant-traditions",
+          "status": "held-context",
+          "anchorSha256": "8e2da9aab454fdc5245ac95783c43646880e6b7fdd317b38c485238f52e147a4",
+          "holdReason": "Historical dietary ritual, animal harm, and religious-group generalizations; two attributed recensions and supporting citation require specialist-only context."
+        }
+      ],
+      "targetedFlag": {
+        "status": "specialist-review-required",
+        "rationale": "The edited Hebrew expressly marks an early/later reading variant, but the English chooses one reading; keep that variant visible."
+      }
+    },
+    {
+      "ref": "Jerusalem Talmud Beitzah 2:3:1",
+      "indices": [
+        1,
+        2,
+        0
+      ],
+      "priorIssues": [
+        "he-hash-mismatch",
+        "invalid-current-span-bound"
+      ],
+      "priorHebrewSha256": "f55e02abc44045375f715ac9e7141f78b8a7680eb5c2d84ab62f9e5285eecd35",
+      "heSha256": "eab60194198b2a15837f533c86d4827e3a2a1c07c78be5c3e9cd082bc69d0287",
+      "enSha256": "029dfa5dd261e76f19eb136c1ab182d753798a2479bcf3f9f4532ca2584e996f",
+      "utf16Length": 156,
+      "status": "held-context",
+      "spans": [
+        {
+          "start": 0,
+          "end": 156,
+          "kind": "mishnah-agreement",
+          "status": "held-context",
+          "anchorSha256": "eab60194198b2a15837f533c86d4827e3a2a1c07c78be5c3e9cd082bc69d0287",
+          "holdReason": "Historical festival purity and water ritual classification; no water treatment or modern safety claims."
+        }
+      ],
+      "targetedFlag": {
+        "status": "specialist-review-required",
+        "rationale": "The current English compresses the explicit ritual-purpose wording; any clarification should identify it as ritual, not physical purification."
+      }
+    }
+  ],
+  "totals": {
+    "units": 2,
+    "held": 2,
+    "flags": 2
+  }
+}

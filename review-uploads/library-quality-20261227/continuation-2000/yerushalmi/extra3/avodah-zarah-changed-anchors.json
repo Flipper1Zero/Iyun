@@ -1,0 +1,85 @@
+{
+  "status": "Machine-assisted exact current paired reread; older stale anchor not reused; no human signoff or source edits. Sensitive historical contexts held metadata-only.",
+  "source": {
+    "title": "Jerusalem Talmud Avodah Zarah",
+    "sha256": "42f0e6b41851391881f583bd7712a0c39ae6946518da91cd7fbd531a94eeaa3a",
+    "heEdition": {
+      "title": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+      "license": "CC-BY",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI"
+    },
+    "enEdition": {
+      "title": "The Jerusalem Talmud, translation and commentary by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+      "license": "CC-BY",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI",
+      "nc": false
+    }
+  },
+  "records": [
+    {
+      "ref": "Jerusalem Talmud Avodah Zarah 3:5:10",
+      "indices": [
+        2,
+        4,
+        9
+      ],
+      "priorIssues": [
+        "eng-witness-hash-mismatch",
+        "he-hash-mismatch",
+        "invalid-current-span-bound"
+      ],
+      "priorHebrewSha256": "940f9c6d195de911cd4c8650b3c0d1a0b48c9fa71b606dc0bcc440655c383c2b",
+      "heSha256": "fb0bee97fd89e93cc02dd6b9d018a79abae77088f09ab2a4182af72e410ac1df",
+      "enSha256": "2f25ae0041db1f9851f446459049fb76b0b9ae3c28e63b4aa6c01b51dbcaa76e",
+      "utf16Length": 364,
+      "status": "held-context",
+      "spans": [
+        {
+          "start": 0,
+          "end": 364,
+          "kind": "historical-religious-interpretation",
+          "status": "held-context",
+          "anchorSha256": "fb0bee97fd89e93cc02dd6b9d018a79abae77088f09ab2a4182af72e410ac1df",
+          "holdReason": "Historical religious-group characterization and sacred-site argument; preserve question and answer metadata without modern generalization."
+        }
+      ],
+      "targetedFlag": {
+        "status": "specialist-review-required",
+        "rationale": "The translation switches to literal living-entity terminology even as its next question concerns a location; examine comparative context before a change."
+      }
+    },
+    {
+      "ref": "Jerusalem Talmud Avodah Zarah 5:1:5",
+      "indices": [
+        4,
+        0,
+        4
+      ],
+      "priorIssues": [
+        "eng-witness-hash-mismatch",
+        "he-hash-mismatch",
+        "invalid-current-span-bound"
+      ],
+      "priorHebrewSha256": "192eab096c05545db22e253220612fb0682b59a9aa65d3bdee3c2d72a08cc19c",
+      "heSha256": "8fa17b50387069137a4884f775a4ae8116d68f520dccf233ea4bb237a99c5ace",
+      "enSha256": "9652f067f3c960dd0b0f5b7882ebf973994e8b6fa7f5da70c51e8b607e006d0b",
+      "utf16Length": 543,
+      "status": "held-context",
+      "spans": [
+        {
+          "start": 0,
+          "end": 543,
+          "kind": "economic-analogy",
+          "status": "held-context",
+          "anchorSha256": "8fa17b50387069137a4884f775a4ae8116d68f520dccf233ea4bb237a99c5ace",
+          "holdReason": "Historical religious commercial law, wages and illness-related examples; the question compares payment arrangements, not medical efficacy."
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "units": 2,
+    "held": 2,
+    "flags": 1
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "status": "Machine-assisted exact current paired reread; older stale anchor not reused; no human signoff or source edits. Sensitive historical contexts held metadata-only.",
+  "source": {
+    "title": "Jerusalem Talmud Megillah",
+    "sha256": "9bb3d885b11d0fe8f1de796899fbaf6d7e8e7a62bd9f1a3868a4ce2a88c950b1",
+    "heEdition": {
+      "title": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+      "license": "CC-BY",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI"
+    },
+    "enEdition": {
+      "title": "The Jerusalem Talmud, translation and commentary by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+      "license": "CC-BY",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI",
+      "nc": false
+    }
+  },
+  "records": [
+    {
+      "ref": "Jerusalem Talmud Megillah 4:5:3",
+      "indices": [
+        3,
+        4,
+        2
+      ],
+      "priorIssues": [
+        "he-hash-mismatch",
+        "invalid-current-span-bound"
+      ],
+      "priorHebrewSha256": "0d4bb87f1578574c71452a44ae113850ae71baf7b98ae117987c41cc34cc1e63",
+      "heSha256": "c7afc832cda18ddc2cd64360b8bd1ff2b678202d95e7aa419ae835015236d35e",
+      "enSha256": "ca517c79277e322d351fd0a99c7986960e21ef636d4fb8e9d04855fc7826176d",
+      "utf16Length": 1521,
+      "status": "held-context",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1521,
+          "kind": "practice-question-and-narratives",
+          "status": "held-context",
+          "anchorSha256": "c7afc832cda18ddc2cd64360b8bd1ff2b678202d95e7aa419ae835015236d35e",
+          "holdReason": "Reading practice, correction narratives and a historical threat involving a teacher; preserve contextual metadata without elaborating the threat."
+        }
+      ],
+      "targetedFlag": {
+        "status": "specialist-review-required",
+        "rationale": "The Hebrew expressly repeats the first reader’s three-verse reading, but English compresses that condition; check whether omission changes scope."
+      }
+    }
+  ],
+  "totals": {
+    "units": 1,
+    "held": 1,
+    "flags": 1
+  }
+}

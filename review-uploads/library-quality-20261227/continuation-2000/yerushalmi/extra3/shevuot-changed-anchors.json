@@ -1,0 +1,56 @@
+{
+  "status": "Machine-assisted exact current paired reread; older stale anchor not reused; no human signoff or source edits. Sensitive historical contexts held metadata-only.",
+  "source": {
+    "title": "Jerusalem Talmud Shevuot",
+    "sha256": "21d53327f5524833059eaba4aafc02ef03ceb228e462161eca723938d7e215cd",
+    "heEdition": {
+      "title": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+      "license": "CC-BY",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI"
+    },
+    "enEdition": {
+      "title": "The Jerusalem Talmud, translation and commentary by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+      "license": "CC-BY",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI",
+      "nc": false
+    }
+  },
+  "records": [
+    {
+      "ref": "Jerusalem Talmud Shevuot 3:6:2",
+      "indices": [
+        2,
+        5,
+        1
+      ],
+      "priorIssues": [
+        "he-hash-mismatch",
+        "invalid-current-span-bound"
+      ],
+      "priorHebrewSha256": "1c39c27c1e963db679a8f3ca10a1394f5cc2568ca6f2a2ecd79d0d3ff49be560",
+      "heSha256": "e4f1051067bacd1f20ba3da66bb377528e1c78a383823b5524bb6f8b780ba478",
+      "enSha256": "f23a63f77b4574d700f4153695f764259fa68babac20d8fedbf575c08cda2a4e",
+      "utf16Length": 481,
+      "status": "held-context",
+      "spans": [
+        {
+          "start": 0,
+          "end": 481,
+          "kind": "oath-disputation",
+          "status": "held-context",
+          "anchorSha256": "e4f1051067bacd1f20ba3da66bb377528e1c78a383823b5524bb6f8b780ba478",
+          "holdReason": "Historical oath law and sanction terminology; source distinguishes the formal combinations under a named position. Specialist review only."
+        }
+      ],
+      "targetedFlag": {
+        "status": "specialist-review-required",
+        "rationale": "The English second example appears to reverse the negative polarity present in Hebrew; confirm before any correction."
+      }
+    }
+  ],
+  "totals": {
+    "units": 1,
+    "held": 1,
+    "flags": 1
+  }
+}

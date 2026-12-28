@@ -1,0 +1,471 @@
+{
+  "status": "Append-only review checkpoint; machine-assisted draft and source-anchor checks, no human signoff, no actual applied corrections",
+  "priorHead": "680f499d520debff1be20fdbacb8c6dca553d834",
+  "mainHead": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "bavli": {
+    "primaryComplete": 5349,
+    "comparativeComplete": 111
+  },
+  "staleFiles": [
+    "stale/makkot-sukkah.json.gz",
+    "stale/megillah/002-005.json",
+    "stale/megillah/006-009.json",
+    "stale/megillah/010-013.json",
+    "stale/megillah/014-017.json",
+    "stale/megillah/018-021.json",
+    "stale/megillah/022-025.json",
+    "stale/megillah/026-029.json",
+    "stale/megillah/030-032.json"
+  ],
+  "stale": {
+    "reviewed": 177,
+    "remaining": 0,
+    "dispositions": {
+      "context hold": 93,
+      "unresolved": 9,
+      "superseded": 65,
+      "independently corroborated": 10
+    }
+  },
+  "yerushalmiFiles": [
+    "yerushalmi/agri/kilayim-changed-anchors.json",
+    "yerushalmi/agri/maaser-sheni-changed-anchors.json",
+    "yerushalmi/agri/sheviit-changed-anchors.json",
+    "yerushalmi/extra1/bava-kamma-changed-anchors.json",
+    "yerushalmi/extra1/challah-changed-anchors.json",
+    "yerushalmi/extra1/maasrot-changed-anchors.json",
+    "yerushalmi/extra1/taanit-changed-anchors.json",
+    "yerushalmi/extra2/bava-batra-changed-anchors.json",
+    "yerushalmi/extra2/ketubot-changed-anchors.json",
+    "yerushalmi/extra2/nedarim-changed-anchors.json",
+    "yerushalmi/extra2/orlah-changed-anchors.json",
+    "yerushalmi/extra2/pesachim-changed-anchors.json",
+    "yerushalmi/extra2/sanhedrin-changed-anchors.json",
+    "yerushalmi/extra2/yoma-changed-anchors.json",
+    "yerushalmi/extra3/avodah-zarah-changed-anchors.json",
+    "yerushalmi/extra3/bava-metzia-changed-anchors.json",
+    "yerushalmi/extra3/beitzah-changed-anchors.json",
+    "yerushalmi/extra3/bikkurim-changed-anchors.json",
+    "yerushalmi/extra3/megillah-changed-anchors.json",
+    "yerushalmi/extra3/nazir-changed-anchors.json",
+    "yerushalmi/extra3/shevuot-changed-anchors.json",
+    "yerushalmi/extra3/sotah-changed-anchors.json",
+    "yerushalmi/yegit/gittin-changed-anchors.json",
+    "yerushalmi/yegit/yevamot-changed-anchors.json"
+  ],
+  "yerushalmi": {
+    "records": 134,
+    "spans": 137,
+    "heldSpans": 75,
+    "flags": 81,
+    "cumulativeChangedAnchorRechecks": 248
+  },
+  "englishFiles": [
+    "english/shabbat/shabbat-first32-current-witness.json",
+    "english/shevuot/shevuot-current-english-review.json"
+  ],
+  "english": {
+    "records": 64,
+    "spans": 65,
+    "heldSpans": 29,
+    "flags": 40,
+    "remainingFresh": 6444,
+    "separateOverlapCount": 156
+  },
+  "unboundFiles": [
+    "unbound/bava-kamma.json.gz",
+    "unbound/other.json",
+    "unbound/pesachim.json.gz"
+  ],
+  "unbound": {
+    "reviewed": 153,
+    "remaining": 0,
+    "dispositions": {
+      "exact historical book context recovered; remains unbound to correction target": 56,
+      "source-only context confirmed; no English pair": 2,
+      "unique commentary context; citation review held": 1,
+      "unique Mishnah token context; no Gemara rebind": 1,
+      "withheld-unavailable-live-witness": 7,
+      "unique-current-marker-anchor": 24,
+      "unique-current-annotation-anchor": 1,
+      "unresolved-no-exact-segment-anchor": 2,
+      "held-sensitive-unbound": 1,
+      "exact-historical-reference-editorial-review-required": 21,
+      "exact-historical-reference-sensitive-context-hold": 35,
+      "exact-historical-commentary-target-metadata-hold": 2
+    }
+  },
+  "tanachFiles": [
+    "tanach/balak-learning-draft.json",
+    "tanach/devarim-learning-draft.json",
+    "tanach/eikev-learning-draft.json",
+    "tanach/haazinu-learning-draft.json",
+    "tanach/ki-tavo-learning-draft.json",
+    "tanach/ki-teitzei-learning-draft.json",
+    "tanach/masei-learning-draft.json",
+    "tanach/matot-learning-draft.json",
+    "tanach/nitzavim-learning-draft.json",
+    "tanach/pinchas-learning-draft.json",
+    "tanach/reeh-learning-draft.json",
+    "tanach/shoftim-learning-draft.json",
+    "tanach/vaetchanan-learning-draft.json",
+    "tanach/vayelech-learning-draft.json",
+    "tanach/vezot-haberakhah-learning-draft.json"
+  ],
+  "tanach": {
+    "sourceVerses": 1472,
+    "spans": 271,
+    "holds": 146,
+    "cumulativeVerses": 5846,
+    "cumulativeSpans": 1137,
+    "cumulativeHolds": 463,
+    "completeChumash": true,
+    "nextReference": "Joshua 1:1"
+  },
+  "mishnahFiles": [
+    "mishnah/mishnah-kilayim-learning-draft.json",
+    "mishnah/mishnah-sheviit-learning-draft.json.gz"
+  ],
+  "mishnah": {
+    "units": 166,
+    "spans": 166,
+    "holds": 19,
+    "flags": 17,
+    "cumulativeUnits": 990,
+    "cumulativeSpans": 1517,
+    "cumulativeHolds": 435
+  },
+  "commentaryFiles": [
+    "commentary/rashi-genesis26.json"
+  ],
+  "commentary": [
+    {
+      "title": "Rashi on Genesis",
+      "chapter": 26,
+      "hebrew": 36,
+      "paired": 35,
+      "holds": 9,
+      "flags": 7
+    }
+  ],
+  "genreFiles": [
+    "genre/iggeret-hagra-097897-source-review.json",
+    "genre/letter-to-the-ten-lost-tribes-of-israel-833b46-source-review.json",
+    "genre/megillat-ta-anit-cba41a-source-review.json",
+    "genre/mishneh-torah-overview-of-mishneh-torah-contents-cb87f9-source-review.json.gz"
+  ],
+  "genre": [
+    {
+      "title": "Iggeret HaGra",
+      "hebrew": 16,
+      "englishNonempty": 16,
+      "pairedUsableCandidates": 16,
+      "placeholders": 0,
+      "missingOrPlaceholder": 0,
+      "draftTopicalNotes": 8,
+      "holds": 8,
+      "flags": 3
+    },
+    {
+      "title": "Letter to the Ten Lost Tribes of Israel",
+      "hebrew": 21,
+      "englishNonempty": 20,
+      "pairedUsableCandidates": 20,
+      "placeholders": 0,
+      "missingOrPlaceholder": 1,
+      "draftTopicalNotes": 11,
+      "holds": 9,
+      "flags": 3
+    },
+    {
+      "title": "Megillat Ta'anit",
+      "hebrew": 79,
+      "englishNonempty": 11,
+      "pairedUsableCandidates": 5,
+      "placeholders": 1,
+      "missingOrPlaceholder": 74,
+      "draftTopicalNotes": 0,
+      "holds": 0,
+      "flags": 2
+    },
+    {
+      "title": "Mishneh Torah, Overview of Mishneh Torah Contents",
+      "hebrew": 142,
+      "englishNonempty": 142,
+      "pairedUsableCandidates": 142,
+      "placeholders": 0,
+      "missingOrPlaceholder": 0,
+      "draftTopicalNotes": 0,
+      "holds": 0,
+      "flags": 1
+    }
+  ],
+  "files": {
+    "commentary/rashi-genesis26.json": {
+      "sha256": "65138e946202effeb6f5b2da8665c33324a18a45105146e4f0ec3ac18c3b5430",
+      "bytes": 18288
+    },
+    "english/shabbat/shabbat-first32-current-witness.json": {
+      "sha256": "9f754467cc6333ac27d4720c96ea29d9c497987510340c0109c71e16b8c84af5",
+      "bytes": 29834
+    },
+    "english/shevuot/shevuot-current-english-review.json": {
+      "sha256": "7333a7d5f23634bc380f74cd2c0ef1e0078ac5e9e76045b7328d8c473357b9b7",
+      "bytes": 35360
+    },
+    "genre/iggeret-hagra-097897-source-review.json": {
+      "sha256": "810fabf1061d348268054394594b0670bfca11c21d41f3e177e259d83b5687c1",
+      "bytes": 9205
+    },
+    "genre/letter-to-the-ten-lost-tribes-of-israel-833b46-source-review.json": {
+      "sha256": "7ddb2586cb7faac92eab1066d30fcad1f2bcba6448a9986a1177361448ee00ea",
+      "bytes": 12502
+    },
+    "genre/megillat-ta-anit-cba41a-source-review.json": {
+      "sha256": "d6adaf2ce1c0119278055450d71d9e11de657ad27b8d40c326772ae2ca6c4dca",
+      "bytes": 36226
+    },
+    "genre/mishneh-torah-overview-of-mishneh-torah-contents-cb87f9-source-review.json.gz": {
+      "sha256": "855ee93aee10411f11bbffe2c649ea8fc8ab13a42270c2851998f39ad0485f6b",
+      "bytes": 13670,
+      "canonicalSha256": "25261dbdd69a84f47fbe8cce32d430275993108001770b85d4011455cebc19e4"
+    },
+    "mishnah/mishnah-kilayim-learning-draft.json": {
+      "sha256": "177d4ada520f725c612d5d138267701943d416ae7082cda6ef9d07a42fbe7d6f",
+      "bytes": 56418
+    },
+    "mishnah/mishnah-sheviit-learning-draft.json.gz": {
+      "sha256": "74807a40e2df56bbb846cf0604ba9a49bd9606bb758b8220217db6f94d0719f4",
+      "bytes": 13776,
+      "canonicalSha256": "5640a650c6b558d9008fb2a33ee1fbe1f9daf302a3a67ce9dcb4bb978037bad4"
+    },
+    "queues/bavli-stale-proposal-queue.json": {
+      "sha256": "a0e74e22efaa91a63a76e0357c131db97c933d2d6213312f8b9f7011bfed5f37",
+      "bytes": 33355
+    },
+    "queues/bavli-unbound-note-queue.json": {
+      "sha256": "cf4c171a779e82a74babe5b18c67a51671a35d1ffaafcf82c60e2365c6a41871",
+      "bytes": 745
+    },
+    "queues/yerushalmi-changed-anchor-queue.json": {
+      "sha256": "7944d41e4b024ab57175eda229c139d7d41a1e4ade15b32e9c5dc2229efa9f45",
+      "bytes": 375
+    },
+    "queues/yerushalmi-english-witness-queue.json.gz": {
+      "sha256": "4069ed0d1b5e665c300adb8ab55cb93318beb88ec4ff7ee9224d2ce9212c82bc",
+      "bytes": 333305,
+      "canonicalSha256": "c7ac0374c2cd3ab303fb8815229b3143dd5dceb9cbbdd02f557fb405c31590e4"
+    },
+    "stale/makkot-sukkah.json.gz": {
+      "sha256": "a201d2007b213848f74038984cb265b54c71c15b37e863eeea551d6c5beb93c7",
+      "bytes": 10440,
+      "canonicalSha256": "8364701b45f371e2b85e3a5ffa8e58442a0e14231696e96758fc62288e1d0a43"
+    },
+    "stale/megillah/002-005.json": {
+      "sha256": "92ff708ac267293b04022480b146854026f475a98375599e1d620c893bad2f5b",
+      "bytes": 25307
+    },
+    "stale/megillah/006-009.json": {
+      "sha256": "7cebd804899500af89397789b904399dba7f4d76c90d486e463d2fd43aeb2035",
+      "bytes": 29385
+    },
+    "stale/megillah/010-013.json": {
+      "sha256": "bdc07e2b1cb915b33c8be14c4ea1f333a781483cf57d9757cdb06ed9dcef88cd",
+      "bytes": 32092
+    },
+    "stale/megillah/014-017.json": {
+      "sha256": "7ce16d09ff9c7e3323077645267d914d8a834fe87dc18b86bf63595b36acd2fb",
+      "bytes": 26147
+    },
+    "stale/megillah/018-021.json": {
+      "sha256": "94cf2fe6678b3d0a2c63847352e6d514655dcdc052b5ad51311fad7c66479308",
+      "bytes": 25469
+    },
+    "stale/megillah/022-025.json": {
+      "sha256": "ba5721ffdc75c3403d695bcb1d81d98868d3452c0af26c9c902ac2d9bdcbe47a",
+      "bytes": 23982
+    },
+    "stale/megillah/026-029.json": {
+      "sha256": "71c607f716b7947811836dc08e4b3ee71a90912134b8040800c7fa099b6a8458",
+      "bytes": 24278
+    },
+    "stale/megillah/030-032.json": {
+      "sha256": "9cd8cf32dc91b7479490d7046a459c30d77cb891a0267831e479332c107f9651",
+      "bytes": 5948
+    },
+    "tanach/balak-learning-draft.json": {
+      "sha256": "db9f01c2a5c1b9e177cc09ffeb4fbd295b7a0a7a2a03db71c389823e6cc82a4d",
+      "bytes": 31126
+    },
+    "tanach/devarim-learning-draft.json": {
+      "sha256": "9c4575469a28a7443dbe9650490bcf6f0e8c65754ecf82f98444571dc7b3e45f",
+      "bytes": 31942
+    },
+    "tanach/eikev-learning-draft.json": {
+      "sha256": "257359420191d8c1476b9ec09f5dc06cb938e458633a0914b1c79767a4c7af9d",
+      "bytes": 34694
+    },
+    "tanach/haazinu-learning-draft.json": {
+      "sha256": "b3d6c018f6641d5220d4ded15136a19567928b2a83c51de2bac5816194d5299a",
+      "bytes": 16825
+    },
+    "tanach/ki-tavo-learning-draft.json": {
+      "sha256": "988c75bcb77100296feb8907307495fe6381f6338b8abb7850d45b8148dfe201",
+      "bytes": 37344
+    },
+    "tanach/ki-teitzei-learning-draft.json": {
+      "sha256": "e7fdf8d7cd87540d0d343780c8c039a370a49676863ae9385702a46563c82abf",
+      "bytes": 35253
+    },
+    "tanach/masei-learning-draft.json": {
+      "sha256": "b02f5525640fa350b042dfd52e6c02335edf8a46970dbe829ba5b46ffdc7d161",
+      "bytes": 37621
+    },
+    "tanach/matot-learning-draft.json": {
+      "sha256": "00375c90ebb08595b997861d5776b5e103208654d91fc54ada4237b89372ba42",
+      "bytes": 32064
+    },
+    "tanach/nitzavim-learning-draft.json": {
+      "sha256": "83c895d1de26b5a61eeded182fead2053722a2567188bbc66b708434a3a96b18",
+      "bytes": 13776
+    },
+    "tanach/pinchas-learning-draft.json": {
+      "sha256": "6984debc51eb6defbbb50c7898d3954239aa2c733b4d7e357a165a4e6b7b935e",
+      "bytes": 50857
+    },
+    "tanach/reeh-learning-draft.json": {
+      "sha256": "ee03ab92a75cee2118f14776337e2b0a96a8cb5fc6df3055ce3969fbee65683a",
+      "bytes": 38048
+    },
+    "tanach/shoftim-learning-draft.json": {
+      "sha256": "a755b5641e4359431313000ae0653ebad1abbf60e7ca52209feacbd9ca26a588",
+      "bytes": 29502
+    },
+    "tanach/vaetchanan-learning-draft.json": {
+      "sha256": "3298a9306a53d16df449e7c7c5c955e0228a6e9dfaf555a3673a933f20c2ce3b",
+      "bytes": 40409
+    },
+    "tanach/vayelech-learning-draft.json": {
+      "sha256": "da953185a3f31e4ebb8ea1bf92c67218720fbfc2799a2af440b6dc9fb22d3f49",
+      "bytes": 10941
+    },
+    "tanach/vezot-haberakhah-learning-draft.json": {
+      "sha256": "e68a053bae8cf490c790d18cee64325577d8f173aefcee9457d5da108bdb5046",
+      "bytes": 16011
+    },
+    "unbound/bava-kamma.json.gz": {
+      "sha256": "3283592e974e402b9e9d3259a36e045c7d8f8f62ed44d8c86384f63930a8da95",
+      "bytes": 37635,
+      "canonicalSha256": "f90640f2add2b22c335290bdebc7ffc169eac5917db72e4f5b93efcd40a77878"
+    },
+    "unbound/other.json": {
+      "sha256": "749d261fbca08aeb5d587f152500997720f7101ea7eb9495fde407c0a949669a",
+      "bytes": 48686
+    },
+    "unbound/pesachim.json.gz": {
+      "sha256": "2c36e18f3634bc8c8b29b0b109dcad077ec2c349fc51f445f4064c3f5a6930a6",
+      "bytes": 30590,
+      "canonicalSha256": "8fa223b2b83edb317bfcf4d086dc6badb8c6e0a8a149b8782b84b4ca58dfbc62"
+    },
+    "validate-continuation.py": {
+      "sha256": "39f91017f7fab6fc89693e132731c32cc7d5645772880b2e9ef6b9a7fa3f9373",
+      "bytes": 1351
+    },
+    "yerushalmi/agri/kilayim-changed-anchors.json": {
+      "sha256": "0b14fe40340344c5fec537731f813a965c89ce2e057db65e777313b318aeb12e",
+      "bytes": 12966
+    },
+    "yerushalmi/agri/maaser-sheni-changed-anchors.json": {
+      "sha256": "efd7a2ae6e8acdeb7a80fffcb41ff0815d48d3b5f541e2d3558ba4a8ea82a449",
+      "bytes": 13371
+    },
+    "yerushalmi/agri/sheviit-changed-anchors.json": {
+      "sha256": "0c0365f7385bbdb09fd48a9598d3873290bec42c4f0dc555fde06cc00beb7e0d",
+      "bytes": 15064
+    },
+    "yerushalmi/extra1/bava-kamma-changed-anchors.json": {
+      "sha256": "3e415ef0b01d52fa2bb49947f060c9d62d68a1096daf1100a1251b982a80f922",
+      "bytes": 11654
+    },
+    "yerushalmi/extra1/challah-changed-anchors.json": {
+      "sha256": "51051aef30ffe5d01663b5ffc24e45af73ed638ef6d14750f514e20f56ef38d2",
+      "bytes": 9618
+    },
+    "yerushalmi/extra1/maasrot-changed-anchors.json": {
+      "sha256": "9aa9dc3aebfd32744e5206e81c5193be8278590da8e4bfddbf18247a518cff7f",
+      "bytes": 11692
+    },
+    "yerushalmi/extra1/taanit-changed-anchors.json": {
+      "sha256": "ba040e0b3388b3e9a3d576d58899f400e5cc8efd3df8eef45b8c4949b892edda",
+      "bytes": 8052
+    },
+    "yerushalmi/extra2/bava-batra-changed-anchors.json": {
+      "sha256": "aaaa1f37cdf6b448795322955e7a22a555f7db36fd21be8983ba91179d97d00d",
+      "bytes": 2849
+    },
+    "yerushalmi/extra2/ketubot-changed-anchors.json": {
+      "sha256": "769e4a26c686ce927fe24f7631caeeb4e393859d7686911e37fb952e6647739e",
+      "bytes": 4921
+    },
+    "yerushalmi/extra2/nedarim-changed-anchors.json": {
+      "sha256": "a92b88c20c9c6d12697957ca404d313758fe5a8ffefcb17adcc1e4c968f8a53a",
+      "bytes": 6783
+    },
+    "yerushalmi/extra2/orlah-changed-anchors.json": {
+      "sha256": "ea07a98d80ab9508f2cbc147702a699c0ecd243c7401aa21e3233c1c0ea65fdd",
+      "bytes": 4120
+    },
+    "yerushalmi/extra2/pesachim-changed-anchors.json": {
+      "sha256": "ef062679a86bbc999b4d07ebf855c144eb289ec8972370af208acbf1c31b1b2f",
+      "bytes": 4131
+    },
+    "yerushalmi/extra2/sanhedrin-changed-anchors.json": {
+      "sha256": "245c9a0e5fd30f744a17bd7a7c57e216140e1ce3586c1a3bb98ff231ef066f9a",
+      "bytes": 2849
+    },
+    "yerushalmi/extra2/yoma-changed-anchors.json": {
+      "sha256": "9e99da2ed6ca32e7aba93fd8dc21e44303a7ffd30b1dc26c44294fd3bd117c99",
+      "bytes": 2806
+    },
+    "yerushalmi/extra3/avodah-zarah-changed-anchors.json": {
+      "sha256": "11fd8ccbd13ff766cc05ee381f9872211d0fc45df6e3fde5d12a0c324280725b",
+      "bytes": 3201
+    },
+    "yerushalmi/extra3/bava-metzia-changed-anchors.json": {
+      "sha256": "74bfa9aa7f2992f3d7348f17ccac7c803abcb0517698a266e56f830ddecec672",
+      "bytes": 6628
+    },
+    "yerushalmi/extra3/beitzah-changed-anchors.json": {
+      "sha256": "d6a08e2a0d65b08b440eed60043bc5072414a1bb402e252c044d8906a65eb583",
+      "bytes": 3306
+    },
+    "yerushalmi/extra3/bikkurim-changed-anchors.json": {
+      "sha256": "446d559a165f45b98f8c182d618983e434893e18536b635245b974e96d920a6e",
+      "bytes": 3089
+    },
+    "yerushalmi/extra3/megillah-changed-anchors.json": {
+      "sha256": "c9f33696731767bcabc833009485b9858052724fec0798b5bc13a1143a30ef81",
+      "bytes": 2149
+    },
+    "yerushalmi/extra3/nazir-changed-anchors.json": {
+      "sha256": "93dd2a8eb96df01867cb93ddaf17ceea7a6f412a935e79b456ca9090ec16a845",
+      "bytes": 4764
+    },
+    "yerushalmi/extra3/shevuot-changed-anchors.json": {
+      "sha256": "d6d486c47c26538a3de263ec1145b20c70ab8ffda36a66314b2332105d86fc6f",
+      "bytes": 2092
+    },
+    "yerushalmi/extra3/sotah-changed-anchors.json": {
+      "sha256": "49c759810a2d23d8bdeb5b079baa8cd14957c24ea2af8e86acf876eb496723ef",
+      "bytes": 10270
+    },
+    "yerushalmi/yegit/gittin-changed-anchors.json": {
+      "sha256": "1265ab71e56347fc27a3bc8f39f7c3718010b0adb20312f5e3fa7c455d5f8932",
+      "bytes": 12021
+    },
+    "yerushalmi/yegit/yevamot-changed-anchors.json": {
+      "sha256": "25adc26444fd215340566225332fad09ca47e93bc430fe9f707b7155637f8d6d",
+      "bytes": 23807
+    }
+  }
+}

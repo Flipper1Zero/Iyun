@@ -1,0 +1,81 @@
+{
+  "status": "machine-assisted reread of changed anchors; not human-reviewed; exact source untouched; historical holds are not modern guidance",
+  "source": {
+    "title": "Jerusalem Talmud Bava Batra",
+    "sha256": "9d951883fa899841b2639f82ac46a0cf8f52523e74e0c2c344881454e4d9bf47",
+    "heEdition": {
+      "title": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+      "license": "CC-BY",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI"
+    },
+    "enEdition": {
+      "title": "The Jerusalem Talmud, translation and commentary by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+      "license": "CC-BY",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI",
+      "nc": false
+    }
+  },
+  "records": [
+    {
+      "ref": "Jerusalem Talmud Bava Batra 1:5:4",
+      "indices": [
+        0,
+        4,
+        3
+      ],
+      "priorIssues": [
+        "eng-witness-hash-mismatch",
+        "he-hash-mismatch",
+        "invalid-current-span-bound"
+      ],
+      "priorHebrewSha256": "0303e3d0d44944ac1b2cad1807033b0a15433083d3c9072cc0c8328c9c3482f5",
+      "heSha256": "c39c410b1e6705d1a656e1711a5db442023fdad459b617c89f2a77051301a87a",
+      "enSha256": "05408bfc113748d8be9e8a3be2f95e06d11807e3eb5dda9f32e7be09e1a88b06",
+      "utf16Length": 521,
+      "status": "held-context",
+      "spans": [
+        {
+          "start": 0,
+          "end": 521,
+          "kind": "objection-response",
+          "status": "held-context",
+          "contextHoldReason": "Historical communal coercion and property rights; cited objection distinguishes refusal from reluctance."
+        }
+      ],
+      "editorialFlags": []
+    },
+    {
+      "ref": "Jerusalem Talmud Bava Batra 3:8:1",
+      "indices": [
+        2,
+        7,
+        0
+      ],
+      "priorIssues": [
+        "eng-witness-hash-mismatch",
+        "he-hash-mismatch",
+        "invalid-current-span-bound"
+      ],
+      "priorHebrewSha256": "05b25112e66620a4a62225ef223f5e9f1bd41cf32061926bb6e3ba2a3479e107",
+      "heSha256": "d811637cd28eb5f5d4bb610de478469ecb1d878db3e0828e4417a50accb26a4d",
+      "enSha256": "c231ccfeffb4e64107558a63e090fcae08b8d2e89725f0089ac3ebd7f669d143",
+      "utf16Length": 456,
+      "status": "draft",
+      "spans": [
+        {
+          "start": 0,
+          "end": 456,
+          "kind": "cited-mishnah",
+          "status": "draft",
+          "originalStudyNote": "Historical property-right classifications; parallel architectural examples and an attributed alternative criterion."
+        }
+      ],
+      "editorialFlags": [
+        {
+          "status": "specialist-review-required",
+          "flag": "One architectural term is rendered with an English word whose technical sense is not obvious; verify edition terminology."
+        }
+      ]
+    }
+  ]
+}

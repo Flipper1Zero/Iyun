@@ -1,0 +1,85 @@
+{
+  "status": "Machine-assisted exact current paired reread; older stale anchor not reused; no human signoff or source edits. Sensitive historical contexts held metadata-only.",
+  "source": {
+    "title": "Jerusalem Talmud Bikkurim",
+    "sha256": "0f073d27433df6d5940bcc25128bfdd6b230683bc74bb6615a82eed94aa953a1",
+    "heEdition": {
+      "title": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+      "license": "CC-BY",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI"
+    },
+    "enEdition": {
+      "title": "The Jerusalem Talmud, translation and commentary by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+      "license": "CC-BY",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI",
+      "nc": false
+    }
+  },
+  "records": [
+    {
+      "ref": "Jerusalem Talmud Bikkurim 1:5:3",
+      "indices": [
+        0,
+        4,
+        2
+      ],
+      "priorIssues": [
+        "eng-witness-hash-mismatch",
+        "he-hash-mismatch",
+        "invalid-current-span-bound"
+      ],
+      "priorHebrewSha256": "bbd7036265d0b69e9258da94e17bf2d813d586f7c727d5fcf49e37eba4a74940",
+      "heSha256": "90b44123d5362147b63b49e7567905e038496337da2c83e09d5bd42ef6c629c6",
+      "enSha256": "f1a64e1908790c8d22ea374896e2b91f0871e8360cf91e3fd4ad89e224a04d5b",
+      "utf16Length": 576,
+      "status": "held-context",
+      "spans": [
+        {
+          "start": 0,
+          "end": 576,
+          "kind": "practice-versus-custom",
+          "status": "held-context",
+          "anchorSha256": "90b44123d5362147b63b49e7567905e038496337da2c83e09d5bd42ef6c629c6",
+          "holdReason": "Historical status-based marriage restrictions and corporal punishment; contextual review only."
+        }
+      ]
+    },
+    {
+      "ref": "Jerusalem Talmud Bikkurim 2:1:4",
+      "indices": [
+        1,
+        0,
+        3
+      ],
+      "priorIssues": [
+        "eng-witness-hash-mismatch",
+        "he-hash-mismatch",
+        "invalid-current-span-bound"
+      ],
+      "priorHebrewSha256": "c8364fab9b23504b1b4a7dcbd7c0263fa13b9cb833364cdde18f993234b808ad",
+      "heSha256": "8f2f9b6a8ac3682bdfff6227854e7f52b35440d5fc47106aefbe43a35fbed70a",
+      "enSha256": "1ef92c7361b579b4d35fabeefd7c96f4d2ef87fca299930eae70221d0371f991",
+      "utf16Length": 643,
+      "status": "held-context",
+      "spans": [
+        {
+          "start": 0,
+          "end": 643,
+          "kind": "theological-derivations",
+          "status": "held-context",
+          "anchorSha256": "8f2f9b6a8ac3682bdfff6227854e7f52b35440d5fc47106aefbe43a35fbed70a",
+          "holdReason": "Historical theological explanation of mortality and punitive attribution, not a diagnosis or inference about a real death."
+        }
+      ],
+      "targetedFlag": {
+        "status": "specialist-review-required",
+        "rationale": "Hebrew states the age relation as a fixed figure; the final English uses a broader age range. Require specialist review."
+      }
+    }
+  ],
+  "totals": {
+    "units": 2,
+    "held": 2,
+    "flags": 1
+  }
+}
