@@ -162,6 +162,22 @@ try {
     const cReview = await ctx();
     const q = await cReview.newPage();
     await q.goto(BASE + '/review.html');
+    await q.waitForSelector('#lib-tractates button');
+    const total = await q.evaluate(() => Object.keys(window.IYUN_LIB.names.books).length);
+    ok('library progress lists every work', (await q.textContent('#results')).startsWith(
+      total.toLocaleString('en-US') + ' distinct works'
+    ) && !(await q.isVisible('#dafTools')));
+    await q.fill('#query', 'Shabbat');
+    ok('search links to the reader', await q.isVisible('#lib-dafList a[href*="tractate=Shabbat"]'));
+    await q.click('#clearAll');
+    await q.selectOption('#statusFilter', 'person');
+    ok('machine review never counts as a person', !(await q.isVisible('#lib-tractates button')));
+    await q.selectOption('#statusFilter', 'machine');
+    ok('machine filter matches the tag', (await q.textContent('#results')).split(' ')[0] ===
+      (await q.textContent('#machineCount')).split(' · ')[1]);
+    await q.click('#clearAll');
+    ok('help links to contact', await q.isVisible('#libraryProgress a[href="contact.html"]'));
+    await q.goto(BASE + '/review.html?mode=daf');
     await wait(1200);
     ok(
       'review page shows progress',
@@ -192,7 +208,7 @@ try {
       return !(await q.isVisible('#dafReview'));
     })());
     await signup(q, 'reviewer');
-    await q.goto(BASE + '/review.html');
+    await q.goto(BASE + '/review.html?mode=daf');
     await wait(1500);
     ok(
       'signed in, the notice is gone and the sign-off form shows',
