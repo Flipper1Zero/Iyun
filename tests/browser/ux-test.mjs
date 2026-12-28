@@ -1522,7 +1522,7 @@ try {
     await ctx.close();
   }
   {
-    const { page, ctx } = await open('/review.html', 1000, 700);
+    const { page, ctx } = await open('/review.html?mode=daf', 1000, 700);
     await page.waitForTimeout(1500);
     const bg = await page.evaluate(() => {
       const d = document.querySelector('.review-bar .d');

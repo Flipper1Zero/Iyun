@@ -46,6 +46,7 @@ const PAGES = [
   'book.html?name=Brachot&category=Talmud%20Yerushalmi&group=Zeraim&ref=1',
   'book.html?name=Siddur%20Ashkenaz&category=Tefilla',
   'limud-yomi.html',
+  'review.html',
   'review.html?tractate=Berakhot&daf=46a',
   'compare.html',
   'notes.html',

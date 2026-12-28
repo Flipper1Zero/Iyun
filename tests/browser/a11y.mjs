@@ -122,7 +122,8 @@ const panels = ['night', 'sepia', 'light'].flatMap((theme) => [
     },
     label: 'book, a tool panel with the mouse on its main button',
   },
-  { u: '/review.html', width: 390, theme, setup: async (p) => { await p.click('#tractates button:nth-child(2)'); await p.waitForSelector('#dafList a'); }, label: 'review, one tractate open' },
+  { u: '/review.html', width: 390, theme, setup: async (p) => { await p.click('#lib-tractates button:nth-child(2)'); await p.waitForSelector('#lib-dafList a'); }, label: 'review, one collection open' },
+  { u: '/review.html?mode=daf', width: 390, theme, setup: async (p) => { await p.click('#tractates button:nth-child(2)'); await p.waitForSelector('#dafList a'); }, label: 'review, one tractate open' },
 ]);
 const views = [
   ...panels,
