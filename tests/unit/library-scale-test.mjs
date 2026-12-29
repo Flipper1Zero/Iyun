@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { measure } from '../../scripts/research/measure-library-scale.mjs';
+const header='canonical_id,hebrew_status,english_status,hebrew_segments,english_segments\n';
+const result=measure(header+'a,present,missing,10,0\na,present,present,10,2\nb,present,missing,0,0\nc,missing,present,0,3\n');
+assert.equal(result.unique_ids,3);
+assert.equal(result.readable,2);
+assert.equal(result.hebrew,1);
+assert.equal(result.english,2);
+assert.equal(result.bilingual,1);
+assert.equal(result.tenfold_target,20);
+assert.throws(()=>measure(header+'a,present,missing,-1,0\n'));
+assert.throws(()=>measure('id,title\na,A\n'));
+console.log('Library scale tests passed');
