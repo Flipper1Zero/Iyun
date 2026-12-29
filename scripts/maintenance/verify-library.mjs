@@ -67,8 +67,9 @@ const at = (n, pk) => {
 function firstText(rec, item) {
   const side = (l) => {
     let r = rec[l];
-    if (item.pk && rec.parts) {
-      const pf = path.join(textDir, 'b', rec.parts[item.pk[0]] + '.json');
+    const partKey = item.pk ? item.pk[0] : item.i != null ? String(item.i) : null;
+    if (partKey != null && rec.parts?.[partKey]) {
+      const pf = path.join(textDir, 'b', rec.parts[partKey] + '.json');
       if (!fs.existsSync(pf)) return null;
       r = JSON.parse(fs.readFileSync(pf, 'utf8'))[l];
     }
@@ -183,7 +184,9 @@ for (const [t, f] of Object.entries(namesIndex.books)) {
   if (rec?.parts)
     for (const pn of new Set(Object.values(rec.parts))) {
       files++;
-      if (!fs.existsSync(path.join(textDir, 'b', pn + '.json'))) bad('missing part ' + pn);
+      const partPath = path.join(textDir, 'b', pn + '.json');
+      if (!fs.existsSync(partPath)) bad('missing part ' + pn);
+      else if (fs.statSync(partPath).size > 24 * 1048576) big.push(pn);
     }
 }
 if (big.length) bad('files over 24 MiB: ' + big.join(', '));
