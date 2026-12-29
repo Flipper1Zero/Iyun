@@ -6,6 +6,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { isRetryableStatus, retryDelay } from '../lib/http-retry.mjs';
+import { classify } from '../lib/rights-lib.mjs';
 import { chooseClearedHebrewVersion, mergedHebrewEditionIsCleared } from '../lib/edition-selection.mjs';
 import { tidyEnglish } from './tidy-en.mjs';
 import { expandCollectionChildren, getUnavailableReason } from '../lib/collection-children.mjs';
@@ -459,12 +460,9 @@ function outlineOf(he, en, talmud) {
   })(he, en, [], []);
   return o;
 }
-// hebrew side of a book, the sefaria merged version when there is one, else the first usable version
-async function loadHebrew(entry, rec) {
+// hebrew side of a book, the sefaria merged versionasync function loadHebrew(entry, rec) {
   const candidates = entry.he.filter((x) => x.versionTitle !== 'merged' && !hasLanguageTag(x));
   const metadataByUrl = new Map();
-  for (const version of candidates) metadataByUrl.set(version.json_url, await fetchVersionMeta(version));
-  const approved = chooseClearedHebrewVersion(candidates, metadataByUrl);
   const merged = entry.he.find((x) => x.versionTitle === 'merged');
   let mergedRecord = null;
   if (merged) {
@@ -478,8 +476,9 @@ async function loadHebrew(entry, rec) {
       for (const x of pairs) {
         const sourceVersion = entry.he.find((h) => h.versionTitle === x.title);
         const meta = sourceVersion
-          ? metadataByUrl.get(sourceVersion.json_url) || await fetchVersionMeta(sourceVersion)
+          ? await fetchVersionMeta(sourceVersion)
           : {};
+        if (sourceVersion) metadataByUrl.set(sourceVersion.json_url, meta);
         x.license = (meta.license || '').trim();
       }
       const mergedMeta = await fetchVersionMeta(merged);
@@ -503,6 +502,17 @@ async function loadHebrew(entry, rec) {
   }
   // A merged version can combine licensed and unlicensed editions. If its exact
   // components are not all cleared, prefer a separately licensed Hebrew edition.
+  const approvedCandidates = [];
+  for (const version of candidates) {
+    const meta = metadataByUrl.get(version.json_url) || await fetchVersionMeta(version);
+    metadataByUrl.set(version.json_url, meta);
+    const kind = classify(meta.license || '');
+    if (kind === 'open' || kind === 'nc') {
+      approvedCandidates.push(version);
+      if (kind === 'open') break;
+    }
+  }
+  const approved = chooseClearedHebrewVersion(approvedCandidates, metadataByUrl);
   if (approved) {
     const { entry: version, metadata: meta } = approved;
     const j = await fetchCached(version.json_url);
@@ -546,6 +556,8 @@ async function loadHebrew(entry, rec) {
     title: m.versionTitle || fallback.versionTitle,
     license: (m.license || '').trim(),
     source: m.versionSource || j.versionSource || '',
+  };
+}: m.versionSource || j.versionSource || '',
   };
 }
 // Count only alignment regressions that the corpus gate checks: English-only slots and
