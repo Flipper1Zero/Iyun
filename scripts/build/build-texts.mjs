@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
+import { isRetryableStatus, retryDelay } from '../lib/http-retry.mjs';
 import { tidyEnglish } from './tidy-en.mjs';
 import { expandCollectionChildren, getUnavailableReason } from '../lib/collection-children.mjs';
 import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
@@ -52,17 +53,29 @@ async function fetchCached(url, { range, json = true } = {}) {
     const b = fs.readFileSync(key, 'utf8');
     return json ? parseLoose(b, !!range) : b;
   }
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 8; i++) {
     try {
       const r = await fetch(url, { headers: range ? { range } : {} });
       if (r.status === 404) return null;
-      if (!r.ok && r.status !== 206) throw Error('HTTP ' + r.status);
+      if (!r.ok && r.status !== 206) {
+        const error = Error('HTTP ' + r.status);
+        error.retryable = isRetryableStatus(r.status);
+        if (error.retryable && i < 7) {
+          const delay = retryDelay(r, i);
+          console.warn('  retrying source request after HTTP ' + r.status + ' in ' + delay + 'ms');
+          await sleep(delay);
+          continue;
+        }
+        throw error;
+      }
       const b = await r.text();
       fs.writeFileSync(key, b);
       return json ? parseLoose(b, !!range) : b;
     } catch (e) {
-      if (i === 4) throw e;
-      await sleep(800 * (i + 1));
+      if (e.retryable === false || i === 7) throw e;
+      const delay = Math.min(10_000, 1_000 * 2 ** i);
+      console.warn('  retrying source request after ' + String(e.message || e) + ' in ' + delay + 'ms');
+      await sleep(delay);
     }
   }
 }
@@ -136,12 +149,12 @@ const slug = (t) =>
   '-' +
   crypto.createHash('sha1').update(t).digest('hex').slice(0, 6);
 // runs fn over items with limited parallelism, a failing item becomes { error } in its slot instead of aborting the others
-async function pool(items, fn) {
+async function pool(items, fn, limit = concurrency) {
   let next = 0,
     done = 0;
   const results = [];
   await Promise.all(
-    Array.from({ length: concurrency }, async () => {
+    Array.from({ length: Math.max(1, Math.min(limit, items.length || 1)) }, async () => {
       while (next < items.length) {
         const k = next++;
         try {
@@ -216,7 +229,7 @@ const lookups = await pool(need, async (t) => {
       collection: true,
       completions: (info.completions || []).filter((x) => x !== t.name && x !== t.q),
     };
-});
+}, 2);
 const failedLookups = lookups
   .map((r, i) => (r && r.error ? need[i].q + ': ' + r.error : null))
   .filter(Boolean);
