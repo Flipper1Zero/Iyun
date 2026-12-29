@@ -39,12 +39,14 @@ export function summarizeTractate(tractate, dapim) {
     dapim: rows.length,
     withRashi: rows.filter((r) => r.hasRashi).length,
     withRashbamFallback: rows.filter((r) => r.hasRashbamFallback).length,
+    withRashiOrRashbam: rows.filter((r) => r.hasRashi || r.hasRashbamFallback).length,
     withTosafot: rows.filter((r) => r.hasTosafot).length,
     withBoth: rows.filter((r) => r.hasRashi && r.hasTosafot).length,
-    missingRashi: rows.filter((r) => !r.hasRashi).length,
+    withBothRashiOrRashbam: rows.filter((r) => (r.hasRashi || r.hasRashbamFallback) && r.hasTosafot).length,
+    missingRashiOrRashbam: rows.filter((r) => !r.hasRashi && !r.hasRashbamFallback).length,
     missingTosafot: rows.filter((r) => !r.hasTosafot).length,
-    missingEither: rows.filter((r) => !r.hasRashi || !r.hasTosafot).length,
-    missingBoth: rows.filter((r) => !r.hasRashi && !r.hasTosafot).length,
+    missingEither: rows.filter((r) => (!r.hasRashi && !r.hasRashbamFallback) || !r.hasTosafot).length,
+    missingBoth: rows.filter((r) => !r.hasRashi && !r.hasRashbamFallback && !r.hasTosafot).length,
   };
 }
 
@@ -72,7 +74,7 @@ export function marginCoverage(files, allTractates, slugToTitle = {}) {
     const name = path.basename(file, '.json');
     const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
     const slug = doc.tractate || name;
-    const tractate = slugToTitle[slug] || slug;
+    const tractate = slugToTitle[String(slug).toLowerCase().replace(/[^a-z0-9]/g, '')] || slug;
     const dapim = doc.dapim || doc.dafim || {};
     present.set(tractate, {
       tractate,
@@ -132,27 +134,30 @@ function main() {
 
   const sourceNames = JSON.parse(fs.readFileSync(path.join(root, 'texts', 'names.json'), 'utf8'));
   const allDafNames = sourceNames.dafs || names.dafs || {};
-  const tractates = [{ title: 'Berakhot', dapim: readBerakhot(dist), action: 'hand-built reader' }];
+  const tractates = [{ title: 'Berakhot', dapim: readBerakhot(dist), action: 'hand-built reader', reason: '' }];
 
   for (const [title, slug] of Object.entries(allDafNames)) {
     if (title === 'Berakhot') continue;
     const file = path.join(textDir, 'daf', slug + '.json');
-    const action = rights.dafs?.[title]?.action || 'ship';
+    const rightsEntry = rights.dafs?.[title] || {};
+    const action = rightsEntry.action || 'ship';
+    const reason = rightsEntry.reason || '';
     if (!fs.existsSync(file)) {
-      tractates.push({ title, dapim: [], action });
+      tractates.push({ title, dapim: [], action, reason });
       continue;
     }
     const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
-    tractates.push({ title, dapim: doc.dapim || [], action });
+    tractates.push({ title, dapim: doc.dapim || [], action, reason });
   }
 
   const dafRows = [], tractateRows = [];
   for (const item of tractates) {
     const summary = summarizeTractate(item.title, item.dapim);
     summary.rightsAction = item.action;
+    summary.rightsReason = item.reason || '';
     tractateRows.push(summary);
     for (const daf of item.dapim) {
-      dafRows.push({ tractate: item.title, ...summarizeDaf(daf), rightsAction: item.action });
+      dafRows.push({ tractate: item.title, ...summarizeDaf(daf), rightsAction: item.action, rightsReason: item.reason || '' });
     }
   }
 
@@ -163,18 +168,20 @@ function main() {
   const marginFiles = fs.existsSync(marginDir)
     ? fs.readdirSync(marginDir).filter((x) => x.endsWith('.json')).map((x) => path.join(marginDir, x))
     : [];
-  const slugToTitle = Object.fromEntries(Object.entries(allDafNames).map(([title, slug]) => [slug, title]));
+  const slugToTitle = Object.fromEntries(Object.entries(allDafNames).map(([title, slug]) => [String(slug).toLowerCase().replace(/[^a-z0-9]/g, ''), title]));
   const mRows = marginCoverage(marginFiles, tractates.map((x) => x.title), slugToTitle);
 
   const totals = tractateRows.reduce((a, r) => {
     for (const key of [
-      'dapim', 'withRashi', 'withRashbamFallback', 'withTosafot', 'withBoth',
-      'missingRashi', 'missingTosafot', 'missingEither', 'missingBoth',
+      'dapim', 'withRashi', 'withRashbamFallback', 'withRashiOrRashbam', 'withTosafot',
+      'withBoth', 'withBothRashiOrRashbam', 'missingRashiOrRashbam', 'missingTosafot',
+      'missingEither', 'missingBoth',
     ]) a[key] += r[key];
     return a;
   }, {
-    dapim: 0, withRashi: 0, withRashbamFallback: 0, withTosafot: 0, withBoth: 0,
-    missingRashi: 0, missingTosafot: 0, missingEither: 0, missingBoth: 0,
+    dapim: 0, withRashi: 0, withRashbamFallback: 0, withRashiOrRashbam: 0, withTosafot: 0,
+    withBoth: 0, withBothRashiOrRashbam: 0, missingRashiOrRashbam: 0, missingTosafot: 0,
+    missingEither: 0, missingBoth: 0,
   });
 
   const gilyon = cRows.filter((r) => /^Gilyon HaShas on /.test(r.title));
@@ -202,7 +209,8 @@ function main() {
       coverage: mRows,
     },
     notes: [
-      'Rashi coverage excludes Rashbam fallback; Rashbam is reported separately.',
+      'Rashbam is counted as the expected primary commentary on Bava Batra, not as a missing Rashi layer.',
+      'Missing-either counts a daf only when it lacks both Rashi/Rashbam and Tosafot.',
       'Presence of a commentary on an amud does not prove that its source text is complete or editorially reviewed.',
       'No imported Ein Mishpat file means no imported margin data, not proof that the printed page has no references.',
       'This report measures the public allow-nc production build after rights filtering.',
@@ -211,7 +219,7 @@ function main() {
 
   fs.mkdirSync(outDir, { recursive: true });
   writeCsv(path.join(outDir, 'DAF-COMMENTARY-COVERAGE.csv'),
-    ['tractate', 'daf', 'rashiCount', 'tosafotCount', 'hasRashi', 'hasRashbamFallback', 'hasTosafot', 'rashiEnglishCount', 'tosafotEnglishCount', 'hasGemara', 'rightsAction'], dafRows);
+    ['tractate', 'daf', 'rashiCount', 'tosafotCount', 'hasRashi', 'hasRashbamFallback', 'hasTosafot', 'rashiEnglishCount', 'tosafotEnglishCount', 'hasGemara', 'rightsAction', 'rightsReason'], dafRows);
   writeCsv(path.join(outDir, 'DAF-TRACTATE-COVERAGE.csv'),
     ['tractate', 'dapim', 'withRashi', 'withRashbamFallback', 'withTosafot', 'withBoth', 'missingRashi', 'missingTosafot', 'missingEither', 'missingBoth', 'rightsAction'], tractateRows);
   writeCsv(path.join(outDir, 'DAF-OTHER-COMMENTARIES.csv'),
