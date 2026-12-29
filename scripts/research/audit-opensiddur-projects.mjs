@@ -131,6 +131,7 @@ async function main() {
   const clone = execFileSync('git', ['clone', '--depth', '1', '--branch', 'main', lock.repository, checkout], { encoding: 'utf8', stdio: 'ignore' });
   void clone;
   const actualCommit = execFileSync('git', ['-C', checkout, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  const actualCommitDate = execFileSync('git', ['-C', checkout, 'show', '-s', '--format=%cI', 'HEAD'], { encoding: 'utf8' }).trim();
   if (actualCommit !== lock.commit) throw new Error('Open Siddur project source moved: expected ' + lock.commit + ', got ' + actualCommit);
 
   const knownTitles = inventoryTitleSet(inventoryPath);
@@ -189,7 +190,7 @@ async function main() {
     generated_at: new Date().toISOString(),
     source_repository: lock.repository,
     source_commit: actualCommit,
-    source_commit_date: lock.checkedAt,
+    source_commit_date: actualCommitDate,
     source_index: 'project/*/index.xml TEI headers',
     counts,
     note: 'Projects are editions, language variants, source texts and composites—not automatically unique sefarim. Modern source editions require underlying-rights verification even when a TEI license is stated. Composite/transclusion projects must be resolved before import.',
