@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { classify, policyAllows } from '../lib/rights-lib.mjs';
 
@@ -106,12 +107,13 @@ async function main() {
     workstream: r[index.workstream],
   }));
 
-  const commit = await getJson('https://api.github.com/repos/Sefaria/Sefaria-Export/commits/master');
-  const sourceCommit = commit.sha;
-  const indexUrl = 'https://raw.githubusercontent.com/Sefaria/Sefaria-Export/' + sourceCommit + '/books.json';
+  // Use the same live export bucket as the production text builder; the GitHub mirror can lag.
+  const indexUrl = 'https://storage.googleapis.com/sefaria-export/json/books.json';
   const indexResponse = await fetch(indexUrl, { signal: AbortSignal.timeout(180000) });
-  if (!indexResponse.ok) throw new Error('Sefaria books.json download failed: HTTP ' + indexResponse.status);
-  const sourceIndex = await indexResponse.json();
+  if (!indexResponse.ok) throw new Error('Sefaria live books.json download failed: HTTP ' + indexResponse.status);
+  const sourceText = await indexResponse.text();
+  const sourceHash = createHash('sha256').update(sourceText).digest('hex');
+  const sourceIndex = JSON.parse(sourceText);
   if (!Array.isArray(sourceIndex.books)) throw new Error('Sefaria books.json has no books array');
 
   const byTitle = new Map();
@@ -206,7 +208,8 @@ async function main() {
   fs.writeFileSync(path.join(outDir, 'SEFARIA-VERSION-RIGHTS-SUMMARY.json'), JSON.stringify({
     generated_at: new Date().toISOString(),
     source: 'Sefaria-Export books.json + exact version JSON headers (Range bytes=0-6000)',
-    source_commit: sourceCommit,
+    source_url: indexUrl,
+    source_sha256: sourceHash,
     source_generated_at: sourceIndex.generated_at || '',
     policy,
     note: 'This reads the exact version metadata used by Iyun build-texts. Unknown/restricted licenses are not approved. The audit does not inspect full text completeness, canonical identity, or translation alignment.',
