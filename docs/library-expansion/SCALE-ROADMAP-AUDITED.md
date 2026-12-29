@@ -22,3 +22,22 @@ Baseline: PR #336 merged at bf06a98b3b61e350b87b8bb40def3cb4f3f8af40; CI 1324 pa
 - P1: deployment: manual approved workflow, verify live version and smoke tests; do not bypass release controls.
 
 Source: https://github.com/Sefaria/Sefaria-Export/blob/master/LICENSE.md and https://github.com/Sefaria/Sefaria-Export . The tenfold goal is conditional on lawful source availability and infrastructure capacity.
+
+## Measured baseline and feasibility
+Post-336 generated artifact 18177905604 (CI 1324): 2,341 stable readable book IDs, 2,341 with Hebrew, 1,024 with any English, 1,317 Hebrew-only; 1,512,495 Hebrew and 334,049 English segments. These are **build-tree**, not production, counts. The build-tree arithmetic target is 23,410 records; the production target must be recalculated from a production distribution. Pinned source index (artifact 18177656981) has 6,468 normalized titles and 4,127 unmatched candidates: even importing all would not meet the build-tree tenfold target, and alias/rights filtering reduces that ceiling further. More lawful sources and a capacity plan are essential.
+
+Rights audit 18175938642: 340 exact version headers across 50 priority titles, 131 open, 7 noncommercial, 202 unknown/restricted. A license header is an eligibility screen, not proof of text completeness. New CI artifacts include a production-dist inventory and scale report, generated after applying the existing allow-nc publication gate. No policy is relaxed.
+
+Production daf coverage artifact 18176933149 confirms 5,332 amud records; 5,329 with Rashi/Rashbam, 5,151 with Tosafot. The 184 gaps are investigation candidates rather than confirmed omissions. 
+
+## First exact-edition implementation batch
+The following seven titles are absent from the post-336 inventory (also checked normalized Hebrew title candidates). They have exact Hebrew editions with allow-nc-eligible headers. Add only these seven, using pinned exact URLs and rechecking full source metadata, language, nonempty text, and source-text SHA-256 on every build. No merged fallback. English remains optional and subject to existing alignment/rights gates. A passed full production build and production inventory are necessary before claiming the additions are shipped.
+- Likkutei Torah — Kehot Publication Society; CC-BY-NC.
+- Torah Ohr — Kehot Publication Society; CC-BY-NC.
+- Sefer HaMiddot — Sefer HaMidot, Moghilev, 1811; Public Domain.
+- Likutei Halakhot — Likutey Halakhot, Breslov Research Institute. Jerusalem-New York, 2019; CC-BY-NC.
+- Guide for the Perplexed — Moreh Nevuchim, translated by Ibn Tibon; Public Domain.
+- Akeidat Yitzchak — Akeidat Yitzchak, Pressburg 1849; Public Domain.
+- Sefer HaIkkarim — Sefer Ha-'ikkarim; CC-BY.
+
+Beit Yosef consists of multiple separately licensed component editions; defer until coverage and merge provenance can be verified. The ten remaining missing priority works have no allow-nc-eligible Hebrew edition in the audited headers; keep them in the acquisition queue, not public imports. No assumption that English-only coverage substitutes for a Hebrew edition.
