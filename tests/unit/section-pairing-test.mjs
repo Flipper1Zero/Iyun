@@ -8,7 +8,7 @@ const partFiles = new Map();
 vm.runInNewContext(source, {
   window,
   fetch: async (url) => {
-    const match = /texts\\/b\\/([^/]+)\\.json$/.exec(url);
+    const match = /texts\/b\/([^/]+)\.json$/.exec(url);
     if (match && partFiles.has(match[1]))
       return { ok: true, json: async () => partFiles.get(match[1]) };
     return { ok: false, status: 404 };
