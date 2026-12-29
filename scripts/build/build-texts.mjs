@@ -52,17 +52,30 @@ async function fetchCached(url, { range, json = true } = {}) {
     const b = fs.readFileSync(key, 'utf8');
     return json ? parseLoose(b, !!range) : b;
   }
-  for (let i = 0; i < 5; i++) {
+  // Sefaria's name endpoint can rate-limit a cold build. Honor Retry-After and
+  // use exponential backoff rather than failing after a few sub-second retries.
+  for (let i = 0; i < 7; i++) {
     try {
       const r = await fetch(url, { headers: range ? { range } : {} });
       if (r.status === 404) return null;
-      if (!r.ok && r.status !== 206) throw Error('HTTP ' + r.status);
+      if (!r.ok && r.status !== 206) {
+        const error = Error('HTTP ' + r.status);
+        const retryAfter = r.headers.get('retry-after');
+        if (retryAfter) {
+          const seconds = Number(retryAfter);
+          error.retryAfterMs = Number.isFinite(seconds)
+            ? seconds * 1000
+            : Math.max(0, Date.parse(retryAfter) - Date.now());
+        }
+        throw error;
+      }
       const b = await r.text();
       fs.writeFileSync(key, b);
       return json ? parseLoose(b, !!range) : b;
     } catch (e) {
-      if (i === 4) throw e;
-      await sleep(800 * (i + 1));
+      if (i === 6) throw e;
+      const backoff = Math.min(30000, 1000 * 2 ** i);
+      await sleep(Math.max(backoff, e.retryAfterMs || 0));
     }
   }
 }
@@ -136,12 +149,12 @@ const slug = (t) =>
   '-' +
   crypto.createHash('sha1').update(t).digest('hex').slice(0, 6);
 // runs fn over items with limited parallelism, a failing item becomes { error } in its slot instead of aborting the others
-async function pool(items, fn) {
+async function pool(items, fn, limit = concurrency) {
   let next = 0,
     done = 0;
   const results = [];
   await Promise.all(
-    Array.from({ length: concurrency }, async () => {
+    Array.from({ length: Math.min(items.length, Math.max(1, limit)) }, async () => {
       while (next < items.length) {
         const k = next++;
         try {
@@ -204,8 +217,11 @@ const lock =
 const names = {};
 const need = queries.filter((t) => !(t.q in lock));
 console.log('name lookups: locked', queries.length - need.length, 'to fetch', need.length);
+// Keep this API queue deliberately serial: the text downloads below use the
+// normal parallel pool, but bursty name lookups trigger HTTP 429 on clean runners.
 const lookups = await pool(need, async (t) => {
   const info = await fetchCached('https://www.sefaria.org/api/name/' + encodeURIComponent(t.q));
+  await sleep(750);
   if (!info) {
     names[t.q] = { missing: true };
     return;
@@ -216,7 +232,7 @@ const lookups = await pool(need, async (t) => {
       collection: true,
       completions: (info.completions || []).filter((x) => x !== t.name && x !== t.q),
     };
-});
+}, 1);
 const failedLookups = lookups
   .map((r, i) => (r && r.error ? need[i].q + ': ' + r.error : null))
   .filter(Boolean);
