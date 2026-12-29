@@ -66,9 +66,8 @@ async function main() {
   const priorityPath = path.join(root, 'docs/library-expansion/SEFARIA-PRIORITY-BATCH-01.csv');
   const outDir = path.resolve(argValue(args, '--out-dir') || path.join(root, 'docs/library-expansion'));
 
-  // Use the same live export bucket as the production text builder. The GitHub mirror can lag
-  // the nightly export and must not be treated as the authoritative discovery index.
-  const sourceUrl = 'https://storage.googleapis.com/sefaria-export/json/books.json';
+  const sourceLock = JSON.parse(fs.readFileSync(path.join(root, 'scripts/research/source-locks.json'), 'utf8')).sefariaBooksIndex;
+  const sourceUrl = 'https://raw.githubusercontent.com/Sefaria/Sefaria-Export/' + sourceLock.commit + '/' + sourceLock.file;
   const response = await fetch(sourceUrl, { signal: AbortSignal.timeout(180000) });
   if (!response.ok) throw new Error('Sefaria live books.json download failed: HTTP ' + response.status);
   const sourceText = await response.text();
@@ -149,10 +148,11 @@ async function main() {
 
   const summary = {
     generated_at: new Date().toISOString(),
-    source: 'Sefaria live export bucket books.json',
+    source: 'Sefaria-Export books.json at pinned Git commit',
     source_url: sourceUrl,
     source_sha256: sourceHash,
     source_generated_at: sourceIndex.generated_at || '',
+    source_commit: sourceLock.commit,
     source_rows: sourceIndex.books.length,
     distinct_normalized_titles: groups.size,
     iyun_inventory_titles: inventoryRows.length,
