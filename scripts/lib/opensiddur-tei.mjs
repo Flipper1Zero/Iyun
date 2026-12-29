@@ -29,9 +29,9 @@ export function classifyTeiLicense(name, url = '') {
   const value = (String(name || '') + ' ' + String(url || '')).toLowerCase();
   if (/all rights reserved|copyright|proprietary|fair use|permission required/.test(value)) return 'restricted';
   if (/cc0|public domain|public-domain|pd0|united states government work/.test(value)) return 'public-domain-or-cc0';
-  if (/by[-\\s]?nc|attribution[-\\s]*non.?commercial|non.?commercial/.test(value)) return 'non-commercial';
-  if (/by[-\\s]?sa|attribution[-\\s]*share.?alike|share.?alike/.test(value)) return 'cc-by-sa';
-  if (/creativecommons\\.org\\/licenses\\/by\\//.test(value) || /cc[-\\s]?by\\b|creative commons attribution/.test(value)) return 'cc-by';
+  if (/by[-\s]?nc|attribution[-\s]*non.?commercial|non.?commercial/.test(value)) return 'non-commercial';
+  if (/by[-\s]?sa|attribution[-\s]*share.?alike|share.?alike/.test(value)) return 'cc-by-sa';
+  if (/creativecommons\.org\/licenses\/by\//.test(value) || /cc[-\\s]?by\\b|creative commons attribution/.test(value)) return 'cc-by';
   if (!value.trim()) return 'unknown';
   return 'other';
 }
@@ -73,8 +73,8 @@ export function parseTeiProject(indexXml, slug) {
   const urn = tagValues(xml, 'idno').find((x) => /type=["']urn["']/i.test(x.attrs))?.text || '';
   const authors = tagValues(xml, 'author').map((x) => x.text).filter(Boolean);
   const contributors = tagValues(xml, 'name').map((x) => x.text).filter(Boolean);
-  const dateTags = [...xml.matchAll(/<tei:date\\b([^>]*)>/gi)].map((m) => ({
-    year: Number(/\\bwhen=["'](\\d{4})[^"']*["']/i.exec(m[1])?.[1] || 0),
+  const dateTags = [...xml.matchAll(/<tei:date\b([^>]*)>/gi)].map((m) => ({
+    year: Number(/\bwhen=["'](\d{4})[^"']*["']/i.exec(m[1])?.[1] || 0),
     type: attr(m[1], 'type').toLowerCase(),
   }));
   const sourceDate = dateTags.find((x) => x.year && !/accessed|modified|updated|created|retrieved/.test(x.type));
