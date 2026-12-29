@@ -495,6 +495,7 @@ window.IYUN_CATALOG = {
       "group": "Rishonim",
       "books": [
         "Derashot HaRan",
+        "Duties of the Heart",
         "Eight Chapters",
         "Sefer Kuzari",
         "Minhat Kenaot",
@@ -505,7 +506,6 @@ window.IYUN_CATALOG = {
       "group": "Acharonim",
       "books": [
         "Nefesh HaChaim",
-        "Duties of the Heart",
         "Maharal",
         "Rav Kook",
         "Yom-Tov Lipman Heller",
