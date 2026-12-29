@@ -589,7 +589,9 @@ function splitIntoParts(rec, title) {
   let current = [],
     size = 0;
   for (const k of keys) {
-    const sz = JSON.stringify(rec.he[k]).length + JSON.stringify(rec.en?.[k] || '').length;
+    const sz =
+      Buffer.byteLength(JSON.stringify(rec.he[k]), 'utf8') +
+      Buffer.byteLength(JSON.stringify(rec.en?.[k] || ''), 'utf8');
     if (size + sz > 12e6 && current.length) {
       groups.push(current);
       current = [];
@@ -644,7 +646,7 @@ async function buildBook(title) {
     schema?.schema?.addressTypes?.[0] || (rec.categories.includes('Talmud') ? 'Talmud' : '');
   rec.outline = outlineOf(rec.he, rec.en, rec.addr === 'Talmud');
   let body = JSON.stringify(rec);
-  if (body.length > 18e6 && rec.he) {
+  if (Buffer.byteLength(body, 'utf8') > 18e6 && rec.he) {
     splitIntoParts(rec, title);
     body = JSON.stringify(rec);
   }
