@@ -108,7 +108,7 @@ jobs:
           path: ${{ runner.temp }}/iyun-sefaria-index/
           retention-days: 7
           if-no-files-found: warn
-      - name: Audit Sefaria version licenses for priority batch
+      - name: Audit exact Sefaria export version metadata for priority batch
         if: startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch'
         run: node scripts/research/audit-sefaria-versions.mjs --out-dir "$RUNNER_TEMP/iyun-sefaria-rights"
       - name: Upload Sefaria version rights audit
