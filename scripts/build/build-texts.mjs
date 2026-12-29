@@ -558,6 +558,7 @@ async function loadHebrew(entry, rec) {
     license: (m.license || '').trim(),
     source: m.versionSource || j.versionSource || '',
   };
+}
 // Count only alignment regressions that the corpus gate checks: English-only slots and
 // array/object shape mismatches. Hebrew-only slots are translation coverage, not alignment.
 function alignmentMismatches(he, en) {
