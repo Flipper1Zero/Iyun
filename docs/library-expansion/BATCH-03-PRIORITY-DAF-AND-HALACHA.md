@@ -20,6 +20,10 @@ This batch adds five high-value titles to the catalog. They are not treated as s
 
 Additional reference: https://www.sefaria.org/Siftei_Kohen_on_Shulchan_Arukh%2C_Yoreh_De%27ah.246.6.1?lang=he&with=About
 
+| Nishmat Adam | Commentaries → Halacha | Sefaria's source edition is Chayei Adam, Warsaw 1888, marked Public Domain | Import if the exact Nishmat Adam index/version metadata passes the rights gate |
+
+Additional reference: https://www.sefaria.org/Nishmat_Adam.68.1?lang=he&with=About
+
 ## Why these are priorities
 
 - Maharsha's Chidushei Agadot and Chidushei Halachot are frequently used alongside the Vilna Gemara. They materially improve the commentary layer rather than merely adding unrelated shelf titles.
