@@ -807,7 +807,23 @@ window.IYUN_CATALOG = {
         "Siftei Kohen on Shulchan Arukh, Yoreh De'ah",
         "Turei Zahav on Shulchan Arukh, Orach Chayim",
         "Biur Halacha",
-        "Nishmat Adam"
+        "Nishmat Adam",
+        "Chayyei Adam",
+        "Netivot HaMishpat, Beurim on Shulchan Arukh, Choshen Mishpat",
+        "Netivot HaMishpat, Hidushim on Shulchan Arukh, Choshen Mishpat",
+        "Beur HaGra on Shulchan Arukh, Choshen Mishpat",
+        "Chatam Sofer on Shulchan Arukh, Choshen Mishpat",
+        "Haggahot Imrei Barukh on Shulchan Arukh, Choshen Mishpat",
+        "Me'irat Einayim on Shulchan Arukh, Choshen Mishpat",
+        "Kessef HaKodashim on Shulchan Arukh, Choshen Mishpat",
+        "Pitchei Teshuva on Shulchan Arukh, Choshen Mishpat",
+        "Pitchei Teshuva on Shulchan Arukh, Even HaEzer",
+        "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah",
+        "Rabbi Akiva Eiger on Shulchan Arukh, Choshen Mishpat",
+        "Rabbi Akiva Eiger on Shulchan Arukh, Even HaEzer",
+        "Rabbi Akiva Eiger on Shulchan Arukh, Orach Chayim",
+        "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah",
+        "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah"
       ]
     },
     {
@@ -817,7 +833,20 @@ window.IYUN_CATALOG = {
         "Gra",
         "Meir Ayin",
         "Notes and Corrections on Midrash Aggadah",
-        "Yaakov Emden"
+        "Yaakov Emden",
+        "Beur HaRadal on Pirkei DeRabbi Eliezer",
+        "Matnot Kehunah on Bamidbar Rabbah",
+        "Matnot Kehunah on Bereshit Rabbah",
+        "Matnot Kehunah on Devarim Rabbah",
+        "Matnot Kehunah on Eichah Rabbah",
+        "Matnot Kehunah on Esther Rabbah",
+        "Matnot Kehunah on Kohelet Rabbah",
+        "Matnot Kehunah on Ruth Rabbah",
+        "Matnot Kehunah on Shemot Rabbah",
+        "Matnot Kehunah on Shir HaShirim Rabbah",
+        "Matnot Kehunah on Vayikra Rabbah",
+        "Notes and Corrections on Midrash Lekach Tov",
+        "Notes and Corrections on Midrash Lekach Tov on Esther"
       ]
     },
     {
@@ -826,7 +855,8 @@ window.IYUN_CATALOG = {
         "Gra",
         "Pri Yitzhak",
         "Ramban",
-        "Saadia Gaon"
+        "Saadia Gaon",
+        "Ketem Paz on Zohar"
       ]
     },
     {
