@@ -4,7 +4,16 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 const source = fs.readFileSync(new URL('../../src/js/library.js', import.meta.url), 'utf8');
 const window = {};
-vm.runInNewContext(source, { window, fetch: async () => ({ ok: false, status: 404 }) });
+const partFiles = new Map();
+vm.runInNewContext(source, {
+  window,
+  fetch: async (url) => {
+    const match = /texts\\/b\\/([^/]+)\\.json$/.exec(url);
+    if (match && partFiles.has(match[1]))
+      return { ok: true, json: async () => partFiles.get(match[1]) };
+    return { ok: false, status: 404 };
+  },
+});
 const lib = window.IYUN_LIB;
 const P = (h, e) => JSON.parse(JSON.stringify(lib.pair(h, e)));
 // the case that was wrong: hebrew slot 1 is empty, english has a line for it
@@ -86,4 +95,16 @@ assert.deepEqual(s.he, []);
 assert.deepEqual(s.en, ['A', 'B']);
 s = await sec(['a', 'b', 'c'], ['A', 'B', 'C']);
 assert.equal(s.he.length, 3, 'aligned text is unchanged');
-console.log('section slots ok');
+// Array-shaped books use outline indexes rather than dict paths. Split arrays store
+// the indexed section in a part object; the reader must load that part before pairing.
+partFiles.set('beityosef.p1', {
+  he: { '0': ['he one', 'he two'] },
+  en: { '0': ['en one', 'en two'] },
+});
+const splitSection = JSON.parse(JSON.stringify(await lib.section({
+  title: 'Beit Yosef', he: null, en: null, hasHe: true, hasEn: true,
+  parts: { '0': 'beityosef.p1' },
+}, { id: '1', i: 0 })));
+assert.deepEqual(splitSection.he, ['he one', 'he two']);
+assert.deepEqual(splitSection.en, ['en one', 'en two']);
+console.log('section slots and split-array parts ok');
