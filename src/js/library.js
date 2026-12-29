@@ -175,6 +175,10 @@
       if (item.pk && rec.parts) {
         const p = await part(rec.parts[item.pk[0]]);
         root = p[lang];
+      } else if (item.i != null && rec.parts?.[String(item.i)]) {
+        // Array-shaped books (for example Beit Yosef) use an outline index instead of a dict path.
+        const p = await part(rec.parts[String(item.i)]);
+        root = p[lang];
       }
       if (root == null) return undefined;
       let n = item.all ? root : item.pk ? at(root, item.pk) : root;
