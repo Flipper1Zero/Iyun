@@ -16,9 +16,9 @@
 
 | Tier | Candidates | Meaning |
 |---|---:|---|
-| P1-core | 4035 | Core Torah learning categories: Tanakh, Talmud, Mishnah, Tosefta, Halacha, Midrash, Chassidus, Musar, liturgy and responsa |
-| P2-important | 219 | Jewish thought, Kabbalah, Second Temple and reference works |
-| P3-specialist | 0 | Remaining specialist or less common categories |
+| P1-curated | 49 | Explicit first-batch shortlist selected for common learning use |
+| P2-corpus-review | 4191 | Major Torah categories requiring alias, work/volume and commentary reconciliation |
+| P3-specialist | 14 | Remaining specialist or less common categories |
 
 ## Important limitations
 
@@ -87,3 +87,10 @@
 6. Keep all other candidates in the acquisition backlog with explicit hold reasons.
 
 The accompanying CSV preserves every unmatched normalized title candidate, source categories, available languages, version count, sample URLs, and an explicit unreviewed rights state.
+
+
+## Curated first batch
+
+The first batch is now a separate 49-title shortlist in `SEFARIA-PRIORITY-BATCH-01.csv`. It spans Bavli Rishonim, major halachic commentaries, Chassidus, Kabbalah, Midrash, Musar, Jewish thought and Tanakh commentary. One additional desired work, Chayei Adam, was not found in this Sefaria index and remains a cross-source discovery task.
+
+The broader candidate tiers are intentionally not a claim that every candidate is a missing independent sefer. P2 includes many individual commentary volumes and subdivisions; these must be canonicalized before they contribute to unique-work counts.
