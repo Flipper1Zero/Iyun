@@ -1,61 +1,83 @@
 # Iyun generated library baseline
 
 **Snapshot:** 2026-12-29 04:23:39 UTC  
-**Source:** GitHub Actions CI library artifact for PR #330 (docs-only branch; app source inherited main). This is a reproducible CI build snapshot, not a live-host capture.
+**Source:** GitHub Actions CI library artifact for PR #330 (documentation-only branch; application source inherited main). This is a reproducible build snapshot, not a direct live-host capture.
 
 ## Counts
 
 | Measure | Count |
 |---|---:|
-| Catalog Entries | 501 |
-| Name Resolution Queries | 1,856 |
-| Generated Title Index Entries | 2,210 |
-| Generated Book Json Files | 2,212 |
-| Bavli Tractates In Daf Index | 36 |
-| Daf Amud Records | 5,224 |
-| Catalog Entries Marked Unavailable | 13 |
-| Commentary Index Keys | 234 |
-| Titles With Hebrew | 2,203 |
-| Titles With English | 975 |
-| Titles With Both | 969 |
-| Titles Hebrew Only | 1,234 |
-| Titles English Only | 6 |
-| Titles With Neither | 1 |
-| Hebrew Text Segments | 1,190,767 |
-| English Text Segments | 327,174 |
-| Candidate Acquisition Works | 181 |
-| Resource Register Rows | 875 |
-| Github Discovery Rows | 1,534 |
+| Top-level catalog entries | 501 |
+| Name-resolution queries | 1,856 |
+| Generated title-index entries | 2,210 |
+| Generated book JSON files (includes split parts) | 2,212 |
+| Bavli tractates in daf index | 36 |
+| Daf/amud records | 5,224 |
+| Catalog entries marked unavailable | 13 |
+| Commentary-index keys | 234 |
+| Titles with Hebrew text | 2,203 |
+| Titles with English text | 975 |
+| Titles with both languages | 969 |
+| Hebrew only | 1,234 |
+| English only | 6 |
+| Neither language has text | 1 |
+| Hebrew text segments | 1,190,767 |
+| English text segments | 327,174 |
+| Expansion candidates in initial backlog | 181 |
+| Resource-register references from the seven-pass report | 875 |
+| Distinct exact URLs in resource register | 769 |
+| GitHub discovery repositories | 1,534 |
 
 ## Daf layer coverage
 
 | Layer | Amud records with data | Missing |
 |---|---:|---:|
-| Mishnah | 216 | 5,008 |
+| Mishnah at the head of the amud | 216 | 5,008 |
 | Gemara | 5,212 | 12 |
 | Rashi | 5,204 | 20 |
 | Tosafot | 5,038 | 186 |
-| Translations | 5,224 | 0 |
+| Translation entries | 5,224 | 0 |
+
+189 amud records lack at least one of Rashi or Tosafot. These are source-coverage gaps, not permission to synthesize replacement commentary.
+
+## Production rights policy calculation
+
+The deployment workflow sets `IYUN_PRODUCTION=1` and `IYUN_RIGHTS_POLICY=allow-nc`. Applying the repository's current `rights-lib.mjs` rules and explicit `rights-holds.json` holds to this exact generated snapshot gives:
+
+| Unit | Ship | Withhold | Strip English |
+|---|---:|---:|---:|
+| Indexed book titles | 2,017 | 192 | 1 |
+| Split book-part files (inherited from parent edition) | 2 | 0 | 0 |
+| Daf/tractate files | 35 | 1 | 0 |
+| **Total release records** | **2,054** | **193** | **1** |
+
+The 192 withheld book titles have Hebrew edition rights classified as unknown under the current policy. The withheld daf is Tamid: its Rashi and Tosafot source fields are absent/unknown. One English layer is stripped by an explicit hold. These are calculated release-policy outcomes, not a direct live-site observation.
+
+The CI artifact's own rights manifest is a non-production `transition` build (production=false): it records 2,247 ship, 1 strip-en, 0 withhold across 2,248 release records. Do not confuse that CI manifest with the production `allow-nc` calculation above.
 
 ## Important interpretation
 
-- 2,210 generated title-index entries are not automatically 2,210 unique authored works: a title can be a volume, commentary, translation or edition. The CSV preserves edition-level metadata and needs canonical work reconciliation.
+- 2,210 generated title-index entries are not automatically 2,210 unique authored works. A title can represent a volume, commentary, translation, or edition. The master CSV is an edition/title inventory; canonical work deduplication is still required.
 - 975 titles have English text; 969 have both Hebrew and English; 1,234 have no English segments. This is title coverage, not a word-level alignment quality score.
-- 189 amud records lack either Rashi or Tosafot; the layer counts above distinguish them. Missing material must be sourced and rights-checked, not filled by generation.
-- The build reports 13 unavailable catalog entries; preserve these as known gaps and investigate exact sources.
-- Rights are not inferred from raw license strings. Production publication must follow the repository rights manifest and exact edition policy.
+- The 501 catalog entries are menu entries, while 2,210 is the generated title index. Neither is a count of unique authored works.
+- The build reports 13 unavailable catalog entries. Keep them in the gap backlog.
+- The initial 181 candidates are a seed list. Exact/alias matching finds 2 present, 13 possible matches, and 166 not found by the preliminary title matcher. “Not found” is not proof of absence until title variants, collections, volumes, and commentaries are reconciled.
+- The 875 research-register rows include repeated references across passes; there are 769 distinct exact URLs. They are not 875 approved integrations.
+- The GitHub discovery inventory preserves all 1,534 repositories from the December 28 search snapshot, including empty, forked, abandoned, unlicensed, uncertain, and off-topic results. This is not a census of GitHub or a code/security audit.
+
+## Files in this folder
+
+- `MASTER-INVENTORY.csv`: 2,210 generated title records with language, segment, edition and license metadata.
+- `ACQUISITION-BACKLOG.csv`: 181 candidate works, preliminary title matching, and unverified rights status.
+- `RESEARCH-RESOURCE-REGISTER.csv`: 875 tool/dataset/platform references from the seven-pass report.
+- `GITHUB-RESEARCH-INVENTORY.csv`: all 1,534 repository discovery rows.
+- `RIGHTS-BASELINE.md`: rights-class and source-policy detail.
+- `CATEGORY-COVERAGE.md`: menu category coverage and known limitations.
 
 ## Limits
 
-- This artifact is a CI build for the docs-only PR branch, not a fresh deployment or a direct live-host download.
-- The rights manifest was not included in the CI artifact; raw source license labels do not equal publication decisions.
-- Catalog title matches are preliminary; possible matches require human reconciliation.
-- Resource-register rows preserve report leads; reported license signals are not independently reverified.
-- The GitHub discovery inventory is the December 28 search snapshot and is not a census of GitHub.
-
-## Files
-
-- `MASTER-INVENTORY.csv`: 2,210 generated text titles with edition, language and segment metadata.
-- `ACQUISITION-BACKLOG.csv`: 160 candidate works from the expansion taxonomy, with preliminary matching only.
-- `RESEARCH-RESOURCE-REGISTER.csv`: linked tools, datasets and platforms retained from the seven-pass research report.
-- `GITHUB-RESEARCH-INVENTORY.csv`: parsed expanded GitHub discovery inventory; check row count against the source report before treating it as complete.
+- This is a fresh CI build from the current PR branch, whose application code is unchanged from the main base commit. It is not a direct production R2 capture.
+- Category-level generated coverage still needs a deterministic catalog-to-title join; do not infer exact category completeness from broad Sefaria tags.
+- Candidate matching is preliminary and must be manually reconciled.
+- The rights-policy totals above are computed using the current rights implementation and holds; run the production build before any deployment to regenerate the authoritative release manifest.
+- No new texts have been imported or published by this inventory work.
