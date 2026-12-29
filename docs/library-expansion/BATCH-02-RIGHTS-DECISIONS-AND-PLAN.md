@@ -80,3 +80,9 @@ These are the specific Hebrew version files whose metadata was cleared for this 
 - Sefer HaIkkarim — CC-BY: https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Sefer%20HaIkkarim/Hebrew/Sefer%20Ha-%27ikkarim.json
 - Targum Jonathan on Leviticus — Public Domain: https://storage.googleapis.com/sefaria-export/json/Tanakh/Targum/Targum%20Jonathan/Torah/Targum%20Jonathan%20on%20Leviticus/Hebrew/Targum%20Jonathan%20on%20Leviticus.json
 - Targum Jonathan on Numbers — Public Domain: https://storage.googleapis.com/sefaria-export/json/Tanakh/Targum/Targum%20Jonathan/Torah/Targum%20Jonathan%20on%20Numbers/Hebrew/Targum%20Jonathan%20on%20Numbers.json
+
+## Index-wide expansion queue
+
+The same successful run's pinned Sefaria index audit found 6,468 distinct normalized Sefaria titles, compared with 2,267 Iyun inventory titles. It produced 4,201 unmatched candidates: 19 curated P1 candidates, 4,168 P2 corpus-review candidates, and 14 P3 specialist candidates. These are not 4,201 confirmed missing works; aliases, editions, parent/volume structures, and duplicate works still need reconciliation.
+
+The next passes should start with the 19 curated P1 candidates, then review major corpus families (Bavli and Yerushalmi commentaries, Mishnah/Tosefta, Halacha, Tanach commentaries, Midrash, Chassidut, Kabbalah, and liturgy) in grouped batches. Do not bulk-add all P2 candidates: many are commentaries, volume records, edition variants, or narrow specialist works.
