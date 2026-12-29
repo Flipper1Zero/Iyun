@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { commentaryCoverage, countComments, marginCoverage, summarizeDaf, summarizeTractate } from '../../scripts/research/audit-daf-commentary-coverage.mjs';
 
 const d = { dafEn: '2a', gemara: 'גמרא', rashi: [{ dh: 'א', text: ' פירוש' }, { text: 'עוד' }], tosafot: [], rashiName: '' };
@@ -29,4 +32,22 @@ const margins = marginCoverage([], ['Berakhot']);
 assert.equal(margins.length, 1);
 assert.equal(margins[0].status, 'no imported margin file');
 
-console.log('daf commentary coverage helpers: 12 checks passed');
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'iyun-margin-test-'));
+try {
+  const lower = path.join(temp, 'berakhot.json');
+  const upper = path.join(temp, 'Berakhot.json');
+  fs.writeFileSync(lower, JSON.stringify({ tractate: 'berakhot', dapim: { '2a': { refs: ['a'] } } }));
+  fs.writeFileSync(upper, JSON.stringify({ tractate: 'Berakhot', dapim: { '2a': { refs: ['a', 'b'] }, '2b': { refs: ['c'] } } }));
+  const canonical = marginCoverage([lower, upper], ['Berakhot'], {
+    berakhot: 'Berakhot',
+  });
+  assert.equal(canonical.length, 1);
+  assert.equal(canonical[0].tractate, 'Berakhot');
+  assert.equal(canonical[0].status, 'imported');
+  assert.equal(canonical[0].amudCount, 2);
+  assert.equal(canonical[0].markerCount, 3);
+} finally {
+  fs.rmSync(temp, { recursive: true, force: true });
+}
+
+console.log('daf commentary coverage helpers: 18 checks passed');
