@@ -65,3 +65,18 @@ The builder continues to fail closed on unresolved source lookups. Sefaria 429 a
 - The exact per-version audit is retained in GitHub Actions artifact `iyun-sefaria-version-rights` from run #1250.
 - The index-wide candidate audit is retained in artifact `iyun-sefaria-index-audit` from run #1250.
 
+
+## Exact selected Hebrew version JSON files
+
+These are the specific Hebrew version files whose metadata was cleared for this batch:
+
+- Chayyei Adam — Public Domain, Vilna 1843: https://storage.googleapis.com/sefaria-export/json/Halakhah/Chayyei%20Adam/Hebrew/Chayei%20Adam%2C%20Vilna%2C%201843.json
+- Likkutei Torah — CC-BY-NC, Kehot Publication Society: https://storage.googleapis.com/sefaria-export/json/Chasidut/Chabad/Likkutei%20Torah/Hebrew/Kehot%20Publication%20Society.json
+- Torah Ohr — CC-BY-NC, Kehot Publication Society: https://storage.googleapis.com/sefaria-export/json/Chasidut/Chabad/Torah%20Ohr/Hebrew/Kehot%20Publication%20Society.json
+- Sefer HaMiddot — Public Domain, Sefer HaMidot / rabenubook: https://storage.googleapis.com/sefaria-export/json/Chasidut/Breslov/Sefer%20HaMiddot/Hebrew/Sefer%20HaMidot%20--%20rabenubook.json
+- Likutei Halakhot — CC-BY-NC, Breslov Research Institute 2019: https://storage.googleapis.com/sefaria-export/json/Chasidut/Breslov/Likutei%20Halakhot/Hebrew/Likutey%20Halakhot%2C%20Breslov%20Research%20Institute.%20Jerusalem-New%20York%2C%202019.json
+- Guide for the Perplexed — Public Domain, Ibn Tibbon Hebrew translation: https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Guide%20for%20the%20Perplexed/Hebrew/Moreh%20Nevuchim%2C%20translated%20by%20Ibn%20Tibon.json
+- Akeidat Yitzchak — Public Domain, Pressburg 1849: https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Akeidat%20Yitzchak/Hebrew/Akeidat%20Yitzchak%2C%20Pressburg%201849.json
+- Sefer HaIkkarim — CC-BY: https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Sefer%20HaIkkarim/Hebrew/Sefer%20Ha-%27ikkarim.json
+- Targum Jonathan on Leviticus — Public Domain: https://storage.googleapis.com/sefaria-export/json/Tanakh/Targum/Targum%20Jonathan/Torah/Targum%20Jonathan%20on%20Leviticus/Hebrew/Targum%20Jonathan%20on%20Leviticus.json
+- Targum Jonathan on Numbers — Public Domain: https://storage.googleapis.com/sefaria-export/json/Tanakh/Targum/Targum%20Jonathan/Torah/Targum%20Jonathan%20on%20Numbers/Hebrew/Targum%20Jonathan%20on%20Numbers.json
