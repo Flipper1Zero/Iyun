@@ -31,7 +31,7 @@ export function classifyTeiLicense(name, url = '') {
   if (/cc0|public domain|public-domain|pd0|united states government work/.test(value)) return 'public-domain-or-cc0';
   if (/by[-\s]?nc|attribution[-\s]*non.?commercial|non.?commercial/.test(value)) return 'non-commercial';
   if (/by[-\s]?sa|attribution[-\s]*share.?alike|share.?alike/.test(value)) return 'cc-by-sa';
-  if (/creativecommons\.org\/licenses\/by\//.test(value) || /cc[-\\s]?by\\b|creative commons attribution/.test(value)) return 'cc-by';
+  if (/creativecommons\.org\/licenses\/by\//.test(value) || /cc[-\s]?by\b|creative commons attribution/.test(value)) return 'cc-by';
   if (!value.trim()) return 'unknown';
   return 'other';
 }
