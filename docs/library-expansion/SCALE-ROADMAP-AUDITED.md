@@ -41,3 +41,6 @@ The following seven titles are absent from the post-336 inventory (also checked 
 - Sefer HaIkkarim — Sefer Ha-'ikkarim; CC-BY.
 
 Beit Yosef consists of multiple separately licensed component editions; defer until coverage and merge provenance can be verified. The ten remaining missing priority works have no allow-nc-eligible Hebrew edition in the audited headers; keep them in the acquisition queue, not public imports. No assumption that English-only coverage substitutes for a Hebrew edition.
+
+## Daf gap implementation
+The 184 observed missing-layer pages now get an automated triage comparing identical amud slots in the prefilter source book and public rights-filtered book. It labels reader-layer candidates, rights-withheld sources, missing source/index candidates, unexpected source shapes, or empty-source pages that require printed-edition review. A positive source match is not a license to reconstruct a page; fix only after checking intended edition, structure and actual output. The triage is exported as DAF-GAP-TRIAGE.csv in the existing artifact.
