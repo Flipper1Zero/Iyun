@@ -138,3 +138,17 @@ The 181 Tosafot gaps are distributed across Berakhot (12), Shabbat (9), Eruvin (
 Ein Mishpat margin coverage had a normalization defect in the first report: it emitted duplicate case variants (60 rows for 37 tractates), incorrectly marking existing lowercase files as missing when the tractate key differed in case. The audit helper has now been fixed to normalize canonical tractate IDs and deduplicate. A regression test covers mixed-case duplicate files. The next CI run must regenerate the corrected margin report before we publish its final coverage count.
 
 The margin report's absence means no imported Iyun margin file was found, not that the printed Vilna page lacks those references.
+
+
+## Current reproducible priority edition-rights audit — CI run 52538127291
+
+The corrected workflow reads `books.json` from the Sefaria-Export repository at pinned commit `b271cadec2cb978599a7742a7626eefc37a41cfa`; text JSON files continue to be downloaded from the public GCS bucket. The earlier GCS `books.json` URL returned HTTP 404 and has been replaced with the repository's documented raw GitHub index URL.
+
+The run fetched 340 exact Hebrew/English version JSON headers for the 50 curated titles, with zero metadata errors:
+- 131 Public Domain / CC0 / CC BY / CC BY-SA versions.
+- 7 CC BY-NC versions.
+- 202 unknown/restricted versions.
+- 37 titles have at least one sampled open Hebrew and English edition.
+- 13 titles have an indexed Hebrew version but no sampled open Hebrew edition; all 13 have an open English version. They remain English-only candidates pending text completeness review, with Hebrew withheld.
+
+See `SEFARIA-PRIORITY-BATCH-01-RIGHTS-FINDINGS.md` for the title-level decision summary. This metadata audit does not establish completeness, edition fidelity or Hebrew/English alignment.

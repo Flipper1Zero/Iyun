@@ -35,6 +35,10 @@ assert.equal(classifyTeiLicense('CC BY-NC-SA 4.0'), 'non-commercial');
 assert.equal(classifyTeiLicense('All Rights Reserved'), 'restricted');
 assert.equal(classifyTeiLicense(''), 'unknown');
 assert.equal(projectKind('machzor-expanded', 'Expanded Machzor'), 'machzor');
+assert.equal(projectKind('chumash-opensiddur-he', 'חֻמָּשׁ'), 'tanakh-or-chumash');
+assert.equal(projectKind('selichoth-asher-1912-opensiddur-he', 'Asher Selichoth'), 'selichot');
+assert.equal(projectKind('siddur-expanded-opensiddur-he', 'סידור אשכנז מורחב'), 'siddur');
+assert.equal(projectKind('piyyut-opensiddur-he', 'Piyyut'), 'piyyut');
 assert.equal(normalizeTeiTitle('סִדּוּר אַשְׁכְּנַז'), normalizeTeiTitle('סדור אשכנז'));
 assert.equal(stripXmlText('<tei:p>one <tei:hi>two</tei:hi> &amp; three</tei:p>'), 'one two & three');
 assert.equal(classifyTeiReadiness({ license_class: 'unknown' }), 'rights-review-hold');
@@ -42,4 +46,4 @@ assert.equal(classifyTeiReadiness({ license_class: 'cc-by-sa', content_files: 0,
 assert.equal(classifyTeiReadiness({ license_class: 'cc-by-sa', content_files: 3, text_chars: 1000, text_elements: 10, publication_year: 1949, transclusion_count: 0 }), 'text-present-source-rights-review');
 assert.equal(classifyTeiReadiness({ license_class: 'public-domain-or-cc0', content_files: 3, text_chars: 1000, text_elements: 10, publication_year: 1890, transclusion_count: 0 }), 'human-text-review');
 
-console.log('Open Siddur TEI metadata and rights checks: 17 passed');
+console.log('Open Siddur TEI metadata and rights checks: 21 passed');

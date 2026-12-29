@@ -43,7 +43,7 @@ export function normalizeTeiTitle(value) {
 }
 
 export function projectKind(slug, title = '') {
-  const value = (String(slug || '') + ' ' + String(title || '')).toLowerCase();
+  const value = (String(slug || '') + ' ' + String(title || '')).toLowerCase().replace(/opensiddur/g, '');
   if (/siddur|prayer.?book|tefill/.test(value)) return 'siddur';
   if (/machzor|mahzor/.test(value)) return 'machzor';
   if (/haggad/.test(value)) return 'haggadah';

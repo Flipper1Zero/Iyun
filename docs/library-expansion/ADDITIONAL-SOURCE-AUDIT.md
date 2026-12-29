@@ -83,3 +83,14 @@ Implement an additional-source discovery register, not a bulk scraper:
 - CI tests for fail-closed rights handling and attribution completeness.
 
 No bulk text import should be enabled by these discovery adapters until exact rights, text completeness and editorial quality have been reviewed.
+
+
+## 6. Executed Open Siddur TEI inventory — 2026-12-29
+
+The first full TEI project inventory is complete. The pinned `opensiddur-projects` snapshot contains 5,750 project headers grouped into 4,562 canonical work identifiers. 5,681 projects contain local text; 833 are in core liturgy/Tanakh/prayer categories. The first candidate filter surfaced 47 unmatched leads for human review, and the title-only matcher found 24 exact Iyun matches. These are source projects and edition/language variants, not 5,750 unique sefarim.
+
+The 47 leads include Asher Selichoth (Hebrew/English), an expanded Siddur Ashkenaz, two historic Haggadah editions, JPS 1917, the Leningrad Codex, Miqra al pi ha-Masorah and individual piyyutim/tehinot. They are not imported yet. The project-kind parser's repository-slug false positive has been fixed and regression-tested.
+
+The complete findings are in `OPENSIDDUR-TEI-FINDINGS.md`; the 47-row extract is retained as a short-lived CI artifact and can be regenerated from the pinned source commit.
+
+NLI metadata discovery has **not** been run yet: its Search API requires an API key. No key is stored in the repository or guessed. The adapter should use a user-provided `NLI_API_KEY` and store bibliographic metadata/rights links only, not manuscript images or OCR.
