@@ -210,7 +210,7 @@ try {
     await page.waitForTimeout(1500);
     const line = await page.$eval('#searchResults [role=group][aria-label="Not in the library"]', (g) => g.innerText).catch(() => '');
     ok('"' + q + '" says it is not in the library yet', /not in the library yet/.test(line), line);
-    const rows = await page.$eval('#searchResults [role=group][aria-label=Books] [role=option]', (a) => a.map((x) => x.innerText.split('\n')[0]));
+    const rows = await page.$$eval('#searchResults [role=group][aria-label=Books] [role=option]', (a) => a.map((x) => x.innerText.split('\n')[0]));
     ok('"' + q + '" shows only books about it', rows.every((t) => /Chafetz Chaim|Chovot|Igros|Minchas Chinuch|Ketzos/.test(t)), JSON.stringify(rows));
   }
   for (const [q, href] of [
