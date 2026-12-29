@@ -807,7 +807,8 @@ window.IYUN_CATALOG = {
         "Siftei Kohen on Shulchan Arukh, Yoreh De'ah",
         "Turei Zahav on Shulchan Arukh, Orach Chayim",
         "Biur Halacha",
-        "Turei Zahav"
+        "Turei Zahav",
+        "Siftei Kohen"
       ]
     },
     {
