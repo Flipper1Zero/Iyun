@@ -9,15 +9,15 @@
 - Distinct normalized title strings: **6,468**.
 - Iyun comparison file: `docs/library-expansion/MASTER-INVENTORY.csv` on `library/10x-expansion-inventory`.
 - Iyun title records compared: **2,214**.
-- Exact normalized title matches: **NaN**.
+- Exact normalized title matches: **2,214**.
 - Candidate titles absent from the exact normalized Iyun title set: **4,254**.
 
 ## Candidate tiers
 
 | Tier | Candidates | Meaning |
 |---|---:|---|
-| P1-curated | 49 | Explicit first-batch shortlist selected for common learning use |
-| P2-corpus-review | 4191 | Major Torah categories requiring alias, work/volume and commentary reconciliation |
+| P1-curated | 50 | Explicit first-batch shortlist selected for common learning use |
+| P2-corpus-review | 4,190 | Major Torah categories requiring alias, work/volume and commentary reconciliation |
 | P3-specialist | 14 | Remaining specialist or less common categories |
 
 ## Important limitations
@@ -91,7 +91,7 @@ The accompanying CSV preserves every unmatched normalized title candidate, sourc
 
 ## Curated first batch
 
-The first batch is now a separate 50-title shortlist in `SEFARIA-PRIORITY-BATCH-01.csv`. It spans Bavli Rishonim, major halachic commentaries, Chassidus, Kabbalah, Midrash, Musar, Jewish thought and Tanakh commentary. One additional desired work, Chayei Adam, was not found in this Sefaria index and remains a cross-source discovery task.
+The first batch is now a separate 50-title shortlist in `SEFARIA-PRIORITY-BATCH-01.csv`. The CI artifact from run 1204 confirms 2,214 exact normalized matches and 4,254 unmatched title candidates; the earlier `NaN` in this narrative was a stale report-generation defect, not the computed audit result. It spans Bavli Rishonim, major halachic commentaries, Chassidus, Kabbalah, Midrash, Musar, Jewish thought and Tanakh commentary. One additional desired work, Chayei Adam, was not found in this Sefaria index and remains a cross-source discovery task.
 
 The broader candidate tiers are intentionally not a claim that every candidate is a missing independent sefer. P2 includes many individual commentary volumes and subdivisions; these must be canonicalized before they contribute to unique-work counts.
 
@@ -109,3 +109,32 @@ The public `TorahApp/TorahLM-download` repository was also inspected. Its README
 This is a second index/format cross-check, not an independent corpus: TorahLM states its text library is sourced from Sefaria. It is useful because individual Markdown files expose upstream edition names, segment counts and license labels in a readable format. It does not grant new rights.
 
 A concrete alias correction: **Chayei Adam** appears in the sources as **Chayyei Adam**. The Hebrew edition is reported as Public Domain, but the edition year is inconsistent between metadata views (1843 vs. 1844) and must be confirmed against Sefaria's version API. Its English community translation has only 93 segments and must not be represented as a complete translation.
+
+
+## First-batch edition-rights audit (CI run 1204)
+
+The exact Sefaria export commit `b271cadec2cb978599a7742a7626eefc37a41cfa` was used to inspect the first 50 curated titles. The audit fetched 340 distinct Hebrew/English version JSON headers:
+
+- 131 versions classified Public Domain / CC0 / CC-BY / CC-BY-SA (open classes).
+- 7 versions classified CC-BY-NC.
+- 202 versions classified unknown or restricted.
+- 50/50 candidate titles had at least one version record in the source index.
+- 0 metadata-fetch errors.
+
+This is an edition-level screening result, not blanket permission for all versions of a work. The source build must select a specific version, preserve its exact license and attribution, and withhold unknown/restricted editions. The two Kehot Hebrew versions (Likkutei Torah and Torah Ohr) are CC-BY-NC in the sampled metadata; they are not automatically cleared for commercial use. Several modern translations are also NC or have unknown rights. Full version-level detail is available in the `iyun-sefaria-version-rights` CI artifact.
+
+## Daf-side and margin coverage audit (CI run 1204)
+
+The post-rights-filter production build contains 5,332 daf/amud records across 37 tractates:
+
+- Rashi or Rashbam: 5,329/5,332 records.
+- Tosafot: 5,151/5,332 records.
+- 181 records lack Tosafot.
+- 3 records lack both Rashi and Rashbam.
+- 184 records lack at least one of those two expected core commentaries.
+
+The 181 Tosafot gaps are distributed across Berakhot (12), Shabbat (9), Eruvin (1), Pesachim (5), Yoma (12), Sukkah (1), Beitzah (4), Taanit (3), Megillah (2), Moed Katan (2), Ketubot (1), Nedarim (19), Sotah (14), Gittin (3), Kiddushin (4), Bava Kamma (2), Bava Batra (8), Sanhedrin (50), Makkot (3), Horayot (11), Zevachim (4), Chullin (2), Bekhorot (1), Arakhin (1), Temurah (1) and Keritot (6). The three Rashi/Rashbam gaps are Makkot (1) and Zevachim (2).
+
+Ein Mishpat margin coverage had a normalization defect in the first report: it emitted duplicate case variants (60 rows for 37 tractates), incorrectly marking existing lowercase files as missing when the tractate key differed in case. The audit helper has now been fixed to normalize canonical tractate IDs and deduplicate. A regression test covers mixed-case duplicate files. The next CI run must regenerate the corrected margin report before we publish its final coverage count.
+
+The margin report's absence means no imported Iyun margin file was found, not that the printed Vilna page lacks those references.
