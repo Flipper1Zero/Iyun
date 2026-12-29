@@ -32,4 +32,4 @@ const selected = chooseClearedHebrewVersion(candidates, metadata);
 assert.equal(selected.entry.versionTitle, 'Primary open fourth');
 assert.equal(selected.kind, 'open');
 
-console.log('Hebrew edition selection: 11 checks passed');
+console.log('Hebrew edition selection: 12 checks passed');
