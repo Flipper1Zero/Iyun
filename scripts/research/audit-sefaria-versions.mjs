@@ -107,8 +107,8 @@ async function main() {
     workstream: r[index.workstream],
   }));
 
-  // Use the same live export bucket as the production text builder; the GitHub mirror can lag.
-  const indexUrl = 'https://storage.googleapis.com/sefaria-export/json/books.json';
+  const sourceLock = JSON.parse(fs.readFileSync(path.join(root, 'scripts/research/source-locks.json'), 'utf8')).sefariaBooksIndex;
+  const indexUrl = 'https://raw.githubusercontent.com/Sefaria/Sefaria-Export/' + sourceLock.commit + '/' + sourceLock.file;
   const indexResponse = await fetch(indexUrl, { signal: AbortSignal.timeout(180000) });
   if (!indexResponse.ok) throw new Error('Sefaria live books.json download failed: HTTP ' + indexResponse.status);
   const sourceText = await indexResponse.text();
