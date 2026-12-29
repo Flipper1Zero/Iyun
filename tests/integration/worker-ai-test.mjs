@@ -25,7 +25,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // stub provider: counts calls, answers with a fixed text and no usage block unless asked
 let providerCalls = 0,
   providerMode = 'ok';
-const stubPort = await freePort();
+const stubPort = (await freePorts(1))[0];
 const stub = http
   .createServer((req, res) => {
     req.resume();
