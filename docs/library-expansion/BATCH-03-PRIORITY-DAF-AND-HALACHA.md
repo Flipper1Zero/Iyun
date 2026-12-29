@@ -3,51 +3,54 @@
 Date: 2026-12-29  
 Branch: `library/rate-limit-and-next-batch`
 
-This batch adds five high-value titles to the catalog. They are not treated as successfully imported until the main library builder resolves their exact Sefaria index, downloads the Hebrew version, records its edition metadata, and passes the normal integrity and rights gates.
+## Catalog changes in this batch
 
-## Added catalog entries
+This batch adds three distinct titles to the catalog:
 
-| Catalog title | Reader location | Candidate Hebrew version evidence | Decision |
+| New title | Reader location | Source/version evidence to verify | Import rule |
 |---|---|---|---|
-| Chidushei Agadot (Maharsha) | Commentaries → Talmud Bavli | Sefaria's Vilna Edition is marked Public Domain | Import if exact index/version metadata agrees |
-| Chidushei Halachot (Maharsha) | Commentaries → Talmud Bavli | Sefaria's Vilna Edition is marked Public Domain | Import if exact index/version metadata agrees |
-| Biur Halacha | Commentaries → Halacha | Sefaria's Hebrew Wikisource version is marked Public Domain | Import if exact index/version metadata agrees |
-| Turei Zahav (Taz) | Commentaries → Halacha | Sefaria's Lemberg editions of Orach Chayim and Yoreh De'ah are marked Public Domain | Import each section/edition only when individually verified |
-| Ben Ish Hai | Halacha → Acharonim | Sefaria's Hebrew Wikisource edition is marked Public Domain | Import if exact index/version metadata agrees |
+| Biur Halacha | Commentaries → Halacha | Sefaria's Hebrew Wikisource version is described as Public Domain | Import only if the resolved version record confirms the license |
+| Nishmat Adam | Commentaries → Halacha | Sefaria page cites Chayei Adam, Warsaw 1888 | Verify the exact index and exact version license; edition date alone is not sufficient |
+| Ben Ish Hai | Halacha → Acharonim | Sefaria's Hebrew Wikisource version is described as Public Domain | Import only if the resolved version record confirms the license |
 
+## Existing works confirmed; do not add duplicate aliases
 
-| Siftei Kohen (Shach) | Commentaries → Halacha | Sefaria's Lemberg 1888 Yoreh De'ah and Lemberg 1898 Choshen Mishpat editions are marked Public Domain | Import only sections whose exact version metadata is Public Domain |
+These were already present in the catalog before this batch. They are included in the research because they are high-priority side-of-daf or practical-halacha works, but this batch does not add duplicate short-name aliases:
 
-Additional reference: https://www.sefaria.org/Siftei_Kohen_on_Shulchan_Arukh%2C_Yoreh_De%27ah.246.6.1?lang=he&with=About
+- Chidushei Agadot (Maharsha) — existing Talmud Bavli commentary entry.
+- Chidushei Halachot (Maharsha) — existing Talmud Bavli commentary entry.
+- Siftei Kohen on Shulchan Arukh, Yoreh De'ah — existing full-title commentary entry (Shach).
+- Turei Zahav on Shulchan Arukh, Orach Chayim — existing full-title commentary entry (Taz).
 
-| Nishmat Adam | Commentaries → Halacha | Sefaria's source edition is Chayei Adam, Warsaw 1888, marked Public Domain | Import if the exact Nishmat Adam index/version metadata passes the rights gate |
+The catalog must use one canonical display entry per work/index. Do not add a shorthand alias beside an existing full-title index unless it is a genuinely distinct Sefaria index.
 
-Additional reference: https://www.sefaria.org/Nishmat_Adam.68.1?lang=he&with=About
+## Why these matter
 
-## Why these are priorities
-
-- Maharsha's Chidushei Agadot and Chidushei Halachot are frequently used alongside the Vilna Gemara. They materially improve the commentary layer rather than merely adding unrelated shelf titles.
+- Maharsha's two commentaries are standard companions to the Vilna Gemara.
 - Biur Halacha adds the Chafetz Chaim's in-depth discussion alongside Mishnah Berurah.
-- Turei Zahav is one of the standard commentaries printed with Shulchan Arukh.
+- Shach and Taz are foundational commentaries printed with Shulchan Arukh.
+- Nishmat Adam adds a major halachic work by the Chayei Adam.
 - Ben Ish Hai adds a major Sephardi halachic work, broadening coverage beyond the Ashkenazi-focused daily-halacha core.
 
 ## Next acquisition queue
 
-The following are valuable but are not being represented as cleared imports in this batch:
+The following are valuable but must not be represented as cleared imports until the exact source/version record is checked:
 
-- Chayei Adam — confirm the exact standalone index/version and its license.
-- Kaf HaChaim — identify a reusable edition; do not assume the underlying author's date makes a modern edition public domain.
+- Chayei Adam — confirm exact standalone index/version and license.
+- Kaf HaChaim — existing catalog coverage is on Orach Chayim; verify tractate/section completeness and the precise version license before expanding.
 - Piskei Teshuvot and Shemirat Shabbat Kehilchata — modern works; require explicit permission or a clearly reusable edition.
-- Pnei Yehoshua, Netivot HaMishpat, Shach, Pri Megadim, and Meiri — confirm exact Sefaria index, volume coverage, and per-version rights before import.
+- Pnei Yehoshua, Netivot HaMishpat, Pri Megadim, and Meiri — confirm exact index, volume/tractate coverage, and per-version rights before import.
 
-## Source and license references
+## Source references
 
-- Chidushei Agadot, Vilna Edition, Public Domain: https://www.sefaria.org/Chidushei_Agadot_on_Sanhedrin.22a.7?lang=he&with=About
-- Chidushei Halachot, Vilna Edition, Public Domain: https://www.sefaria.org/Chidushei_Halachot_on_Bava_Metzia.118a.1?lang=he&with=About
-- Biur Halacha, Public Domain: https://www.sefaria.org/Biur_Halacha.1.5.1?lang=he&with=About
-- Turei Zahav on Shulchan Arukh, Public Domain: https://www.sefaria.org/Turei_Zahav_on_Shulchan_Arukh%2C_Orach_Chayim.1.5?lang=he&with=About
-- Ben Ish Hai, Wikisource version, Public Domain: https://www.sefaria.org/Ben_Ish_Hai%2C_Halachot_1st_Year%2C_Balak%2C_Introduction.3?lang=he&with=About
-- Sefaria's current license guidance: https://help.sefaria.org/hc/en-us/articles/18490043237148-How-to-Find-and-Understand-Licensing-or-Copyright-Information
+- Biur Halacha: https://www.sefaria.org/Biur_Halacha.1.5.1?lang=he&with=About
+- Nishmat Adam: https://www.sefaria.org/Nishmat_Adam.68.1?lang=he&with=About
+- Ben Ish Hai: https://www.sefaria.org/Ben_Ish_Hai%2C_Halachot_1st_Year%2C_Balak%2C_Introduction.3?lang=he&with=About
+- Chidushei Agadot, Vilna Edition: https://www.sefaria.org/Chidushei_Agadot_on_Sanhedrin.22a.7?lang=he&with=About
+- Chidushei Halachot, Vilna Edition: https://www.sefaria.org/Chidushei_Halachot_on_Bava_Metzia.118a.1?lang=he&with=About
+- Turei Zahav: https://www.sefaria.org/Turei_Zahav_on_Shulchan_Arukh%2C_Orach_Chayim.1.5?lang=he&with=About
+- Siftei Kohen: https://www.sefaria.org/Siftei_Kohen_on_Shulchan_Arukh%2C_Yoreh_De%27ah.246.6.1?lang=he&with=About
+- Sefaria licensing guidance: https://help.sefaria.org/hc/en-us/articles/18490043237148-How-to-Find-and-Understand-Licensing-or-Copyright-Information
 
 ## Build and release requirements
 
