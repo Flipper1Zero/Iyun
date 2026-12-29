@@ -528,8 +528,11 @@ async function pickEnglish(entry, hebrew, title) {
       );
     });
   const hebrewCount = hebrew ? countSegments(hebrew) : 0;
+  const allowedMismatches = alignmentBaseline[slug(title)]?.mismatched || 0;
   const score = (x) =>
-    (hebrewCount ? Math.min(1, x.n / hebrewCount) : x.n ? 1 : 0) + (x.open ? 0.05 : 0);
+    -x.mismatches * 1000 +
+    (hebrewCount ? Math.min(1, x.n / hebrewCount) : x.n ? 1 : 0) +
+    (x.open ? 0.05 : 0);
   let best = null,
     tried = 0;
   for (const versionEntry of candidates.slice(0, 14)) {
@@ -543,9 +546,12 @@ async function pickEnglish(entry, hebrew, title) {
     if (!j) continue;
     const text = cleanAll(j.text),
       n = countSegments(text);
+    const mismatches = alignmentMismatches(hebrew, text);
+    if (mismatches > allowedMismatches) continue;
     const cand = {
       text,
       n,
+      mismatches,
       open,
       v: {
         title: versionEntry.versionTitle,
