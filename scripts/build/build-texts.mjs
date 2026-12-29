@@ -582,7 +582,7 @@ async function pickEnglish(entry, hebrew, title) {
   }
   return best && best.n ? best : null;
 }
-// a few books (dict-structured ones) are too big for one file under the cdn limit, so their text moves into texts/b/<slug>.pN.json parts and the main file keeps only the index
+// large array- or dict-structured books are split by top-level section into texts/b/<slug>.pN.json parts; the main file keeps the outline and part index
 function splitIntoParts(rec, title) {
   const keys = Object.keys(rec.he),
     groups = [];
@@ -644,7 +644,7 @@ async function buildBook(title) {
     schema?.schema?.addressTypes?.[0] || (rec.categories.includes('Talmud') ? 'Talmud' : '');
   rec.outline = outlineOf(rec.he, rec.en, rec.addr === 'Talmud');
   let body = JSON.stringify(rec);
-  if (body.length > 18e6 && rec.he && !Array.isArray(rec.he)) {
+  if (body.length > 18e6 && rec.he) {
     splitIntoParts(rec, title);
     body = JSON.stringify(rec);
   }
