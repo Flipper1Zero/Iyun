@@ -91,6 +91,21 @@ The accompanying CSV preserves every unmatched normalized title candidate, sourc
 
 ## Curated first batch
 
-The first batch is now a separate 49-title shortlist in `SEFARIA-PRIORITY-BATCH-01.csv`. It spans Bavli Rishonim, major halachic commentaries, Chassidus, Kabbalah, Midrash, Musar, Jewish thought and Tanakh commentary. One additional desired work, Chayei Adam, was not found in this Sefaria index and remains a cross-source discovery task.
+The first batch is now a separate 50-title shortlist in `SEFARIA-PRIORITY-BATCH-01.csv`. It spans Bavli Rishonim, major halachic commentaries, Chassidus, Kabbalah, Midrash, Musar, Jewish thought and Tanakh commentary. One additional desired work, Chayei Adam, was not found in this Sefaria index and remains a cross-source discovery task.
 
 The broader candidate tiers are intentionally not a claim that every candidate is a missing independent sefer. P2 includes many individual commentary volumes and subdivisions; these must be canonicalized before they contribute to unique-work counts.
+
+
+## Second index cross-check: TorahLM downloadable library
+
+The public `TorahApp/TorahLM-download` repository was also inspected. Its README states that the text files are generated from Sefaria, Halachipedia, Dicta and other upstream sources, and that the upstream licenses continue to apply.
+
+- The public TorahLM website lists **6,243 books** across its categories.
+- Its GitHub download repository contains **6,116 Markdown book files** in `books/<category>/<title>.md`.
+- Exact normalized comparison against the current Iyun inventory found **2,208 matches** and **3,908 unmatched title candidates**.
+- Six Iyun inventory entries were not present as book files in that download repository; they are listed in the source audit notes and are not missing from Iyun.
+- The 3,908 candidates are preserved in `TORAHLM-DOWNLOAD-UNMATCHED-CANDIDATES.csv`.
+
+This is a second index/format cross-check, not an independent corpus: TorahLM states its text library is sourced from Sefaria. It is useful because individual Markdown files expose upstream edition names, segment counts and license labels in a readable format. It does not grant new rights.
+
+A concrete alias correction: **Chayei Adam** appears in the sources as **Chayyei Adam**. The Hebrew edition is reported as Public Domain, but the edition year is inconsistent between metadata views (1843 vs. 1844) and must be confirmed against Sefaria's version API. Its English community translation has only 93 segments and must not be represented as a complete translation.
