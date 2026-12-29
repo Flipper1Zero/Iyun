@@ -86,3 +86,15 @@ These are the specific Hebrew version files whose metadata was cleared for this 
 The same successful run's pinned Sefaria index audit found 6,468 distinct normalized Sefaria titles, compared with 2,267 Iyun inventory titles. It produced 4,201 unmatched candidates: 19 curated P1 candidates, 4,168 P2 corpus-review candidates, and 14 P3 specialist candidates. These are not 4,201 confirmed missing works; aliases, editions, parent/volume structures, and duplicate works still need reconciliation.
 
 The next passes should start with the 19 curated P1 candidates, then review major corpus families (Bavli and Yerushalmi commentaries, Mishnah/Tosefta, Halacha, Tanach commentaries, Midrash, Chassidut, Kabbalah, and liturgy) in grouped batches. Do not bulk-add all P2 candidates: many are commentaries, volume records, edition variants, or narrow specialist works.
+
+## Translation completeness holds
+
+The Hebrew imports are not a promise that an English translation is complete. The public build now strips English for these works until coverage is reviewed or a better licensed edition is found:
+
+- Chayyei Adam: 93 English segments vs 3,109 Hebrew.
+- Likkutei Torah: 5 vs 5,166.
+- Torah Ohr: 94 vs 2,983.
+- Likutei Halakhot: 568 vs 10,588.
+- Akeidat Yitzchak: 1,212 vs 1,728.
+
+Guide for the Perplexed, Sefer HaIkkarim, Sefer HaMiddot, and the two new Targum Jonathan volumes have much closer source coverage and remain eligible for normal alignment and rights verification. The holds remove only English; they do not block the cleared Hebrew edition.
