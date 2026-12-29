@@ -460,7 +460,8 @@ function outlineOf(he, en, talmud) {
   })(he, en, [], []);
   return o;
 }
-// hebrew side of a book, the sefaria merged versionasync function loadHebrew(entry, rec) {
+// Hebrew edition selection: prefer a merged text only when all its exact components are rights-cleared.
+async function loadHebrew(entry, rec) {
   const candidates = entry.he.filter((x) => x.versionTitle !== 'merged' && !hasLanguageTag(x));
   const metadataByUrl = new Map();
   const merged = entry.he.find((x) => x.versionTitle === 'merged');
