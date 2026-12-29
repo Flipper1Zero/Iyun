@@ -271,7 +271,7 @@ window.IYUN_CATALOG = {
         "Otzar Dinim La'Isha Ule'Bat",
         "Chafetz Chaim",
         "Ben Ish Hai",
-        "Chayei Adam",
+        "Chayyei Adam",
         "Chokhmat Adam"
       ]
     }
