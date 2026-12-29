@@ -42,3 +42,18 @@ Open Siddur's default content license is CC BY-SA 4.0 unless a work states other
 ## Important caution
 
 A source page proves that a text is available to read online, not that Iyun may redistribute it. Do not scrape, copy, or publish copyrighted publisher content without permission. Keep every candidate—including unlicensed, abandoned, incomplete or low-value leads—in the internal research backlog, but withhold its content until the exact rights are established.
+
+## Additional halachic Midrash source checks
+
+These findings correct the earlier gap assumption: the works are available through Sefaria, but they are absent from Iyun's generated title index at the baseline snapshot. Four have promising edition-level rights signals; the selected edition must still be verified in the generated build.
+
+| Work | Source and edition evidence | Rights signal | Iyun action |
+|---|---|---|---|
+| Mekhilta DeRabbi Yishmael | [Sefaria text](https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael); the About panel identifies the Beeri Edition, Koren, 2019 | Hebrew CC-BY-NC; Rabbi Shraga Silverstein translation CC-BY | Added to the Halachic Midrash catalog. Eligible under the current non-commercial `allow-nc` policy if the build selects those exact versions and preserves attribution |
+| Sifra / Torat Kohanim | [Sefaria text](https://www.sefaria.org/Sifra); the current source is identified as Venice 1545 via Wikisource | The Hebrew license is inconsistent/unknown across sampled passages; Silverstein translation is CC-BY | Added to the catalog, but any unknown Hebrew version must be withheld. Only use an exact verified PD/open edition |
+| Sifrei Bamidbar | [Sefaria text](https://www.sefaria.org/Sifrei_Bamidbar) | Wikisource Hebrew CC-BY-SA; Silverstein translation CC-BY | Added to the catalog; retain ShareAlike and attribution if this is the selected source |
+| Sifrei Devarim | [Sefaria text](https://www.sefaria.org/Sifrei_Devarim) | Available editions include a CC-BY-NC vocalized version, a CC-BY JTS 1969 edition, and a Public Domain Wikisource Hebrew version; translations vary | Added to the catalog; the exact edition must be pinned. Do not assume the merged version has the license of any one source |
+| Sifrei Zuta | [Sefaria versions](https://www.sefaria.org/Sifrei_Zuta?tab=versions) | Leipzig 1917 Hebrew version is identified as Public Domain | Added to the catalog; verify the generated file selects this exact edition and preserves the edition credit |
+
+Sefaria's own policy says version and language licenses are separate. The source pages above establish that the texts exist and expose version-specific signals; they do not authorize a blanket import of every version. The CI-generated rights manifest and production `allow-nc` policy remain the publication gate.
+
