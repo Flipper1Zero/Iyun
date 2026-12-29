@@ -27,12 +27,12 @@
 |---|---:|
 | Generated title-index entries | 2,210 |
 | Generated book JSON files, including split parts | 2,212 |
-| Titles with Hebrew text | 2,203 |
-| Titles with English text | 975 |
-| Titles with both | 969 |
+| Titles with Hebrew text | 2,204 |
+| Titles with English text | 976 |
+| Titles with both | 970 |
 | Titles with Hebrew only | 1,234 |
 | Titles with English only | 6 |
-| Titles with neither | 1 |
+| Titles with neither | 0 |
 | Daf tractates | 36 |
 | Daf/amud records | 5,224 |
 | Catalog entries explicitly unavailable | 13 |
