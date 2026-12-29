@@ -67,7 +67,7 @@ jobs:
           node --check sw.js
           find scripts tests src/js worker -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | xargs -0 -n 1 node --check
       - name: Fast checks before library generation
-        run: npm run test:client-paths && npm run test:library-inventory && npm run test:rights && npm run test:open-titles && npm run test:chapter-sections && npm run test:rights-manifest && npm run test:search-berakhot-en && npm run test:range-boundaries && npm run test:review-access && npm run test:chazarah && npm run test:release-manifest && npm run test:release-stage && npm run test:about && npm run test:draft-notes && npm run test:button-names && npm run test:study-sets && npm run test:comment-compare && npm run test:deploy-head
+        run: npm run test:client-paths && npm run test:library-inventory && npm run test:sefaria-version-rights && npm run test:rights && npm run test:open-titles && npm run test:chapter-sections && npm run test:rights-manifest && npm run test:search-berakhot-en && npm run test:range-boundaries && npm run test:review-access && npm run test:chazarah && npm run test:release-manifest && npm run test:release-stage && npm run test:about && npm run test:draft-notes && npm run test:button-names && npm run test:study-sets && npm run test:comment-compare && npm run test:deploy-head
       - name: Build text library (books, daf layouts, calendar)
         timeout-minutes: 60
         run: npm run build:library
@@ -97,6 +97,17 @@ jobs:
           path: ${{ runner.temp }}/iyun-inventory/
           retention-days: 7
           if-no-files-found: error
+      - name: Audit Sefaria version licenses for priority batch
+        if: startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch'
+        run: node scripts/research/audit-sefaria-versions.mjs --out-dir "$RUNNER_TEMP/iyun-sefaria-rights"
+      - name: Upload Sefaria version rights audit
+        if: always() && (startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iyun-sefaria-version-rights
+          path: ${{ runner.temp }}/iyun-sefaria-rights/
+          retention-days: 7
+          if-no-files-found: warn
       # the index files are rewritten by the build and are tracked in git, so they travel with the library
       - name: Pack the built library for the test jobs
         run: |
