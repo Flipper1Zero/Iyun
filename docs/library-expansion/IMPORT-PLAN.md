@@ -6,7 +6,7 @@ Expand the usable, rights-cleared library toward 20,000 distinct works while pre
 
 ## Current baseline
 
-See `BASELINE-REPORT.md`, `MASTER-INVENTORY.csv`, `ACQUISITION-BACKLOG.csv` and `RIGHTS-BASELINE.md`. The generated snapshot contains 2,210 title-index entries, 2,212 book JSON files including split parts, 36 daf tractates and 5,224 amud records. The first candidate backlog has 181 works; its title matching is preliminary.
+See `BASELINE-REPORT.md`, `MASTER-INVENTORY.csv`, `ACQUISITION-BACKLOG.csv` and `RIGHTS-BASELINE.md`. The generated snapshot contains 2,214 title-index entries, 2,216 book JSON files including split parts, 36 daf tractates and 5,224 amud records. The first candidate backlog has 181 works; its title matching is preliminary.
 
 ## Batch order
 
@@ -30,8 +30,8 @@ See `BASELINE-REPORT.md`, `MASTER-INVENTORY.csv`, `ACQUISITION-BACKLOG.csv` and 
 
 ### Batch 3 — Tosefta and halachic Midrash
 - Audit every tractate and edition; then Mechilta, Sifra/Torat Kohanim, Sifrei Bamidbar/Devarim, Sifrei Zuta and Midrash Tannaim.
-- Initial catalog batch added: Mekhilta DeRabbi Yishmael, Sifrei Bamidbar, Sifrei Devarim and Sifrei Zuta. Sifra remains in the research backlog but is not cataloged because the sampled Hebrew edition has unknown rights and failed the strict alignment gate.
-- The production rights manifest must decide each exact edition. The four catalog additions have promising per-version PD/CC/NC signals documented in `VERIFIED-SOURCE-LEADS.md`; unknown editions remain withheld.
+- First catalog batch completed: Mekhilta DeRabbi Yishmael, Sifrei Bamidbar, Sifrei Devarim and Sifrei Zuta are present in the generated index and passed catalog, alignment, mark-cleanup and annotation checks. Sifra remains in the research backlog but is not cataloged because the sampled Hebrew edition has unknown rights and failed the strict alignment gate.
+- The four additions have exact edition-level PD/CC/NC signals documented in `VERIFIED-SOURCE-LEADS.md`; production uses `allow-nc` and retains attribution/ShareAlike obligations.
 - Treat recensions and modern scholarly editions separately.
 
 ### Batch 4 — Practical halacha and responsa
