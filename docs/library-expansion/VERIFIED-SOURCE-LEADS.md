@@ -45,15 +45,31 @@ A source page proves that a text is available to read online, not that Iyun may 
 
 ## Additional halachic Midrash source checks
 
-These findings correct the earlier gap assumption: the works are available through Sefaria, but they are absent from Iyun's generated title index at the baseline snapshot. Four have promising edition-level rights signals; the selected edition must still be verified in the generated build.
+These findings correct the earlier gap assumption: the works are available through Sefaria, but they were absent from Iyun's generated title index at the baseline snapshot. Four have promising edition-level rights signals; Sifra remains excluded because its sampled Hebrew rights are unknown and it failed the alignment gate.
 
 | Work | Source and edition evidence | Rights signal | Iyun action |
 |---|---|---|---|
 | Mekhilta DeRabbi Yishmael | [Sefaria text](https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael); the About panel identifies the Beeri Edition, Koren, 2019 | Hebrew CC-BY-NC; Rabbi Shraga Silverstein translation CC-BY | Added to the Halachic Midrash catalog. Eligible under the current non-commercial `allow-nc` policy if the build selects those exact versions and preserves attribution |
-| Sifra / Torat Kohanim | [Sefaria text](https://www.sefaria.org/Sifra); the current source is identified as Venice 1545 via Wikisource | The Hebrew license is inconsistent/unknown across sampled passages; Silverstein translation is CC-BY | Added to the catalog, but any unknown Hebrew version must be withheld. Only use an exact verified PD/open edition |
+| Sifra / Torat Kohanim | [Sefaria text](https://www.sefaria.org/Sifra); the sampled source is Venice 1545 via Wikisource | Hebrew license is inconsistent/unknown across sampled passages; Silverstein translation is CC-BY | **Not added to the catalog.** The first build also failed the strict alignment gate by one English-without-Hebrew slot. Keep withheld until exact rights and alignment are resolved |
 | Sifrei Bamidbar | [Sefaria text](https://www.sefaria.org/Sifrei_Bamidbar) | Wikisource Hebrew CC-BY-SA; Silverstein translation CC-BY | Added to the catalog; retain ShareAlike and attribution if this is the selected source |
 | Sifrei Devarim | [Sefaria text](https://www.sefaria.org/Sifrei_Devarim) | Available editions include a CC-BY-NC vocalized version, a CC-BY JTS 1969 edition, and a Public Domain Wikisource Hebrew version; translations vary | Added to the catalog; the exact edition must be pinned. Do not assume the merged version has the license of any one source |
 | Sifrei Zuta | [Sefaria versions](https://www.sefaria.org/Sifrei_Zuta?tab=versions) | Leipzig 1917 Hebrew version is identified as Public Domain | Added to the catalog; verify the generated file selects this exact edition and preserves the edition credit |
 
 Sefaria's own policy says version and language licenses are separate. The source pages above establish that the texts exist and expose version-specific signals; they do not authorize a blanket import of every version. The CI-generated rights manifest and production `allow-nc` policy remain the publication gate.
+
+
+## Additional Midrash source reconciliation
+
+Several important Midrashim from the seven-pass candidate list are already in Iyun's generated title index. Do not import duplicates:
+
+| Work | Iyun status | Exact edition/license signal | Action |
+|---|---|---|---|
+| Yalkut Shimoni on Torah | Already present | Torat Emet Hebrew CC-BY-NC; Sefaria Community Translation CC0 | Keep; allowed under current non-commercial policy with attribution |
+| Yalkut Shimoni on Nach | Already present | Hebrew version from Tsel has unknown license; English community translation CC0 | Keep in internal index but production rights gate withholds unknown Hebrew edition |
+| Pesikta DeRav Kahana | Already present | Dov Mandelbaum, Oxford manuscript edition, 1987, CC-BY; English community translation CC0 | Keep; preserve attribution |
+| Pesikta Rabbati | Already present | OYW Hebrew version identified as Public Domain; English translations vary by version | Keep; verify the exact translation version separately |
+| Midrash Lekach Tov / Pesikta Zutarta | Already present | Vilna 1884 edition identified as Public Domain | Treat Pesikta Zutarta as an alternate name, not a second work |
+| Midrash Aggadah | Not in current generated title index | Buber, Vienna 1894 edition identified as Public Domain by Sefaria/NLI | Added to the acquisition backlog for the next Midrash batch |
+
+Sources: [Yalkut Shimoni on Torah](https://www.sefaria.org/Yalkut_Shimoni_on_Torah.41?lang=bi&with=About), [Yalkut Shimoni on Nach](https://www.sefaria.org/Yalkut_Shimoni_on_Nach.869.3?lang=bi&with=About), [Pesikta DeRav Kahana](https://www.sefaria.org/Pesikta_DeRav_Kahana.11.12?lang=bi&with=About), [Pesikta Rabbati](https://www.sefaria.org/Pesikta_Rabbati.20.1?lang=bi&with=About), [Midrash Lekach Tov](https://www.sefaria.org/Midrash_Lekach_Tov%2C_Genesis.19.21.1?lang=he&with=About), [Midrash Aggadah](https://www.sefaria.org/Midrash_Aggadah%2C_Genesis.22.10.1?lang=he&with=About).
 
