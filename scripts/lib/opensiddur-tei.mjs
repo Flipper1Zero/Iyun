@@ -73,8 +73,12 @@ export function parseTeiProject(indexXml, slug) {
   const urn = tagValues(xml, 'idno').find((x) => /type=["']urn["']/i.test(x.attrs))?.text || '';
   const authors = tagValues(xml, 'author').map((x) => x.text).filter(Boolean);
   const contributors = tagValues(xml, 'name').map((x) => x.text).filter(Boolean);
-  const dates = [...xml.matchAll(/<tei:date\b[^>]*\bwhen=["'](\d{4})[^"']*["'][^>]*>/gi)].map((m) => Number(m[1]));
-  const year = dates.find(Number.isFinite) || '';
+  const dateTags = [...xml.matchAll(/<tei:date\\b([^>]*)>/gi)].map((m) => ({
+    year: Number(/\\bwhen=["'](\\d{4})[^"']*["']/i.exec(m[1])?.[1] || 0),
+    type: attr(m[1], 'type').toLowerCase(),
+  }));
+  const sourceDate = dateTags.find((x) => x.year && !/accessed|modified|updated|created|retrieved/.test(x.type));
+  const year = sourceDate?.year || dateTags.find((x) => x.year)?.year || '';
   const language = attr(/<tei:TEI\b([^>]*)>/i.exec(xml)?.[1] || '', 'xml:lang');
   const canonicalWorkId = urn.includes('@') ? urn.split('@')[0] : urn;
   const transclusionCount = (xml.match(/<j:transclude\b/g) || []).length;
