@@ -6,9 +6,11 @@ import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { tidyEnglish } from './tidy-en.mjs';
+import { expandCollectionChildren, getUnavailableReason } from '../lib/collection-children.mjs';
 import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
 import { stripHtmlResidue, stripFootnotes, stripStuckNoteNumbers } from '../lib/text-residue.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+const alignmentBaseline = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'alignment-baseline.json'), 'utf8')).books || {};
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
     const [k, v] = a.replace(/^--/, '').split('=');
@@ -326,6 +328,10 @@ for (const [q, x] of Object.entries(names)) {
   );
   delete x.completions;
 }
+// A collection's exact child titles may come from its Sefaria completions rather than a
+// separately listed menu entry. Pin those exact titles and include their availability status.
+const collectionChildren = expandCollectionChildren(names, [...todo, ...extra]);
+const availabilityEntries = [...todo, ...extra, ...collectionChildren];
 const wanted = new Set(
   Object.values(names)
     .filter((x) => x.title)
@@ -441,18 +447,16 @@ function outlineOf(he, en, talmud) {
 }
 // hebrew side of a book, the sefaria merged version when there is one, else the first usable version
 async function loadHebrew(entry, rec) {
-  const merged = entry.he.find((x) => x.versionTitle === 'merged'),
-    candidates = entry.he.filter((x) => x.versionTitle !== 'merged' && !hasLanguageTag(x));
+  const merged = entry.he.find((x) => x.versionTitle === 'merged');
   if (merged) {
     const j = await fetchCached(merged.json_url);
     if (j) {
       rec.he = cleanAll(j.text);
       rec.heTitle = j.heTitle || '';
-      // a merged text names every version its parts came from (FND-03), so all of them are recorded with their own license and never just the first, title and source stay the first for older readers, while mixed and parts tell the truth and license lists each distinct license so a mixed text is reported instead of being credited to one edition
       const pairs = [];
-      for (const v of j.versions || [])
-        for (const [t, u] of v.length && Array.isArray(v[0]) ? v : [v]) {
-          if (t && !pairs.some((x) => x.title === t)) pairs.push({ title: t, source: u || '' });
+      for (const x of j.versions || [])
+        for (const [t, u] of x.length && Array.isArray(x[0]) ? x : [x]) {
+          if (t && !pairs.some((item) => item.title === t)) pairs.push({ title: t, source: u || '' });
         }
       if (!pairs.length) pairs.push({ title: 'merged', source: '' });
       for (const x of pairs) {
@@ -462,23 +466,58 @@ async function loadHebrew(entry, rec) {
       const lic = [...new Set(pairs.map((x) => x.license))];
       rec.heV = {
         title: pairs[0].title,
-        license: lic.length === 1 ? lic[0] : lic.map((l) => l || '(none)').join('; '),
+        license: lic.length === 1 ? lic[0] : lic.join('; '),
         source: pairs[0].source,
       };
       if (pairs.length > 1) {
         rec.heV.mixed = true;
         rec.heV.parts = pairs;
       }
+      return;
     }
-  } else if (candidates[0]) {
-    const j = await fetchCached(candidates[0].json_url);
-    rec.he = cleanAll(j.text);
-    rec.heTitle = j.heTitle || '';
-    rec.heV = { title: j.versionTitle, license: j.license || '', source: j.versionSource || '' };
   }
+  const candidates = entry.he.filter((x) => x.versionTitle !== 'merged' && !hasLanguageTag(x));
+  const v = candidates[0];
+  if (!v) return;
+  const j = await fetchCached(v.json_url);
+  if (!j) return;
+  rec.he = cleanAll(j.text);
+  rec.heTitle = j.heTitle || '';
+  const m = await fetchVersionMeta(v);
+  rec.heV = {
+    title: m.versionTitle || v.versionTitle,
+    license: (m.license || '').trim(),
+    source: m.versionSource || j.versionSource || '',
+  };
+}
+// Count only alignment regressions that the corpus gate checks: English-only slots and
+// array/object shape mismatches. Hebrew-only slots are translation coverage, not alignment.
+function alignmentMismatches(he, en) {
+  let enOnly = 0, shapeDiff = 0;
+  const has = (v) => typeof v === 'string' && v.trim() !== '';
+  const flatCount = (v) => Array.isArray(v) ? v.reduce((n, x) => n + flatCount(x), 0) : has(v) ? 1 : 0;
+  function walk(h, e) {
+    const ho = h && typeof h === 'object' && !Array.isArray(h);
+    const eo = e && typeof e === 'object' && !Array.isArray(e);
+    if (ho || eo) {
+      const keys = new Set([...Object.keys(ho ? h : {}), ...Object.keys(eo ? e : {})]);
+      for (const k of keys) walk(ho ? h[k] : undefined, eo ? e[k] : undefined);
+      return;
+    }
+    const ha = Array.isArray(h), ea = Array.isArray(e);
+    if (ha && ea) {
+      for (let i = 0; i < Math.max(h.length, e.length); i++) walk(h[i], e[i]);
+    } else if (ha || ea) {
+      const arr = ha ? h : e;
+      if (h != null && e != null) shapeDiff++;
+      if (ea) enOnly += flatCount(arr);
+    } else if (!has(h) && has(e)) enOnly++;
+  }
+  walk(he, en);
+  return enOnly + shapeDiff;
 }
 // english side, of the versions with an allowed license the one covering most of the hebrew wins, open licenses get a small bonus so they win when coverage is close, returns null when no usable version has any text
-async function pickEnglish(entry, hebrew) {
+async function pickEnglish(entry, hebrew, title) {
   const candidates = entry.en
     .filter((x) => x.versionTitle !== 'merged' && !hasLanguageTag(x))
     .sort((a, b) => {
@@ -489,8 +528,11 @@ async function pickEnglish(entry, hebrew) {
       );
     });
   const hebrewCount = hebrew ? countSegments(hebrew) : 0;
+  const allowedMismatches = alignmentBaseline[slug(title)]?.mismatched || 0;
   const score = (x) =>
-    (hebrewCount ? Math.min(1, x.n / hebrewCount) : x.n ? 1 : 0) + (x.open ? 0.05 : 0);
+    -x.mismatches * 1000 +
+    (hebrewCount ? Math.min(1, x.n / hebrewCount) : x.n ? 1 : 0) +
+    (x.open ? 0.05 : 0);
   let best = null,
     tried = 0;
   for (const versionEntry of candidates.slice(0, 14)) {
@@ -504,9 +546,12 @@ async function pickEnglish(entry, hebrew) {
     if (!j) continue;
     const text = cleanAll(j.text),
       n = countSegments(text);
+    const mismatches = alignmentMismatches(hebrew, text);
+    if (mismatches > allowedMismatches) continue;
     const cand = {
       text,
       n,
+      mismatches,
       open,
       v: {
         title: versionEntry.versionTitle,
@@ -517,7 +562,7 @@ async function pickEnglish(entry, hebrew) {
       heTitle: j.heTitle || '',
     };
     if (!best || score(cand) > score(best)) best = cand;
-    if (best.open && hebrewCount && best.n / hebrewCount >= 0.9) break;
+    if (best.open && best.mismatches === 0 && hebrewCount && best.n / hebrewCount >= 0.9) break;
   }
   return best && best.n ? best : null;
 }
@@ -572,7 +617,7 @@ async function buildBook(title) {
     enV: null,
   };
   await loadHebrew(entry, rec);
-  const english = await pickEnglish(entry, rec.he);
+  const english = await pickEnglish(entry, rec.he, title);
   if (english) {
     rec.en = /Guggenheimer/.test(english.v?.title || '') ? mapStrings(english.text, stripStuckNoteNumbers) : english.text;
     rec.enV = english.v;
@@ -611,14 +656,17 @@ results.forEach((r, i) => {
   }
 });
 // status of every menu entry (and collection volume), so the ui and scripts/maintenance/verify-library.mjs never have to guess
+const skipByTitle = new Map(skips);
 const unavailable = {};
-for (const t of queries) {
+for (const t of availabilityEntries) {
   const key = menuKey(t.cat, t.group, t.name),
     h = names[t.q];
-  let reason = null;
-  if (!h || h.missing) reason = 'not-in-dataset';
-  else if (h.collection && !(DIR[key] || h.children || []).length) reason = 'no-volumes-in-dataset';
-  else if (h.title && !built[h.title]) reason = 'no-text-in-dataset';
+  const reason = getUnavailableReason({
+    lookup: h,
+    built,
+    children: DIR[key] || h?.children || [],
+    skipReason: h?.title ? skipByTitle.get(h.title) : null,
+  });
   if (reason) unavailable[key] = reason;
 }
 // commentators available for each base text ('rashi on genesis' maps to genesis), for the reader commentary panel

@@ -53,6 +53,12 @@ window.IYUN_CATALOG = {
         "Divrei Hayamim I",
         "Divrei Hayamim II"
       ]
+    },
+    {
+      "group": "Targum",
+      "books": [
+        "Targum Jonathan"
+      ]
     }
   ],
   "Mishnah": [
@@ -243,7 +249,8 @@ window.IYUN_CATALOG = {
         "Piskei Challah",
         "Sefer HaParnas",
         "Shulchan Shel Arba",
-        "Kol Bo"
+        "Kol Bo",
+        "Abudarham"
       ]
     },
     {
@@ -261,7 +268,8 @@ window.IYUN_CATALOG = {
         "Ptil Techelet",
         "Aruch HaShulchan",
         "Sefer HaMitzvot HaKatzar",
-        "Otzar Dinim La'Isha Ule'Bat"
+        "Otzar Dinim La'Isha Ule'Bat",
+        "Chafetz Chaim"
       ]
     }
   ],
@@ -282,13 +290,20 @@ window.IYUN_CATALOG = {
         "Midrash Tehillim",
         "Pesikta D'Rav Kahanna",
         "Pesikta Rabbati",
-        "Seder Olam Rabbah"
+        "Seder Olam Rabbah",
+        "Pirkei DeRabbi Eliezer",
+        "Otzar Midrashim",
+        "Tanna DeBei Eliyahu Zuta"
       ]
     },
     {
       "group": "Halachic Midrash",
       "books": [
-        "Mechilta DeRabbi Shimon Bar Yochai"
+        "Mechilta DeRabbi Shimon Bar Yochai",
+        "Mekhilta DeRabbi Yishmael",
+        "Sifrei Bamidbar",
+        "Sifrei Devarim",
+        "Sifrei Zuta"
       ]
     }
   ],
@@ -401,7 +416,8 @@ window.IYUN_CATALOG = {
         "Be’ur Eser Sefirot",
         "Avodat HaKodesh (Gabbai)",
         "Shaarei Orah",
-        "Shaarei Tzedek"
+        "Shaarei Tzedek",
+        "Zohar Chadash"
       ]
     },
     {
@@ -414,7 +430,9 @@ window.IYUN_CATALOG = {
         "Megaleh Amukot",
         "Mitpachat Sefarim",
         "Sefer Yetzirah (Gra Version)",
-        "Sha'ar HaGilgulim"
+        "Sha'ar HaGilgulim",
+        "Sefer Etz Chaim",
+        "Pri Etz Chaim"
       ]
     }
   ],
@@ -491,7 +509,8 @@ window.IYUN_CATALOG = {
         "Yom-Tov Lipman Heller",
         "Nineteen Letters",
         "Milot Higayon",
-        "Vilna Gaon's students' letter to the Lost Tribes of Israel"
+        "Vilna Gaon's students' letter to the Lost Tribes of Israel",
+        "Shenei Luchot HaBerit"
       ]
     }
   ],
@@ -555,7 +574,11 @@ window.IYUN_CATALOG = {
         "Me'or Einayim",
         "Shaar HaEmunah Ve'Yesod HaChassidut",
         "Shem MiShmuel",
-        "Yismach Moshe"
+        "Yismach Moshe",
+        "Noam Elimelekh",
+        "Kedushat Levi",
+        "Sefat Emet",
+        "Bnei Machshava Tova"
       ]
     }
   ],
@@ -570,7 +593,8 @@ window.IYUN_CATALOG = {
         "Orchot Tzadikim",
         "Kad HaKemach",
         "Shekel HaKodesh",
-        "Yesod HaYirah"
+        "Yesod HaYirah",
+        "Duties of the Heart"
       ]
     },
     {
@@ -589,7 +613,8 @@ window.IYUN_CATALOG = {
         "Shevet Musar",
         "Toras Habayis",
         "Tzipita L'Yeshuah",
-        "Yaarot Devash"
+        "Yaarot Devash",
+        "Yesod VeShoresh HaAvodah"
       ]
     }
   ],
@@ -702,7 +727,10 @@ window.IYUN_CATALOG = {
         "Siftei Chachamim",
         "Tevat Gome",
         "Torah Temimah",
-        "Tur HaAroch"
+        "Tur HaAroch",
+        "Chizkuni",
+        "Gur Aryeh",
+        "Abarbanel on Torah"
       ]
     },
     {
@@ -752,7 +780,11 @@ window.IYUN_CATALOG = {
         "Rosh",
         "Shitah Mekubetzet",
         "Tiferet Shmuel",
-        "Yad Ramah"
+        "Yad Ramah",
+        "Ran on Nedarim",
+        "Chiddushei Ramban on Berakhot",
+        "Chiddushei Ramban on Bava Metzia",
+        "Chiddushei Ramban on Avodah Zarah"
       ]
     },
     {
@@ -765,7 +797,14 @@ window.IYUN_CATALOG = {
         "Mishneh Torah",
         "Toafot Re'em",
         "Shulchan Aruch",
-        "Tur"
+        "Tur",
+        "Darkhei Moshe",
+        "Bach",
+        "Magen Avraham",
+        "Kaf HaChayim on Shulchan Arukh, Orach Chayim",
+        "Ketzot HaChoshen on Shulchan Arukh, Choshen Mishpat",
+        "Siftei Kohen on Shulchan Arukh, Yoreh De'ah",
+        "Turei Zahav on Shulchan Arukh, Orach Chayim"
       ]
     },
     {

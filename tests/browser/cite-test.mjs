@@ -201,8 +201,11 @@ try {
   ok('"onkelos" finds the Torah books it is read in', (await firstBook('onkelos'))[0] === 'Bereishis');
   for (const q of ['avot de rabbi natan', "avos d'rabbi nosson", 'אבות דרבי נתן'])
     ok('"' + q + '" finds Avot D’Rabbi Natan', (await firstBook(q))[0] === "Avot D'Rabbi Natan");
-  // a basic work the library lacks says so in one line, with no unrelated books (ml-52)
-  for (const q of ['chovos halevavos', 'chofetz chaim', 'igros moshe', 'minchat chinuch', 'ketzos']) {
+  // Common spellings resolve to the actual work when it is in the library.
+  ok('"chofetz chaim" finds the Hebrew Chafetz Chaim text',
+    (await firstBook('chofetz chaim'))[0] === 'Chafetz Chaim');
+  // Works not yet in the library say so in one line, with no unrelated books.
+  for (const q of ['chovos halevavos', 'igros moshe', 'minchat chinuch', 'ketzos']) {
     await search(q);
     await page.waitForTimeout(1500);
     const line = await page.$eval('#searchResults [role=group][aria-label="Not in the library"]', (g) => g.innerText).catch(() => '');
