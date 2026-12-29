@@ -221,7 +221,7 @@ function main() {
   writeCsv(path.join(outDir, 'DAF-COMMENTARY-COVERAGE.csv'),
     ['tractate', 'daf', 'rashiCount', 'tosafotCount', 'hasRashi', 'hasRashbamFallback', 'hasTosafot', 'rashiEnglishCount', 'tosafotEnglishCount', 'hasGemara', 'rightsAction', 'rightsReason'], dafRows);
   writeCsv(path.join(outDir, 'DAF-TRACTATE-COVERAGE.csv'),
-    ['tractate', 'dapim', 'withRashi', 'withRashbamFallback', 'withTosafot', 'withBoth', 'missingRashi', 'missingTosafot', 'missingEither', 'missingBoth', 'rightsAction'], tractateRows);
+    ['tractate', 'dapim', 'withRashi', 'withRashbamFallback', 'withRashiOrRashbam', 'withTosafot', 'withBoth', 'withBothRashiOrRashbam', 'missingRashiOrRashbam', 'missingTosafot', 'missingEither', 'missingBoth', 'rightsAction', 'rightsReason'], tractateRows);
   writeCsv(path.join(outDir, 'DAF-OTHER-COMMENTARIES.csv'),
     ['tractate', 'title', 'hebrewTitle', 'amudCount', 'amudim'], cRows);
   writeCsv(path.join(outDir, 'DAF-EIN-MISHPAT-COVERAGE.csv'),
