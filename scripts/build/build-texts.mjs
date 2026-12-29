@@ -6,7 +6,6 @@ import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { tidyEnglish } from './tidy-en.mjs';
-import { chooseHebrewCandidate, mergedSourcesReusable } from '../lib/version-selection.mjs';
 import { expandCollectionChildren, getUnavailableReason } from '../lib/collection-children.mjs';
 import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
 import { stripHtmlResidue, stripFootnotes, stripStuckNoteNumbers } from '../lib/text-residue.mjs';
@@ -451,6 +450,8 @@ async function loadHebrew(entry, rec) {
   if (merged) {
     const j = await fetchCached(merged.json_url);
     if (j) {
+      rec.he = cleanAll(j.text);
+      rec.heTitle = j.heTitle || '';
       const pairs = [];
       for (const x of j.versions || [])
         for (const [t, u] of x.length && Array.isArray(x[0]) ? x : [x]) {
@@ -461,45 +462,31 @@ async function loadHebrew(entry, rec) {
         const e = entry.he.find((h) => h.versionTitle === x.title);
         x.license = ((e ? await fetchVersionMeta(e) : {}).license || '').trim();
       }
-      // A merged edition can contain text from multiple source versions. Keep it only when every
-      // contributing version has a reusable license; otherwise fall back to one exact cleared edition.
-      if (mergedSourcesReusable(pairs)) {
-        rec.he = cleanAll(j.text);
-        rec.heTitle = j.heTitle || '';
-        const lic = [...new Set(pairs.map((x) => x.license))];
-        rec.heV = {
-          title: pairs[0].title,
-          license: lic.length === 1 ? lic[0] : lic.join('; '),
-          source: pairs[0].source,
-        };
-        if (pairs.length > 1) {
-          rec.heV.mixed = true;
-          rec.heV.parts = pairs;
-        }
-        return;
+      const lic = [...new Set(pairs.map((x) => x.license))];
+      rec.heV = {
+        title: pairs[0].title,
+        license: lic.length === 1 ? lic[0] : lic.join('; '),
+        source: pairs[0].source,
+      };
+      if (pairs.length > 1) {
+        rec.heV.mixed = true;
+        rec.heV.parts = pairs;
       }
+      return;
     }
   }
-
-  // Do not select the first Hebrew edition blindly: unknown/restricted versions must never
-  // displace an available PD/CC edition. The exact chosen version and license are retained.
-  const candidates = entry.he.filter((x) => x.versionTitle !== 'merged' && !hasLanguageTag(x)).slice(0, 14);
-  const metadataByUrl = new Map();
-  for (const candidate of candidates) metadataByUrl.set(candidate.json_url, await fetchVersionMeta(candidate));
-  const selected = chooseHebrewCandidate(candidates, metadataByUrl);
-  if (!selected) {
-    rec.heHoldReason = candidates.length ? 'no rights-cleared Hebrew edition' : 'no Hebrew edition in source';
-    return;
-  }
-  const j = await fetchCached(selected.json_url);
+  const candidates = entry.he.filter((x) => x.versionTitle !== 'merged' && !hasLanguageTag(x));
+  const v = candidates[0];
+  if (!v) return;
+  const j = await fetchCached(v.json_url);
   if (!j) return;
-  const metadata = metadataByUrl.get(selected.json_url) || {};
   rec.he = cleanAll(j.text);
   rec.heTitle = j.heTitle || '';
+  const m = await fetchVersionMeta(v);
   rec.heV = {
-    title: metadata.versionTitle || selected.versionTitle,
-    license: (metadata.license || '').trim(),
-    source: metadata.versionSource || j.versionSource || '',
+    title: m.versionTitle || v.versionTitle,
+    license: (m.license || '').trim(),
+    source: m.versionSource || j.versionSource || '',
   };
 }
 // english side, of the versions with an allowed license the one covering most of the hebrew wins, open licenses get a small bonus so they win when coverage is close, returns null when no usable version has any text
@@ -603,7 +590,7 @@ async function buildBook(title) {
     rec.enV = english.v;
     if (!rec.heTitle) rec.heTitle = english.heTitle;
   }
-  if (!rec.he && !rec.en) return { skip: rec.heHoldReason || 'no text' };
+  if (!rec.he && !rec.en) return { skip: 'no text' };
   rec.addr =
     schema?.schema?.addressTypes?.[0] || (rec.categories.includes('Talmud') ? 'Talmud' : '');
   rec.outline = outlineOf(rec.he, rec.en, rec.addr === 'Talmud');
