@@ -57,7 +57,9 @@ window.IYUN_CATALOG = {
     {
       "group": "Targum",
       "books": [
-        "Targum Jonathan"
+        "Targum Jonathan",
+        "Targum Jonathan on Leviticus",
+        "Targum Jonathan on Numbers"
       ]
     }
   ],
@@ -269,7 +271,8 @@ window.IYUN_CATALOG = {
         "Aruch HaShulchan",
         "Sefer HaMitzvot HaKatzar",
         "Otzar Dinim La'Isha Ule'Bat",
-        "Chafetz Chaim"
+        "Chafetz Chaim",
+        "Chayyei Adam"
       ]
     }
   ],
@@ -497,7 +500,10 @@ window.IYUN_CATALOG = {
         "Eight Chapters",
         "Sefer Kuzari",
         "Minhat Kenaot",
-        "Yesod Mora"
+        "Yesod Mora",
+        "Guide for the Perplexed",
+        "Akeidat Yitzchak",
+        "Sefer HaIkkarim"
       ]
     },
     {
@@ -532,13 +538,17 @@ window.IYUN_CATALOG = {
         "Likutei Moharan",
         "Shivchei Haran",
         "Sichot HaRan",
-        "Sippurei Maasiyot"
+        "Sippurei Maasiyot",
+        "Sefer HaMiddot",
+        "Likutei Halakhot"
       ]
     },
     {
       "group": "Chabad",
       "books": [
-        "Likutei Amarim"
+        "Likutei Amarim",
+        "Likkutei Torah",
+        "Torah Ohr"
       ]
     },
     {
