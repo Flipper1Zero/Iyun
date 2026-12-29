@@ -793,7 +793,30 @@ window.IYUN_CATALOG = {
       "books": [
         "Chiddushei Ridbaz on Jerusalem Talmud Avodah Zarah",
         "Chiddushei Ridbaz on Jerusalem Talmud Bava Batra",
-        "Chiddushei Ridbaz on Jerusalem Talmud Bava Kamma"
+        "Chiddushei Ridbaz on Jerusalem Talmud Bava Kamma",
+        "Chiddushei Ridbaz on Jerusalem Talmud Sukkah",
+        "Chiddushei Ridbaz on Jerusalem Talmud Terumot",
+        "Chiddushei Ridbaz on Jerusalem Talmud Yevamot",
+        "Chiddushei Ridbaz on Jerusalem Talmud Yoma",
+        "Amudei Yerushalayim on Jerusalem Talmud Avodah Zarah",
+        "Amudei Yerushalayim on Jerusalem Talmud Bava Batra",
+        "Amudei Yerushalayim on Jerusalem Talmud Bava Kamma",
+        "Amudei Yerushalayim on Jerusalem Talmud Bava Metzia",
+        "Amudei Yerushalayim on Jerusalem Talmud Beitzah",
+        "Amudei Yerushalayim on Jerusalem Talmud Berakhot",
+        "Amudei Yerushalayim on Jerusalem Talmud Yoma",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Avodah Zarah",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Bava Batra",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Bava Kamma",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Bava Metzia",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Beitzah",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Berakhot",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Challah",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Demai",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Taanit",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Terumot",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Yevamot",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Yoma"
       ]
     },
     {
