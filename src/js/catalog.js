@@ -789,6 +789,22 @@ window.IYUN_CATALOG = {
       ]
     },
     {
+      "group": "Talmud Yerushalmi",
+      "books": [
+        "Chiddushei Ridbaz on Jerusalem Talmud Avodah Zarah",
+        "Chiddushei Ridbaz on Jerusalem Talmud Bava Batra",
+        "Chiddushei Ridbaz on Jerusalem Talmud Bava Kamma"
+      ]
+    },
+    {
+      "group": "Tosefta",
+      "books": [
+        "Brief Commentary on Yevamot",
+        "Brief Commentary on Yoma",
+        "Masoret HaTosefta on Yoma"
+      ]
+    },
+    {
       "group": "Halacha",
       "books": [
         "Sheiltot d'Rav Achai Gaon",
@@ -823,7 +839,9 @@ window.IYUN_CATALOG = {
         "Rabbi Akiva Eiger on Shulchan Arukh, Even HaEzer",
         "Rabbi Akiva Eiger on Shulchan Arukh, Orach Chayim",
         "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah",
-        "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah"
+        "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah",
+        "Chokhmat Adam",
+        "Binat Adam"
       ]
     },
     {
