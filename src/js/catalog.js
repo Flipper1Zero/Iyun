@@ -495,7 +495,6 @@ window.IYUN_CATALOG = {
       "group": "Rishonim",
       "books": [
         "Derashot HaRan",
-        "Duties of the Heart",
         "Eight Chapters",
         "Sefer Kuzari",
         "Minhat Kenaot",
@@ -570,7 +569,6 @@ window.IYUN_CATALOG = {
         "Chiddushei HaRim on Torah",
         "Darchei Yesharim",
         "Bnei Yissaschar",
-        "Noam Elimelekh",
         "Maggid Devarav leYaakov",
         "Pri Haaretz",
         "Maor VaShemesh",
