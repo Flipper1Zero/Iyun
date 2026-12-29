@@ -270,7 +270,9 @@ window.IYUN_CATALOG = {
         "Sefer HaMitzvot HaKatzar",
         "Otzar Dinim La'Isha Ule'Bat",
         "Chafetz Chaim",
-        "Ben Ish Hai"
+        "Ben Ish Hai",
+        "Chayei Adam",
+        "Chokhmat Adam"
       ]
     }
   ],
@@ -807,7 +809,19 @@ window.IYUN_CATALOG = {
         "Siftei Kohen on Shulchan Arukh, Yoreh De'ah",
         "Turei Zahav on Shulchan Arukh, Orach Chayim",
         "Biur Halacha",
-        "Nishmat Adam"
+        "Nishmat Adam",
+        "Beit Yosef",
+        "Binat Adam",
+        "Netivot HaMishpat, Beurim on Shulchan Arukh, Choshen Mishpat",
+        "Netivot HaMishpat, Hidushim on Shulchan Arukh, Choshen Mishpat",
+        "Beur HaGra on Shulchan Arukh, Choshen Mishpat",
+        "Be'er HaGolah on Shulchan Arukh, Choshen Mishpat",
+        "Kessef HaKodashim on Shulchan Arukh, Choshen Mishpat",
+        "Me'irat Einayim on Shulchan Arukh, Choshen Mishpat",
+        "Turei Zahav on Shulchan Arukh, Choshen Mishpat",
+        "Siftei Kohen on Shulchan Arukh, Choshen Mishpat",
+        "Chokhmat Shlomo on Shulchan Arukh, Choshen Mishpat",
+        "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah"
       ]
     },
     {
