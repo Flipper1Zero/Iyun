@@ -129,8 +129,15 @@ export function buildInventory(rootDir) {
 }
 
 function main() {
-  const outArg = process.argv.slice(2).find((x) => x.startsWith('--out-dir='));
-  const outDir = outArg ? path.resolve(outArg.slice('--out-dir='.length)) : path.join(root, 'docs/library-expansion');
+  const args = process.argv.slice(2);
+  const outArg = args.find((x) => x.startsWith('--out-dir='));
+  const outIndex = args.indexOf('--out-dir');
+  const outValue = outArg
+    ? outArg.slice('--out-dir='.length)
+    : outIndex >= 0
+      ? args[outIndex + 1]
+      : null;
+  const outDir = outValue ? path.resolve(outValue) : path.join(root, 'docs/library-expansion');
   const { rows, summary } = buildInventory(root);
   fs.mkdirSync(outDir, { recursive: true });
   const csv = [
