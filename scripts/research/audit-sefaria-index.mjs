@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -65,12 +66,14 @@ async function main() {
   const priorityPath = path.join(root, 'docs/library-expansion/SEFARIA-PRIORITY-BATCH-01.csv');
   const outDir = path.resolve(argValue(args, '--out-dir') || path.join(root, 'docs/library-expansion'));
 
-  const commit = await getJson('https://api.github.com/repos/Sefaria/Sefaria-Export/commits/master');
-  const sourceCommit = commit.sha;
-  const sourceUrl = 'https://raw.githubusercontent.com/Sefaria/Sefaria-Export/' + sourceCommit + '/books.json';
+  // Use the same live export bucket as the production text builder. The GitHub mirror can lag
+  // the nightly export and must not be treated as the authoritative discovery index.
+  const sourceUrl = 'https://storage.googleapis.com/sefaria-export/json/books.json';
   const response = await fetch(sourceUrl, { signal: AbortSignal.timeout(180000) });
-  if (!response.ok) throw new Error('Sefaria books.json download failed: HTTP ' + response.status);
-  const sourceIndex = await response.json();
+  if (!response.ok) throw new Error('Sefaria live books.json download failed: HTTP ' + response.status);
+  const sourceText = await response.text();
+  const sourceHash = createHash('sha256').update(sourceText).digest('hex');
+  const sourceIndex = JSON.parse(sourceText);
   if (!Array.isArray(sourceIndex.books)) throw new Error('Sefaria books.json has no books array');
 
   const inventoryRows = parseCsv(fs.readFileSync(inventoryPath, 'utf8'));
@@ -146,8 +149,9 @@ async function main() {
 
   const summary = {
     generated_at: new Date().toISOString(),
-    source: 'Sefaria/Sefaria-Export books.json',
-    source_commit: sourceCommit,
+    source: 'Sefaria live export bucket books.json',
+    source_url: sourceUrl,
+    source_sha256: sourceHash,
     source_generated_at: sourceIndex.generated_at || '',
     source_rows: sourceIndex.books.length,
     distinct_normalized_titles: groups.size,
