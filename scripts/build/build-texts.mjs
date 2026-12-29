@@ -562,7 +562,7 @@ async function pickEnglish(entry, hebrew, title) {
       heTitle: j.heTitle || '',
     };
     if (!best || score(cand) > score(best)) best = cand;
-    if (best.open && hebrewCount && best.n / hebrewCount >= 0.9) break;
+    if (best.open && best.mismatches === 0 && hebrewCount && best.n / hebrewCount >= 0.9) break;
   }
   return best && best.n ? best : null;
 }
