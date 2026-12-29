@@ -1,7 +1,7 @@
 # Expansion batch 05 — Choshen Mishpat and practical-halacha acquisition
 
 Date: 2026-12-29
-Branch: `library/rate-limit-and-next-batch`
+Branch: `library/choshen-mishpat-and-daily-halacha`
 
 ## Findings from the next source pass
 
@@ -11,7 +11,7 @@ Sefaria's official "Texts Digitized by Sefaria" page states that works on the li
 
 | Work / index | Edition shown by Sefaria | Research result | Import decision |
 |---|---|---|---|
-| Chayei Adam | Vilna, 1844; Warsaw, 1888 | Listed on Sefaria's free-use digitized-text page | Add as a distinct Halacha title after exact version/license and non-empty text validation |
+| Chayyei Adam | Vilna, 1844; Warsaw, 1888 | Listed on Sefaria's free-use digitized-text page | Added to Halacha → Acharonim under the exact Sefaria spelling Chayyei Adam; exact version/license and non-empty text are still build gates |
 | Netivot HaMishpat, Beurim on Shulchan Arukh, Choshen Mishpat | Lemberg, 1898 | Listed on the same free-use page; exact Sefaria index page exists | Add as a distinct Choshen Mishpat commentary after exact version/license and text validation |
 | Netivot HaMishpat, Hidushim on Shulchan Arukh, Choshen Mishpat | Lemberg, 1898 | Listed on the same free-use page; exact Sefaria index page exists | Add as a distinct Choshen Mishpat commentary after exact version/license and text validation |
 
