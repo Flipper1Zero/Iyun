@@ -29,9 +29,9 @@ export function classifyTeiLicense(name, url = '') {
   const value = (String(name || '') + ' ' + String(url || '')).toLowerCase();
   if (/all rights reserved|copyright|proprietary|fair use|permission required/.test(value)) return 'restricted';
   if (/cc0|public domain|public-domain|pd0|united states government work/.test(value)) return 'public-domain-or-cc0';
-  if (/by-nc|non.?commercial/.test(value)) return 'non-commercial';
-  if (/by-sa|by-sa/.test(value)) return 'cc-by-sa';
-  if (/creativecommons\.org\/licenses\/by\//.test(value) || /attribution 4?\.?0|cc-by\b/.test(value)) return 'cc-by';
+  if (/by[-\\s]?nc|attribution[-\\s]*non.?commercial|non.?commercial/.test(value)) return 'non-commercial';
+  if (/by[-\\s]?sa|attribution[-\\s]*share.?alike|share.?alike/.test(value)) return 'cc-by-sa';
+  if (/creativecommons\\.org\\/licenses\\/by\\//.test(value) || /cc[-\\s]?by\\b|creative commons attribution/.test(value)) return 'cc-by';
   if (!value.trim()) return 'unknown';
   return 'other';
 }
