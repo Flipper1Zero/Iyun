@@ -73,20 +73,28 @@ export function marginCoverage(files, allTractates, slugToTitle = {}) {
   for (const file of files || []) {
     const name = path.basename(file, '.json');
     const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const slug = doc.tractate || name;
-    const tractate = slugToTitle[String(slug).toLowerCase().replace(/[^a-z0-9]/g, '')] || slug;
+    const identifiers = [doc.tractate, name].filter(Boolean);
+    const tractate = identifiers
+      .map((value) => slugToTitle[String(value).toLowerCase().replace(/[^a-z0-9]/g, '')])
+      .find(Boolean) || doc.tractate || name;
+    const key = String(tractate).toLowerCase().replace(/[^a-z0-9]/g, '');
     const dapim = doc.dapim || doc.dafim || {};
-    present.set(tractate, {
+    const row = {
       tractate,
       amudCount: Object.keys(dapim).length,
       markerCount: Object.values(dapim).reduce((n, d) => n + (Array.isArray(d?.refs) ? d.refs.length : 0), 0),
       source: doc.source || '',
       status: 'imported',
-    });
+    };
+    const existing = present.get(key);
+    if (!existing || row.amudCount > existing.amudCount || row.markerCount > existing.markerCount) {
+      present.set(key, row);
+    }
   }
   const rows = [...present.values()];
   for (const tractate of allTractates || []) {
-    if (!present.has(tractate)) {
+    const key = String(tractate).toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!present.has(key)) {
       rows.push({ tractate, amudCount: 0, markerCount: 0, source: '', status: 'no imported margin file' });
     }
   }
@@ -168,7 +176,10 @@ function main() {
   const marginFiles = fs.existsSync(marginDir)
     ? fs.readdirSync(marginDir).filter((x) => x.endsWith('.json')).map((x) => path.join(marginDir, x))
     : [];
-  const slugToTitle = Object.fromEntries(Object.entries(allDafNames).map(([title, slug]) => [String(slug).toLowerCase().replace(/[^a-z0-9]/g, ''), title]));
+  const slugToTitle = Object.fromEntries(Object.entries(allDafNames).flatMap(([title, slug]) => [
+    [String(slug).toLowerCase().replace(/[^a-z0-9]/g, ''), title],
+    [String(title).toLowerCase().replace(/[^a-z0-9]/g, ''), title],
+  ]));
   const mRows = marginCoverage(marginFiles, tractates.map((x) => x.title), slugToTitle);
 
   const totals = tractateRows.reduce((a, r) => {
