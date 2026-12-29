@@ -243,7 +243,8 @@ window.IYUN_CATALOG = {
         "Piskei Challah",
         "Sefer HaParnas",
         "Shulchan Shel Arba",
-        "Kol Bo"
+        "Kol Bo",
+        "Abudarham"
       ]
     },
     {
@@ -261,7 +262,8 @@ window.IYUN_CATALOG = {
         "Ptil Techelet",
         "Aruch HaShulchan",
         "Sefer HaMitzvot HaKatzar",
-        "Otzar Dinim La'Isha Ule'Bat"
+        "Otzar Dinim La'Isha Ule'Bat",
+        "Chafetz Chaim"
       ]
     }
   ],
@@ -756,7 +758,11 @@ window.IYUN_CATALOG = {
         "Rosh",
         "Shitah Mekubetzet",
         "Tiferet Shmuel",
-        "Yad Ramah"
+        "Yad Ramah",
+        "Ran on Nedarim",
+        "Chiddushei Ramban on Berakhot",
+        "Chiddushei Ramban on Bava Metzia",
+        "Chiddushei Ramban on Avodah Zarah"
       ]
     },
     {
@@ -769,7 +775,15 @@ window.IYUN_CATALOG = {
         "Mishneh Torah",
         "Toafot Re'em",
         "Shulchan Aruch",
-        "Tur"
+        "Tur",
+        "Beit Yosef",
+        "Darkhei Moshe",
+        "Bach",
+        "Magen Avraham",
+        "Kaf HaChayim on Shulchan Arukh, Orach Chayim",
+        "Ketzot HaChoshen on Shulchan Arukh, Choshen Mishpat",
+        "Siftei Kohen on Shulchan Arukh, Yoreh De'ah",
+        "Turei Zahav on Shulchan Arukh, Orach Chayim"
       ]
     },
     {
