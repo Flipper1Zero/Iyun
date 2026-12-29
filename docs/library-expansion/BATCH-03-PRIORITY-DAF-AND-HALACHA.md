@@ -15,6 +15,11 @@ This batch adds five high-value titles to the catalog. They are not treated as s
 | Turei Zahav (Taz) | Commentaries → Halacha | Sefaria's Lemberg editions of Orach Chayim and Yoreh De'ah are marked Public Domain | Import each section/edition only when individually verified |
 | Ben Ish Hai | Halacha → Acharonim | Sefaria's Hebrew Wikisource edition is marked Public Domain | Import if exact index/version metadata agrees |
 
+
+| Siftei Kohen (Shach) | Commentaries → Halacha | Sefaria's Lemberg 1888 Yoreh De'ah and Lemberg 1898 Choshen Mishpat editions are marked Public Domain | Import only sections whose exact version metadata is Public Domain |
+
+Additional reference: https://www.sefaria.org/Siftei_Kohen_on_Shulchan_Arukh%2C_Yoreh_De%27ah.246.6.1?lang=he&with=About
+
 ## Why these are priorities
 
 - Maharsha's Chidushei Agadot and Chidushei Halachot are frequently used alongside the Vilna Gemara. They materially improve the commentary layer rather than merely adding unrelated shelf titles.
