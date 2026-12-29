@@ -67,7 +67,7 @@ jobs:
           node --check sw.js
           find scripts tests src/js worker -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | xargs -0 -n 1 node --check
       - name: Fast checks before library generation
-        run: npm run test:http-retry && npm run test:free-port && npm run test:client-paths && npm run test:library-inventory && node tests/unit/library-scale-test.mjs && node tests/unit/library-edition-pins-test.mjs && npm run test:collection-children && npm run test:sefaria-version-rights && npm run test:sefaria-index-audit && npm run test:opensiddur-tei && npm run test:daf-commentary-coverage && npm run test:rights && npm run test:open-titles && npm run test:chapter-sections && npm run test:rights-manifest && npm run test:search-berakhot-en && npm run test:range-boundaries && npm run test:review-access && npm run test:chazarah && npm run test:release-manifest && npm run test:release-stage && npm run test:about && npm run test:draft-notes && npm run test:button-names && npm run test:study-sets && npm run test:comment-compare && npm run test:deploy-head
+        run: npm run test:http-retry && npm run test:free-port && npm run test:client-paths && npm run test:library-inventory && node tests/unit/library-scale-test.mjs && node tests/unit/library-edition-pins-test.mjs && node tests/unit/margin-anchor-review-test.mjs && npm run test:collection-children && npm run test:sefaria-version-rights && npm run test:sefaria-index-audit && npm run test:opensiddur-tei && npm run test:daf-commentary-coverage && npm run test:rights && npm run test:open-titles && npm run test:chapter-sections && npm run test:rights-manifest && npm run test:search-berakhot-en && npm run test:range-boundaries && npm run test:review-access && npm run test:chazarah && npm run test:release-manifest && npm run test:release-stage && npm run test:about && npm run test:draft-notes && npm run test:button-names && npm run test:study-sets && npm run test:comment-compare && npm run test:deploy-head
       - name: Build text library (books, daf layouts, calendar)
         timeout-minutes: 60
         run: npm run build:library
@@ -362,6 +362,23 @@ jobs:
       - name: Audit Daf commentary and margin coverage
         if: startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch'
         run: node scripts/research/audit-daf-commentary-coverage.mjs --dist dist --out-dir "$RUNNER_TEMP/iyun-daf-coverage"
+      - name: Stage first missing Ein Mishpat margin sources (review only)
+        if: startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          mkdir -p "$RUNNER_TEMP/iyun-margin-candidates"
+          for tractate in bava-kamma nedarim chullin; do
+            node scripts/build/import-wikisource-margins.mjs --tractate="$tractate" --limit=12 --strict-context --out-dir="$RUNNER_TEMP/iyun-margin-candidates" || echo "$tractate: source audit unavailable" >> "$RUNNER_TEMP/iyun-margin-candidates/errors.txt"
+          done
+      - name: Upload staged Ein Mishpat candidates
+        if: always() && (startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iyun-ein-mishpat-staged
+          path: ${{ runner.temp }}/iyun-margin-candidates/
+          retention-days: 7
+          if-no-files-found: warn
       - name: Upload Daf commentary coverage audit
         if: always() && (startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
