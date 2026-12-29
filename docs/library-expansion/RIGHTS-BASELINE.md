@@ -1,13 +1,13 @@
 # Rights baseline and source policy
 
-**Snapshot:** 2026-12-29 04:23:39 UTC. The counts below come from the CI-generated text library and the current repository rights-classification rules. They are not legal advice and do not replace checking the exact edition.
+**Snapshot:** 2026-12-29 05:12:57 UTC. Counts come from the generated library and the current repository rights-classification rules. They are not legal advice and do not replace checking the exact edition.
 
 ## Current generated editions by rights class
 
 | Language | Open / PD / CC0 / CC-BY / CC-BY-SA | Non-commercial | Unknown |
 |---|---:|---:|---:|
-| Hebrew | 1,671 | 340 | 192 |
-| English | 839 | 136 | 0 |
+| Hebrew | 1,674 | 341 | 192 |
+| English | 842 | 136 | 0 |
 
 Counts are edition-bearing title records with text. Mixed-source records are classified by their most restrictive component, as implemented in `rights-lib.mjs`.
 
@@ -15,12 +15,23 @@ Counts are edition-bearing title records with text. Mixed-source records are cla
 
 The Deploy workflow explicitly uses `IYUN_RIGHTS_POLICY=allow-nc`. With the current rights rules and explicit holds:
 
-- Book title records: 2,017 ship, 192 withheld, 1 English-only strip.
+- Book title records: 2,021 ship, 192 withheld, 1 English-only strip.
 - The Arukh HaShulchan split into two part files; both inherit the parent decision.
 - Daf records: 35 ship, 1 withheld (Tamid).
-- Release-record total, including split parts: 2,054 ship, 193 withheld, 1 strip-English.
+- Release-record total, including split parts: 2,058 ship, 193 withheld, 1 strip-English.
 
 The 192 withheld book titles have Hebrew edition rights classified as unknown. The Tamid daf's source metadata leaves Rashi and Tosafot unknown. The English-only hold strips the Soncino English text for Tractate Derekh Eretz Rabbah. This is a computed production-policy result, not a direct check of the currently deployed host.
+
+## First Halachic Midrash batch
+
+| Work | Hebrew edition | English edition | Current rights treatment |
+|---|---|---|---|
+| Mekhilta DeRabbi Yishmael | CC-BY-NC | CC-BY | Allowed under current non-commercial policy; attribution required |
+| Sifrei Bamidbar | CC-BY-SA | CC-BY | Allowed with attribution and ShareAlike compliance |
+| Sifrei Devarim | CC0; Public Domain | CC-BY | Allowed with attribution for English |
+| Sifrei Zuta | Public Domain | — | Allowed; retain edition credit |
+
+Sifra / Torat Kohanim is not in the catalog. The sampled Hebrew source has unknown rights, and the first attempted build failed the strict alignment gate. It remains withheld pending a rights-cleared and aligned edition.
 
 ## Source-policy findings verified against provider documentation
 
