@@ -57,9 +57,7 @@ window.IYUN_CATALOG = {
     {
       "group": "Targum",
       "books": [
-        "Targum Jonathan",
-        "Targum Jonathan on Leviticus",
-        "Targum Jonathan on Numbers"
+        "Targum Jonathan"
       ]
     }
   ],
