@@ -290,7 +290,6 @@ window.IYUN_CATALOG = {
       "books": [
         "Mechilta DeRabbi Shimon Bar Yochai",
         "Mekhilta DeRabbi Yishmael",
-        "Sifra",
         "Sifrei Bamidbar",
         "Sifrei Devarim",
         "Sifrei Zuta"
