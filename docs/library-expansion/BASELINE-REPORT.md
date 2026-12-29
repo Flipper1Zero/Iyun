@@ -18,14 +18,14 @@
 | Daf/amud records | 5,224 |
 | Catalog entries marked unavailable | 13 |
 | Commentary-index keys | 234 |
-| Titles with Hebrew text | 2,203 |
-| Titles with English text | 975 |
-| Titles with both languages | 969 |
+| Titles with Hebrew text | 2,204 |
+| Titles with English text | 976 |
+| Titles with both languages | 970 |
 | Hebrew only | 1,234 |
 | English only | 6 |
-| Neither language has text | 1 |
-| Hebrew text segments | 1,190,767 |
-| English text segments | 327,174 |
+| Neither language has text | 0 |
+| Hebrew text segments | 1,216,032 |
+| English text segments | 327,404 |
 | Expansion candidates in initial backlog | 181 |
 | Resource-register references from the seven-pass report | 875 |
 | Distinct exact URLs in resource register | 769 |
@@ -61,7 +61,7 @@ The CI artifact's own rights manifest is a non-production `transition` build (pr
 ## Important interpretation
 
 - 2,210 generated title-index entries are not automatically 2,210 unique authored works. A title can represent a volume, commentary, translation, or edition. The master CSV is an edition/title inventory; canonical work deduplication is still required.
-- 975 titles have English text; 969 have both Hebrew and English; 1,234 have no English segments. This is title coverage, not a word-level alignment quality score.
+- 976 titles have English text; 970 have both Hebrew and English; 1,234 have no English segments. This is title coverage, not a word-level alignment quality score.
 - The 501 catalog entries are menu entries, while 2,210 is the generated title index. Neither is a count of unique authored works.
 - The build reports 13 unavailable catalog entries. Keep them in the gap backlog.
 - The initial 181 candidates are a seed list. Exact/alias matching finds 2 present, 13 possible matches, and 166 not found by the preliminary title matcher. “Not found” is not proof of absence until title variants, collections, volumes, and commentaries are reconciled.
@@ -70,7 +70,7 @@ The CI artifact's own rights manifest is a non-production `transition` build (pr
 
 ## Files in this folder
 
-- `MASTER-INVENTORY.csv`: 2,210 generated title records with language, segment, edition and license metadata.
+- `MASTER-INVENTORY.csv`: 2,210 generated title records with language, segment, edition and license metadata; split-book part files are included in segment counts.
 - `ACQUISITION-BACKLOG.csv`: 181 candidate works, preliminary title matching, and unverified rights status.
 - `RESEARCH-RESOURCE-REGISTER.csv`: 875 tool/dataset/platform references from the seven-pass report.
 - `GITHUB-RESEARCH-INVENTORY.csv`: all 1,534 repository discovery rows.
