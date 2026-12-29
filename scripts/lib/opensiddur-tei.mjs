@@ -21,7 +21,7 @@ function tagValues(xml, tag) {
 }
 
 function attr(attrs, name) {
-  const re = new RegExp('(?:^|\\s)' + name + '=["\\']([^"\\']*)["\\']', 'i');
+  const re = new RegExp("(?:^|\\s)" + name + "=["']([^"']*)["']", "i");
   return re.exec(attrs || '')?.[1] || '';
 }
 
