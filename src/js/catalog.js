@@ -789,6 +789,45 @@ window.IYUN_CATALOG = {
       ]
     },
     {
+      "group": "Talmud Yerushalmi",
+      "books": [
+        "Chiddushei Ridbaz on Jerusalem Talmud Avodah Zarah",
+        "Chiddushei Ridbaz on Jerusalem Talmud Bava Batra",
+        "Chiddushei Ridbaz on Jerusalem Talmud Bava Kamma",
+        "Chiddushei Ridbaz on Jerusalem Talmud Sukkah",
+        "Chiddushei Ridbaz on Jerusalem Talmud Terumot",
+        "Chiddushei Ridbaz on Jerusalem Talmud Yevamot",
+        "Chiddushei Ridbaz on Jerusalem Talmud Yoma",
+        "Amudei Yerushalayim on Jerusalem Talmud Avodah Zarah",
+        "Amudei Yerushalayim on Jerusalem Talmud Bava Batra",
+        "Amudei Yerushalayim on Jerusalem Talmud Bava Kamma",
+        "Amudei Yerushalayim on Jerusalem Talmud Bava Metzia",
+        "Amudei Yerushalayim on Jerusalem Talmud Beitzah",
+        "Amudei Yerushalayim on Jerusalem Talmud Berakhot",
+        "Amudei Yerushalayim on Jerusalem Talmud Yoma",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Avodah Zarah",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Bava Batra",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Bava Kamma",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Bava Metzia",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Beitzah",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Berakhot",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Challah",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Demai",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Taanit",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Terumot",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Yevamot",
+        "Chidushei Chatam Sofer on Jerusalem Talmud Yoma"
+      ]
+    },
+    {
+      "group": "Tosefta",
+      "books": [
+        "Brief Commentary on Yevamot",
+        "Brief Commentary on Yoma",
+        "Masoret HaTosefta on Yoma"
+      ]
+    },
+    {
       "group": "Halacha",
       "books": [
         "Sheiltot d'Rav Achai Gaon",
@@ -807,7 +846,37 @@ window.IYUN_CATALOG = {
         "Siftei Kohen on Shulchan Arukh, Yoreh De'ah",
         "Turei Zahav on Shulchan Arukh, Orach Chayim",
         "Biur Halacha",
-        "Nishmat Adam"
+        "Nishmat Adam",
+        "Chayyei Adam",
+        "Netivot HaMishpat, Beurim on Shulchan Arukh, Choshen Mishpat",
+        "Netivot HaMishpat, Hidushim on Shulchan Arukh, Choshen Mishpat",
+        "Beur HaGra on Shulchan Arukh, Choshen Mishpat",
+        "Chatam Sofer on Shulchan Arukh, Choshen Mishpat",
+        "Haggahot Imrei Barukh on Shulchan Arukh, Choshen Mishpat",
+        "Me'irat Einayim on Shulchan Arukh, Choshen Mishpat",
+        "Kessef HaKodashim on Shulchan Arukh, Choshen Mishpat",
+        "Pitchei Teshuva on Shulchan Arukh, Choshen Mishpat",
+        "Pitchei Teshuva on Shulchan Arukh, Even HaEzer",
+        "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah",
+        "Rabbi Akiva Eiger on Shulchan Arukh, Choshen Mishpat",
+        "Rabbi Akiva Eiger on Shulchan Arukh, Even HaEzer",
+        "Rabbi Akiva Eiger on Shulchan Arukh, Orach Chayim",
+        "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah",
+        "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah",
+        "Chokhmat Adam",
+        "Binat Adam",
+        "Peri Megadim on Yoreh De'ah",
+        "Beur HaGra on Shulchan Arukh, Even HaEzer",
+        "Beur HaGra on Shulchan Arukh, Orach Chayim",
+        "Beur HaGra on Shulchan Arukh, Yoreh De'ah",
+        "Be'er HaGolah on Shulchan Arukh, Choshen Mishpat",
+        "Be'er HaGolah on Shulchan Arukh, Even HaEzer",
+        "Be'er HaGolah on Shulchan Arukh, Orach Chayim",
+        "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah",
+        "Chiddushei Hilkhot Niddah on Shulchan Arukh, Yoreh De'ah",
+        "Kereti on Shulchan Arukh, Yoreh De'ah",
+        "Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah",
+        "Ateret Zekenim on Shulchan Arukh, Orach Chayim"
       ]
     },
     {
@@ -817,7 +886,20 @@ window.IYUN_CATALOG = {
         "Gra",
         "Meir Ayin",
         "Notes and Corrections on Midrash Aggadah",
-        "Yaakov Emden"
+        "Yaakov Emden",
+        "Beur HaRadal on Pirkei DeRabbi Eliezer",
+        "Matnot Kehunah on Bamidbar Rabbah",
+        "Matnot Kehunah on Bereshit Rabbah",
+        "Matnot Kehunah on Devarim Rabbah",
+        "Matnot Kehunah on Eichah Rabbah",
+        "Matnot Kehunah on Esther Rabbah",
+        "Matnot Kehunah on Kohelet Rabbah",
+        "Matnot Kehunah on Ruth Rabbah",
+        "Matnot Kehunah on Shemot Rabbah",
+        "Matnot Kehunah on Shir HaShirim Rabbah",
+        "Matnot Kehunah on Vayikra Rabbah",
+        "Notes and Corrections on Midrash Lekach Tov",
+        "Notes and Corrections on Midrash Lekach Tov on Esther"
       ]
     },
     {
@@ -826,7 +908,8 @@ window.IYUN_CATALOG = {
         "Gra",
         "Pri Yitzhak",
         "Ramban",
-        "Saadia Gaon"
+        "Saadia Gaon",
+        "Ketem Paz on Zohar"
       ]
     },
     {
