@@ -72,7 +72,7 @@ export function marginCoverage(files, allTractates, slugToTitle = {}) {
       tractate: doc.tractate || name,
       amudCount: Object.keys(dapim).length,
       markerCount: Object.values(dapim).reduce((n, d) => n + (Array.isArray(d?.refs) ? d.refs.length : 0), 0),
-      source: doc.source || '',
+      source: doc.source || '',\n      status: 'imported',
     });
   }
   const rows = [...present.values()];
@@ -118,11 +118,11 @@ function main() {
   for (const [title, slug] of Object.entries(names.dafs || {})) {
     const file = path.join(textDir, 'daf', slug + '.json');
     if (!fs.existsSync(file)) {
-      tractates.push({ title, dapim: [], action: rights.dafs?.[slug]?.action || 'missing file' });
+      tractates.push({ title, dapim: [], action: rights.dafs?.[title]?.action || 'missing file' });
       continue;
     }
     const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
-    tractates.push({ title, dapim: doc.dapim || [], action: rights.dafs?.[slug]?.action || 'ship' });
+    tractates.push({ title, dapim: doc.dapim || [], action: rights.dafs?.[title]?.action || 'ship' });
   }
 
   const dafRows = [], tractateRows = [];
