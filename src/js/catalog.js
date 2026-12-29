@@ -53,6 +53,12 @@ window.IYUN_CATALOG = {
         "Divrei Hayamim I",
         "Divrei Hayamim II"
       ]
+    },
+    {
+      "group": "Targum",
+      "books": [
+        "Targum Jonathan"
+      ]
     }
   ],
   "Mishnah": [
@@ -284,7 +290,10 @@ window.IYUN_CATALOG = {
         "Midrash Tehillim",
         "Pesikta D'Rav Kahanna",
         "Pesikta Rabbati",
-        "Seder Olam Rabbah"
+        "Seder Olam Rabbah",
+        "Pirkei DeRabbi Eliezer",
+        "Otzar Midrashim",
+        "Tanna DeBei Eliyahu Zuta"
       ]
     },
     {
@@ -407,7 +416,8 @@ window.IYUN_CATALOG = {
         "Be’ur Eser Sefirot",
         "Avodat HaKodesh (Gabbai)",
         "Shaarei Orah",
-        "Shaarei Tzedek"
+        "Shaarei Tzedek",
+        "Zohar Chadash"
       ]
     },
     {
@@ -420,7 +430,9 @@ window.IYUN_CATALOG = {
         "Megaleh Amukot",
         "Mitpachat Sefarim",
         "Sefer Yetzirah (Gra Version)",
-        "Sha'ar HaGilgulim"
+        "Sha'ar HaGilgulim",
+        "Sefer Etz Chaim",
+        "Pri Etz Chaim"
       ]
     }
   ],
@@ -497,7 +509,8 @@ window.IYUN_CATALOG = {
         "Yom-Tov Lipman Heller",
         "Nineteen Letters",
         "Milot Higayon",
-        "Vilna Gaon's students' letter to the Lost Tribes of Israel"
+        "Vilna Gaon's students' letter to the Lost Tribes of Israel",
+        "Shenei Luchot HaBerit"
       ]
     }
   ],
@@ -561,7 +574,11 @@ window.IYUN_CATALOG = {
         "Me'or Einayim",
         "Shaar HaEmunah Ve'Yesod HaChassidut",
         "Shem MiShmuel",
-        "Yismach Moshe"
+        "Yismach Moshe",
+        "Noam Elimelekh",
+        "Kedushat Levi",
+        "Sefat Emet",
+        "Bnei Machshava Tova"
       ]
     }
   ],
@@ -576,7 +593,8 @@ window.IYUN_CATALOG = {
         "Orchot Tzadikim",
         "Kad HaKemach",
         "Shekel HaKodesh",
-        "Yesod HaYirah"
+        "Yesod HaYirah",
+        "Duties of the Heart"
       ]
     },
     {
@@ -595,7 +613,8 @@ window.IYUN_CATALOG = {
         "Shevet Musar",
         "Toras Habayis",
         "Tzipita L'Yeshuah",
-        "Yaarot Devash"
+        "Yaarot Devash",
+        "Yesod VeShoresh HaAvodah"
       ]
     }
   ],
@@ -708,7 +727,10 @@ window.IYUN_CATALOG = {
         "Siftei Chachamim",
         "Tevat Gome",
         "Torah Temimah",
-        "Tur HaAroch"
+        "Tur HaAroch",
+        "Chizkuni",
+        "Gur Aryeh",
+        "Abarbanel on Torah"
       ]
     },
     {
@@ -776,7 +798,6 @@ window.IYUN_CATALOG = {
         "Toafot Re'em",
         "Shulchan Aruch",
         "Tur",
-        "Beit Yosef",
         "Darkhei Moshe",
         "Bach",
         "Magen Avraham",
