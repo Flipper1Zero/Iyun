@@ -73,3 +73,35 @@ Several important Midrashim from the seven-pass candidate list are already in Iy
 
 Sources: [Yalkut Shimoni on Torah](https://www.sefaria.org/Yalkut_Shimoni_on_Torah.41?lang=bi&with=About), [Yalkut Shimoni on Nach](https://www.sefaria.org/Yalkut_Shimoni_on_Nach.869.3?lang=bi&with=About), [Pesikta DeRav Kahana](https://www.sefaria.org/Pesikta_DeRav_Kahana.11.12?lang=bi&with=About), [Pesikta Rabbati](https://www.sefaria.org/Pesikta_Rabbati.20.1?lang=bi&with=About), [Midrash Lekach Tov](https://www.sefaria.org/Midrash_Lekach_Tov%2C_Genesis.19.21.1?lang=he&with=About), [Midrash Aggadah](https://www.sefaria.org/Midrash_Aggadah%2C_Genesis.22.10.1?lang=he&with=About).
 
+
+## Additional independent source catalogues: Open Siddur and NLI
+
+### Open Siddur Project
+
+Repository: [opensiddur/opensiddur](https://github.com/opensiddur/opensiddur), branch `develop`.
+
+The repository's `opensiddur-sources` area contains reusable source files, but its own README says this source module is deprecated and based on an older JLPTEI version. Treat it as a source archive, not as a maintained API or a blanket license grant.
+
+Verified source leads:
+
+| Source | Evidence | Rights / limitations | Iyun action |
+|---|---|---|---|
+| Westminster Leningrad Codex (WLC) | Individual Hebrew Tanakh books are in `opensiddur-sources/sources/tanach/WLC/Books/*.xml` | The source's `License.html` explicitly lists the individual Books XML as usable without restriction. Do not infer that every other file in the WLC directory or the full `Tanach.zip` shares that status. | Compare the book XML against Iyun's Tanakh text and section structure; consider as an independent Hebrew source/validation corpus. |
+| JPS 1917 Tanakh | `opensiddur-sources/sources/1917JPS/books/*.xml`; metadata identifies the 1917 JPS edition | The exact 1917 edition is a strong US public-domain candidate based on publication date, but record the edition and independently verify the file provenance before import. | Compare against current English Tanakh coverage and identify books/sections that differ or are missing. |
+| Singer's Standard Prayer Book | `opensiddur-sources/sources/Singers-Prayer-Book/spb.stml`; file identifies the Bloch Publishing 1915 edition and includes a public-domain statement | The 1915 edition is a public-domain candidate in the US. Preserve the edition metadata and check transcription quality. | Add as a priority English siddur/nusach candidate if the complete file validates. |
+| Heidenheim Haggadah, Leil Shimurim (1822) | `opensiddur-sources/sources/HeidenheimHaggadah/haggadah.txt` | The source identifies the 1822 edition; the file itself does not provide a clear modern license field. Treat as historical public-domain candidate pending provenance and transcription review. | Evaluate as an additional Haggadah and compare against existing Haggadah texts. |
+
+The Open Siddur project-level README says contributed siddur texts may be CC0, CC-BY 3.0 or CC-BY-SA 3.0, and that the specific text file determines which applies. Never assign the project-wide code license to the text.
+
+### National Library of Israel (NLI)
+
+- [NLI Open Library APIs](https://www.nli.org.il/en/research-and-teach/open-library)
+- [NLI Search API](https://www.nli.org.il/en/research-and-teach/open-library/search-api)
+- [NLI IIIF Presentation API](https://www.nli.org.il/en/research-and-teach/open-library/presentation-api)
+
+The Search API can discover bibliographic records, authors, titles, dates, languages, shelfmarks and digital availability. The IIIF Presentation API exposes metadata and page manifests for digitized objects.
+
+**Access boundary:** the Search API requires an NLI API key. More importantly, a digitized object being viewable does not grant permission to copy or redistribute it. NLI says rights and access conditions vary by item; some digital publications are viewable only inside the Library, and use of collections is restricted unless fair use or rights-holder permission applies. The IIIF manifest includes per-object rights/attribution metadata.
+
+Iyun should therefore use NLI primarily for bibliographic discovery, edition identification, manuscript provenance and linking users to authorized viewers. Only ingest a text or image when the individual record's rights and access terms expressly allow that use.
+
