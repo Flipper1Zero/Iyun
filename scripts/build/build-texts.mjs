@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { tidyEnglish } from './tidy-en.mjs';
 import { chooseHebrewCandidate, mergedSourcesReusable } from '../lib/version-selection.mjs';
-import { expandCollectionChildren } from '../lib/collection-children.mjs';
+import { expandCollectionChildren, getUnavailableReason } from '../lib/collection-children.mjs';
 import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
 import { stripHtmlResidue, stripFootnotes, stripStuckNoteNumbers } from '../lib/text-residue.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
@@ -330,8 +330,8 @@ for (const [q, x] of Object.entries(names)) {
 }
 // A collection's exact child titles may come from its Sefaria completions rather than a
 // separately listed menu entry. Pin those exact titles and include their availability status.
-const collectionChildren = expandCollectionChildren(names, queries);
-const availabilityEntries = [...queries, ...collectionChildren];
+const collectionChildren = expandCollectionChildren(names, [...todo, ...extra]);
+const availabilityEntries = [...todo, ...extra, ...collectionChildren];
 const wanted = new Set(
   Object.values(names)
     .filter((x) => x.title)
@@ -487,7 +487,10 @@ async function loadHebrew(entry, rec) {
   const metadataByUrl = new Map();
   for (const candidate of candidates) metadataByUrl.set(candidate.json_url, await fetchVersionMeta(candidate));
   const selected = chooseHebrewCandidate(candidates, metadataByUrl);
-  if (!selected) return;
+  if (!selected) {
+    rec.heHoldReason = candidates.length ? 'no rights-cleared Hebrew edition' : 'no Hebrew edition in source';
+    return;
+  }
   const j = await fetchCached(selected.json_url);
   if (!j) return;
   const metadata = metadataByUrl.get(selected.json_url) || {};
@@ -600,7 +603,7 @@ async function buildBook(title) {
     rec.enV = english.v;
     if (!rec.heTitle) rec.heTitle = english.heTitle;
   }
-  if (!rec.he && !rec.en) return { skip: 'no text' };
+  if (!rec.he && !rec.en) return { skip: rec.heHoldReason || 'no text' };
   rec.addr =
     schema?.schema?.addressTypes?.[0] || (rec.categories.includes('Talmud') ? 'Talmud' : '');
   rec.outline = outlineOf(rec.he, rec.en, rec.addr === 'Talmud');
@@ -633,14 +636,17 @@ results.forEach((r, i) => {
   }
 });
 // status of every menu entry (and collection volume), so the ui and scripts/maintenance/verify-library.mjs never have to guess
+const skipByTitle = new Map(skips);
 const unavailable = {};
 for (const t of availabilityEntries) {
   const key = menuKey(t.cat, t.group, t.name),
     h = names[t.q];
-  let reason = null;
-  if (!h || h.missing) reason = 'not-in-dataset';
-  else if (h.collection && !(DIR[key] || h.children || []).length) reason = 'no-volumes-in-dataset';
-  else if (h.title && !built[h.title]) reason = 'no-text-in-dataset';
+  const reason = getUnavailableReason({
+    lookup: h,
+    built,
+    children: DIR[key] || h?.children || [],
+    skipReason: h?.title ? skipByTitle.get(h.title) : null,
+  });
   if (reason) unavailable[key] = reason;
 }
 // commentators available for each base text ('rashi on genesis' maps to genesis), for the reader commentary panel
