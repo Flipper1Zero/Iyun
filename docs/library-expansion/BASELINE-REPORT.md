@@ -79,6 +79,9 @@ The CI artifact's own rights manifest is a non-production `transition` build (pr
 - `KNOWN-GAPS.csv`: 18 known/unresolved catalog, daf and core-corpus gaps.
 - `VERIFIED-SOURCE-LEADS.md`: source availability and licensing checks for priority candidates.
 - `CATEGORY-COVERAGE.md`: menu category coverage and known limitations.
+- `IMPORT-PLAN.md`: staged import and validation sequence.
+- `scripts/research/build-library-inventory.mjs`: reproducible inventory generator that includes split book parts.
+- CI artifact `iyun-library-inventory`: generated CSV and summary for the exact build.
 
 ## Limits
 
