@@ -6,6 +6,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { tidyEnglish } from './tidy-en.mjs';
+import { chooseHebrewCandidate, mergedSourcesReusable } from '../lib/version-selection.mjs';
 import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
 import { stripHtmlResidue, stripFootnotes, stripStuckNoteNumbers } from '../lib/text-residue.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
@@ -441,41 +442,57 @@ function outlineOf(he, en, talmud) {
 }
 // hebrew side of a book, the sefaria merged version when there is one, else the first usable version
 async function loadHebrew(entry, rec) {
-  const merged = entry.he.find((x) => x.versionTitle === 'merged'),
-    candidates = entry.he.filter((x) => x.versionTitle !== 'merged' && !hasLanguageTag(x));
+  const merged = entry.he.find((x) => x.versionTitle === 'merged');
   if (merged) {
     const j = await fetchCached(merged.json_url);
     if (j) {
-      rec.he = cleanAll(j.text);
-      rec.heTitle = j.heTitle || '';
-      // a merged text names every version its parts came from (FND-03), so all of them are recorded with their own license and never just the first, title and source stay the first for older readers, while mixed and parts tell the truth and license lists each distinct license so a mixed text is reported instead of being credited to one edition
       const pairs = [];
-      for (const v of j.versions || [])
-        for (const [t, u] of v.length && Array.isArray(v[0]) ? v : [v]) {
-          if (t && !pairs.some((x) => x.title === t)) pairs.push({ title: t, source: u || '' });
+      for (const x of j.versions || [])
+        for (const [t, u] of x.length && Array.isArray(x[0]) ? x : [x]) {
+          if (t && !pairs.some((item) => item.title === t)) pairs.push({ title: t, source: u || '' });
         }
       if (!pairs.length) pairs.push({ title: 'merged', source: '' });
       for (const x of pairs) {
         const e = entry.he.find((h) => h.versionTitle === x.title);
         x.license = ((e ? await fetchVersionMeta(e) : {}).license || '').trim();
       }
-      const lic = [...new Set(pairs.map((x) => x.license))];
-      rec.heV = {
-        title: pairs[0].title,
-        license: lic.length === 1 ? lic[0] : lic.map((l) => l || '(none)').join('; '),
-        source: pairs[0].source,
-      };
-      if (pairs.length > 1) {
-        rec.heV.mixed = true;
-        rec.heV.parts = pairs;
+      // A merged edition can contain text from multiple source versions. Keep it only when every
+      // contributing version has a reusable license; otherwise fall back to one exact cleared edition.
+      if (mergedSourcesReusable(pairs)) {
+        rec.he = cleanAll(j.text);
+        rec.heTitle = j.heTitle || '';
+        const lic = [...new Set(pairs.map((x) => x.license))];
+        rec.heV = {
+          title: pairs[0].title,
+          license: lic.length === 1 ? lic[0] : lic.join('; '),
+          source: pairs[0].source,
+        };
+        if (pairs.length > 1) {
+          rec.heV.mixed = true;
+          rec.heV.parts = pairs;
+        }
+        return;
       }
     }
-  } else if (candidates[0]) {
-    const j = await fetchCached(candidates[0].json_url);
-    rec.he = cleanAll(j.text);
-    rec.heTitle = j.heTitle || '';
-    rec.heV = { title: j.versionTitle, license: j.license || '', source: j.versionSource || '' };
   }
+
+  // Do not select the first Hebrew edition blindly: unknown/restricted versions must never
+  // displace an available PD/CC edition. The exact chosen version and license are retained.
+  const candidates = entry.he.filter((x) => x.versionTitle !== 'merged' && !hasLanguageTag(x)).slice(0, 14);
+  const metadataByUrl = new Map();
+  for (const candidate of candidates) metadataByUrl.set(candidate.json_url, await fetchVersionMeta(candidate));
+  const selected = chooseHebrewCandidate(candidates, metadataByUrl);
+  if (!selected) return;
+  const j = await fetchCached(selected.json_url);
+  if (!j) return;
+  const metadata = metadataByUrl.get(selected.json_url) || {};
+  rec.he = cleanAll(j.text);
+  rec.heTitle = j.heTitle || '';
+  rec.heV = {
+    title: metadata.versionTitle || selected.versionTitle,
+    license: (metadata.license || '').trim(),
+    source: metadata.versionSource || j.versionSource || '',
+  };
 }
 // english side, of the versions with an allowed license the one covering most of the hebrew wins, open licenses get a small bonus so they win when coverage is close, returns null when no usable version has any text
 async function pickEnglish(entry, hebrew) {
