@@ -5,11 +5,11 @@
 | Catalog category | Menu entries | Generated coverage join | Notes |
 |---|---:|---|---|
 | Tanach | 39 | Pending exact join | Includes Torah, Prophets and Writings |
-| Mishnah | 63 | Pending exact join | Match base Mishnah separately from commentaries |
-| Talmud | 38 | Pending exact join | Daf index currently contains 36 tractates |
+| Mishnah | 63 | 62 generated Mishnah base titles plus Mishnah Berurah | Separate base Mishnah from Mishnah Berurah and commentary volumes; verify all chapters/tractates |
+| Talmud | 38 | 36 Bavli tractates in daf index; 39 Yerushalmi base-text titles | 36 Bavli tractates have daf data; Shekalim is handled in the book corpus |
 | Halacha | 28 | Pending exact join | Includes major halachic works and collections |
 | Midrash | 15 | Pending exact join | Distinguish aggadic and halachic Midrash |
-| Tosefta | 61 | Pending exact join | Volume/tractate resolution needed |
+| Tosefta | 61 | 61 generated Tosefta title records | Index-level title coverage matches the current 61-entry menu; section completeness and edition identity still need validation |
 | Kabbalah | 16 | Pending exact join | Zohar and later works need edition checks |
 | Tefilla | 26 | Pending exact join | Siddur, machzor, piyut and minhag coverage |
 | Machshava | 12 | Pending exact join | Hashkafa and Jewish philosophy |
@@ -36,6 +36,23 @@
 | Daf tractates | 36 |
 | Daf/amud records | 5,224 |
 | Catalog entries explicitly unavailable | 13 |
+
+## Specific corpus findings from the generated title index
+
+| Corpus | Current index result | Gap / next check |
+|---|---:|---|
+| Jerusalem Talmud base text | 39 titles | All 39 standard tractate titles are present in the generated index; verify actual section completeness and rights per edition |
+| Yerushalmi commentaries | 41 titles (80 total titles containing “Jerusalem Talmud” including base text) | Coverage is not uniform by tractate; map each commentary to its actual tractate/chapter coverage |
+| Tosefta base text | 61 titles | All 61 menu titles resolve to generated title records; verify every section and edition |
+| Mishnah base text | 62 titles | One additional “Mishnah Berurah” title is not a Mishnah tractate; separate base text from commentary |
+| Mekhilta | 1 title: Mekhilta DeRabbi Shimon Ben Yochai | Mekhilta DeRabbi Yishmael remains a candidate gap |
+| Sifra / Torat Kohanim | 0 exact title matches | Candidate gap; locate a redistributable edition |
+| Sifrei Bamidbar / Devarim / Zuta | 0 exact title matches | Candidate gaps; edition-level rights and coverage research needed |
+| Zohar | 0 exact title matches | Tikkunei Zohar is a distinct work and does not substitute for the Zohar corpus |
+| Meiri | 0 generated title matches | Sefaria lists Meiri online across many tractates; check exact version license before import |
+| Korban HaEdah | 0 generated title matches | Sefaria has tractate-level Yerushalmi commentary pages; check exact version license and coverage |
+
+The counts above describe generated title-index records, not proof that every section is complete or legally publishable. “Present” still requires text coverage, rights, attribution and structural validation.
 
 ## Next coverage work
 
