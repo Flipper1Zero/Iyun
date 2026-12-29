@@ -269,7 +269,8 @@ window.IYUN_CATALOG = {
         "Aruch HaShulchan",
         "Sefer HaMitzvot HaKatzar",
         "Otzar Dinim La'Isha Ule'Bat",
-        "Chafetz Chaim"
+        "Chafetz Chaim",
+        "Ben Ish Hai"
       ]
     }
   ],
@@ -804,7 +805,9 @@ window.IYUN_CATALOG = {
         "Kaf HaChayim on Shulchan Arukh, Orach Chayim",
         "Ketzot HaChoshen on Shulchan Arukh, Choshen Mishpat",
         "Siftei Kohen on Shulchan Arukh, Yoreh De'ah",
-        "Turei Zahav on Shulchan Arukh, Orach Chayim"
+        "Turei Zahav on Shulchan Arukh, Orach Chayim",
+        "Biur Halacha",
+        "Turei Zahav"
       ]
     },
     {
