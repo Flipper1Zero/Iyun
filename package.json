@@ -108,6 +108,8 @@
     "start:public": "IYUN_SERVE_DIST=1 node server.js",
     "test:rights-manifest": "node tests/unit/rights-manifest-test.mjs",
     "test:library-inventory": "node tests/unit/library-inventory-test.mjs",
+    "test:sefaria-version-rights": "node tests/unit/sefaria-version-rights-test.mjs",
+    "audit:sefaria-rights": "node scripts/research/audit-sefaria-versions.mjs",
     "test:tools": "node tests/browser/tools-test.mjs",
     "test:shiur-sync": "node tests/browser/shiur-sync-test.mjs",
     "test:shiur-book": "node tests/browser/shiur-book-test.mjs",
