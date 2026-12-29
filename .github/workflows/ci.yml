@@ -121,6 +121,17 @@ jobs:
           path: ${{ runner.temp }}/iyun-sefaria-rights/
           retention-days: 7
           if-no-files-found: warn
+      - name: Audit next forty exact Bavli source titles (Hebrew only)
+        if: startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch'
+        run: node scripts/research/audit-sefaria-versions.mjs --targets=docs/library-expansion/SEFARIA-PRIORITY-BATCH-02.csv --hebrew-only --out-dir "$RUNNER_TEMP/iyun-sefaria-rights-batch-02"
+      - name: Upload next Bavli source rights audit
+        if: always() && (startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iyun-sefaria-version-rights-batch-02
+          path: ${{ runner.temp }}/iyun-sefaria-rights-batch-02/
+          retention-days: 7
+          if-no-files-found: warn
       - name: Audit Open Siddur TEI projects
         if: startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch'
         run: node scripts/research/audit-opensiddur-projects.mjs --inventory "$RUNNER_TEMP/iyun-inventory/MASTER-INVENTORY.csv" --out-dir "$RUNNER_TEMP/iyun-opensiddur"
