@@ -1,7 +1,7 @@
 # Iyun generated library baseline
 
 **Snapshot:** 2026-12-29 04:23:39 UTC  
-**Source:** GitHub Actions CI library artifact for PR #330 (documentation-only branch; application source inherited main). This is a reproducible build snapshot, not a direct live-host capture.
+**Source:** GitHub Actions CI library artifact for PR #330 (documentation-only branch; application source inherited main). This is a reproducible build snapshot from before the five Halachic Midrash catalog additions, not a direct live-host capture. The latest branch now includes those additions and awaits a fresh CI rebuild.
 
 ## Counts
 
@@ -85,9 +85,9 @@ The CI artifact's own rights manifest is a non-production `transition` build (pr
 
 ## Limits
 
-- This is a fresh CI build from the current PR branch, whose application code is unchanged from the main base commit. It is not a direct production R2 capture.
+- This baseline was generated before the five Halachic Midrash catalog additions. The current PR branch contains those catalog changes and the reproducible inventory generator; its latest CI build is the new validation gate.
 - Category-level generated coverage still needs a deterministic catalog-to-title join; do not infer exact category completeness from broad Sefaria tags.
 - The generated index has 39 Jerusalem Talmud base titles and 61 Tosefta base titles, but section-level completeness still needs checking.
 - Candidate matching is preliminary and must be manually reconciled.
 - The rights-policy totals above are computed using the current rights implementation and holds; run the production build before any deployment to regenerate the authoritative release manifest.
-- No new texts have been imported or published by this inventory work.
+- No live deployment has occurred. Five new Halachic Midrash catalog entries are on the branch and await CI build plus production rights filtering.
