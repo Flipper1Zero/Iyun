@@ -17,7 +17,7 @@ export function summarizeDaf(daf) {
   const rashiCount = countComments(daf.rashi);
   const tosafotCount = countComments(daf.tosafot);
   return {
-    daf: daf.dafEn || '',
+    daf: daf.dafEn || daf.daf || daf.ref || daf.dafId || '',
     rashiCount,
     tosafotCount,
     hasRashi: rashiCount > 0 && daf.rashiName !== 'RASHBAM',
@@ -62,7 +62,7 @@ export function commentaryCoverage(index) {
   return rows.sort((a, b) => a.tractate.localeCompare(b.tractate) || a.title.localeCompare(b.title));
 }
 
-export function marginCoverage(files, allTractates) {
+export function marginCoverage(files, allTractates, slugToTitle = {}) {
   const present = new Map();
   for (const file of files || []) {
     const name = path.basename(file, '.json');
@@ -98,7 +98,7 @@ function argValue(args, name) {
 }
 
 function readBerakhot(dist) {
-  const file = path.join(dist, 'daf-data.js');
+  const file = fs.existsSync(path.join(dist, 'js', 'daf-data.js'))\n    ? path.join(dist, 'js', 'daf-data.js')\n    : path.join(dist, 'daf-data.js');
   const window = {};
   vm.runInNewContext(fs.readFileSync(file, 'utf8'), { window, console }, { timeout: 10000 });
   if (!Array.isArray(window.IYUN_DAFS)) throw Error('Berakhot daf data did not initialize');
@@ -118,11 +118,11 @@ function main() {
   for (const [title, slug] of Object.entries(names.dafs || {})) {
     const file = path.join(textDir, 'daf', slug + '.json');
     if (!fs.existsSync(file)) {
-      tractates.push({ title, dapim: [], action: rights.dafs?.[title]?.action || 'missing file' });
+      tractates.push({ title, dapim: [], action: rights.dafs?.[slug]?.action || 'missing file' });
       continue;
     }
     const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
-    tractates.push({ title, dapim: doc.dapim || [], action: rights.dafs?.[title]?.action || 'ship' });
+    tractates.push({ title, dapim: doc.dapim || [], action: rights.dafs?.[slug]?.action || 'ship' });
   }
 
   const dafRows = [], tractateRows = [];
@@ -140,7 +140,7 @@ function main() {
   const marginFiles = fs.existsSync(marginDir)
     ? fs.readdirSync(marginDir).filter((x) => x.endsWith('.json')).map((x) => path.join(marginDir, x))
     : [];
-  const mRows = marginCoverage(marginFiles, tractates.map((x) => x.title));
+  const slugToTitle = Object.fromEntries(Object.entries(allDafNames).map(([title, slug]) => [slug, title]));\n  const mRows = marginCoverage(marginFiles, tractates.map((x) => x.title), slugToTitle);
 
   const totals = tractateRows.reduce((a, r) => {
     for (const key of ['dapim','withRashi','withRashbamFallback','withTosafot','withBoth','missingRashi','missingTosafot','missingEither','missingBoth']) a[key] += r[key];
