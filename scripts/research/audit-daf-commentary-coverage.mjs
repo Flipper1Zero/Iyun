@@ -72,7 +72,8 @@ export function marginCoverage(files, allTractates, slugToTitle = {}) {
       tractate: doc.tractate || name,
       amudCount: Object.keys(dapim).length,
       markerCount: Object.values(dapim).reduce((n, d) => n + (Array.isArray(d?.refs) ? d.refs.length : 0), 0),
-      source: doc.source || '',\n      status: 'imported',
+      source: doc.source || '',
+      status: 'imported',
     });
   }
   const rows = [...present.values()];
