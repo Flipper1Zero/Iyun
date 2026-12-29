@@ -505,6 +505,7 @@ window.IYUN_CATALOG = {
       "group": "Acharonim",
       "books": [
         "Nefesh HaChaim",
+        "Duties of the Heart",
         "Maharal",
         "Rav Kook",
         "Yom-Tov Lipman Heller",
@@ -569,6 +570,7 @@ window.IYUN_CATALOG = {
         "Chiddushei HaRim on Torah",
         "Darchei Yesharim",
         "Bnei Yissaschar",
+        "Noam Elimelekh",
         "Maggid Devarav leYaakov",
         "Pri Haaretz",
         "Maor VaShemesh",
