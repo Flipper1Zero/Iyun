@@ -15,7 +15,7 @@ assert.equal(tractate.dapim, 2);
 assert.equal(tractate.withRashi, 1);
 assert.equal(tractate.withRashbamFallback, 1);
 assert.equal(tractate.withTosafot, 1);
-assert.equal(tractate.missingEither, 1);
+assert.equal(tractate.missingEither, 2);
 assert.deepEqual(commentaryCoverage({
   Berakhot: [{ t: 'Gilyon HaShas on Berakhot', h: 'גליון הש״ס', a: '2a,2b' }],
 }), [{
