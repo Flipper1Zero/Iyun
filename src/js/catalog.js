@@ -288,7 +288,12 @@ window.IYUN_CATALOG = {
     {
       "group": "Halachic Midrash",
       "books": [
-        "Mechilta DeRabbi Shimon Bar Yochai"
+        "Mechilta DeRabbi Shimon Bar Yochai",
+        "Mekhilta DeRabbi Yishmael",
+        "Sifra",
+        "Sifrei Bamidbar",
+        "Sifrei Devarim",
+        "Sifrei Zuta"
       ]
     }
   ],
