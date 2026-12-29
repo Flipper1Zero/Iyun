@@ -30,6 +30,8 @@ See `BASELINE-REPORT.md`, `MASTER-INVENTORY.csv`, `ACQUISITION-BACKLOG.csv` and 
 
 ### Batch 3 — Tosefta and halachic Midrash
 - Audit every tractate and edition; then Mechilta, Sifra/Torat Kohanim, Sifrei Bamidbar/Devarim, Sifrei Zuta and Midrash Tannaim.
+- Initial catalog batch added: Mekhilta DeRabbi Yishmael, Sifra, Sifrei Bamidbar, Sifrei Devarim and Sifrei Zuta.
+- The production rights manifest must decide each exact edition: Sifra's sampled Hebrew source is unknown and must remain withheld unless a verified PD/open version is selected; the other four have promising per-version PD/CC/NC signals documented in `VERIFIED-SOURCE-LEADS.md`.
 - Treat recensions and modern scholarly editions separately.
 
 ### Batch 4 — Practical halacha and responsa
@@ -58,6 +60,14 @@ See `BASELINE-REPORT.md`, `MASTER-INVENTORY.csv`, `ACQUISITION-BACKLOG.csv` and 
 - Use HebrewBooks, Internet Archive, NLI, publisher sites and private collections for discovery and permission requests, not assumed redistribution.
 - Maintain an acquisition log with date, URL, edition, license, rights holder, permission status, checksum and reviewer.
 - If an exact work is not legally reusable, leave the candidate visible as withheld and seek permission or a different edition.
+
+## Reproducible inventory
+
+After the text build, generate a complete edition-level inventory (including split book parts) with:
+
+`node scripts/research/build-library-inventory.mjs --out-dir=/tmp/iyun-inventory`
+
+CI runs the inventory helper tests and uploads the generated CSV plus summary as the `iyun-library-inventory` artifact. This prevents future reports from silently missing split-book text.
 
 ## Import pipeline acceptance gates
 
