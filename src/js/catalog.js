@@ -864,7 +864,19 @@ window.IYUN_CATALOG = {
         "Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De'ah",
         "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah",
         "Chokhmat Adam",
-        "Binat Adam"
+        "Binat Adam",
+        "Peri Megadim on Yoreh De'ah",
+        "Beur HaGra on Shulchan Arukh, Even HaEzer",
+        "Beur HaGra on Shulchan Arukh, Orach Chayim",
+        "Beur HaGra on Shulchan Arukh, Yoreh De'ah",
+        "Be'er HaGolah on Shulchan Arukh, Choshen Mishpat",
+        "Be'er HaGolah on Shulchan Arukh, Even HaEzer",
+        "Be'er HaGolah on Shulchan Arukh, Orach Chayim",
+        "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah",
+        "Chiddushei Hilkhot Niddah on Shulchan Arukh, Yoreh De'ah",
+        "Kereti on Shulchan Arukh, Yoreh De'ah",
+        "Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah",
+        "Ateret Zekenim on Shulchan Arukh, Orach Chayim"
       ]
     },
     {
