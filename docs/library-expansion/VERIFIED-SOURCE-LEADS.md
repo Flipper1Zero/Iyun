@@ -119,3 +119,17 @@ Iyun should therefore use NLI primarily for bibliographic discovery, edition ide
   - `Meiri on Berakhot`: Hebrew Wikisource version reported unknown license; keep withheld until exact upstream metadata is resolved.
 
 Iyun's comparison produced 3,908 exact-title candidates absent from the current generated inventory. They still require alias, volume, canonical-work, completeness and rights reconciliation. See `TORAHLM-DOWNLOAD-UNMATCHED-CANDIDATES.csv`.
+
+## HebrewBooks: high-value discovery, not a bulk-ingestion source
+
+The rebuilt HebrewBooks preview reports more than 60,000 sefarim and more than 12 million scanned pages. Its upload form accepts a work only when copyright has expired or the submitter owns/has authorization for the rights.
+
+The available Terms of Use text grants a limited personal-use license, prohibits commercial use and resale, and restricts redistribution beyond the specified personal-use conditions. A third-party reproduction of those terms also states that automated downloading is not permitted. Accordingly:
+
+- Use HebrewBooks to discover obscure or missing titles, identify authors/editions/print dates, and link users to the original scan.
+- Do not bulk-download or OCR the collection for Iyun without written permission.
+- Do not assume that a scan is reusable because the page can be viewed or downloaded.
+- For older works, independently establish public-domain status and separately evaluate any new scan/OCR layer and site restrictions.
+- Keep publisher-authorized or otherwise copyrighted scans out of Iyun unless the rights holder gives Iyun permission.
+
+Useful references: [HebrewBooks public preview announcement](https://anash.org/hebrewbooks-unveils-new-ai-powered-site-with-60000-seforim/), [HebrewBooks upload/copyright certification](https://form.jotform.com/21168945054153), and the [reported site-use terms](https://kvius.com/megillah/license).
