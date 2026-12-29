@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { expandCollectionChildren } from '../../scripts/lib/collection-children.mjs';
+import { expandCollectionChildren, getUnavailableReason } from '../../scripts/lib/collection-children.mjs';
 
 const names = {
   Parent: { collection: true, children: ['Child One', 'Child Two', 'Existing Child'] },
@@ -19,4 +19,11 @@ assert.deepEqual(missing['Previously Missing'], { title: 'Previously Missing', r
 assert.equal(expanded[0].cat, 'X');
 assert.equal(expanded[0].group, 'Y');
 
-console.log('collection child name-resolution checks: 8 passed');
+assert.equal(getUnavailableReason({ lookup: null, built: {} }), 'not-in-dataset');
+assert.equal(getUnavailableReason({ lookup: { collection: true }, built: {}, children: [] }), 'no-volumes-in-dataset');
+assert.equal(getUnavailableReason({ lookup: { title: 'Held' }, built: {}, skipReason: 'no rights-cleared Hebrew edition' }), 'rights-hold');
+assert.equal(getUnavailableReason({ lookup: { title: 'No Hebrew' }, built: {}, skipReason: 'no Hebrew edition in source' }), 'no-hebrew-edition');
+assert.equal(getUnavailableReason({ lookup: { title: 'Missing' }, built: {} }), 'no-text-in-dataset');
+assert.equal(getUnavailableReason({ lookup: { title: 'Present' }, built: { Present: 'present-file' } }), null);
+
+console.log('collection child name-resolution checks: 14 passed');
