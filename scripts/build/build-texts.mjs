@@ -6,6 +6,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { isRetryableStatus, retryDelay } from '../lib/http-retry.mjs';
+import { chooseClearedHebrewVersion, mergedHebrewEditionIsCleared } from '../lib/edition-selection.mjs';
 import { tidyEnglish } from './tidy-en.mjs';
 import { expandCollectionChildren, getUnavailableReason } from '../lib/collection-children.mjs';
 import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
@@ -460,45 +461,89 @@ function outlineOf(he, en, talmud) {
 }
 // hebrew side of a book, the sefaria merged version when there is one, else the first usable version
 async function loadHebrew(entry, rec) {
+  const candidates = entry.he.filter((x) => x.versionTitle !== 'merged' && !hasLanguageTag(x));
+  const metadataByUrl = new Map();
+  for (const version of candidates) metadataByUrl.set(version.json_url, await fetchVersionMeta(version));
+  const approved = chooseClearedHebrewVersion(candidates, metadataByUrl);
   const merged = entry.he.find((x) => x.versionTitle === 'merged');
+  let mergedRecord = null;
   if (merged) {
     const j = await fetchCached(merged.json_url);
     if (j) {
-      rec.he = cleanAll(j.text);
-      rec.heTitle = j.heTitle || '';
       const pairs = [];
       for (const x of j.versions || [])
         for (const [t, u] of x.length && Array.isArray(x[0]) ? x : [x]) {
           if (t && !pairs.some((item) => item.title === t)) pairs.push({ title: t, source: u || '' });
         }
-      if (!pairs.length) pairs.push({ title: 'merged', source: '' });
       for (const x of pairs) {
-        const e = entry.he.find((h) => h.versionTitle === x.title);
-        x.license = ((e ? await fetchVersionMeta(e) : {}).license || '').trim();
+        const sourceVersion = entry.he.find((h) => h.versionTitle === x.title);
+        const meta = sourceVersion
+          ? metadataByUrl.get(sourceVersion.json_url) || await fetchVersionMeta(sourceVersion)
+          : {};
+        x.license = (meta.license || '').trim();
       }
-      const lic = [...new Set(pairs.map((x) => x.license))];
+      const mergedMeta = await fetchVersionMeta(merged);
+      mergedRecord = { text: j, pairs, license: (mergedMeta.license || '').trim() };
+      if (mergedHebrewEditionIsCleared(pairs, mergedRecord.license)) {
+        rec.he = cleanAll(j.text);
+        rec.heTitle = j.heTitle || '';
+        const licenses = [...new Set(pairs.map((x) => x.license))];
+        rec.heV = {
+          title: pairs[0]?.title || merged.versionTitle,
+          license: pairs.length ? licenses.join('; ') : mergedRecord.license,
+          source: pairs[0]?.source || mergedMeta.versionSource || j.versionSource || '',
+        };
+        if (pairs.length > 1) {
+          rec.heV.mixed = true;
+          rec.heV.parts = pairs;
+        }
+        return;
+      }
+    }
+  }
+  // A merged version can combine licensed and unlicensed editions. If its exact
+  // components are not all cleared, prefer a separately licensed Hebrew edition.
+  if (approved) {
+    const { entry: version, metadata: meta } = approved;
+    const j = await fetchCached(version.json_url);
+    if (j) {
+      rec.he = cleanAll(j.text);
+      rec.heTitle = j.heTitle || '';
       rec.heV = {
-        title: pairs[0].title,
-        license: lic.length === 1 ? lic[0] : lic.join('; '),
-        source: pairs[0].source,
+        title: meta.versionTitle || version.versionTitle,
+        license: (meta.license || '').trim(),
+        source: meta.versionSource || j.versionSource || '',
       };
-      if (pairs.length > 1) {
-        rec.heV.mixed = true;
-        rec.heV.parts = pairs;
-      }
       return;
     }
   }
-  const candidates = entry.he.filter((x) => x.versionTitle !== 'merged' && !hasLanguageTag(x));
-  const v = candidates[0];
-  if (!v) return;
-  const j = await fetchCached(v.json_url);
+  // Preserve the old record for rights-manifest withholding when no cleared
+  // alternative exists. The public build still refuses unknown-license text.
+  if (mergedRecord) {
+    const j = mergedRecord.text;
+    rec.he = cleanAll(j.text);
+    rec.heTitle = j.heTitle || '';
+    const licenses = [...new Set(mergedRecord.pairs.map((x) => x.license))];
+    rec.heV = {
+      title: mergedRecord.pairs[0]?.title || 'merged',
+      license: mergedRecord.pairs.length ? licenses.join('; ') : mergedRecord.license,
+      source: mergedRecord.pairs[0]?.source || j.versionSource || '',
+    };
+    if (mergedRecord.pairs.length > 1) {
+      rec.heV.mixed = true;
+      rec.heV.parts = mergedRecord.pairs;
+    }
+    return;
+  }
+  const fallback = candidates[0];
+  if (!fallback) return;
+  const j = await fetchCached(fallback.json_url);
   if (!j) return;
+  const m = metadataByUrl.get(fallback.json_url) || await fetchVersionMeta(fallback);
   rec.he = cleanAll(j.text);
   rec.heTitle = j.heTitle || '';
-  const m = await fetchVersionMeta(v);
   rec.heV = {
-    title: m.versionTitle || v.versionTitle,
+    title: m.versionTitle || fallback.versionTitle,
     license: (m.license || '').trim(),
     source: m.versionSource || j.versionSource || '',
   };
