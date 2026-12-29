@@ -5,8 +5,8 @@ import path from 'node:path';
 import http from 'node:http';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { freePort } from '../../scripts/lib/free-port.mjs';
-import { spawnTree } from '../../scripts/lib/spawn-tree.mjs';
+import { freePort, freePorts } from '../../scripts/lib/free-port.mjs';
+import { spawnTree, stopTree } from '../../scripts/lib/spawn-tree.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const wrangler = path.join(root, 'node_modules/.bin/wrangler');
 if (!fs.existsSync(wrangler)) {
@@ -57,8 +57,7 @@ async function scenario(name, vars, run) {
     'local D1 migrations 0001-0011 apply',
     /0011_ai_spend/.test(mig.stdout + mig.stderr) || mig.status === 0
   );
-  const port = await freePort(),
-    insp = await freePort();
+  const [port, insp] = await freePorts(2);
   const args = [
     'dev',
     '--local',
@@ -88,7 +87,7 @@ async function scenario(name, vars, run) {
   }
   if (!up) {
     ok('worker starts', false, log.slice(-500));
-    w.kill();
+    await stopTree(w, 'SIGKILL');
     return;
   }
   try {
@@ -114,8 +113,7 @@ async function scenario(name, vars, run) {
       }).then(async (r) => ({ status: r.status, json: await r.json().catch(() => ({})) }));
     await run({ base, user, ask });
   } finally {
-    w.kill('SIGKILL');
-    await wait(300);
+    await stopTree(w, 'SIGKILL');
   }
 }
 

@@ -217,7 +217,12 @@ const lock =
 const names = {};
 const need = queries.filter((t) => !(t.q in lock));
 console.log('name lookups: locked', queries.length - need.length, 'to fetch', need.length);
-const lookups = await pool(need, async (t) => {
+// Sefaria's name endpoint applies a shared rate limit. Keep this queue serial and
+// pace requests so a cold CI cache cannot burst into HTTP 429s. fetchCached still
+// honors Retry-After and backs off for transient 429/5xx responses.
+const nameLookupGapMs = Math.max(1000, Number(args.nameLookupGapMs || 2500));
+const lookups = await pool(need, async (t, index) => {
+  if (index > 0) await sleep(nameLookupGapMs);
   const info = await fetchCached('https://www.sefaria.org/api/name/' + encodeURIComponent(t.q));
   if (!info) {
     names[t.q] = { missing: true };
@@ -229,7 +234,7 @@ const lookups = await pool(need, async (t) => {
       collection: true,
       completions: (info.completions || []).filter((x) => x !== t.name && x !== t.q),
     };
-}, 2);
+}, 1);
 const failedLookups = lookups
   .map((r, i) => (r && r.error ? need[i].q + ': ' + r.error : null))
   .filter(Boolean);
