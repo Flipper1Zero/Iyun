@@ -107,6 +107,7 @@
     "deploy": "node -e \"console.error('Use the GitHub Deploy workflow from main. Local deployment is disabled.'); process.exit(1)\"",
     "start:public": "IYUN_SERVE_DIST=1 node server.js",
     "test:rights-manifest": "node tests/unit/rights-manifest-test.mjs",
+    "test:library-inventory": "node tests/unit/library-inventory-test.mjs",
     "test:tools": "node tests/browser/tools-test.mjs",
     "test:shiur-sync": "node tests/browser/shiur-sync-test.mjs",
     "test:shiur-book": "node tests/browser/shiur-book-test.mjs",
