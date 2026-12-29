@@ -105,3 +105,17 @@ The Search API can discover bibliographic records, authors, titles, dates, langu
 
 Iyun should therefore use NLI primarily for bibliographic discovery, edition identification, manuscript provenance and linking users to authorized viewers. Only ingest a text or image when the individual record's rights and access terms expressly allow that use.
 
+
+
+## TorahLM downloadable text index (secondary comparison)
+
+- Website library: [TorahLM library](https://torahlm.org/web/library), currently listing 6,243 books.
+- Download repository: [TorahApp/TorahLM-download](https://github.com/TorahApp/TorahLM-download), with 6,116 Markdown book files in the `books/` tree.
+- The repository README says the texts are generated from Sefaria, Halachipedia, Dicta and other upstream sources. Its LICENSE explicitly tells downstream users to follow upstream text licenses.
+- This is a useful second index and clean Markdown representation, but **not an independent text corpus and not a blanket reuse license**.
+- Individual files can expose the exact upstream version title, segment count and license. Examples checked:
+  - `Chayyei Adam`: Hebrew edition reported Public Domain; English Sefaria Community Translation only 93 segments.
+  - `Likkutei Torah`: Hebrew Kehot Publication Society edition reported CC-BY-NC.
+  - `Meiri on Berakhot`: Hebrew Wikisource version reported unknown license; keep withheld until exact upstream metadata is resolved.
+
+Iyun's comparison produced 3,908 exact-title candidates absent from the current generated inventory. They still require alias, volume, canonical-work, completeness and rights reconciliation. See `TORAHLM-DOWNLOAD-UNMATCHED-CANDIDATES.csv`.
