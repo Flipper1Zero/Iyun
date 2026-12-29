@@ -29,9 +29,29 @@ export function csvEscape(value) {
   return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
 }
 
+export function parseVersionMetadata(body) {
+  const result = {};
+  for (const key of [
+    'license', 'versionTitle', 'versionSource', 'language',
+    'actualLanguage', 'isPrimary', 'priority',
+  ]) {
+    const pattern = new RegExp('"' + key + '":\\s*("(?:[^"\\\\]|\\\\.)*"|true|false|[-0-9.]+)');
+    const match = pattern.exec(body);
+    if (!match) continue;
+    try { result[key] = JSON.parse(match[1]); } catch {}
+  }
+  return result;
+}
+
 export function licenseDecision(license) {
   const licenseClass = classify(license);
   return { licenseClass, allowed: policyAllows(licenseClass, policy) };
+}
+
+export function normalizeTitle(value) {
+  return String(value ?? '').normalize('NFKD').toLowerCase()
+    .replace(/[\u0591-\u05c7]/g, '')
+    .replace(/[^a-z0-9\u05d0-\u05ea]+/g, '');
 }
 
 function clean(value, limit = 500) {
@@ -45,35 +65,39 @@ function outputDirectory(args) {
   return value ? path.resolve(value) : path.join(root, 'docs/library-expansion');
 }
 
-async function fetchVersions(title, apiKey) {
-  const url = 'https://www.sefaria.org/api/texts/versions/' + encodeURIComponent(title);
+async function getJson(url) {
+  const response = await fetch(url, {
+    headers: { accept: 'application/vnd.github+json', 'user-agent': 'Iyun-Library-Audit' },
+    signal: AbortSignal.timeout(120000),
+  });
+  if (!response.ok) throw new Error('GET ' + url + ' failed: HTTP ' + response.status);
+  return response.json();
+}
+
+async function fetchVersionMetadata(url) {
   let lastError = '';
   for (let attempt = 0; attempt < 4; attempt++) {
     try {
       const response = await fetch(url, {
-        headers: {
-          accept: 'application/json',
-          ...(apiKey ? { 'x-api-key': apiKey } : {}),
-        },
+        headers: { range: 'bytes=0-6000' },
         signal: AbortSignal.timeout(30000),
       });
-      const body = await response.text();
-      if (!response.ok) throw new Error('HTTP ' + response.status + ': ' + body.slice(0, 200));
-      const data = JSON.parse(body);
-      if (Array.isArray(data)) return { url, versions: data, error: '' };
-      if (Array.isArray(data?.versions)) return { url, versions: data.versions, error: '' };
-      return { url, versions: [], error: 'API returned an unexpected response shape' };
+      if (response.status === 404) return { metadata: {}, error: 'version JSON returned 404' };
+      if (!response.ok && response.status !== 206) throw new Error('HTTP ' + response.status);
+      const body = (await response.text()).slice(0, 6000);
+      return { metadata: parseVersionMetadata(body), error: '' };
     } catch (error) {
       lastError = String(error?.message || error);
-      if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, 500 * (2 ** attempt)));
+      if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, 1000 * (2 ** attempt)));
     }
   }
-  return { url, versions: [], error: lastError };
+  return { metadata: {}, error: lastError };
 }
 
 async function main() {
-  const targetPath = path.join(root, 'docs/library-expansion/SEFARIA-PRIORITY-BATCH-01.csv');
-  const raw = parseCsv(fs.readFileSync(targetPath, 'utf8'));
+  const args = process.argv.slice(2);
+  const priorityPath = path.join(root, 'docs/library-expansion/SEFARIA-PRIORITY-BATCH-01.csv');
+  const raw = parseCsv(fs.readFileSync(priorityPath, 'utf8'));
   const headers = raw.shift() || [];
   const index = Object.fromEntries(headers.map((x, i) => [x, i]));
   const targets = raw.filter((r) => r[index.title]).map((r) => ({
@@ -81,71 +105,114 @@ async function main() {
     order: r[index.batch_order],
     workstream: r[index.workstream],
   }));
-  const apiKey = process.env.SEFARIA_API_KEY || '';
-  const results = new Array(targets.length);
+
+  const commit = await getJson('https://api.github.com/repos/Sefaria/Sefaria-Export/commits/master');
+  const sourceCommit = commit.sha;
+  const indexUrl = 'https://raw.githubusercontent.com/Sefaria/Sefaria-Export/' + sourceCommit + '/books.json';
+  const indexResponse = await fetch(indexUrl, { signal: AbortSignal.timeout(180000) });
+  if (!indexResponse.ok) throw new Error('Sefaria books.json download failed: HTTP ' + indexResponse.status);
+  const sourceIndex = await indexResponse.json();
+  if (!Array.isArray(sourceIndex.books)) throw new Error('Sefaria books.json has no books array');
+
+  const byTitle = new Map();
+  for (const entry of sourceIndex.books) {
+    const key = normalizeTitle(entry.title);
+    if (!key) continue;
+    if (!byTitle.has(key)) byTitle.set(key, []);
+    byTitle.get(key).push(entry);
+  }
+
+  const work = [];
+  for (const target of targets) {
+    const entries = byTitle.get(normalizeTitle(target.title)) || [];
+    const relevant = entries.filter((entry) =>
+      entry.json_url && ['Hebrew', 'English'].includes(entry.language) &&
+      !/\[[a-z]{2,3}\]\s*$/i.test(entry.versionTitle || '')
+    );
+    for (const entry of relevant) work.push({ ...target, entry });
+  }
+
+  const uniqueUrls = [...new Map(work.map((x) => [x.entry.json_url, x])).values()];
+  const metadataByUrl = new Map();
   let cursor = 0;
   async function worker() {
     while (true) {
       const i = cursor++;
-      if (i >= targets.length) return;
-      const target = targets[i];
-      const result = await fetchVersions(target.title, apiKey);
-      results[i] = { ...target, ...result };
+      if (i >= uniqueUrls.length) return;
+      const item = uniqueUrls[i];
+      const result = await fetchVersionMetadata(item.entry.json_url);
+      metadataByUrl.set(item.entry.json_url, result);
+      // GCS range requests are light, but a small pause keeps the audit polite and repeatable.
+      await new Promise((resolve) => setTimeout(resolve, 150));
     }
   }
-  await Promise.all(Array.from({ length: Math.min(3, targets.length) }, () => worker()));
+  await Promise.all(Array.from({ length: Math.min(4, uniqueUrls.length) }, () => worker()));
 
   const columns = [
     'batch_order', 'title', 'workstream', 'language', 'version_title',
     'license', 'license_class', 'allowed_by_allow_nc', 'version_source',
-    'digitized_by_sefaria', 'status', 'priority', 'version_notes_excerpt',
-    'api_status', 'api_url',
+    'actual_language', 'is_primary', 'priority', 'metadata_status', 'json_url',
   ];
   const lines = [columns.join(',')];
-  const counts = { titles_checked: targets.length, titles_with_versions: 0, titles_with_errors: 0, versions: 0, open: 0, nc: 0, unknown_or_restricted: 0 };
-  for (const result of results) {
-    if (result.error) {
-      counts.titles_with_errors++;
+  const counts = {
+    titles_checked: targets.length,
+    titles_with_versions: 0,
+    titles_with_errors: 0,
+    versions: 0,
+    open: 0,
+    nc: 0,
+    unknown_or_restricted: 0,
+    unique_version_json_files: uniqueUrls.length,
+  };
+  for (const target of targets) {
+    const entries = byTitle.get(normalizeTitle(target.title)) || [];
+    const relevant = entries.filter((entry) =>
+      entry.json_url && ['Hebrew', 'English'].includes(entry.language) &&
+      !/\[[a-z]{2,3}\]\s*$/i.test(entry.versionTitle || '')
+    );
+    if (relevant.length) counts.titles_with_versions++;
+    if (!relevant.length) {
       lines.push([
-        result.order, result.title, result.workstream, '', '', '', 'unknown', 'false',
-        '', '', '', '', '', result.error, result.url,
+        target.order, target.title, target.workstream, '', '', '', 'unknown', 'false',
+        '', '', '', '', 'no Hebrew/English versions in export index', '',
       ].map(csvEscape).join(','));
       continue;
     }
-    if (result.versions.length) counts.titles_with_versions++;
-    if (!result.versions.length) {
-      lines.push([
-        result.order, result.title, result.workstream, '', '', '', 'unknown', 'false',
-        '', '', '', '', '', 'no versions returned', result.url,
-      ].map(csvEscape).join(','));
-    }
-    for (const version of result.versions) {
-      const decision = licenseDecision(version.license);
+    for (const entry of relevant) {
+      const result = metadataByUrl.get(entry.json_url) || { metadata: {}, error: 'metadata not fetched' };
+      const meta = result.metadata || {};
+      const license = String(meta.license || '').trim();
+      const decision = licenseDecision(license);
       counts.versions++;
+      if (result.error) counts.titles_with_errors++;
       if (decision.licenseClass === 'open') counts.open++;
       else if (decision.licenseClass === 'nc') counts.nc++;
       else counts.unknown_or_restricted++;
       lines.push([
-        result.order, result.title, result.workstream, version.language,
-        version.versionTitle, version.license, decision.licenseClass,
-        String(decision.allowed), version.versionSource,
-        String(version.digitizedBySefaria ?? ''), version.status,
-        version.priority, clean(version.versionNotes), 'ok', result.url,
+        target.order, target.title, target.workstream,
+        meta.language || entry.language,
+        meta.versionTitle || entry.versionTitle,
+        license, decision.licenseClass, String(decision.allowed),
+        meta.versionSource || '', meta.actualLanguage || '',
+        String(meta.isPrimary ?? ''), meta.priority ?? '',
+        result.error || 'ok', entry.json_url,
       ].map(csvEscape).join(','));
     }
   }
 
-  const outDir = outputDirectory(process.argv.slice(2));
+  const outDir = outputDirectory(args);
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'SEFARIA-VERSION-RIGHTS-AUDIT.csv'), lines.join('\n') + '\n');
   fs.writeFileSync(path.join(outDir, 'SEFARIA-VERSION-RIGHTS-SUMMARY.json'), JSON.stringify({
     generated_at: new Date().toISOString(),
-    source: 'Sefaria GET /api/texts/versions/{index}',
+    source: 'Sefaria-Export books.json + exact version JSON headers (Range bytes=0-6000)',
+    source_commit: sourceCommit,
+    source_generated_at: sourceIndex.generated_at || '',
     policy,
-    note: 'Metadata-only audit. Unknown or restricted editions are not approved for import. This report does not inspect text completeness or prove that a version is suitable.',
+    note: 'This reads the exact version metadata used by Iyun build-texts. Unknown/restricted licenses are not approved. The audit does not inspect full text completeness, canonical identity, or translation alignment.',
     counts,
   }, null, 2) + '\n');
-  console.log(JSON.stringify(counts));
+  console.log(JSON.stringify(counts, null, 2));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
