@@ -7,6 +7,7 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { tidyEnglish } from './tidy-en.mjs';
 import { chooseHebrewCandidate, mergedSourcesReusable } from '../lib/version-selection.mjs';
+import { expandCollectionChildren } from '../lib/collection-children.mjs';
 import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
 import { stripHtmlResidue, stripFootnotes, stripStuckNoteNumbers } from '../lib/text-residue.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
@@ -327,6 +328,10 @@ for (const [q, x] of Object.entries(names)) {
   );
   delete x.completions;
 }
+// A collection's exact child titles may come from its Sefaria completions rather than a
+// separately listed menu entry. Pin those exact titles and include their availability status.
+const collectionChildren = expandCollectionChildren(names, queries);
+const availabilityEntries = [...queries, ...collectionChildren];
 const wanted = new Set(
   Object.values(names)
     .filter((x) => x.title)
@@ -629,7 +634,7 @@ results.forEach((r, i) => {
 });
 // status of every menu entry (and collection volume), so the ui and scripts/maintenance/verify-library.mjs never have to guess
 const unavailable = {};
-for (const t of queries) {
+for (const t of availabilityEntries) {
   const key = menuKey(t.cat, t.group, t.name),
     h = names[t.q];
   let reason = null;
