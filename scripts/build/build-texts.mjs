@@ -10,6 +10,7 @@ import { expandCollectionChildren, getUnavailableReason } from '../lib/collectio
 import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
 import { stripHtmlResidue, stripFootnotes, stripStuckNoteNumbers } from '../lib/text-residue.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+const alignmentBaseline = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'alignment-baseline.json'), 'utf8')).books || {};
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
     const [k, v] = a.replace(/^--/, '').split('=');
@@ -489,8 +490,34 @@ async function loadHebrew(entry, rec) {
     source: m.versionSource || j.versionSource || '',
   };
 }
+// Count only alignment regressions that the corpus gate checks: English-only slots and
+// array/object shape mismatches. Hebrew-only slots are translation coverage, not alignment.
+function alignmentMismatches(he, en) {
+  let enOnly = 0, shapeDiff = 0;
+  const has = (v) => typeof v === 'string' && v.trim() !== '';
+  const flatCount = (v) => Array.isArray(v) ? v.reduce((n, x) => n + flatCount(x), 0) : has(v) ? 1 : 0;
+  function walk(h, e) {
+    const ho = h && typeof h === 'object' && !Array.isArray(h);
+    const eo = e && typeof e === 'object' && !Array.isArray(e);
+    if (ho || eo) {
+      const keys = new Set([...Object.keys(ho ? h : {}), ...Object.keys(eo ? e : {})]);
+      for (const k of keys) walk(ho ? h[k] : undefined, eo ? e[k] : undefined);
+      return;
+    }
+    const ha = Array.isArray(h), ea = Array.isArray(e);
+    if (ha && ea) {
+      for (let i = 0; i < Math.max(h.length, e.length); i++) walk(h[i], e[i]);
+    } else if (ha || ea) {
+      const arr = ha ? h : e;
+      if (h != null && e != null) shapeDiff++;
+      if (ea) enOnly += flatCount(arr);
+    } else if (!has(h) && has(e)) enOnly++;
+  }
+  walk(he, en);
+  return enOnly + shapeDiff;
+}
 // english side, of the versions with an allowed license the one covering most of the hebrew wins, open licenses get a small bonus so they win when coverage is close, returns null when no usable version has any text
-async function pickEnglish(entry, hebrew) {
+async function pickEnglish(entry, hebrew, title) {
   const candidates = entry.en
     .filter((x) => x.versionTitle !== 'merged' && !hasLanguageTag(x))
     .sort((a, b) => {
@@ -584,7 +611,7 @@ async function buildBook(title) {
     enV: null,
   };
   await loadHebrew(entry, rec);
-  const english = await pickEnglish(entry, rec.he);
+  const english = await pickEnglish(entry, rec.he, title);
   if (english) {
     rec.en = /Guggenheimer/.test(english.v?.title || '') ? mapStrings(english.text, stripStuckNoteNumbers) : english.text;
     rec.enV = english.v;
