@@ -250,7 +250,8 @@ window.IYUN_CATALOG = {
         "Sefer HaParnas",
         "Shulchan Shel Arba",
         "Kol Bo",
-        "Abudarham"
+        "Abudarham",
+        "Beit Yosef"
       ]
     },
     {
@@ -269,7 +270,8 @@ window.IYUN_CATALOG = {
         "Aruch HaShulchan",
         "Sefer HaMitzvot HaKatzar",
         "Otzar Dinim La'Isha Ule'Bat",
-        "Chafetz Chaim"
+        "Chafetz Chaim",
+        "Chayyei Adam"
       ]
     }
   ],
@@ -497,7 +499,9 @@ window.IYUN_CATALOG = {
         "Eight Chapters",
         "Sefer Kuzari",
         "Minhat Kenaot",
-        "Yesod Mora"
+        "Yesod Mora",
+        "Guide for the Perplexed",
+        "Sefer HaIkkarim"
       ]
     },
     {
@@ -532,13 +536,16 @@ window.IYUN_CATALOG = {
         "Likutei Moharan",
         "Shivchei Haran",
         "Sichot HaRan",
-        "Sippurei Maasiyot"
+        "Sippurei Maasiyot",
+        "Sefer HaMiddot"
       ]
     },
     {
       "group": "Chabad",
       "books": [
-        "Likutei Amarim"
+        "Likutei Amarim",
+        "Likkutei Torah",
+        "Torah Ohr"
       ]
     },
     {
@@ -730,7 +737,8 @@ window.IYUN_CATALOG = {
         "Tur HaAroch",
         "Chizkuni",
         "Gur Aryeh",
-        "Abarbanel on Torah"
+        "Abarbanel on Torah",
+        "Akeidat Yitzchak"
       ]
     },
     {
