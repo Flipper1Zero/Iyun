@@ -30,8 +30,8 @@ See `BASELINE-REPORT.md`, `MASTER-INVENTORY.csv`, `ACQUISITION-BACKLOG.csv` and 
 
 ### Batch 3 — Tosefta and halachic Midrash
 - Audit every tractate and edition; then Mechilta, Sifra/Torat Kohanim, Sifrei Bamidbar/Devarim, Sifrei Zuta and Midrash Tannaim.
-- Initial catalog batch added: Mekhilta DeRabbi Yishmael, Sifra, Sifrei Bamidbar, Sifrei Devarim and Sifrei Zuta.
-- The production rights manifest must decide each exact edition: Sifra's sampled Hebrew source is unknown and must remain withheld unless a verified PD/open version is selected; the other four have promising per-version PD/CC/NC signals documented in `VERIFIED-SOURCE-LEADS.md`.
+- Initial catalog batch added: Mekhilta DeRabbi Yishmael, Sifrei Bamidbar, Sifrei Devarim and Sifrei Zuta. Sifra remains in the research backlog but is not cataloged because the sampled Hebrew edition has unknown rights and failed the strict alignment gate.
+- The production rights manifest must decide each exact edition. The four catalog additions have promising per-version PD/CC/NC signals documented in `VERIFIED-SOURCE-LEADS.md`; unknown editions remain withheld.
 - Treat recensions and modern scholarly editions separately.
 
 ### Batch 4 — Practical halacha and responsa
