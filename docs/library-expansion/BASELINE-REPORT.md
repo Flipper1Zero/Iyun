@@ -12,6 +12,9 @@
 | Generated title-index entries | 2,210 |
 | Generated book JSON files (includes split parts) | 2,212 |
 | Bavli tractates in daf index | 36 |
+| Jerusalem Talmud base-title records | 39 |
+| Tosefta base-title records | 61 |
+| Yerushalmi commentary title records | 41 |
 | Daf/amud records | 5,224 |
 | Catalog entries marked unavailable | 13 |
 | Commentary-index keys | 234 |
@@ -72,12 +75,16 @@ The CI artifact's own rights manifest is a non-production `transition` build (pr
 - `RESEARCH-RESOURCE-REGISTER.csv`: 875 tool/dataset/platform references from the seven-pass report.
 - `GITHUB-RESEARCH-INVENTORY.csv`: all 1,534 repository discovery rows.
 - `RIGHTS-BASELINE.md`: rights-class and source-policy detail.
+- `RIGHTS-HOLD-INVENTORY.csv`: 192 Hebrew edition records withheld because their license is unknown under the production policy.
+- `KNOWN-GAPS.csv`: 18 known/unresolved catalog, daf and core-corpus gaps.
+- `VERIFIED-SOURCE-LEADS.md`: source availability and licensing checks for priority candidates.
 - `CATEGORY-COVERAGE.md`: menu category coverage and known limitations.
 
 ## Limits
 
 - This is a fresh CI build from the current PR branch, whose application code is unchanged from the main base commit. It is not a direct production R2 capture.
 - Category-level generated coverage still needs a deterministic catalog-to-title join; do not infer exact category completeness from broad Sefaria tags.
+- The generated index has 39 Jerusalem Talmud base titles and 61 Tosefta base titles, but section-level completeness still needs checking.
 - Candidate matching is preliminary and must be manually reconciled.
 - The rights-policy totals above are computed using the current rights implementation and holds; run the production build before any deployment to regenerate the authoritative release manifest.
 - No new texts have been imported or published by this inventory work.
