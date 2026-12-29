@@ -270,7 +270,8 @@ window.IYUN_CATALOG = {
         "Sefer HaMitzvot HaKatzar",
         "Otzar Dinim La'Isha Ule'Bat",
         "Chafetz Chaim",
-        "Ben Ish Hai"
+        "Ben Ish Hai",
+        "Chayei Adam"
       ]
     }
   ],
