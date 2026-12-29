@@ -17,3 +17,14 @@ export function expandCollectionChildren(names, queries) {
   }
   return entries;
 }
+
+export function getUnavailableReason({ lookup, built, children = [], skipReason }) {
+  if (!lookup || lookup.missing) return 'not-in-dataset';
+  if (lookup.collection && !children.length) return 'no-volumes-in-dataset';
+  if (lookup.title && !built?.[lookup.title]) {
+    if (skipReason === 'no rights-cleared Hebrew edition') return 'rights-hold';
+    if (skipReason === 'no Hebrew edition in source') return 'no-hebrew-edition';
+    return 'no-text-in-dataset';
+  }
+  return null;
+}
