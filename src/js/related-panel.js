@@ -7,6 +7,55 @@
     if (text != null) n.textContent = text;
     return n;
   }
+  function inspectTarget(li, edge, host) {
+    var label = el('bdi', null, edge.o);
+    li.append(label);
+    if (!root.IYUN_REF || !root.IYUN_LIB || !/ [1-9]\d*:[1-9]\d*$/.test(edge.o)) {
+      li.append(el('small', 'muted', ' · exact location not checked'));
+      return;
+    }
+    var check = el('button', 'btn secondary', 'Check edition');
+    check.type = 'button';
+    check.setAttribute('aria-label', 'Check edition for ' + edge.o);
+    var note = el('small', 'muted');
+    note.setAttribute('role', 'status');
+    li.append(' ', check, note);
+    check.onclick = async function () {
+      check.disabled = true;
+      note.textContent = ' Checking the destination…';
+      try {
+        var result = await root.IYUN_REF.verify(edge.o);
+        if (!host.contains(li)) return;
+        var candidate = root.IYUN_RELATED.editionTarget(edge.o, result);
+        if (!candidate) {
+          note.textContent = ' No exact edition and line confirmed.';
+          return;
+        }
+        var lib = root.IYUN_LIB, record = await lib.book(candidate.edition);
+        var item = record.outline.find(function (o) { return String(o.id) === candidate.section; });
+        var section = item && await lib.section(record, item);
+        if (!host.contains(li)) return;
+        var line = section && section.pairs && section.pairs.filter(function (p) {
+          return p.he || p.en;
+        })[candidate.segment - 1];
+        var original = section && section.pairs && section.pairs[candidate.segment - 1];
+        if (!line || line !== original || !line.he || !record.heV || !record.heV.title) {
+          note.textContent = ' The exact Hebrew line and edition could not be confirmed.';
+          return;
+        }
+        var link = el('a', null, edge.o);
+        link.href = candidate.url;
+        label.replaceWith(link);
+        check.remove();
+        note.textContent = ' Hebrew edition · ' + lib.licenseText(record.heV) +
+          '. Only the destination was checked. The relationship is not rabbi-reviewed.';
+      } catch (e) {
+        note.textContent = ' The edition could not be loaded. Try again when connected.';
+      } finally {
+        check.disabled = false;
+      }
+    };
+  }
   function mount(host, o) {
     var R = root.IYUN_RELATED;
     host.replaceChildren();
@@ -68,8 +117,7 @@
                 a.href = url;
                 li.append(a);
               } else {
-                li.append(el('span', null, e.o));
-                li.append(el('small', 'muted', ' · not in this library'));
+                inspectTarget(li, e, host);
               }
               if (e.d === 'in') li.append(el('small', 'muted', ' · points here'));
               ul.append(li);

@@ -16,6 +16,20 @@ const ok = (n, c, d = '') => {
 };
 const csv = fs.readFileSync(path.join(root, 'scripts/fixtures/links-sample.csv'), 'utf8');
 const rows = R.parseCsv(csv);
+{
+  const candidate = { title: 'sample', edition: 'sample', verified: true, section: '1', segment: 2,
+    url: 'book.html?name=sample&category=Library&ref=1&seg=2' };
+  const check = (change, status = 'exact', ref = 'sample 1:2') =>
+    R.editionTarget(ref, { status, candidates: [{ ...candidate, ...change }] });
+  ok('a verified edition and the reader destination must agree', check({})?.url === candidate.url);
+  ok('missing verification and different titles cannot support a graph link',
+    !check({ verified: false }) && !check({ edition: 'other' }) && !check({}, 'ambiguous'));
+  ok('a section, range and sibling are not a verified line',
+    !check({}, 'exact', 'sample 1') && !check({}, 'exact', 'sample 1:2-3') &&
+    !check({}, 'exact', 'sample 1:2:1') && !check({ segment: 3 }));
+  ok('unexpected addresses cannot replace the stored destination',
+    !check({ url: 'https://example.test' }) && !check({ url: candidate.url + '&seg=3' }));
+}
 console.log('csv');
 ok(
   'quoted fields with commas stay in one cell',

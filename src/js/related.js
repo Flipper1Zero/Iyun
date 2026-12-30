@@ -92,6 +92,20 @@
       sectionOnly: first.length < 2,
     };
   }
+  // the graph uses indexed book titles, require the same title and address after a lookup
+  function editionTarget(ref, result) {
+    if (!result || result.status !== 'exact' || !Array.isArray(result.candidates) ||
+        result.candidates.length !== 1 || typeof ref !== 'string' || ref.length > 300) return null;
+    var target = parseRef(ref), c = result.candidates[0];
+    if (!c || !c.verified || target.book !== c.edition || !/^[1-9]\d*:[1-9]\d*$/.test(target.addr) ||
+        target.sec !== c.section || Number(target.seg) !== c.segment || c.lines ||
+        !/^book\.html\?[^#\s]+$/.test(c.url)) return null;
+    var params = new URLSearchParams(c.url.slice(10));
+    if (params.getAll('ref').length !== 1 || params.getAll('seg').length !== 1 ||
+        params.get('ref') !== target.sec || params.get('seg') !== target.seg ||
+        params.getAll('name').length !== 1 || params.get('name') !== c.title) return null;
+    return c;
+  }
   // rows: array of arrays with a header (citation 1, citation 2, conection type [sic, as in the dataset], ...); opts.has(book) says which books the library carries
   function buildEdges(rows, opts) {
     opts = opts || {};
@@ -183,6 +197,7 @@
     parseRef: parseRef,
     buildEdges: buildEdges,
     forRef: forRef,
+    editionTarget: editionTarget,
     ORDER: ORDER,
   };
   root.IYUN_RELATED = api;
