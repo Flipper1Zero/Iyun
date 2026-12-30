@@ -964,6 +964,29 @@
         answer = input(root, 'Answer'),
         msg = node('p'),
         list = node('div');
+      question.dir = answer.dir = 'auto';
+      question.maxLength = 600;
+      answer.maxLength = 2100;
+      let attached = null;
+      const place = node('p');
+      place.setAttribute('role', 'status');
+      root.append(place);
+      const attach = button(root, 'Attach current line', () => {
+        if (!segments[active]) {
+          msg.textContent = 'Wait for the text to load before choosing a line.';
+          return;
+        }
+        attached = { ref, readerName: displayName, segment: String(active), label: sectionRef() + ', displayed line ' + (active + 1), url: liveUrl() };
+        place.textContent = 'Attached to ' + attached.label;
+        detach.hidden = false;
+      });
+      const detach = button(root, 'Remove line link', () => {
+        attached = null;
+        place.textContent = 'This card is for the section.';
+        detach.hidden = true;
+        attach.focus();
+      });
+      detach.hidden = true;
       msg.setAttribute('role', 'status');
       root.append(msg, list);
       const show = () => {
@@ -984,9 +1007,12 @@
       };
       button(root, 'Add card', () => {
         try {
-          const r = Z.addManual(question.value, answer.value, { ref, segment: '' });
+          const r = Z.addManual(question.value, answer.value, attached || { ref, segment: '' });
           msg.textContent = r.added ? 'Saved.' : 'You already have this card.';
           if (r.added) {
+            attached = null;
+            detach.hidden = true;
+            place.textContent = '';
             question.value = '';
             answer.value = '';
           }

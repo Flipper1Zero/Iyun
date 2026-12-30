@@ -112,6 +112,9 @@ await bp.waitForSelector('text=Review in Chazarah', { timeout: 8000 }).catch(() 
 const hasTool = await bp.isVisible('text=Review in Chazarah');
 ok('the book reader card tool opens and uses Chazarah', hasTool);
 if (hasTool) {
+  await bp.evaluate(() => window.IYUN_BOOK.goSegment(1, false));
+  await bp.getByRole('button', { name: 'Attach current line' }).click();
+  await bp.evaluate(() => window.IYUN_BOOK.goSegment(2, false));
   await bp.fill('input[placeholder="Question"]', 'Book Q');
   await bp.fill('input[placeholder="Answer"]', 'Book A');
   await bp.click('text="Add card"');
@@ -120,6 +123,20 @@ if (hasTool) {
     Object.values(JSON.parse(localStorage.getItem('iyun.chazarah.v1')).cards).map((c) => c.front)
   );
   ok('a book card is saved in Chazarah', fronts.includes('Book Q'), fronts.join());
+  const linked = await bp.evaluate(() => {
+    const card = Object.values(JSON.parse(localStorage.getItem('iyun.chazarah.v1')).cards)
+      .find((c) => c.front === 'Book Q');
+    return window.IYUN_CHAZARAH.bookLink(card?.source);
+  });
+  ok('moving after attachment keeps the original line', /&ref=1&seg=2$/.test(linked), linked);
+  if (linked) {
+    const reread = await ctx.newPage();
+    await reread.goto(base + '/' + linked);
+    await reread.waitForFunction(() => window.IYUN_BOOK?.picked);
+    ok('the saved link restores the selected reader line',
+      await reread.evaluate(() => window.IYUN_BOOK.active === 1));
+    await reread.close();
+  }
   ok('the old book card was brought in', fronts.includes('Old Q'), fronts.join());
   ok(
     'nothing new is written to the old book key',

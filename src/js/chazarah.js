@@ -529,7 +529,19 @@
       scheduler: sched.name,
     };
   }
+  // only a link the book reader itself can create, a stored segment is zero based and the reader uses one based lines
+  function bookLink(source) {
+    if (!source || typeof source.url !== 'string' || typeof source.segment !== 'string' ||
+        !/^book\.html\?name=[A-Za-z0-9%+*_.-]+&category=[A-Za-z0-9%+*_.-]+&ref=[A-Za-z0-9%+*_.-]+&seg=[1-9]\d{0,6}$/.test(source.url) ||
+        !/^(0|[1-9]\d{0,6})$/.test(source.segment)) return '';
+    var query = new URLSearchParams(source.url.slice(10));
+    if (source.readerName !== query.get('name') || query.toString() !== source.url.slice(10) ||
+        query.get('seg') !== String(Number(source.segment) + 1) ||
+        typeof source.ref !== 'string' || !source.ref.endsWith('.' + query.get('ref'))) return '';
+    return source.url;
+  }
   var api = {
+    bookLink: bookLink,
     KEY: KEY,
     RATINGS: RATINGS,
     create: create,

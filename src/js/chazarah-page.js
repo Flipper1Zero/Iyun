@@ -84,6 +84,11 @@
       open.href = c.source.url;
       srcBox.append(' · ', open);
     }
+    if (c.source && c.source.label && C.bookLink(c.source)) {
+      var line = el('a', null, 'Open this line');
+      line.href = C.bookLink(c.source);
+      srcBox.append(' · ', line);
+    }
     var actions = $('chz-actions');
     actions.replaceChildren();
     var show = el('button', 'btn', 'Show answer');

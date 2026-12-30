@@ -21,6 +21,18 @@ const ok = (n, c, d = '') => {
   if (!c) failed++;
   console.log((c ? '  ✓ ' : '  ✗ ') + n + (!c && d ? ' → ' + d : ''));
 };
+{
+  const url = 'book.html?name=Example+work&category=Library&ref=1&seg=2';
+  const source = { ref: 'Example work.1', readerName: 'Example work', segment: '1', url };
+  ok('a displayed line opens at the one-based reader location', C.bookLink(source) === url);
+  ok('a section card never guesses a line', !C.bookLink({ ref: source.ref, segment: '' }));
+  ok('a stale or inconsistent reader address is not linked',
+    !C.bookLink({ ...source, segment: '2' }) && !C.bookLink({ ...source, ref: 'Example work.2' }) &&
+    !C.bookLink({ ...source, readerName: 'Other' }));
+  ok('unexpected parameters, fragments and outside links are never opened',
+    [url + '&extra=1', url + '#abc', 'https://example.test/' + url, url + '&seg=1',
+      'javascript:void(0)'].every((bad) => !C.bookLink({ ...source, url: bad })));
+}
 const store = (init = {}) => {
   const m = { ...init };
   return {
