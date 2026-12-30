@@ -1,3 +1,4 @@
+import { readFileSync, existsSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { inventory, identity } from '../../scripts/research/report-register.mjs';
@@ -37,4 +38,20 @@ test('incomplete, duplicate or mismatched inventories do not pass', () => {
   assert.throws(() => inventory(report + '\n2. **D** [again](https://github.com/a/B)', 1));
   assert.throws(() => identity('https://owner@example.org/a'));
   assert.throws(() => identity('file:///tmp/source'));
+});
+
+test('all historical capabilities name existing entry points and regression suites', () => {
+  const root = new URL('../../', import.meta.url);
+  const coverage = readFileSync(new URL('docs/implementation/RESEARCH-COVERAGE.md', root), 'utf8');
+  const rows = coverage.split('\n').filter((line) => /^\| \d+ \|/.test(line));
+  assert.equal(rows.length, 87);
+  rows.forEach((line, i) => {
+    const [, id, , modules, suite] = line.split('|').map((cell) => cell.trim());
+    assert.equal(Number(id), i + 1);
+    const names = [...modules.matchAll(/`([\w-]+\.js)`/g)];
+    assert.ok(names.length, id);
+    for (const [, file] of names) assert.ok(existsSync(new URL('src/js/' + file, root)), file);
+    assert.match(suite, /^`(browser|unit|integration)\/[\w-]+\.mjs`$/);
+    assert.ok(existsSync(new URL('tests/' + suite.slice(1, -1), root)), suite);
+  });
 });
