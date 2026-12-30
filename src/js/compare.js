@@ -4,6 +4,61 @@
   var $ = function (id) {
     return document.getElementById(id);
   };
+  var dialog = $('readings'), results = $('readingList'), status = $('readingStatus');
+  function clearComparison() {
+    results.replaceChildren();
+    status.textContent = '';
+  }
+  function reading(id) {
+    return { edition: $('edition' + id).value, place: $('place' + id).value, text: $('text' + id).value };
+  }
+  $('showReadings').onclick = function () { dialog.showModal(); };
+  $('closeReadings').onclick = function () { dialog.close(); };
+  function forget() {
+    clearComparison();
+    dialog.querySelectorAll('input,textarea').forEach(function (field) { field.value = ''; });
+  }
+  dialog.addEventListener('close', forget);
+  window.addEventListener('pagehide', forget);
+  window.addEventListener('storage', function (e) {
+    if (!e.key || e.key === 'iyun.cloud.owner') forget();
+  });
+  dialog.addEventListener('input', clearComparison);
+  $('compareReadings').onclick = function () {
+    clearComparison();
+    var sides = [reading('A'), reading('B')];
+    var match = window.IYUN_COMMENT_COMPARE.collate($('readingRef').value, sides[0], sides[1]);
+    if (match.error) {
+      status.textContent = match.error;
+      return;
+    }
+    status.textContent = match.changes.length ? match.changes.length + ' differing passages.' :
+      'The words match in order, ignoring spacing.';
+    var ref = document.createElement('bdi');
+    ref.textContent = match.ref;
+    status.append(' ', ref);
+    match.changes.forEach(function (pair) {
+      var item = document.createElement('li');
+      pair.forEach(function (range, i) {
+        var row = document.createElement('p'), jump = document.createElement('button');
+        jump.type = 'button';
+        jump.textContent = 'Select in ' + (i ? 'B' : 'A');
+        jump.onclick = function () {
+          var field = $(i ? 'textB' : 'textA');
+          field.focus();
+          field.setSelectionRange(range.start, range.end);
+        };
+        row.append(jump);
+        [sides[i].edition, sides[i].place, range.text || '(gap)'].forEach(function (s) {
+          var label = document.createElement('bdi');
+          label.textContent = s;
+          row.append(' · ', label);
+        });
+        item.append(row);
+      });
+      results.append(item);
+    });
+  };
   var LAYOUT_KEY = 'iyun.compare.stacked';
   // only our own two reader pages can go in a frame, never an address from somebody's link
   var SAFE = /^(book|gemara)\.html\?[^#\s]*$/;
