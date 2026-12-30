@@ -222,12 +222,14 @@
     return out;
   };
   // the line of "2:5" (halachah 2, line 5 in it) in a divided chapter, 1 for the first, 0 when the chapter has no such halachah. a line past the end of the halachah gives its first line
-  lib.lineOf = function (starts, spot) {
+  // an exact lookup lets readers distinguish an unavailable line from a request for the opening line
+  lib.lineOf = function (starts, spot, exact = false) {
     const m = /^(\d{1,3})(?::(\d{1,4}))?$/.exec(spot || ''),
       from = m && starts ? starts[m[1] - 1] : undefined,
       to = m && starts ? starts[m[1]] : undefined;
     if (!(to > from)) return 0;
     const line = from + (Number(m[2]) || 1);
+    if (exact && (line > to || Number(m[2]) === 0)) return 0;
     return line <= to ? line : from + 1;
   };
   lib.licenseText = function (v, fallback) {

@@ -387,6 +387,16 @@ try {
   await page.goto(BASE + '/book.html?name=Brachot&category=Talmud%20Yerushalmi&group=Zeraim&ref=6&halakhah=2');
   await page.waitForFunction(() => /&seg=\d+/.test(location.search));
   ok('a halachah of the Yerushalmi opens at its first line', await page.evaluate(() => { const at = Number(new URLSearchParams(location.search).get('seg')); const row = document.querySelectorAll('.bk-row')[at - 1]; return at > 2 && /בירך על פירות האילן/.test(row.textContent.replace(/[\u0591-\u05C7\u200d]/g, '')); }), page.url());
+  const halachahStart = new URL(page.url()).searchParams.get('seg');
+  ok('an exact opening has no fallback warning', !await page.locator('#halakhahNotice').count());
+  await page.goto(BASE + '/book.html?name=Brachot&category=Talmud%20Yerushalmi&group=Zeraim&ref=6&halakhah=2:9999');
+  await page.waitForSelector('#halakhahNotice');
+  ok('a missing line explains the fallback at the correct halachah',
+    /start of the halachah/.test(await page.textContent('#halakhahNotice')) &&
+    new URL(page.url()).searchParams.get('seg') === halachahStart);
+  await page.locator('#halakhahNotice button').press('Enter');
+  ok('dismissing the warning returns focus to the text',
+    await page.evaluate(() => !document.getElementById('halakhahNotice') && document.activeElement.id === 'bookText'));
   r = await book('name=Bereishit&category=Tanach&ref=99');
   ok('a Tanach chapter that does not exist says so', /no section/.test(r.note), JSON.stringify(r));
   r = await book('name=Siddur%20Ashkenaz&category=Tefilla');
