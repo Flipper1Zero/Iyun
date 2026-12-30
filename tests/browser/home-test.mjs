@@ -419,7 +419,13 @@ try {
     await tab.locator('.picker-body button').filter({ hasText: 'Likutei Amarim' }).click();
     const partOne = tab.locator('.picker-body a[aria-label*="Part I;"][aria-label$=", 46"]').first();
     await partOne.scrollIntoViewIfNeeded();
+    ok('section links hide the shelf filter', await tab.locator('.library-picker input').isHidden());
     await shot('sections');
+    await tab.locator('.picker-body button').first().click();
+    const filter = tab.locator('.library-picker input');
+    ok('back restores the filtered shelf and title focus',
+      await filter.isVisible() && await filter.inputValue() === 'Tanya' &&
+      await tab.evaluate(() => document.activeElement.matches('.picker-body button') && document.activeElement.textContent.includes('Likutei Amarim')));
     await tab.locator('#menuClose').click();
     await tab.waitForSelector('#library', { state: 'detached' });
     ok('closing the catalog preserves the tools page', tab.url() === before);

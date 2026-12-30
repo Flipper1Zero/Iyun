@@ -600,7 +600,7 @@ dialog.library-picker {
 dialog.library-picker[open] { display:flex; flex-direction:column; gap:12px; }
 dialog.library-picker::backdrop { background:rgb(10 22 39 / 54%); }
 .library-picker header { display:flex; justify-content:space-between; align-items:center; font-size:1.25rem; }
-.library-picker :is(button,a,input) {
+.library-picker :is(button,a,input):not([hidden]) {
   display:block; padding:10px; color:inherit; font:inherit; text-decoration:none; text-align:start;
   min-height:44px; border:1px solid var(--edge); border-radius:8px; background:transparent; overflow-wrap:anywhere;
 }
