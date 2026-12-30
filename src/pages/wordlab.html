@@ -36,6 +36,20 @@
         meaning, where you met it, and your own note.
         Words stay on this device.
       </p>
+      <details id="wl-context">
+        <summary>Find my saved words in a passage</summary>
+        <p>Compare Hebrew or Aramaic words with your saved entries. Vowels and abbreviation
+          marks are ignored when matching spellings. Check which meaning fits. This tool
+          is not rabbi-reviewed. Iyun does not save or send the passage.</p>
+        <label for="wl-passage">Passage (up to 6,000 characters)</label>
+        <textarea id="wl-passage" rows="4" dir="auto" maxlength="6000" autocomplete="off"
+          spellcheck="false" style="width:100%;box-sizing:border-box"></textarea>
+        <p><label><input id="wl-related" type="checkbox" /> Include possible related forms from my words</label></p>
+        <button type="button" id="wl-analyze" class="btn">Check passage</button>
+        <button type="button" id="wl-clear" class="btn secondary">Clear passage</button>
+        <p id="wl-result" role="status"></p>
+        <ul id="wl-occurrences" class="wl-list" style="overflow-wrap:anywhere"></ul>
+      </details>
       <p id="wl-summary" role="status"></p>
       <p>
         <label for="wl-q">Search</label>
@@ -64,6 +78,8 @@
     <script src="item-merge.js"></script>
     <script src="notes-sync.js"></script>
     <script src="cloud.js"></script>
+    <script src="daf-search.js"></script>
+    <script src="lexicon-roots.js"></script>
     <script src="words.js"></script>
     <script src="glossary.js"></script>
     <script src="vendor/ts-fsrs.umd.js"></script>

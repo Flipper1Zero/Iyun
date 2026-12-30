@@ -84,6 +84,27 @@ await page.addInitScript((s) => {
 }, seed);
 await page.goto(base + '/wordlab.html');
 await page.waitForTimeout(500);
+ok('passage analysis starts closed and related forms start off',
+  !await page.isVisible('#wl-passage') && !await page.isChecked('#wl-related'));
+await page.click('#wl-context summary');
+await page.fill('#wl-passage', '📚 ' + seed[0].form + ' ' + seed[0].form);
+const savedBefore = await page.evaluate(() => localStorage.getItem('iyun.words.v1'));
+await page.click('#wl-analyze');
+ok('a repeated word shows both saved senses without picking one',
+  /2 occurrences/.test(await page.textContent('#wl-occurrences')) &&
+  /judgment/.test(await page.textContent('#wl-occurrences')) &&
+  /a law case/.test(await page.textContent('#wl-occurrences')));
+await page.locator('#wl-occurrences button').first().click();
+ok('the original occurrence is selected and nothing was saved',
+  await page.evaluate((word) => {
+    const field = document.getElementById('wl-passage');
+    return field.value.slice(field.selectionStart, field.selectionEnd) === word;
+  }, seed[0].form) &&
+  savedBefore === await page.evaluate(() => localStorage.getItem('iyun.words.v1')));
+await page.click('#wl-clear');
+ok('clear removes the input and all results',
+  !await page.inputValue('#wl-passage') && !await page.textContent('#wl-occurrences'));
+await page.click('#wl-context summary');
 const count = () => page.$$eval('#wl-list > li', (l) => l.length);
 ok('three saved words are listed', (await count()) === 3);
 ok(
