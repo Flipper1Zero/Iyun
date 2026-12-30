@@ -463,9 +463,6 @@ body[data-family='tanakh'][data-format='chumash'] .word.selected {
 body[data-theme='night'][data-family='tanakh'][data-format='chumash'] .word.selected {
   background: #1f3b5e;
 }
-body[data-family='tanakh'][data-format='chumash'] .translation-strip {
-  display: flex;
-}
 @media (max-width: 700px) {
   .mg-block.has-tg {
     grid-template-columns: minmax(0, 1fr);
@@ -508,8 +505,6 @@ body[data-format='error'] #bookText { text-align: center; }
 
 /* keep every source row visible even when just one side of the pair exists */
 @media screen {
-  body[data-book-view=he] .translation-strip,
-  body:is([data-book-view=en],[data-book-view=both]) .translation-strip,
   body[data-book-view=en] .bk-row:not(.no-en) .bk-he,
   body.hide-inline :is(.bk-extra,.mg-cap,.mg-rashi,.bk-comm.tg) { display:none; }
   body[data-book-view=line] .translation-strip { display:flex; }

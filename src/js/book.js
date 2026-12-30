@@ -133,25 +133,34 @@
   function sectionList() {
     const root = $('sectionsList');
     root.replaceChildren();
-    outline.forEach((o) => {
+    const parts = window.IYUN_NAV.partsOf({ refs: outline.map(o => o.id) });
+    function sectionLink(id, prefix) {
       const a = document.createElement('a');
-      a.href = sectionHref(o.id);
-      a.textContent = sectionName(o.id);
-      a.className = o.id === section ? 'current' : '';
+      a.href = sectionHref(id);
+      a.textContent = prefix ? id.slice(prefix.length + 1).trim() : sectionName(id);
+      a.className = id === section ? 'current' : '';
       // bare "1", "2" mean nothing to a screen reader out of context
-      a.setAttribute('aria-label', showTitle(displayName) + ' ' + sectionName(o.id));
-      if (o.id === section) a.setAttribute('aria-current', 'location');
+      a.setAttribute('aria-label', showTitle(displayName) + ' ' + sectionName(id));
+      if (id === section) a.setAttribute('aria-current', 'location');
       a.onclick = (e) => {
         if (!playing() || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        openSection(o.id);
+        openSection(id);
       };
-      root.append(a);
-    });
-    root.classList.toggle(
-      'compact',
-      outline.every((o) => sectionName(o.id).length <= 4)
-    );
+      return a;
+    }
+    for (const part of parts) {
+      let links = root;
+      if (part.prefix) {
+        const heading = document.createElement('h3');
+        heading.textContent = part.name;
+        links = document.createElement('div');
+        links.className = 'section-numbers';
+        root.append(heading, links);
+      }
+      for (const ref of part.refs) links.append(sectionLink(ref, part.prefix));
+    }
+    root.classList.toggle('compact', parts.length === 1 && !parts[0].prefix && outline.every(o => sectionName(o.id).length <= 4));
   }
   const lib = window.IYUN_LIB;
   const showTitle = window.IYUN_DISPLAY?.title || (s => s);

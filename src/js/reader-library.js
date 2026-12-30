@@ -113,7 +113,8 @@
           groups: grouped(ids, book, cat),
         };
       }
-      if (cat === 'Talmud' || cat === 'Talmud Yerushalmi') {
+      // the daf index is bavli only, the same title on the yerushalmi shelf needs its own book outline
+      if (cat === 'Talmud') {
         const names = await fetchJson('texts/names.json');
         const title = gemaraTitle(book);
         const slug = names.dafs && names.dafs[title];
@@ -124,10 +125,7 @@
             const groups = perekGroupsFromDapim(doc.dapim);
             return {
               title: book,
-              edition:
-                editions[cat + '|' + book] ||
-                { Talmud: 'TALMUD BAVLI', 'Talmud Yerushalmi': 'TALMUD YERUSHALMI' }[cat] ||
-                cat.toUpperCase(),
+              edition: editions[cat + '|' + book] || 'TALMUD BAVLI',
               groups: groups.length ? groups : grouped(refs, book, cat),
             };
           } catch (e) {
@@ -208,7 +206,7 @@
     const parts = [];
     for (const ref of part.refs) {
       const match = /^(.+),\s+(\d+[ab]?(?::\d+)*)$/.exec(ref);
-      const prefix = match ? match[1] : '';
+      const prefix = match && match[1] !== 'Text' ? match[1] : '';
       if (!parts.length || parts.at(-1).prefix !== prefix)
         parts.push({ name: prefix ? prefix.replace(/;\s+/g, ' · ') : part.name, prefix, refs: [] });
       parts.at(-1).refs.push(ref);
@@ -219,6 +217,7 @@
   function browse(panel, body) {
     const catalog = window.IYUN_CATALOG;
     const title = window.IYUN_DISPLAY?.title || (s => s);
+    const terms = window.IYUN_DISPLAY?.terms || title;
     const node = (tag, value) => {
       const n = document.createElement(tag);
       n.textContent = value || '';
@@ -242,7 +241,7 @@
       for (const { group, books } of catalog[category]) {
         const grid = node('div');
         for (const name of books) {
-          if (q && !(name + ' ' + title(name)).toLowerCase().includes(q)) continue;
+          if (q && !terms(name).toLowerCase().includes(q)) continue;
           const button = node('button', title(name));
           if (lib.unavailable(category, group, name)) {
             button.disabled = true;
@@ -259,6 +258,7 @@
     async function sections(book, group, opener) {
       const turn = ++serial;
       const top = body.scrollTop;
+      const at = Array.from(body.querySelectorAll('button')).indexOf(opener);
       const back = node('button', '‹ ' + title(book)), message = node('p', 'Loading sections…');
       message.setAttribute('role', 'status');
       filter.hidden = true;
@@ -267,9 +267,8 @@
       back.onclick = () => {
         list();
         body.scrollTop = top;
-        body.querySelectorAll('button').forEach(b => {
-          if (b.textContent === opener.textContent) b.focus({ preventScroll: true });
-        });
+        const original = body.querySelectorAll('button')[at];
+        (original && !original.disabled ? original : filter).focus({ preventScroll: true });
       };
       try {
         const data = await detail(book, category, group);

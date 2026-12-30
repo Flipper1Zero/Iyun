@@ -395,12 +395,20 @@ try {
     await tab.waitForFunction(() => document.querySelectorAll('.daily-pair bdi').length === 3);
     await tab.locator('#daily').evaluate(el => el.scrollIntoView({ block: 'start' }));
     await shot('shelves');
+    await tab.goto(BASE + '/changelog.html');
+    await shot('changelog');
     await tab.goto(BASE + '/tools.html');
     await shot('tools');
     const before = tab.url();
     await tab.locator('a[href="index.html#library"]:visible').first().click();
     await tab.waitForSelector('.library-picker #libraryTabs .active');
     await shot('library');
+    await tab.click('#libraryTabs [data-key=Chasidut]');
+    await tab.fill('.library-picker input', 'Tanya');
+    await tab.locator('.picker-body button').filter({ hasText: 'Likutei Amarim' }).click();
+    const partOne = tab.locator('.picker-body a[aria-label*="Part I;"][aria-label$=", 46"]').first();
+    await partOne.scrollIntoViewIfNeeded();
+    await shot('sections');
     await tab.locator('#menuClose').click();
     await tab.waitForSelector('#library', { state: 'detached' });
     ok('closing the catalog preserves the tools page', tab.url() === before);
@@ -420,6 +428,7 @@ try {
     await tab.goto(BASE + '/book.html?name=Ketubot&category=Mishnah&ref=1');
     await tab.waitForSelector('.bk-row .bk-en');
     await tab.waitForSelector('#inlineComments:enabled');
+    await shot('display');
     await tab.click('#inlineComments');
     ok('inline commentary can be hidden without removing it', await tab.isHidden('.bk-extra .bk-comm') && (await tab.locator('.bk-extra .bk-comm').count()) > 0);
     await tab.click('#inlineComments');

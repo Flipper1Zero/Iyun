@@ -401,6 +401,10 @@ try {
   );
   await wait(1200);
   ok('Torah verses show Targum beneath', await p.isVisible('.bk-comm.tg'));
+  await p.selectOption('#bookView', 'both');
+  ok('parallel Torah view opens the aligned column and hides the strip', await p.isVisible('.bk-en') && await p.isHidden('.translation-strip'));
+  await p.selectOption('#bookView', 'line');
+  ok('line view restores the strip and printed layout', await p.isHidden('.bk-en') && await p.isVisible('.translation-strip'));
   const bookLocation = p.url();
   await p.click('#readerMenuToggle');
   await p.waitForSelector('#library:not([hidden])');
