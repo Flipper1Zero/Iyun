@@ -114,6 +114,17 @@ try {
   })());
   await A.page.goto(BASE + '/notes.html');
   await A.page.waitForSelector('#noteConflicts:not([hidden])');
+  await A.page.fill('#noteConflicts textarea:not([readonly])', 'unsaved combination');
+  await A.page.evaluate(() => {
+    const storage = JSON.parse(localStorage.getItem('iyun.daf.notes'));
+    storage['2a'] = 'changed in a second tab';
+    localStorage.setItem('iyun.daf.notes', JSON.stringify(storage));
+  });
+  await A.page.click('#noteConflicts button:has-text("Save the combined note")');
+  await A.page.waitForSelector('#noteConflicts [role=alert]', { timeout: 5000 });
+  ok('a stale decision preserves the local edit and the unsent combination',
+    (await notes(A.page))['2a'] === 'changed in a second tab' &&
+    (await A.page.inputValue('#noteConflicts textarea:not([readonly])')) === 'unsaved combination');
   // combine them
   await A.page.fill('#noteConflicts textarea:not([readonly])', 'A edited offline\n\nB edited online');
   await A.page.click('#noteConflicts button:has-text("Save the combined note")');
