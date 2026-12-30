@@ -188,6 +188,7 @@ try {
     }
     await word(a, 6);
     await word(b, 8);
+    await a.waitForTimeout(400);
     const mk = (await get(a, MK) || {})['2a'] || {};
     ok('words marked in two tabs are both kept', mk[await key(6)] === cat && mk[await key(8)] === cat, cat + ' ' + mk[await key(6)] + ' ' + mk[await key(8)]);
     const tool = (p) => p.evaluate(() => document.querySelector('[data-workspace-tool="collections"]').click());
@@ -200,6 +201,7 @@ try {
     await tool(b);
     await save(a, 'from A');
     await save(b, 'from B');
+    await a.waitForTimeout(400);
     ok('passages saved to collections in two tabs are both kept', (await get(a, COL)).map((x) => x.name).sort().join() === 'from A,from B', JSON.stringify(await get(a, COL)));
     const c = await open(ctx, BOOK),
       d = await open(ctx, BOOK);
@@ -222,11 +224,72 @@ try {
       t.value += ' and more';
       t.dispatchEvent(new Event('input', { bubbles: true }));
     });
+    // the two saves can fall in the same instant, joining them takes a moment
+    await a.waitForTimeout(400);
     const texts = (await get(a, SH)).map((x) => x.text).join('|');
     ok('a block added in one tab survives typing in the other', texts === 'started in A and more|added in B', texts);
     ok('the box being typed in was not redrawn', await a.evaluate(() => document.activeElement.tagName === 'TEXTAREA'));
     await a.evaluate(() => document.activeElement.blur());
     ok('leaving the box shows the other tab\'s block', (await a.locator('#blocks textarea').count()) === 2);
+    await ctx.close();
+  });
+  // the second tab still reads what was there before the first one saved, which is what a browser shows it when both save in the same instant, so its save takes the first one's work out of storage every time
+  const sameInstant = async (p, k, first, second) => {
+    await p.evaluate((x) => {
+      const { getItem, setItem } = Storage.prototype,
+        old = getItem.call(localStorage, x);
+      Storage.prototype.getItem = function (y) { return y === x ? old : getItem.call(this, y); };
+      // a tab always sees its own write
+      Storage.prototype.setItem = function (y, v) {
+        setItem.call(this, y, v);
+        if (y === x) Object.assign(Storage.prototype, { getItem, setItem });
+      };
+    }, k);
+    await first();
+    await second();
+  };
+  const until = async (p, k, good) => {
+    let v;
+    for (let i = 0; i < 40 && !good(v); i++) v = await get(p, k);
+    return v;
+  };
+  await part('two tabs saving in the same instant', async () => {
+    let ctx = await context();
+    const a = await open(ctx, DAF),
+      b = await open(ctx, DAF);
+    for (const p of [a, b]) await p.evaluate(() => document.querySelector('[data-workspace-tool="collections"]').click());
+    const save = (p, n) => () => p.evaluate((x) => {
+      const box = document.querySelector('#toolContent');
+      box.querySelector('input').value = x;
+      [...box.querySelectorAll('button')].find((q) => q.textContent === 'Save passage').click();
+    }, n);
+    await sameInstant(b, COL, save(a, 'from A'), save(b, 'from B'));
+    const names = (l) => (l || []).map((x) => x.name).sort().join();
+    const col = await until(a, COL, (l) => names(l) === 'from A,from B');
+    ok('passages saved to collections are both kept', names(col) === 'from A,from B' && names(await get(b, COL)) === 'from A,from B', JSON.stringify(col));
+    for (const p of [a, b]) await click(p, '#hlBar .hl-btn');
+    await sameInstant(b, HL, () => word(a, 5), () => word(b, 7));
+    const hl = await until(a, HL, (d) => d && Object.keys(d['2a'] || {}).length === 2);
+    ok('words highlighted are both kept', Object.keys((hl || {})['2a'] || {}).length === 2, JSON.stringify(hl));
+    const lit = (p) => p.evaluate(() => [5, 7].every((n) => document.querySelectorAll('#colMain .w')[n].dataset.hl));
+    ok('and both tabs show both', (await lit(a)) && (await lit(b)));
+    const e = await open(ctx, '/gemara.html?tractate=Berakhot&daf=3a');
+    await e.waitForSelector('#colMain .w', { state: 'attached', timeout: 30000 });
+    await sameInstant(e, 'iyun.daf.bm', () => click(a, '#qsBookmark'), () => click(e, '#qsBookmark'));
+    const marks = await until(a, 'iyun.daf.bm', (l) => (l || []).length === 2);
+    ok('bookmarks are both kept', (marks || []).slice().sort().join() === '2a,3a', JSON.stringify(marks));
+    await ctx.close();
+    ctx = await context();
+    const c = await open(ctx, '/notes.html');
+    await click(c, '#addText');
+    await c.fill('#blocks textarea', 'started');
+    const d = await open(ctx, '/notes.html');
+    await pause(d);
+    await sameInstant(d, SH, () => c.fill('#blocks textarea', 'started and finished'), () => click(d, '#addText'));
+    await d.locator('#blocks textarea').last().fill('added');
+    const texts = (l) => (l || []).map((x) => x.text).join('|');
+    const sheet = await until(c, SH, (l) => texts(l) === 'started and finished|added');
+    ok('an edited sheet block and a new one are both kept', texts(sheet) === 'started and finished|added', texts(sheet));
     await ctx.close();
   });
   await part('two tabs: the writing page', async () => {

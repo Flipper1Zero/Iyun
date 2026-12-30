@@ -57,7 +57,8 @@
   }
   function write(key, value) {
     try {
-      localStorage.setItem(key, JSON.stringify(value));
+      if (window.IYUN_ITEMS) window.IYUN_ITEMS.save(key, JSON.stringify(value));
+      else localStorage.setItem(key, JSON.stringify(value));
     } catch (e) {
       // nothing to do: the in-memory value is still shown
     }
