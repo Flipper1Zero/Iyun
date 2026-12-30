@@ -98,6 +98,18 @@ await page.click('#ss-mode-test');
 await page.click('#ss-stage button:text-is("Start test")');
 await page.click('#ss-stage button:text-is("Finish test")');
 ok('an empty test scores zero and lists what to review', /0 of 5/.test(await page.textContent('#ss-stage')) && (await page.locator('#ss-stage li').count()) === 5, await page.textContent('#ss-stage'));
+await page.click('button:text-is("Retry missed questions")');
+const fields = page.locator('#ss-stage fieldset');
+ok('retry asks for the five saved meanings', await fields.count() === 5 &&
+  await page.locator('#ss-stage input[type=text]').count() === 5);
+for (let i = 1; i < 5; i++) {
+  const term = (await fields.nth(i).locator('legend').textContent()).replace(/^\d+\. /, '');
+  await fields.nth(i).locator('input').fill(answers[term]);
+}
+await page.click('#ss-stage button:text-is("Finish test")');
+await page.click('button:text-is("Retry missed questions")');
+ok('only the remaining miss comes back with keyboard focus',
+  await fields.count() === 1 && await page.evaluate(() => document.activeElement.closest('#ss-stage fieldset') !== null));
 // match: pair every tile
 await page.click('#ss-mode-match');
 for (const [t, d] of Object.entries(answers)) {
