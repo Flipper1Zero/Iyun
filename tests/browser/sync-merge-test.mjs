@@ -290,6 +290,40 @@ try {
     const texts = (l) => (l || []).map((x) => x.text).join('|');
     const sheet = await until(c, SH, (l) => texts(l) === 'started and finished|added');
     ok('an edited sheet block and a new one are both kept', texts(sheet) === 'started and finished|added', texts(sheet));
+    // the notes page also removes bookmarks and keeps the folders of notes
+    const BM = 'iyun.daf.bm',
+      ORG = 'iyun.notes.organize.v1';
+    await c.evaluate(() => {
+      localStorage.setItem('iyun.daf.bm', '["2a","3a","4a"]');
+      localStorage.setItem('iyun.daf.notes', '{"2a":"one","3a":"two"}');
+    });
+    for (const p of [c, d]) {
+      await p.reload();
+      await p.waitForSelector('#list details');
+    }
+    const drop = (p, n) => () => p.evaluate((i) => document.querySelectorAll('#bookmarkList button')[i].click(), n);
+    await sameInstant(d, BM, drop(c, 0), drop(d, 1));
+    const left = await until(c, BM, (l) => (l || []).length === 1);
+    ok('two bookmarks removed on the notes page are both gone', (left || []).join() === '2a', JSON.stringify(left));
+    const folder = (p, n, name) => () => p.evaluate(([i, x]) => {
+      const box = document.querySelectorAll('#list details')[i];
+      box.querySelector('input').value = x;
+      box.querySelector('button').click();
+    }, [n, name]);
+    await sameInstant(d, ORG, folder(c, 0, 'first'), folder(d, 1, 'second'));
+    const org = await until(c, ORG, (o) => Object.keys(o || {}).length === 2);
+    ok('the folders of two notes are both kept', Object.values(org || {}).map((o) => o.folder).sort().join() === 'first,second', JSON.stringify(org));
+    const e2 = await open(ctx, '/markup.html'),
+      f = await open(ctx, '/markup.html');
+    for (const p of [e2, f]) {
+      await p.waitForSelector('#text .w');
+      await p.evaluate(() => document.querySelector('.swatch').click());
+    }
+    const mark = (p, n) => () => p.evaluate((i) => document.querySelectorAll('#text .w')[i].click(), n);
+    await sameInstant(f, 'iyun.marks.v1', mark(e2, 2), mark(f, 5));
+    const count = (m) => Object.values(m || {}).reduce((k, v) => k + Object.keys(v).length, 0);
+    const mk = await until(e2, 'iyun.marks.v1', (m) => count(m) === 2);
+    ok('words marked on the markup page are both kept', count(mk) === 2, JSON.stringify(mk));
     await ctx.close();
   });
   await part('two tabs: the writing page', async () => {

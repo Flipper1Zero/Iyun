@@ -92,7 +92,7 @@ Every write reads what is stored first, and open tabs follow the `storage` event
 
 ### Two saves in the same instant
 
-A browser can show one tab's write to another a moment late. The second tab then stores the whole value without the first one's change. `save` in `src/js/item-merge.js` covers this for highlights, marks, punctuation, collections, media, groups, private discussion drafts, the sheet draft and bookmarks:
+A browser can show one tab's write to another a moment late. The second tab then stores the whole value without the first one's change. `save` in `src/js/item-merge.js` covers this for highlights, marks, punctuation, collections, media, groups, private discussion drafts, the sheet draft, the folders and tags of notes, and bookmarks:
 
 * Each save tells the other tabs what it started from and what it wrote, over the `iyun.saves` channel. Nothing leaves the browser.
 * When no tab has saved for 80 ms and two tabs saved within the last 10 seconds, each tab joins those saves again in the order they were made. It writes only if something is missing or a removed item is back.
