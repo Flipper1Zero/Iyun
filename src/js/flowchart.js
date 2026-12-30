@@ -6,7 +6,7 @@
   // refs the editor writes: "daf:Berakhot:2a" from the daf reader and "book:<section>" from the book reader
   function parseRef(ref) {
     if (typeof ref !== 'string') return null;
-    var m = /^daf:([^:]{1,60}):(\d{1,3}[ab])$/.exec(ref);
+    var m = /^daf:([^:]{1,60}):(?:[a-z0-9-]+-[0-9a-f]{6}:)?(\d{1,3}[ab])$/.exec(ref);
     if (m) return { kind: 'daf', tractate: m[1], daf: m[2] };
     if (/^book:.{1,200}$/.test(ref)) return { kind: 'book', section: ref.slice(5) };
     return null;
@@ -66,8 +66,8 @@
   }
   // steps as an indented list, parents above the steps under them, in the order they were made
   function outline(nodes) {
-    var kids = {},
-      ids = {};
+    var kids = Object.create(null),
+      ids = Object.create(null);
     (nodes || []).forEach(function (n) {
       ids[n.id] = 1;
     });
@@ -76,21 +76,26 @@
       (kids[p] = kids[p] || []).push(n);
     });
     var out = [];
+    function line(n, depth) {
+      var role = typeof n.role === 'string' ? n.role : '';
+      return { depth: depth, label: (role ? '[' + role + '] ' : '') + n.label,
+        linked: n.segment != null, segment: n.segment };
+    }
     function walk(parent, depth, seen) {
       (kids[parent] || []).forEach(function (n) {
         if (seen[n.id]) return;
         seen[n.id] = 1;
-        out.push({ depth: depth, label: n.label, linked: n.segment != null });
+        out.push(line(n, depth));
         walk(n.id, depth + 1, seen);
       });
     }
-    var seen = {};
+    var seen = Object.create(null);
     walk('', 0, seen);
     // a step left out because its parents loop back on themselves is still shown, as a top step
     (nodes || []).forEach(function (n) {
       if (!seen[n.id]) {
         seen[n.id] = 1;
-        out.push({ depth: 0, label: n.label, linked: n.segment != null });
+        out.push(line(n, 0));
         walk(n.id, 1, seen);
       }
     });

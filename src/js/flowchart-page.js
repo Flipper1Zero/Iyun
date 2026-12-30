@@ -4,6 +4,7 @@
   var F = window.IYUN_FLOWCHART,
     R = window.IYUN_REF,
     FLOW = window.IYUN_PERSONAL_FLOW,
+    editor = null,
     cur = null;
   function $(id) {
     return document.getElementById(id);
@@ -56,7 +57,9 @@
         (last || stack[stack.length - 1]).appendChild(sub);
         stack.push(sub);
       }
-      var li = el('li', null, l.label + (l.linked ? ' (linked to a passage)' : ''));
+      var li = el('li');
+      li.appendChild(el('bdi', null, l.label));
+      if (l.linked) li.append(' (reader passage ' + (l.segment + 1) + ')');
       stack[stack.length - 1].appendChild(li);
     });
   }
@@ -70,7 +73,7 @@
     if (open) $('fc-open').href = open;
     $('fc-editor').textContent = '';
     msg('');
-    FLOW.mount($('fc-editor'), {
+    editor = FLOW.mount($('fc-editor'), {
       key: F.KEY,
       ref: ref,
       linksToPassage: false,
@@ -112,7 +115,10 @@
   });
   $('fc-delete').addEventListener('click', function () {
     if (!cur || !window.confirm('Delete this chart from this device?')) return;
-    F.remove(localStorage, cur);
+    if (!editor || !editor.canRemove() || !F.remove(localStorage, editor.ref)) {
+      msg('Could not delete this chart. Copy any unsaved work and reopen the chart.');
+      return;
+    }
     cur = null;
     $('fc-work').hidden = true;
     $('fc-editor').textContent = '';
