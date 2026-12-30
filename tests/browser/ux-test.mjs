@@ -1175,8 +1175,8 @@ try {
       JSON.stringify(r)
     );
     ok(
-      'the Apps button is a round control with its own background',
-      r.fabBg !== 'rgba(0, 0, 0, 0)' && r.fabBorder !== '0px',
+      'study tools is a labelled toolbar control with no floating grid',
+      r.fabBg !== 'rgba(0, 0, 0, 0)' && r.fabBorder !== '0px' && await page.isVisible('.reader-tools #appsToggle') && !(await page.locator('.apps-fab').count()),
       JSON.stringify(r)
     );
     await ctx.close();
@@ -1257,7 +1257,7 @@ try {
       return Math.min(f.right, c.right) - Math.max(f.left, c.left);
     });
     ok(
-      'the floating Apps button is not on top of the open Control Center',
+      'study tools stays clear of the open Control Center',
       overlap <= 0,
       String(overlap)
     );
@@ -1346,7 +1346,7 @@ try {
       r.textRight <= r.panelLeft + 1,
       JSON.stringify(r)
     );
-    ok('and neither is the floating Apps button', r.fabRight <= r.panelLeft, JSON.stringify(r));
+    ok('study tools also stays clear of the commentary panel', r.fabRight <= r.panelLeft, JSON.stringify(r));
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
     ok(

@@ -546,9 +546,10 @@
     words.forEach((w) => w.classList.toggle('selected', Number(w.dataset.segment) === active));
     renderPhrase();
     window.dispatchEvent(new CustomEvent('iyun:book-segment', { detail: { index: active } }));
-    document
-      .querySelector('.verse[data-segment="' + active + '"]')
-      ?.scrollIntoView({ block: 'center', behavior: smoothScroll() });
+    const row = document.querySelector('.bk-row[data-segment="' + active + '"]');
+    const verse = document.querySelector('.verse[data-segment="' + active + '"]');
+    const anchor = verse?.getClientRects().length ? verse : row?.querySelector('.bk-en');
+    anchor?.scrollIntoView({ block: 'center', behavior: smoothScroll() });
     if (channel && broadcast) channel.postMessage({ ref: sectionRef(), segment: active });
     if (cloud?.user && broadcast && cloud.liveMode() === 'lead')
       cloud
@@ -570,8 +571,9 @@
   // the phrase bar shows the active line, in english when the translation box is ticked and the line has english
   function renderPhrase() {
     const s = segments[active];
-    $('phraseText').textContent = !s ? '' : $('translation').checked && s.en ? s.en : s.he;
-    $('phraseText').dir = $('translation').checked && s?.en ? 'ltr' : 'rtl';
+    $('phraseText').textContent = !s ? '' : $('translation').checked && s.en ? s.en : s.he || s.en;
+    $('phraseText').lang = (($('translation').checked && s?.en) || !s?.he) ? 'en' : 'he';
+    $('phraseText').dir = $('phraseText').lang === 'en' ? 'ltr' : 'rtl';
   }
   function shiftSection(dir) {
     const ids = outline.map((o) => o.id),
@@ -655,7 +657,6 @@
   $('controls').hidden = true;
   function syncSettingsButton() {
     $('settingsToggle').setAttribute('aria-expanded', String(!$('controls').hidden));
-    // the floating apps button moves out from in front of the panel while it is open (see book.css)
     document.body.classList.toggle('controls-open', !$('controls').hidden);
   }
   $('settingsToggle').onclick = (e) => {
@@ -708,35 +709,51 @@
   }
 
   const apps = [
-    ['markup', 'Markup', 'A'],
-    ['punctuate', 'Punctuation', '׳'],
-    ['flowcharts', 'Flowcharts', '◇'],
-    ['sync', 'Audio sync', '▷'],
-    ['writer', 'Writer', '✎'],
-    ['touchquiz', 'TouchQuiz', '?'],
-    ['related', 'Related sources', '⇄'],
-    ['collections', 'Collections', '▤'],
-    ['chavruta', 'Chavruta', '☷'],
-    ['media', 'Media', '▶'],
-    ['live', 'Live', '●'],
-    ['networks', 'Chaburahs', '◎'],
-    ['ask', 'Ask', '✦'],
-    ['chipus', 'Search', '⌕'],
+    ['markup', 'Markup'],
+    ['punctuate', 'Punctuation'],
+    ['flowcharts', 'Flowcharts'],
+    ['sync', 'Audio sync'],
+    ['writer', 'Writer'],
+    ['touchquiz', 'TouchQuiz'],
+    ['related', 'Related sources'],
+    ['collections', 'Collections'],
+    ['chavruta', 'Chavruta'],
+    ['media', 'Media'],
+    ['live', 'Live'],
+    ['networks', 'Chaburahs'],
+    ['ask', 'Ask'],
+    ['chipus', 'Search'],
   ];
-  apps.forEach(([id, label, icon]) => {
-    const b = document.createElement('button');
-    b.dataset.workspaceTool=id;
-    b.innerHTML = '<span>' + icon + '</span>' + label;
-    b.onclick = () => openTool(id);
-    $('appsList').append(b);
-  });
+
+  const commands = $('appsDrawer');
+  const groups = [
+    ['Read', ['chipus', 'related', 'ask', 'sync']],
+    ['Write and review', ['writer', 'flowcharts', 'touchquiz', 'collections']],
+    ['Mark a passage', ['markup', 'punctuate', 'media']],
+    ['Learn together', ['chavruta', 'networks', 'live']],
+  ];
+  for (const [title, ids] of groups) {
+    const group = document.createElement('fieldset');
+    const label = document.createElement('legend');
+    label.textContent = title;
+    group.append(label);
+    for (const id of ids) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.workspaceTool = id;
+      b.textContent = apps.find(item => item[0] === id)[1];
+      b.onclick = () => openTool(id);
+      group.append(b);
+    }
+    $('appsList').append(group);
+  }
+  commands.onkeydown = e => e.stopPropagation();
   $('appsToggle').onclick = () => {
-    $('appsDrawer').hidden = !$('appsDrawer').hidden;
-    $('appsToggle').setAttribute('aria-expanded', String(!$('appsDrawer').hidden));
+    commands.showModal();
+    $('appsToggle').setAttribute('aria-expanded', 'true');
   };
-  $('appsClose').onclick = () => {
-    $('appsDrawer').hidden = true;
-  };
+  $('appsClose').onclick = () => commands.close();
+  commands.onclose = () => $('appsToggle').setAttribute('aria-expanded', 'false');
   $('toolClose').onclick = closeTool;
 
   // closing a tool runs the cleanup hooks it attached to its elements and releases its audio
@@ -1088,8 +1105,10 @@
     const opener = document.activeElement;
     closeTool(true);
     if (opener && !$('toolPanel').contains(opener)) toolOpener = opener;
-    $('appsDrawer').hidden = true;
-    $('appsToggle').setAttribute('aria-expanded','false');
+    if (commands.open) {
+      toolOpener = $('appsToggle');
+      commands.close();
+    }
     tool = id;
     armed = '';
     $('toolPanel').hidden = false;
@@ -1138,10 +1157,7 @@
   // escape closes the open tool or drawer and gives focus back to its button
   function closePanels() {
     if (!$('toolPanel').hidden) return closeTool();
-    if (!$('appsDrawer').hidden) {
-      $('appsClose').click();
-      $('appsToggle').focus();
-    } else if ($('sectionsPane').classList.contains('open')) {
+    if ($('sectionsPane').classList.contains('open')) {
       $('sectionsToggle').click();
       $('sectionsToggle').focus();
     } else if (

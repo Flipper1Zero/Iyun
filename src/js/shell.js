@@ -847,7 +847,7 @@
     }
   }
   document.addEventListener('click', async function (event) {
-    const opener = event.target.closest?.('#readerMenuToggle, #menuToggle');
+    const opener = event.target.closest?.('#readerMenuToggle, a[href="index.html#library"]');
     if (!opener || $('library') || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const panel = el('dialog', 'library-picker');

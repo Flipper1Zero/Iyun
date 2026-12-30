@@ -393,6 +393,23 @@
     shabbat.setDate(shabbat.getDate() + ((6 - shabbat.getDay() + 7) % 7));
     const parasha = cal.parasha?.[localIsoDate(shabbat)];
     if (parasha?.name || parasha?.ref) $('homeParashaRef').textContent = parasha.name || parasha.ref;
+    const hebrew = window.IYUN_BOOK_CITE.dailyHebrew;
+    for (const [id, label] of [
+      ['homeMishnahRef', hebrew(mishnahRef)],
+      ['homeDafRef', hebrew(dafRef)],
+      ['homeParashaRef', window.IYUN_REF.portionHebrew(parasha?.name) || hebrew(parasha?.ref)],
+    ]) {
+      if (!label) continue;
+      const row = document.createElement('div'), he = document.createElement('bdi');
+      row.className = 'daily-pair';
+      he.lang = 'he';
+      he.dir = 'rtl';
+      he.textContent = label;
+      $(id).dir = 'ltr';
+      $(id).lang = 'en';
+      $(id).before(row);
+      row.append($(id), he);
+    }
   })().catch(() => {});
   // builds the book detail panel, the caller fills in the edition, sections and note once the lookup returns
   function bookDetailPanel(book) {

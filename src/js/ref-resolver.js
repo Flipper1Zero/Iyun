@@ -354,7 +354,17 @@
     if (p && p[6] && !PARASHA_PREFIX.test(String(text || '').trim())) p = null;
     return p ? { name: p[0], book: p[1], chapter: p[2], verse: p[3], ref: p[1] + ' ' + p[2] + ':' + p[3] } : null;
   }
-  var api = { resolve: resolve, verify: verify, titles: titles, parasha: parasha };
+  function portionHebrew(name) {
+    const label = (s) => {
+      const p = parasha('Parashat ' + s);
+      return p ? PARASHOT.find(row => row[0] === p.name)[5] : root.IYUN_BOOK_CITE?.dailyHebrew(s + ' 1').replace(/ 1$/, '');
+    };
+    const value = label(name);
+    if (value) return value;
+    const pair = String(name).split('-').map(label);
+    return pair.length === 2 && pair.every(Boolean) ? pair.join('־') : '';
+  }
+  var api = { resolve: resolve, verify: verify, titles: titles, parasha: parasha, portionHebrew };
   root.IYUN_REF = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

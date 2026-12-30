@@ -390,27 +390,7 @@ body[data-theme='night'] .word:not([data-mark], .selected, [data-hl]):hover {
   justify-content: center;
   font-size: 22px;
 }
-/* apps button and the drawer / tool panel it opens */
-.apps-fab {
-  position: fixed;
-  right: 24px;
-  bottom: 26px;
-  z-index: 20;
-  /* a round button with its own background, so it reads as a control and not as a stray symbol over the text */
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  color: var(--accent);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.35);
-  font-size: 22px;
-  line-height: 1;
-}
-.apps-drawer,
+/* active study tool */
 .tool-panel {
   position: fixed;
   z-index: 30;
@@ -425,7 +405,6 @@ body[data-theme='night'] .word:not([data-mark], .selected, [data-hl]):hover {
   box-shadow: -6px 0 30px #0002;
   overflow: auto;
 }
-.apps-drawer header,
 .tool-panel header {
   display: flex;
   align-items: center;
@@ -433,38 +412,15 @@ body[data-theme='night'] .word:not([data-mark], .selected, [data-hl]):hover {
   padding: 14px 20px;
   border-bottom: 1px solid var(--line);
 }
-.apps-drawer h2,
 .tool-panel h2 {
   font-size: 20px;
   margin: 0;
 }
-.apps-drawer header button,
 .tool-panel header button {
   font-size: 24px;
   border: 0;
   background: none;
   color: var(--ink);
-}
-.apps-drawer #appsList {
-  padding: 13px;
-}
-.apps-drawer #appsList button {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  padding: 10px;
-  text-align: left;
-}
-.apps-drawer #appsList button:hover {
-  background: #258eff16;
-}
-.apps-drawer #appsList span {
-  font-size: 24px;
-  color: var(--accent);
 }
 .tool-panel #toolBody {
   padding: 20px;
@@ -576,9 +532,6 @@ body[data-theme='night'] .word:not([data-mark], .selected, [data-hl]):hover {
   .translation-strip.folded > :not(.strip-fold) {
     display: none;
   }
-  .apps-fab {
-    bottom: 12px;
-  }
   .wordmark {
     font-size: 18px;
   }
@@ -618,7 +571,7 @@ body[data-theme='night'] .reader-tools button[aria-expanded='true'] {
   color: #112442;
 }
 /* a plain link in a panel takes the theme's own link colour; the browser's dark blue cannot be read on the night panels */
-:where(.controls, .tool-panel, .comment-panel, .apps-drawer) a {
+:where(.controls, .tool-panel, .comment-panel) a {
   color: var(--accent);
 }
 .reader-tools button[hidden] {
@@ -862,13 +815,7 @@ body[data-theme='night'] .reader-tools button[aria-expanded='true'] {
   justify-content: center;
   line-height: 1.2;
 }
-/* beside the docked control center, not on top of its text */
-@media (min-width: 1151px) {
-  body.controls-open .apps-fab {
-    right: calc(260px + 16px + max(0px, (100vw - 1700px) / 2));
-  }
-}
-/* the translation strip stays over the text: clear of the chapter list on one side, and of an open side panel and the apps button on the other */
+/* the translation strip stays over the text: clear of the chapter list on one side, and of an open side panel on the other */
 @media (min-width: 701px) {
   body {
     --shell-edge: max(0px, (100vw - 1700px) / 2);
@@ -905,27 +852,9 @@ body[data-theme='night'] .reader-tools button[aria-expanded='true'] {
   body.comment-open.controls-open .reading-area {
     margin-right: 120px;
   }
-  body.comment-open .apps-fab,
-  body.comment-open.controls-open .apps-fab {
-    right: calc(380px + 16px);
-  }
   body.comment-open,
   body.comment-open.controls-open {
     --strip-end: calc(380px + 76px);
-  }
-}
-/* on a phone the floating apps button sat on top of the reading text: smaller and half faded until it is touched or focused */
-@media (max-width: 700px) {
-  .apps-fab {
-    width: 38px;
-    height: 38px;
-    font-size: 18px;
-    opacity: 0.6;
-  }
-  .apps-fab:hover,
-  .apps-fab:focus-visible,
-  .apps-fab[aria-expanded='true'] {
-    opacity: 1;
   }
 }
 /* the cite and share buttons confirm on themselves for two seconds */
@@ -963,7 +892,6 @@ body[data-theme='night'] .reader-tools button[aria-expanded='true'] {
   .reader-tools :is(button,.tool-link) { border-radius:6px; padding:8px 12px; min-height:36px; }
   .controls h2,.sections h2 { font-family:'Frank Ruhl Libre',serif; font-size:21px; font-weight:400; }
   .book-page h1 { font-weight:400; }
-  .apps-drawer #appsList button { min-height:44px; border-bottom:1px solid var(--line); }
 }
 
 /* the toolbar over selected text in the book reader */
@@ -1007,4 +935,32 @@ label.is-off {
 
 body[data-theme='night'] :is(#citeBtn, #shareBtn).done {
   color: #74dca0;
+}
+
+.book-display, .book-actions { color:var(--ink); font:14px/1.45 'Open Sans',sans-serif; }
+.book-display { display:flex; gap:8px; align-items:center; justify-content:center; flex-wrap:wrap; margin:0 auto 12px; }
+.book-display small { flex-basis:100%; text-align:center; font-size:13px; }
+.book-display :is(button,select), .book-actions button {
+  font:inherit; color:inherit; min-height:40px; padding:8px 12px; border-radius:8px;
+  border:1px solid var(--line); background-color:var(--panel); cursor:pointer;
+}
+.book-display :disabled { opacity:.65; cursor:default; }
+.book-display button[aria-pressed=true]:enabled, .book-actions button:hover {
+  border-color:currentColor; background:color-mix(in srgb,var(--accent) 10%,var(--panel));
+}
+body:has(.book-actions[open]) { overflow:hidden; }
+.book-actions {
+  width:min(38rem,94vw); max-height:85dvh; padding:20px; border:1px solid var(--line);
+  border-radius:14px; background:var(--panel); overscroll-behavior:contain; text-align:start;
+}
+.book-actions::backdrop { background:rgb(12 24 38 / 52%); }
+.book-actions header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.book-actions h2 { margin:0; font-size:1.2rem; }
+.book-actions #appsClose { font-size:20px; line-height:1; }
+.book-actions #appsList { display:grid; gap:14px; }
+.book-actions fieldset { display:flex; flex-wrap:wrap; border:0; padding:0; margin:0; gap:6px; min-width:0; }
+.book-actions legend { font-weight:600; padding:0; margin:0 0 6px; }
+.book-actions fieldset button { flex:1 1 7rem; padding:8px; min-height:44px; }
+@media print {
+  .book-display, .book-actions { display:none; }
 }

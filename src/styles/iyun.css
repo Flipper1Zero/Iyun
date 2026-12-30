@@ -1986,3 +1986,10 @@ body.iy ul.full-rows {
 
 /* the deck holds one body height (set by home.js once the first card has its text) so bringing the next sefer forward never moves the page under it */
 body.iy .book-stack .book-body { flex: 1 0 var(--stack-body-h, auto); max-height: var(--stack-body-h, none); overflow: hidden; }
+
+body.iy .daily-pair { display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 12px; justify-content:space-between; min-width:0; color:var(--muted); line-height:1.4; }
+body.iy .daily-pair > * { overflow-wrap:anywhere; min-width:0; }
+body.iy .daily-item .daily-pair { padding-inline-end:24px; }
+body.iy .daily-pair bdi { font:16px/1.4 var(--serif); }
+body.iy .category strong[lang=he] { font:700 18px/1.25 var(--serif); }
+body.iy .category small[lang=en] { font-family:inherit; font-size:13px; line-height:1.4; }

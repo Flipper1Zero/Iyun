@@ -239,6 +239,35 @@
     return null;
   }
 
-  root.IYUN_BOOK_CITE = { parseBookCite: parseBookCite, numeral: numeral };
+  // display metadata only, the original calendar reference and link remain the source of truth
+  function dailyHebrew(text, volumes) {
+    const match = /^(.+?) (\d[\d:–-]*[ab]?)$/.exec(String(text || '').replace(/, verses /, ':').replace(' to ', '–'));
+    if (!match) return '';
+    const name = match[1], number = match[2];
+    // the catalog supplies shulchan arukh, the section names and tanya, the arukh title is in the master inventory
+    const names = {
+      'Shulchan Arukh, Orach Chayim': 'שולחן ערוך אורח חיים',
+      'Arukh HaShulchan, Orach Chaim': 'ערוך השולחן, אורח חיים',
+      "Arukh HaShulchan, Yoreh De'ah": 'ערוך השולחן, יורה דעה',
+    };
+    let label = Object.hasOwn(names, name) ? names[name] : '';
+    if (name.startsWith('Mishneh Torah, ')) label = volumes?.[name] || '';
+    const part = /^Tanya, Part (I|II|III|IV|V); (.+)$/.exec(name);
+    if (part) {
+      const sub = part[2].split(', ')[1];
+      label = 'תניא · ' + part[1] + (sub ? ' · ' + sub : '') + ' ·';
+    }
+    const short = name.replace(/^(Mishnah |Jerusalem Talmud )/, '');
+    const key = latinKey(short);
+    const lookup = TABLES.seder[key] || TABLES.Tanach[key];
+    const record = SEDER_ONLY.concat(TANACH).find(t => t[0] === lookup);
+    const jump = root.IYUN_DAF_JUMP;
+    const tractate = jump?.resolveTractate(short);
+    label ||= record?.[1] || jump?.tractates.find(t => t.name === tractate)?.he;
+    if (!label) return '';
+    const prefix = name.startsWith('Mishnah ') ? 'משנה ' : name.startsWith('Jerusalem Talmud ') ? 'ירושלמי ' : '';
+    return prefix + label + ' ' + number;
+  }
+  root.IYUN_BOOK_CITE = { parseBookCite: parseBookCite, numeral: numeral, dailyHebrew };
   if (typeof module === 'object' && module.exports) module.exports = root.IYUN_BOOK_CITE;
 })(typeof window !== 'undefined' ? window : globalThis);

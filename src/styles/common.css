@@ -105,6 +105,8 @@ button:focus:not(:focus-visible) {
   display: none;
 }
 .help-card {
+  max-height: 92dvh;
+  overflow: auto;
   background: #fff;
   color: #1b2536;
   border-radius: 10px;

@@ -368,6 +368,83 @@ try {
   ok('the Hebrew size slider and its number agree', (await chap.$eval('#size', (e) => e.value)) === (await chap.$eval('#sizeValue', (e) => e.textContent.trim())));
   await chap.close();
   await ctx.close();
+  // capture only the throwaway anonymous browser, never the submitted screenshots or a real profile
+  const shots = path.join(root, '.smoke');
+  fs.mkdirSync(shots, { recursive: true });
+  for (const width of [390, 1440]) for (const lang of ['en', 'he']) {
+    const check = await browser.newContext({
+      viewport: { width, height: 850 }, hasTouch: width === 390,
+      serviceWorkers: 'block', reducedMotion: 'reduce', locale: lang === 'he' ? 'he-IL' : 'en-US',
+    });
+    const tab = await check.newPage();
+    const issues = [];
+    tab.on('pageerror', e => issues.push(e.message));
+    await tab.clock.install({ time: new Date('2026-12-21T12:00:00') });
+    const shot = async name => {
+      const file = 'study-' + name + '-' + width + '-' + lang;
+      await tab.evaluate(() => document.fonts.ready);
+      const box = await tab.evaluate(() => ({
+        dir: getComputedStyle(document.querySelector('.book-display, #controlCenter .daf-nav') || document.documentElement).direction,
+        spill: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      }));
+      ok(file + ' fits and follows the chosen language', box.dir === (lang === 'he' ? 'rtl' : 'ltr') && box.spill <= 1, JSON.stringify(box));
+      await tab.screenshot({ path: path.join(shots, file + '.png'), animations: 'disabled' });
+    };
+    await tab.goto(BASE + '/index.html');
+    await tab.evaluate(language => window.IYUN_I18N.set(language), lang);
+    await tab.waitForFunction(() => document.querySelectorAll('.daily-pair bdi').length === 3);
+    await tab.locator('#daily').evaluate(el => el.scrollIntoView({ block: 'start' }));
+    await shot('shelves');
+    await tab.goto(BASE + '/tools.html');
+    await shot('tools');
+    const before = tab.url();
+    await tab.locator('a[href="index.html#library"]:visible').first().click();
+    await tab.waitForSelector('.library-picker #libraryTabs .active');
+    await shot('library');
+    await tab.locator('#menuClose').click();
+    await tab.waitForSelector('#library', { state: 'detached' });
+    ok('closing the catalog preserves the tools page', tab.url() === before);
+    await tab.evaluate(() => window.IYUN_SHELL.openSettings());
+    await tab.selectOption('#setTheme', 'light');
+    ok('preference selects have one small arrow', await tab.$$eval('#setTheme,#setDensity', list =>
+      list.length === 2 && list.every(s => getComputedStyle(s).backgroundRepeat === 'no-repeat' && getComputedStyle(s).backgroundSize === '11px 7px')));
+    await shot('preferences');
+    await tab.goto(BASE + '/limud-yomi.html');
+    await tab.waitForFunction(() => document.querySelectorAll('.ly-row bdi:not([hidden])').length === 14);
+    await shot('daily');
+    await tab.click('#ldNext');
+    ok('the second language follows the selected date', await tab.evaluate(() => {
+      const row = document.querySelector('.ly-row');
+      return row.querySelector('bdi').textContent === window.IYUN_BOOK_CITE.dailyHebrew(row.querySelector('.ly-ref').textContent);
+    }));
+    await tab.goto(BASE + '/book.html?name=Ketubot&category=Mishnah&ref=1');
+    await tab.waitForSelector('.bk-row .bk-en');
+    await tab.waitForSelector('#inlineComments:enabled');
+    await tab.click('#inlineComments');
+    ok('inline commentary can be hidden without removing it', await tab.isHidden('.bk-extra .bk-comm') && (await tab.locator('.bk-extra .bk-comm').count()) > 0);
+    await tab.click('#inlineComments');
+    await tab.selectOption('#bookView', 'en');
+    ok('English view keeps the paired row', await tab.isHidden('.bk-he') && await tab.isVisible('.bk-en'));
+    await tab.selectOption('#bookView', 'he');
+    ok('Hebrew view keeps the paired row', await tab.isVisible('.bk-he') && await tab.isHidden('.bk-en'));
+    await tab.selectOption('#bookView', 'line');
+    const row = tab.locator('.bk-row:not(.no-en)').nth(1);
+    const translation = await row.locator('.bk-en').textContent();
+    await row.locator('.word').first().click();
+    ok('the strip shows exactly this row’s existing translation', await tab.isVisible('.translation-strip') && await tab.textContent('#phraseText') === translation);
+    await shot('reader');
+    await tab.click('#appsToggle');
+    await shot('study-actions');
+    await tab.keyboard.press('Escape');
+    await tab.waitForSelector('#appsDrawer', { state: 'hidden' });
+    await tab.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
+    await tab.waitForSelector('#colMain .w');
+    if (!await tab.isVisible('#controlCenter')) await tab.click('#controlToggle');
+    await tab.waitForSelector('#dafPicker');
+    await shot('daf-controls');
+    ok('no errors across study views', !issues.length, issues.join(' | '));
+    await check.close();
+  }
 } finally {
   await browser.close();
   srv.kill();

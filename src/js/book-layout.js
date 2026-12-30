@@ -131,6 +131,7 @@
         rows.forEach(function (row, i) {
           var lines = flat(node[i]);
           if (!lines.length) return;
+          $('inlineComments').disabled = false;
           if (!shown) B.creditBeside(spec.title, rec.heV, spec.cls !== 'rashi');
           shown = true;
           var box = comment(spec.cls, spec.label, lines, spec.lead);
@@ -182,6 +183,7 @@
     markRema(rows);
     markActiveRow();
     addCommentaries(rows, fmt, myGen);
+    applyView();
   }
 
   // simanim, not chapters: the shulchan arukh, the tur, the works laid out on them and responsa number their sections by siman (ml-63)
@@ -234,6 +236,7 @@
       enBox.lang = 'en';
       enBox.dir = 'ltr';
       if (!en) row.classList.add('no-en');
+      if (!B.segments[i]?.he) row.classList.add('no-he');
       row.append(heBox, enBox, el('div', 'bk-extra'));
       root.appendChild(row);
       return row;
@@ -259,6 +262,7 @@
         blocks.push(cur);
       }
       row.querySelector('.bk-he').style.gridRow = String(cur.rows.length + 2);
+      if (row.classList.contains('no-he')) row.querySelector('.bk-en').style.gridRow = String(cur.rows.length + 2);
       cur.rows.push(row);
       cur.el.appendChild(row);
       row.mgBlock = cur;
@@ -338,11 +342,38 @@
       r.classList.toggle('active', B.picked && Number(r.dataset.segment) === B.active);
     });
   }
-  // hides the english column when the translation box is unticked
-  function syncTranslation() {
-    document.body.classList.toggle('bk-no-en', !$('translation').checked);
-  }
 
+  const view = $('bookView');
+  const inline = $('inlineComments');
+  let chosen = '';
+  function applyView() {
+    const translation = $('translation');
+    const page = document.body.dataset.family === 'tanakh' && document.body.dataset.format === 'chumash';
+    const mode = !translation.checked ? 'he' : chosen || (page ? 'line' : 'both');
+    view.value = mode;
+    view.disabled = translation.disabled;
+    view.title = translation.disabled ? translation.title : 'Choose the text shown on the page';
+    document.body.dataset.bookView = mode;
+    document.body.classList.toggle('bk-no-en', mode === 'he' || mode === 'line');
+    inline.disabled = !root.querySelector('.bk-comm');
+    document.body.classList.toggle('hide-inline', inline.getAttribute('aria-pressed') === 'false');
+  }
+  view.onchange = () => {
+    chosen = view.value;
+    const box = $('translation');
+    box.dataset.want = chosen === 'he' ? '' : '1';
+    box.checked = chosen !== 'he';
+    box.dispatchEvent(new Event('change', { bubbles: true }));
+    if (chosen === 'line' && document.querySelector('.translation-strip.folded')) $('phraseFold').click();
+  };
+  inline.onclick = () => {
+    inline.setAttribute('aria-pressed', String(inline.getAttribute('aria-pressed') !== 'true'));
+    applyView();
+  };
+  $('translation').addEventListener('change', e => {
+    if (e.isTrusted) chosen = '';
+    applyView();
+  });
   window.addEventListener('iyun:book-loaded', layout);
   window.addEventListener('iyun:book-segment', markActiveRow);
   // a tap anywhere on a line picks it, the english side and the space between words included, not only a hebrew word (ml-64)
@@ -357,7 +388,6 @@
   new MutationObserver(function () {
     if (root.querySelector(':scope > .verse')) layout();
   }).observe(root, { childList: true });
-  if ($('translation')) $('translation').addEventListener('change', syncTranslation);
-  syncTranslation();
+  applyView();
   if (B.segments.length) layout();
 })();

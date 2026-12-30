@@ -505,3 +505,27 @@ body[data-format='loading'] .attribution { visibility: hidden; }
 body[data-format='loading'] #commentToggle[hidden] { display: inline-flex; visibility: hidden; }
 /* a message in place of the text is english, not a passage */
 body[data-format='error'] #bookText { text-align: center; }
+
+/* keep every source row visible even when just one side of the pair exists */
+@media screen {
+  body[data-book-view=he] .translation-strip,
+  body:is([data-book-view=en],[data-book-view=both]) .translation-strip,
+  body[data-book-view=en] .bk-row:not(.no-en) .bk-he,
+  body.hide-inline :is(.bk-extra,.mg-cap,.mg-rashi,.bk-comm.tg) { display:none; }
+  body[data-book-view=line] .translation-strip { display:flex; }
+  body[data-book-view=line] #phraseText { max-height:24dvh; overflow:auto; }
+  body[data-book-view=en] .bk-row .bk-en,
+  body .bk-row.no-he .bk-en { display:block; grid-column:1/-1; }
+  body .bk-row.no-he .bk-he { display:none; }
+  body.hide-inline .mg-block.has-tg { grid-template-columns:minmax(0,1fr); }
+  body[data-family=tanakh][data-format=chumash]:is([data-book-view=en],[data-book-view=both]) .mg-block {
+    display:flex; flex-direction:column;
+  }
+  body[data-family=tanakh][data-format=chumash]:is([data-book-view=en],[data-book-view=both]) .bk-row { display:grid; }
+  body[data-family=tanakh][data-format=chumash]:is([data-book-view=en],[data-book-view=both]) .bk-row .bk-en,
+  body[data-family=tanakh][data-format=chumash] .bk-row.no-he .bk-en { display:block; }
+  body:is([data-book-view=en],[data-book-view=both]) .mg-block :is(.bk-he,.bk-en) { grid-row:auto !important; }
+  body:is([data-book-view=en],[data-book-view=both]) .mg-cap { margin-top:16px; }
+  body[data-book-view=he] .mg-block .bk-he, body[data-book-view=line] .mg-block .bk-he { grid-column:1; }
+  body:is([data-book-view=he],[data-book-view=line]) .mg-block .bk-row.no-he .bk-en { grid-column:1; }
+}
