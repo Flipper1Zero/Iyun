@@ -37,17 +37,17 @@
       <h1 data-i18n="home.reference">Reference</h1>
       <p>Tools for learning to read the texts and for working with them side by side.</p>
       <details id="evidence" style="overflow-wrap:anywhere">
-        <summary>Golem · Find exact wording in Berakhot</summary>
-        <p>This local experiment is not rabbi-reviewed. It shows where words occur.
-          A match cannot establish a claim. No question or search goes to an AI service.
-          Closing the panel clears the passage.</p>
+        <summary>Find exact wording in Berakhot</summary>
+        <p>This shows where words appear on the daf. It does not explain them, and a match
+          does not prove a claim. No rabbi has reviewed this tool. The search stays on this device,
+          is not sent to an AI service, and is cleared when you close the panel.</p>
         <form id="evidenceForm">
           <fieldset id="evidenceControls" disabled style="min-width:0">
-            <legend>Search the bundled text</legend>
+            <legend>Search the text</legend>
             <label>Page
               <select id="evidencePage"><option value="all">All of Berakhot</option></select>
             </label>
-            <label>Layer
+            <label>Text
               <select id="evidenceLayer">
                 <option value="gemara">Gemara</option>
                 <option value="mishnah">Mishnah</option>
@@ -58,16 +58,15 @@
             <p><label for="evidenceWords">Two or more words exactly as printed</label></p>
             <input dir="rtl" id="evidenceWords" maxlength="200" autocomplete="off" spellcheck="false"
               style="width:100%;box-sizing:border-box" />
-            <p>
+            <p style="margin-top:12px">
               <button type="submit" class="btn">Find wording</button>
               <button type="button" id="evidenceClear" class="btn secondary">Clear</button>
             </p>
           </fieldset>
         </form>
         <p class="small">Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC BY-SA)
-          via the Sefaria open export. Locations use the fields of Iyun’s bundled daf-data.js.
-          Comment indexes start at zero. UTF-16 offsets include the start and exclude the end.
-          Links open the page. Highlighting identifies the exact words here.</p>
+          via the Sefaria open export. Comments are counted from the top of the page. A link opens
+          the page, and the words are highlighted here.</p>
         <p role="status" id="evidenceStatus"></p>
         <ol id="evidenceList"></ol>
       </details>

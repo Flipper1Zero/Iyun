@@ -397,12 +397,24 @@ try {
     await shot('shelves');
     await tab.goto(BASE + '/changelog.html');
     await shot('changelog');
+    // an English line on a right to left page keeps its full stop at the end and stays on the right
+    ok('an untranslated line reads in its own direction', await tab.evaluate(() => {
+      const li = document.querySelector('.changelog li'), text = li.lastChild, range = document.createRange();
+      range.setStart(text, 0); range.setEnd(text, 1);
+      const first = range.getBoundingClientRect();
+      range.setStart(text, text.length - 1); range.setEnd(text, text.length);
+      const stop = range.getBoundingClientRect();
+      return text.data.endsWith('.') && (stop.top > first.top + 5 || stop.left > first.left) &&
+        (document.documentElement.dir !== 'rtl' || getComputedStyle(li).textAlign === 'right');
+    }));
     await tab.goto(BASE + '/tools.html');
     await shot('tools');
     const before = tab.url();
     await tab.locator('a[href="index.html#library"]:visible').first().click();
     await tab.waitForSelector('.library-picker #libraryTabs .active');
     await shot('library');
+    ok('shelf headings stand clear of the titles', await tab.$eval('.library-picker h3', h =>
+      h.nextElementSibling.getBoundingClientRect().top - h.getBoundingClientRect().bottom >= 8));
     const shelves = tab.locator('.library-picker #libraryTabs');
     if (width === 1440) ok('desktop shelves fit without scrolling sideways',
       await shelves.evaluate(n => n.scrollWidth <= n.clientWidth + 1));
@@ -461,6 +473,7 @@ try {
     await shot('reader');
     await tab.click('#appsToggle');
     await shot('study-actions');
+    ok('no empty pinned bar is shown', await tab.isHidden('#appsDrawer .workspace-pinned'));
     await tab.keyboard.press('Escape');
     await tab.waitForSelector('#appsDrawer', { state: 'hidden' });
     await tab.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');

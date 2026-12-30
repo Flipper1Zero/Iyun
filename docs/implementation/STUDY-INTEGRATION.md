@@ -2,6 +2,12 @@
 
 This draft exercises 16 independent changes on main at bf06a98b3b61e350b87b8bb40def3cb4f3f8af40. It is a test assembly. Applying the same edits again from the individual drafts would duplicate work. Keep library expansion (#338), the frozen shiur preview and other pending drafts separate.
 
+## Release candidate
+
+Branch `claude/happy-archimedes-0wev0g` starts from the combined draft (#355) at 336ed978, on the same main, and adds the fixes from the last look at both languages and both widths. It holds everything in #339 to #355, so release this branch or the individual drafts, never both. #338 stays separate. If #338 is merged first, only `sw.js` and `scripts/sw-version.json` conflict: take a new version and write the fingerprint again.
+
+## Input drafts
+
 | Draft | Branch suffix after `codex/master-research-implementation-` | Input commit |
 | --- | --- | --- |
 | #339 | register | `c9d30b6073477b7d6dd36574374ded70f80a1ff5` |

@@ -70,4 +70,9 @@ for (const r of [
 const many = get(phrase, 'mishnah', 'all', [{ ...page, mishnah: (phrase + ' ').repeat(25) }]);
 assert.equal(many.count, 25);
 assert.equal(many.hits.length, 20);
+// the index in the data starts at zero, the comment shown to a reader starts at one
+assert.equal(E.place('rashi[3].text'), 'Rashi, comment 4');
+assert.equal(E.place('tosafot[0].dh'), 'Tosafot, comment 1, opening words');
+assert.equal(E.place('mishnah'), 'Mishnah');
+assert.equal(E.place('gemara'), 'Gemara');
 console.log(probes + ' bundled page and layer checks, source pin, limits and abstentions passed');

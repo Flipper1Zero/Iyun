@@ -3,7 +3,7 @@
   'use strict';
   var integrity = 'sha384-qJyHS1WaxyD0kcJK3Eh1EEpuy+q4onSArLLQdKtUohWpwFUk26LO0x5yKVoprRzA';
   var layers = ['mishnah', 'gemara', 'rashi', 'tosafot'];
-  var missing = 'The selected source could not be verified on this device.';
+  var missing = 'The text could not be opened or did not match the checked copy.';
   function abstain(reason) {
     return { status: 'abstain', reason: reason, hits: [] };
   }
@@ -50,10 +50,16 @@
     }
     if (scope !== 'all' && !seen.has(scope)) return abstain(missing);
     return hits.length ? { status: 'found', hits: hits, count: count } :
-      abstain('No exact evidence in the selection. Check the spelling, page or layer.');
+      abstain('These exact words were not found. Check the spelling, page or text.');
+  }
+  // the field keeps the exact place for checking, a reader needs the comment as it is counted on the page
+  function place(field) {
+    var m = /^(rashi|tosafot)\[(\d+)\]\.(dh|text)$/.exec(field);
+    if (!m) return field === 'mishnah' ? 'Mishnah' : 'Gemara';
+    return (m[1] === 'rashi' ? 'Rashi' : 'Tosafot') + ', comment ' + (+m[2] + 1) + (m[3] === 'dh' ? ', opening words' : '');
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { retrieve: retrieve, integrity: integrity };
+    module.exports = { retrieve: retrieve, place: place, integrity: integrity };
     return;
   }
   function byId(id) { return document.getElementById(id); }
@@ -74,7 +80,7 @@
     source = document.createElement('script');
     source.integrity = integrity;
     source.src = 'daf-data.js';
-    status.textContent = 'Opening the bundled edition…';
+    status.textContent = 'Opening the text…';
     source.onerror = function () {
       source.remove();
       source = null;
@@ -108,14 +114,16 @@
       status.textContent = result.reason;
       return;
     }
-    status.textContent = 'Showing ' + result.hits.length + ' of ' + result.count + ' exact matches in source order.';
+    status.textContent = result.count > result.hits.length
+      ? 'Showing the first ' + result.hits.length + ' of ' + result.count + ' places.'
+      : result.count === 1 ? 'Found in 1 place.' : 'Found in ' + result.count + ' places.';
     result.hits.forEach(function (hit) {
       var item = document.createElement('li'), link = document.createElement('a'),
         location = document.createElement('small'), context = document.createElement('p'),
         quote = document.createElement('mark');
       link.href = 'gemara.html?tractate=Berakhot&daf=' + hit.daf;
       link.textContent = 'Berakhot ' + hit.daf;
-      location.textContent = ' · ' + hit.field + ' · ' + hit.start + '–' + hit.end;
+      location.textContent = ' · ' + place(hit.field);
       context.dir = 'rtl';
       quote.textContent = hit.quote;
       context.append(hit.before, quote, hit.after);

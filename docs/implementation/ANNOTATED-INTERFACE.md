@@ -19,4 +19,6 @@ The twelve supplied views are accounted for below in capture order. The original
 
 The existing home browser suite captures the study views in both languages at 390 and 1440 CSS pixels in the browser-4 screenshot artifact. The smoke suite also captures the book picker. These are review captures with layout and behavior assertions. They do not replace manual visual comparison, physical phone testing, screen-reader testing or Hebrew editor review.
 
+A last look at these captures found four faults, fixed in the release candidate: the full stop of an untranslated line on a Hebrew page (08 and others), the space under the shelf headings (03), an empty pinned bar in the study dialog (06) and data field names in the wording search on the Reference page. The home and search suites check them.
+
 To roll back, revert this draft and refresh the offline fingerprint. It adds no stored data format.
