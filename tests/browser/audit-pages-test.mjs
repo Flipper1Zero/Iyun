@@ -82,10 +82,16 @@ try {
     const o = await page.evaluate(() => {
       const r = (s) => document.querySelector(s).getBoundingClientRect();
       const c = document.getElementById('controls');
-      return { page: r('.book-page').width, strip: r('.translation-strip').right, fab: [r('.apps-fab').left, r('.apps-fab').right], panel: r('#controls').left, sideways: c.scrollWidth - c.clientWidth };
+      const strip = r('.translation-strip'), tools = r('.reader-tools #appsToggle');
+      return {
+        page: r('.book-page').width, panel: r('#controls').left, sideways: c.scrollWidth - c.clientWidth,
+        strip: strip.right, actions: tools.right, gap: strip.top - tools.bottom,
+        visible: tools.width > 0 && tools.height > 0 && strip.width > 0 && strip.height > 0,
+      };
     });
     ok(width + ': the text had the free width, up to the width of the page', wide > o.page || wide === 1080, wide + ' ' + o.page);
-    ok(width + ': open, the panel, the apps button and the strip stay clear of each other', o.strip <= o.fab[0] && o.fab[1] <= o.panel && o.sideways <= 0, JSON.stringify(o));
+    ok(width + ': the toolbar and translation strip stay apart and clear of the panel',
+      o.visible && o.gap >= 0 && Math.max(o.strip, o.actions) <= o.panel && o.sideways <= 0, JSON.stringify(o));
   }
   // the chapter list and the strip under the text do not share a place, with the panel closed or open
   for (const width of [820, 1024, 1200, 1440, 1920]) {
