@@ -255,6 +255,11 @@
       var item = (record.outline || []).find(function (o) {
         return yerushalmi && lib.chapterOf ? String(lib.chapterOf(info.title, ids, o.id)) === c.section : String(o.id) === c.section;
       });
+      // some editions name their chapters "Text, 1", the reader opens a link to chapter 1 there too
+      if (!item && !yerushalmi) {
+        item = (record.outline || []).find(function (o) { return o.id === 'Text, ' + c.section; });
+        if (item) c.section = item.id;
+      }
       if (!item) return unavailable('This edition has no section ' + c.section + '.');
       if (c.segment != null) {
         var section = await lib.section(record, item);

@@ -71,6 +71,13 @@ for (const [q,status] of [['Genesis 1:2','exact'],['Genesis 99:1','unavailable']
   const result=await verify(q,{library:fixture});
   if(result.status!==status){failed++;console.log('FAIL verified '+q+' '+result.status)}
 }
+// 187 books name their chapters "Text, 1", chapter 1 must not be reported as missing
+const named = {...fixture, load:async()=>({books:{'Mishnah Berurah':'fixture'}}), book:async()=>({outline:[{id:'Introduction'},{id:'Text, 1'}]})};
+for (const [q,status] of [['Mishnah Berurah 1:2','exact'],['Mishnah Berurah 1:3','unavailable'],['Mishnah Berurah 2:1','unavailable']]) {
+  total++;
+  const result=await verify(q,{library:named});
+  if(result.status!==status||(status==='exact'&&(result.candidates[0].section!=='Text, 1'||!/&ref=1&seg=2/.test(result.candidates[0].url)))){failed++;console.log('FAIL named chapter '+q+' '+JSON.stringify(result))}
+}
 const indexed = {...fixture, load:async()=>({books:{'Mishneh Torah, Foundations of the Torah':'fixture'}})};
 for (const [q,status] of [['Mishneh Torah, Foundations of the Torah 1:2','exact'],['Mishneh Torah, Foundations of the Torah 1:3','unavailable'],['Mishneh Torah, Foundations of the Torah 9:1','unavailable']]) {
   total++;
