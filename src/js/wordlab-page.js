@@ -38,6 +38,8 @@
     };
   }
   function draw() {
+    if ($('wl-list').querySelector('.word-edit')) return;
+    $('wl-q').disabled = $('wl-f').disabled = false;
     var list = $('wl-list'),
       all = W.list().slice().reverse(),
       f = $('wl-f').value,
@@ -145,7 +147,9 @@
     draw();
   }
   function edit(li, w) {
-    var box = el('div');
+    var box = el('div', 'word-edit');
+    var status = el('p', 'small');
+    status.setAttribute('role', 'alert');
     var g = el('input');
     g.type = 'text';
     g.maxLength = 300;
@@ -164,11 +168,27 @@
       el('p', 'small', 'Note:'),
       n,
       btn('Save changes', 'Save changes to ' + w.head, function () {
-        if (!W.update(w.id, { gloss: g.value, note: n.value }))
-          $('wl-summary').textContent = 'Could not save. The device storage may be full.';
+        if (!box.isConnected) return;
+        var latest = W.list().find(function (entry) { return entry.id === w.id; });
+        if (JSON.stringify(latest) !== JSON.stringify(w)) {
+          status.textContent = 'This word changed or is unavailable. Copy your edits before you discard them and reload the list.';
+          return;
+        }
+        if (!W.update(w.id, { gloss: g.value, note: n.value })) {
+          status.textContent = 'Could not save. Your edits are still here. Check device storage and try again.';
+          return;
+        }
+        box.remove();
         draw();
-      })
+      }),
+      btn('Discard edits', 'Discard edits to ' + w.head, function () {
+        box.remove();
+        draw();
+      }),
+      status
     );
+    $('wl-q').disabled = $('wl-f').disabled = true;
+    $('wl-list').querySelectorAll('button').forEach(function (button) { button.disabled = true; });
     li.append(box);
     g.focus();
   }
@@ -264,17 +284,28 @@
   $('wl-analyze').onclick = showPassage;
   passage.oninput = clearResults;
   $('wl-related').onchange = clearResults;
-  $('wl-clear').onclick = function () {
+  function forgetPassage() {
     passage.value = '';
+    $('wl-related').checked = false;
     clearResults();
+  }
+  $('wl-clear').onclick = function () {
+    forgetPassage();
     passage.focus();
   };
+  window.addEventListener('pagehide', forgetPassage);
   window.addEventListener('iyun:words', clearResults);
   window.addEventListener('storage', function (event) {
-    if (event.key === W.KEY || event.key === 'iyun.cloud.owner' || event.key == null) {
-      clearResults();
-      passage.value = '';
+    if (event.key === 'iyun.cloud.owner' || event.key == null) {
+      forgetPassage();
+      $('wl-q').value = '';
+      $('wl-list').replaceChildren();
       draw();
+    } else if (event.key === W.KEY) {
+      clearResults();
+      // another tab can invalidate the analysis without changing the reader's own input
+      if (!$('wl-list').querySelector('.word-edit')) return draw();
+      $('wl-summary').textContent = 'Saved words changed in another tab. Finish or discard your edits to refresh the list.';
     }
   });
   $('wl-q').addEventListener('input', draw);
