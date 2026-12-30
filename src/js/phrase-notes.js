@@ -22,12 +22,6 @@
   function words() {
     return Array.prototype.slice.call(document.querySelectorAll('#colMain .w'));
   }
-  function norm(s) {
-    return String(s || '')
-      .normalize('NFD')
-      .replace(/[֑-ׇ]/g, '')
-      .replace(/[^א-ת]/g, '');
-  }
   function uuid() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
     return 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
@@ -36,36 +30,20 @@
     return (all[dafId] = all[dafId] || []);
   }
 
-  // where a note sits in the words now: by key, else by its quote if that matches exactly once, else detached (null)
-  function locate(n, ws) {
-    var s = -1,
-      e = -1;
-    ws.forEach(function (w, i) {
-      if (w.dataset.key === n.start) s = i;
-      if (w.dataset.key === n.end) e = i;
+  function locations(ws) {
+    var layers = window.IYUN_LAYERS;
+    if (!layers) return function () { return null; };
+    var rows = ws.map(function (w) {
+      return { key: w.dataset.key, word: layers.letters(w.textContent) };
     });
-    if (s >= 0 && e >= s) return [s, e];
-    var q = norm(n.quote);
-    if (!q) return null;
-    var hits = [];
-    for (var i = 0; i < ws.length; i++) {
-      var acc = '';
-      for (var j = i; j < ws.length && acc.length < q.length; j++) {
-        acc += norm(ws[j].textContent);
-        if (acc === q) {
-          hits.push([i, j]);
-          break;
-        }
-        if (q.indexOf(acc) !== 0) break;
-      }
-    }
-    return hits.length === 1 ? hits[0] : null;
+    return function (note) { return layers.locateNote(note, rows); };
   }
 
   // underline the words of every note, a word under several notes shows the shortest one (so a small note isn't hidden by a big one)
   function decorate() {
     if (!dafId) return;
     var ws = words(),
+      locate = locations(ws),
       best = new Array(ws.length);
     ws.forEach(function (w) {
       delete w.dataset.pn;
@@ -76,7 +54,7 @@
       }
     });
     (all[dafId] || []).forEach(function (n) {
-      var r = locate(n, ws);
+      var r = locate(n);
       n._at = r; // runtime only, stripped on save below
       if (!r) return;
       for (var i = r[0]; i <= r[1]; i++)
@@ -286,9 +264,9 @@
       listCard.appendChild(
         el('p', 'pn-empty', 'No phrase notes on this daf yet. Use "Phrase note" to add one.')
       );
-    var ws = words();
+    var ws = words(), locate = locations(ws);
     ns.forEach(function (n) {
-      var r = locate(n, ws);
+      var r = locate(n);
       var item = el('div', 'pn-item');
       var q = el('button', 'pn-itemquote', n.quote);
       q.type = 'button';
@@ -301,7 +279,7 @@
       item.appendChild(q);
       if (!r)
         item.appendChild(
-          el('div', 'pn-detached', 'Detached: these words are no longer found on the page.')
+          el('div', 'pn-detached', 'Detached. The quoted words are missing or the location is unclear.')
         );
       item.appendChild(el('div', 'pn-itemtext', n.text));
       var eb = el('button', 'pn-small', 'Edit'),

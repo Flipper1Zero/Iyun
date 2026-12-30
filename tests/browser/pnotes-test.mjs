@@ -140,6 +140,20 @@ try {
   await page.reload();
   await page.waitForSelector('#colMain .w[data-pn]', { timeout: 20000 });
   ok('notes come back after a reload', (await page.$$('#colMain .w[data-pn]')).length === 3);
+  const anchors = await page.evaluate((k) => {
+    const raw = localStorage.getItem(k), data = JSON.parse(raw);
+    const id = Object.keys(data)[0], words = [...document.querySelectorAll('#colMain .w')];
+    const saved = data[id].find((n) => n.start === words[2].dataset.key);
+    if (!saved) return false;
+    data[id] = [{ ...saved, start: words[7].dataset.key, end: words[9].dataset.key }];
+    localStorage.setItem(k, JSON.stringify(data));
+    window.dispatchEvent(new StorageEvent('storage', { key: k }));
+    const at = words.flatMap((w, i) => w.dataset.pn ? [i] : []);
+    localStorage.setItem(k, raw);
+    window.dispatchEvent(new StorageEvent('storage', { key: k }));
+    return at.join(',') === '2,3,4' && raw === localStorage.getItem(k);
+  }, KEY);
+  ok('valid keys with the wrong words cannot silently move the underline', anchors);
   // re-anchor by quote after keys change
   await page.evaluate((k) => {
     const o = JSON.parse(localStorage.getItem(k));

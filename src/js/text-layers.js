@@ -209,7 +209,27 @@
       (store || root.localStorage).setItem(KEY, JSON.stringify(p));
     } catch (e) {}
   }
+  // a surviving word key can point at different text after a correction, accept a move only on a unique whole-word match
+  function locateNote(note, rows) {
+    if (!note || typeof note.quote !== 'string' || !note.quote.trim()) return null;
+    var wanted = note.quote.trim().split(/\s+/).map(letters);
+    if (wanted.some(function (s) { return !s; }) || wanted.length > rows.length) return null;
+    function fits(key, previous) {
+      return !/^[mg]\d+$/.test(previous) || key.charAt(0) === previous.charAt(0);
+    }
+    var match = null, count = 0;
+    for (var i = 0; i <= rows.length - wanted.length; i++) {
+      var end = i + wanted.length - 1;
+      if (!fits(rows[i].key, note.start) || !fits(rows[end].key, note.end)) continue;
+      if (!wanted.every(function (word, j) { return word === rows[i + j].word; })) continue;
+      if (note.start === rows[i].key && note.end === rows[end].key) return [i, end];
+      match = [i, end];
+      count++;
+    }
+    return count === 1 ? match : null;
+  }
   var api = {
+    locateNote: locateNote,
     letters: letters,
     loose: loose,
     hash4: hash4,
