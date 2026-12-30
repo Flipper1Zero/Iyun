@@ -83,6 +83,8 @@ await page.keyboard.press('3');
 const st2 = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.chazarah.v1')));
 ok('grading logs a review', (st2.log || []).length === 1, JSON.stringify(st2.log));
 await page.click('#chz-history summary');
+// details dispatches toggle in a later task, wait for the rows before checking the actual rating and storage
+await page.waitForFunction(() => document.querySelectorAll('#chz-days li').length === 7);
 ok('review history shows the rating without the answer or an extra write',
   /1 review · Again 0 · Hard 0 · Good 1/.test(await page.textContent('#chz-days')) &&
   !/peace/.test(await page.textContent('#chz-days')) &&
