@@ -12,7 +12,10 @@ const context = { window: {} };
 vm.runInNewContext(bytes.toString(), context);
 const pages = context.window.IYUN_DAFS;
 assert.equal(pages.length, 125);
-let probes = 0;
+// every usable field exercises the exact lookup and the reference checker's displayed line offsets
+globalThis.IYUN_DAF_SEARCH = require('../../src/js/daf-search.js');
+const R = require('../../src/js/refcheck.js');
+let probes = 0, sections = 0, skipped = 0, empty = 0, hits = 0;
 for (const d of pages) {
   for (const layer of ['mishnah', 'gemara', 'rashi', 'tosafot']) {
     const data = d[layer];
@@ -20,22 +23,36 @@ for (const d of pages) {
       ? data.flatMap((item, i) => ['dh', 'text'].map((key) => [layer + '[' + i + '].' + key, item[key]]))
       : [[layer, data]];
     const available = new Map(fields);
+    let checked = false;
     for (const [field, text] of fields) {
       const pair = text?.match(/(?:^| )([א-ת]+ [א-ת]+)(?= |$)/u)?.[1];
-      if (!pair) continue;
+      if (!pair) {
+        if (text) skipped++; else empty++;
+        continue;
+      }
+      const match = R.checkSection({ he: [text] }, 1, pair);
+      assert.equal(match.status, 'exact');
+      assert.equal(match.firstLine, 1);
+      assert.equal(match.lastLine, 1);
+      assert.ok(match.startInLine >= 0 && match.endInLine <= text.length);
+      assert.deepEqual(R.words(text.slice(match.startInLine, match.endInLine)), R.words(pair));
+      sections++;
       const r = E.retrieve(pages, d.id, layer, pair);
       assert.equal(r.status, 'found', d.id + ' ' + field);
       for (const hit of r.hits) {
+        hits++;
         assert.equal(hit.daf, d.id);
         assert.equal(hit.quote, pair);
         assert.equal(hit.quote, available.get(hit.field).slice(hit.start, hit.end));
       }
-      probes++;
-      break;
+      checked = true;
     }
+    if (checked) probes++;
   }
 }
 assert.ok(probes >= 300);
+assert.ok(sections >= 6000 && hits >= sections);
+console.log({ sections, hits, fieldsWithoutPair: skipped, empty });
 const page = pages[0], phrase = page.mishnah.split(' ').slice(0, 2).join(' ');
 const get = (q, layer = 'mishnah', scope = page.id, input = pages) => E.retrieve(input, scope, layer, q);
 assert.equal(get(phrase).hits[0].start, 0);

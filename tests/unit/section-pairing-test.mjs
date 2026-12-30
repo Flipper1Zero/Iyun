@@ -46,6 +46,8 @@ assert.deepEqual(['1', '1:2', '3', '3:2', '3:9'].map((x) => lib.lineOf(divided, 
 // no such halachah, an empty one, a chapter that is not divided, and text that is no halachah
 assert.deepEqual(['4', '0', '2', '', 'x', '1:2:3'].map((x) => lib.lineOf(divided, x)), [0, 0, 0, 0, 0, 0]);
 assert.equal(lib.lineOf(null, '1'), 0);
+assert.deepEqual(['1', '1:1', '3:2', '3:9', '2', '1:0'].map(x => lib.lineOf(divided, x, true)), [1, 1, 4, 0, 0, 0]);
+assert.equal(lib.lineOf(divided, '1:0'), 1);
 // every reading of the Yerushalmi Yomi calendar opens in its chapter at the words it names
 const texts = new URL('../../texts/', import.meta.url);
 if (fs.existsSync(new URL('calendar.json', texts))) {
@@ -67,7 +69,9 @@ if (fs.existsSync(new URL('calendar.json', texts))) {
     const { he, starts } = await lib.section(rec, item),
       line = lib.lineOf(starts, m[3] + (m[4] ? ':' + m[4] : ''));
     assert.ok(line > 0, ref + ' has its halachah');
-    if (he[line - 1] === rec.he[m[2] - 1][m[3] - 1][(m[4] || 1) - 1]) exact++;
+    const matched = he[line - 1] === rec.he[m[2] - 1][m[3] - 1][(m[4] || 1) - 1];
+    assert.equal(lib.lineOf(starts, m[3] + (m[4] ? ':' + m[4] : ''), true), matched ? line : 0, ref);
+    if (matched) exact++;
   }
   assert.ok(readings > 1000 && exact >= readings - 2, exact + ' of ' + readings + ' readings open at their words');
   console.log(exact + ' of ' + readings + ' Yerushalmi Yomi readings open at their own line');

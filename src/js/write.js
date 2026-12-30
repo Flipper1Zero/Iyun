@@ -645,7 +645,7 @@
         .filter(Boolean)
         .join('. ');
     return { he: he, en: en, license: license,
-      incomplete: !!((he && !record.heV) || (en && !record.enV)) };
+      incomplete: !!((he && !record.heV?.title?.trim()) || (en && !record.enV?.title?.trim())) };
   }
   function addCheck(box, block) {
     var check = el('button', 'btn secondary', 'Check source');
@@ -724,9 +724,11 @@
         note.textContent = 'This sheet is full.';
         return;
       }
-      if (words.he.length > 4000 || words.en.length > 4000 || words.license.length > 240 ||
-          c.ref.length > 160 || c.url.length > 400) {
-        note.textContent = 'This passage or its credit is too long to keep intact. Select a shorter passage in the reader.';
+      var problem = window.IYUN_SHEET_DRAFT.passageError({
+        ref: c.ref, url: c.url, license: words.license, he: words.he, en: words.en,
+      });
+      if (problem || words.incomplete) {
+        note.textContent = problem || 'The source is missing an edition credit. Nothing was added.';
         return;
       }
       if (c.edition && !words.he && !words.en) {

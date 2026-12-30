@@ -403,12 +403,29 @@ try {
     await tab.locator('a[href="index.html#library"]:visible').first().click();
     await tab.waitForSelector('.library-picker #libraryTabs .active');
     await shot('library');
+    const shelves = tab.locator('.library-picker #libraryTabs');
+    if (width === 1440) ok('desktop shelves fit without scrolling sideways',
+      await shelves.evaluate(n => n.scrollWidth <= n.clientWidth + 1));
+    const firstShelf = shelves.locator('button').first();
+    await firstShelf.press('End');
+    ok('End reaches the last shelf without selecting it',
+      await shelves.evaluate(n => n.lastElementChild === document.activeElement && n.firstElementChild.getAttribute('aria-pressed') === 'true'));
+    await tab.keyboard.press('Home');
+    await tab.keyboard.press(lang === 'he' ? 'ArrowLeft' : 'ArrowRight');
+    ok('arrow keys follow the direction of the shelf list',
+      await shelves.evaluate(n => n.children[1] === document.activeElement));
     await tab.click('#libraryTabs [data-key=Chasidut]');
     await tab.fill('.library-picker input', 'Tanya');
     await tab.locator('.picker-body button').filter({ hasText: 'Likutei Amarim' }).click();
     const partOne = tab.locator('.picker-body a[aria-label*="Part I;"][aria-label$=", 46"]').first();
     await partOne.scrollIntoViewIfNeeded();
+    ok('section links hide the shelf filter', await tab.locator('.library-picker input').isHidden());
     await shot('sections');
+    await tab.locator('.picker-body button').first().click();
+    const filter = tab.locator('.library-picker input');
+    ok('back restores the filtered shelf and title focus',
+      await filter.isVisible() && await filter.inputValue() === 'Tanya' &&
+      await tab.evaluate(() => document.activeElement.matches('.picker-body button') && document.activeElement.textContent.includes('Likutei Amarim')));
     await tab.locator('#menuClose').click();
     await tab.waitForSelector('#library', { state: 'detached' });
     ok('closing the catalog preserves the tools page', tab.url() === before);

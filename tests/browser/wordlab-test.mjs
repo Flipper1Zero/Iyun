@@ -203,6 +203,38 @@ ok(
   'no horizontal overflow after use',
   await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)
 );
+// a saved word can change in a second tab while a learner is reading a private passage
+await page.click('#wl-context summary');
+await page.fill('#wl-passage', seed[0].form);
+await page.check('#wl-related');
+await page.click('#wl-analyze');
+await page.locator('#wl-list button[aria-label^="Edit "]').first().click();
+const field = page.locator('.word-edit textarea');
+await field.fill('local edit');
+const other = await ctx.newPage();
+await other.goto(base + '/wordlab.html');
+const revision = await other.evaluate(() => {
+  const list = JSON.parse(localStorage.getItem('iyun.words.v1'));
+  for (const word of list) word.note = 'second tab';
+  const value = JSON.stringify(list);
+  localStorage.setItem('iyun.words.v1', value);
+  return value;
+});
+await page.waitForFunction(() => document.getElementById('wl-summary').textContent.includes('another tab'));
+ok('word changes clear obsolete results while preserving the passage and edits',
+  await page.inputValue('#wl-passage') === seed[0].form &&
+  !await page.textContent('#wl-occurrences') && await field.inputValue() === 'local edit');
+await page.locator('.word-edit button').filter({ hasText: 'Save changes' }).click();
+ok('a stale save preserves the new record and the unfinished edit',
+  /changed/.test(await page.textContent('.word-edit [role=alert]')) &&
+  await field.inputValue() === 'local edit' &&
+  revision === await other.evaluate(() => localStorage.getItem('iyun.words.v1')));
+await page.getByRole('button', { name: /^Discard edits/ }).click();
+ok('discard shows the newer record', /second tab/.test(await page.textContent('#wl-list')));
+await page.evaluate(() => window.dispatchEvent(new StorageEvent('storage', { key: 'iyun.cloud.owner' })));
+ok('owner change clears the private passage and resets guesses',
+  !await page.inputValue('#wl-passage') && !await page.isChecked('#wl-related'));
+await other.close();
 ok('no script errors', errs.length === 0, errs.join('|'));
 await b.close();
 srv.close();

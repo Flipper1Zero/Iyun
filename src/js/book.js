@@ -333,6 +333,7 @@
   }
   const playing = () => !!window.IYUN_SHIUR?.player();
   async function loadSection() {
+    $('halakhahNotice')?.remove();
     setReference(showTitle(displayName) + ' ' + sectionName(section));
     $('bookTitle').textContent = showTitle(displayName) + ' ' + sectionName(section);
     $('bookText').textContent = 'Loading text…';
@@ -344,7 +345,27 @@
       if (!lines.length) throw Error('No text in this section');
       // a halachah of the yerushalmi ("6:2") is the line it starts at in its chapter; from here on the address names that line
       if (params.has('halakhah')) {
-        const line = lib.lineOf((await lib.section(rec, item)).starts, params.get('halakhah'));
+        const { starts } = await lib.section(rec, item);
+        if (item.id !== section) return;
+        const spot = params.get('halakhah');
+        const line = lib.lineOf(starts, spot);
+        if (line && !lib.lineOf(starts, spot, true)) {
+          const notice = document.createElement('div');
+          notice.id = 'halakhahNotice';
+          notice.className = 'ref-notice';
+          const message = document.createElement('span');
+          message.setAttribute('role', 'status');
+          const close = document.createElement('button');
+          close.type = 'button';
+          close.textContent = 'Dismiss';
+          close.onclick = () => {
+            notice.remove();
+            $('bookText').focus({ preventScroll: true });
+          };
+          notice.append(message, close);
+          $('bookText').before(notice);
+          message.textContent = 'The requested line is unavailable in this edition. Showing the start of the halachah.';
+        }
         params.delete('halakhah');
         params.set('seg', String(line || lines.length + 1));
         const at = new URL(location.href);

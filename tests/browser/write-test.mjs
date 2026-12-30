@@ -180,6 +180,19 @@ try {
   await page.waitForFunction(() => /changed/.test(document.getElementById('wrCiteNote').textContent));
   ok('a superseded lookup leaves the new reference and the sheet intact',
     await page.inputValue('#wrCiteInput') === 'Berakhot 2a' && originalSheet === await storedSheet());
+  // an incomplete local edition must not turn into a quotation with only half its credit
+  await page.evaluate(() => {
+    const lib = window.IYUN_LIB;
+    const original = lib.book;
+    window.restoreBook = () => { lib.book = original; };
+    lib.book = async (...args) => ({ ...await original.apply(lib, args), heV: null });
+  });
+  await page.fill('#wrCiteInput', 'Bereishit 1:2');
+  await page.press('#wrCiteInput', 'Enter');
+  await page.waitForFunction(() => /missing an edition credit/.test(document.getElementById('wrCiteNote').textContent));
+  await page.evaluate(() => window.restoreBook());
+  ok('an edition without its Hebrew credit leaves the sheet intact',
+    await page.inputValue('#wrCiteInput') === 'Bereishit 1:2' && originalSheet === await storedSheet());
   console.log('Publish hands the sheet to the Notes draft');
   const before = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.sheet.draft') || '[]'));
   await Promise.all([page.waitForURL(/notes\.html#sheet$/), page.click('#wrPublish')]);

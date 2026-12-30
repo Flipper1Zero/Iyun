@@ -3779,11 +3779,11 @@
       showToast(
         result.ok
           ? 'Added to your sheet draft (' + result.count + '). Open Notes to arrange and publish.'
-          : result.error === 'duplicate'
+          : result.message || (result.error === 'duplicate'
             ? 'That passage is already in your sheet draft.'
             : result.error === 'full'
               ? 'The sheet draft is full. Open Notes to publish or clear it.'
-              : 'Could not save the draft.'
+              : 'Could not save the draft.')
       );
       window.getSelection().removeAllRanges();
     });
