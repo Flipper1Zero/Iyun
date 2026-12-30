@@ -97,14 +97,15 @@ const iconUsers = {};
 toolIcons.forEach((t) => { const [id, ...name] = t.split(' '); (iconUsers[id] = iconUsers[id] || []).push(name.join(' ')); });
 ok('no two tools share an icon', Object.values(iconUsers).every((v) => v.length === 1), JSON.stringify(Object.values(iconUsers).filter((v) => v.length > 1)));
 ok(
-  'every tool on the home grid is listed',
-  ['chavruta.html', 'notes.html', 'chavruta.html#chaburahs'].every((h) => hrefs.includes(h)) &&
-    hrefs.filter((h) => /tool=/.test(h)).length === 5,
+  'the reader shortcuts are limited to flowcharts and audio, partner and group study share a card',
+  ['chavruta.html', 'notes.html', 'plans.html', 'sets.html', 'chazarah.html'].every((h) => hrefs.includes(h)) &&
+    hrefs.filter((h) => /tool=/.test(h)).map(h => h.split('tool=')[1]).join() === 'flowcharts,sync',
   hrefs.join()
 );
 ok(
   'the newer tools are listed',
-  ['flowchart.html', 'journal.html', 'bechina.html', 'board.html'].every((h) => hrefs.includes(h))
+  ['chiddush.html', 'bechina.html', 'board.html'].every((h) => hrefs.includes(h)) &&
+    (await page.$$eval('.tool-pair > a + a', list => list.map(a => a.getAttribute('href')))).join() === 'flowchart.html,chavruta.html#chaburahs,journal.html,write.html,selftest.html'
 );
 // IF-049: the markup page's control centre button is a symbol, so it needs a real name
 await page.goto(base + '/markup.html');

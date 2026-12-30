@@ -1,13 +1,6 @@
-// link and label helpers shared by the home page and both readers (window.IYUN_NAV), the books button in a text goes to the home page library
+// link and label helpers shared by the home page and both readers
 (function () {
   'use strict';
-  // the books button in a text opens the same library page as Library on the home page (the old reader-only copy of it is gone)
-  const toggle = document.getElementById('readerMenuToggle');
-  // it opens on the section of what is being read, like the old one did (yerushalmi is inside the talmud tab)
-  if (toggle) toggle.addEventListener('click', () => {
-    const cat = /gemara/.test(location.pathname) ? 'Talmud' : new URLSearchParams(location.search).get('category') || '';
-    location.href = 'index.html#library' + (cat ? '=' + encodeURIComponent(cat === 'Talmud Yerushalmi' ? 'Talmud' : cat) : '');
-  });
   const lib = window.IYUN_LIB;
   if (!lib) return;
   const parashot = [
@@ -209,5 +202,128 @@
     }
     if (short !== ref) el.setAttribute('aria-label', ref + (heb ? ', ' + heb : ''));
   }
-  window.IYUN_NAV = { href, detail, perekGroupsFromDapim, fillVolume };
+
+  // the complete id stays in the link and accessible name, group consecutive numbered sections only
+  function partsOf(part) {
+    const parts = [];
+    for (const ref of part.refs) {
+      const match = /^(.+),\s+(\d+[ab]?(?::\d+)*)$/.exec(ref);
+      const prefix = match ? match[1] : '';
+      if (!parts.length || parts.at(-1).prefix !== prefix)
+        parts.push({ name: prefix ? prefix.replace(/;\s+/g, ' · ') : part.name, prefix, refs: [] });
+      parts.at(-1).refs.push(ref);
+    }
+    return parts;
+  }
+
+  function browse(panel, body) {
+    const catalog = window.IYUN_CATALOG;
+    const title = window.IYUN_DISPLAY?.title || (s => s);
+    const node = (tag, value) => {
+      const n = document.createElement(tag);
+      n.textContent = value || '';
+      return n;
+    };
+    const tabs = node('div'), filter = node('input');
+    tabs.id = 'libraryTabs';
+    filter.type = 'search';
+    filter.placeholder = 'Filter this shelf';
+    filter.setAttribute('aria-label', filter.placeholder);
+    body.removeAttribute('role');
+    body.before(tabs, filter);
+    let category = /gemara\.html$/.test(location.pathname) ? 'Talmud' : new URLSearchParams(location.search).get('category');
+    if (!Object.hasOwn(catalog, category)) category = Object.keys(catalog)[0];
+    let serial = 0;
+    function list() {
+      serial++;
+      filter.hidden = false;
+      const q = filter.value.trim().toLowerCase();
+      body.replaceChildren();
+      for (const { group, books } of catalog[category]) {
+        const grid = node('div');
+        for (const name of books) {
+          if (q && !(name + ' ' + title(name)).toLowerCase().includes(q)) continue;
+          const button = node('button', title(name));
+          if (lib.unavailable(category, group, name)) {
+            button.disabled = true;
+            button.append(node('small', 'Not in open library'));
+          }
+          button.onclick = () => sections(name, group, button);
+          grid.append(button);
+        }
+        if (grid.childElementCount) body.append(node('h3', title(group)), grid);
+      }
+      if (!body.childElementCount) body.append(node('p', 'No matching books on this shelf.'));
+      body.scrollTop = 0;
+    }
+    async function sections(book, group, opener) {
+      const turn = ++serial;
+      const top = body.scrollTop;
+      const back = node('button', '‹ ' + title(book)), message = node('p', 'Loading sections…');
+      message.setAttribute('role', 'status');
+      filter.hidden = true;
+      body.replaceChildren(back, message);
+      back.focus();
+      back.onclick = () => {
+        list();
+        body.scrollTop = top;
+        body.querySelectorAll('button').forEach(b => {
+          if (b.textContent === opener.textContent) b.focus({ preventScroll: true });
+        });
+      };
+      try {
+        const data = await detail(book, category, group);
+        if (!panel.open || turn !== serial) return;
+        if (data.unavailable || !data.groups.length) {
+          message.textContent = 'This title is unavailable in the open library.';
+          return;
+        }
+        message.remove();
+        for (const part of data.directory ? data.groups : data.groups.flatMap(partsOf)) {
+          const grid = node('div');
+          if (!data.directory && part.refs.every(r => part.prefix || String(r).length < 7)) grid.className = 'numbers';
+          for (const ref of part.refs) {
+            const a = node('a');
+            if (data.directory) {
+              fillVolume(a, ref, book, data.he);
+              a.href = href(ref, category, '', group);
+            } else {
+              const chapter = data.canonical && lib.chapterOf(data.canonical, part.refs, ref);
+              a.textContent = chapter ? 'Ch. ' + chapter : part.prefix ? ref.slice(part.prefix.length + 1).trim() : ref;
+              a.setAttribute('aria-label', title(book) + ' ' + (chapter ? a.textContent : ref));
+              a.href = href(book, category, ref, group);
+            }
+            grid.append(a);
+          }
+          body.append(node('h3', part.name), grid);
+        }
+      } catch {
+        if (turn === serial) message.textContent = 'Sections could not load. Go back to try again.';
+      }
+    }
+    function select(key) {
+      category = key;
+      filter.value = '';
+      for (const b of tabs.children) {
+        const on = b.dataset.key === key;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+        if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+      list();
+    }
+    for (const key of Object.keys(catalog)) {
+      const b = node('button', window.IYUN_I18N?.tab(key) || key);
+      b.dataset.key = key;
+      b.onclick = () => select(key);
+      tabs.append(b);
+    }
+    filter.oninput = list;
+    select(category);
+    const turn = serial;
+    lib.load().then(() => {
+      if (panel.open && turn === serial && !body.contains(document.activeElement)) list();
+    }).catch(() => {});
+  }
+  window.IYUN_NAV = { href, detail, perekGroupsFromDapim, fillVolume, partsOf, browse };
 })();

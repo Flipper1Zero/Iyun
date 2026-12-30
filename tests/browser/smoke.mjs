@@ -401,10 +401,15 @@ try {
   );
   await wait(1200);
   ok('Torah verses show Targum beneath', await p.isVisible('.bk-comm.tg'));
-  // the books button goes to the home page library (home-test checks which section it opens on)
+  const bookLocation = p.url();
   await p.click('#readerMenuToggle');
   await p.waitForSelector('#library:not([hidden])');
-  ok('book reader opens the home library', (await p.url()).includes('index.html#library'));
+  await p.waitForSelector('#libraryTabs .active');
+  ok('book reader opens the library in place', p.url() === bookLocation && await p.isVisible('#bookText'));
+  await p.screenshot({ path: path.join(shots, 'book-library.png') });
+  await p.keyboard.press('Escape');
+  await p.waitForSelector('#library', { state: 'detached' });
+  ok('library returns to this book and its opener', p.url() === bookLocation && await p.evaluate(() => document.activeElement.id === 'readerMenuToggle'));
   await p.goto(BASE + '/book.html?name=Bereishit&category=Tanach&ref=1');
   await wait(1500);
   ok('commentary button appears for Bereishit', await p.isVisible('#commentToggle'));

@@ -586,3 +586,30 @@ html[data-ui-panel-motion=off] #toolPanel:not([hidden]){animation:none!important
   border-color: currentColor;
   font-weight: 600;
 }
+
+/* the book picker keeps the current page and its unfinished work mounted */
+body:has(dialog.library-picker[open]) { overflow:hidden; }
+dialog.library-picker {
+  --edge:var(--rule,var(--line,#9ea9b7));
+  width:min(58rem,94vw); max-width:94vw; height:min(46rem,90dvh); box-sizing:border-box;
+  padding:clamp(12px,3vw,28px); color:var(--ink,#202a37); background:var(--panel,var(--bg,#fff));
+  border:1px solid var(--edge); border-radius:16px; font:inherit; text-align:start;
+}
+dialog.library-picker[open] { display:flex; flex-direction:column; gap:12px; }
+dialog.library-picker::backdrop { background:rgb(10 22 39 / 54%); }
+.library-picker header { display:flex; justify-content:space-between; align-items:center; font-size:1.25rem; }
+.library-picker :is(button,a,input) {
+  display:block; padding:10px; color:inherit; font:inherit; text-decoration:none; text-align:start;
+  min-height:44px; border:1px solid var(--edge); border-radius:8px; background:transparent; overflow-wrap:anywhere;
+}
+.library-picker :is(button,a):is(:hover,:focus-visible,.active) { border-color:currentColor; background:color-mix(in srgb,currentColor 9%, transparent); }
+.library-picker button { cursor:pointer; }
+.library-picker #menuClose { width:44px; padding:0; text-align:center; }
+.library-picker #libraryTabs { display:flex; gap:6px; overflow-x:auto; flex:none; white-space:nowrap; padding:3px; }
+.library-picker #libraryTabs button { flex:none; }
+.library-picker .picker-body { overflow:auto; overscroll-behavior:contain; padding:4px; }
+.library-picker .picker-body div { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(11rem,100%),1fr)); gap:8px; }
+.library-picker .picker-body .numbers { grid-template-columns:repeat(auto-fill,minmax(4rem,1fr)); }
+.library-picker .numbers a { text-align:center; }
+.library-picker :is(small,.volume-he) { display:block; font-size:.9em; }
+.library-picker h3 { margin:1rem 0 .6rem; font-size:1.05rem; }

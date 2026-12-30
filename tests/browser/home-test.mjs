@@ -310,18 +310,28 @@ try {
   await page.click('#menuClose');
   const tileNames = await page.$$eval('.category strong', (ss) => ss.map((s) => s.textContent.trim()));
   ok('every shelf on the home page has a library tab spelled the same', tileNames.every((n) => tabNames.includes(n)), tileNames.join() + ' | ' + tabNames.join());
-  // in a reader the books button goes to the same library page as Library on the home page, opened on the section being read, the reader has no library page of its own anymore
+  // a language change exchanges the primary and secondary labels, without exchanging the destinations
+  await page.evaluate(() => window.IYUN_I18N.set('he'));
+  ok('all eight shelves switch languages', await page.$$eval('.category', nodes => nodes.length === 8 && nodes.every(n => n.querySelector('strong').lang === 'he' && n.querySelector('small').lang === 'en')));
+  await page.evaluate(() => window.IYUN_I18N.set('en'));
   await page.goto(BASE + '/book.html?name=Baal%20Shem%20Tov%20Al%20Hatorah&category=Chasidut');
   await page.waitForSelector('#readerMenuToggle');
-  ok('a book reader has no library page of its own', (await page.locator('.reader-library').count()) === 0);
+  const beforePicker = page.url();
   await page.click('#readerMenuToggle');
   await page.waitForSelector('#library:not([hidden])');
-  ok('in a Chassidus book the books button opens the home library on Chassidus', (await activeTab()) === 'Chassidus', await activeTab());
+  await page.waitForSelector('#libraryTabs .active');
+  ok('the Chassidus shelf opens over this book', page.url() === beforePicker && (await activeTab()) === 'Chassidus', await activeTab());
+  await page.fill('.library-picker input', 'Likutei Amarim');
+  await page.locator('.picker-body button').filter({hasText:/Likutei Amarim|Tanya/}).first().click();
+  const section = page.locator('.picker-body a[aria-label*="Part I;"][aria-label$=", 46"]').first();
+  await section.waitFor();
+  ok('only the section number repeats and its full reference still opens', await section.innerText() === '46' && new URL(await section.getAttribute('href'), BASE).searchParams.get('ref').endsWith(', 46'));
   await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
   await page.waitForSelector('#readerMenuToggle');
   await page.click('#readerMenuToggle');
   await page.waitForSelector('#library:not([hidden])');
-  ok('in the Gemara reader the books button opens the home library on Talmud', (await activeTab()) === 'Talmud', await activeTab());
+  await page.waitForSelector('#libraryTabs .active');
+  ok('the Talmud shelf opens over the daf', page.url().includes('gemara.html') && (await activeTab()) === 'Talmud', await activeTab());
   // ml-62: the mishneh torah folder lists its volumes under the fourteen books, by their own names with the hebrew beside them, and none spills out of its tile on a phone
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto(BASE + '/index.html#library=Halacha');
