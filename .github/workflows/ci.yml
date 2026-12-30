@@ -61,6 +61,8 @@ jobs:
             library-${{ hashFiles('scripts/build/*.mjs', 'scripts/editorial/*.mjs', 'scripts/lib/*.mjs', 'scripts/lib/*.cjs', 'src/js/catalog*.js') }}-
             library-
       # cheap early failure for a typo, before the slow library build
+      - name: Check historical research register
+        run: npm run test:report-register
       - name: Syntax check
         run: |
           node --check server.js
