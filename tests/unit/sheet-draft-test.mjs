@@ -22,6 +22,21 @@ sandbox.globalThis = sandbox.window;
 vm.runInNewContext(src, sandbox);
 const draft = sandbox.window.IYUN_SHEET_DRAFT;
 
+// the last code unit can be half a character, no field should be silently cut
+{
+  const block = { type: 'passage', ref: 'r'.repeat(160), he: 'x'.repeat(4000),
+    en: 'y'.repeat(4000), license: 'c'.repeat(240), url: 'book.html?' + 'a'.repeat(390) };
+  assert.equal(draft.addPassage(block).ok, true);
+  assert.deepEqual(JSON.parse(JSON.stringify(draft.read())), [block]);
+  const prior = store.get(draft.key);
+  for (const key of ['ref', 'he', 'en', 'license', 'url']) {
+    const result = draft.addPassage({ ...block, [key]: block[key].slice(0, -1) + '📖' });
+    assert.equal(result.error, 'too-long', key);
+    assert.match(result.message, /too long/);
+    assert.equal(store.get(draft.key), prior);
+  }
+  store.delete(draft.key);
+}
 const r = draft.addPassage({
   type: 'passage',
   ref: 'Berakhot 2a',

@@ -53,6 +53,15 @@
       return false;
     }
   }
+  // reject the whole selection before the editor or either server can clip the source or attribution
+  function passageError(block) {
+    if (String(block.ref || '').length > 160 || String(block.url || '').length > 400 ||
+        String(block.license || '').length > 240)
+      return 'The source link, reference or credit is too long to keep intact. Nothing was added.';
+    if (String(block.he || '').length > 4000 || String(block.en || '').length > 4000)
+      return 'The passage is too long to keep intact. Select a shorter passage in the reader.';
+    return '';
+  }
   function addPassage(block) {
     if (!block || block.type !== 'passage') return { ok: false, error: 'invalid' };
     if (!block.ref || (!block.he && !block.en)) return { ok: false, error: 'empty' };
@@ -61,12 +70,14 @@
     var draft = status.blocks;
     var entry = {
       type: 'passage',
-      ref: String(block.ref).slice(0, 160),
-      he: String(block.he || '').slice(0, 4000),
-      en: String(block.en || '').slice(0, 4000),
+      ref: String(block.ref),
+      he: String(block.he || ''),
+      en: String(block.en || ''),
       url: block.url && /^(book|gemara)\.html\?/.test(block.url) ? block.url : '',
-      license: String(block.license || '').slice(0, 240),
+      license: String(block.license || ''),
     };
+    var message = passageError(entry);
+    if (message) return { ok: false, error: 'too-long', message: message };
     // tapping the button twice shouldnt put the same passage in the sheet twice
     var already = draft.some(function (b) {
       return (
@@ -111,6 +122,7 @@
     return 'The saved words, link and credit match the displayed edition. Check permissions separately.';
   }
   root.IYUN_SHEET_DRAFT = {
+    passageError: passageError,
     checkPassage: checkPassage,
     key: DRAFT_KEY,
     maxBlocks: MAX_BLOCKS,
