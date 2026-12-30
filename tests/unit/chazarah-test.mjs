@@ -494,6 +494,23 @@ console.log('editing a card and undoing a delete');
   z.migrate();
   ok('a reworded TouchQuiz card is not brought in again beside itself', Object.values(z.load().cards).map((x) => x.front).join() === 'new q');
 }
+{
+  const old = T, storage = store(), z = mk(storage);
+  T = new Date(2026, 2, 7, 23, 59);
+  const id = z.addManual('Front', 'Back').card.id;
+  z.review(id, 1);
+  T = new Date(2026, 2, 8, 23, 50);
+  z.review(id, 3);
+  const saved = storage.getItem(C.KEY), days = z.reviewDays();
+  ok('calendar days stay separate over a short clock-change weekend',
+    days.length === 7 && days[0].good === 1 && days[1].again === 1);
+  ok('history is read-only, including the existing schedule', storage.getItem(C.KEY) === saved);
+  z.undo();
+  ok('undo removes the rating from its day', z.reviewDays()[0].total === 0);
+  z.remove(id);
+  ok('deleted cards leave no daily history', z.reviewDays().every((d) => d.total === 0));
+  T = old;
+}
 console.log('ownership');
 {
   const cloud = fs.readFileSync(clientPath(root, 'cloud.js'), 'utf8');

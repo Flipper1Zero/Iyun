@@ -343,6 +343,27 @@
       var q = due.concat(fresh_);
       return opts.limit > 0 ? q.slice(0, opts.limit) : q;
     }
+    // use local calendar dates b/c a clock change can make a review day shorter or longer than 24 hours
+    function reviewDays() {
+      var st = load(), now = clock(), days = [], byDay = new Map();
+      for (var i = 0; i < 7; i++) {
+        var day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+        var row = { day: day.getTime(), total: 0, again: 0, hard: 0, good: 0, easy: 0 };
+        byDay.set(row.day, row);
+        days.push(row);
+      }
+      st.log.forEach(function (entry) {
+        if (!entry || !Object.hasOwn(st.cards, entry.id) || !Number.isInteger(entry.rating) ||
+            entry.rating < 1 || entry.rating > 4 || typeof entry.at !== 'string') return;
+        var when = new Date(entry.at);
+        if (!Number.isFinite(when.getTime()) || when > now) return;
+        var row = byDay.get(startOfLocalDay(when).getTime());
+        if (!row) return;
+        row.total++;
+        row[['', 'again', 'hard', 'good', 'easy'][entry.rating]]++;
+      });
+      return days;
+    }
     function stats() {
       var now = clock(),
         st = load(),
@@ -522,6 +543,7 @@
       restore: restore,
       queue: queue,
       stats: stats,
+      reviewDays: reviewDays,
       review: review,
       undo: undo,
       migrate: migrate,

@@ -82,7 +82,14 @@ ok(
 await page.keyboard.press('3');
 const st2 = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.chazarah.v1')));
 ok('grading logs a review', (st2.log || []).length === 1, JSON.stringify(st2.log));
+await page.click('#chz-history summary');
+ok('review history shows the rating without the answer or an extra write',
+  /1 review · Again 0 · Hard 0 · Good 1/.test(await page.textContent('#chz-days')) &&
+  !/peace/.test(await page.textContent('#chz-days')) &&
+  (await page.evaluate(() => localStorage.getItem('iyun.chazarah.v1'))) === JSON.stringify(st2));
+await page.focus('#chz-start');
 await page.keyboard.press('u');
+ok('undo updates history while it is open', !/1 review/.test(await page.textContent('#chz-days')));
 const st3 = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.chazarah.v1')));
 ok('U undoes it', (st3.log || []).length === 0);
 ok(

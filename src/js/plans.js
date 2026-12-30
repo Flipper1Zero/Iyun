@@ -145,6 +145,26 @@
       need = days ? Math.ceil(s.left / days) : s.left;
     return need >= 1 && need <= MAX_PER_DAY ? need : null;
   }
+  // report actual gaps, even when later marks balance the count or the planned finish is already past
+  function remaining(p, total, learned, date) {
+    p = clean(p, total);
+    if (!p || !Number.isSafeInteger(total) || total <= 0 || !isDate(date)) return null;
+    var done = new Set((Array.isArray(learned) ? learned : []).map(indexOf));
+    var first = null, count = 0;
+    for (var i = indexOf(p.from); i < endOf(p, total); i++) {
+      if (done.has(i)) continue;
+      if (!first) first = labelOf(i);
+      count++;
+    }
+    if (!count) return { count: 0, first: null, finish: null };
+    var days = Math.ceil(count / p.perDay);
+    var day = Math.max(dayNumber(date), dayNumber(p.start));
+    while (days) {
+      if (studyDay(p, day)) days--;
+      if (days) day++;
+    }
+    return { count: count, first: first, finish: dateOf(day) };
+  }
   function load(storage) {
     var list;
     try {
@@ -218,6 +238,7 @@
     portionOn: portionOn,
     siyumDate: siyumDate,
     standing: standing,
+    remaining: remaining,
     catchUpPace: catchUpPace,
     load: load,
     add: add,

@@ -34,7 +34,24 @@
       : 'on ' + d.toLocaleDateString();
   }
   var wake = null;
+  function historyList() {
+    var list = $('chz-days');
+    list.replaceChildren();
+    if (!$('chz-history').open) return;
+    z.reviewDays().forEach(function (row) {
+      var date = new Date(row.day).toLocaleDateString(undefined, {
+        weekday: 'short', day: 'numeric', month: 'short',
+      });
+      var text = date + ' · ' + row.total + (row.total === 1 ? ' review' : ' reviews');
+      if (row.total)
+        text += ' · Again ' + row.again + ' · Hard ' + row.hard +
+          ' · Good ' + row.good + ' · Easy ' + row.easy;
+      list.append(el('li', null, text));
+    });
+  }
+  $('chz-history').addEventListener('toggle', historyList);
   function summary() {
+    historyList();
     var s = z.stats(),
       bits = [s.due + ' due', s.new + ' new', s.reviewedToday + ' reviewed today'];
     if (s.recall7d != null)
@@ -146,6 +163,7 @@
       return failed(e);
     }
     index++;
+    historyList();
     drawCard();
   }
   function undoLast() {
@@ -361,7 +379,7 @@
   };
   document.addEventListener('keydown', function (e) {
     var tag = (e.target && e.target.tagName) || '';
-    if (/INPUT|TEXTAREA|SELECT/.test(tag) || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/INPUT|TEXTAREA|SELECT|SUMMARY/.test(tag) || e.ctrlKey || e.metaKey || e.altKey) return;
     if ($('chz-card').hidden) {
       if ((e.key === 'u' || e.key === 'U') && index > 0) undoLast();
       return;
