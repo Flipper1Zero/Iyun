@@ -71,6 +71,21 @@ ok(
 );
 ok('the note says it only compares words', /only compares words/.test(t));
 ok('a link opens the daf', (await page.getAttribute('#rc-else a', 'href')).includes('daf=2a'));
+ok('the result shows a location in the original text', /words 1–5/.test(t), t);
+ok('source evidence keeps its direction and license',
+  (await page.locator('#rc-parts bdi[dir=rtl]').first().textContent()) === 'מאימתי קורין את שמע בערבין' &&
+  /CC BY-SA/.test(await page.textContent('#rc-parts small')));
+const example = await page.evaluate(() => {
+  const d = window.IYUN_DAFS.find((item) => item.dafEn === '2a');
+  return { rashi: d.rashi[0].text, main: d.gemara };
+});
+t = await run('Rashi Berachos 2a', example.rashi);
+ok('a named commentary uses the canonical tractate and comment number',
+  /Rashi: Found word for word in comment 1/.test(t) && !/Gemara:/.test(t), t);
+t = await run('Rashi Berachos 2a', example.main);
+ok('the base text cannot verify a commentary quotation', !/Found word for word/.test(t), t);
+t = await run('Berakhot 2a', 'extra ' + example.rashi);
+ok('mixed input does not silently drop words', /Remove numbers and English/.test(t), t);
 t = await run('Berakhot 2a', 'מאימתי קורין את שמע בבוקר');
 ok(
   'a quote with one wrong word is partial',

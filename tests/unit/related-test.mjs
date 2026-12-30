@@ -117,6 +117,14 @@ ok(
   R.forRef(shards.Berakhot, 'Berakhot 2a')[0].type === 'Mesoras HaShas',
   JSON.stringify(R.forRef(shards.Berakhot, 'Berakhot 2a').map((x) => x.type))
 );
+const nested = { 1: [{ r: 'Book 1:2:3-5', o: 'Other 1', t: 'Reference' }] };
+ok('a nested link matches the enclosing verse and a comment in range',
+  R.forRef(nested, 'Book 1:2').length === 1 && R.forRef(nested, 'Book 1:2:5').length === 1);
+ok('a sibling comment or unrelated work cannot inherit that link',
+  !R.forRef(nested, 'Book 1:2:6').length && !R.forRef(nested, 'Other 1:2:3').length);
+ok('a cross-chapter endpoint does not become a verse in the first chapter',
+  !R.forRef({ 1: [{ r: 'Book 1:2-2:5', o: 'Other 1', t: 'Reference' }] }, 'Book 1:3').length);
+ok('a prototype key is never a link type', R.typeLabel('constructor') === 'Related (type not stated)');
 console.log('builder and approval gate');
 {
   const B = await import(path.join(root, 'scripts/build/build-related.mjs'));

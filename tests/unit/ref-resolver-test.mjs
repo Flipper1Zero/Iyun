@@ -30,6 +30,10 @@ want('Genesis 1:1', 'unverified', 'Bereishit 1:1');
 want('בראשית א:ג', 'unverified', 'Bereishit 1:3');
 want('Mishnah Berachot 2', 'unverified', 'Brachot 2');
 want('ירושלמי ברכות א', 'unverified', 'Brachot 1');
+want('Shmuel A 9:2', 'unverified', 'Shmuel I 9:2');
+want('Melachim B 1:1', 'unverified', 'Melachim II 1:1');
+want('Divrei Hayamim A 1:1', 'unverified', 'Divrei Hayamim I 1:1');
+want('Ohr HaChaim to Shemot 23:2', 'unverified', 'Or HaChaim on Exodus 23');
 want('Shabbat', 'section', 'Shabbat 2a');
 want('Psalms 23', 'unverified', 'Tehillim 23');
 // ambiguous, never pick one

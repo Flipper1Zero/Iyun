@@ -9,6 +9,7 @@
       work: 'Talmud Bavli',
       kind: bare ? 'tractate' : 'daf',
       title: d.tractate,
+      daf: d.daf,
       ref: d.tractate + ' ' + d.daf,
       url: 'gemara.html?tractate=' + enc(d.tractate) + '&daf=' + enc(d.daf),
     };
@@ -75,7 +76,7 @@
       var c = COMMENTATORS[i];
       var m = null;
       c[1].some(function (w) {
-        m = new RegExp('^' + w.replace(/ /g, '\\s+') + '(?:\\s+on)?\\s+(.+)$').exec(lower);
+        m = new RegExp('^' + w.replace(/ /g, '\\s+') + '(?:\\s+(?:on|to))?\\s+(.+)$').exec(lower);
         return m;
       });
       if (m) return { who: c[0], onPage: c[3], rest: text.slice(text.length - m[1].length) };
@@ -120,7 +121,7 @@
         // a commentary's lines are its comments, not verses, so a typed verse opens the chapter and says so
         out.push({
           work: 'Commentary', kind: !withChapter ? 'book' : 'chapter', title: title,
-          ref: title + (withChapter ? ' ' + b.ref : ''), complete: withChapter, section: withChapter ? String(b.ref) : '',
+          ref: title + (withChapter ? ' ' + b.ref : ''), complete: withChapter && !b.seg, section: withChapter ? String(b.ref) : '',
           segment: null, verified: false, verse: b.seg ? Number(b.seg) : null,
           url: 'book.html?name=' + enc(title) + '&category=Library' + (withChapter ? '&ref=' + enc(b.ref) : ''),
         });

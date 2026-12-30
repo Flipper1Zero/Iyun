@@ -18,7 +18,8 @@
     host.append(el('p', null, 'Related sources for ' + o.ref + '.'), status);
     o.getShard().then(
       function (shard) {
-        if (!shard) {
+        if (status.parentNode !== host) return;
+        if (!shard || shard.book !== o.book) {
           status.textContent = 'No related-source data is available for ' + o.book + ' yet.';
           return;
         }
