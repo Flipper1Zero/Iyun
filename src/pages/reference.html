@@ -36,6 +36,41 @@
     <main id="main" class="page-main">
       <h1 data-i18n="home.reference">Reference</h1>
       <p>Tools for learning to read the texts and for working with them side by side.</p>
+      <details id="evidence" style="overflow-wrap:anywhere">
+        <summary>Golem · Find exact wording in Berakhot</summary>
+        <p>This local experiment is not rabbi-reviewed. It shows where words occur.
+          A match cannot establish a claim. No question or search goes to an AI service.
+          Closing the panel clears the passage.</p>
+        <form id="evidenceForm">
+          <fieldset id="evidenceControls" disabled style="min-width:0">
+            <legend>Search the bundled text</legend>
+            <label>Page
+              <select id="evidencePage"><option value="all">All of Berakhot</option></select>
+            </label>
+            <label>Layer
+              <select id="evidenceLayer">
+                <option value="gemara">Gemara</option>
+                <option value="mishnah">Mishnah</option>
+                <option value="rashi">Rashi</option>
+                <option value="tosafot">Tosafot</option>
+              </select>
+            </label>
+            <p><label for="evidenceWords">Two or more words exactly as printed</label></p>
+            <input dir="rtl" id="evidenceWords" maxlength="200" autocomplete="off" spellcheck="false"
+              style="width:100%;box-sizing:border-box" />
+            <p>
+              <button type="submit" class="btn">Find wording</button>
+              <button type="button" id="evidenceClear" class="btn secondary">Clear</button>
+            </p>
+          </fieldset>
+        </form>
+        <p class="small">Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC BY-SA)
+          via the Sefaria open export. Locations use the fields of Iyun’s bundled daf-data.js.
+          Comment indexes start at zero. UTF-16 offsets include the start and exclude the end.
+          Links open the page. Highlighting identifies the exact words here.</p>
+        <p role="status" id="evidenceStatus"></p>
+        <ol id="evidenceList"></ol>
+      </details>
       <ul class="full-rows">
         <li><a href="letters.html"><span>Hebrew letters in Rashi script<small>Print and Rashi forms side by side</small></span><span aria-hidden="true">›</span></a></li>
         <li><a href="glossary.html"><span>Common words in the Gemara<small>The words that return on every page</small></span><span aria-hidden="true">›</span></a></li>
@@ -59,6 +94,7 @@
       </ul>
     </main>
     <div data-iy-footer></div>
+    <script src="golem-evidence.js"></script>
     <script src="i18n.js"></script>
     <script src="pwa.js"></script>
   </body>

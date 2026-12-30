@@ -85,3 +85,19 @@ store.set(draft.key,'{broken');
 assert.equal(draft.addNotes(['new']).error,'damaged');
 assert.equal(store.get(draft.key),'{broken');
 console.log('sheet-draft: existing and damaged-data recovery checks passed');
+{
+  const source = { url: 'book.html?name=sample&ref=1', verified: true, edition: 'sample' };
+  const passage = { url: source.url, he: 'א', en: 'sample text', license: 'test credit' };
+  const original = JSON.stringify(passage);
+  const check = (change, candidate = source) =>
+    draft.checkPassage({ ...passage, ...change }, candidate, passage);
+  assert.match(check({}), /match the displayed edition/);
+  assert.match(check({ url: 'book.html?name=sample&ref=2' }), /differs from the resolved/);
+  assert.match(check({ en: 'sample' }), /wording differs/);
+  assert.match(check({ he: 'ב' }), /wording differs/);
+  assert.match(check({ he: '', en: '' }), /Reference only/);
+  assert.match(check({ license: '' }), /credit is missing/);
+  assert.match(check({ license: 'other' }), /credit is missing/);
+  assert.match(check({}, { ...source, verified: false }), /Open this page/);
+  assert.equal(JSON.stringify(passage), original);
+}

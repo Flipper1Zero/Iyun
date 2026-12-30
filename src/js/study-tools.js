@@ -478,11 +478,16 @@
     var id = currentId();
     var question = node('input');
     question.placeholder = 'Question';
+    var attached = null;
+    question.dir = 'auto';
+    question.setAttribute('aria-label', 'Question');
     question.maxLength = 600;
     content.appendChild(question);
     var answer = node('textarea');
     answer.rows = 3;
     answer.placeholder = 'Answer';
+    answer.dir = 'auto';
+    answer.setAttribute('aria-label', 'Answer');
     answer.maxLength = 2100;
     content.appendChild(answer);
     var msg = node('p', 'small muted');
@@ -495,14 +500,23 @@
         msg.textContent = 'There is no text for this passage.';
         return;
       }
-      question.value = seg.he.slice(0, 600);
-      msg.textContent = 'The Hebrew is in the question. Type your answer, then save the card.';
+      if (seg.he.length > question.maxLength) {
+        msg.textContent = 'The passage is too long to copy intact. Type a shorter question.';
+        return;
+      }
+      attached = currentSegment();
+      question.value = seg.he;
+      msg.textContent = 'Attached to passage ' + (attached + 1) + '. Type your answer, then save the card.';
       answer.focus();
     });
     button(row(), 'Save card', function () {
       try {
         // label and link let Chazarah say where the card came from and open that daf
-        var seg = currentSegment();
+        if (id !== currentId()) {
+          msg.textContent = 'The page changed. Reopen TouchQuiz at the original passage.';
+          return;
+        }
+        var seg = attached == null ? currentSegment() : attached;
         var r = Z.addManual(question.value, answer.value, {
           ref: id,
           segment: String(seg),
@@ -511,6 +525,7 @@
         });
         msg.textContent = r.added ? 'Saved.' : 'You already have this card.';
         if (r.added) {
+          attached = null;
           question.value = '';
           answer.value = '';
         }

@@ -96,6 +96,16 @@
       var a = el('a', null, 'Open it');
       a.href = url;
       note.appendChild(a);
+      var candidate = r.candidates[0];
+      if (candidate.kind === 'daf' && candidate.work === 'Talmud Bavli') {
+        var daf = new URLSearchParams(url.split('?')[1]).get('daf');
+        if (!/^\d+[ab]$/.test(daf)) return;
+        var chart = el('a', null, 'Open my argument map in a new tab');
+        chart.href = 'flowchart.html?ref=' + encodeURIComponent('daf:' + candidate.title + ':' + daf);
+        chart.target = '_blank';
+        chart.rel = 'noopener noreferrer';
+        note.append(' · ', chart);
+      }
     } else if (r.status === 'ambiguous')
       note.textContent = 'More than one text matches. Add the book or tractate name.';
     else if (r.status === 'section') note.textContent = 'Add a daf, chapter or verse to link it.';

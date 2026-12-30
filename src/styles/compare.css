@@ -142,3 +142,29 @@ html[data-ui-lang='he'] .compare-pick {
   .compare-pane { border-color:#314969; }
   @media (prefers-reduced-motion:reduce) { .compare-actions :is(button,a) { transition:none; } }
 }
+
+#readings {
+  width: min(48rem, 90vw);
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line, #888);
+  border-radius: 12px;
+}
+#readings::backdrop { background: #0008; }
+.reading-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+#readings fieldset { min-width: 0; }
+#readings :is(input, textarea) {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: .4rem;
+  margin-block: .2rem .6rem;
+}
+#readings button { min-height: 40px; cursor: pointer; }
+#readingList bdi { white-space: pre-wrap; }

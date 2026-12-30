@@ -44,6 +44,26 @@ const answers = test.map((q) => (q.kind === 'mc' ? q.answer : q.kind === 'tf' ? 
 ok('a perfect test scores full', S.scoreTest(test, answers).right === 8);
 ok('wrong answers score zero', S.scoreTest(test, test.map((q) => (q.kind === 'written' ? 'zzz' : q.kind === 'tf' ? !q.answer : 'zzz'))).right === 0);
 
+{
+  const senses = [{ id: 'a', t: 'one', d: 'first' }, { id: 'b', t: 'one', d: 'second' },
+    { id: 'c', t: 'two', d: 'first' }, { id: 'd', t: 'other', d: 'third' }];
+  const original = JSON.stringify(senses);
+  const ask = (kind, reverse = false) => S.buildTest(senses, { kinds: [kind], reverse }, seeded());
+  const forward = ask('written').find((q) => q.card === 'a');
+  const backward = ask('written', true).find((q) => q.card === 'a');
+  ok('written answers accept every saved meaning of an identical prompt in either direction',
+    S.scoreTest([forward, backward], ['second', 'two']).right === 2);
+  ok('another valid meaning is not offered as a wrong choice',
+    !ask('mc').find((q) => q.card === 'a').options.includes('second'));
+  ok('a false pairing never shows a different valid meaning',
+    ask('tf').every((q) => q.answer || !q.accepted.includes(q.shown)));
+  const mixed = ask('tf', true);
+  const retry = S.retry(mixed, mixed.map((q, i) => i ? q.answer : undefined));
+  ok('a missed reverse question requests the original term and keeps its saved answers',
+    retry.length === 1 && retry[0].prompt === mixed[0].prompt && retry[0].kind === 'written' &&
+    S.scoreTest(retry, [mixed[0].expected]).right === 1 && !S.retry(retry, [mixed[0].expected]).length);
+  ok('scoring leaves the original deck untouched', JSON.stringify(senses) === original);
+}
 const st = S.learnStart(cards.slice(0, 3), seeded());
 let steps = 0;
 while (S.learnNext(st) && steps < 50) {

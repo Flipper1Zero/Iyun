@@ -92,13 +92,24 @@
     return String(expected).split(/\s*[\/;]\s*/).some(function (p) { return p && norm(p) === a; });
   }
 
+  // the same printed prompt can have several saved meanings, keep distinct spellings separate
+  function answersFor(cards, card, field) {
+    var prompt = field === 'd' ? 't' : 'd';
+    return Array.from(new Set(cards.filter(function (c) {
+      return c[prompt] === card[prompt];
+    }).map(function (c) { return c[field]; })));
+  }
+  function accepts(answers, value) {
+    return answers.some(function (expected) { return checkWritten(value, expected); });
+  }
+
   // up to n options with the right one in a random spot, wrong ones come from other cards (never the same text)
   function choices(cards, card, field, n, rand) {
-    var right = card[field], seen = {};
+    var right = card[field], seen = Object.create(null), valid = answersFor(cards, card, field);
     seen[right] = 1;
     var wrong = [];
     shuffle(cards, rand).forEach(function (c) {
-      if (wrong.length >= n - 1 || c.id === card.id || seen[c[field]]) return;
+      if (wrong.length >= n - 1 || c.id === card.id || seen[c[field]] || valid.includes(c[field]) || accepts(valid, c[field])) return;
       seen[c[field]] = 1;
       wrong.push(c[field]);
     });
@@ -117,12 +128,17 @@
       if (cards.length < 2 && kind !== 'written') kind = 'written';
       var reverse = !!opts.reverse;
       var qf = reverse ? 'd' : 't', af = reverse ? 't' : 'd';
+      var valid = answersFor(cards, c, af);
       if (kind === 'mc') qs.push({ kind: 'mc', card: c.id, prompt: c[qf], answer: c[af], options: choices(cards, c, af, 4, rand) });
       else if (kind === 'tf') {
-        var other = shuffle(cards.filter(function (x) { return x.id !== c.id && x[af] !== c[af]; }), rand)[0];
+        var other = shuffle(cards, rand).find(function (x) {
+          return x.id !== c.id && !valid.includes(x[af]) && !accepts(valid, x[af]);
+        });
         var truth = !other || (rand || Math.random)() < 0.5;
         qs.push({ kind: 'tf', card: c.id, prompt: c[qf], shown: truth ? c[af] : other[af], answer: truth });
       } else qs.push({ kind: 'written', card: c.id, prompt: c[qf], answer: c[af] });
+      qs[i].expected = c[af];
+      qs[i].accepted = valid;
     }
     return qs;
   }
@@ -132,9 +148,18 @@
       var a = answers[i];
       if (q.kind === 'mc' && a === q.answer) right++;
       else if (q.kind === 'tf' && a === q.answer) right++;
-      else if (q.kind === 'written' && checkWritten(a, q.answer)) right++;
+      else if (q.kind === 'written' && accepts(q.accepted || [q.answer], a)) right++;
     });
     return { right: right, total: qs.length };
+  }
+
+  function retry(qs, answers) {
+    return qs.filter(function (q, i) {
+      return !scoreTest([q], [answers[i]]).right;
+    }).map(function (q) {
+      return { kind: 'written', card: q.card, prompt: q.prompt, answer: q.expected,
+        expected: q.expected, accepted: q.accepted };
+    });
   }
 
   // learn: every card has to be right twice in a row (once picking, once typing), a miss sends it back to the start and it comes up again soon
@@ -230,7 +255,7 @@
     KEY: KEY, MAX_CARDS: MAX_CARDS, MAX_SETS: MAX_SETS,
     parseTerms: parseTerms, toCsv: toCsv, toTsv: toTsv, shuffle: shuffle,
     norm: norm, checkWritten: checkWritten, choices: choices,
-    buildTest: buildTest, scoreTest: scoreTest,
+    buildTest: buildTest, scoreTest: scoreTest, retry: retry, answersFor: answersFor, accepts: accepts,
     learnStart: learnStart, learnNext: learnNext, learnMode: learnMode, learnAnswer: learnAnswer,
     matchBoard: matchBoard, create: create
   };

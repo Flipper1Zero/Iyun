@@ -48,5 +48,18 @@ eq('Genesis', null);
 eq('Berachos', null);
 eq('', null);
 eq('zzz 4', null);
+const calendar = require('../../scripts/calendar-snapshot.json');
+const R = require(clientPath(root, 'ref-resolver.js'));
+for (const [key, series] of Object.entries(calendar)) {
+  if (!Array.isArray(series) || key.startsWith('rambam')) continue;
+  for (const raw of series.filter(Boolean)) {
+    const label = B.dailyHebrew(raw);
+    if (!/[א-ת]/.test(label) || !label.endsWith(raw.split(' ').at(-1))) throw Error('Missing calendar label for ' + raw);
+  }
+}
+for (const p of Object.values(calendar.parasha)) {
+  if (!(R.portionHebrew(p.name) || B.dailyHebrew(p.ref))) throw Error('Missing portion label for ' + p.name);
+}
+if (R.portionHebrew('Vayechi') !== 'ויחי' || R.portionHebrew('Shemot') !== 'שמות' || B.dailyHebrew('Unknown 2')) throw Error('Unexpected daily label');
 console.log(failed ? failed + ' failed of ' + total : 'book-cite: ' + total + ' checks passed');
 process.exit(failed ? 1 : 0);

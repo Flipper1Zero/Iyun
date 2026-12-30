@@ -97,7 +97,21 @@
     var blocks = draft.concat(notes.map(function (text) { return {type:'note',text:text}; }));
     return writeDraft(blocks) ? {ok:true,count:blocks.length} : {ok:false,error:'storage'};
   }
+  // compare every supplied field with the selected edition, never treat a matching title as evidence for a quotation
+  function checkPassage(block, candidate, words) {
+    if (!candidate || !candidate.url || candidate.url !== block.url)
+      return 'The saved link is missing or differs from the resolved reference. Check the reader.';
+    if (!block.he && !block.en) return 'Reference only. There is no quotation to check.';
+    if (!candidate.verified || !candidate.edition || !words)
+      return 'Open this page in the reader to check the exact passage.';
+    if ((block.he && block.he !== words.he) || (block.en && block.en !== words.en))
+      return 'The wording differs or covers only part of the passage. Compare it in the reader.';
+    if (words.incomplete || !block.license || block.license !== words.license || /license not stated/i.test(block.license))
+      return 'The words match. Source credit is missing, incomplete or different.';
+    return 'The saved words, link and credit match the displayed edition. Check permissions separately.';
+  }
   root.IYUN_SHEET_DRAFT = {
+    checkPassage: checkPassage,
     key: DRAFT_KEY,
     maxBlocks: MAX_BLOCKS,
     read: readDraft,

@@ -393,6 +393,23 @@
     shabbat.setDate(shabbat.getDate() + ((6 - shabbat.getDay() + 7) % 7));
     const parasha = cal.parasha?.[localIsoDate(shabbat)];
     if (parasha?.name || parasha?.ref) $('homeParashaRef').textContent = parasha.name || parasha.ref;
+    const hebrew = window.IYUN_BOOK_CITE.dailyHebrew;
+    for (const [id, label] of [
+      ['homeMishnahRef', hebrew(mishnahRef)],
+      ['homeDafRef', hebrew(dafRef)],
+      ['homeParashaRef', window.IYUN_REF.portionHebrew(parasha?.name) || hebrew(parasha?.ref)],
+    ]) {
+      if (!label) continue;
+      const row = document.createElement('div'), he = document.createElement('bdi');
+      row.className = 'daily-pair';
+      he.lang = 'he';
+      he.dir = 'rtl';
+      he.textContent = label;
+      $(id).dir = 'ltr';
+      $(id).lang = 'en';
+      $(id).before(row);
+      row.append($(id), he);
+    }
   })().catch(() => {});
   // builds the book detail panel, the caller fills in the edition, sections and note once the lookup returns
   function bookDetailPanel(book) {
@@ -452,7 +469,9 @@
       if (directory) window.IYUN_NAV.fillVolume(cell, ref, book, he);
       else {
         const chapter = named ? window.IYUN_LIB.chapterOf(named, part.refs, ref) : 0;
-        cell.textContent = chapter ? 'Ch. ' + chapter : ref;
+        cell.textContent = chapter ? 'Ch. ' + chapter : part.prefix ? ref.slice(part.prefix.length + 1).trim() : ref;
+        if (part.prefix) cell.setAttribute('aria-label', ref);
+        if (String(cell.textContent).length > 8) grid.classList.add('wide-labels');
       }
       cell.classList.toggle('learned', learned);
       grid.append(cell);
@@ -526,7 +545,7 @@
       }
       const drawSections = (checklist) =>
         panel.sections.replaceChildren(
-          ...result.groups.map((part) =>
+          ...(result.directory ? result.groups : result.groups.flatMap(window.IYUN_NAV.partsOf)).map((part) =>
             sectionBlock(part, book, group, result.directory, checklist, result.he, result.canonical)
           )
         );

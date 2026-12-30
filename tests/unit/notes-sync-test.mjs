@@ -247,6 +247,56 @@ console.log('deleting');
   ok('choosing the edit brings the note back on the device that deleted it', p.get(DAF)['6a'] === 'one!');
 }
 
+{
+  const srv = makeServer(), a = device(srv, 'u1'), b = device(srv, 'u1');
+  a.set(DAF, { '2a': 'first' });
+  await a.sync();
+  await b.sync();
+  a.set(DAF, { '2a': 'one' });
+  b.set(DAF, { '2a': 'two' });
+  await a.sync();
+  await b.sync();
+  const rev = b.engine.conflicts()[0].rev;
+  const posts = srv.log.posts;
+  async function refused(shown) {
+    try {
+      await b.engine.resolve('daf:2a', { value: 'combined', shown });
+    } catch (e) { return e.stale; }
+    return false;
+  }
+  ok('a stale screen cannot silently settle a newer revision',
+    await refused({ rev: rev - 1, local: 'two' }) && srv.log.posts === posts);
+  ok('the same revision with a different local version also needs review',
+    await refused({ rev, local: 'older' }) && srv.log.posts === posts);
+  srv.log.hold = async () => {
+    b.set(DAF, { '2a': 'still typing' });
+    const state = b.get(S.SIDE);
+    state.items['daf:5b'] = { rev: 9, sv: 'del' };
+    b.set(S.SIDE, state);
+  };
+  ok('typing during the request survives the acknowledgement',
+    await refused({ rev, local: 'two' }) && b.get(DAF)['2a'] === 'still typing' &&
+      b.get(S.SIDE).items['daf:5b'].rev === 9);
+  srv.log.hold = null;
+  await b.sync();
+  const versions = b.engine.conflicts()[0]?.versions.map((v) => v.value) || [];
+  ok('the next sync keeps the combined and the newer local text for a fresh decision',
+    versions.includes('combined') && versions.includes('still typing'));
+}
+{
+  const srv = makeServer(), a = device(srv, 'first');
+  a.set(DAF, { '2a': 'old account only' });
+  srv.log.hold = async () => {
+    a.owner = 'next';
+    a.storage.removeItem(DAF);
+    a.storage.removeItem(S.SIDE);
+    throw Error('connection dropped');
+  };
+  let error;
+  try { await a.sync(); } catch (e) { error = e; }
+  ok('a failed write after account change cannot restore the previous side record',
+    error && !a.storage.getItem(S.SIDE) && !a.storage.getItem(DAF));
+}
 console.log('offline, retries, stale responses, duplicates');
 {
   const srv = makeServer(),

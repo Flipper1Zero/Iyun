@@ -11,6 +11,8 @@ ok(
   JSON.stringify(F.parseRef('daf:Berakhot:2a')) ===
     '{"kind":"daf","tractate":"Berakhot","daf":"2a"}'
 );
+ok('a generated reader key opens the same daf',
+  F.openUrl('daf:Shabbat:shabbat-abcdef:10b') === F.openUrl('daf:Shabbat:10b'));
 ok('a book ref is read', F.parseRef('book:Genesis|1').kind === 'book');
 ok(
   'junk refs are refused',
@@ -54,6 +56,9 @@ ok(
     .map((c) => c.title + ':' + c.count)
     .join() === 'Arakhin 3a:1,Berakhot 2a:2'
 );
+ok('a role and a reader segment stay with the step in an outline',
+  F.outline([{ id: 'role', role: 'Support', label: 'Reason', segment: 0 }])[0].segment === 0 &&
+  F.outlineText([{ id: 'role', role: 'Support', label: 'Reason' }]) === '- [Support] Reason');
 const nodes = JSON.parse(m[F.KEY])['daf:Berakhot:2a'];
 ok(
   'outline nests a step under its parent',

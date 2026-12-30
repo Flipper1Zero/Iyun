@@ -160,7 +160,19 @@
           <span id="reference" aria-live="polite">Loading…</span>
           <button id="next" title="Next section" aria-label="Next section">›</button>
         </div>
+        <div class="book-display">
+          <label for="bookView">Text</label>
+          <select id="bookView" disabled aria-describedby="bookViewHint">
+            <option value="both">Hebrew + English</option>
+            <option value="he">Hebrew</option>
+            <option value="en">English</option>
+            <option value="line">Tap for English</option>
+          </select>
+          <button type="button" id="inlineComments" aria-pressed="true" disabled>Inline commentary</button>
+          <small id="bookViewHint">Select a line to read its translation where available. Open Mefarshim for other commentaries.</small>
+        </div>
         <div class="reader-tools" role="toolbar" aria-label="Reader tools">
+          <button id="appsToggle" type="button" aria-haspopup="dialog" aria-controls="appsDrawer" aria-expanded="false" data-i18n="nav.tools">Study tools</button>
           <button id="findToggle" type="button" title="Find in this section ( / )">
             <span aria-hidden="true">⌕</span> <span data-i18n="tool.find">Find</span>
           </button>
@@ -289,16 +301,13 @@
       <button id="phraseNext" aria-label="Next phrase">›</button>
       <button id="phraseFold" class="strip-fold" type="button" aria-expanded="true" aria-controls="phraseText" aria-label="Hide the phrase bar">⌄</button>
     </div>
-    <button class="apps-fab" id="appsToggle" title="Apps" aria-label="Apps" aria-expanded="false">
-      ▦
-    </button>
-    <div class="apps-drawer" id="appsDrawer" hidden>
+    <dialog class="book-actions" id="appsDrawer" aria-labelledby="bookActionsTitle">
       <header>
-        <h2>Apps</h2>
-        <button id="appsClose" aria-label="Close apps">×</button>
+        <h2 id="bookActionsTitle" data-i18n="nav.tools">Study tools</h2>
+        <button type="button" id="appsClose" aria-label="Close study tools">×</button>
       </header>
       <div id="appsList"></div>
-    </div>
+    </dialog>
     <div class="tool-panel" id="toolPanel" hidden>
       <header>
         <h2 id="toolTitle">Tool</h2>
@@ -316,6 +325,7 @@
     >
       <div class="help-card">
         <h2>Keyboard shortcuts</h2>
+        <p>Choose a line first. Cite copies its reference, Share copies a link and Sheet adds it to your draft. Compare opens a second text. Live follows a group.</p>
         <dl>
           <dt>← →</dt>
           <dd>Next / previous line (Hebrew reads right to left)</dd>

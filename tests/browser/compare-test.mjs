@@ -203,6 +203,29 @@ try {
       height: 844,
     });
     await wait(1200);
+    await page.focus('#showReadings');
+    await page.keyboard.press('Enter');
+    await page.fill('#readingRef', 'sample passage');
+    await page.fill('#editionA', 'A');
+    await page.fill('#editionB', 'B');
+    await page.fill('#placeA', '1');
+    await page.fill('#placeB', '2');
+    await page.fill('#textA', 'א <img> ב');
+    await page.fill('#textB', 'א z ב');
+    await page.click('#compareReadings');
+    ok('the phone comparison renders literal text without overflow',
+      await page.$eval('#readings', (d) => d.scrollWidth <= d.clientWidth &&
+        !d.querySelector('img') && d.querySelector('ol').textContent.includes('<img>')));
+    await page.locator('#readingList button').first().click();
+    ok('jump selects the original reading',
+      await page.$eval('#textA', (t) => t.value.slice(t.selectionStart, t.selectionEnd) === '<img>'));
+    await page.fill('#textB', 'x');
+    ok('an edit clears the old comparison', !await page.textContent('#readingList'));
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('#textA').value);
+    ok('closing clears the texts and leaves the reader addresses alone',
+      !await page.inputValue('#textB') && !page.url().includes('sample') &&
+      await page.evaluate(() => document.activeElement.id === 'showReadings'));
     const cols = await page.$eval(
       '#panes',
       (e) => getComputedStyle(e).gridTemplateColumns.split(' ').length

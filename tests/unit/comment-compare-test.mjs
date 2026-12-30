@@ -27,6 +27,27 @@ ok('a one word headword needs more than a particle', C.key('אין') === '' && C
 ok('points and quote marks do not hide a match', C.key('לְאַתּוֹיֵי נָשִׁים') === C.key('לאתויי נשים'));
 ok('different second words do not pair', C.pairs([{ dh: 'שלש נשים', text: 'x' }], [{ dh: 'שלש עבדים', text: 'y' }]).length === 0);
 ok('empty or missing lists give no pairs', C.pairs([], []).length === 0 && C.pairs(null, undefined).length === 0 && C.pairs([{}], [{}]).length === 0);
+{
+  const a = { edition: 'A', place: '1', text: '📘 a b c b' };
+  const b = { edition: 'B', place: '2', text: '📘 a z c b g' };
+  const diff = (x, y) => C.collate('sample', { ...a, text: x }, { ...b, text: y }).changes;
+  const edits = diff(a.text, b.text);
+  ok('differences retain exact source spans and a trailing gap',
+    edits.length === 2 && edits[0][0].start === 5 && edits[0][1].text === 'z' &&
+    edits[1][0].start === a.text.length && edits[1][0].text === '' && edits[1][1].text === 'g');
+  ok('initial and internal gaps keep both locations',
+    diff('a b c', 'b')[0][1].start === 0 && diff('a c', 'a b c')[0][0].start === 2);
+  ok('only whitespace differences disappear',
+    !diff('a  b', 'a\nb').length && diff('א', 'אָ').length && diff('a!', 'a').length);
+  ok('multiple identical tokens have a consistent placement', diff('x x', 'x')[0][0].start === 2);
+  ok('reject missing references or locators and duplicate IDs',
+    C.collate(' ', a, b).error && C.collate('r', a, { ...b, place: '' }).error &&
+    C.collate('r', a, { ...b, edition: ' A ' }).error);
+  ok('bound both input length and alignment work',
+    C.collate('r', a, { ...b, text: 'x'.repeat(6001) }).error &&
+    C.collate('r', a, { ...b, text: 'x '.repeat(501) }).error &&
+    diff('x '.repeat(500), 'y '.repeat(500))[0][0].text.length === 999);
+}
 // real daf: the pairing only reads the text, so run it on the library's first tractate file when it is there
 const dir = path.join(root, 'texts/daf');
 const file = fs.existsSync(dir) ? fs.readdirSync(dir).find((f) => /\.json$/.test(f)) : null;
