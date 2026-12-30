@@ -403,6 +403,17 @@ try {
     await tab.locator('a[href="index.html#library"]:visible').first().click();
     await tab.waitForSelector('.library-picker #libraryTabs .active');
     await shot('library');
+    const shelves = tab.locator('.library-picker #libraryTabs');
+    if (width === 1440) ok('desktop shelves fit without scrolling sideways',
+      await shelves.evaluate(n => n.scrollWidth <= n.clientWidth + 1));
+    const firstShelf = shelves.locator('button').first();
+    await firstShelf.press('End');
+    ok('End reaches the last shelf without selecting it',
+      await shelves.evaluate(n => n.lastElementChild === document.activeElement && n.firstElementChild.getAttribute('aria-pressed') === 'true'));
+    await tab.keyboard.press('Home');
+    await tab.keyboard.press(lang === 'he' ? 'ArrowLeft' : 'ArrowRight');
+    ok('arrow keys follow the direction of the shelf list',
+      await shelves.evaluate(n => n.children[1] === document.activeElement));
     await tab.click('#libraryTabs [data-key=Chasidut]');
     await tab.fill('.library-picker input', 'Tanya');
     await tab.locator('.picker-body button').filter({ hasText: 'Likutei Amarim' }).click();

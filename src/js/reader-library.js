@@ -225,6 +225,23 @@
     };
     const tabs = node('div'), filter = node('input');
     tabs.id = 'libraryTabs';
+    tabs.setAttribute('role', 'group');
+    tabs.setAttribute('aria-label', panel.getAttribute('aria-label'));
+    tabs.onkeydown = event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const buttons = Array.from(tabs.children);
+      const at = buttons.indexOf(event.target);
+      if (at < 0) return;
+      const step = getComputedStyle(tabs).direction === 'rtl' ? -1 : 1;
+      let to;
+      if (event.key === 'Home') to = 0;
+      else if (event.key === 'End') to = buttons.length - 1;
+      else if (event.key === 'ArrowLeft') to = at - step;
+      else if (event.key === 'ArrowRight') to = at + step;
+      else return;
+      event.preventDefault();
+      buttons[(to + buttons.length) % buttons.length].focus();
+    };
     filter.type = 'search';
     filter.placeholder = 'Filter this shelf';
     filter.setAttribute('aria-label', filter.placeholder);

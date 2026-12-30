@@ -609,6 +609,16 @@ dialog.library-picker::backdrop { background:rgb(10 22 39 / 54%); }
 .library-picker #menuClose { width:44px; padding:0; text-align:center; }
 .library-picker #libraryTabs { display:flex; gap:6px; overflow-x:auto; flex:none; white-space:nowrap; padding:3px; }
 .library-picker #libraryTabs button { flex:none; }
+/* keep every shelf visible together on a wide screen and leave the book list room on phones */
+@media (min-width: 56rem) and (min-height: 40rem) {
+  .library-picker #libraryTabs { flex-wrap:wrap; max-height:30dvh; overflow:auto; }
+}
+.library-picker #libraryTabs button[aria-pressed=true] {
+  font-weight:700; text-decoration:underline; text-underline-offset:.2em;
+}
+.library-picker :is(button,a,input):focus-visible {
+  outline:2px solid currentColor; outline-offset:1px;
+}
 .library-picker .picker-body { overflow:auto; overscroll-behavior:contain; padding:4px; }
 .library-picker .picker-body div { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(11rem,100%),1fr)); gap:8px; }
 .library-picker .picker-body .numbers { grid-template-columns:repeat(auto-fill,minmax(4rem,1fr)); }
