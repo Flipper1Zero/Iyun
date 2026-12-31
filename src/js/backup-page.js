@@ -87,8 +87,9 @@
       if (file.size > window.IYUN_BACKUP.MAX_BYTES) throw new Error('That file is too large to be a study backup.');
       return file.text().then(function (text) {
         var report = window.IYUN_BACKUP.restore(localStorage, m, window.IYUN_BACKUP.parse(text)),
-          added = report.reduce(function (n, r) { return n + r.added; }, 0);
-        show(added ? 'Restored. Pages that were already open show it after a reload.' : 'Nothing new was in that file.', report.map(line).filter(Boolean));
+          added = report.reduce(function (n, r) { return n + r.added; }, 0),
+          left = report.some(function (r) { return r.kept || r.full || r.bad || r.blocked; });
+        show(added ? 'Restored. Pages that were already open show it after a reload.' : left ? 'Nothing was added.' : 'Nothing new was in that file.', report.map(line).filter(Boolean));
         if (added) window.dispatchEvent(new CustomEvent('iyun:words'));
       });
     });

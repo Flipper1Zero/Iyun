@@ -28,7 +28,7 @@ const made = (tool, x) => {
   return y;
 };
 const data = (id, text = 'text ' + id) => ({
-  'iyun.words.v1': J([{ id, form: 'אמר', head: 'אמר', gloss: text, at: 1 }]),
+  'iyun.words.v1': J([{ id, form: 'אמר ' + id, head: 'אמר', gloss: text, at: 1 }]),
   'iyun.sets.v1': J({ v: 1, sets: [{ id, title: text, updated: at, cards: [{ id: 'c1', t: 'א', d: 'one', star: true }] }] }),
   'iyun.lessons.v1': J([made('lesson', { id, title: text, blocks: [{ type: 'text', text: 'Hello' }] })]),
   'iyun.worksheets.v1': J([made('worksheet', { id, title: text, questions: [{ q: 'Who?', type: 'short', answer: 'A' }] })]),
@@ -159,5 +159,32 @@ check('damaged data here is left alone, and the backup says it is not in the fil
   assert(r.Lessons.blocked && r['Study sets'].blocked);
   assert.equal(s.getItem('iyun.lessons.v1'), '[{"id":');
   assert.equal(s.getItem('iyun.sets.v1'), '{"v":2,"boxes":[1]}');
+});
+check('a word with something else than text in it cannot break the list', () => {
+  const odd = { toString: 1, valueOf: 1 }, s = store();
+  B.restore(s, m, { keys: { 'iyun.words.v1': [{ id: 'h', head: 'x', form: 'x', gloss: odd, note: odd, def: odd, sense: odd, extra: odd }] } });
+  const list = m.words.store(s).list();
+  assert.equal(list[0].gloss, '');
+  m.words.search(list, { q: 'x' });
+  m.words.csv(list);
+});
+check('one word saved on two devices stays one word', () => {
+  const word = (id, gloss) => J([{ id, head: 'אמר', form: 'אמר', def: '', gloss, sense: '', at: 1 }]), s = store({ 'iyun.words.v1': word('a', 'said') });
+  assert.equal(B.restore(s, m, file(store({ 'iyun.words.v1': word('b', 'said') })))[0].same, 1);
+  assert.equal(B.restore(s, m, file(store({ 'iyun.words.v1': word('b', 'spoke') })))[0].kept, 1);
+  assert.equal(m.words.store(s).list().length, 1);
+});
+check('test results stay newest first, b/c weak cards are read from the newest', () => {
+  const run = (id, at) => ({ id, at, scope: 'all', total: 1, right: 1, missed: [], knownIds: [] }), s = store({ 'iyun.tests.v1': J([run('b', 20), run('a', 10)]) });
+  B.restore(s, m, file(store({ 'iyun.tests.v1': J([run('d', 30), run('c', 15)]) })));
+  assert.deepEqual(m.selftest.load(s).map((r) => r.id), ['d', 'b', 'c', 'a']);
+});
+check('an emptied chart is not counted, and a board this page cannot read is left alone', () => {
+  const s = store({ 'iyun.workspace.flow.v1': J({ 'book:a': [], 'book:b': [{ id: 'n', label: 'x' }] }) });
+  assert.equal(B.make(s, m, now).saved[0].n, 1);
+  assert.equal(B.restore(store(), m, file(s))[0].bad, 0);
+  const board = store({ 'iyun.board.v1': '[{"type":"shape"}]' });
+  assert(by(B.restore(board, m, file(store(data('a')))))['Teaching board'].blocked);
+  assert.equal(board.getItem('iyun.board.v1'), '[{"type":"shape"}]');
 });
 console.log('Study backup: ' + n + ' checks passed');

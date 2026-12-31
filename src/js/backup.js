@@ -20,6 +20,20 @@
       return load({ getItem: function () { return JSON.stringify(value); }, setItem: function () {} });
     };
   }
+  // words are read as they stand by the tool, so each field is checked here
+  function cleanWords(list) {
+    return list
+      .filter(function (w) { return w.id && w.id.length <= 80; })
+      .map(function (w) {
+        var out = { id: w.id, form: str(w.form, 80), head: str(w.head, 80), def: str(w.def, 300), gloss: str(w.gloss, 300), sense: str(w.sense, 40), exact: w.exact !== false, at: Number.isFinite(w.at) ? w.at : 0 };
+        if (typeof w.note === 'string' && w.note) out.note = w.note.slice(0, 500);
+        if (w.source) out.source = w.source;
+        return out;
+      });
+  }
+  function newest(field) {
+    return function (a, b) { return (Number(b && b[field]) || 0) - (Number(a && a[field]) || 0); };
+  }
   function cleanSets(value, sets) {
     return (obj(value) && Array.isArray(value.sets) ? value.sets : [])
       .map(function (s) {
@@ -86,7 +100,7 @@
   // kind: list joins by id up to max, wrap is a list inside an object, map joins by key, whole is one piece of work that cannot be joined
   function tools(m) {
     return [
-      { key: 'iyun.words.v1', name: 'My words', kind: 'list', max: m.words.MAX, clean: through(function (s) { return m.words.store(s).list(); }) },
+      { key: 'iyun.words.v1', name: 'My words', kind: 'list', max: m.words.MAX, clean: through(function (s) { return cleanWords(m.words.store(s).list()); }), twin: function (w) { return JSON.stringify([w.head, w.form, w.sense || '']); } },
       { key: 'iyun.sets.v1', name: 'Study sets', kind: 'wrap', field: 'sets', base: { v: 1 }, max: m.sets.MAX_SETS, clean: function (v) { return cleanSets(v, m.sets); } },
       { key: 'iyun.lessons.v1', name: 'Lessons', kind: 'list', max: 40, clean: through(m.lesson.load) },
       { key: 'iyun.worksheets.v1', name: 'Worksheets', kind: 'list', max: 40, clean: through(m.worksheet.load) },
@@ -94,19 +108,20 @@
       { key: 'iyun.journal.v1', name: 'Journal entries', kind: 'list', max: m.journal.MAX_ENTRIES, clean: through(m.journal.load) },
       { key: 'iyun.plans.v1', name: 'Learning plans', kind: 'list', max: 20, clean: through(m.plans.load) },
       { key: 'iyun.bechina.v1', name: 'Test preparation', kind: 'list', max: 30, clean: through(m.bechina.load) },
-      { key: 'iyun.tests.v1', name: 'Test yourself results', kind: 'list', max: 50, clean: through(m.selftest.load) },
+      { key: 'iyun.tests.v1', name: 'Test yourself results', kind: 'list', max: 50, clean: through(m.selftest.load), order: newest('at') },
       { key: 'iyun.verbs.score.v1', name: 'Verb practice scores', kind: 'map', clean: cleanScores },
       { key: 'iyun.workspace.flow.v1', name: 'Flowcharts', kind: 'map', clean: function (v) { return cleanCharts(v, m.flowchart); } },
       { key: 'iyun.board.v1', name: 'Teaching board', kind: 'whole', clean: through(m.board.load) },
       { key: 'iyun.board.sources.v1', name: 'Sources beside the board', kind: 'whole', clean: through(m.board.loadSources) },
-      { key: 'iyun.golem.v1', name: 'Saved conversations', kind: 'wrap', field: 'conversations', base: {}, max: 30, clean: cleanTalks },
+      { key: 'iyun.golem.v1', name: 'Saved conversations', kind: 'wrap', field: 'conversations', base: {}, max: 30, clean: cleanTalks, order: newest('created') },
     ];
   }
 
   function count(t, value) {
     if (t.kind === 'list') return Array.isArray(value) ? value.length : 0;
     if (t.kind === 'wrap') return obj(value) && Array.isArray(value[t.field]) ? value[t.field].length : 0;
-    if (t.kind === 'map') return obj(value) ? Object.keys(value).length : 0;
+    // a chart whose steps were all removed is stored as an empty list
+    if (t.kind === 'map') return obj(value) ? Object.keys(value).filter(function (k) { return !Array.isArray(value[k]) || value[k].length; }).length : 0;
     return Array.isArray(value) && value.length ? 1 : 0;
   }
 
@@ -174,7 +189,8 @@
       if (r.blocked) return void report.push(r);
       if (t.kind === 'whole') {
         var held = t.clean(here || []);
-        if (!incoming.length) r.bad = offered;
+        if (!held.length && here && here.length) r.blocked = true;
+        else if (!incoming.length) r.bad = offered;
         else if (!held.length) {
           r.added = 1;
           writes.push([t.key, JSON.stringify(incoming), raw]);
@@ -199,12 +215,19 @@
       var list = (t.kind === 'wrap' ? here && here[t.field] : here) || [],
         cleaned = Object.create(null),
         ids = Object.create(null),
+        twins = Object.create(null),
         extra = [];
       t.clean(here || (t.kind === 'wrap' ? {} : [])).forEach(function (x) { cleaned[x.id] = x; });
-      list.forEach(function (x) { if (obj(x)) ids[x.id] = 1; });
+      list.forEach(function (x) {
+        if (!obj(x)) return;
+        ids[x.id] = 1;
+        if (t.twin) twins[t.twin(x)] = x.id;
+      });
       incoming.forEach(function (x) {
-        if (ids[x.id]) {
-          if (same(cleaned[x.id], x)) r.same++;
+        // the same word saved on two devices has two ids and is still one word
+        var twin = t.twin && twins[t.twin(x)];
+        if (ids[x.id] || twin) {
+          if (same(Object.assign({}, cleaned[ids[x.id] ? x.id : twin], { id: 0, at: 0 }), Object.assign({}, x, { id: 0, at: 0 }))) r.same++;
           else r.kept++;
         } else if (list.length + extra.length >= t.max) r.full++;
         else {
@@ -217,6 +240,7 @@
       if (extra.length) {
         // words keeps its newest at the end and cuts from the front, the other lists start with the newest
         var joined = t.key === 'iyun.words.v1' ? extra.concat(list) : list.concat(extra);
+        if (t.order) joined = joined.slice().sort(t.order);
         var value = t.kind === 'wrap' ? Object.assign({}, t.base, here || {}) : joined;
         if (t.kind === 'wrap') value[t.field] = joined;
         writes.push([t.key, JSON.stringify(value), raw]);
