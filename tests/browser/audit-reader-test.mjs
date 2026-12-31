@@ -96,6 +96,32 @@ try {
     ok('Berachos has 125 amudim, not 133', /of 125 amudim/.test(seen), seen);
     await page.context().close();
   }
+  if (library) {
+    // a pointed verse is found from plain typing in the book reader too, in Search and in Find
+    const page = await open(1280, '/book.html?name=Bereishit&category=Tanach&ref=1');
+    await page.waitForFunction(() => document.querySelectorAll('.verse .word').length > 100, null, { timeout: 15000 });
+    const count = async (q) => {
+      await page.fill('#findInput', q);
+      return page.evaluate(() => ({ lines: document.querySelectorAll('.found-verse').length, words: [...document.querySelectorAll('.word.hit')].map((w) => w.textContent.replace(/[\u0591-\u05bd\u05bf-\u05c7]/g, '')) }));
+    };
+    await page.click('#findToggle');
+    const typed = await count('על פני');
+    ok('Find: על פני stands in 1:2, 1:20 and 1:29', typed.lines === 3, JSON.stringify(typed));
+    ok('the words of the phrase are marked and no others', typed.words.length > 0 && typed.words.every((w) => /^(על־פני|על|פני)$/.test(w)), typed.words.join(' '));
+    ok('Find with vowels and a maqaf finds the same verses', (await count('עַל־פְּנֵי')).lines === typed.lines);
+    ok('Find in English still works', (await count('God')).lines > 20);
+    await page.click('#findClose');
+    await page.click('#appsToggle');
+    await page.click('[data-workspace-tool="chipus"]');
+    await page.fill('#toolBody input', 'על פני');
+    const listed = await page.locator('#toolBody button').allInnerTexts();
+    ok('Search in the tools lists the same verses', listed.map((t) => parseInt(t)).join() === '2,20,29', listed.join(' | '));
+    await page.click('#toolClose');
+    await page.locator('#vowels').evaluate((v) => v.click());
+    const bare = await page.locator('.verse[data-segment="1"]').innerText();
+    ok('without vowels the maqaf still parts the words', /על־פני/.test(bare) && !/[\u0591-\u05bd\u05bf-\u05c7]/.test(bare), bare);
+    await page.context().close();
+  }
 } finally {
   await b.close();
   srv.kill();

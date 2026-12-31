@@ -7,20 +7,13 @@
   var $ = function (id) {
     return document.getElementById(id);
   };
-  var NIKUD = /[֑-ׇ]/g;
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
     if (text != null) e.textContent = text;
     return e;
   }
-  // search ignores vowel points, cantillation, quote marks and case, so typing plain letters still matches
-  function norm(s) {
-    return (s || '')
-      .replace(NIKUD, '')
-      .replace(/[׳״"']/g, '')
-      .toLowerCase();
-  }
+  var T = window.IYUN_SEARCH_TEXT;
   // commentary text can arrive as nested arrays, flatten it to a list of non-empty strings
   function flat(v, out) {
     out = out || [];
@@ -155,17 +148,22 @@
   }
   function runFind() {
     clearFind();
-    var q = norm($('findInput').value.trim());
+    var q = T.plain($('findInput').value);
     if (!q) return;
     B.segments.forEach(function (s, i) {
-      if (norm(s.he).indexOf(q) >= 0 || norm(s.en).indexOf(q) >= 0) found.push(i);
+      if (T.plain(s.he).indexOf(q) >= 0 || T.plain(s.en).indexOf(q) >= 0) found.push(i);
     });
     found.forEach(function (i) {
       var row = document.querySelector('.verse[data-segment="' + i + '"]');
       if (row) row.classList.add('found-verse');
     });
+    var rows = {};
     B.words().forEach(function (w) {
-      if (norm(w.textContent).indexOf(q) >= 0) w.classList.add('hit');
+      (rows[w.dataset.segment] = rows[w.dataset.segment] || []).push(w);
+    });
+    found.forEach(function (i) {
+      var row = rows[i] || [];
+      T.hits(row.map(function (w) { return w.textContent; }), q).forEach(function (n) { row[n].classList.add('hit'); });
     });
     $('findCount').textContent = found.length
       ? found.length + (found.length === 1 ? ' line' : ' lines')

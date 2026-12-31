@@ -178,6 +178,7 @@ var PRECACHE = [
   'gemara.js',
   'text-layers.js',
   'daf-loader.js',
+  'search-text.js',
   'study-tools.js',
   'progress.js',
   'reading-progress.js',

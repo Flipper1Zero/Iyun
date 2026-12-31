@@ -220,6 +220,7 @@
       'gemara.js',
       'reading-progress.js',
       'chazarah.js',
+      'search-text.js',
       'study-tools.js',
     ].forEach(warm);
     // these fetches do not depend on each other, so they start together to save a round trip
@@ -389,6 +390,7 @@
     await load('reading-progress.js');
     // the reader only makes cards, the review page loads the full scheduler when its needed
     await load('chazarah.js');
+    await load('search-text.js');
     await load('study-tools.js');
     window.dispatchEvent(new Event('iyun:tour-ready'));
   }
