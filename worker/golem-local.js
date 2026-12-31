@@ -31,7 +31,7 @@ function configured({ env = {}, publicOnly, host, peer }) {
 // true when a slice starts and ends between words
 const whole = (text, start, end) => !(inWord.test(text.charAt(start - 1)) && inWord.test(text.charAt(start))) && !(inWord.test(text.charAt(end)) && inWord.test(text.charAt(end - 1)));
 
-// from Bava Batra 29b on and on Pesachim 121b the page has Rashbam where Rashi stands elsewhere, and the text says so
+// from Bava Batra 29b on and on Pesachim 121b the page has Rashbam where Rashi stands elsewhere, and the place says so
 const placeOf = (d, tractate, field) => tractate + ' ' + d.dafEn + ', ' + (d.rashiName === 'RASHBAM' ? E.place(field).replace(/^Rashi/, 'Rashbam') : E.place(field));
 
 // the reader sends places and never words, the words are always read here from the text, returns null when any place is wrong
@@ -49,7 +49,7 @@ function evidence(pages, places) {
     const text = m[1] ? d[m[1]] : d[m[2]] && d[m[2]][m[3]] && d[m[2]][m[3]][m[4]];
     if (typeof text !== 'string' || !Number.isInteger(p.start) || !Number.isInteger(p.end) || p.start < 0 || p.end <= p.start || p.end > text.length) return null;
     if (p.end - p.start > LIMITS.pieceChars || !whole(text, p.start, p.end) || !text.slice(p.start, p.end).trim()) return null;
-    out.push({ id: 'E' + (out.length + 1), tractate, daf: p.daf, field: p.field, start: p.start, end: p.end, place: placeOf(d, tractate, p.field), text: text.slice(p.start, p.end) });
+    out.push({ id: 'E' + (out.length + 1), tractate, daf: p.daf, field: p.field, start: p.start, end: p.end, rashbam: d.rashiName === 'RASHBAM', place: placeOf(d, tractate, p.field), text: text.slice(p.start, p.end) });
   }
   return out;
 }
@@ -63,12 +63,12 @@ function find(text, words) {
 // how each tractate is written in English, the title is the one the library uses
 const TRACTATES = Object.freeze({
   Berakhot: "b(?:e|['’])?ra(?:ch|kh)[ou][ts]h?",
-  Shabbat: "shabb?(?:at|os|as|ath)",
+  Shabbat: "shabb?(?:at|os|as|ath|es|is|us)",
   Eruvin: "ei?ru[vb]in",
   Pesachim: "(?:pesa(?:ch|h|kh)im|psachim)",
   Yoma: "yoma",
   Sukkah: "su[ck]{1,2}ah?",
-  Beitzah: "bei?t?zah?",
+  Beitzah: "bei?t?[sz]{1,2}ah?",
   "Rosh Hashanah": "rosh ha-?shan+ah?",
   Taanit: "ta['’]?ani[ts]h?",
   Megillah: "megill?ah?",
@@ -80,9 +80,9 @@ const TRACTATES = Object.freeze({
   Nazir: "nazir",
   Sotah: "sotah?",
   Gittin: "git+in",
-  Kiddushin: "kid+ushin",
+  Kiddushin: "[kq]id+ushin",
   "Bava Kamma": "ba[vb]a kam+a",
-  "Bava Metzia": "ba[vb]a me(?:tz|z)iah?",
+  "Bava Metzia": "ba[vb]a m(?:e|')?(?:tz|z|ts)iah?",
   "Bava Batra": "ba[vb]a ba[ts]ra",
   Sanhedrin: "sanhedrin",
   Makkot: "mak+o[ts]h?",
@@ -93,9 +93,9 @@ const TRACTATES = Object.freeze({
   Menachot: "mena(?:ch|h|kh)o[ts]h?",
   Chullin: "(?:ch|h)ul+in",
   Bekhorot: "be(?:ch|kh)oro[ts]h?",
-  Arakhin: "ara(?:ch|kh)in",
+  Arakhin: "(?:ara|er)(?:ch|kh)in",
   Temurah: "temurah?",
-  Keritot: "(?:kerito[ts]h?|kerisos)",
+  Keritot: "ke?r(?:ei|i)[ts][ou][ts]h?",
   Meilah: "me['’]?ilah?",
   Tamid: "tamid",
   Niddah: "nid+ah?",
@@ -105,7 +105,16 @@ const WORKS = "shekalim|yerushalmi|tosefta|zohar|rambam|ramban|rif|rosh|rashba|r
 const NAMED = '(' + Object.values(TRACTATES).join('|') + '|' + WORKS + ')';
 const IS = Object.fromEntries(Object.entries(TRACTATES).map(([title, spelled]) => [title, new RegExp('^(?:' + spelled + ')$', 'iu')]));
 const JOIN = "[\\s,(]*(?:(?:tractate|masekhet|maseches|daf|page|folio|amud|on|at)[\\s,(]+)*";
-const BEFORE = new RegExp('(?<!\\p{L})' + NAMED + JOIN + '$', 'iu'), AFTER = new RegExp('^\\)?,?\\s*(?:of|in)\\s+(?:tractate\\s+)?' + NAMED + '(?!\\p{L})', 'iu');
+const MASECHET = '(?:(?:tractate|masekhet|masechet|maseches)\\s+)?';
+const BEFORE = new RegExp('(?<!\\p{L})' + NAMED + JOIN + '$', 'iu');
+// "3a of Yoma" and "3a, Yoma." but not the next place in "3a, Yoma 4b"
+const AFTER = new RegExp('^\\)?(?:,?\\s*(?:of|in)\\s+' + MASECHET + NAMED + '(?!\\p{L})|,\\s*' + MASECHET + NAMED + '(?=\\s*(?:[.;:)]|$)))', 'iu');
+// "Yerushalmi Shabbat 3a" and "Rif on Shabbat 3a" are pages of another work
+const WORK = new RegExp('(?<!\\p{L})(?:' + WORKS + ')' + JOIN + '$', 'iu');
+// "a sukkah on 2a" is a word and not the tractate
+const ARTICLE = /(?<!\p{L})an?\s+$/iu;
+const ONLY_WORK = new RegExp('^(?:' + WORKS + ')$', 'iu');
+const LIST = /^\s*(?:[,;&–-]|and|or|to|through)+\s*(?:(?:and|or|on)\s+)?$/iu;
 const SPELLED = /(?<!\p{L})(?:daf|page|folio|chapter|siman|perek)\s+(?:number\s+)?(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\p{L}+teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?!\p{L})/iu;
 // a small count of something in the text is not a place
 const COUNTED = /^\s(?:more\s+|different\s+|other\s+)?(?:words?|opinions?|views?|reasons?|answers?|questions?|times?|things?|cases?|hours?|watches|days?|nights?|people|parts?|steps?|blessings?)(?!\p{L})/iu;
@@ -116,16 +125,27 @@ function strayPlace(text, used) {
   // the name of a cited piece is repeated by honest models, the "comment 21" in it is right
   for (const x of used) if (x.place) text = text.split(x.place).join(' ');
   // true when a work is named and no cited piece of this page is from it
-  const elsewhere = (name, daf) => !!name && !used.some((x) => (!daf || x.daf === daf) && IS[x.tractate || 'Berakhot'].test(name[1]));
+  const elsewhere = (name, daf) => !!name && !used.some((x) => (!daf || x.daf === daf) && IS[x.tractate || 'Berakhot'].test(name));
+  let last = null;
+  // the name a number stands under, "Yoma 2a and 3a" is Yoma twice
+  const nameOf = (before) => {
+    const m = BEFORE.exec(before);
+    if (!m) return last && LIST.test(before.slice(last.end)) ? last.name : '';
+    const head = before.slice(0, m.index);
+    if (WORK.test(head)) return 'another work';
+    return ARTICLE.test(head) && !ONLY_WORK.test(m[1]) ? '' : m[1];
+  };
   for (const m of text.matchAll(/\p{Nd}+/gu)) {
     const before = text.slice(0, m.index), after = text.slice(m.index + m[0].length);
     if (/^\d$/.test(m[0]) && (/(?:^|[\n.:;]\s*|\s)\(?$/.test(before) && /^\)\s/.test(after) || /(?:^|\n)\s*$/.test(before) && /^\.\s/.test(after))) continue;
-    if (/^\d{1,2}$/.test(m[0]) && COUNTED.test(after) && !elsewhere(BEFORE.exec(before))) continue;
+    if (/^\d{1,2}$/.test(m[0]) && COUNTED.test(after) && !elsewhere(nameOf(before))) continue;
     const side = /^\s?([ab])(?![\p{L}\p{N}])/iu.exec(after);
     const daf = side && m[0] + side[1].toLowerCase();
     if (!side || !used.some((x) => x.daf === daf)) return true;
     // the right page of another work is a wrong place too
-    if (elsewhere(BEFORE.exec(before), daf) || elsewhere(AFTER.exec(after.slice(side[0].length)), daf)) return true;
+    const name = nameOf(before), next = AFTER.exec(after.slice(side[0].length));
+    if (elsewhere(name, daf) || elsewhere(next && (next[1] || next[2]), daf)) return true;
+    last = { name, end: m.index + m[0].length + side[0].length };
   }
   return false;
 }
@@ -158,8 +178,8 @@ function check(reply, pieces) {
       if (HEBREW.test(words) && !used.some((x) => find(x.text, words) >= 0)) return abstain('hebrew-not-in-source');
     }
     if (strayPlace(text, used)) return abstain('unknown-source');
-    // Rashbam's words are easily given to Rashi, whose column they are in
-    if (/(?<!\p{L})rashi(?!\p{L})/iu.test(text) && used.some((x) => / Rashbam,/.test(' ' + x.place)) && !used.some((x) => / Rashi,/.test(x.place))) return abstain('wrong-author');
+    // Rashbam's words are easily given to Rashi, whose column they are in, a true mention of Rashi beside them is refused too
+    if (/(?<!\p{L})rashi(?!\p{L})/iu.test(text) && used.some((x) => x.rashbam) && !used.some((x) => / Rashi,/.test(x.place))) return abstain('wrong-author');
     parts.push({ text, cites });
   }
   return { status: 'answer', label: LABEL, parts };

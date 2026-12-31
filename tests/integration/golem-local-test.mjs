@@ -78,6 +78,17 @@ is(G.check(part('Rashi explains it.', first), rashbam).reason, 'wrong-author');
 is(G.check(part('Rashbam explains it.', first), rashbam).status, 'answer');
 is(G.check(part('Rashi explains it.', first), inT('Yoma', 'rashi[0].text', d.rashi[0].text.length)).status, 'answer');
 
+is(G.check(part('Rashi explains it.'), inT('Bava Batra')).reason, 'wrong-author', 'also when only the Gemara of that page is cited');
+const on = (tractate, daf = '3a') => ({ tractate, daf, place: tractate + ' ' + daf + ', Gemara' });
+for (const bad of ['The Yerushalmi Shabbat 3a says so.', 'Tosefta Shabbat 3a', 'Rif on Shabbat 3a', 'Rosh, Shabbat 3a', 'Yerushalmi, Shabbos daf 3a', '3a, Yoma', '3a in Masekhet Yoma', 'Shabbat 2a and 3a', 'Bava Metsia 3a', 'Erchin 3a', 'Kerisus 3a', 'Qiddushin 3a', 'Besah 3a', 'the Rif 3a', 'a Tosefta 3a'])
+  is(G.strayPlace(bad, [on('Shabbat')]), true, bad);
+is(G.strayPlace('Yerushalmi Berakhot 3a', [on('Berakhot')]), true);
+is(G.strayPlace('Shabbat 2a and 3a', [on('Shabbat', '2a'), on('Berakhot')]), true, 'the second page is of the first tractate');
+for (const good of ['Shabbat 3a', 'Shabbes 3a', '3a, Shabbat.', '3a in Masekhet Shabbat', 'a sukkah on 3a', 'a nazir at 3a', 'Shabbat 3a and Shabbat 3a', 'Shabbat 3a, and 3a'])
+  is(G.strayPlace(good, [on('Shabbat')]), false, good);
+is(G.strayPlace('Shabbat 2a and 3a', [on('Shabbat', '2a'), on('Shabbat')]), false);
+is(G.strayPlace('Berakhot 3a, Yoma 3a and Yoma 3a', [on('Berakhot'), on('Yoma')]), false);
+
 // only this computer
 for (const u of ['http://127.0.0.1:9/x', 'http://[::1]:9/x']) is(!!G.endpoint(u), true);
 for (const u of [undefined, '', 'https://127.0.0.1/', 'http://localhost:9/', 'http://10.0.0.1/', 'http://example.test/', 'http://127.0.0.1.example.test/', 'http://a:b@127.0.0.1/', 'http://127.0.0.1/?k=1', 'file:///etc/hosts']) is(G.endpoint(u), null, String(u));

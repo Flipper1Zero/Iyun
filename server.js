@@ -1528,12 +1528,14 @@ function localGolemPages() {
 let libraryTractate = null;
 function localGolemText(tractate) {
   if (tractate === 'Berakhot') return localGolemPages();
-  if (libraryTractate && libraryTractate.tractate === tractate) return libraryTractate.dapim;
   try {
     const file = JSON.parse(fs.readFileSync(path.join(staticRoot, 'texts/names.json'), 'utf8')).dafs[tractate];
-    const data = JSON.parse(fs.readFileSync(path.join(staticRoot, 'texts/daf', path.basename(file) + '.json'), 'utf8'));
+    const from = path.join(staticRoot, 'texts/daf', path.basename(file) + '.json'), changed = fs.statSync(from).mtimeMs;
+    // read again after the library is rebuilt, the reader shows the new words then
+    if (libraryTractate && libraryTractate.from === from && libraryTractate.changed === changed) return libraryTractate.dapim;
+    const data = JSON.parse(fs.readFileSync(from, 'utf8'));
     if (data.tractate !== tractate || !Array.isArray(data.dapim)) return null;
-    libraryTractate = data;
+    libraryTractate = { from, changed, dapim: data.dapim };
     return data.dapim;
   } catch {
     return null;
