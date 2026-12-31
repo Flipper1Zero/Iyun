@@ -11,6 +11,8 @@
 | **1** daf tractate | Tamid: Rashi and Tosafot sentences state no license, so the whole tractate is withheld by `allow-nc` | same run |
 The difference 196 - 178 = 18 is library growth/rebuild (more books built, the Tamid-style daf layers, and editions whose source changed), not a change in the rule. Both numbers are "unknown Hebrew license" counts, not "copyright-protected" counts: most of these works are old and probably public domain, but the *digitization's* license is unconfirmed.
 
+Update 2026-12-31: most of the empty strings were a fault of our build, not of the source. The export index drops characters from some edition names, so the license was never looked up. With the lookup fixed, `allow-nc` holds 186 books instead of 217, on a library of 2,343.
+
 Researched 2026-12-13 (public pages only, via WebFetch/WebSearch). Research notes, not legal advice.
 Input: scratchpad `unknown.json` (99 editions, 196 books; counts below come from it).
 Rules used: nothing is assumed to be permitted. "UNCONFIRMED" = I could not read a primary statement. Fetch tools
