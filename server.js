@@ -14,6 +14,8 @@ const stateKeys = require('./worker/state-keys.js');
 const { isSyncKey, overQuota } = stateKeys;
 const notesStore = require('./worker/notes-store.js');
 const reviewAccess = require('./worker/review-access.js');
+const golemLocal = require('./worker/golem-local.js');
+const golemEvidence = require('./src/js/golem-evidence.js');
 const { clientPath } = require('./scripts/lib/client-paths.cjs');
 const shiur = require('./src/js/shiur.js');
 const scrypt = promisify(crypto.scrypt),
@@ -402,6 +404,9 @@ async function api(req, res, url) {
   if (pathname === '/api/admin/reviewers') return adminReviewers(req, res, method);
   const adminSheetRoute = /^\/api\/admin\/sheets\/([0-9a-f]{12,40})$/.exec(pathname);
   if (adminSheetRoute && method === 'POST') return moderateSheet(req, res, adminSheetRoute[1]);
+
+  // the model on this computer, before the sign-in check so a server with it off gives nothing away
+  if (pathname === '/api/golem/local') return askLocalGolem(req, res, method);
 
   const u = requireUser(req, res);
   if (!u) return;
@@ -1499,6 +1504,27 @@ async function publishLive(req, res, u) {
   return send(res, 200, { ok: true });
 }
 
+// one tester asks a model on this same computer about exact places in the bundled text, nothing is stored or logged
+let checkedPages = null;
+function localGolemPages() {
+  if (checkedPages) return checkedPages;
+  const bytes = fs.readFileSync(path.join(root, 'src/js/daf-data.js'));
+  if ('sha384-' + crypto.createHash('sha384').update(bytes).digest('base64') !== golemEvidence.integrity) throw bad('The text could not be checked.');
+  const box = { window: {} };
+  require('node:vm').runInNewContext(bytes.toString('utf8'), box);
+  return (checkedPages = box.window.IYUN_DAFS);
+}
+async function askLocalGolem(req, res, method) {
+  const nothing = () => error(res, 404, 'API route not found.');
+  const on = () => golemLocal.configured({ env: process.env, publicOnly, host, peer: req.socket.remoteAddress });
+  if (method !== 'POST' || !on()) return nothing();
+  const u = user(req);
+  if (!u || u.id !== process.env.IYUN_GOLEM_LOCAL_TESTER_ID) return nothing();
+  const input = await body(req);
+  if (!limiter('golem-local:' + u.id, 30, 3600e3)) return error(res, 429, 'You have asked a lot of questions this hour. Try again in a little while.');
+  const out = await golemLocal.answer({ pages: localGolemPages(), env: process.env, input });
+  return out.error ? error(res, 400, out.error) : send(res, 200, out);
+}
 // answers a question about a passage with openai, needs OPENAI_API_KEY on the server
 async function askAi(req, res, u) {
   if (!process.env.OPENAI_API_KEY) return error(res, 503, 'AI is not configured on this server.');
