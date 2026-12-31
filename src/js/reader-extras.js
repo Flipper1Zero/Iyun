@@ -330,6 +330,14 @@
         body.replaceChildren();
         var heNode = rec.he,
           enNode = rec.en;
+        if (rec.at === 'apart') {
+          body.appendChild(el('h3', 'comment-ref', commentatorName(title) + ' on ' + B.displayName));
+          body.appendChild(el('p', 'comment-note', 'This commentary has its own order and does not follow the daf.'));
+          var link = el('a', null, 'Open it');
+          link.href = 'book.html?name=' + encodeURIComponent(title) + '&category=Talmud';
+          body.appendChild(link);
+          return;
+        }
         // these count their comments through the section, so entry 3 is not the one on line 3 (scripts/lib/comment-places.mjs)
         var whole = rec.at === 'section', placed = Array.isArray(rec.at);
         function pick(node, line) {

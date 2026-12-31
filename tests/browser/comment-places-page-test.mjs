@@ -69,6 +69,17 @@ try {
   const mine = flat(sections('Magen Avraham')[ms].filter((_, k) => ma[ms][k] === 0));
   await show(mine.length);
   ok("the Magen Avraham stands on the first se'if of Orach Chayim, " + mine.length, (await drawn()).join() === mine.join(), String((await drawn()).length));
+  await open('Yevamot', 'Talmud', '2a', 'Ritva on Yevamot');
+  const ritva = flat(sections('Ritva on Yevamot')[2]);
+  await show(ritva.length);
+  ok('the Ritva is shown for the whole daf, ' + ritva.length, (await drawn()).join() === ritva.join(), String((await drawn()).length));
+  await page.selectOption('#commentSelect', 'Rosh on Yevamot');
+  const link = page.locator('#commentBody a');
+  await link.waitFor();
+  ok('the third chapter of the Rosh does not stand on 2a', (await drawn()).length === 0 && /does not follow the daf/.test(await page.locator('#commentBody').innerText()));
+  await link.click();
+  await page.waitForFunction(() => document.querySelectorAll('.verse, .bk-row').length > 0);
+  ok('and can be opened from there', /Rosh/.test(decodeURIComponent(page.url())) && /Rosh/.test(await page.title()), page.url() + ' ' + (await page.title()));
   ok('no script errors', !errors.length, errors.join(' | '));
 } finally {
   await browser?.close();

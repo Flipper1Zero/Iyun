@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { marksOf, commentPlaces } from '../../scripts/lib/comment-places.mjs';
+import { marksOf, commentPlaces, dafPlaces } from '../../scripts/lib/comment-places.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 let n = 0;
 const ok = (name, value, detail = '') => { assert.ok(value, name + ': ' + detail); n++; console.log('  ✓ ' + name); };
@@ -29,6 +29,13 @@ is('letters are not used in a section with another count', commentPlaces('Mishna
 is('there a comment goes by the letter it opens with', commentPlaces('Mishnah Berurah', oc0, [['(א) a', 'more of a', '(ב) b', '(ג) c'], ['d']], lettered), [[0, null, 1, 1], [0]]);
 is('a mark without its first quote is read', marksOf([['<i data-commentator=Mishnah Berurah" data-label="א">']]).get('Mishnah Berurah')[0].at, [0]);
 is('letters above ten', marksOf([[letters('טו', 'קכ״ג')]]).get('Mishnah Berurah')[0].at.map((l, k) => k + 1).filter(Boolean), [15, 123]);
+
+const daf = ['2a', '2b', '3a'];
+is('a commentary with a list for each line of the daf follows the lines', dafPlaces('Rashi on Shabbat', daf, daf, [[], [], [['a'], []], [['b']]]), null);
+is('one that counts through the daf is shown for the daf', dafPlaces('Ritva on Shabbat', daf, daf, [[], [], ['a', 'b'], ['c']]), 'section');
+is('one by chapter or siman does not stand on a daf', [['1a', '1b', '2a'], ['1b', '2a'], ['Text, 1']].map((ids) => dafPlaces('Korban Netanel on Shabbat', daf, ids, [['a']])), ['apart', 'apart', 'apart']);
+is('nor the Rosh where its first chapters are empty', dafPlaces('Rosh on Shevuot', daf, ['2a', '2b'], [[], [], ['a']]), 'apart');
+is('a book that is not a tractate is left to the other rules', dafPlaces('Rashi on Genesis', ['1', '2'], ['1', '2'], [['a']]), null);
 
 const file = path.join(root, 'texts/names.json');
 if (fs.existsSync(file)) {
@@ -75,6 +82,12 @@ if (fs.existsSync(file)) {
   ok('in no siman do the comments fit better a place or more away', !moved.length, moved.join(', '));
   ok('the Yachin and the Kaf HaChayim are shown by section', ['Yachin on Mishnah Berakhot', 'Kaf HaChayim on ' + oc].every((t) => book(t).at === 'section'));
   ok('those that follow the lines are left as they were', ['Rashi on Genesis', 'Bartenura on Mishnah Berakhot', 'Metzudat David on Joshua', 'Mesorat HaShas on Tractate Avadim', 'Mesorat HaShas on Tractate Tzitzit', "Gra's Nuschah on Tractate Kallah", "Haggahot R' Yeshaya Berlin on Tractate Semachot"].every((t) => !('at' in book(t))));
+  const at = (t) => book(t).at;
+  is('on real tractates', ['Rashi on Yevamot', 'Tosafot on Yevamot', 'Rashbam on Bava Batra', 'Ritva on Yevamot', 'Rashba on Yevamot', 'Korban Netanel on Yevamot', 'Rosh on Yevamot', 'Rosh on Shevuot'].map((t) => at(t) ?? null), [null, null, null, 'section', 'section', 'apart', 'apart', 'apart']);
+  if (fs.existsSync(path.join(root, 'texts/commentary-index.json'))) {
+    const listed = Object.values(JSON.parse(fs.readFileSync(path.join(root, 'texts/commentary-index.json'), 'utf8'))).flat().map((x) => x.t);
+    ok('the daf reader lists none that does not follow the daf, of ' + listed.length, listed.length > 300 && listed.every((t) => at(t) !== 'apart'), listed.filter((t) => at(t) === 'apart').join(', '));
+  }
   // one that is numbered through the section and is not known here would be put on wrong lines
   const unknown = [];
   for (const [b, list] of Object.entries(names.commentaries)) {

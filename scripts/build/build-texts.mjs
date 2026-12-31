@@ -11,7 +11,7 @@ import { findEdition, statedLicense } from '../lib/edition-lookup.mjs';
 import { choosePinnedHebrew, validatePinnedHebrew } from './library-edition-pins.mjs';
 import { repairEntries, buildRepair } from '../lib/edition-repair.mjs';
 import { expandCollectionChildren, getUnavailableReason } from '../lib/collection-children.mjs';
-import { marksOf, commentPlaces, UNNAMED_BASE } from '../lib/comment-places.mjs';
+import { marksOf, commentPlaces, dafPlaces, UNNAMED_BASE } from '../lib/comment-places.mjs';
 import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
 import { stripHtmlResidue, stripFootnotes, stripStuckNoteNumbers } from '../lib/text-residue.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
@@ -730,14 +730,17 @@ for (const [base, list] of Object.entries(UNNAMED_BASE))
   if (built[base]) (commentaries[base] = commentaries[base] || []).push(...list.filter((t) => built[t]));
 // the line of each comment that is numbered through its section, written once both books are there
 let placedBooks = 0;
-for (const [base, list] of Object.entries(commentaries))
+const idsOf = (rec) => (rec.outline || []).map((o) => o.id);
+for (const [base, list] of Object.entries(commentaries)) {
+  const baseIds = idsOf(JSON.parse(fs.readFileSync(path.join(outDir, 'b', built[base] + '.json'), 'utf8')));
   for (const t of list) {
     const file = path.join(outDir, 'b', built[t] + '.json'), rec = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const at = rec.parts ? null : commentPlaces(t, base, rec.he, marks.get(base));
+    const at = rec.parts ? null : dafPlaces(t, baseIds, idsOf(rec), rec.he) || commentPlaces(t, base, rec.he, marks.get(base));
     if (!at) continue;
     fs.writeFileSync(file, JSON.stringify({ ...rec, at }));
     placedBooks++;
   }
+}
 console.log('commentaries numbered through the section', placedBooks);
 // readable aliases, 'genesis' maps to the hashed file name, so the site can link to texts/b/genesis.json
 const aliases = {};
