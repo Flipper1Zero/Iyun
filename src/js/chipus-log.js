@@ -69,7 +69,7 @@
       var section = el('section', 'chipus');
       root.append(section);
 
-      var note = el('p', 'study-answer-label', 'AI-assisted explanation · check it against the original text');
+      var note = el('p', 'study-answer-label', 'Leviathan · AI-assisted explanation · check it against the original text');
       var picker = el('select', 'ws-field');
       picker.setAttribute('aria-label', 'Conversation');
       var bar = el('div', 'ws-toolbar');
@@ -99,7 +99,7 @@
       var exportBtn = tool('Save as text', function () {
         if (!current || !current.turns.length) return;
         var text = current.label + '\n\n' + current.turns.map(function (t) {
-          return 'Q: ' + t.q + '\nA (AI-assisted, check against the source): ' + t.a;
+          return 'Q: ' + t.q + '\nLeviathan (AI-assisted, check against the source): ' + t.a;
         }).join('\n\n');
         var url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
         var a = el('a');
@@ -180,7 +180,7 @@
           var q = el('p', 'chipus-q');
           q.append(el('strong', null, 'You asked'), document.createTextNode(' ' + t.q));
           var a = el('div', 'chipus-a');
-          a.append(el('small', 'study-answer-label', 'AI-assisted explanation'), el('p', null, t.a));
+          a.append(el('small', 'study-answer-label', 'Leviathan · AI-assisted explanation'), el('p', null, t.a));
           item.append(q, a);
           log.append(item);
         });
