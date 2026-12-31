@@ -60,7 +60,7 @@ Sefaria contact: not verified. Sefaria's help center (https://help.sefaria.org) 
 
 | Edition | Books | Underlying work | Digitization terms | Recommendation | Open question |
 |---|---|---|---|---|---|
-| Radak on Nach (source sefaria.org) | 21 (Amos, Ezekiel, Habakkuk, ...) | Radak d. c.1235: PD. | UNCONFIRMED (no license field) | Ship after owner action. | What base edition and which license does Sefaria's own typed Radak carry? |
+| Radak on Nach (source sefaria.org) | 23, with the added part of I and II Chronicles | Radak d. c.1235: PD. | Sefaria's own record says Public Domain for the same edition name and source, compared 2026-12-31. The export still says unknown. | **Cleared by the owner 2026-12-31**, see `scripts/rights-overrides.json`. | Which printed edition was typed is still not known. |
 | Radak on Genesis, "Sefaria Vocalized Edition" | 1 | PD | Vocalization by Sefaria/partner; UNCONFIRMED | Ship after owner action; fall back to unvocalized text if refused. | Who vocalized it and under what license? |
 | Radak on I/II Chronicles, Critical edition Yitzhak Berger 2003/2007 | 2 | Radak PD; Berger's critical edition is a modern scholarly edition, protected. | UNCONFIRMED | Withhold until Sefaria shows a license. | Did Berger grant Sefaria a license (and which)? |
 | Ritva on Sukkah (Friedlander ed.); Shita Mekubetzet on Ketubot; Yad Ramah on Bava Batra; Teshuvot HaRadbaz vol 3; Teshuvot haRashba I | 5 | PD works; modern editors possible (Friedlander edition UNCONFIRMED). | UNCONFIRMED | Ship after owner action; Ritva on Sukkah as withhold-until-confirmed. | As above. |
