@@ -394,7 +394,10 @@ self.addEventListener('fetch', function (e) {
           return res;
         })
         .catch(function () {
-          return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+          // this release's own page first, a saved book or tractate may hold the page of an older one
+          return caches.match(req, { ignoreSearch: true, cacheName: SHELL }).then(function (hit) {
+            return hit || caches.match(req, { ignoreSearch: true });
+          }).then(function (hit) {
             return (
               hit ||
               new Response(OFFLINE, {
