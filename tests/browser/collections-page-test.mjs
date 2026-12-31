@@ -93,6 +93,19 @@ try {
   await other.getByRole('button', { name: 'Save passage' }).click();
   ok('a passage saved in another tab appears', await page.waitForFunction(() => document.getElementById('collectionList').textContent.includes('From another tab'), null, { timeout: 5000 }).then(() => true, () => false));
 
+  // a name being typed is kept
+  await page.locator('.collection summary').evaluateAll((all) => all.forEach((s) => (s.parentNode.open = true)));
+  await page.getByRole('button', { name: 'Rename Zmanim' }).click();
+  await page.getByLabel('New name').fill('Half typed');
+  await page.getByRole('button', { name: /^Remove .* from From another tab/ }).click();
+  ok('a name being typed stays when something else changes', (await page.getByLabel('New name').inputValue().catch(() => '')) === 'Half typed');
+  await other.getByPlaceholder('Collection name').fill('Saved meanwhile');
+  await other.getByRole('button', { name: 'Save passage' }).click();
+  await page.waitForTimeout(300);
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  ok('leaving the name shows what another tab saved', (await heads()).some((h) => h.startsWith('Saved meanwhile')), (await heads()).join('|'));
+  ok('and the keyboard is back on Rename', (await page.evaluate(() => document.activeElement.getAttribute('aria-label'))) === 'Rename Zmanim');
+
   await page.evaluate(() => { window.IYUN_ITEMS.save = () => { throw new Error('full'); }; });
   await group('Zmanim').locator('summary').evaluate((s) => (s.parentNode.open = true));
   await page.getByRole('button', { name: /^Remove Berachos 2b/ }).click();

@@ -61,17 +61,20 @@
     }));
     return li;
   }
-  function rename(group, head, opener) {
+  function rename(group, opener, typed) {
     var form = el('form', 'row'), label = el('label', null, 'New name'), input = el('input');
     input.maxLength = 80;
-    input.value = group.name;
+    input.value = typed === undefined ? group.name : typed;
+    form.dataset.group = group.name;
     input.dir = 'auto';
     label.append(input);
     var ok = el('button', 'btn', 'Save');
     ok.type = 'submit';
     function close() {
-      form.replaceWith(opener);
-      opener.focus();
+      form.remove();
+      render(); // another tab may have saved something meanwhile
+      var again = Array.prototype.find.call(box.querySelectorAll('button'), function (b) { return b.dataset.rename === group.name; });
+      if (again) again.focus();
     }
     form.append(label, ok, button('Cancel', null, close));
     form.addEventListener('keydown', function (e) {
@@ -79,10 +82,11 @@
     });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var changes = [];
+      var changes = [], to = input.value;
       if (!input.value.trim() || input.value.trim() === group.name) return close();
       change(function () {
-        changes = C.rename(localStorage, save, group.name, input.value);
+        changes = C.rename(localStorage, save, group.name, to);
+        form.remove();
         if (changes.length) open[changes[0].to.name] = true;
         return changes.length > 0;
       }, 'Renamed.', function () {
@@ -91,11 +95,14 @@
       });
     });
     opener.replaceWith(form);
+    if (typed !== undefined) return;
     input.focus();
     input.select();
   }
   function render() {
-    var groups = [];
+    // a name being typed stays through a redraw
+    var form = box.querySelector('form'), typing = form && { group: form.dataset.group, text: form.querySelector('input').value },
+      groups = [];
     try {
       groups = C.list(localStorage);
     } catch (e) {} // storage is blocked, so nothing can have been saved
@@ -106,10 +113,12 @@
       s.append(el('span', 'small muted', g.items.length + (g.items.length === 1 ? ' passage' : ' passages')));
       d.open = !!open[g.name] || groups.length === 1;
       d.addEventListener('toggle', function () { open[g.name] = d.open; });
-      var edit = button('Rename', 'Rename ' + g.name, function () { rename(g, d, edit); });
+      var edit = button('Rename', 'Rename ' + g.name, function () { rename(g, edit); });
+      edit.dataset.rename = g.name;
       g.items.forEach(function (e) { ul.append(row(g, e)); });
       d.append(s, ul, edit);
       box.append(d);
+      if (typing && typing.group === g.name) rename(g, edit, typing.text);
     });
   }
   // a change from another tab waits while a name is being typed
@@ -119,6 +128,7 @@
   }
   window.addEventListener('storage', function (e) { outside(e.key); });
   window.addEventListener('iyun:lang', render);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) outside(null); });
   render();
   // the library list says where each book is on the menus
   if (window.IYUN_LIB) window.IYUN_LIB.load().then(function () { outside(null); }).catch(function () {});
