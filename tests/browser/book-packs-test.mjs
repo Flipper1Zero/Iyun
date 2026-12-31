@@ -57,6 +57,18 @@ try {
   await page.waitForFunction(() => /is saved on this device/.test(document.querySelector('.pack-control .pack-status').textContent));
   // everything but the pack and the shell is dropped, so nothing opened before can stand in for it
   await page.evaluate(async () => { for (const k of await caches.keys()) if (/^texts-/.test(k)) await caches.delete(k); });
+  // after a release the site's own cache is newer than the page that was saved with a book
+  const older = await page.evaluate(async () => {
+    const name = (await caches.keys()).find((k) => /^shell-/.test(k)), old = await caches.open(name), all = [];
+    for (const r of await old.keys()) all.push([r, await old.match(r)]);
+    await caches.delete(name);
+    const fresh = await caches.open(name), packs = await caches.open('iyun-packs'), at = location.origin + '/book.html';
+    for (const [r, res] of all) await fresh.put(r, res);
+    window.savedPage = await packs.match(at);
+    await packs.put(at, new Response('<title>old page</title>', { headers: { 'content-type': 'text/html' } }));
+    return !!window.savedPage && (await caches.keys()).indexOf(name) > (await caches.keys()).indexOf('iyun-packs');
+  });
+  ok('the saved page is the older one', older);
   await ctx.setOffline(true);
   const reader = await ctx.newPage();
   reader.on('pageerror', (e) => errs.push(e.message));
@@ -66,6 +78,7 @@ try {
   await reader.waitForTimeout(1500);
   ok('a book that was not saved does not pretend to be there', !/וילך/.test((await reader.evaluate(() => document.body.innerText)).normalize('NFD').replace(/[\u0591-\u05c7]/g, '')));
   await ctx.setOffline(false);
+  await page.evaluate(async () => (await caches.open('iyun-packs')).put(location.origin + '/book.html', window.savedPage));
   const fix = await page.evaluate(async (u) => {
     const c = await caches.open('iyun-packs');
     await c.put(new URL(u, location.origin).href, new Response('broken'));

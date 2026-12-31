@@ -1,5 +1,5 @@
 /* service worker: makes the site installable and readable offline, the shell (pages, scripts, styles, key fonts, icons) is precached and refreshed in the background, texts are cached as you open them up to a limit so books you have read still open offline, a tractate saved with offline-packs.js lives in its own cache and is never trimmed, /api/ is never cached, page loads fall back to the cached page and then to an offline notice, bump VERSION whenever a precached file changes otherwise returning visitors keep the old copy */
-var VERSION = 'v499-offline-books';
+var VERSION = 'v503-offline-books';
 var SHELL = 'shell-' + VERSION,
   TEXTS = 'texts-' + VERSION,
   TEXT_LIMIT = 60,
@@ -389,7 +389,10 @@ self.addEventListener('fetch', function (e) {
           return res;
         })
         .catch(function () {
-          return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+          // this release's own page first, a saved book or tractate may hold the page of an older one
+          return caches.match(req, { ignoreSearch: true, cacheName: SHELL }).then(function (hit) {
+            return hit || caches.match(req, { ignoreSearch: true });
+          }).then(function (hit) {
             return (
               hit ||
               new Response(OFFLINE, {
