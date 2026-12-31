@@ -605,7 +605,7 @@
     button(saveBar, 'Save passage', function () {
       var title = name.value.trim() || 'Study list';
       collections = read('iyun.daf.collections.v1', []); // another tab may have added passages
-      collections.push({ name: title, daf: currentId(), segment: currentSegment() });
+      collections.push({ name: title, daf: currentId(), segment: currentSegment(), text: snippet(currentSegment()) });
       write('iyun.daf.collections.v1', collections);
       name.value = '';
       show();
@@ -626,6 +626,10 @@
         });
     }
     show();
+    var all = node('p'), link = node('a', null, 'All collections');
+    link.href = 'notes.html#collections';
+    all.appendChild(link);
+    content.appendChild(all);
   }
 
   // private notes per phrase, the shared part comes from cloud.js and is only mounted when it loads

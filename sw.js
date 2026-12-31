@@ -154,6 +154,8 @@ var PRECACHE = [
   'notes-words.js',
   'backup.js',
   'backup-page.js',
+  'collections.js',
+  'notes-collections.js',
   'lexicon.js',
   'shiur-pointer.js',
   'shiur.js',
