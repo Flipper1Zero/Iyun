@@ -5,14 +5,16 @@
   var SOURCES = ['GEMARA', 'RASHI', 'TOSAFOT'];
 
   // bump when normalize() changes: the index records the version it was built with, so a page and an index that disagree are noticed (fnd-04/rdr-04)
-  var NORMALIZER_VERSION = 2;
+  var NORMALIZER_VERSION = 3;
+  // vowels and cantillation, and the invisible characters some editions have inside a word (the tanach's ירושלם has a joiner before its last letter), left in they would cut the word in two
+  var MARKS = /[\u0591-\u05C7\u0300-\u036F\u200B-\u200F\u2060\uFEFF]/g;
   // drops vowels, cantillation and punctuation so only hebrew letters and single spaces are left, index and search both go through this so they always agree, presentation forms (ﬡ, שׁ, ﭏ) are folded to plain letters first (nfkc), a gershayim/geresh/quote between two letters is the inside of an abbreviation and is dropped so רמב"ם stays one word, and every other mark (maqaf, paseq, sof pasuq, colon, dash, slash, bracket, comma) separates words instead of gluing them together
   function normalize(text) {
     var t = String(text || '');
     if (t.normalize) t = t.normalize('NFKC');
     return t
       .replace(/[\u05BE\u05C0\u05C3]/g, ' ')
-      .replace(/[\u0591-\u05C7]/g, '')
+      .replace(MARKS, '')
       .replace(/([\u05D0-\u05EA])["'\u05F3\u05F4\u2018\u2019\u201C\u201D]+(?=[\u05D0-\u05EA])/g, '$1')
       .replace(/[^\u05D0-\u05EA\s]/g, ' ')
       .replace(/\s+/g, ' ')
@@ -26,7 +28,7 @@
       .replace(/<[^>]*>/g, ' ')
       .replace(/&#?\w+;/g, ' ')
       .replace(/[\u05BE\u05C0\u05C3]/g, ' ')
-      .replace(/[\u0591-\u05C7]/g, '')
+      .replace(MARKS, '')
       .replace(/\s+/g, ' ')
       .trim();
   }
@@ -426,15 +428,15 @@
     }
     // text files are many + only read once per search so only the last few hundred stay in memory
     function loadText(name) {
-      if (!texts[name]) {
-        texts[name] = fetchJson(base + name).catch(function (e) {
-          delete texts[name];
-          throw e;
-        });
-        textOrder.push(name);
-        if (textOrder.length > TEXT_KEEP) delete texts[textOrder.shift()];
-      }
-      return texts[name];
+      if (texts[name]) return texts[name];
+      var loading = (texts[name] = fetchJson(base + name).catch(function (e) {
+        delete texts[name];
+        if (textOrder.indexOf(name) >= 0) textOrder.splice(textOrder.indexOf(name), 1);
+        throw e;
+      }));
+      textOrder.push(name);
+      if (textOrder.length > TEXT_KEEP) delete texts[textOrder.shift()];
+      return loading;
     }
     // the manifest names the folder the rest of the index files are in, so an old manifest and new files can never get mixed
     function manifest() {
@@ -545,6 +547,8 @@
       var next = 0,
         cancelled = false,
         lastHit = -1,
+        lastFile = '',
+        kept = [],
         AHEAD = 8;
       var result = {
         candidates: places.length,
@@ -557,22 +561,32 @@
           opts = opts || {};
           var budget = opts.budget || Infinity,
             checked = 0,
-            hits = [];
+            hits = kept;
+          kept = [];
           function step() {
             if (cancelled || hits.length >= n || next >= places.length || checked >= budget) {
               result.done = next >= places.length;
               result.scanned = next;
               return Promise.resolve(hits);
             }
-            var wanted = {};
-            for (var k = next; k < places.length && Object.keys(wanted).length < AHEAD; k++)
-              wanted[fileOf(m, places[k])] = true;
-            Object.keys(wanted).forEach(loadText);
+            var wanted = {}, first = fileOf(m, places[next]);
+            // looked at once for each file, or a file that does not load would be asked for again at every place before it
+            if (first !== lastFile)
+              for (var k = next; k < places.length && Object.keys(wanted).length < AHEAD; k++)
+                wanted[fileOf(m, places[k])] = true;
+            lastFile = first;
+            // one that fails is asked for again when its place comes up
+            Object.keys(wanted).forEach(function (name) { loadText(name).catch(function () {}); });
             var posting = places[next++],
               place = posting >> 2,
               source = posting & 3;
             checked++;
-            return loadText(fileOf(m, posting)).then(function (chunk) {
+            return loadText(fileOf(m, posting)).catch(function (e) {
+              // nothing is lost when the connection drops: this place and the matches found so far wait for the next call
+              next--;
+              kept = hits;
+              throw e;
+            }).then(function (chunk) {
               if (cancelled) return step();
               var shown = chunk[place % m.chunkSize] || '',
                 aligned = L.normalizeMap ? L.normalizeMap(shown) : null,

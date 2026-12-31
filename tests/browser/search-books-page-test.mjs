@@ -66,9 +66,32 @@ try {
   ok('six are shown first', (await hits.count()) === 6);
   await group.getByRole('option', { name: 'Show more matches' }).click();
   ok('and twenty more when asked', await page.waitForFunction(() => document.querySelectorAll('#searchResults [aria-label="Tanach and Mishnah"] a').length === 26).then(() => true, () => false));
+  // the connection drops on the next page of matches
+  await page.route('**/search-books/*/t/**', (r) => r.abort());
+  await page.evaluate(() => { document.querySelector('.verse-more').dataset.old = '1'; });
+  let failed1 = false;
+  for (let i = 0; i < 12 && !failed1; i++) {
+    await group.getByRole('option', { name: 'Show more matches' }).click();
+    failed1 = await page.waitForFunction(() => /could not be loaded/.test(document.querySelector('#searchResults [aria-label="Tanach and Mishnah"]').innerText), null, { timeout: 1500 }).then(() => true, () => false);
+  }
+  ok('a lost connection is said', failed1);
+  const was = await hits.count();
+  await page.unroute('**/search-books/*/t/**');
+  await group.getByRole('option', { name: 'Show more matches' }).click();
+  ok('and the search goes on from there', await page.waitForFunction((n) => { const g = document.querySelector('#searchResults [aria-label="Tanach and Mishnah"]'); return g.querySelectorAll('a').length > n && !/could not/.test(g.innerText); }, was).then(() => true, () => false), was + ' ' + (await hits.count()));
+  const more = group.getByRole('option', { name: 'Show more matches' });
+  for (let i = 0; i < 20 && (await more.count()); i++) {
+    const had = await hits.count();
+    await more.click();
+    await page.waitForFunction((n) => { const g = document.querySelector('#searchResults [aria-label="Tanach and Mishnah"]'); return g.querySelectorAll('a').length > n || !g.querySelector('button'); }, had);
+  }
+  const all = await page.evaluate(async () => (await (await window.IYUN_DAF_SEARCH.searchBooks('ויאמר משה')).more(5000)).length);
+  ok('until every match is shown', (await hits.count()) === all && all > 26, (await hits.count()) + ' of ' + all);
   ok('no line is listed twice', await hits.evaluateAll((all) => new Set(all.map((a) => a.href)).size === all.length));
   await ask('זזז גגג טטט');
   ok('nothing found is said plainly', /^No matches in Tanach or Mishnah\.$/.test(await group.locator('p').innerText()), await group.innerText());
+  await page.fill('#searchInput', 'א ב');
+  ok('single letters are not called missing', await page.waitForFunction(() => /at least two letters/.test(document.querySelector('#searchResults [aria-label="Tanach and Mishnah"]')?.innerText)).then(() => true, () => false));
   await page.fill('#searchInput', 'בראשית');
   await page.fill('#searchInput', 'והאיש משה ענו');
   await settled();

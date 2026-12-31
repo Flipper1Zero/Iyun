@@ -1102,6 +1102,10 @@
     group.append(say);
     try {
       const S = await loadDafSearch();
+      if (!S.queryWords(raw).length) {
+        if (run === searchRun) say.textContent = 'Type a word of at least two letters.';
+        return;
+      }
       const [result] = await Promise.all([S.searchBooks(raw), window.IYUN_LIB.load()]);
       if (run !== searchRun) return;
       versesResult = result;
@@ -1125,7 +1129,13 @@
             more(20).then(() => {
               next.remove();
               resultsList?.refresh();
-            }, () => (next.disabled = false));
+            }, () => {
+              if (run !== searchRun) return;
+              next.disabled = false;
+              say.hidden = false;
+              say.textContent = 'The next matches could not be loaded. Check your connection and try again.';
+              group.append(say, next);
+            });
           };
           group.append(next);
         }
