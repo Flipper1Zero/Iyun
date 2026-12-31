@@ -757,7 +757,7 @@
     const words = q.trim().split(/\s+/);
     for (let k = 1; k < words.length; k++) {
       const who = looseKey(words.slice(0, k).join(' ')),
-        on = looseKey(words.slice(k).join(' ').replace(/^on\s+(?:rif\s+(?:on\s+)?)?/i, ''));
+        on = looseKey(words.slice(k).join(' ').replace(/^on\s+(?:(?:rif|tosefta)\s+(?:on\s+)?)?/i, ''));
       if (!on) continue;
       for (const [key, volumes] of Object.entries(window.IYUN_DIRECTORIES || {})) {
         const [cat, group, parent] = key.split('|');
@@ -784,10 +784,12 @@
       if (!r.length && q.trim().split(/\s+/).length <= 2) r = searchIndex.search(q, { ...opt, combineWith: 'OR' });
       const key = looseKey(q);
       const lead = LEADS[key] ? entries.filter((x) => x.name === LEADS[key] && x.cat !== 'Commentaries') : [];
+      const other = (x) => +(!/lieb/i.test(q) && / \(Lieberman\)$/.test(x.name));
       const ranked = r
         .slice(0, 55)
         .map((h, i) => ({ x: entries[h.id], i, tier: rankTier(entries[h.id], key) }))
-        .sort((a, b) => a.tier - b.tier || a.i - b.i)
+        // the standard Tosefta first, unless Lieberman is asked for
+        .sort((a, b) => a.tier - b.tier || other(a.x) - other(b.x) || a.i - b.i)
         .map((o) => o.x);
       return lead.concat(ranked).filter(once());
     }

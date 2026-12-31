@@ -27,18 +27,25 @@ if (fs.existsSync(file)) {
   // the words a note opens with stand in the halacha it is on
   const plain = (s) => String(s || '').replace(/[^א-ת '"]/g, '').replace(/\s+/g, ' ').trim();
   let found = 0, all = 0, nowhere = 0;
+  const moved = [];
   for (const t of notes) {
     const text = book(baseOf(t)).he;
-    book(t).he.forEach((chapter, c) => (chapter || []).forEach((halacha, h) => [halacha].flat(3).filter(Boolean).forEach((note) => {
+    book(t).he.forEach((chapter, c) => { const at = {}; (chapter || []).forEach((halacha, h) => [halacha].flat(3).filter(Boolean).forEach((note) => {
       const here = text[c]?.[h];
       if (!here) return nowhere++;
       const lead = plain(note.split('.')[0]).split(' ').filter((w) => !w.startsWith('וכו')).slice(0, 2).join(' ');
       if (!lead) return;
       all++;
       if (plain(here).includes(lead)) found++;
-    })));
+      for (let k = -6; k <= 8; k++) at[k] = (at[k] || 0) + plain(text[c][h + k]).includes(lead);
+    }));
+    // the total hides a chapter whose notes are all one halacha off
+    if (Object.values(at).some((x) => x > at[0])) moved.push(t + ' ' + (c + 1) + ' ' + JSON.stringify(at));
+    });
   }
   ok('no note is on a halacha the text does not have', nowhere === 0, String(nowhere));
-  ok('the opening words are in the halacha, ' + found + ' of ' + all, all > 12000 && found / all > 0.9);
+  ok('the opening words are in the halacha, ' + found + ' of ' + all, all > 12000 && found / all > 0.97);
+  ok('no chapter fits better when its notes are moved', !moved.length, moved.join('\n'));
+  ok('no number is left at the head of the English', !shelf.some((t) => JSON.stringify(book(t).en || '').match(/"\d+:\d+ /)));
 } else console.log('  (the library is not built, only the lists were checked)');
 console.log('\nall ' + n + ' passed');

@@ -42,6 +42,15 @@ try {
   await page.waitForFunction(() => /מאימתי קורין/.test(document.body.innerText));
   const vilna = await page.locator('#commentSelect option').allTextContents();
   ok('the Vilna Tosefta stays as it was, without these notes', !vilna.some((x) => /Brief Commentary|Masoret/.test(x)), vilna.join(', '));
+  await page.goto(BASE + '/index.html');
+  const search = async (q) => {
+    await page.evaluate((v) => { document.getElementById('openSearch')?.click(); const i = document.getElementById('searchInput'); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); }, q);
+    await page.waitForFunction(() => /Berach|Tosefta/.test(document.getElementById('searchResults').textContent), null, { timeout: 6000 }).catch(() => {});
+    return page.locator('#searchResults').textContent();
+  };
+  const both = await search('tosefta berakhot');
+  ok('the standard Tosefta is found first', both.includes('(Lieberman)') && /Berachos(?! \(Lieberman\))/.test(both.slice(0, both.indexOf('(Lieberman)') - 9)), both.slice(0, 200));
+  ok('the notes are found by the name they show', /Brief Commentary on Tosefta Berachos/.test(await search('Brief Commentary on Tosefta Berachos')));
   ok('no script errors', !errors.length, errors.join(' | '));
 } finally {
   await browser?.close();
