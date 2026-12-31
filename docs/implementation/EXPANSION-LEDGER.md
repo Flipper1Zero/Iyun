@@ -22,7 +22,7 @@ Main `7f6988d3`, live 2026-12-31. Local build: 2,161 books shipped, 217 withheld
 | Ready library work of #338 and held books from exact editions | #363 at `1f58dadf` | 22 more books than main, 2,183 ship. Library built from empty, all 22 opened | Hosted checks, owner review |
 | Radak on Nach, 23 books | Evidence written, nothing changed | [Licensing](LICENSING-UNKNOWN-EDITIONS.md) | **Owner decides** |
 | Other held books, 147 | Held | No whole license found in the export or on the site | Ask the publisher or find another edition |
-| Ein Mishpat, 23 tractates we have | In work on `claude/ein-mishpat-alignment` | Berakhot goes from 151 notes to 669 and Bava Batra from 299 to 1,379. No earlier link in Berakhot changed. The old importer read the eleventh letter as twenty and dropped long pages | Finish the downloads, compare every tractate, draft |
+| Ein Mishpat, 23 tractates we have | #364 at `32b608f7`, two of 23 rebuilt | Berakhot 151 notes to 667, Bava Batra 299 to 1,893. Six notes with the typist's question mark are held | Run `import-wikisource-margins.mjs` for each other tractate (the page cache is in the worktree, not in git), compare with main, commit |
 | Ein Mishpat, 14 tractates | Same importer and branch | None yet | After the 23 |
 | Rashi, Rashbam and Tosafot gaps | 184 pages listed as candidates in #338 | Coverage artifact 18176933149 | Sort real gaps from pages that have none in print |
 | Masoret HaShas, Torah Or, Hagahos HaBach and HaGra | Not started | | Find a licensed source |
