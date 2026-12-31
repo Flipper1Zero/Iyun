@@ -21,6 +21,18 @@ const ok = (n, c, d = '') => {
   if (!c) failed++;
   console.log((c ? '  ✓ ' : '  ✗ ') + n + (!c && d ? ' → ' + d : ''));
 };
+{
+  const url = 'book.html?name=Example+work&category=Library&ref=1&seg=2';
+  const source = { ref: 'Example work.1', readerName: 'Example work', segment: '1', url };
+  ok('a displayed line opens at the one-based reader location', C.bookLink(source) === url);
+  ok('a section card never guesses a line', !C.bookLink({ ref: source.ref, segment: '' }));
+  ok('a stale or inconsistent reader address is not linked',
+    !C.bookLink({ ...source, segment: '2' }) && !C.bookLink({ ...source, ref: 'Example work.2' }) &&
+    !C.bookLink({ ...source, readerName: 'Other' }));
+  ok('unexpected parameters, fragments and outside links are never opened',
+    [url + '&extra=1', url + '#abc', 'https://example.test/' + url, url + '&seg=1',
+      'javascript:void(0)'].every((bad) => !C.bookLink({ ...source, url: bad })));
+}
 const store = (init = {}) => {
   const m = { ...init };
   return {
@@ -493,6 +505,23 @@ console.log('editing a card and undoing a delete');
   z.edit?.(c.id, 'new q', 'old a');
   z.migrate();
   ok('a reworded TouchQuiz card is not brought in again beside itself', Object.values(z.load().cards).map((x) => x.front).join() === 'new q');
+}
+{
+  const old = T, storage = store(), z = mk(storage);
+  T = new Date(2026, 2, 7, 23, 59);
+  const id = z.addManual('Front', 'Back').card.id;
+  z.review(id, 1);
+  T = new Date(2026, 2, 8, 23, 50);
+  z.review(id, 3);
+  const saved = storage.getItem(C.KEY), days = z.reviewDays();
+  ok('calendar days stay separate over a short clock-change weekend',
+    days.length === 7 && days[0].good === 1 && days[1].again === 1);
+  ok('history is read-only, including the existing schedule', storage.getItem(C.KEY) === saved);
+  z.undo();
+  ok('undo removes the rating from its day', z.reviewDays()[0].total === 0);
+  z.remove(id);
+  ok('deleted cards leave no daily history', z.reviewDays().every((d) => d.total === 0));
+  T = old;
 }
 console.log('ownership');
 {

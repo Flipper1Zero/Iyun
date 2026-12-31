@@ -30,6 +30,10 @@ want('Genesis 1:1', 'unverified', 'Bereishit 1:1');
 want('בראשית א:ג', 'unverified', 'Bereishit 1:3');
 want('Mishnah Berachot 2', 'unverified', 'Brachot 2');
 want('ירושלמי ברכות א', 'unverified', 'Brachot 1');
+want('Shmuel A 9:2', 'unverified', 'Shmuel I 9:2');
+want('Melachim B 1:1', 'unverified', 'Melachim II 1:1');
+want('Divrei Hayamim A 1:1', 'unverified', 'Divrei Hayamim I 1:1');
+want('Ohr HaChaim to Shemot 23:2', 'unverified', 'Or HaChaim on Exodus 23');
 want('Shabbat', 'section', 'Shabbat 2a');
 want('Psalms 23', 'unverified', 'Tehillim 23');
 // ambiguous, never pick one
@@ -66,6 +70,13 @@ for (const [q,status] of [['Genesis 1:2','exact'],['Genesis 99:1','unavailable']
   total++;
   const result=await verify(q,{library:fixture});
   if(result.status!==status){failed++;console.log('FAIL verified '+q+' '+result.status)}
+}
+// 187 books name their chapters "Text, 1", chapter 1 must not be reported as missing
+const named = {...fixture, load:async()=>({books:{'Mishnah Berurah':'fixture'}}), book:async()=>({outline:[{id:'Introduction'},{id:'Text, 1'}]})};
+for (const [q,status] of [['Mishnah Berurah 1:2','exact'],['Mishnah Berurah 1:3','unavailable'],['Mishnah Berurah 2:1','unavailable']]) {
+  total++;
+  const result=await verify(q,{library:named});
+  if(result.status!==status||(status==='exact'&&(result.candidates[0].section!=='Text, 1'||!/&ref=1&seg=2/.test(result.candidates[0].url)))){failed++;console.log('FAIL named chapter '+q+' '+JSON.stringify(result))}
 }
 const indexed = {...fixture, load:async()=>({books:{'Mishneh Torah, Foundations of the Torah':'fixture'}})};
 for (const [q,status] of [['Mishneh Torah, Foundations of the Torah 1:2','exact'],['Mishneh Torah, Foundations of the Torah 1:3','unavailable'],['Mishneh Torah, Foundations of the Torah 9:1','unavailable']]) {

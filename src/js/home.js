@@ -28,8 +28,12 @@
           icon('chev');
         b.querySelector('.book-spine').style.setProperty('--book-color', color);
         b.querySelector('.book-spine').textContent = letter;
-        b.querySelector('strong').textContent = en;
-        b.querySelector('small').textContent = he;
+        const hebrew = I18N()?.lang() === 'he';
+        const primary = b.querySelector('strong'), secondary = b.querySelector('small');
+        primary.lang = hebrew ? 'he' : 'en';
+        secondary.lang = hebrew ? 'en' : 'he';
+        primary.textContent = hebrew ? he : en;
+        secondary.textContent = hebrew ? en : he;
         b.onclick = () => window.IYUN_OPEN_LIBRARY && window.IYUN_OPEN_LIBRARY(key);
         return b;
       })
@@ -38,14 +42,13 @@
   renderCategories();
   $('browseAll').onclick = () => window.IYUN_OPEN_LIBRARY && window.IYUN_OPEN_LIBRARY();
 
-  // study tools: each opens the tool on the reader; chavruta, notes and chaburahs have pages, audio sync and media stay on the tools page only since the site ships no recordings of its own
   const TOOLS = [
-    ['markup', 'Markup', 'Understand the structure', 'pen', 'gemara.html?daf=2a&tool=markup'],
+    ['sets', 'Study sets', 'Practise a list of terms', 'shelf', 'sets.html'],
     ['flowcharts', 'Flowcharts', 'Follow the argument', 'flow', 'gemara.html?daf=2a&tool=flowcharts'],
-    ['chavruta', 'Chavruta', 'Learn with a partner', 'users', 'chavruta.html'],
-    ['punctuate', 'Punctuation', 'Mark your own reading', 'quote', 'gemara.html?daf=2a&tool=punctuate'],
+    ['chavruta', 'Chavruta & Chaburahs', 'Learn with a partner or group', 'users', 'chavruta.html'],
+    ['chazarah', 'Chazarah', 'Review cards due today', 'book', 'chazarah.html'],
     ['notes', 'Notes', 'Keep your insights', 'bookmark', 'notes.html'],
-    ['networks', 'Chaburahs', 'Private learning groups', 'group', 'chavruta.html#chaburahs'],
+    ['plans', 'Learning plans', 'Set a pace for a tractate', 'calendar', 'plans.html'],
   ];
   function renderTools() {
     const he = I18N() && I18N().lang() === 'he';

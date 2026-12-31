@@ -154,6 +154,45 @@ try {
     })
   );
 
+  const source = page.locator('.wr-passage').filter({ hasText: 'Bereishit 1:1' }).first();
+  const storedSheet = () => page.evaluate(() => localStorage.getItem('iyun.write.doc'));
+  const originalSheet = await storedSheet();
+  await source.locator('.wr-check button').click();
+  await page.waitForFunction(() => !!document.querySelector('.wr-check p:not(:empty)') &&
+    !document.querySelector('.wr-check button:disabled'));
+  ok('source comparison reads the actual edition without rewriting the sheet',
+    /match the displayed edition/.test(await source.locator('.wr-check p').textContent()) &&
+    originalSheet === await storedSheet());
+  await page.evaluate(() => {
+    const resolver = window.IYUN_REF;
+    const verify = resolver.verify;
+    resolver.verify = async (...args) => {
+      resolver.verify = verify;
+      await new Promise((resolve) => { window.releaseLookup = resolve; });
+      return verify.apply(resolver, args);
+    };
+  });
+  await page.fill('#wrCiteInput', 'Bereishit 1:2');
+  await page.press('#wrCiteInput', 'Enter');
+  await page.waitForFunction(() => !!window.releaseLookup);
+  await page.fill('#wrCiteInput', 'Berakhot 2a');
+  await page.evaluate(() => window.releaseLookup());
+  await page.waitForFunction(() => /changed/.test(document.getElementById('wrCiteNote').textContent));
+  ok('a superseded lookup leaves the new reference and the sheet intact',
+    await page.inputValue('#wrCiteInput') === 'Berakhot 2a' && originalSheet === await storedSheet());
+  // an incomplete local edition must not turn into a quotation with only half its credit
+  await page.evaluate(() => {
+    const lib = window.IYUN_LIB;
+    const original = lib.book;
+    window.restoreBook = () => { lib.book = original; };
+    lib.book = async (...args) => ({ ...await original.apply(lib, args), heV: null });
+  });
+  await page.fill('#wrCiteInput', 'Bereishit 1:2');
+  await page.press('#wrCiteInput', 'Enter');
+  await page.waitForFunction(() => /missing an edition credit/.test(document.getElementById('wrCiteNote').textContent));
+  await page.evaluate(() => window.restoreBook());
+  ok('an edition without its Hebrew credit leaves the sheet intact',
+    await page.inputValue('#wrCiteInput') === 'Bereishit 1:2' && originalSheet === await storedSheet());
   console.log('Publish hands the sheet to the Notes draft');
   const before = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.sheet.draft') || '[]'));
   await Promise.all([page.waitForURL(/notes\.html#sheet$/), page.click('#wrPublish')]);

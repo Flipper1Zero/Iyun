@@ -54,7 +54,8 @@
     $('rc-verdict').textContent = verdict || '';
     $('rc-parts').textContent = '';
     $('rc-else').textContent = '';
-    $('rc-note').textContent = C.NOTE;
+    $('rc-note').textContent = C.NOTE +
+      ' Matching ignores vowels and punctuation. Locations show the first best match in each part.';
   }
   function link(text, url) {
     var a = el('a', text);
@@ -72,19 +73,25 @@
       var c = verified.candidates[0], lib = window.IYUN_LIB;
       if (!lib || !c || !c.verified || !c.edition)
         return show('', 'This reference is not mapped to a checked edition.');
+      if (c.verse != null)
+        return show('', 'This commentary is indexed by chapter. Remove the verse to check the whole chapter.');
       var record = await lib.book(c.edition);
       var item = (record.outline || []).find(function(o) { return String(o.id) === c.section; });
       if (!item) throw Error('Missing section');
       var section = await lib.section(record,item);
       if (request !== generation) return;
-      // a halachah of the yerushalmi is several lines, and the words have to be in it, not elsewhere in the chapter
-      if (c.lines) section = {he:section.he.slice(c.lines[0],c.lines[1]),en:section.en.slice(c.lines[0],c.lines[1])};
-      var result = C.checkSection(section,c.lines ? null : c.segment,quote);
+      var result = C.checkSection(section, c.lines ? null : c.segment, quote, c.lines);
       if (!result) return show('Checking ' + c.ref + '.', 'The requested Hebrew text is unavailable in this edition.');
       show('Checked ' + c.ref + ' (displayed reader ' + (c.lines ? 'halachah' : c.segment == null ? 'section' : 'line') + ').', C.LABEL[result.status] + '.');
       $('rc-source').textContent = 'Edition: ' + c.edition + '; ' + lib.licenseText(record.heV,'Hebrew edition metadata unavailable.');
       $('rc-parts').appendChild(el('li','Hebrew: ' + C.LABEL[result.status] +
         (result.status === 'partial' ? ' (' + result.run + ' of ' + result.total + ' words in a row)' : '') + '.'));
+      if (result.firstLine) {
+        var where = result.firstLine === result.lastLine
+          ? 'Line ' + result.firstLine
+          : 'Lines ' + result.firstLine + '–' + result.lastLine;
+        $('rc-parts').appendChild(el('li', where + ' in the displayed section.'));
+      }
       $('rc-else').appendChild(link('Open the checked section in the reader',c.url));
     } catch(e) {
       if (request === generation) show('', 'The edition could not be loaded. Check your connection and try again.');
@@ -94,6 +101,8 @@
     var request = ++generation;
     var r = R.resolve(ref), count = C.words(quote).length;
     if (!count) return show('', 'Paste the quoted Hebrew or Aramaic words first.');
+    if (/[a-z0-9]/i.test(quote))
+      return show('', 'Use only the quoted Hebrew or Aramaic words. Remove numbers and English text.');
     if (count > C.MAX_QUOTE_WORDS) return show('', 'Use at most ' + C.MAX_QUOTE_WORDS + ' words per check. The full quote was not verified.');
     if (r.status === 'unavailable' || r.status === 'unverified') return checkBook(ref, quote, request);
     if (r.status === 'ambiguous')
@@ -107,9 +116,7 @@
         '',
         'This check works on one daf of the Talmud Bavli. Type a tractate and a daf, for example Berakhot 2a.'
       );
-    var parts = c.ref.split(' ');
-    var daf = parts.pop(),
-      title = parts.join(' ');
+    var daf = c.daf, title = c.title;
     show('Checking ' + c.ref + '.', 'Loading the text.');
     tractate(title).then(
       function (t) {
@@ -126,17 +133,18 @@
         })[0];
         if (!d)
           return show('Checking ' + c.ref + '.', 'This library has no text for ' + c.ref + '.');
-        var res = C.checkDaf(d, quote);
+        var res = C.checkDaf(d, quote, c.layer);
+        if (!res.parts.some(function (p) { return p.available; }))
+          return show('Checking ' + c.ref + '.', 'The requested text is unavailable on this daf.');
         show('Checked ' + c.ref + '.', C.LABEL[res.best] + '.');
-        $('rc-source').textContent =
-          'Texts: ' +
-          ['gemara', 'rashi', 'tosafot']
+        var credit =
+          (c.layer && title !== 'Berakhot' ? [c.layer.toLowerCase()] : ['gemara', 'rashi', 'tosafot'])
             .map(function (k) {
               return t.sources[k];
             })
             .filter(Boolean)
-            .join('; ') +
-          '.';
+            .join('; ');
+        $('rc-source').textContent = credit ? 'Texts: ' + credit + '.' : 'Edition metadata unavailable.';
         var ul = $('rc-parts');
         res.parts.forEach(function (p) {
           ul.appendChild(
@@ -144,16 +152,30 @@
               'li',
               p.part +
                 ': ' +
-                C.LABEL[p.status] +
+                (p.available ? C.LABEL[p.status] : 'Text unavailable') +
+                (p.comment ? ' in comment ' + p.comment : '') +
+                (p.start != null ? ' (words ' + (p.at + 1) + '–' + (p.at + p.run) + ')' : '') +
                 (p.status === 'partial'
                   ? ' (' + p.run + ' of ' + p.total + ' words in a row)'
                   : '') +
                 '.'
             )
           );
+          // only the bundled vilna text has a fixed credit here, never use a guessed edition for an excerpt
+          if (title === 'Berakhot' && p.start != null && p.status === 'exact') {
+            var source = d[p.part.toLowerCase()];
+            if (p.comment) {
+              var item = source[p.comment - 1];
+              source = (item.dh || '') + ' ' + (item.text || '');
+            }
+            var sample = el('bdi', source.slice(p.start, p.end));
+            sample.dir = 'rtl';
+            var li = ul.lastElementChild;
+            li.append(el('br'), sample, el('br'), el('small', c.ref + ' · ' + t.sources.gemara));
+          }
         });
         if (res.best !== 'exact') {
-          var more = C.findElsewhere(t.dapim, quote, daf),
+          var more = C.findElsewhere(t.dapim, quote, daf, c.layer),
             p = $('rc-else');
           if (more.length) {
             p.appendChild(
@@ -163,7 +185,7 @@
               if (i) p.appendChild(document.createTextNode(', '));
               p.appendChild(
                 link(
-                  title + ' ' + x,
+                  (c.layer ? c.layer + ', ' : '') + title + ' ' + x,
                   'gemara.html?tractate=' +
                     encodeURIComponent(title) +
                     '&daf=' +
@@ -174,7 +196,7 @@
             p.appendChild(document.createTextNode('.'));
           } else
             p.textContent =
-              'The whole quotation is not found word for word on any other daf of ' +
+              'No complete match in the available text on other dapim of ' +
               title +
               ' either.';
         } else {

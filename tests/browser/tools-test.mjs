@@ -334,10 +334,17 @@ try {
     const q = await page.inputValue('#toolContent input[placeholder="Question"]');
     ok('the Hebrew of the passage becomes the question', /[\u05d0-\u05ea]/.test(q), q);
     ok('the answer is left empty for the learner', (await page.inputValue('#toolContent textarea[placeholder="Answer"]')) === '');
+    const pinned = await page.evaluate(() => {
+      const reader = window.IYUN_READER;
+      const initial = reader.segment();
+      reader.goSegment(initial === 0 ? 1 : 0);
+      return String(initial);
+    });
     await page.fill('#toolContent textarea[placeholder="Answer"]', 'my own answer');
     await page.click('#toolContent button:has-text("Save card")');
     const store = await saved(page, 'iyun.chazarah.v1');
     const card = Object.values(store.cards)[0];
+    ok('the card stays on the passage copied before moving', card?.source?.segment === pinned);
     ok('the saved card remembers its daf and passage', card && /passage \d+$/.test(card.source.label) && /^gemara\.html\?tractate=Berakhot&daf=2a$/.test(card.source.url), JSON.stringify(card && card.source));
     await page.goto(BASE + '/chazarah.html');
     await page.click('#chz-start');

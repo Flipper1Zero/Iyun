@@ -482,6 +482,7 @@
       });
       if (result.ok)
         toast('Added to your sheet draft (' + result.count + '). Open Notes to publish.');
+      else if (result.message) toast(result.message);
       else if (result.error === 'duplicate') toast('That line is already in your sheet draft.');
       else if (result.error === 'full')
         toast('The sheet draft is full. Open Notes to publish or clear it.');

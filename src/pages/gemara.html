@@ -528,9 +528,16 @@
             ><input type="checkbox" id="nikudLayer"
           /></label>
           <label class="row switch-row"
-            ><span>Show what abbreviations stand for (on hover)</span
+            ><span>Show abbreviation help</span
             ><input type="checkbox" id="abbrevHelp"
           /></label>
+          <details id="abbrevPanel" hidden>
+            <summary id="abbrevCount">Abbreviations on this page</summary>
+            <p class="hint">Possible readings from Iyun’s list, with occurrence counts.
+              Check the context. This help is not rabbi-reviewed.</p>
+            <ul id="abbrevList"></ul>
+          </details>
+          <p class="hint" id="nikudSkipped" role="status" hidden></p>
           <label class="row"
             ><span>Main size</span
             ><input type="range" id="mainSize" min="18" max="34" step="1" value="24"

@@ -222,11 +222,12 @@
         return;
       }
       var c = byId[id], m = S.learnMode(st, id);
+      var valid = S.answersFor(cards, c, 'd');
       box.append(side(c.t, 'ss-prompt'));
       var feedback = el('p');
       feedback.setAttribute('role', 'status');
       function result(ok) {
-        feedback.textContent = ok ? 'Correct.' : 'Not quite. The answer is: ' + c.d;
+        feedback.textContent = ok ? 'Correct.' : 'Check your saved answers. ' + valid.join(' / ');
         S.learnAnswer(st, id, ok);
         box.querySelectorAll('button, input').forEach(function (n) { n.disabled = true; });
         box.append(btn('Continue', next));
@@ -251,7 +252,7 @@
         form.append(inp, ' ', go);
         form.addEventListener('submit', function (e) {
           e.preventDefault();
-          result(S.checkWritten(inp.value, c.d));
+          result(S.accepts(valid, inp.value));
         });
         box.append(form);
         inp.focus();
@@ -335,6 +336,7 @@
       showResult(qs, answers);
     });
     stage.append(form);
+    if (fields.length) form.querySelector('input').focus();
   }
   function showResult(qs, answers) {
     stage.replaceChildren();
@@ -347,12 +349,16 @@
       var a = answers[i];
       var good = S.scoreTest([q], [a]).right === 1;
       if (good) return;
-      var expected = q.kind === 'tf' ? (q.answer ? 'True' : 'False') : q.answer;
-      var li = el('li', null, q.prompt + ' → ' + expected + (a === undefined || a === '' ? ' (no answer)' : ''));
+      var li = el('li');
+      li.append(el('bdi', null, q.prompt), ' → ', el('bdi', null, q.accepted.join(' / ')));
+      if (a === undefined || a === '') li.append(' (no answer)');
       li.setAttribute('dir', 'auto');
       ul.append(li);
     });
-    if (ul.children.length) stage.append(el('p', null, 'To review:'), ul);
+    if (ul.children.length) {
+      stage.append(el('p', null, 'Review these saved answers'), ul,
+        btn('Retry missed questions', function () { takeTest(S.retry(qs, answers)); }), ' ');
+    }
     stage.append(btn('Take another test', function () { show('test'); }));
   }
 

@@ -97,5 +97,38 @@ ok('an unavailable displayed line cannot be checked',
   R.checkSection({he:['אב גד']},2,'אב גד')===null && R.checkSection({he:[],en:['hello']},null,'אב')===null);
 ok('elsewhere search requires full normalized words',
   R.findElsewhere([{dafEn:'1a',gemara:'מקום'},{dafEn:'2a',gemara:'קום'}],'קום','').join()==='2a');
+const edges = { dafEn: '2a', rashi: [{ text: text.split(' ')[0] }, { dh: text.split(' ')[1] }] };
+const across = text.split(' ').slice(0, 2).join(' ');
+ok('adjacent comments cannot supply a single quotation',
+  R.checkDaf(edges, across, 'Rashi').best !== 'exact' &&
+  R.findElsewhere([edges], across, '', 'Rashi').length === 0);
+ok('an explicit layer excludes all other sources and other dapim use the same rule',
+  R.checkDaf(daf, daf.gemara, 'Rashi').best !== 'exact' &&
+  R.findElsewhere([daf], daf.gemara, '', 'Rashi').length === 0);
+const substitute = { ...daf, rashiName: 'RASHBAM' };
+ok('Rashbam in the same column is never counted as Rashi',
+  R.checkDaf(substitute, daf.rashi[0].text, 'Rashi').parts.length === 0 &&
+  R.checkDaf(substitute, daf.rashi[0].text).parts[2].part === 'Rashbam');
+const hit = R.checkDaf(daf, daf.rashi[0].text, 'Rashi').parts[0];
+ok('a comment has a one-based ordinal and a local word offset', hit.comment === 1 && hit.at === 1);
+const marked = 'קוֹרִין אֶת שְׁמַע';
+const original = '📖 ' + marked + ', ' + marked;
+const anchor = R.checkDaf({ mishnah: original }, marked).parts[0];
+ok('the first original range survives vowels, punctuation and surrogate pairs',
+  anchor.start === 3 && original.slice(anchor.start, anchor.end) === marked);
+const form = 'ﭏ';
+ok('a compatibility ligature maps back to its single printed character',
+  R.tokens(form)[0].end === 1 && R.tokens(form)[0].word === form.normalize('NFKC'));
+const short = 'רש״י';
+ok('abbreviation marks remain inside a token without expanding a meaning',
+  R.tokens(short).length === 1 && R.tokens(short)[0].end === short.length);
+const lines = { he: [text, ...across.split(' ')] };
+const range = R.checkSection(lines, null, across, [1, 3]);
+ok('a match reports its original displayed lines inside a smaller range',
+  range.firstLine === 2 && range.lastLine === 3 && range.startInLine === 0 &&
+  range.endInLine === lines.he[2].length);
+ok('a missing line interrupts a match and invalid ranges abstain',
+  R.checkSection({ he: [lines.he[1], '', lines.he[2]] }, null, across).status !== 'exact' &&
+  R.checkSection(lines, null, across, [1, 4]) === null);
 console.log(failed ? failed + ' failed' : 'all passed');
 process.exit(failed ? 1 : 0);

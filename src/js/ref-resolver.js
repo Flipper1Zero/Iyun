@@ -9,6 +9,7 @@
       work: 'Talmud Bavli',
       kind: bare ? 'tractate' : 'daf',
       title: d.tractate,
+      daf: d.daf,
       ref: d.tractate + ' ' + d.daf,
       url: 'gemara.html?tractate=' + enc(d.tractate) + '&daf=' + enc(d.daf),
     };
@@ -75,7 +76,7 @@
       var c = COMMENTATORS[i];
       var m = null;
       c[1].some(function (w) {
-        m = new RegExp('^' + w.replace(/ /g, '\\s+') + '(?:\\s+on)?\\s+(.+)$').exec(lower);
+        m = new RegExp('^' + w.replace(/ /g, '\\s+') + '(?:\\s+(?:on|to))?\\s+(.+)$').exec(lower);
         return m;
       });
       if (m) return { who: c[0], onPage: c[3], rest: text.slice(text.length - m[1].length) };
@@ -120,7 +121,7 @@
         // a commentary's lines are its comments, not verses, so a typed verse opens the chapter and says so
         out.push({
           work: 'Commentary', kind: !withChapter ? 'book' : 'chapter', title: title,
-          ref: title + (withChapter ? ' ' + b.ref : ''), complete: withChapter, section: withChapter ? String(b.ref) : '',
+          ref: title + (withChapter ? ' ' + b.ref : ''), complete: withChapter && !b.seg, section: withChapter ? String(b.ref) : '',
           segment: null, verified: false, verse: b.seg ? Number(b.seg) : null,
           url: 'book.html?name=' + enc(title) + '&category=Library' + (withChapter ? '&ref=' + enc(b.ref) : ''),
         });
@@ -254,6 +255,11 @@
       var item = (record.outline || []).find(function (o) {
         return yerushalmi && lib.chapterOf ? String(lib.chapterOf(info.title, ids, o.id)) === c.section : String(o.id) === c.section;
       });
+      // some editions name their chapters "Text, 1", the reader opens a link to chapter 1 there too
+      if (!item && !yerushalmi) {
+        item = (record.outline || []).find(function (o) { return o.id === 'Text, ' + c.section; });
+        if (item) c.section = item.id;
+      }
       if (!item) return unavailable('This edition has no section ' + c.section + '.');
       if (c.segment != null) {
         var section = await lib.section(record, item);
@@ -354,7 +360,17 @@
     if (p && p[6] && !PARASHA_PREFIX.test(String(text || '').trim())) p = null;
     return p ? { name: p[0], book: p[1], chapter: p[2], verse: p[3], ref: p[1] + ' ' + p[2] + ':' + p[3] } : null;
   }
-  var api = { resolve: resolve, verify: verify, titles: titles, parasha: parasha };
+  function portionHebrew(name) {
+    const label = (s) => {
+      const p = parasha('Parashat ' + s);
+      return p ? PARASHOT.find(row => row[0] === p.name)[5] : root.IYUN_BOOK_CITE?.dailyHebrew(s + ' 1').replace(/ 1$/, '');
+    };
+    const value = label(name);
+    if (value) return value;
+    const pair = String(name).split('-').map(label);
+    return pair.length === 2 && pair.every(Boolean) ? pair.join('־') : '';
+  }
+  var api = { resolve: resolve, verify: verify, titles: titles, parasha: parasha, portionHebrew };
   root.IYUN_REF = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

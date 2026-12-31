@@ -37,7 +37,7 @@
     var k = String(t || '')
       .trim()
       .toLowerCase();
-    return TYPES[k] || 'Related (type not stated)';
+    return Object.hasOwn(TYPES, k) ? TYPES[k] : 'Related (type not stated)';
   }
   // rfc 4180: quoted fields may hold commas, doubled quotes and line breaks
   function parseCsv(text) {
@@ -77,7 +77,7 @@
   }
   // "genesis 1:3-5" -> { book:'genesis', sec:'1', seg:'3', addr:'1:3-5', sectionOnly:false }; "berakhot 2a" -> sec '2a'; a book name alone has no address
   function parseRef(ref) {
-    ref = String(ref == null ? '' : ref).slice(0, 300);
+    ref = String(ref == null ? '' : ref);
     var m = /^(.*?)\s+(\d+[ab]?(?:[:.]\d+)*(?:-\d+[ab]?(?:[:.]\d+)*)?)$/.exec(
       String(ref || '').trim()
     );
@@ -91,6 +91,20 @@
       addr: m[2],
       sectionOnly: first.length < 2,
     };
+  }
+  // the graph uses indexed book titles, require the same title and address after a lookup
+  function editionTarget(ref, result) {
+    if (!result || result.status !== 'exact' || !Array.isArray(result.candidates) ||
+        result.candidates.length !== 1 || typeof ref !== 'string' || ref.length > 300) return null;
+    var target = parseRef(ref), c = result.candidates[0];
+    if (!c || !c.verified || target.book !== c.edition || !/^[1-9]\d*:[1-9]\d*$/.test(target.addr) ||
+        target.sec !== c.section || Number(target.seg) !== c.segment || c.lines ||
+        !/^book\.html\?[^#\s]+$/.test(c.url)) return null;
+    var params = new URLSearchParams(c.url.slice(10));
+    if (params.getAll('ref').length !== 1 || params.getAll('seg').length !== 1 ||
+        params.get('ref') !== target.sec || params.get('seg') !== target.seg ||
+        params.getAll('name').length !== 1 || params.get('name') !== c.title) return null;
+    return c;
   }
   // rows: array of arrays with a header (citation 1, citation 2, conection type [sic, as in the dataset], ...); opts.has(book) says which books the library carries
   function buildEdges(rows, opts) {
@@ -112,7 +126,7 @@
       throw new Error('This links file has no "Citation 1" and "Citation 2" columns.');
     var shards = Object.create(null),
       seen = Object.create(null),
-      stats = { rows: 0, kept: 0, duplicates: 0, skipped: 0, unknownTypes: {} };
+      stats = { rows: 0, kept: 0, duplicates: 0, skipped: 0, unknownTypes: Object.create(null) };
     function put(own, other, type, dir) {
       var p = parseRef(own);
       if (!has(p.book)) return false;
@@ -134,7 +148,7 @@
       stats.rows++;
       var c1 = String(r[a] || '').trim(),
         c2 = String(r[b] || '').trim();
-      if (!c1 || !c2 || c1 === c2) {
+      if (!c1 || !c2 || c1 === c2 || c1.length > 300 || c2.length > 300) {
         stats.skipped++;
         continue;
       }
@@ -152,10 +166,13 @@
   function forRef(shard, ref) {
     var p = parseRef(ref),
       list = (shard && shard[p.sec || '_']) || [],
-      groups = {};
+      groups = Object.create(null);
+    if (!Array.isArray(list)) return [];
     list.forEach(function (e) {
+      if (!e || typeof e.r !== 'string' || typeof e.o !== 'string' || !ORDER.includes(e.t)) return;
       var q = parseRef(e.r);
-      if (p.seg && q.seg && !covers(q.addr, p.seg)) return;
+      if (q.book !== p.book || q.sec !== p.sec) return;
+      if (p.seg && q.seg && !covers(q.addr, p.addr)) return;
       (groups[e.t] = groups[e.t] || []).push(e);
     });
     return ORDER.filter(function (k) {
@@ -169,13 +186,20 @@
       };
     });
   }
-  // does the address "1:3-5" cover verse 3, 4 or 5 of its chapter
-  function covers(addr, seg) {
-    var parts = String(addr).split('-'),
-      s = +(parts[0].split(/[:.]/)[1] || 0),
-      e = parts[1] ? +parts[1].split(/[:.]/).pop() : s;
-    seg = +seg;
-    return seg >= s && seg <= (e || s);
+  // a sibling comment is not evidence for this comment, a range across chapters needs its own mapping before it can be used
+  function covers(addr, target) {
+    var range = addr.split('-');
+    var from = range[0].split(/[:.]/), at = target.split(/[:.]/);
+    if (from[0] !== at[0]) return false;
+    var last = from.length - 1;
+    var to = range[1] ? range[1].split(/[:.]/) : from;
+    if (to.length === 1) to = from.slice(0, last).concat(to);
+    if (to.length !== from.length || Number(to[last]) < Number(from[last])) return false;
+    for (var i = 0; i < last; i++) {
+      if (from[i] !== to[i] || (i < at.length && from[i] !== at[i])) return false;
+    }
+    return at.length <= last || (Number(at[last]) >= Number(from[last]) &&
+      Number(at[last]) <= Number(to[last]));
   }
   var api = {
     typeLabel: typeLabel,
@@ -183,6 +207,7 @@
     parseRef: parseRef,
     buildEdges: buildEdges,
     forRef: forRef,
+    editionTarget: editionTarget,
     ORDER: ORDER,
   };
   root.IYUN_RELATED = api;

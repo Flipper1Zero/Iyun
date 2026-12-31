@@ -1206,3 +1206,7 @@ body.iy .detail-grid.volumes a {
   font-size: 13px;
   text-align: right;
 }
+
+body.iy .detail-grid.wide-labels { grid-template-columns:repeat(auto-fill,minmax(min(12rem,100%),1fr)); }
+body.iy .detail-grid.wide-labels a { overflow-wrap:anywhere; text-align:start; }
+body.iy .detail-section h3 { overflow-wrap:anywhere; }

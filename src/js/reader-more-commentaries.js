@@ -45,8 +45,9 @@
           he.className = 'small muted';
           he.lang = 'he';
           he.dir = 'rtl';
-          he.textContent = ' · ' + c.h;
-          li.appendChild(he);
+          he.textContent = c.h;
+          // the dot stays outside the right to left title, inside it lands on the far side
+          li.append(' · ', he);
         }
         list.appendChild(li);
       });

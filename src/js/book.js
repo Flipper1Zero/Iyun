@@ -133,25 +133,34 @@
   function sectionList() {
     const root = $('sectionsList');
     root.replaceChildren();
-    outline.forEach((o) => {
+    const parts = window.IYUN_NAV.partsOf({ refs: outline.map(o => o.id) });
+    function sectionLink(id, prefix) {
       const a = document.createElement('a');
-      a.href = sectionHref(o.id);
-      a.textContent = sectionName(o.id);
-      a.className = o.id === section ? 'current' : '';
+      a.href = sectionHref(id);
+      a.textContent = prefix ? id.slice(prefix.length + 1).trim() : sectionName(id);
+      a.className = id === section ? 'current' : '';
       // bare "1", "2" mean nothing to a screen reader out of context
-      a.setAttribute('aria-label', showTitle(displayName) + ' ' + sectionName(o.id));
-      if (o.id === section) a.setAttribute('aria-current', 'location');
+      a.setAttribute('aria-label', showTitle(displayName) + ' ' + sectionName(id));
+      if (id === section) a.setAttribute('aria-current', 'location');
       a.onclick = (e) => {
         if (!playing() || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        openSection(o.id);
+        openSection(id);
       };
-      root.append(a);
-    });
-    root.classList.toggle(
-      'compact',
-      outline.every((o) => sectionName(o.id).length <= 4)
-    );
+      return a;
+    }
+    for (const part of parts) {
+      let links = root;
+      if (part.prefix) {
+        const heading = document.createElement('h3');
+        heading.textContent = part.name;
+        links = document.createElement('div');
+        links.className = 'section-numbers';
+        root.append(heading, links);
+      }
+      for (const ref of part.refs) links.append(sectionLink(ref, part.prefix));
+    }
+    root.classList.toggle('compact', parts.length === 1 && !parts[0].prefix && outline.every(o => sectionName(o.id).length <= 4));
   }
   const lib = window.IYUN_LIB;
   const showTitle = window.IYUN_DISPLAY?.title || (s => s);
@@ -324,6 +333,7 @@
   }
   const playing = () => !!window.IYUN_SHIUR?.player();
   async function loadSection() {
+    $('halakhahNotice')?.remove();
     setReference(showTitle(displayName) + ' ' + sectionName(section));
     $('bookTitle').textContent = showTitle(displayName) + ' ' + sectionName(section);
     $('bookText').textContent = 'Loading text…';
@@ -335,7 +345,27 @@
       if (!lines.length) throw Error('No text in this section');
       // a halachah of the yerushalmi ("6:2") is the line it starts at in its chapter; from here on the address names that line
       if (params.has('halakhah')) {
-        const line = lib.lineOf((await lib.section(rec, item)).starts, params.get('halakhah'));
+        const { starts } = await lib.section(rec, item);
+        if (item.id !== section) return;
+        const spot = params.get('halakhah');
+        const line = lib.lineOf(starts, spot);
+        if (line && !lib.lineOf(starts, spot, true)) {
+          const notice = document.createElement('div');
+          notice.id = 'halakhahNotice';
+          notice.className = 'ref-notice';
+          const message = document.createElement('span');
+          message.setAttribute('role', 'status');
+          const close = document.createElement('button');
+          close.type = 'button';
+          close.textContent = 'Dismiss';
+          close.onclick = () => {
+            notice.remove();
+            $('bookText').focus({ preventScroll: true });
+          };
+          notice.append(message, close);
+          $('bookText').before(notice);
+          message.textContent = 'The requested line is unavailable in this edition. Showing the start of the halachah.';
+        }
         params.delete('halakhah');
         params.set('seg', String(line || lines.length + 1));
         const at = new URL(location.href);
@@ -546,9 +576,10 @@
     words.forEach((w) => w.classList.toggle('selected', Number(w.dataset.segment) === active));
     renderPhrase();
     window.dispatchEvent(new CustomEvent('iyun:book-segment', { detail: { index: active } }));
-    document
-      .querySelector('.verse[data-segment="' + active + '"]')
-      ?.scrollIntoView({ block: 'center', behavior: smoothScroll() });
+    const row = document.querySelector('.bk-row[data-segment="' + active + '"]');
+    const verse = document.querySelector('.verse[data-segment="' + active + '"]');
+    const anchor = verse?.getClientRects().length ? verse : row?.querySelector('.bk-en');
+    anchor?.scrollIntoView({ block: 'center', behavior: smoothScroll() });
     if (channel && broadcast) channel.postMessage({ ref: sectionRef(), segment: active });
     if (cloud?.user && broadcast && cloud.liveMode() === 'lead')
       cloud
@@ -570,8 +601,9 @@
   // the phrase bar shows the active line, in english when the translation box is ticked and the line has english
   function renderPhrase() {
     const s = segments[active];
-    $('phraseText').textContent = !s ? '' : $('translation').checked && s.en ? s.en : s.he;
-    $('phraseText').dir = $('translation').checked && s?.en ? 'ltr' : 'rtl';
+    $('phraseText').textContent = !s ? '' : $('translation').checked && s.en ? s.en : s.he || s.en;
+    $('phraseText').lang = (($('translation').checked && s?.en) || !s?.he) ? 'en' : 'he';
+    $('phraseText').dir = $('phraseText').lang === 'en' ? 'ltr' : 'rtl';
   }
   function shiftSection(dir) {
     const ids = outline.map((o) => o.id),
@@ -655,7 +687,6 @@
   $('controls').hidden = true;
   function syncSettingsButton() {
     $('settingsToggle').setAttribute('aria-expanded', String(!$('controls').hidden));
-    // the floating apps button moves out from in front of the panel while it is open (see book.css)
     document.body.classList.toggle('controls-open', !$('controls').hidden);
   }
   $('settingsToggle').onclick = (e) => {
@@ -708,35 +739,51 @@
   }
 
   const apps = [
-    ['markup', 'Markup', 'A'],
-    ['punctuate', 'Punctuation', '׳'],
-    ['flowcharts', 'Flowcharts', '◇'],
-    ['sync', 'Audio sync', '▷'],
-    ['writer', 'Writer', '✎'],
-    ['touchquiz', 'TouchQuiz', '?'],
-    ['related', 'Related sources', '⇄'],
-    ['collections', 'Collections', '▤'],
-    ['chavruta', 'Chavruta', '☷'],
-    ['media', 'Media', '▶'],
-    ['live', 'Live', '●'],
-    ['networks', 'Chaburahs', '◎'],
-    ['ask', 'Ask', '✦'],
-    ['chipus', 'Search', '⌕'],
+    ['markup', 'Markup'],
+    ['punctuate', 'Punctuation'],
+    ['flowcharts', 'Flowcharts'],
+    ['sync', 'Audio sync'],
+    ['writer', 'Writer'],
+    ['touchquiz', 'TouchQuiz'],
+    ['related', 'Related sources'],
+    ['collections', 'Collections'],
+    ['chavruta', 'Chavruta'],
+    ['media', 'Media'],
+    ['live', 'Live'],
+    ['networks', 'Chaburahs'],
+    ['ask', 'Ask'],
+    ['chipus', 'Search'],
   ];
-  apps.forEach(([id, label, icon]) => {
-    const b = document.createElement('button');
-    b.dataset.workspaceTool=id;
-    b.innerHTML = '<span>' + icon + '</span>' + label;
-    b.onclick = () => openTool(id);
-    $('appsList').append(b);
-  });
+
+  const commands = $('appsDrawer');
+  const groups = [
+    ['Read', ['chipus', 'related', 'ask', 'sync']],
+    ['Write and review', ['writer', 'flowcharts', 'touchquiz', 'collections']],
+    ['Mark a passage', ['markup', 'punctuate', 'media']],
+    ['Learn together', ['chavruta', 'networks', 'live']],
+  ];
+  for (const [title, ids] of groups) {
+    const group = document.createElement('fieldset');
+    const label = document.createElement('legend');
+    label.textContent = title;
+    group.append(label);
+    for (const id of ids) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.workspaceTool = id;
+      b.textContent = apps.find(item => item[0] === id)[1];
+      b.onclick = () => openTool(id);
+      group.append(b);
+    }
+    $('appsList').append(group);
+  }
+  commands.onkeydown = e => e.stopPropagation();
   $('appsToggle').onclick = () => {
-    $('appsDrawer').hidden = !$('appsDrawer').hidden;
-    $('appsToggle').setAttribute('aria-expanded', String(!$('appsDrawer').hidden));
+    commands.showModal();
+    $('appsToggle').setAttribute('aria-expanded', 'true');
   };
-  $('appsClose').onclick = () => {
-    $('appsDrawer').hidden = true;
-  };
+  $('appsClose').onclick = () => commands.close();
+  commands.onclose = () => $('appsToggle').setAttribute('aria-expanded', 'false');
   $('toolClose').onclick = closeTool;
 
   // closing a tool runs the cleanup hooks it attached to its elements and releases its audio
@@ -964,6 +1011,29 @@
         answer = input(root, 'Answer'),
         msg = node('p'),
         list = node('div');
+      question.dir = answer.dir = 'auto';
+      question.maxLength = 600;
+      answer.maxLength = 2100;
+      let attached = null;
+      const place = node('p');
+      place.setAttribute('role', 'status');
+      root.append(place);
+      const attach = button(root, 'Attach current line', () => {
+        if (!segments[active]) {
+          msg.textContent = 'Wait for the text to load before choosing a line.';
+          return;
+        }
+        attached = { ref, readerName: displayName, segment: String(active), label: sectionRef() + ', displayed line ' + (active + 1), url: liveUrl() };
+        place.textContent = 'Attached to ' + attached.label;
+        detach.hidden = false;
+      });
+      const detach = button(root, 'Remove line link', () => {
+        attached = null;
+        place.textContent = 'This card is for the section.';
+        detach.hidden = true;
+        attach.focus();
+      });
+      detach.hidden = true;
       msg.setAttribute('role', 'status');
       root.append(msg, list);
       const show = () => {
@@ -984,9 +1054,12 @@
       };
       button(root, 'Add card', () => {
         try {
-          const r = Z.addManual(question.value, answer.value, { ref, segment: '' });
+          const r = Z.addManual(question.value, answer.value, attached || { ref, segment: '' });
           msg.textContent = r.added ? 'Saved.' : 'You already have this card.';
           if (r.added) {
+            attached = null;
+            detach.hidden = true;
+            place.textContent = '';
             question.value = '';
             answer.value = '';
           }
@@ -1088,8 +1161,10 @@
     const opener = document.activeElement;
     closeTool(true);
     if (opener && !$('toolPanel').contains(opener)) toolOpener = opener;
-    $('appsDrawer').hidden = true;
-    $('appsToggle').setAttribute('aria-expanded','false');
+    if (commands.open) {
+      toolOpener = $('appsToggle');
+      commands.close();
+    }
     tool = id;
     armed = '';
     $('toolPanel').hidden = false;
@@ -1138,10 +1213,7 @@
   // escape closes the open tool or drawer and gives focus back to its button
   function closePanels() {
     if (!$('toolPanel').hidden) return closeTool();
-    if (!$('appsDrawer').hidden) {
-      $('appsClose').click();
-      $('appsToggle').focus();
-    } else if ($('sectionsPane').classList.contains('open')) {
+    if ($('sectionsPane').classList.contains('open')) {
       $('sectionsToggle').click();
       $('sectionsToggle').focus();
     } else if (

@@ -105,6 +105,8 @@ button:focus:not(:focus-visible) {
   display: none;
 }
 .help-card {
+  max-height: 92dvh;
+  overflow: auto;
   background: #fff;
   color: #1b2536;
   border-radius: 10px;
@@ -397,6 +399,13 @@ button:focus:not(:focus-visible) {
 html[data-ui-lang='he'] .page-foot {
   direction: rtl;
 }
+/* some lines have no Hebrew wording yet, and an English line laid out right to left puts its full stop at the front, so each line takes its direction from its own first letter and stays on the page's side. :where keeps this below every other rule */
+:where(html[dir='rtl'], html[data-ui-lang='he'] :is(.book-display, .book-actions, .library-picker, .quick-settings, .controls))
+  :where(p, li, h1, h2, h3, h4, dt, dd, td, legend, label, small, time, .notice, .kbd-hint, [role='status']):where(:not([dir])) {
+  unicode-bidi: plaintext;
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
+}
 /* hebrew interface in the two readers: the top bar, the quick settings and the control center read right to left too, the daf and book text keep their own direction, set on the text itself */
 html[data-ui-lang='he'] .topbar,
 html[data-ui-lang='he'] .quick-settings,
@@ -488,6 +497,7 @@ input[type='search']::-webkit-search-cancel-button {
   .reader-workspace-settings .workspace-pin-options label { justify-content:flex-start; }
   .workspace-pin-order .ws-row { font-size:13px; }
   .workspace-pinned { display:flex; flex-wrap:wrap; gap:6px; padding:12px; border-bottom:1px solid var(--rule,var(--line,#a9b8c8)); }
+  .workspace-pinned[hidden] { display:none; }
   .workspace-pinned button { min-height:36px; background:var(--panel); color:var(--ink); border:1px solid var(--rule,var(--line,#a9b8c8)); border-radius:6px; padding:6px 10px; }
   #toolPanel:not([hidden]) { animation:workspace-tool-enter 180ms ease-out; }
   @keyframes workspace-tool-enter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
@@ -586,3 +596,41 @@ html[data-ui-panel-motion=off] #toolPanel:not([hidden]){animation:none!important
   border-color: currentColor;
   font-weight: 600;
 }
+
+/* the book picker keeps the current page and its unfinished work mounted */
+body:has(dialog.library-picker[open]) { overflow:hidden; }
+dialog.library-picker {
+  --edge:var(--rule,var(--line,#9ea9b7));
+  width:min(58rem,94vw); max-width:94vw; height:min(46rem,90dvh); box-sizing:border-box;
+  padding:clamp(12px,3vw,28px); color:var(--ink,#202a37); background:var(--panel,var(--bg,#fff));
+  border:1px solid var(--edge); border-radius:16px; font:inherit; text-align:start;
+}
+dialog.library-picker[open] { display:flex; flex-direction:column; gap:12px; }
+dialog.library-picker::backdrop { background:rgb(10 22 39 / 54%); }
+.library-picker header { display:flex; justify-content:space-between; align-items:center; font-size:1.25rem; }
+.library-picker :is(button,a,input):not([hidden]) {
+  display:block; padding:10px; color:inherit; font:inherit; text-decoration:none; text-align:start;
+  min-height:44px; border:1px solid var(--edge); border-radius:8px; background:transparent; overflow-wrap:anywhere;
+}
+.library-picker :is(button,a):is(:hover,:focus-visible,.active) { border-color:currentColor; background:color-mix(in srgb,currentColor 9%, transparent); }
+.library-picker button { cursor:pointer; }
+.library-picker #menuClose { width:44px; padding:0; text-align:center; }
+.library-picker #libraryTabs { display:flex; gap:6px; overflow-x:auto; flex:none; white-space:nowrap; padding:3px; }
+.library-picker #libraryTabs button { flex:none; }
+/* keep every shelf visible together on a wide screen and leave the book list room on phones */
+@media (min-width: 56rem) and (min-height: 40rem) {
+  .library-picker #libraryTabs { flex-wrap:wrap; max-height:30dvh; overflow:auto; }
+}
+.library-picker #libraryTabs button[aria-pressed=true] {
+  font-weight:700; text-decoration:underline; text-underline-offset:.2em;
+}
+.library-picker :is(button,a,input):focus-visible {
+  outline:2px solid currentColor; outline-offset:1px;
+}
+.library-picker .picker-body { overflow:auto; overscroll-behavior:contain; padding:4px; }
+.library-picker .picker-body div { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(11rem,100%),1fr)); gap:8px; }
+.library-picker .picker-body .numbers { grid-template-columns:repeat(auto-fill,minmax(4rem,1fr)); }
+.library-picker .numbers a { text-align:center; }
+.library-picker :is(small,.volume-he) { display:block; font-size:.9em; }
+/* the dialog element and the body part outrank the page's own zero margin on h3 */
+dialog.library-picker .picker-body h3 { margin:1rem 0 .6rem; font-size:1.05rem; }

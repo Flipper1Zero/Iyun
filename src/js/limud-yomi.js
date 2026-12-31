@@ -76,6 +76,7 @@
           var r = CYC && CYC.amudYomi(c.date.getFullYear(), c.date.getMonth(), c.date.getDate());
           if (!r) return null;
           return {
+            he: window.IYUN_BOOK_CITE.dailyHebrew(r.tractate + ' ' + r.daf + r.side),
             text: r.cycleName + ' ' + r.daf + r.side,
             url: r.onSite ? 'gemara.html?tractate=' + encodeURIComponent(r.tractate) + '&daf=' + r.daf + r.side : '',
           };
@@ -99,7 +100,7 @@
         m = p && /^(Genesis|Exodus|Leviticus|Numbers|Deuteronomy) (\d+):(\d+)/.exec(p.ref || ''),
         url = m && link(m[1] + ' ' + m[2]);
       if (!p) return null;
-      return { text: (p.name || p.ref) + (url ? ' · with Rashi' : ''), url: url ? url.replace(/&seg=[^&]*/, '') + '&seg=' + m[3] + '&com=Rashi' : '' };
+      return { he: REF.portionHebrew(p.name) || window.IYUN_BOOK_CITE.dailyHebrew(p.ref), text: (p.name || p.ref) + (url ? ' · with Rashi' : ''), url: url ? url.replace(/&seg=[^&]*/, '') + '&seg=' + m[3] + '&com=Rashi' : '' };
     }, 'tanach'],
     ['Tanach Yomi', 'A section a day through Tanach', 'luchos', fromCal('tanakh'), 'tanach'],
     ['Nach Yomi', 'One chapter of Nevi’im and Ketuvim a day', 'nach', function (c) {
@@ -112,7 +113,7 @@
           var h = CAL.hebrewDate(c.date.getFullYear(), c.date.getMonth(), c.date.getDate()),
             n = CAL.hebrewDate(c.date.getFullYear(), c.date.getMonth(), c.date.getDate() + 1),
             t = T.forDay(h.day, n.day === 1);
-          return t ? { text: T.describe(t) + (t.joined ? ' (the 29th and 30th together)' : ''), url: T.link(t) } : null;
+          return t ? { he: window.IYUN_BOOK_CITE.dailyHebrew(T.describe(t)), text: T.describe(t) + (t.joined ? ' (the 29th and 30th together)' : ''), url: T.link(t) } : null;
         }, 'tanach'],
     ['Rambam, 1 Chapter', 'Mishneh Torah, one chapter a day', 'perek1', fromCal('rambam'), 'halacha'],
     ['Rambam, 3 Chapters', 'Mishneh Torah, three chapters a day, one year', 'perek3', fromCal('rambam3'), 'halacha'],
@@ -163,11 +164,17 @@
       logo.setAttribute('aria-hidden', 'true');
       row.appendChild(logo);
       txt.appendChild(el('h3', 'ly-name', r[0]));
-      txt.appendChild(ref);
+      var pair = el('div', 'daily-pair'), he = el('bdi');
+      he.dir = 'rtl';
+      he.lang = 'he';
+      ref.dir = 'ltr';
+      ref.lang = 'en';
+      pair.append(ref, he);
+      txt.appendChild(pair);
       row.appendChild(txt);
       row.appendChild(svg('ly-go', 'arrow'));
       list.appendChild(row);
-      rows.push({ def: r, row: row, ref: ref });
+      rows.push({ def: r, row: row, ref: ref, he: he });
     });
     box.appendChild(list);
     board.appendChild(box);
@@ -200,6 +207,7 @@
   }
   var current = new Date();
   current = new Date(current.getFullYear(), current.getMonth(), current.getDate());
+  var volumes = {};
   var cal = null,
     waiting = true; // the calendar file is still on its way
   function render(moved) {
@@ -233,6 +241,8 @@
         it.ref.textContent = text;
         if (moved != null || it.ref.dataset.was) replay(it.ref, 'go');
       }
+      it.he.textContent = got ? got.he || window.IYUN_BOOK_CITE.dailyHebrew(got.text, volumes) : '';
+      it.he.hidden = !it.he.textContent;
       it.ref.dataset.was = '1';
       it.ref.classList.toggle('muted', !got);
       if (url) it.row.setAttribute('href', url);
@@ -267,6 +277,11 @@
     render(0);
   });
   render();
+  // the exact volume title for each rambam reading comes from the bundled directory
+  fetch('texts/sections.json').then(r => r.ok ? r.json() : {}).then(dirs => {
+    volumes = dirs['Halacha|Popular|Mishneh Torah']?.he || {};
+    render();
+  }).catch(() => {});
   if (window.IYUN_LIB && window.IYUN_LIB.calendar)
     window.IYUN_LIB.calendar().then(function (c) {
       cal = c || null;

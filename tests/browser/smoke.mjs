@@ -401,10 +401,19 @@ try {
   );
   await wait(1200);
   ok('Torah verses show Targum beneath', await p.isVisible('.bk-comm.tg'));
-  // the books button goes to the home page library (home-test checks which section it opens on)
+  await p.selectOption('#bookView', 'both');
+  ok('parallel Torah view opens the aligned column and hides the strip', await p.isVisible('.bk-en') && await p.isHidden('.translation-strip'));
+  await p.selectOption('#bookView', 'line');
+  ok('line view restores the strip and printed layout', await p.isHidden('.bk-en') && await p.isVisible('.translation-strip'));
+  const bookLocation = p.url();
   await p.click('#readerMenuToggle');
   await p.waitForSelector('#library:not([hidden])');
-  ok('book reader opens the home library', (await p.url()).includes('index.html#library'));
+  await p.waitForSelector('#libraryTabs .active');
+  ok('book reader opens the library in place', p.url() === bookLocation && await p.isVisible('#bookText'));
+  await p.screenshot({ path: path.join(shots, 'book-library.png') });
+  await p.keyboard.press('Escape');
+  await p.waitForSelector('#library', { state: 'detached' });
+  ok('library returns to this book and its opener', p.url() === bookLocation && await p.evaluate(() => document.activeElement.id === 'readerMenuToggle'));
   await p.goto(BASE + '/book.html?name=Bereishit&category=Tanach&ref=1');
   await wait(1500);
   ok('commentary button appears for Bereishit', await p.isVisible('#commentToggle'));

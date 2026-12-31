@@ -37,7 +37,12 @@ const nodes = {};
 function node(){return {textContent:'',children:[],handlers:{},appendChild(n){this.children.push(n)},addEventListener(k,f){this.handlers[k]=f}};}
 const doc = {getElementById(id){return nodes[id]??=node()},createElement:node,createTextNode:t=>({textContent:t})};
 const pending = {};
-const window = {IYUN_REFCHECK:R,IYUN_REF:{resolve(ref){return {status:'exact',candidates:[{kind:'daf',ref,url:'gemara.html'}]}}}};
+// use the real resolver so this race exercises the canonical place and layer fields used by the page
+const window = { IYUN_REFCHECK: R };
+for (const file of ['catalog', 'daf-jump', 'book-cite', 'ref-resolver']) {
+  const source = fs.readFileSync(new URL('../../src/js/' + file + '.js', import.meta.url), 'utf8');
+  vm.runInNewContext(source, { window });
+}
 function fetchMock(url){if(url==='texts/names.json')return Promise.resolve({ok:true,json:async()=>({dafs:{Shabbat:'a',Eruvin:'b'}})});return new Promise(ok=>pending[url]=ok);}
 vm.runInNewContext(fs.readFileSync(new URL('../../src/js/refcheck-page.js',import.meta.url),'utf8'),{window,document:doc,fetch:fetchMock});
 function submit(ref,quote){doc.getElementById('rc-ref').value=ref;doc.getElementById('rc-quote').value=quote;nodes['rc-form'].handlers.submit({preventDefault(){}});}

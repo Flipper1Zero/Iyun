@@ -657,6 +657,13 @@ try {
       r.hrefs.every((h) => /^book\.html\?name=.+&category=Talmud&ref=3a$/.test(h)),
       JSON.stringify(r.hrefs)
     );
+    if (!(await page.isVisible('#controlCenter'))) await page.click('#controlToggle');
+    const rows = await page.$$eval('#moreCommList li', (list) => list.map((li) => {
+      const he = li.querySelector('[lang=he]'), link = li.querySelector('a').getBoundingClientRect();
+      return { h: link.height, dot: !he || (li.childNodes[1].data === ' · ' && !he.textContent.includes('·')) };
+    }));
+    ok('each commentary has a dot between its two names and a link tall enough to tap',
+      rows.length > 0 && rows.every((x) => x.dot && x.h >= 24), JSON.stringify(rows));
     // the list follows the amud: go to another amud and it changes to match
     await page.evaluate(() => window.IYUN_READER.openDaf('5b'));
     const moved = await page.evaluate(() => window.IYUN_READER.daf().dafEn);

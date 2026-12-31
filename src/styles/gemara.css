@@ -2716,6 +2716,8 @@ html {
   line-height: 1.8;
 }
 .more-comm a {
+  display: inline-block;
+  padding: 4px 0;
   color: inherit;
   text-decoration: underline;
 }
@@ -3254,4 +3256,32 @@ html[data-ui-lang='he'] .comm-absent::before {
   body.reading-mode:not(.control-hidden) .reader {
     padding-inline: 60px;
   }
+}
+
+/* distinct sections and aligned controls keep the full source credit readable on a narrow panel */
+@media screen {
+  #controlCenter { padding-inline:14px; overscroll-behavior:contain; }
+  #controlCenter > .ctl-block { border-top:1px solid var(--panel-edge); padding-block:16px; margin:0; }
+  #controlCenter .ctl-title { font-size:16px; font-weight:650; color:var(--ink); text-transform:none; letter-spacing:normal; margin-bottom:12px; }
+  #controlCenter :is(#tractatePicker,#dafPicker,#dafJump) {
+    min-width:0; max-width:100%; min-height:40px; padding:8px; font:inherit; font-size:14px;
+    background-color:var(--panel); color:var(--ink); border-radius:8px; border:1px solid var(--rule);
+  }
+  #controlCenter .daf-jump-wrap { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; margin:4px 0 10px; }
+  #controlCenter .jump-label { grid-column:1/-1; margin:0; }
+  #controlCenter #dafJump { width:100%; }
+  #controlCenter .daf-nav { margin-block:10px 14px; }
+  #controlCenter :is(.daf-nav button,#dafJumpGo,#learnedToggle,#printAmud,#printBoth) { min-height:40px; border-radius:8px; }
+  #controlCenter #dafHint:not(:empty) {
+    line-height:1.55; background:color-mix(in srgb,var(--ink) 4%,var(--panel));
+    padding:10px 12px; border-inline-start:3px solid var(--accent); border-radius:5px; margin-block:8px;
+  }
+  #controlCenter .hint { overflow-wrap:anywhere; font-size:13px; }
+  #controlCenter .progress-line { flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  #controlCenter .progress-bar { flex:1 0 80px; height:7px; }
+  #controlCenter #learnedToggle { margin-bottom:12px; font-weight:600; }
+  #controlCenter .switch-row { line-height:1.5; }
+  #controlCenter .switch-row input[type=checkbox] { flex-shrink:0; }
+  #controlCenter #printBlock .row { gap:6px; margin-block:8px 0; }
+  #controlCenter #printBlock button { flex:1; padding:6px; white-space:normal; }
 }
