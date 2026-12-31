@@ -14,8 +14,11 @@ const stateKeys = require('./worker/state-keys.js');
 const { isSyncKey, overQuota } = stateKeys;
 const notesStore = require('./worker/notes-store.js');
 const reviewAccess = require('./worker/review-access.js');
+const golemLocal = require('./worker/golem-local.js');
+const golemEvidence = require('./src/js/golem-evidence.js');
 const { clientPath } = require('./scripts/lib/client-paths.cjs');
 const shiur = require('./src/js/shiur.js');
+const shiurV1Preview = require('./worker/shiur-v1-preview.js');
 const scrypt = promisify(crypto.scrypt),
   root = __dirname,
   host = process.env.HOST || '127.0.0.1',
@@ -374,6 +377,9 @@ const adminOk = (req) => {
 async function api(req, res, url) {
   const method = req.method,
     pathname = url.pathname;
+  // Frozen V1 synthetic player is a local opt-in preview, not an upload or production API.
+  if (pathname === '/api/shiur-v1' || pathname.startsWith('/api/shiur-v1/'))
+    return shiurV1Preview.serve(req, res, { pathname, root, publicOnly, host, env: process.env, lookupUser: () => user(req) });
   // automatic listening needs the hosted speech service (worker/listen.js), so this server always says it is off
   if (pathname === '/api/listen' && method === 'GET') return send(res, 200, { enabled: false });
   if (pathname === '/api/status' && method === 'GET')
@@ -402,6 +408,9 @@ async function api(req, res, url) {
   if (pathname === '/api/admin/reviewers') return adminReviewers(req, res, method);
   const adminSheetRoute = /^\/api\/admin\/sheets\/([0-9a-f]{12,40})$/.exec(pathname);
   if (adminSheetRoute && method === 'POST') return moderateSheet(req, res, adminSheetRoute[1]);
+
+  // the model on this computer, before the sign-in check so a server with it off gives nothing away
+  if (pathname === '/api/golem/local') return askLocalGolem(req, res, method);
 
   const u = requireUser(req, res);
   if (!u) return;
@@ -732,6 +741,11 @@ async function deleteAccount(req, res, u) {
     actual = (await scrypt(String(d.password || ''), row.salt, 64)).toString('hex');
   if (!crypto.timingSafeEqual(Buffer.from(actual, 'hex'), Buffer.from(row.hash, 'hex')))
     return error(res, 401, 'Password is incorrect.');
+  // the other people of their groups, read before the rows are gone: an owned group closes, in the others only a member leaves
+  const groups = db
+    .prepare('SELECT r.id,r.owner_id FROM rooms r JOIN room_members m ON m.room_id=r.id WHERE m.user_id=?')
+    .all(u.id)
+    .map((r) => ({ id: r.id, event: r.owner_id === u.id ? 'roomgone' : 'roomchange', users: roomUsers(r.id).filter((x) => x !== u.id) }));
   // messages and owned groups do not cascade from the user row, so remove them by hand
   inTransaction(() => {
     // their reports go too, and the reported sheets get their count back
@@ -743,6 +757,7 @@ async function deleteAccount(req, res, u) {
     db.prepare('DELETE FROM rooms WHERE owner_id=?').run(u.id);
     db.prepare('DELETE FROM users WHERE id=?').run(u.id);
   });
+  for (const g of groups) g.users.forEach((x) => emit(x, g.event, { roomId: g.id }));
   return send(res, 200, { ok: true }, { 'set-cookie': CLEAR_SESSION_COOKIE });
 }
 
@@ -1499,6 +1514,44 @@ async function publishLive(req, res, u) {
   return send(res, 200, { ok: true });
 }
 
+// one tester asks a model on this same computer about exact places in the bundled text, nothing is stored or logged
+let checkedPages = null;
+function localGolemPages() {
+  if (checkedPages) return checkedPages;
+  const bytes = fs.readFileSync(path.join(root, 'src/js/daf-data.js'));
+  if ('sha384-' + crypto.createHash('sha384').update(bytes).digest('base64') !== golemEvidence.integrity) throw bad('The text could not be checked.');
+  const box = { window: {} };
+  require('node:vm').runInNewContext(bytes.toString('utf8'), box);
+  return (checkedPages = box.window.IYUN_DAFS);
+}
+// the other tractates come from the built library, the same file the reader opens, one is kept b/c questions come in runs
+let libraryTractate = null;
+function localGolemText(tractate) {
+  if (tractate === 'Berakhot') return localGolemPages();
+  try {
+    const file = JSON.parse(fs.readFileSync(path.join(staticRoot, 'texts/names.json'), 'utf8')).dafs[tractate];
+    const from = path.join(staticRoot, 'texts/daf', path.basename(file) + '.json'), changed = fs.statSync(from).mtimeMs;
+    // read again after the library is rebuilt, the reader shows the new words then
+    if (libraryTractate && libraryTractate.from === from && libraryTractate.changed === changed) return libraryTractate.dapim;
+    const data = JSON.parse(fs.readFileSync(from, 'utf8'));
+    if (data.tractate !== tractate || !Array.isArray(data.dapim)) return null;
+    libraryTractate = { from, changed, dapim: data.dapim };
+    return data.dapim;
+  } catch {
+    return null;
+  }
+}
+async function askLocalGolem(req, res, method) {
+  const nothing = () => error(res, 404, 'API route not found.');
+  const on = () => golemLocal.configured({ env: process.env, publicOnly, host, peer: req.socket.remoteAddress });
+  if (method !== 'POST' || !on()) return nothing();
+  const u = user(req);
+  if (!u || u.id !== process.env.IYUN_GOLEM_LOCAL_TESTER_ID) return nothing();
+  const input = await body(req);
+  if (!limiter('golem-local:' + u.id, 30, 3600e3)) return error(res, 429, 'You have asked a lot of questions this hour. Try again in a little while.');
+  const out = await golemLocal.answer({ pages: localGolemText, env: process.env, input });
+  return out.error ? error(res, 400, out.error) : send(res, 200, out);
+}
 // answers a question about a passage with openai, needs OPENAI_API_KEY on the server
 async function askAi(req, res, u) {
   if (!process.env.OPENAI_API_KEY) return error(res, 503, 'AI is not configured on this server.');

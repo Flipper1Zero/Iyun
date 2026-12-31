@@ -7,31 +7,13 @@
   var $ = function (id) {
     return document.getElementById(id);
   };
-  var NIKUD = /[֑-ׇ]/g;
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
     if (text != null) e.textContent = text;
     return e;
   }
-  // search ignores vowel points, cantillation, quote marks and case, so typing plain letters still matches
-  function norm(s) {
-    return (s || '')
-      .replace(NIKUD, '')
-      .replace(/[׳״"']/g, '')
-      .toLowerCase();
-  }
-  // commentary text can arrive as nested arrays, flatten it to a list of non-empty strings
-  function flat(v, out) {
-    out = out || [];
-    if (typeof v === 'string') {
-      if (v) out.push(v);
-    } else if (Array.isArray(v))
-      v.forEach(function (x) {
-        flat(x, out);
-      });
-    return out;
-  }
+  var T = window.IYUN_SEARCH_TEXT;
 
   // toast: a polite live region that announces short messages
   var toastTimer = null;
@@ -155,17 +137,22 @@
   }
   function runFind() {
     clearFind();
-    var q = norm($('findInput').value.trim());
+    var q = T.plain($('findInput').value);
     if (!q) return;
     B.segments.forEach(function (s, i) {
-      if (norm(s.he).indexOf(q) >= 0 || norm(s.en).indexOf(q) >= 0) found.push(i);
+      if (T.plain(s.he).indexOf(q) >= 0 || T.plain(s.en).indexOf(q) >= 0) found.push(i);
     });
     found.forEach(function (i) {
       var row = document.querySelector('.verse[data-segment="' + i + '"]');
       if (row) row.classList.add('found-verse');
     });
+    var rows = {};
     B.words().forEach(function (w) {
-      if (norm(w.textContent).indexOf(q) >= 0) w.classList.add('hit');
+      (rows[w.dataset.segment] = rows[w.dataset.segment] || []).push(w);
+    });
+    found.forEach(function (i) {
+      var row = rows[i] || [];
+      T.hits(row.map(function (w) { return w.textContent; }), q).forEach(function (n) { row[n].classList.add('hit'); });
     });
     $('findCount').textContent = found.length
       ? found.length + (found.length === 1 ? ' line' : ' lines')
@@ -288,23 +275,19 @@
       }
     }
   }
-  // hebrew paragraphs show their english beside them, where there is no hebrew, english is listed alone
-  function appendCommentItems(body, he, en) {
-    he.forEach(function (h, k) {
-      var box = el('div', 'comment-item'),
-        hh = el('div', 'comment-he', h);
-      hh.lang = 'he';
-      hh.dir = 'rtl';
-      box.appendChild(hh);
-      if (en[k]) box.appendChild(el('div', 'comment-en', en[k]));
+  // paired by lib.pair, so a comment without english does not take the english of the next one
+  function appendCommentItems(body, pairs) {
+    pairs.forEach(function (p) {
+      var box = el('div', 'comment-item');
+      if (p.he) {
+        var hh = el('div', 'comment-he', p.he);
+        hh.lang = 'he';
+        hh.dir = 'rtl';
+        box.appendChild(hh);
+      }
+      if (p.en) box.appendChild(el('div', 'comment-en', p.en));
       body.appendChild(box);
     });
-    if (!he.length)
-      en.forEach(function (e) {
-        var box = el('div', 'comment-item');
-        box.appendChild(el('div', 'comment-en', e));
-        body.appendChild(box);
-      });
   }
   // credit line for the hebrew and english editions, the non-commercial note is shown for nc licenses
   function creditText(rec) {
@@ -333,6 +316,11 @@
       );
       return;
     }
+    // an introduction has its own chapter 1, the comments are those of chapter 1 of the book
+    if (item.pk && item.pk.join('')) {
+      body.appendChild(el('p', 'comment-note', 'Commentary is not shown for this part of the book.'));
+      return;
+    }
     body.appendChild(el('p', 'comment-note', 'Loading…'));
     var seg = B.active,
       title = sel.value, section = B.section;
@@ -342,15 +330,35 @@
         body.replaceChildren();
         var heNode = rec.he,
           enNode = rec.en;
-        var he = flat(heNode && heNode[seg]),
-          en = flat(enNode && enNode[seg]);
-        body.appendChild(el('h3', 'comment-ref', commentatorName(title) + ' on ' + citeLabel()));
-        if (!he.length && !en.length) {
-          body.appendChild(
-            el('p', 'comment-note', 'No comment on this verse. Use the arrows to move to another.')
-          );
+        if (rec.at === 'apart') {
+          body.appendChild(el('h3', 'comment-ref', commentatorName(title) + ' on ' + B.displayName));
+          body.appendChild(el('p', 'comment-note', 'This commentary has its own order and does not follow the daf.'));
+          var link = el('a', null, 'Open it');
+          link.href = 'book.html?name=' + encodeURIComponent(title) + '&category=Talmud' + (rec.first ? '&ref=' + encodeURIComponent(rec.first) : ''); // without a ref the reader goes to 2a, here a third chapter
+          body.appendChild(link);
+          return;
         }
-        appendCommentItems(body, he, en);
+        // these count their comments through the section, so entry 3 is not the one on line 3 (scripts/lib/comment-places.mjs)
+        var whole = rec.at === 'section', placed = Array.isArray(rec.at);
+        function pick(node, line) {
+          return whole ? node : placed ? (node || []).filter(function (_, k) { return (rec.at[k] == null ? null : rec.at[k]) === line; }) : node && node[seg];
+        }
+        var pairs = lib.pair(pick(heNode, seg), pick(enNode, seg));
+        body.appendChild(el('h3', 'comment-ref', commentatorName(title) + ' on ' + (whole ? B.displayName + ' ' + section : citeLabel())));
+        if (!pairs.length) {
+          body.appendChild(
+            el('p', 'comment-note', whole ? 'No comments here.' : 'No comment on this verse. Use the arrows to move to another.')
+          );
+        } else if (whole) body.appendChild(el('p', 'comment-note', 'All the comments on this section. They are not matched to single lines.'));
+        appendCommentItems(body, pairs);
+        // a few have no mark in the text, they are kept and not put on a line by guess
+        var loose = placed ? lib.pair(pick(heNode, null), pick(enNode, null)) : [];
+        if (loose.length) {
+          var more = el('details', 'comment-loose');
+          more.appendChild(el('summary', null, loose.length === 1 ? '1 comment here is not matched to a line' : loose.length + ' comments here are not matched to a line'));
+          appendCommentItems(more, loose);
+          body.appendChild(more);
+        }
         body.appendChild(el('p', 'comment-credit', creditText(rec)));
       },
       function (err) {

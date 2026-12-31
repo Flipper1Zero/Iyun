@@ -227,7 +227,7 @@ try {
     };
     await ask('Who is the first speaker?');
     await page.waitForSelector('#chipusHost .chipus-a');
-    ok('an answer is shown and labelled as AI-assisted', /AI-assisted/.test(await page.locator('#chipusHost .chipus-a small').first().textContent()));
+    ok('an answer is shown and labelled as AI-assisted', /Leviathan · AI-assisted/.test(await page.locator('#chipusHost .chipus-a small').first().textContent()));
     await ask('And the second?');
     await page.waitForFunction(() => document.querySelectorAll('#chipusHost .chipus-turn').length === 2);
     const second = await page.evaluate(() => window.__calls[1].passage);
@@ -373,6 +373,7 @@ try {
     ok('the helper is in the daf reader tools', (await page.locator('#toolContent input[aria-label="Ask a question"]').count()) === 1);
     ok('its box and button are switched off while it is not connected', (await page.locator('#toolContent input[aria-label="Ask a question"]').isDisabled()) && (await page.locator('#toolContent button:text-is("Ask")').isDisabled()));
     ok('it says plainly that it cannot answer yet', /not connected on this site yet/.test(await page.textContent('#toolContent')));
+    ok('it is called Leviathan by Iyun and says it is an AI', /Leviathan by Iyun is an AI helper/.test(await page.textContent('#toolContent')) && !/golem/i.test(await page.locator('body').innerText()));
     ok('no answer is shown', (await page.locator('#toolContent .chipus-a, #toolContent .chipus-turn').count()) === 0);
     ok('no script errors', errors.length === 0, errors.join(' | '));
     await ctx.close();
@@ -387,6 +388,7 @@ try {
     await page.click('#appsList button:has-text("Ask")');
     await page.waitForSelector('#toolBody input[aria-label="Ask a question"]');
     ok('the helper is in the book reader tools too, switched off and honest', (await page.locator('#toolBody input[aria-label="Ask a question"]').isDisabled()) && /not connected on this site yet/.test(await page.textContent('#toolBody')));
+    ok('and has the same name there', /Leviathan by Iyun is an AI helper/.test(await page.textContent('#toolBody')) && !/golem/i.test(await page.locator('body').innerText()));
     ok('no script errors in the book reader', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }

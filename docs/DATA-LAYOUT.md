@@ -15,6 +15,7 @@ Nothing here is a stability promise: the layout can change between releases, so 
 | `texts/calendar.json` | `{ start, end, daf: [...], parasha: { "<date>": {...} } }`, the Daf Yomi and weekly portion calendar. |
 | `texts/packs.json` | Offline pack sizes per tractate, used by the "Save for offline" button. |
 | `texts/search/` | Search index shards (hashed directory plus `manifest.json`). |
+| `texts/search-books/` | The same for Tanach and Mishnah, one place per verse or mishnah. |
 | `texts/lexicon/<hex>.json` | Dictionary shards, only when a dictionary was built from a supplied dump (see `docs/DICTIONARY.md`). |
 | `annotations/<tractate>.json` | Argument-structure markup drafts for the Bavli: `{ schema, tractate, dapim }`. Every entry carries a `status` (`draft`, or `reviewed` once a named person signs it off) and a `source` line. **Drafts are machine-assisted and not reviewed**; treat `status` as part of the data. |
 

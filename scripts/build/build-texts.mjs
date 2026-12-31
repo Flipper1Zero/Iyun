@@ -1,4 +1,6 @@
 // builds the local text library from the open sefaria export dataset, output is texts/names.json (menu name to book lookup) and texts/b/<slug>.json (one file per book), usage: node scripts/build/build-texts.mjs [--only=Tanach,Mishnah,...] [--concurrency=8] [--refresh-names], hebrew comes from the sefaria merged version when there is one, else the first usable hebrew version, its license is recorded and shown to readers, english is only taken from versions with a reusable license (public domain, CC0, cc-by, cc-by-sa, or a non-commercial one, which is flagged)
+import { baseOf } from '../lib/commentary-base.mjs';
+import { placeNotes } from '../lib/note-offsets.mjs';
 import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import fs from 'node:fs';
@@ -7,7 +9,11 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { isRetryableStatus, retryDelay } from '../lib/http-retry.mjs';
 import { tidyEnglish } from './tidy-en.mjs';
+import { findEdition, statedLicense } from '../lib/edition-lookup.mjs';
+import { choosePinnedHebrew, validatePinnedHebrew } from './library-edition-pins.mjs';
+import { repairEntries, buildRepair } from '../lib/edition-repair.mjs';
 import { expandCollectionChildren, getUnavailableReason } from '../lib/collection-children.mjs';
+import { marksOf, commentPlaces, dafPlaces, UNNAMED_BASE } from '../lib/comment-places.mjs';
 import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
 import { stripHtmlResidue, stripFootnotes, stripStuckNoteNumbers } from '../lib/text-residue.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
@@ -463,13 +469,41 @@ function outlineOf(he, en, talmud) {
   })(he, en, [], []);
   return o;
 }
+const REPAIRS = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'library-edition-repairs.json'), 'utf8')).titles;
+// the marks of the comments in each text, kept until all books are there
+const marks = new Map();
+function noteMarks(title, text) {
+  const found = marksOf(text);
+  if (found.size) marks.set(title, found);
+}
 // hebrew side of a book, the sefaria merged version when there is one, else the first usable version
 async function loadHebrew(entry, rec) {
+  const pinned = choosePinnedHebrew(rec.title, entry.he);
+  if (pinned) {
+    const j = await fetchCached(pinned.json_url);
+    rec.heV = validatePinnedHebrew(rec.title, j);
+    rec.he = cleanAll(j.text);
+    noteMarks(rec.title, j.text);
+    rec.heTitle = j.heTitle || '';
+    if (!countSegments(rec.he)) throw new Error('Pinned Hebrew edition empty: ' + rec.title);
+    return;
+  }
+  if (Object.hasOwn(REPAIRS, rec.title)) {
+    const repair = REPAIRS[rec.title], files = [];
+    for (const e of repairEntries(rec.title, repair, entry.he)) files.push(await fetchCached(e.json_url));
+    const built = buildRepair(rec.title, repair, files);
+    rec.he = cleanAll(built.text);
+    noteMarks(rec.title, built.text);
+    rec.heTitle = files[0].heTitle || '';
+    rec.heV = built.heV;
+    return;
+  }
   const merged = entry.he.find((x) => x.versionTitle === 'merged');
   if (merged) {
     const j = await fetchCached(merged.json_url);
     if (j) {
       rec.he = cleanAll(j.text);
+    noteMarks(rec.title, j.text);
       rec.heTitle = j.heTitle || '';
       const pairs = [];
       for (const x of j.versions || [])
@@ -478,8 +512,8 @@ async function loadHebrew(entry, rec) {
         }
       if (!pairs.length) pairs.push({ title: 'merged', source: '' });
       for (const x of pairs) {
-        const e = entry.he.find((h) => h.versionTitle === x.title);
-        x.license = ((e ? await fetchVersionMeta(e) : {}).license || '').trim();
+        const e = findEdition(entry.he, x.title);
+        x.license = statedLicense(x.title, e, e && (await fetchVersionMeta(e)));
       }
       const lic = [...new Set(pairs.map((x) => x.license))];
       rec.heV = {
@@ -500,6 +534,7 @@ async function loadHebrew(entry, rec) {
   const j = await fetchCached(v.json_url);
   if (!j) return;
   rec.he = cleanAll(j.text);
+    noteMarks(rec.title, j.text);
   rec.heTitle = j.heTitle || '';
   const m = await fetchVersionMeta(v);
   rec.heV = {
@@ -635,9 +670,12 @@ async function buildBook(title) {
     enV: null,
   };
   await loadHebrew(entry, rec);
+  rec.he = placeNotes(title, rec.he);
   const english = await pickEnglish(entry, rec.he, title);
   if (english) {
     rec.en = /Guggenheimer/.test(english.v?.title || '') ? mapStrings(english.text, stripStuckNoteNumbers) : english.text;
+    // the community English of two tractates starts each halacha with its own number, "1:1 ", which the page already shows
+    if (/^Tosefta .+ \(Lieberman\)$/.test(title)) rec.en = mapStrings(rec.en, (s) => s.replace(/^\d+:\d+\s+/, ''));
     rec.enV = english.v;
     if (!rec.heTitle) rec.heTitle = english.heTitle;
   }
@@ -690,9 +728,25 @@ for (const t of availabilityEntries) {
 // commentators available for each base text ('rashi on genesis' maps to genesis), for the reader commentary panel
 const commentaries = {};
 for (const t of Object.keys(built)) {
-  const m = /^(.+?) on (.+)$/.exec(t);
-  if (m && built[m[2]]) (commentaries[m[2]] = commentaries[m[2]] || []).push(t);
+  const base = baseOf(t);
+  if (built[base]) (commentaries[base] = commentaries[base] || []).push(t);
 }
+for (const [base, list] of Object.entries(UNNAMED_BASE))
+  if (built[base]) (commentaries[base] = commentaries[base] || []).push(...list.filter((t) => built[t]));
+// the line of each comment that is numbered through its section, written once both books are there
+let placedBooks = 0;
+const idsOf = (rec) => (rec.outline || []).map((o) => o.id);
+for (const [base, list] of Object.entries(commentaries)) {
+  const baseIds = idsOf(JSON.parse(fs.readFileSync(path.join(outDir, 'b', built[base] + '.json'), 'utf8')));
+  for (const t of list) {
+    const file = path.join(outDir, 'b', built[t] + '.json'), rec = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const at = rec.parts ? null : dafPlaces(t, baseIds, idsOf(rec), rec.he) || commentPlaces(t, base, rec.he, marks.get(base));
+    if (!at) continue;
+    fs.writeFileSync(file, JSON.stringify({ ...rec, at }));
+    placedBooks++;
+  }
+}
+console.log('commentaries numbered through the section', placedBooks);
 // readable aliases, 'genesis' maps to the hashed file name, so the site can link to texts/b/genesis.json
 const aliases = {};
 for (const f of Object.values(built)) {

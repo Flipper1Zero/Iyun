@@ -11,6 +11,8 @@
 | **1** daf tractate | Tamid: Rashi and Tosafot sentences state no license, so the whole tractate is withheld by `allow-nc` | same run |
 The difference 196 - 178 = 18 is library growth/rebuild (more books built, the Tamid-style daf layers, and editions whose source changed), not a change in the rule. Both numbers are "unknown Hebrew license" counts, not "copyright-protected" counts: most of these works are old and probably public domain, but the *digitization's* license is unconfirmed.
 
+Update 2026-12-31: most of the empty strings were a fault of our build, not of the source. The export index drops characters from some edition names, so the license was never looked up. With the lookup fixed, `allow-nc` holds 186 books instead of 217, on a library of 2,343.
+
 Researched 2026-12-13 (public pages only, via WebFetch/WebSearch). Research notes, not legal advice.
 Input: scratchpad `unknown.json` (99 editions, 196 books; counts below come from it).
 Rules used: nothing is assumed to be permitted. "UNCONFIRMED" = I could not read a primary statement. Fetch tools
@@ -71,7 +73,7 @@ Sefaria contact: not verified. Sefaria's help center (https://help.sefaria.org) 
 
 | Edition | Books | Underlying work | Digitization terms | Recommendation | Open question |
 |---|---|---|---|---|---|
-| Radak on Nach (source sefaria.org) | 21 (Amos, Ezekiel, Habakkuk, ...) | Radak d. c.1235: PD. | UNCONFIRMED (no license field) | Ship after owner action. | What base edition and which license does Sefaria's own typed Radak carry? |
+| Radak on Nach (source sefaria.org) | 23, with the added part of I and II Chronicles | Radak d. c.1235: PD. | Sefaria's own record says Public Domain for the same edition name and source, compared 2026-12-31. The export still says unknown. | **Cleared by the owner 2026-12-31**, see `scripts/rights-overrides.json`. | Which printed edition was typed is still not known. |
 | Radak on Genesis, "Sefaria Vocalized Edition" | 1 | PD | Vocalization by Sefaria/partner; UNCONFIRMED | Ship after owner action; fall back to unvocalized text if refused. | Who vocalized it and under what license? |
 | Radak on I/II Chronicles, Critical edition Yitzhak Berger 2003/2007 | 2 | Radak PD; Berger's critical edition is a modern scholarly edition, protected. | UNCONFIRMED | Withhold until Sefaria shows a license. | Did Berger grant Sefaria a license (and which)? |
 | Ritva on Sukkah (Friedlander ed.); Shita Mekubetzet on Ketubot; Yad Ramah on Bava Batra; Teshuvot HaRadbaz vol 3; Teshuvot haRashba I | 5 | PD works; modern editors possible (Friedlander edition UNCONFIRMED). | UNCONFIRMED | Ship after owner action; Ritva on Sukkah as withhold-until-confirmed. | As above. |

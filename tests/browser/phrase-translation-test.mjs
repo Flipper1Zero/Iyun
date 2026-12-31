@@ -55,7 +55,7 @@ try {
       return d ? d.translations.map((t) => ({ en: t.en, credit: t.credit || '', range: t._range || null })) : null;
     }, daf);
     ok(label + 'the daf has phrase translations', !!segs && segs.length > 3, String(segs && segs.length));
-    ok(label + 'phrases are meaningful stretches, not a split at every comma', !!segs && segs.filter((s) => s.en).every((s) => s.en.length > 8) );
+    ok(label + 'phrases are meaningful stretches, not a split at every comma', !!segs && segs.some((s) => s.en) && segs.filter((s) => s.en).every((s) => s.en.length > 8) );
     // click a Hebrew word in the middle of the daf
     const words = await page.$$('#colMain .w[data-key]');
     const target = words[Math.floor(words.length / 2)];

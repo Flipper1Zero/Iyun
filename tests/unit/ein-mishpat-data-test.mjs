@@ -31,6 +31,7 @@ for (const name of fs.readdirSync(dir)) {
       assert.match(r.k, /^[mg]\d+$/, where + ': word key');
       if (i) assert.ok(+r.k.slice(1) >= +rec.refs[i - 1].k.slice(1) || r.k[0] !== rec.refs[i - 1].k[0], where + ': keys go backwards');
       assert.ok(rec.notes[r.m].trim().length >= 2, where + ': empty note');
+      assert.ok(!rec.notes[r.m].includes('?'), where + ': a note the typist was not sure of');
     }
     // the letters follow the chapter, so each daf's run is increasing in the alphabet
     // a few markers are printed in brackets, (ה), as an editor's addition; the letter inside is what runs on

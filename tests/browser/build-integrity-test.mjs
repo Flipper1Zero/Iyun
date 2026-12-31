@@ -6,6 +6,7 @@ import crypto from 'node:crypto';
 import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { buildManifest } from '../../scripts/build/build-rights-manifest.mjs';
+import { classify, loadOverrides } from '../../scripts/lib/rights-lib.mjs';
 import { buildReleaseManifest, verifyReleaseManifest } from '../../scripts/release/release-manifest.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 let failed = 0,
@@ -188,14 +189,15 @@ for (const [label, dist] of [
     dflt.code === 0
       ? JSON.parse(fs.readFileSync(path.join(dflt.dir, 'texts', 'rights-manifest.json'), 'utf8'))
       : null;
+  ok('a production build with no policy set defaults to allow-nc', !!pm && pm.policy === 'allow-nc');
+  // a mixed text counts as unknown when one part is, and only a written clearance lets such a book through
+  const cleared = new Set(Object.values(loadOverrides(root)).filter((x) => x.he).map((x) => x.title));
+  const unknown = Object.values(pm?.books || {}).filter((b) => b.action !== 'withhold' && b.he && classify(b.he.license) === 'unknown');
   ok(
-    'a production build with no policy set defaults to allow-nc and withholds unknown-license books',
-    !!pm &&
-      pm.policy === 'allow-nc' &&
-      Object.values(pm.books).every(
-        (b) => b.action !== 'ship' || !b.he || b.he.license !== 'unknown'
-      )
+    'no book with an unknown license ships without a clearance (' + unknown.length + ' cleared)',
+    !!pm && unknown.every((b) => b.he.cleared && cleared.has(b.title))
   );
+  ok('every cleared book ships and is marked as cleared', [...cleared].every((t) => unknown.some((b) => b.title === t)));
   if (dflt.code === 0) {
     const release = buildReleaseManifest(dflt.dir);
     ok('the full production distribution passes the release manifest gate', verifyReleaseManifest(dflt.dir, release).release === release.release);

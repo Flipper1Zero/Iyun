@@ -504,8 +504,8 @@
         w.className = 'word';
         w.dataset.segment = si;
         w.dataset.word = wi;
-        // nikud (vowel signs and cantillation) is hidden unless the vowels checkbox is on
-        const raw = vowels ? token : token.replace(/[\u0591-\u05c7]/g, '');
+        // nikud (vowel signs and cantillation) is hidden unless the vowels checkbox is on, the maqaf stays b/c without it two words run into one
+        const raw = vowels ? token : token.replace(/[\u0591-\u05bd\u05bf-\u05c7]/g, '');
         w.textContent = raw + (punctuation[si + ':' + wi] || '');
         if (marks[si + ':' + wi]) w.dataset.mark = marks[si + ':' + wi];
         w.onclick = () => onWordClick(si, wi);
@@ -752,7 +752,7 @@
     ['media', 'Media'],
     ['live', 'Live'],
     ['networks', 'Chaburahs'],
-    ['ask', 'Ask'],
+    ['ask', 'Ask Leviathan'],
     ['chipus', 'Search'],
   ];
 
@@ -900,7 +900,7 @@
 
     // the question helper is part of the site but it only answers where the server has it connected, so say plainly when it is not and never show a made up answer
     ask(root) {
-      paragraph(root, 'Ask a question about this section.');
+      paragraph(root, 'Leviathan by Iyun is an AI helper. Ask it about this section.');
       const unavailable = (text) => {
         const q = input(root, 'Ask a question');
         q.disabled = true;
@@ -911,12 +911,12 @@
         note.setAttribute('role', 'status');
         root.append(note);
       };
-      const off = 'The question helper is not connected on this site yet, so it cannot answer. Search and the other tools still work.';
+      const off = 'Leviathan is not connected on this site yet, so it cannot answer. Search and the other tools still work.';
       if (!cloud) return unavailable(off);
       cloud.ready.then(() => {
         if (tool !== 'ask') return;
         if (!cloud.ai) return unavailable(off);
-        if (!cloud.user) return paragraph(root, 'Sign in to ask a question.');
+        if (!cloud.user) return paragraph(root, 'Sign in to ask Leviathan.');
         window.IYUN_CHIPUS.mount(root, {
           cloud,
           ref: 'book:' + sectionRef(),
@@ -929,17 +929,17 @@
     chipus(root) {
       paragraph(
         root,
-        'Find a word in the loaded section. Asking an AI question is available when you are signed in and the site has it turned on.'
+        'Find a word in the loaded section. Asking Leviathan, the AI helper, is available when you are signed in and the site has it turned on.'
       );
       const q = input(root, 'Search Hebrew or English');
       const results = node('div');
       root.append(results);
       q.oninput = () => {
         results.replaceChildren();
-        const query = q.value.trim().toLowerCase();
+        const query = window.IYUN_SEARCH_TEXT.plain(q.value);
         if (!query) return;
         segments.forEach((s, i) => {
-          if ((s.he + ' ' + s.en).toLowerCase().includes(query))
+          if ([s.he, s.en].some((t) => window.IYUN_SEARCH_TEXT.plain(t).includes(query)))
             button(results, i + 1 + '. ' + (s.he || s.en).slice(0, 60), () => goSegment(i));
         });
       };
@@ -1090,20 +1090,31 @@
     },
 
     collections(root, dataKey) {
-      paragraph(root, 'Save the current line to your collection.');
+      paragraph(root, 'Save the current line to a named collection in this browser.');
       let items = read(dataKey, []);
       const list = node('div');
       root.append(list);
       const show = () => {
         list.replaceChildren();
-        items.forEach((c) => button(list, c.he.slice(0, 80), () => goSegment(c.segment)));
+        items.forEach((c) => button(list, (c.name ? c.name + ' · ' : '') + (c.he || 'Line ' + (c.segment + 1)).slice(0, 80), () => goSegment(c.segment)));
       };
+      const name = document.createElement('input');
+      name.placeholder = 'Collection name';
+      name.setAttribute('aria-label', 'Collection name');
+      name.maxLength = 80;
+      root.append(name);
       button(root, 'Save current line', () => {
         items = read(dataKey, []); // another tab may have added lines
-        items.push({ segment: active, he: segments[active]?.he || '' });
+        items.push({ name: name.value.trim() || 'Study list', segment: active, he: segments[active]?.he || '' });
         write(dataKey, items);
+        name.value = '';
         show();
       });
+      const all = document.createElement('p'), link = document.createElement('a');
+      link.href = 'notes.html#collections';
+      link.textContent = 'All collections';
+      all.append(link);
+      root.append(all);
       show();
     },
 

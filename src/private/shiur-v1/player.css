@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light;
+  --ink: #18233e;
+  --muted: #47546e;
+  --panel: #fff;
+  --border: #d8dfed;
+  --accent: #174c9a;
+  --mark: #fbd879;
+  background: #f2f5fb;
+  color: var(--ink);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.preview { width: min(70rem, 100%); padding: clamp(1rem, 4vw, 2rem); margin-inline: auto; }
+h1, h2, h3, h4 { margin: .4em 0; line-height: 1.3; }
+p { margin: .6em 0; }
+.eyebrow { color: var(--accent); font-size: .9rem; font-weight: 700; }
+.notice { padding: 1rem; border: 1px solid #9eaecb; border-radius: .7rem; background: #e8efff; }
+.panel { min-width: 0; margin-block: 1rem; padding: 1rem; border-radius: .7rem; border: 1px solid var(--border); background: var(--panel); overflow-wrap: anywhere; }
+.muted { color: var(--muted); font-size: .9rem; }
+.explanation { font-size: 1.2rem; font-weight: 600; }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+.columns > .panel { margin-block: 0; }
+.piece { border-block-end: 1px solid var(--border); padding-block: .65rem; }
+.piece:last-child { border: none; }
+.hebrew { font: 1.55rem/1.8 serif; }
+.word, .said-word { padding: .1em .05em; }
+.word.is-current, .said-word.is-current { font-weight: 700; background: var(--mark); border-radius: .2em; color: #1c1200; }
+[aria-current="true"] { outline: 1px solid #936200; }
+audio { display: block; width: 100%; max-width: 50rem; }
+.buttons { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+button { font: inherit; color: white; background: var(--accent); border: 1px solid transparent; padding: .6em .8em; min-height: 44px; border-radius: .5rem; cursor: pointer; }
+button:disabled { background: #5f687a; cursor: default; }
+button:focus-visible, #help:focus-visible { outline: 3px solid #a65d00; outline-offset: 3px; }
+#help { margin-top: 1rem; background: #f5f7ff; padding: 1rem; border: 1px solid var(--border); border-radius: .55rem; }
+ul { margin-block: .4rem; padding-inline-start: 1.4rem; }
+@media (max-width: 640px) { .columns { grid-template-columns: 1fr; gap: .7rem; } }

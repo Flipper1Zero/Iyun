@@ -1,6 +1,7 @@
 // writes texts/commentary-index.json: for every bavli tractate, the commentaries on it that are in the library (other than rashi and tosafot, which the daf reader already shows) and the amudim each one has comments on, so the daf reader can link to a commentary at the amud being read and never to a place where it has nothing, only reads files `npm run build:texts` already wrote, run: node scripts/build/build-commentary-index.mjs shape: { "Berakhot": [ { "t": "Rashba on Berakhot", "h": "<Hebrew title>", "a": "2a,2b,3a,..." }, ... ], ... }
 import fs from 'node:fs';
 import path from 'node:path';
+import { byDaf } from '../lib/comment-places.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..'),
   texts = path.join(root, 'texts');
 export function buildIndex(names, readBook) {
@@ -17,7 +18,7 @@ export function buildIndex(names, readBook) {
       const ids = ((book && book.outline) || []).map((o) => o && o.id).filter((id) => /^\d{1,3}[ab]$/.test(id || ''));
       if (!ids.length) continue;
       // a commentary arranged by chapter (Rosh, Yerushalmi-style) got its chapters labelled 1a, 1b, 2a... by the outline builder, and there is no daf 1a in the Bavli, so those labels are not amudim: linking them would open a chapter at the wrong daf, so the commentary is left out of the daf links until chapters can be mapped to dapim (IY-T030)
-      if (ids.includes('1a')) continue;
+      if (!byDaf(title, ids)) continue;
       list.push({ t: title, h: String((book && book.heTitle) || '').replace(/[֑-ׇ]/g, ''), a: ids.join(',') });
     }
     if (list.length) out[tractate] = list;

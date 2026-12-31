@@ -9,7 +9,7 @@
     return document.getElementById(id);
   };
   var apps = [
-    ['ask', 'Ask a question', 'Ask about this passage (not connected on this site yet)', '#6b5bd2', '✦'],
+    ['ask', 'Ask Leviathan', 'Ask Leviathan about this passage (not connected on this site yet)', '#6b5bd2', '✦'],
     ['chipus', 'Search', 'Search this daf for a word or phrase', '#13bf78', '⌕'],
     ['writer', 'Writer', 'Write notes and a source sheet', '#ffbd00', '✎'],
     ['punctuate', 'Punctuation', 'Add your own punctuation to the text', '#ff5d15', '،'],
@@ -605,7 +605,7 @@
     button(saveBar, 'Save passage', function () {
       var title = name.value.trim() || 'Study list';
       collections = read('iyun.daf.collections.v1', []); // another tab may have added passages
-      collections.push({ name: title, daf: currentId(), segment: currentSegment() });
+      collections.push({ name: title, daf: currentId(), segment: currentSegment(), text: snippet(currentSegment()) });
       write('iyun.daf.collections.v1', collections);
       name.value = '';
       show();
@@ -626,6 +626,10 @@
         });
     }
     show();
+    var all = node('p'), link = node('a', null, 'All collections');
+    link.href = 'notes.html#collections';
+    all.appendChild(link);
+    content.appendChild(all);
   }
 
   // private notes per phrase, the shared part comes from cloud.js and is only mounted when it loads
@@ -692,18 +696,7 @@
     });
   }
 
-  // letters only: no vowels, cantillation, quote marks or punctuation, so a word is found however it is pointed
-  function plain(text) {
-    return String(text || '')
-      .normalize('NFD')
-      .replace(/[\u0591-\u05bd\u05bf-\u05c7\u0300-\u036f]/g, '')
-      .replace(/\u05be/g, ' ')
-      .replace(/["'\u05f3\u05f4\u2018-\u201f]/g, '')
-      .replace(/[.,:;?!()[\]\u2013\u2014-]/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .toLocaleLowerCase();
-  }
+  var plain = window.IYUN_SEARCH_TEXT.plain;
   function found(texts, query) {
     return texts.some(function (t) {
       return plain(t).indexOf(query) >= 0;
@@ -723,7 +716,7 @@
   // search for passages on this daf, the ai question is added later, once cloud.js reports whether this user can ask it
   function renderChipus() {
     paragraph(
-      'Search this daf for a word or phrase. Asking an AI question is available only where the site has it turned on.'
+      'Search this daf for a word or phrase. Asking Leviathan, the AI helper, is available only where the site has it turned on.'
     );
     var input = node('input');
     input.type = 'search';
@@ -754,13 +747,13 @@
         if (currentTool !== 'chipus' || generation !== toolGeneration) return;
         if (!cloud.ai) {
           paragraph(
-            'AI questions are not turned on for this site. Passage search above still works.'
+            'Leviathan, the AI helper, is not turned on for this site. Passage search above still works.'
           );
           return;
         }
         if (!cloud.user) {
           paragraph(
-            'Sign in to ask an AI question. Passage search above works without an account.'
+            'Sign in to ask Leviathan, the AI helper. Passage search above works without an account.'
           );
           return;
         }
@@ -771,7 +764,7 @@
   // the conversation itself (history, follow-ups, cancel) is in chipus-log.js, the question sent to the server is grounded in this daf's mishnah and gemara text
   // the question helper is part of the site but it only answers where the server has it connected, so say plainly when it is not and never show a made up answer
   function renderAsk() {
-    paragraph('Ask a question about the passage on screen.');
+    paragraph('Leviathan by Iyun is an AI helper. Ask it about the passage on screen.');
     var generation = toolGeneration;
     function unavailable(text) {
       var q = node('input');
@@ -786,12 +779,12 @@
       note.setAttribute('role', 'status');
       content.appendChild(note);
     }
-    if (!cloud) return unavailable('The question helper is not connected on this site yet, so it cannot answer. Search this daf and the other tools still work.');
+    if (!cloud) return unavailable('Leviathan is not connected on this site yet, so it cannot answer. Search this daf and the other tools still work.');
     cloud.ready.then(function () {
       if (currentTool !== 'ask' || generation !== toolGeneration) return;
       if (!cloud.ai)
-        return unavailable('The question helper is not connected on this site yet, so it cannot answer. Search this daf and the other tools still work.');
-      if (!cloud.user) return paragraph('Sign in to ask a question.');
+        return unavailable('Leviathan is not connected on this site yet, so it cannot answer. Search this daf and the other tools still work.');
+      if (!cloud.user) return paragraph('Sign in to ask Leviathan.');
       mountAsk();
     });
   }
@@ -882,24 +875,65 @@
       show();
     });
     content.appendChild(list);
+    var undo = node('div', 'tool-row');
+    undo.setAttribute('role', 'status');
+    content.appendChild(undo);
+    function change(title, edit) {
+      groups = read('iyun.daf.networks.v1', groups); // another tab may have changed the groups
+      edit(groups[title] || (groups[title] = []));
+      write('iyun.daf.networks.v1', groups);
+      show();
+    }
+    function same(x, y) {
+      return JSON.stringify(x) === JSON.stringify(y);
+    }
+    // a passage is kept with its daf, a bare number is from before that and nobody knows which daf it was on, so it is not opened and not guessed
+    function entry(title, item) {
+      var known = !!item && typeof item === 'object' && typeof item.id === 'string' && Number.isSafeInteger(item.segment),
+        line = node('div', 'tool-row group-passage'),
+        name = known ? dafRef(item.id) + ' · ' + (typeof item.text === 'string' ? item.text : '') : 'Saved without its daf, line ' + (Number(item) + 1 || '?');
+      list.appendChild(line);
+      var at = known && /^(.*) (\S+)$/.exec(dafRef(item.id));
+      if (at) {
+        var link = node('a', null, name);
+        link.href = 'gemara.html?tractate=' + encodeURIComponent(item.tractate || at[1]) + '&daf=' + encodeURIComponent(at[2]) + '&phrase=' + (item.segment + 1);
+        // asked at the click, b/c the reader can move to another daf while this panel is open
+        link.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || item.id !== currentId()) return;
+          e.preventDefault();
+          reader.goSegment(item.segment);
+          closeTool();
+        });
+        line.appendChild(link);
+      } else line.appendChild(node('span', null, name));
+      var remove = button(line, 'Remove', function () {
+        var place = -1;
+        change(title, function (g) {
+          var i = g.findIndex(function (x) { return same(x, item); });
+          place = i;
+          if (i >= 0) g.splice(i, 1);
+        });
+        undo.replaceChildren(node('span', null, 'Removed from ' + title + '.'));
+        button(undo, 'Undo', function () {
+          change(title, function (g) {
+            if (!g.some(function (x) { return same(x, item); })) g.splice(place < 0 ? g.length : place, 0, item);
+          });
+          undo.replaceChildren();
+        }).focus();
+      });
+      remove.setAttribute('aria-label', 'Remove ' + name + ' from ' + title);
+    }
     function show() {
       list.replaceChildren();
       Object.keys(groups).forEach(function (title) {
-        var heading = node('h3', null, title);
-        list.appendChild(heading);
+        list.appendChild(node('h3', null, title));
         button(list, 'Add current passage', function () {
-          groups = read('iyun.daf.networks.v1', groups);
-          if (!groups[title]) groups[title] = [];
-          if (groups[title].indexOf(currentSegment()) < 0) groups[title].push(currentSegment());
-          write('iyun.daf.networks.v1', groups);
-          show();
-        });
-        groups[title].forEach(function (index) {
-          button(list, snippet(index), function () {
-            reader.goSegment(index);
-            closeTool();
+          var item = { id: currentId(), tractate: window.IYUN_TRACTATE || 'Berakhot', segment: currentSegment(), text: snippet(currentSegment()) };
+          change(title, function (g) {
+            if (!g.some(function (x) { return x && x.id === item.id && x.segment === item.segment; })) g.push(item);
           });
         });
+        groups[title].forEach(function (item) { entry(title, item); });
       });
     }
     show();
