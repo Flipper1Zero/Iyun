@@ -663,15 +663,10 @@ async function api(req, env) {
     if (!row || !same(await hashPw(String(d.password || ''), row.salt), row.hash))
       return fail(401, 'Password is incorrect.');
     // the other people of their groups, so they can be told once the delete succeeds: an owned group closes, in the others only a member leaves
-    const groups = (
-      await env.DB.prepare('SELECT r.id,r.owner_id FROM rooms r JOIN room_members m ON m.room_id=r.id WHERE m.user_id=?').bind(u.id).all()
-    ).results;
-    // lookups run in parallel b/c one query per owned room in turn adds a round trip each for a teacher with many rooms
-    const memberLists = await Promise.all(groups.map((r) => roomUsers(env, r.id))),
-      mates = [];
-    groups.forEach((r, i) => {
-      for (const x of memberLists[i]) if (x !== u.id) mates.push([x, r.owner_id === u.id ? 'roomgone' : 'roomchange', r.id]);
-    });
+    // one query for all of them b/c a request may only make so many, a person in many groups must still be able to delete the account
+    const mates = (
+      await env.DB.prepare('SELECT o.user_id,r.id,r.owner_id FROM room_members m JOIN rooms r ON r.id=m.room_id JOIN room_members o ON o.room_id=r.id WHERE m.user_id=? AND o.user_id<>?').bind(u.id, u.id).all()
+    ).results.map((x) => [x.user_id, x.owner_id === u.id ? 'roomgone' : 'roomchange', x.id]);
     // messages and owned rooms are not removed by a cascade from users, so delete them by hand, batch() runs the deletes in one transaction
     // the person's reports go too, and the sheets they reported get their count back so the admin queue does not show a reporter who no longer exists
     const reported = (
