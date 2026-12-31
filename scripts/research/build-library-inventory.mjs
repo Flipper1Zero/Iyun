@@ -138,7 +138,9 @@ function main() {
       ? args[outIndex + 1]
       : null;
   const outDir = outValue ? path.resolve(outValue) : path.join(root, 'docs/library-expansion');
-  const { rows, summary } = buildInventory(root);
+  const rootArg = args.find((x) => x.startsWith('--root='));
+  const inventoryRoot = rootArg ? path.resolve(rootArg.slice(7)) : root;
+  const { rows, summary } = buildInventory(inventoryRoot);
   fs.mkdirSync(outDir, { recursive: true });
   const csv = [
     columns.join(','),

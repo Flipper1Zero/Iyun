@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
+import { uniqueContextAnchor } from '../lib/margin-anchor-review.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const args = Object.fromEntries(
@@ -195,15 +196,25 @@ function iyunDapim(tractate) {
 }
 
 const tractate = String(args.tractate || '');
+if ((args.limit||args['strict-context'])&&!args['out-dir']) throw Error('Limited/strict imports require --out-dir for staging; do not overwrite published margin data');
+if (args['out-dir']) {
+  const output=path.resolve(String(args['out-dir']));
+  const published=path.join(root,'margins','ein-mishpat');
+  const rel=path.relative(published,output);
+  if (!rel||(!rel.startsWith('..'+path.sep)&&rel!=='..'&&!path.isAbsolute(rel))) throw Error('Staging destination must be outside published margin data');
+}
+if (tractate&&!/^[a-z0-9-]+$/.test(tractate)) throw Error('Invalid tractate slug');
 if (!tractate) {
   console.error('say which tractate: --tractate=berakhot');
   process.exit(1);
 }
 const dapim = iyunDapim(tractate);
 const limit = args.limit ? +args.limit : Infinity;
+if (args.limit && (!Number.isSafeInteger(limit)||limit<1)) throw Error('Invalid positive page limit');
 const result = {};
 const report = { dapim: 0, noPage: 0, noEm: 0, markers: 0, kept: 0, unaligned: 0, noNote: 0, withheldNotes: 0, notesOnly: 0 };
 const chapterCache = {};
+const provenance = {};
 let done = 0;
 for (const D of dapim) {
   if (done >= limit) break;
@@ -219,10 +230,14 @@ for (const D of dapim) {
   const g = gemaraWords(page);
   const tr = page.match(/\{\{קטע עם כותרת\|([^|}]*)\|([^}]*)\}\}/);
   let notes = null;
+  let chapterSource = null;
   if (tr) {
     const chTitle = tr[1].trim();
     if (!(chTitle in chapterCache)) chapterCache[chTitle] = await raw(chTitle);
-    if (chapterCache[chTitle]) notes = amudNotes(chapterCache[chTitle], tr[2].trim());
+    if (chapterCache[chTitle]) {
+      notes = amudNotes(chapterCache[chTitle], tr[2].trim());
+      chapterSource={title:chTitle,sha256:crypto.createHash('sha256').update(chapterCache[chTitle]).digest('hex')};
+    }
   }
   if (!notes) report.noEm++;
   // the word keys the reader uses: m<i> for the mishnah, g<i> for the gemara
@@ -247,7 +262,7 @@ for (const D of dapim) {
     outNotes = {};
   // the markers have to run א, ב, ג ... without a gap, a page that does not is withheld whole
   const order = g ? g.toks.flatMap((tk) => tk.marks) : [];
-  const regular = order.every((m, i) => gem(m) === i + 1);
+  const regular = order.every((m, i) => gem(m) === i + 1) && (!args['strict-context'] || !g.trailing.length);
   // and there has to be exactly one note for each marker, a page where the numbers differ has a note missing somewhere we cannot see, so every later marker could point at the wrong note, it is withheld whole
   if (regular && order.length && (!notes || notes.length !== order.length)) {
     report.countMismatch = (report.countMismatch || 0) + 1;
@@ -266,6 +281,10 @@ for (const D of dapim) {
         report.unaligned++;
         continue;
       }
+      if(args['strict-context']&&!uniqueContextAnchor(g.toks.map(x=>x.l),keepL,ti,map.get(ti))) {
+        report.ambiguousContext=(report.ambiguousContext||0)+1;
+        continue;
+      }
       const text = notes ? notes[gem(m) - 1] : undefined;
       if (text === undefined) {
         report.noNote++;
@@ -281,10 +300,19 @@ for (const D of dapim) {
     }
   });
   // notes whose letter has no kept marker stay out, the reader only shows linked notes
-  if (refs.length) result[D.dafEn] = { refs, notes: outNotes };
+  if (refs.length) {
+    // Strict staging withholds an entire partial page; review separately.
+    if(args['strict-context']&&refs.length!==order.length) {
+      report.partialPagesWithheld=(report.partialPagesWithheld||0)+1;
+      report.kept-=refs.length;
+      continue;
+    }
+    result[D.dafEn] = { refs, notes: outNotes };
+    if(args['out-dir']) provenance[D.dafEn]={page:{title,sha256:crypto.createHash('sha256').update(page).digest('hex')},chapter:chapterSource};
+  }
 }
 
-const dir = path.join(root, 'margins', 'ein-mishpat');
+const dir = args['out-dir'] ? path.resolve(String(args['out-dir'])) : path.join(root, 'margins', 'ein-mishpat');
 fs.mkdirSync(dir, { recursive: true });
 const out = {
   tractate,
@@ -295,6 +323,7 @@ const out = {
     'only markers whose next word matches Iyun\'s text exactly and whose note was transcribed with known templates are kept.',
   report,
   dapim: result,
+  ...(args['out-dir']?{staged:true,strict_context:!!args['strict-context'],provenance}:{}),
 };
 fs.writeFileSync(path.join(dir, tractate + '.json'), JSON.stringify(out) + '\n');
 console.log(JSON.stringify(report));

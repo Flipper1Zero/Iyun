@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { uniqueContextAnchor as anchor } from '../../scripts/lib/margin-anchor-review.mjs';
+const source=['a','b','c','d','e'];
+assert.equal(anchor(source,['x',...source,'y'],2,3),true);
+assert.equal(anchor(source,[...source,...source],2,2),false);
+assert.equal(anchor(source,['a','b','c','X','e'],2,2),false);
+assert.equal(anchor(source,source,0,0),true);
+assert.equal(anchor(['c'],['c'],0,0),false);
+assert.equal(anchor(source,source,2,1),false);
+console.log('Margin anchor review tests passed');
