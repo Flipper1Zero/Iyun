@@ -1,0 +1,963 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "iyun-shiur version 1 (shiur.json)",
+ "type": "object",
+ "required": [
+  "format",
+  "version",
+  "id",
+  "title",
+  "recording",
+  "text",
+  "clean",
+  "removed",
+  "words",
+  "others",
+  "cutWords",
+  "heard",
+  "reading",
+  "steps",
+  "links",
+  "connections",
+  "lines",
+  "lost",
+  "made",
+  "checked",
+  "namesHidden"
+ ],
+ "$defs": {
+  "t": {
+   "type": "number",
+   "minimum": 0,
+   "description": "seconds in the ORIGINAL recording"
+  },
+  "tid": {
+   "type": "string",
+   "pattern": "^t[0-9]+$"
+  },
+  "sid": {
+   "type": "string",
+   "pattern": "^s[0-9]+$"
+  },
+  "lid": {
+   "type": "string",
+   "pattern": "^l[0-9]+$"
+  }
+ },
+ "properties": {
+  "format": {
+   "const": "iyun-shiur"
+  },
+  "version": {
+   "const": 1
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9]{16}$"
+  },
+  "title": {
+   "type": "string"
+  },
+  "recording": {
+   "type": "object",
+   "required": [
+    "profile",
+    "seconds",
+    "language",
+    "sound",
+    "sha256",
+    "bytes"
+   ],
+   "properties": {
+    "profile": {
+     "enum": [
+      "class",
+      "finished",
+      "chavrusa"
+     ]
+    },
+    "seconds": {
+     "$ref": "#/$defs/t"
+    },
+    "language": {
+     "type": "string"
+    },
+    "sound": {
+     "type": "object",
+     "required": [
+      "clean"
+     ],
+     "properties": {
+      "clean": {
+       "type": "object",
+       "required": [
+        "file",
+        "type",
+        "sha256",
+        "seconds"
+       ],
+       "properties": {
+        "file": {
+         "type": "string"
+        },
+        "type": {
+         "type": "string"
+        },
+        "sha256": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{64}$"
+        },
+        "seconds": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$",
+     "description": "SHA-256 of the ORIGINAL file, exactly as uploaded"
+    },
+    "bytes": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "text": {
+   "type": "object",
+   "required": [
+    "book",
+    "library",
+    "translation",
+    "pages",
+    "pieces"
+   ],
+   "properties": {
+    "book": {
+     "type": "string"
+    },
+    "pieces": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "he",
+       "en",
+       "at",
+       "words"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/tid"
+       },
+       "he": {
+        "type": "string"
+       },
+       "en": {
+        "type": "string"
+       },
+       "at": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "required": [
+          "page",
+          "seg",
+          "from",
+          "to",
+          "sha256",
+          "enSha256"
+         ],
+         "properties": {
+          "page": {
+           "type": "string"
+          },
+          "seg": {
+           "type": "integer"
+          },
+          "from": {
+           "type": "integer"
+          },
+          "to": {
+           "type": "integer"
+          },
+          "sha256": {
+           "type": "string",
+           "pattern": "^[0-9a-f]{64}$",
+           "description": "SHA-256 of this Hebrew segment exactly as in the library file, UTF-8"
+          },
+          "enSha256": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "pattern": "^[0-9a-f]{64}$",
+           "description": "the same for the translation, null when there is none"
+          }
+         }
+        }
+       },
+       "words": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "required": [
+          "w",
+          "page",
+          "key"
+         ],
+         "properties": {
+          "w": {
+           "type": "string",
+           "minLength": 1,
+           "description": "the word as the reader prints it"
+          },
+          "page": {
+           "type": "string",
+           "minLength": 1
+          },
+          "key": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "pattern": "^[mg](0|[1-9][0-9]*)$"
+          },
+          "why": {
+           "type": "string",
+           "minLength": 1
+          }
+         },
+         "if": {
+          "properties": {
+           "key": {
+            "type": "null"
+           }
+          }
+         },
+         "then": {
+          "required": [
+           "why"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "library": {
+     "type": "object",
+     "required": [
+      "file",
+      "sha256",
+      "version",
+      "license",
+      "source"
+     ],
+     "properties": {
+      "file": {
+       "type": "string",
+       "minLength": 1
+      },
+      "sha256": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      "version": {
+       "type": "string",
+       "minLength": 1
+      },
+      "license": {
+       "type": "string",
+       "minLength": 1
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    },
+    "translation": {
+     "type": "object",
+     "required": [
+      "version",
+      "license"
+     ],
+     "properties": {
+      "version": {
+       "type": "string",
+       "minLength": 1
+      },
+      "license": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "pages": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "page",
+       "file",
+       "sha256",
+       "textHash",
+       "textSha256",
+       "m",
+       "g"
+      ],
+      "properties": {
+       "page": {
+        "type": "string",
+        "minLength": 1
+       },
+       "file": {
+        "type": "string",
+        "minLength": 1
+       },
+       "sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       },
+       "textHash": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}$",
+        "description": "IYUN_ANNOTATION.textHash of this page"
+       },
+       "textSha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$",
+        "description": "SHA-256 of mishnah + newline + gemara, UTF-8"
+       },
+       "m": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "how many m keys"
+       },
+       "g": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "how many g keys"
+       }
+      }
+     }
+    }
+   }
+  },
+  "clean": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "from",
+     "to",
+     "at"
+    ],
+    "properties": {
+     "from": {
+      "$ref": "#/$defs/t"
+     },
+     "to": {
+      "$ref": "#/$defs/t"
+     },
+     "at": {
+      "type": "number",
+      "minimum": 0,
+      "description": "where this part begins in the clean sound"
+     }
+    }
+   }
+  },
+  "removed": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "from",
+     "to",
+     "why",
+     "kind"
+    ],
+    "properties": {
+     "from": {
+      "$ref": "#/$defs/t"
+     },
+     "to": {
+      "$ref": "#/$defs/t"
+     },
+     "why": {
+      "type": "string",
+      "minLength": 1
+     },
+     "kind": {
+      "enum": [
+       "quiet",
+       "talk"
+      ]
+     }
+    }
+   }
+  },
+  "words": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "a",
+     "b",
+     "t"
+    ],
+    "properties": {
+     "a": {
+      "$ref": "#/$defs/t"
+     },
+     "b": {
+      "$ref": "#/$defs/t"
+     },
+     "t": {
+      "type": "string"
+     },
+     "sure": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "guessed": {
+      "const": 1,
+      "description": "the time is a guess"
+     }
+    }
+   }
+  },
+  "others": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "minItems": 2,
+    "maxItems": 2,
+    "items": {
+     "$ref": "#/$defs/t"
+    }
+   },
+   "description": "heard and in the clean sound, but maybe not the teacher, so not written out"
+  },
+  "reading": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "a",
+     "b",
+     "text",
+     "word",
+     "kind"
+    ],
+    "properties": {
+     "a": {
+      "$ref": "#/$defs/t"
+     },
+     "b": {
+      "$ref": "#/$defs/t"
+     },
+     "text": {
+      "$ref": "#/$defs/tid"
+     },
+     "word": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "kind": {
+      "enum": [
+       "read",
+       "translated",
+       "mentioned"
+      ]
+     }
+    }
+   }
+  },
+  "steps": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "title",
+     "he",
+     "say"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/sid"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "he": {
+      "type": "string"
+     },
+     "say": {
+      "type": "string"
+     },
+     "later": {
+      "const": true
+     },
+     "draw": {}
+    }
+   }
+  },
+  "links": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "from",
+     "to",
+     "word"
+    ],
+    "properties": {
+     "from": {
+      "$ref": "#/$defs/sid"
+     },
+     "to": {
+      "$ref": "#/$defs/sid"
+     },
+     "word": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "connections": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "steps",
+     "source",
+     "he",
+     "say",
+     "note"
+    ],
+    "properties": {
+     "steps": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/sid"
+      }
+     },
+     "source": {
+      "type": "string",
+      "minLength": 1
+     },
+     "he": {
+      "type": "string"
+     },
+     "say": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "lines": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "a",
+     "b",
+     "kind",
+     "line",
+     "he",
+     "step",
+     "from"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/lid"
+     },
+     "a": {
+      "$ref": "#/$defs/t"
+     },
+     "b": {
+      "$ref": "#/$defs/t"
+     },
+     "kind": {
+      "enum": [
+       "reading",
+       "explaining",
+       "example",
+       "story",
+       "question"
+      ]
+     },
+     "line": {
+      "type": "string",
+      "description": "may be empty only for a reading line with no translation"
+     },
+     "he": {
+      "type": "string"
+     },
+     "step": {
+      "$ref": "#/$defs/sid"
+     },
+     "from": {
+      "type": "object",
+      "required": [
+       "text",
+       "said",
+       "direct"
+      ],
+      "properties": {
+       "text": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/tid"
+        }
+       },
+       "said": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+         "$ref": "#/$defs/t"
+        }
+       },
+       "direct": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   }
+  },
+  "lost": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "a",
+     "b",
+     "now",
+     "path",
+     "just",
+     "question"
+    ],
+    "properties": {
+     "a": {
+      "$ref": "#/$defs/t"
+     },
+     "b": {
+      "$ref": "#/$defs/t"
+     },
+     "now": {
+      "oneOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "object",
+        "required": [
+         "step",
+         "kind",
+         "text",
+         "hear",
+         "wentBack"
+        ],
+        "properties": {
+         "step": {
+          "$ref": "#/$defs/sid"
+         },
+         "kind": {
+          "type": "string"
+         },
+         "text": {
+          "type": "array",
+          "items": {
+           "$ref": "#/$defs/tid"
+          }
+         },
+         "hear": {
+          "$ref": "#/$defs/t"
+         },
+         "wentBack": {
+          "type": "boolean"
+         }
+        }
+       }
+      ]
+     },
+     "path": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "step",
+        "kind",
+        "say",
+        "by",
+        "text",
+        "hear",
+        "done"
+       ],
+       "properties": {
+        "step": {
+         "$ref": "#/$defs/sid"
+        },
+        "kind": {
+         "type": "string"
+        },
+        "say": {
+         "type": "string"
+        },
+        "by": {
+         "enum": [
+          "computer",
+          "translation",
+          "person"
+         ]
+        },
+        "text": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/tid"
+         }
+        },
+        "hear": {
+         "$ref": "#/$defs/t"
+        },
+        "done": {
+         "$ref": "#/$defs/t",
+         "description": "when he finished these words"
+        }
+       }
+      }
+     },
+     "just": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/lid"
+      }
+     },
+     "question": {
+      "oneOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "object",
+        "required": [
+         "state",
+         "step",
+         "hear"
+        ],
+        "properties": {
+         "state": {
+          "enum": [
+           "open",
+           "answered"
+          ]
+         },
+         "step": {
+          "$ref": "#/$defs/sid"
+         },
+         "hear": {
+          "$ref": "#/$defs/t"
+         },
+         "done": {
+          "$ref": "#/$defs/t"
+         }
+        },
+        "if": {
+         "properties": {
+          "state": {
+           "const": "answered"
+          }
+         }
+        },
+        "then": {
+         "required": [
+          "done"
+         ]
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "made": {
+   "type": "object",
+   "required": [
+    "maker",
+    "listening",
+    "explaining",
+    "external"
+   ],
+   "properties": {
+    "maker": {
+     "type": "object",
+     "required": [
+      "name",
+      "version",
+      "sha256"
+     ],
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "version": {
+       "type": "string",
+       "minLength": 1
+      },
+      "sha256": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      }
+     }
+    },
+    "listening": {
+     "type": "object",
+     "required": [
+      "model",
+      "sha256",
+      "settings"
+     ],
+     "properties": {
+      "model": {
+       "type": "string",
+       "minLength": 1
+      },
+      "sha256": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      "settings": {
+       "type": "object"
+      }
+     }
+    },
+    "explaining": {
+     "type": "object",
+     "required": [
+      "model",
+      "sha256",
+      "settings"
+     ],
+     "properties": {
+      "model": {
+       "type": "string",
+       "minLength": 1
+      },
+      "sha256": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      "settings": {
+       "type": "object"
+      }
+     }
+    },
+    "external": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "outside providers that were sent anything from this recording"
+    }
+   }
+  },
+  "checked": {
+   "type": "object",
+   "required": [
+    "by",
+    "person",
+    "note"
+   ],
+   "properties": {
+    "by": {
+     "enum": [
+      "computer",
+      "person"
+     ]
+    },
+    "person": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "only filled in after a real person really checked it"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "draft": false,
+  "cutWords": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "minItems": 2,
+    "maxItems": 2,
+    "items": {
+     "$ref": "#/$defs/t"
+    }
+   },
+   "description": "heard and cut. Times only"
+  },
+  "heard": {
+   "type": "integer",
+   "minimum": 0,
+   "description": "all words that were heard = words + others + cutWords"
+  },
+  "namesHidden": {
+   "type": "object",
+   "required": [
+    "by",
+    "count",
+    "sound"
+   ],
+   "properties": {
+    "by": {
+     "type": "string",
+     "minLength": 1
+    },
+    "count": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "sound": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  }
+ }
+}
