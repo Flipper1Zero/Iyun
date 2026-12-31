@@ -59,6 +59,12 @@ function clean(value, limit = 500) {
   return String(value ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, limit);
 }
 
+export function selectVersionEntries(entries, title, hebrewOnly = false) {
+  return entries.filter(entry=>entry.title===title && entry.json_url &&
+    (hebrewOnly?entry.language==='Hebrew':['Hebrew','English'].includes(entry.language)) &&
+    (!hebrewOnly || entry.versionTitle!=='merged') &&
+    !/\[[a-z]{2,3}\]\s*$/i.test(entry.versionTitle || ''));
+}
 function outputDirectory(args) {
   const inline = args.find((x) => x.startsWith('--out-dir='));
   const index = args.indexOf('--out-dir');
@@ -85,7 +91,20 @@ async function fetchVersionMetadata(url) {
       });
       if (response.status === 404) return { metadata: {}, error: 'version JSON returned 404' };
       if (!response.ok && response.status !== 206) throw new Error('HTTP ' + response.status);
-      const body = (await response.text()).slice(0, 6000);
+      // Bound bytes even when a server ignores the Range header.
+      const reader=response.body.getReader();
+      const decoder=new TextDecoder();
+      let body='',remaining=6001;
+      try {
+        while(remaining>0) {
+          const {done,value}=await reader.read();
+          if(done) break;
+          const chunk=value.subarray(0,remaining);
+          body+=decoder.decode(chunk,{stream:true});
+          remaining-=chunk.length;
+        }
+        body+=decoder.decode();
+      } finally { await reader.cancel(); }
       return { metadata: parseVersionMetadata(body), error: '' };
     } catch (error) {
       lastError = String(error?.message || error);
@@ -97,7 +116,9 @@ async function fetchVersionMetadata(url) {
 
 async function main() {
   const args = process.argv.slice(2);
-  const priorityPath = path.join(root, 'docs/library-expansion/SEFARIA-PRIORITY-BATCH-01.csv');
+  const targetArg=args.find(x=>x.startsWith('--targets='));
+  const hebrewOnly=args.includes('--hebrew-only');
+  const priorityPath=targetArg?path.resolve(targetArg.slice('--targets='.length)):path.join(root,'docs/library-expansion/SEFARIA-PRIORITY-BATCH-01.csv');
   const raw = parseCsv(fs.readFileSync(priorityPath, 'utf8'));
   const headers = raw.shift() || [];
   const index = Object.fromEntries(headers.map((x, i) => [x, i]));
@@ -107,6 +128,8 @@ async function main() {
     workstream: r[index.workstream],
   }));
 
+  if(targets.length>100 || !targets.length || new Set(targets.map(t=>t.title)).size!==targets.length)
+    throw new Error('Expected 1–100 distinct exact target titles');
   const sourceLock = JSON.parse(fs.readFileSync(path.join(root, 'scripts/research/source-locks.json'), 'utf8')).sefariaBooksIndex;
   const indexUrl = 'https://raw.githubusercontent.com/Sefaria/Sefaria-Export/' + sourceLock.commit + '/' + sourceLock.file;
   const indexResponse = await fetch(indexUrl, { signal: AbortSignal.timeout(180000) });
@@ -118,7 +141,7 @@ async function main() {
 
   const byTitle = new Map();
   for (const entry of sourceIndex.books) {
-    const key = normalizeTitle(entry.title);
+    const key = entry.title;
     if (!key) continue;
     if (!byTitle.has(key)) byTitle.set(key, []);
     byTitle.get(key).push(entry);
@@ -126,11 +149,8 @@ async function main() {
 
   const work = [];
   for (const target of targets) {
-    const entries = byTitle.get(normalizeTitle(target.title)) || [];
-    const relevant = entries.filter((entry) =>
-      entry.json_url && ['Hebrew', 'English'].includes(entry.language) &&
-      !/\[[a-z]{2,3}\]\s*$/i.test(entry.versionTitle || '')
-    );
+    const entries = byTitle.get(target.title) || [];
+    const relevant = selectVersionEntries(entries,target.title,hebrewOnly);
     for (const entry of relevant) work.push({ ...target, entry });
   }
 
@@ -166,12 +186,10 @@ async function main() {
     unknown_or_restricted: 0,
     unique_version_json_files: uniqueUrls.length,
   };
+  const titlesWithErrors=new Set();
   for (const target of targets) {
-    const entries = byTitle.get(normalizeTitle(target.title)) || [];
-    const relevant = entries.filter((entry) =>
-      entry.json_url && ['Hebrew', 'English'].includes(entry.language) &&
-      !/\[[a-z]{2,3}\]\s*$/i.test(entry.versionTitle || '')
-    );
+    const entries = byTitle.get(target.title) || [];
+    const relevant = selectVersionEntries(entries,target.title,hebrewOnly);
     if (relevant.length) counts.titles_with_versions++;
     if (!relevant.length) {
       lines.push([
@@ -184,9 +202,13 @@ async function main() {
       const result = metadataByUrl.get(entry.json_url) || { metadata: {}, error: 'metadata not fetched' };
       const meta = result.metadata || {};
       const license = String(meta.license || '').trim();
-      const decision = licenseDecision(license);
+      const consistent = meta.versionTitle===entry.versionTitle &&
+        meta.language===(entry.language==='Hebrew'?'he':'en') &&
+        (!hebrewOnly || meta.actualLanguage==='he');
+      const decision = licenseDecision(consistent?license:'');
+      const status = result.error || (consistent?'ok':'metadata identity or language mismatch');
       counts.versions++;
-      if (result.error) counts.titles_with_errors++;
+      if (status!=='ok') titlesWithErrors.add(target.title);
       if (decision.licenseClass === 'open') counts.open++;
       else if (decision.licenseClass === 'nc') counts.nc++;
       else counts.unknown_or_restricted++;
@@ -197,11 +219,12 @@ async function main() {
         license, decision.licenseClass, String(decision.allowed),
         meta.versionSource || '', meta.actualLanguage || '',
         String(meta.isPrimary ?? ''), meta.priority ?? '',
-        result.error || 'ok', entry.json_url,
+        status, entry.json_url,
       ].map(csvEscape).join(','));
     }
   }
 
+  counts.titles_with_errors=titlesWithErrors.size;
   const outDir = outputDirectory(args);
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'SEFARIA-VERSION-RIGHTS-AUDIT.csv'), lines.join('\n') + '\n');
@@ -212,6 +235,8 @@ async function main() {
     source_sha256: sourceHash,
     source_generated_at: sourceIndex.generated_at || '',
     policy,
+    targets_sha256:createHash('sha256').update(fs.readFileSync(priorityPath)).digest('hex'),
+    hebrew_only:hebrewOnly,
     note: 'This reads the exact version metadata used by Iyun build-texts. Unknown/restricted licenses are not approved. The audit does not inspect full text completeness, canonical identity, or translation alignment.',
     counts,
   }, null, 2) + '\n');

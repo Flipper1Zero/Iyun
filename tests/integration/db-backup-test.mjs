@@ -202,10 +202,11 @@ const standIn = (change) => (args, env) => {
 };
 const remote = createBackup({ remote: true, out, config, run: standIn() });
 ok('--remote exports and checks the remote database, then records the bookmark and Worker version',
-  calls.filter((a) => a[1] === 'export' || a[1] === 'execute').every((a) => a.includes('--remote')) &&
+  calls.some((a) => a[1] === 'export') && calls.some((a) => a[1] === 'execute') &&
+    calls.filter((a) => a[1] === 'export' || a[1] === 'execute').every((a) => a.includes('--remote')) &&
     remote.manifest.verified && remote.manifest.timeTravel.bookmark === 'made-up-bookmark' && remote.manifest.workerDeployment.versions[0].version_id === 'made-up-version');
 ok('--remote only reads', calls.every((a) => ['d1 export', 'd1 execute', 'd1 time-travel', 'deployments status'].includes(a.slice(0, 2).join(' '))) &&
-    calls.filter((a) => a[1] === 'time-travel').every((a) => a[2] === 'info') &&
+    calls.some((a) => a[1] === 'time-travel') && calls.filter((a) => a[1] === 'time-travel').every((a) => a[2] === 'info') &&
     calls.filter((a) => a[1] === 'execute').every((a) => a[a.indexOf('--command') + 1].split(';\n').every((q) => q.startsWith('SELECT '))));
 const changed = createBackup({
   out,

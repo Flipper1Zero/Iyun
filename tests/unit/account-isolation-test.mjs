@@ -241,6 +241,55 @@ ok(
   );
 }
 {
+  // study sets sit in a list inside an object, a set made while signed out has to join the account's sets and not disappear
+  const set = (id, title) => ({ id, title, updated: '2026-12-31T00:00:00.000Z', cards: [{ id: id + '1', t: 'א', d: 'one', star: false }] });
+  const again = async (mine, guest, key = 'iyun.sets.v1') => {
+    const st = { 'iyun.cloud.owner': 'user-a', [key]: JSON.stringify(mine) };
+    const b = browser(st), c = b.cloud();
+    await c.ready;
+    b.setMe(A);
+    await c.signIn('x', 'y');
+    await c.signOut();
+    st[key] = JSON.stringify(guest);
+    b.setMe(A);
+    await c.signIn('x', 'y');
+    return { now: JSON.parse(st[key]), aside: st['iyun.stash.user-a.' + key + '.guest'] };
+  };
+  const sets = (...list) => ({ v: 1, sets: list });
+  let r = await again(sets(set('a', 'Mine')), sets(set('b', 'Made signed out')));
+  ok('a study set made while signed out joins the account', r.now.sets.map((x) => x.title).join() === 'Mine,Made signed out' && r.now.v === 1, JSON.stringify(r.now));
+  ok('nothing is set aside when nothing clashes', r.aside === undefined);
+  r = await again(sets(set('a', 'Mine')), sets(set('a', 'Mine')));
+  ok('the same set is not doubled', r.now.sets.length === 1 && r.aside === undefined);
+  r = await again(sets(set('a', 'Mine')), sets(set('a', 'Changed'), set('b', 'New')));
+  ok('a set changed on both sides keeps the account copy and sets the other aside', r.now.sets.map((x) => x.title).join() === 'Mine,New' && JSON.parse(r.aside).sets[0].title === 'Changed');
+  const flow = 'iyun.workspace.flow.v1', node = (text) => [{ id: 'n1', text }];
+  r = await again({ 'daf:Berakhot:2a': node('mine') }, { 'daf:Berakhot:2b': node('guest') }, flow);
+  ok('charts of different passages are joined', Object.keys(r.now).length === 2 && r.aside === undefined);
+  r = await again({ 'daf:Berakhot:2a': node('mine') }, { 'daf:Berakhot:2a': node('guest') }, flow);
+  ok('two charts of one passage: the second is set aside, not lost', r.now['daf:Berakhot:2a'][0].text === 'mine' && /guest/.test(r.aside || ''));
+}
+{
+  // the same clash again and again: every copy is kept, the account's own stays in use and signing out keeps working
+  const flow = 'iyun.workspace.flow.v1', chart = (t) => JSON.stringify({ 'daf:Berakhot:2a': [{ id: 'n1', label: t }] });
+  const st = { 'iyun.cloud.owner': 'user-a', [flow]: chart('account') };
+  const b = browser(st), c = b.cloud();
+  await c.ready;
+  b.setMe(A);
+  await c.signIn('x', 'y');
+  for (const t of ['one', 'two', 'three', 'two']) {
+    await c.signOut();
+    st[flow] = chart(t);
+    b.setMe(A);
+    await c.signIn('x', 'y');
+    ok('clash "' + t + '": the account chart stays in use', st[flow] === chart('account'), st[flow]);
+  }
+  const aside = Object.keys(st).filter((k) => k.endsWith('.guest')).map((k) => st[k]);
+  ok('all three other charts are kept aside once', JSON.stringify(aside.sort()) === JSON.stringify([chart('one'), chart('two'), chart('three')].sort()), aside.join());
+  await c.signOut();
+  ok('signing out still works and leaves no chart behind', st[flow] === undefined);
+}
+{
   // account deletion removes that account set-aside data and nothing of another account
   const st = {
     'iyun.stash.user-a.iyun.words.v1': '[1]',
@@ -767,6 +816,38 @@ for (const mode of ['pull', 'progress put', 'first sync']) {
   await fifth.cloud().signIn('x', 'y');
   await tick();
   ok('a different account ignores the previous account\'s sync record', st['iyun.sheet.draft'] === '[{"t":"B draft"}]' && !/user-a/.test(st['iyun.cloud.synced'] || ''));
+}
+{
+  // the set-aside copies a person may see, use and delete
+  const st = {
+    'iyun.sheet.draft': 'now', 'iyun.sets.v1': 'live', 'iyun.stash.user-a.iyun.sets.v1.guest': 'one', 'iyun.stash.user-a.iyun.sets.v1.2.guest': 'two', 'iyun.stash.user-a.iyun.sheet.draft': 'draft',
+    'iyun.stash.user-a.iyun.notesync.v1.guest': 'x', 'iyun.stash.user-b.iyun.sets.v1.guest': 'of B', 'iyun.stash.guest.iyun.journal.v1.guest': 'of a guest', 'iyun.cloud.owner': 'user-a',
+  };
+  let full = false;
+  const page = browser(st, { withServer: true, initialUser: A, quota: () => full });
+  await page.cloud().ready;
+  await new Promise((r) => setTimeout(r, 20));
+  const seen = () => page.cloud().setAside().map((x) => x.key + '=' + x.value + (x.usable ? '' : ' (file only)')).join('|');
+  ok('an account sees its own set-aside copies and no one else\'s', seen() === 'iyun.sets.v1=two|iyun.sets.v1=one|iyun.sheet.draft=draft (file only)', seen());
+  const pick = (v) => page.cloud().setAside().find((x) => x.value === v);
+  full = true;
+  ok('a copy that does not fit changes nothing', !page.cloud().useSetAside(pick('one')) && st['iyun.sets.v1'] === 'live' && pick('one'));
+  full = false;
+  const stale = pick('one');
+  ok('a copy and what is in use change places', page.cloud().useSetAside(stale) && st['iyun.sets.v1'] === 'one' && st[stale.slot] === 'live');
+  ok('a copy that has changed since it was listed is left alone', !page.cloud().useSetAside(stale) && !page.cloud().dropSetAside(stale) && st[stale.slot] === 'live');
+  ok('a synced value can only be downloaded', !page.cloud().useSetAside(pick('draft')) && st['iyun.sheet.draft'] === 'now');
+  ok('another account\'s copy cannot be used by its name', !page.cloud().useSetAside({ slot: 'iyun.stash.user-b.iyun.sets.v1.guest', value: 'of B' }) && !page.cloud().dropSetAside({ slot: 'iyun.stash.user-b.iyun.sets.v1.guest', value: 'of B' }));
+  ok('a deleted copy is gone', page.cloud().dropSetAside(pick('two')) && !Object.values(st).includes('two'));
+  st['iyun.cloud.owner'] = 'user-b';
+  ok('nothing is shown when another tab changed the account', page.cloud().setAside().length === 0);
+  st['iyun.cloud.owner'] = 'user-a';
+  const away = browser(st, { initiallyOffline: true });
+  await away.cloud().ready;
+  ok('nothing is shown while it is not known who is signed in', away.cloud().setAside().length === 0);
+  const guest = browser({ 'iyun.stash.guest.iyun.journal.v1.guest': 'of a guest', 'iyun.stash.user-a.iyun.sets.v1.guest': 'one' }, { withServer: true });
+  await guest.cloud().ready;
+  ok('a guest sees only what a guest left', guest.cloud().setAside().map((x) => x.value).join() === 'of a guest');
 }
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

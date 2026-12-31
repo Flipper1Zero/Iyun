@@ -1,0 +1,37 @@
+// the glosses printed beside the Rif: they belong to the Rif and never to the daf of the Gemara, whose pages have other numbers
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { baseOf } from '../../scripts/lib/commentary-base.mjs';
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+let n = 0;
+const ok = (name, value, detail = '') => { assert.ok(value, name + ': ' + detail); n++; console.log('  ✓ ' + name); };
+ok('a commentary is on the text its title names', baseOf('Rashi on Genesis') === 'Genesis' && baseOf('Beur HaGra on Jerusalem Talmud Peah') === 'Jerusalem Talmud Peah' && baseOf('Rif Berakhot') === '');
+ok('the glosses are on the Rif, also where the title leaves it out', baseOf('Hagahot HaBach on Rif Shabbat') === 'Rif Shabbat' && baseOf('Hagahot Chavot Yair on Berakhot') === 'Rif Berakhot' && baseOf('Hagahot MeAlfas Yashan on Taanit') === "Rif Ta'anit" && baseOf('Hagahot HaBach on Rif Menachot') === 'Rif Halakhot Ketanot (Menachot)');
+const win = {};
+for (const f of ['catalog.js', 'catalog-directories.js']) vm.runInNewContext(fs.readFileSync(path.join(root, 'src/js', f), 'utf8'), { window: win });
+const FAMILIES = ['Hagahot HaBach', 'Hagahot Chavot Yair', 'Hagahot MeAlfas Yashan'];
+const volumes = FAMILIES.flatMap((f) => win.IYUN_DIRECTORIES['Commentaries|Talmud Bavli|' + f] || []);
+ok('the shelf lists 67 volumes', volumes.length === 67 && new Set(volumes).size === 67, String(volumes.length));
+ok('each says that it is on the Rif', volumes.every((t) => / on Rif on /.test(win.IYUN_DISPLAY.title(t))), win.IYUN_DISPLAY.title(volumes[30]));
+const file = path.join(root, 'texts/names.json');
+if (fs.existsSync(file)) {
+  const names = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const gra = Object.keys(names.books).filter((t) => t.startsWith('Beur HaGra on Jerusalem Talmud '));
+  const book = (t) => JSON.parse(fs.readFileSync(path.join(root, 'texts/b', names.books[t] + '.json'), 'utf8'));
+  ok('all of them are in the library, and the ten of the Vilna Gaon on the Yerushalmi', volumes.every((t) => names.books[t]) && gra.length === 10, volumes.filter((t) => !names.books[t]).join(', ') + ' ' + gra.length);
+  const loose = volumes.filter((t) => !(names.commentaries[baseOf(t)] || []).includes(t));
+  ok('each one is offered beside its own volume of the Rif', !loose.length, loose.join(', '));
+  const onDaf = Object.entries(names.commentaries).filter(([base, list]) => !base.startsWith('Rif ') && list.some((t) => volumes.includes(t)));
+  ok('and beside nothing else', !onDaf.length, onDaf.map((x) => x[0]).join(', '));
+  const index = path.join(root, 'texts/commentary-index.json');
+  if (fs.existsSync(index)) ok('the daf reader does not list them', !/Hagahot (HaBach|Chavot Yair|MeAlfas)/.test(fs.readFileSync(index, 'utf8')));
+  const wrong = [...volumes, ...gra].filter((t) => book(t).heV?.license !== 'Public Domain' || book(t).heV.title !== (gra.includes(t) ? 'Piotrków, 1898-1900' : 'Vilna Edition'));
+  ok('every edition is the one checked, Public Domain in its own file', !wrong.length, wrong.map((t) => t + ' ' + JSON.stringify(book(t).heV)).join(', '));
+  const past = volumes.filter((t) => book(t).he.length > book(baseOf(t)).he.length);
+  ok('no gloss is on a page the Rif does not have', !past.length, past.join(', '));
+  const lined = volumes.filter((t) => book(t).at !== 'section');
+  ok('all are shown for the page and not put beside a line', !lined.length, lined.length + ' ' + lined[0]);
+} else console.log('  (the library is not built, only the lists were checked)');
+console.log('\nall ' + n + ' passed');

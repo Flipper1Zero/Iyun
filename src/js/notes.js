@@ -129,6 +129,9 @@
     };
   }
 
+  // the collections list (notes-collections.js) names places the same way
+  window.IYUN_NOTES_PLACE = { daf: dafPlace, book: bookPlace };
+
   // book notes come from localStorage, one key per note, blank notes are skipped
   function collectBookNotes() {
     var out = [];

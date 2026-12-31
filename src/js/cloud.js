@@ -338,6 +338,74 @@
     document.body.append(dialog);
     dialog.showModal();
   }
+  // a copy that could not be joined goes to the first free place, <slot>.guest, then <slot>.2.guest and so on, a second clash must neither replace the first copy nor stop the sign-in
+  function keepAside(slot, value) {
+    for (let n = 1; ; n++) {
+      const at = slot + (n > 1 ? '.' + n : '') + '.guest',
+        had = localStorage.getItem(at);
+      if (had === value) return;
+      if (had == null) return localStorage.setItem(at, value);
+    }
+  }
+  // whose set-aside copies may be shown: the signed-in account's, or a guest's when this browser belongs to nobody, when the two do not agree (session ended, another tab signed in) none are
+  function asideOwner() {
+    if (cloud.storageBlocked) return null;
+    const marker = localStorage.getItem('iyun.cloud.owner');
+    if (cloud.user) return marker === cloud.user.id ? cloud.user.id : null;
+    return marker ? null : 'guest';
+  }
+  // kept for the sync itself, nothing a person made
+  const NOT_SHOWN = ['iyun.recent.clearedAt', 'iyun.notesync.v1', 'iyun.clashes.v1'];
+  cloud.setAside = function () {
+    try {
+      const owner = asideOwner(), out = [];
+      if (!owner) return out;
+      const pre = STASH + owner + '.';
+      for (let i = 0; i < localStorage.length; i++) {
+        const slot = localStorage.key(i);
+        if (!slot || !slot.startsWith(pre)) continue;
+        const key = slot.slice(pre.length).replace(/(\.\d+)?\.guest$/, '');
+        // only the values that never leave this browser can be put back here, a synced one would be sent over the account's own copy
+        if (!NOT_SHOWN.includes(key)) out.push({ slot, key, value: localStorage.getItem(slot), usable: LOCAL_PRIVATE.includes(key) });
+      }
+      return out.sort((a, b) => (a.slot < b.slot ? -1 : 1));
+    } catch {
+      return [];
+    }
+  };
+  // still there, still the same and still this person's
+  function asideCopy(copy) {
+    return cloud.setAside().find((x) => copy && x.slot === copy.slot && x.value === copy.value);
+  }
+  // the copy and what is in use change places, so nothing is lost either way
+  cloud.useSetAside = function (copy) {
+    const c = asideCopy(copy);
+    if (!c || !c.usable) return false;
+    const live = localStorage.getItem(c.key);
+    try {
+      localStorage.setItem(c.key, c.value);
+      if (live == null) localStorage.removeItem(c.slot);
+      else localStorage.setItem(c.slot, live);
+      return true;
+    } catch {
+      // the slot still holds the copy, what was in use fitted before
+      try {
+        if (live == null) localStorage.removeItem(c.key);
+        else localStorage.setItem(c.key, live);
+      } catch {}
+      return false;
+    }
+  };
+  cloud.dropSetAside = function (copy) {
+    const c = asideCopy(copy);
+    if (!c) return false;
+    try {
+      localStorage.removeItem(c.slot);
+      return true;
+    } catch {
+      return false;
+    }
+  };
   // guest data kept aside because the person declined to add it to an account: merged with anything already set aside, never overwritten
   function setAsideGuest(k) {
     const v = localStorage.getItem(k),
@@ -346,7 +414,7 @@
     try {
       const had = localStorage.getItem(slot);
       const merged = had == null || had === v ? { value: v } : mergePrivate(k, had, v);
-      if (merged.spill != null) return false;
+      if (merged.spill != null) keepAside(slot, merged.spill);
       localStorage.setItem(slot, merged.value);
       localStorage.removeItem(k);
       return true;
@@ -360,7 +428,7 @@
       all = [];
     for (let i = 0; i < localStorage.length; i++) all.push(localStorage.key(i));
     all.forEach((s) => {
-      if (!s || !s.startsWith(pre)) return;
+      if (!s || !s.startsWith(pre) || s.endsWith('.guest')) return;
       const k = s.slice(pre.length),
         mine = localStorage.getItem(s),
         live = localStorage.getItem(k);
@@ -400,7 +468,19 @@
     }
     if (typeof a === 'number' && typeof b === 'number') return { value: JSON.stringify(Math.max(a, b)) };
     const obj = (x) => x && typeof x === 'object' && !Array.isArray(x);
-    if (obj(a) && obj(b)) return { value: JSON.stringify({ ...b, ...a }) };
+    // study sets are a list inside an object, joining only the object would keep one side's list and lose the other's
+    if (key === 'iyun.sets.v1' && obj(a) && obj(b) && Array.isArray(a.sets) && Array.isArray(b.sets)) {
+      const mineById = new Map(a.sets.map((x) => [x && x.id, JSON.stringify(x)]));
+      const value = JSON.stringify({ ...b, ...a, sets: a.sets.concat(b.sets.filter((x) => x && !mineById.has(x.id))) });
+      // the same set changed on both sides, the account's stays in use and the other copy is kept aside
+      return b.sets.some((x) => x && mineById.has(x.id) && mineById.get(x.id) !== JSON.stringify(x)) ? { value, spill: guest } : { value };
+    }
+    if (obj(a) && obj(b)) {
+      const value = JSON.stringify({ ...b, ...a });
+      // two different charts of one passage cannot be joined, so the second is kept aside too
+      const clash = key === 'iyun.workspace.flow.v1' && Object.keys(b).some((k) => k in a && JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+      return clash ? { value, spill: guest } : { value };
+    }
     return { value: mine, spill: guest };
   }
   function restorePrivate(owner) {
@@ -428,12 +508,8 @@
         if (live == null || live === mine) localStorage.setItem(k, mine);
         else {
           const m = mergePrivate(k, mine, live);
-          if (m.spill != null) {
-            const slot = s + '.guest', prior = localStorage.getItem(slot);
-            if (prior != null && prior !== m.spill) return;
-            // write the conflicting copy before replacing the live value
-            localStorage.setItem(slot, m.spill);
-          }
+          // write the conflicting copy before replacing the live value
+          if (m.spill != null) keepAside(s, m.spill);
           localStorage.setItem(k, m.value);
         }
         localStorage.removeItem(s);
@@ -1141,21 +1217,26 @@
     message.rows = 3;
     message.placeholder = 'Your thought or question…';
     root.append(select, list, message, status);
+    // the servers keep the first 160 characters of a place
+    const place = ref.slice(0, 160);
+    let asked = 0;
     async function show() {
-      list.replaceChildren();
-      if (!select.value) return;
+      const mine = ++asked;
+      if (!select.value) return list.replaceChildren();
       try {
-        const data = await request('rooms/' + select.value + '/messages');
-        data.messages
-          .filter((x) => x.ref === ref)
-          .forEach((item) => {
-            const p = node('p');
-            p.append(node('strong', item.name + ': '), document.createTextNode(item.body));
-            list.append(p);
-          });
+        // asked for by place, the newest 100 of the whole group can all be about other passages
+        const data = await request('rooms/' + select.value + '/messages?ref=' + encodeURIComponent(place));
+        if (mine !== asked) return; // another group was chosen meanwhile
+        list.replaceChildren();
+        status.textContent = '';
+        data.messages.forEach((item) => {
+          const p = node('p');
+          p.append(node('strong', item.name + ': '), document.createTextNode(item.body));
+          list.append(p);
+        });
         if (!list.children.length) list.append(node('p', 'No messages on this passage yet.'));
       } catch (e) {
-        status.textContent = e.message;
+        if (mine === asked) status.textContent = e.message;
       }
     }
     try {
@@ -1172,7 +1253,12 @@
     } catch (e) {
       status.textContent = e.message;
     }
-    select.onchange = show;
+    // what one group wrote never stays under the name of another, however slow or broken the connection is
+    select.onchange = () => {
+      list.replaceChildren();
+      status.textContent = '';
+      show();
+    };
     button(root, 'Post to group', async () => {
       try {
         if (!select.value || !message.value.trim()) return;
@@ -1188,7 +1274,7 @@
     });
     // refresh when a message arrives for the group and passage shown, the cleanup hook is called by study-tools.js and book.js when the panel is torn down
     const listener = (e) => {
-      if (e.detail.roomId === select.value && e.detail.message.ref === ref && root.isConnected)
+      if (e.detail.roomId === select.value && e.detail.message.ref === place && root.isConnected)
         show();
     };
     window.addEventListener('iyun:cloudmessage', listener);

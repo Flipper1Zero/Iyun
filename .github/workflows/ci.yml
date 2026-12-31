@@ -69,7 +69,9 @@ jobs:
           node --check sw.js
           find scripts tests src/js worker -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | xargs -0 -n 1 node --check
       - name: Fast checks before library generation
-        run: npm run test:http-retry && npm run test:free-port && npm run test:client-paths && npm run test:library-inventory && npm run test:collection-children && npm run test:sefaria-version-rights && npm run test:sefaria-index-audit && npm run test:opensiddur-tei && npm run test:daf-commentary-coverage && npm run test:rights && npm run test:open-titles && npm run test:chapter-sections && npm run test:rights-manifest && npm run test:search-berakhot-en && npm run test:range-boundaries && npm run test:review-access && npm run test:chazarah && npm run test:release-manifest && npm run test:release-stage && npm run test:about && npm run test:draft-notes && npm run test:button-names && npm run test:study-sets && npm run test:comment-compare && npm run test:deploy-head
+        run: npm run test:http-retry && npm run test:free-port && npm run test:client-paths && npm run test:library-inventory && node tests/unit/library-scale-test.mjs && node tests/unit/library-edition-pins-test.mjs && node tests/unit/edition-repair-test.mjs && node tests/unit/margin-anchor-review-test.mjs && node tests/unit/daf-commentary-rights-test.mjs && npm run test:collection-children && npm run test:sefaria-version-rights && npm run test:sefaria-index-audit && npm run test:opensiddur-tei && npm run test:daf-commentary-coverage && npm run test:rights && npm run test:research-registry && npm run test:open-titles && npm run test:chapter-sections && npm run test:rights-manifest && npm run test:search-berakhot-en && npm run test:range-boundaries && npm run test:review-access && npm run test:chazarah && npm run test:release-manifest && npm run test:release-stage && npm run test:about && npm run test:draft-notes && npm run test:button-names && npm run test:study-sets && npm run test:comment-compare && npm run test:deploy-head
+      - name: Verify frozen synthetic shiur fixture
+        run: node tests/unit/shiur-v1-frozen-test.mjs && node tests/unit/shiur-v1-player-test.mjs
       - name: Build text library (books, daf layouts, calendar)
         timeout-minutes: 60
         run: npm run build:library
@@ -92,6 +94,8 @@ jobs:
         run: npm run build:site
       - name: Generate reproducible library inventory
         run: node scripts/research/build-library-inventory.mjs --out-dir "$RUNNER_TEMP/iyun-inventory"
+      - name: Measure generated library scale
+        run: node scripts/research/measure-library-scale.mjs "$RUNNER_TEMP/iyun-inventory/MASTER-INVENTORY.csv" > "$RUNNER_TEMP/iyun-inventory/SCALE-SUMMARY.json"
       - name: Upload generated library inventory
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -121,6 +125,17 @@ jobs:
           path: ${{ runner.temp }}/iyun-sefaria-rights/
           retention-days: 7
           if-no-files-found: warn
+      - name: Audit forty missing Bavli titles and Shabbat Tosafot rights (Hebrew only)
+        if: startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch'
+        run: node scripts/research/audit-sefaria-versions.mjs --targets=docs/library-expansion/SEFARIA-PRIORITY-BATCH-02.csv --hebrew-only --out-dir "$RUNNER_TEMP/iyun-sefaria-rights-batch-02"
+      - name: Upload next Bavli source rights audit
+        if: always() && (startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iyun-sefaria-version-rights-batch-02
+          path: ${{ runner.temp }}/iyun-sefaria-rights-batch-02/
+          retention-days: 7
+          if-no-files-found: warn
       - name: Audit Open Siddur TEI projects
         if: startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch'
         run: node scripts/research/audit-opensiddur-projects.mjs --inventory "$RUNNER_TEMP/iyun-inventory/MASTER-INVENTORY.csv" --out-dir "$RUNNER_TEMP/iyun-opensiddur"
@@ -132,6 +147,8 @@ jobs:
           path: ${{ runner.temp }}/iyun-opensiddur/
           retention-days: 7
           if-no-files-found: warn
+      - name: Synthetic shiur preview is absent from the public build
+        run: node tests/unit/shiur-v1-frozen-test.mjs
       # the index files are rewritten by the build and are tracked in git, so they travel with the library
       - name: Pack the built library for the test jobs
         run: |
@@ -171,18 +188,22 @@ jobs:
         run: npm run meta:check
       - name: API tests (accounts, sheets, moderation, groups, live events)
         run: npm run test:api
+      - name: Isolated shiur preview permission checks
+        run: node tests/integration/shiur-v1-preview-test.mjs
       - name: Account isolation (FND-01)
         run: npm run test:isolation
       - name: One refused key does not stop the sync, and sign-out keeps what could not be saved
         run: npm run test:sync-fault
       - name: AI budget and atomic limits (FND-02)
         run: npm run test:ai-budget
+      - name: Local Golem, exact sources only and off by default
+        run: npm run test:golem-local && npm run test:golem-eval
       - name: AI limits on the real Worker (wrangler local D1)
         run: npm run test:worker-ai
       - name: Local Worker and R2 release checks
         run: node tests/integration/worker-release-test.mjs
       - name: Notes sync rules and engine
-        run: npm run test:notes-sync && npm run test:item-merge && npm run test:tab-saves
+        run: npm run test:notes-sync && npm run test:backup && npm run test:item-merge && npm run test:tab-saves && npm run test:search-text
       - name: Sheet question names on the worker
         run: npm run test:worker-sheet-questions
       - name: Who may do what on the worker, signed out, outsider, student, teacher
@@ -196,7 +217,7 @@ jobs:
       - name: Related sources (links to shards)
         run: npm run test:related
       - name: Search normalization (RDR-04)
-        run: npm run test:search-normalize
+        run: npm run test:search-normalize && npm run test:search-books
       - name: Reference resolver contract (FND-04)
         run: npm run test:ref-resolver
       - name: Library retries and request deduplication
@@ -220,7 +241,7 @@ jobs:
       - name: Synthetic transcript and location scores
         run: npm run test:shiur-metrics
       - name: Ein Mishpat margin data
-        run: node tests/unit/ein-mishpat-data-test.mjs
+        run: node tests/unit/ein-mishpat-link-test.mjs && node tests/unit/ein-mishpat-data-test.mjs
       - name: Punctuation tools (baseline, agreement, reviewer sheet)
         run: npm run test:punct
       - name: Display layers (anchors, toggles, nikud edition model)
@@ -270,11 +291,17 @@ jobs:
       - name: Verb forms are matched to their roots by spelling rules
         run: npm run test:lexicon-roots
       - name: The saved-words list keeps, dedupes and exports safely
-        run: npm run test:words
+        run: npm run test:words && npm run test:collections && npm run test:chapters
       - name: Notes and maps as web annotations
         run: npm run test:open-export
       - name: The commentary index lists the right commentaries and amudim
         run: npm run test:commentary-index
+      - name: The glosses on the Rif stay with the Rif
+        run: npm run test:rif-glosses
+      - name: Lieberman's notes are on his text of the Tosefta
+        run: npm run test:tosefta-lieberman
+      - name: Numbered comments stand at their marks
+        run: npm run test:comment-places
       - name: The starter glossary is well formed and matches words
         run: npm run test:glossary
       - name: Grammar tags of the Hebrew Bible are read correctly
@@ -336,9 +363,42 @@ jobs:
           IYUN_PRODUCTION: '1'
           IYUN_RIGHTS_POLICY: allow-nc
           IYUN_DAF_SHARDS: 'all'
+      - name: Books rebuilt from exact editions are in the public build
+        run: node scripts/research/verify-repaired-editions.mjs dist
+      - name: Generate production library scale inventory
+        if: startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch'
+        run: |
+          node scripts/research/build-library-inventory.mjs --root=dist --out-dir "$RUNNER_TEMP/iyun-production-inventory"
+          node scripts/research/measure-library-scale.mjs "$RUNNER_TEMP/iyun-production-inventory/MASTER-INVENTORY.csv" --production-manifest dist/texts/rights-manifest.json > "$RUNNER_TEMP/iyun-production-inventory/SCALE-SUMMARY.json"
+          node scripts/research/verify-pinned-library-batch.mjs dist > "$RUNNER_TEMP/iyun-production-inventory/PINNED-BATCH-VERIFIED.json"
+      - name: Upload production library inventory
+        if: startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iyun-production-library-inventory
+          path: ${{ runner.temp }}/iyun-production-inventory/
+          retention-days: 7
+          if-no-files-found: error
       - name: Audit Daf commentary and margin coverage
         if: startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch'
         run: node scripts/research/audit-daf-commentary-coverage.mjs --dist dist --out-dir "$RUNNER_TEMP/iyun-daf-coverage"
+      - name: Stage first missing Ein Mishpat margin sources (review only)
+        if: startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          mkdir -p "$RUNNER_TEMP/iyun-margin-candidates"
+          for tractate in bava-kamma nedarim chullin; do
+            node scripts/build/import-wikisource-margins.mjs --tractate="$tractate" --limit=12 --strict-context --out-dir="$RUNNER_TEMP/iyun-margin-candidates" || echo "$tractate: source audit unavailable" >> "$RUNNER_TEMP/iyun-margin-candidates/errors.txt"
+          done
+      - name: Upload staged Ein Mishpat candidates
+        if: always() && (startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iyun-ein-mishpat-staged
+          path: ${{ runner.temp }}/iyun-margin-candidates/
+          retention-days: 7
+          if-no-files-found: warn
       - name: Upload Daf commentary coverage audit
         if: always() && (startsWith(github.head_ref, 'library/') || github.event_name == 'workflow_dispatch')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -442,7 +502,7 @@ jobs:
         run: npm run test:build-integrity
       - name: Notes (folders, tags, search, export and import)
         if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
-        run: npm run test:notes
+        run: npm run test:notes && npm run test:backup-page
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -575,9 +635,9 @@ jobs:
       - name: Chapter openings the source does not mark keep every word key
         run: npm run test:chapter-opener
       - name: Search on the daf in Hebrew, a chapter opening mid-amud, readable type on narrow screens, amud totals
-        run: npm run test:audit-reader
+        run: npm run test:audit-reader && npm run test:group-passages && npm run test:collections-page && npm run test:set-aside
       - name: Header search finds commentaries, Hebrew places, short names and other books by place
-        run: npm run test:audit-search
+        run: npm run test:audit-search && npm run test:search-books-page
       - name: Signed-in name at once, one theme for site and readers, readable fields, chapter names
         run: npm run test:audit-signin-theme
       - name: Study pages (cards edited, deleted and undone, My words, bookmarks list, note names, lesson undo, present text size, new group, compare titles)
@@ -591,7 +651,7 @@ jobs:
       - name: Tool panel beside the translation strip, map off, workspace settings, amudim with little or no Tosafos
         run: npm run test:audit-daf-panel
       - name: Offline pack check and repair (missing, damaged, interrupted, offline)
-        run: npm run test:packs-ui
+        run: npm run test:packs-ui && npm run test:book-packs && npm run test:chapters-page
       - name: Related sources in the book reader
         run: npm run test:related-ui
       - name: Word Lab page
@@ -714,6 +774,14 @@ jobs:
         run: npm run test:shiur-sync
       - name: Following a recorded shiur in a book
         run: npm run test:shiur-book
+      - name: Synthetic shiur preview player
+        run: node tests/browser/shiur-v1-player-test.mjs
+      - name: The glosses on the Rif in the commentary panel
+        run: npm run test:rif-glosses-page
+      - name: Lieberman's Tosefta from the shelf to its notes
+        run: npm run test:tosefta-lieberman-page
+      - name: Numbered comments in the commentary panel
+        run: npm run test:comment-places-page
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

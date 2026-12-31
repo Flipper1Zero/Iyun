@@ -667,7 +667,10 @@ try {
     );
     await page.fill('#searchInput', 'מאימתי קורין');
     await page.waitForSelector('#searchResults a.talmud-hit');
-    await page.keyboard.press('ArrowDown');
+    // the matches in the mishnah stand above the talmud's
+    await page.waitForSelector('#searchResults a.verse-hit');
+    const above = await page.$$eval('#searchResults [role="option"]', (ns) => ns.findIndex((n) => n.classList.contains('talmud-hit')));
+    for (let i = 0; i <= above; i++) await page.keyboard.press('ArrowDown');
     const chosen = await page.$eval('#searchResults [aria-selected="true"]', (n) =>
       n.getAttribute('href')
     );

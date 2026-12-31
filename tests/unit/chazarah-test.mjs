@@ -414,6 +414,34 @@ console.log('consolidation: book TouchQuiz cards, deletion, and merging two devi
     'a deletion on one device wins over an older copy on the other',
     !P.mergeChazarah(a.load(), gone).cards[ca.id]
   );
+  {
+    // device a deletes an old card, device b moves the same old card in afterwards
+    const old = () => {
+      const s = store();
+      s.setItem('iyun.daf.quiz.v1', JSON.stringify({ 'Berakhot 2a': [{ segment: 1, question: 'Old', answer: 'Card' }] }));
+      return mk(s);
+    };
+    const one = old(), two = old();
+    T = new Date(2026, 11, 13, 12, 0);
+    one.migrate();
+    const oid = Object.keys(one.load().cards)[0];
+    T = new Date(2026, 11, 13, 12, 5);
+    one.remove(oid);
+    T = new Date(2026, 11, 13, 12, 10);
+    two.migrate();
+    ok('both devices know the old card by the same id', !!oid && !!two.load().cards[oid] && two.load().cards[oid].created > one.load().deleted[oid]);
+    ok('a deleted old card stays deleted when another device moves it in later',
+      !P.mergeChazarah(one.load(), two.load()).cards[oid] && !P.mergeChazarah(two.load(), one.load()).cards[oid]);
+    T = new Date(2026, 11, 13, 12, 15);
+    one.addManual('Old', 'Card', { ref: 'Berakhot 2a', segment: '1' });
+    ok('a deleted old card that is made again by hand is kept', !!P.mergeChazarah(two.load(), one.load()).cards[oid]);
+    const three = old();
+    three.migrate();
+    T = new Date(2026, 11, 13, 12, 20);
+    three.remove(oid);
+    three.restore(oid);
+    ok('and so is one whose deletion was undone', !!P.mergeChazarah(one.load(), three.load()).cards[oid]);
+  }
   ok(
     'garbage on either side does not crash the merge',
     P.mergeChazarah('x', { v: 1 }).v === 1 && P.mergeChazarah(null, a.load()).cards[ca.id]

@@ -276,6 +276,7 @@
       csv: csv,
       KEY: KEY,
       MAX: MAX,
+      store: store,
     };
   }
 })(typeof window !== 'undefined' ? window : globalThis);

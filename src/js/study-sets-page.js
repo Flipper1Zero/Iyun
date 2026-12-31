@@ -79,6 +79,14 @@
   });
 
   // ---- one set ----
+  // the open set is a copy, another tab can have edited the stored one or put a set-aside copy in its place, and saving this copy over it would lose that
+  function changedElsewhere() {
+    function text(set) {
+      return JSON.stringify([set.title, set.cards.map(function (c) { return [c.id, c.t, c.d]; })]);
+    }
+    var now = lib.get(current.id);
+    return !!now && text(now) !== text(current);
+  }
   function openSet(id) {
     current = lib.get(id);
     if (!current) return;
@@ -174,8 +182,11 @@
           var list = visible();
           if (!list[i]) return;
           list[i].star = !list[i].star;
-          save(deck);
+          // a star that was not kept is taken back, and the reason is written after the card is drawn
+          var problem = save(deck);
+          if (problem) list[i].star = !list[i].star;
           draw();
+          if (problem) info.textContent = problem;
         });
         b.id = 'ss-flash-star';
         return b;
@@ -196,11 +207,12 @@
     );
     stage.append(el('p', 'small muted', 'Press the card to flip it. With a card focused, Space or Enter flips.'));
     function save(list) {
+      if (changedElsewhere()) return 'Not saved. This set was changed in another tab. Go back and open it again.';
       // stars live on the set, the shuffled order is only for this sitting
       var byId = {};
       list.forEach(function (c) { byId[c.id] = c; });
       current.cards.forEach(function (c) { if (byId[c.id]) c.star = byId[c.id].star; });
-      try { lib.update(current.id, { cards: current.cards }); } catch (e) { info.textContent = e.message; }
+      try { lib.update(current.id, { cards: current.cards }); } catch (e) { return e.message; }
     }
     draw();
   }
@@ -437,6 +449,7 @@
       el('p', null, ''), tl, el('br'), title, el('p'), ll, el('br'), ta,
       el('p'),
       btn('Save changes', function () {
+        if (changedElsewhere()) return (msg.textContent = 'Not saved. This set was changed in another tab. Copy your text, then go back and open the set again.');
         var r = S.parseTerms(ta.value);
         // keep the star on cards whose term is unchanged
         var stars = {};

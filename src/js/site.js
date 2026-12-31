@@ -435,8 +435,30 @@
     detail.append(back, edition, flourish, title, flourish.cloneNode(true), sections, note);
     return { detail, edition, sections, note };
   }
-  // one heading and its grid of links, a directory entry links to whole books, otherwise to sections of this book, in a tractate the learned amudim are marked, and in checklist mode the cells turn into buttons that mark an amud learned (or not) instead of opening it
-  function sectionBlock(part, book, group, directory, checklist, he, named) {
+  // what can be marked learned in an open book: amudim of a tractate, or chapters of a tanach or mishnah book, null for everything else
+  function learnedMarks(book, canonical, directory, groups) {
+    if (directory) return null;
+    if (category === 'Talmud' && progress) {
+      const tractate = progress.titleFor(book);
+      return {
+        title: tractate, unit: 'amudim', last: progress.last(),
+        isLearned: (ref) => progress.isLearned(tractate, ref),
+        toggle: (ref) => !!progress.toggle(tractate, ref).learned[ref],
+        summary: () => progress.summary(tractate),
+      };
+    }
+    const chapters = window.IYUN_CHAPTERS;
+    if (!chapters || !canonical || !['Tanach', 'Mishnah'].includes(category) || / on /.test(canonical)) return null;
+    const refs = groups.flatMap((part) => part.refs);
+    return {
+      title: showTitle(book), unit: 'chapters', last: null,
+      isLearned: (ref) => chapters.isLearned(canonical, ref),
+      toggle: (ref) => chapters.toggle(canonical, ref),
+      summary: () => chapters.summary(canonical, refs),
+    };
+  }
+  // one heading and its grid of links, a directory entry links to whole books, otherwise to sections of this book, the learned ones are marked, and in checklist mode the cells turn into buttons that mark one learned (or not) instead of opening it
+  function sectionBlock(part, book, group, directory, checklist, he, named, marks) {
     const block = document.createElement('section');
     block.className = 'detail-section';
     const h = document.createElement('h3');
@@ -444,20 +466,23 @@
     block.append(h);
     const grid = document.createElement('div');
     grid.className = 'detail-grid' + (directory ? ' volumes' : '');
-    const tractate =
-      !directory && category === 'Talmud' && progress ? progress.titleFor(book) : null;
     part.refs.forEach((ref) => {
-      const learned = !!tractate && progress.isLearned(tractate, ref);
+      const learned = !!marks && marks.isLearned(ref);
       let cell;
-      if (checklist && tractate) {
+      if (checklist && marks) {
         cell = document.createElement('button');
         cell.type = 'button';
+        cell.dataset.ref = ref;
         cell.setAttribute('aria-pressed', String(learned));
         cell.onclick = () => {
-          const on = progress.toggle(tractate, ref).learned[ref];
-          cell.setAttribute('aria-pressed', String(!!on));
-          cell.classList.toggle('learned', !!on);
-          updateDetailProgress(tractate);
+          const on = marks.toggle(ref);
+          // a chapter that ends one portion and opens the next is shown in both
+          document.querySelectorAll('#libraryBody .detail-grid button').forEach((b) => {
+            if (b.dataset.ref !== ref) return;
+            b.setAttribute('aria-pressed', String(on));
+            b.classList.toggle('learned', on);
+          });
+          updateDetailProgress(marks);
         };
       } else {
         cell = document.createElement('a');
@@ -479,9 +504,8 @@
     block.append(grid);
     return block;
   }
-  // summary line at the top of a tractate: a bar, a count, a resume link and the checklist switch
-  function detailProgress(tractate, total, onChecklist) {
-    progress.setTotal(tractate, total);
+  // summary line at the top of a book: a bar, a count, a resume link and the checklist switch
+  function detailProgress(marks, onChecklist) {
     const box = document.createElement('div');
     box.className = 'detail-progress';
     box.id = 'detailProgress';
@@ -490,7 +514,7 @@
     const track = document.createElement('span');
     track.className = 'progress-mini wide';
     track.setAttribute('role', 'progressbar');
-    track.setAttribute('aria-label', tractate + ' progress');
+    track.setAttribute('aria-label', marks.title + ' progress');
     track.setAttribute('aria-valuemin', '0');
     track.setAttribute('aria-valuemax', '100');
     track.append(document.createElement('span'));
@@ -499,7 +523,7 @@
     toggle.className = 'detail-checklist';
     toggle.setAttribute('aria-pressed', 'false');
     toggle.textContent = 'Checklist';
-    toggle.title = 'Mark amudim as learned by hand';
+    toggle.title = 'Mark ' + marks.unit + ' as learned by hand';
     toggle.onclick = () => {
       const on = toggle.getAttribute('aria-pressed') !== 'true';
       toggle.setAttribute('aria-pressed', String(on));
@@ -507,8 +531,8 @@
       onChecklist(on);
     };
     box.append(track, text, toggle);
-    const last = progress.last();
-    if (last && last.title === tractate) {
+    const last = marks.last;
+    if (last && last.title === marks.title) {
       const resume = document.createElement('a');
       resume.className = 'detail-resume';
       resume.href = progress.href(last.title, last.daf);
@@ -517,18 +541,21 @@
     }
     return box;
   }
-  function updateDetailProgress(tractate) {
+  function updateDetailProgress(marks) {
     const box = $('detailProgress');
     if (!box) return;
-    const sum = progress.summary(tractate);
+    const sum = marks.summary();
     box.querySelector('.detail-progress-text').textContent =
-      sum.learned + ' of ' + sum.total + ' amudim learned · ' + sum.percent + '%';
+      sum.learned + ' of ' + sum.total + ' ' + marks.unit + ' learned · ' + sum.percent + '%';
     const track = box.querySelector('.progress-mini');
     track.setAttribute('aria-valuenow', String(sum.percent));
     track.firstChild.style.width = sum.percent + '%';
   }
   async function showBook(book, group) {
     selected = book;
+    // two categories can have a book of the same name (Brachot is a mishnah and a tractate), so the name alone does not say it is still open
+    const opened = category,
+      left = () => selected !== book || category !== opened;
     const root = $('libraryBody');
     root.replaceChildren();
     const panel = bookDetailPanel(book);
@@ -536,29 +563,46 @@
     try {
       const result = await window.IYUN_NAV.detail(book, category, group);
       // the user may have chosen another book or category while this one was loading
-      if (selected !== book) return;
+      if (left()) return;
       panel.edition.textContent = result.edition;
       if (result.unavailable) {
         panel.note.textContent =
           'This title is unavailable here because it is not in the open text library.';
         return;
       }
+      const groups = result.directory ? result.groups : result.groups.flatMap(window.IYUN_NAV.partsOf);
+      let marks = null;
       const drawSections = (checklist) =>
         panel.sections.replaceChildren(
-          ...(result.directory ? result.groups : result.groups.flatMap(window.IYUN_NAV.partsOf)).map((part) =>
-            sectionBlock(part, book, group, result.directory, checklist, result.he, result.canonical)
+          ...groups.map((part) =>
+            sectionBlock(part, book, group, result.directory, checklist, result.he, result.canonical, marks)
           )
         );
+      marks = learnedMarks(book, result.canonical, result.directory, groups);
       drawSections(false);
       if (category === 'Talmud' && !result.directory && progress) {
         // progress is saved under the library's title, which needs the name list
         await window.IYUN_LIB.load().catch(() => {});
-        if (selected !== book) return;
+        if (left()) return;
         const tractate = progress.titleFor(book),
           total = new Set(result.groups.flatMap((part) => part.refs)).size; // an amud where one chapter ends and the next opens is listed under both
-        panel.sections.before(detailProgress(tractate, total, drawSections));
-        updateDetailProgress(tractate);
+        progress.setTotal(tractate, total);
+        // the name list may have changed the title the marks are under
+        marks = learnedMarks(book, result.canonical, false, groups);
+        drawSections(false);
+        panel.sections.before(detailProgress(marks, drawSections));
+        updateDetailProgress(marks);
         if (window.IYUN_PACKS) panel.sections.before(window.IYUN_PACKS.control(tractate));
+      } else if (marks) {
+        panel.sections.before(detailProgress(marks, drawSections));
+        updateDetailProgress(marks);
+      }
+      if (category !== 'Talmud' && result.canonical && window.IYUN_PACKS && window.IYUN_PACKS.supported) {
+        // a chumash or mishnah book can be saved too, any other title has no pack and nothing is shown
+        const packs = await window.IYUN_PACKS.list().catch(() => null);
+        if (left()) return;
+        if (packs && window.IYUN_PACKS.plan(packs, result.canonical))
+          panel.sections.before(window.IYUN_PACKS.control(result.canonical, window.IYUN_DISPLAY ? window.IYUN_DISPLAY.title(result.canonical) : book));
       }
       panel.note.textContent = '';
     } catch {
@@ -713,12 +757,12 @@
     const words = q.trim().split(/\s+/);
     for (let k = 1; k < words.length; k++) {
       const who = looseKey(words.slice(0, k).join(' ')),
-        on = looseKey(words.slice(k).join(' ').replace(/^on\s+/i, ''));
+        on = looseKey(words.slice(k).join(' ').replace(/^on\s+(?:(?:rif|tosefta)\s+(?:on\s+)?)?/i, ''));
       if (!on) continue;
       for (const [key, volumes] of Object.entries(window.IYUN_DIRECTORIES || {})) {
         const [cat, group, parent] = key.split('|');
         if (cat !== 'Commentaries' || !names(parent).includes(who)) continue;
-        const name = volumes.find((v) => names(v.includes(' on ') ? v.split(' on ').pop() : v.replace(parent + ' ', '')).includes(on));
+        const name = volumes.find((v) => names(v.includes(' on ') ? v.split(' on ').pop().replace(/^Rif /, '') : v.replace(parent + ' ', '')).includes(on));
         if (name) return [{ cat, group, parent, name }];
       }
     }
@@ -740,10 +784,12 @@
       if (!r.length && q.trim().split(/\s+/).length <= 2) r = searchIndex.search(q, { ...opt, combineWith: 'OR' });
       const key = looseKey(q);
       const lead = LEADS[key] ? entries.filter((x) => x.name === LEADS[key] && x.cat !== 'Commentaries') : [];
+      const other = (x) => +(!/lieb/i.test(q) && / \(Lieberman\)$/.test(x.name));
       const ranked = r
         .slice(0, 55)
         .map((h, i) => ({ x: entries[h.id], i, tier: rankTier(entries[h.id], key) }))
-        .sort((a, b) => a.tier - b.tier || a.i - b.i)
+        // the standard Tosefta first, unless Lieberman is asked for
+        .sort((a, b) => a.tier - b.tier || other(a.x) - other(b.x) || a.i - b.i)
         .map((o) => o.x);
       return lead.concat(ranked).filter(once());
     }
@@ -941,6 +987,8 @@
       run = ++searchRun;
     talmudResult?.cancel(); // the old talmud search stops reading files as soon as the query changes
     talmudResult = null;
+    versesResult?.cancel();
+    versesResult = null;
     root.replaceChildren();
     // starts the minisearch load in the background, results fall back to substring matching until it is ready
     loadSearchIndex();
@@ -999,6 +1047,11 @@
     const hebrew = /[\u05D0-\u05EA].*[\u05D0-\u05EA]/.test(raw);
     const talmud = resultGroup('Talmud');
     if (hebrew) {
+      if (scope !== 'talmud') {
+        const verses = resultGroup('Tanach and Mishnah');
+        root.append(verses);
+        searchVerses(raw, run, verses);
+      }
       const waiting = document.createElement('p');
       waiting.className = 'site-search-wait';
       waiting.textContent = 'Searching every tractate…';
@@ -1085,6 +1138,79 @@
     } catch {
       if (run === searchRun) waiting.textContent = 'The Talmud search index is not available here.';
     }
+  }
+  // the words of a verse or a mishnah, each match opens the book on its own line
+  let versesResult = null;
+  async function searchVerses(raw, run, group) {
+    const say = document.createElement('p');
+    say.className = 'site-search-wait';
+    say.textContent = 'Searching Tanach and Mishnah…';
+    group.append(say);
+    try {
+      const S = await loadDafSearch();
+      if (!S.queryWords(raw).length) {
+        if (run === searchRun) say.textContent = 'Type a word of at least two letters.';
+        return;
+      }
+      const [result] = await Promise.all([S.searchBooks(raw), window.IYUN_LIB.load()]);
+      if (run !== searchRun) return;
+      versesResult = result;
+      let found = 0;
+      const more = async (n) => {
+        const hits = await result.more(n, { budget: 400 });
+        if (run !== searchRun) return;
+        found += hits.length;
+        const links = hits.map((h) => verseHitLink(h));
+        group.append(...links);
+        say.textContent = !result.done ? (found ? '' : 'No matches in the first ' + result.scanned + ' places.') : found ? '' : 'No matches in Tanach or Mishnah.';
+        say.hidden = !say.textContent;
+        if (!result.done) {
+          const next = document.createElement('button');
+          next.type = 'button';
+          next.className = 'verse-more';
+          next.setAttribute('role', 'option');
+          next.textContent = found ? 'Show more matches' : 'Keep searching';
+          next.onclick = () => {
+            next.disabled = true;
+            more(20).then(() => {
+              next.remove();
+              resultsList?.refresh();
+            }, () => {
+              if (run !== searchRun) return;
+              next.disabled = false;
+              say.hidden = false;
+              say.textContent = 'The next matches could not be loaded. Check your connection and try again.';
+              group.append(say, next);
+            });
+          };
+          group.append(next);
+        }
+        resultsList?.refresh();
+      };
+      await more(6);
+    } catch {
+      if (run === searchRun) say.textContent = 'The Tanach and Mishnah search index is not available here.';
+    }
+  }
+  function verseHitLink(h) {
+    const [chapter, line] = h.daf.split(':'), at = window.IYUN_LIB.catalogPlace(h.tractate) || { category: h.kind, group: '', name: h.tractate };
+    const a = document.createElement('a');
+    a.setAttribute('role', 'option');
+    a.className = 'verse-hit';
+    a.href = bookTarget(at.name, at.category, chapter, at.group) + '&seg=' + line;
+    const strong = document.createElement('strong');
+    strong.textContent = (h.kind === 'Mishnah' && !/^(Mishnah|Pirkei) /.test(at.name) ? 'Mishnah ' : '') + showTitle(at.name) + ' ' + h.daf;
+    const snip = document.createElement('span');
+    snip.className = 'talmud-snip';
+    snip.lang = 'he';
+    snip.dir = 'rtl';
+    const mark = document.createElement('mark');
+    mark.textContent = h.snippet.match;
+    snip.append(h.snippet.before, mark, h.snippet.after);
+    const small = document.createElement('small');
+    small.textContent = h.kind + (h.source === 'WRITTEN' ? ', as it is written' : '') + (h.edition ? ' · ' + h.edition : '');
+    a.append(strong, snip, small);
+    return a;
   }
   function talmudHitLink(S, h, raw) {
     const a = document.createElement('a');

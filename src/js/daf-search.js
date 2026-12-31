@@ -5,14 +5,16 @@
   var SOURCES = ['GEMARA', 'RASHI', 'TOSAFOT'];
 
   // bump when normalize() changes: the index records the version it was built with, so a page and an index that disagree are noticed (fnd-04/rdr-04)
-  var NORMALIZER_VERSION = 2;
+  var NORMALIZER_VERSION = 3;
+  // vowels and cantillation, and the invisible characters some editions have inside a word (the tanach's ירושלם has a joiner before its last letter), left in they would cut the word in two
+  var MARKS = /[\u0591-\u05C7\u0300-\u036F\u200B-\u200F\u2060\uFEFF]/g;
   // drops vowels, cantillation and punctuation so only hebrew letters and single spaces are left, index and search both go through this so they always agree, presentation forms (ﬡ, שׁ, ﭏ) are folded to plain letters first (nfkc), a gershayim/geresh/quote between two letters is the inside of an abbreviation and is dropped so רמב"ם stays one word, and every other mark (maqaf, paseq, sof pasuq, colon, dash, slash, bracket, comma) separates words instead of gluing them together
   function normalize(text) {
     var t = String(text || '');
     if (t.normalize) t = t.normalize('NFKC');
     return t
       .replace(/[\u05BE\u05C0\u05C3]/g, ' ')
-      .replace(/[\u0591-\u05C7]/g, '')
+      .replace(MARKS, '')
       .replace(/([\u05D0-\u05EA])["'\u05F3\u05F4\u2018\u2019\u201C\u201D]+(?=[\u05D0-\u05EA])/g, '$1')
       .replace(/[^\u05D0-\u05EA\s]/g, ' ')
       .replace(/\s+/g, ' ')
@@ -26,7 +28,7 @@
       .replace(/<[^>]*>/g, ' ')
       .replace(/&#?\w+;/g, ' ')
       .replace(/[\u05BE\u05C0\u05C3]/g, ' ')
-      .replace(/[\u0591-\u05C7]/g, '')
+      .replace(MARKS, '')
       .replace(/\s+/g, ' ')
       .trim();
   }
@@ -374,6 +376,9 @@
     },
   };
 
+  // tanach and mishnah: a place is one verse or one mishnah, and a verse with a word read otherwise than written is listed both ways
+  LANGS.books = Object.assign({}, LANGS.he, { SOURCES: ['TEXT', 'WRITTEN'] });
+
   var shared = {
     SOURCES: SOURCES,
     normalize: normalize,
@@ -398,8 +403,8 @@
   };
   // the search itself, `base` is where the index lives and `fetchJson` can be swapped in tests
   function createSearch(base, fetchJson, lang) {
-    var L = LANGS[lang === 'en' ? 'en' : 'he'];
-    base = base || (lang === 'en' ? 'texts/search-en/' : 'texts/search/');
+    var L = LANGS[lang] || LANGS.he;
+    base = base || (lang === 'en' ? 'texts/search-en/' : lang === 'books' ? 'texts/search-books/' : 'texts/search/');
     fetchJson =
       fetchJson ||
       function (url) {
@@ -423,15 +428,15 @@
     }
     // text files are many + only read once per search so only the last few hundred stay in memory
     function loadText(name) {
-      if (!texts[name]) {
-        texts[name] = fetchJson(base + name).catch(function (e) {
-          delete texts[name];
-          throw e;
-        });
-        textOrder.push(name);
-        if (textOrder.length > TEXT_KEEP) delete texts[textOrder.shift()];
-      }
-      return texts[name];
+      if (texts[name]) return texts[name];
+      var loading = (texts[name] = fetchJson(base + name).catch(function (e) {
+        delete texts[name];
+        if (textOrder.indexOf(name) >= 0) textOrder.splice(textOrder.indexOf(name), 1);
+        throw e;
+      }));
+      textOrder.push(name);
+      if (textOrder.length > TEXT_KEEP) delete texts[textOrder.shift()];
+      return loading;
     }
     // the manifest names the folder the rest of the index files are in, so an old manifest and new files can never get mixed
     function manifest() {
@@ -475,12 +480,12 @@
         else hi = mid - 1;
       }
       var t = m.tractates[lo];
-      return { tractate: t.title, he: t.he, daf: t.amudim[place - t.start] };
+      return { tractate: t.title, he: t.he, daf: t.amudim[place - t.start], kind: t.kind, edition: t.edition };
     }
     // finds the places that have every query word and every pair of neighbouring common words resolves with a result whose more() checks the exact phrase against the text, an english-letter query that is a known word is searched as its hebrew, and the result says what was actually searched
     function search(q) {
       // an english-letter query that is a known word searches the hebrew index; the english engine never maps
-      var he = L === LANGS.he ? transliterate(q) : null;
+      var he = L !== LANGS.en ? transliterate(q) : null;
       return searchHebrew(he || q).then(function (result) {
         result.query = he || q;
         result.asked = he ? q : '';
@@ -492,7 +497,7 @@
         all = L.wordsOf(q),
         words = L.queryWords(q),
         // hebrew is always an exact phrase; english is any order unless the query is in "quotes"
-        exact = L === LANGS.he || /^\s*["\u201c].+["\u201d]\s*$/.test(q);
+        exact = L !== LANGS.en || /^\s*["\u201c].+["\u201d]\s*$/.test(q);
       if (!words.length) return Promise.resolve(emptyResult());
       return manifest().then(function (m) {
         return Promise.all(
@@ -541,6 +546,9 @@
     function resultFor(m, phrase, places, anyOrder) {
       var next = 0,
         cancelled = false,
+        lastHit = -1,
+        lastFile = '',
+        kept = [],
         AHEAD = 8;
       var result = {
         candidates: places.length,
@@ -553,22 +561,32 @@
           opts = opts || {};
           var budget = opts.budget || Infinity,
             checked = 0,
-            hits = [];
+            hits = kept;
+          kept = [];
           function step() {
             if (cancelled || hits.length >= n || next >= places.length || checked >= budget) {
               result.done = next >= places.length;
               result.scanned = next;
               return Promise.resolve(hits);
             }
-            var wanted = {};
-            for (var k = next; k < places.length && Object.keys(wanted).length < AHEAD; k++)
-              wanted[fileOf(m, places[k])] = true;
-            Object.keys(wanted).forEach(loadText);
+            var wanted = {}, first = fileOf(m, places[next]);
+            // looked at once for each file, or a file that does not load would be asked for again at every place before it
+            if (first !== lastFile)
+              for (var k = next; k < places.length && Object.keys(wanted).length < AHEAD; k++)
+                wanted[fileOf(m, places[k])] = true;
+            lastFile = first;
+            // one that fails is asked for again when its place comes up
+            Object.keys(wanted).forEach(function (name) { loadText(name).catch(function () {}); });
             var posting = places[next++],
               place = posting >> 2,
               source = posting & 3;
             checked++;
-            return loadText(fileOf(m, posting)).then(function (chunk) {
+            return loadText(fileOf(m, posting)).catch(function (e) {
+              // nothing is lost when the connection drops: this place and the matches found so far wait for the next call
+              next--;
+              kept = hits;
+              throw e;
+            }).then(function (chunk) {
               if (cancelled) return step();
               var shown = chunk[place % m.chunkSize] || '',
                 aligned = L.normalizeMap ? L.normalizeMap(shown) : null,
@@ -585,12 +603,16 @@
                 if (lang !== 'en' && /['\u05F3\u2019]/.test(shown.charAt(at + len))) len++;
                 text = shown;
               }
-              if (at >= 0) {
+              // a verse listed as read and as written counts once
+              if (at >= 0 && !(m.tractates[0].kind && place === lastHit)) {
+                lastHit = place;
                 var where = locate(m, place);
                 hits.push({
                   tractate: where.tractate,
                   he: where.he,
                   daf: where.daf,
+                  kind: where.kind,
+                  edition: where.edition,
                   source: L.SOURCES[source],
                   lang: lang === 'en' ? 'en' : 'he',
                   snippet: snippet(text, at, len),
@@ -630,6 +652,12 @@
     // english letters that are not a known hebrew-spelling word: search the english translations
     if (!englishInstance) englishInstance = createSearch('texts/search-en/', null, 'en');
     return englishInstance.search(q);
+  };
+  // the same words in tanach and mishnah, hebrew only
+  var booksInstance = null;
+  shared.searchBooks = function (q) {
+    if (!booksInstance) booksInstance = createSearch(null, null, 'books');
+    return booksInstance.search(q);
   };
   // link to the daf, with the phrase to highlight once it opens
   shared.href = function (hit, q) {
