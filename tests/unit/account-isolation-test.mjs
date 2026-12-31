@@ -270,6 +270,26 @@ ok(
   ok('two charts of one passage: the second is set aside, not lost', r.now['daf:Berakhot:2a'][0].text === 'mine' && /guest/.test(r.aside || ''));
 }
 {
+  // the same clash again and again: every copy is kept, the account's own stays in use and signing out keeps working
+  const flow = 'iyun.workspace.flow.v1', chart = (t) => JSON.stringify({ 'daf:Berakhot:2a': [{ id: 'n1', label: t }] });
+  const st = { 'iyun.cloud.owner': 'user-a', [flow]: chart('account') };
+  const b = browser(st), c = b.cloud();
+  await c.ready;
+  b.setMe(A);
+  await c.signIn('x', 'y');
+  for (const t of ['one', 'two', 'three', 'two']) {
+    await c.signOut();
+    st[flow] = chart(t);
+    b.setMe(A);
+    await c.signIn('x', 'y');
+    ok('clash "' + t + '": the account chart stays in use', st[flow] === chart('account'), st[flow]);
+  }
+  const aside = Object.keys(st).filter((k) => k.endsWith('.guest')).map((k) => st[k]);
+  ok('all three other charts are kept aside once', JSON.stringify(aside.sort()) === JSON.stringify([chart('one'), chart('two'), chart('three')].sort()), aside.join());
+  await c.signOut();
+  ok('signing out still works and leaves no chart behind', st[flow] === undefined);
+}
+{
   // account deletion removes that account set-aside data and nothing of another account
   const st = {
     'iyun.stash.user-a.iyun.words.v1': '[1]',
