@@ -5,8 +5,8 @@ A deploy is started by hand from the Actions tab (Deploy, then Run workflow). It
 ## Before the run
 
 - The pull request is merged to main and CI is green on that commit. Run only the GitHub Deploy workflow from main; the local deploy command is disabled.
-- The repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are set. The old token that was meant to be revoked is revoked and the new one is in its place.
-- You accept migration 0011 (adds the `ai_spend` table, no data is changed). The workflow applies it.
+- The repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are set.
+- Any migration that is not live yet is accepted. The workflow applies it. Migrations 0001 to 0013 were live on 2026-12-31.
 - Rights policy stays `allow-nc` in the workflow. The 196 editions with no stated license stay withheld until each is cleared in `scripts/rights-overrides.json`.
 - No reviewer is registered, so no annotations, punctuation or nikud ship. That is correct for now.
 - AI stays off: no provider key has been used, so no AI cap is needed for now. Set `AI_MONTHLY_USD_CAP` and check prices before any key is added.

@@ -22,6 +22,17 @@ Two layers must both be clear before shipping a text:
 1. Underlying work (author's text): copyright term.
 2. Digitization / edition (who typed or scanned it, plus any modern editor's notes, vocalization or critical apparatus).
 
+## Radak on Nach, for the owner to decide (2026-12-31)
+
+23 books of Radak are held because the export file says `unknown` for the edition "Radak on Nach". Sefaria's own record now says **Public Domain** for the same edition name and the same source, in all 23 books: Joshua, Judges, I and II Samuel, I and II Kings, Isaiah, Jeremiah, Ezekiel, Hosea, Joel, Amos, Obadiah, Jonah, Micah, Nahum, Habakkuk, Zephaniah, Haggai, Zechariah, Malachi, and I and II Chronicles.
+
+- Where to look: `https://www.sefaria.org/api/v3/texts/Radak_on_Amos?version=hebrew|all`, fields `versionTitle`, `license` and `versionSource`, and the same address for the other books.
+- I and II Chronicles are printed first from the 2003 and 2007 critical edition, which is CC-BY-NC. Only their added part is "Radak on Nach".
+- The words were compared on 2026-12-31, export against site, under this edition name. All 15,368 comments are the same except one in Isaiah. Not checked: which printed edition was typed.
+- Nothing is changed. A yes means an entry in `scripts/rights-overrides.json`. Without one they stay held until a new export carries the license.
+
+All 170 books that would still be held after #361 and #363 were compared the same way. No other book has its whole missing license stated on the site.
+
 ## 0. Cross-cutting findings
 
 | Topic | Finding | Evidence |
