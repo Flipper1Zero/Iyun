@@ -92,12 +92,16 @@
   function hasBook(ctx, title) {
     return !ctx.books || Object.prototype.hasOwnProperty.call(ctx.books, title);
   }
+  // is this the name of a masechta with no daf after it, the names are compared without digits or doubled letters, so "bava metzia 2a" would pass for the name alone
+  function nameOnly(text, tractate, J) {
+    return !/[\s\d]/.test(text.replace(/["'.״׳]/g, '')) || (!/\d/.test(text) && J.resolveTractate(text) === tractate);
+  }
   // the places a commentator's cite can open, [] when the rest is not a cite or the library has no such commentary
   function commentaryCandidates(split, ctx, J, B) {
     var out = [];
     var d = J.parseDafJump(split.rest, { tractates: ctx.tractates, current: ctx.current });
     if (d && !d.error) {
-      var bare = !/[\s\d]/.test(split.rest.replace(/["'.״׳]/g, '')) || J.resolveTractate(split.rest) === d.tractate;
+      var bare = nameOnly(split.rest, d.tractate, J);
       if (split.onPage) {
         var c = dafCandidate(d, bare);
         c.layer = split.who;
@@ -107,7 +111,7 @@
         var t = split.who + ' on ' + d.tractate;
         if (hasBook(ctx, t))
           out.push({
-            work: 'Commentary', kind: 'daf', title: t, ref: t + ' ' + d.daf, verified: false,
+            work: 'Commentary', kind: 'daf', title: t, ref: t + ' ' + d.daf, complete: true, section: d.daf, segment: null, verified: false,
             url: 'book.html?name=' + enc(t) + '&category=Talmud&ref=' + enc(d.daf),
           });
       }
@@ -171,9 +175,7 @@
     }
     if (d) {
       // a typed tractate name alone (no daf) opens its first daf: that is a container, not a place the person named
-      var bare =
-        !/[\s\d]/.test(text.replace(/["'.״׳]/g, '')) || J.resolveTractate(text) === d.tractate;
-      out.push(dafCandidate(d, bare));
+      out.push(dafCandidate(d, nameOnly(text, d.tractate, J)));
     }
     if (b) out.push(bookCandidate(b));
     if (!out.length)
@@ -248,6 +250,16 @@
     try {
       var info = c.work === 'Library' || c.work === 'Commentary' ? { title: c.title } : await lib.resolve(c.work, c.title);
       if (!info || !info.title || info.collection) return unavailable('The exact edition is not available.');
+      // a commentary the library does not have is a fact about the library, not about the connection
+      var have = c.work === 'Commentary' && typeof lib.load === 'function' ? (await lib.load()).books : null;
+      if (have && !Object.prototype.hasOwnProperty.call(have, info.title)) {
+        // the ralbag is "Ralbag Ruth" on two books, and the ramban on shas is "Chiddushei Ramban on Bava Metzia"
+        var filed = [c.title.replace(' on ', ' '), 'Chiddushei ' + c.title].filter(function (t) { return Object.prototype.hasOwnProperty.call(have, t); })[0];
+        if (!filed) return unavailable('"' + c.title + '" is not in the library.');
+        c.url = c.url.replace('name=' + enc(c.title) + '&', 'name=' + enc(filed) + '&');
+        c.ref = c.ref.replace(c.title, filed);
+        c.title = info.title = filed;
+      }
       var record = await lib.book(info.title);
       var yerushalmi = c.work === 'Talmud Yerushalmi',
         ids = (record.outline || []).map(function (o) { return o.id; });

@@ -182,6 +182,40 @@ if (rashiMissing.length) {
       console.log('  ✗ portion ' + q + ' gave ' + got);
     } else console.log('  ✓ portion ' + q + ' → ' + got);
   }
+  // citations by daf and by chapter, against the built library
+  for (const [q, status, want] of [
+    ['Rashba on Berakhot 2a', 'exact', 'name=Rashba%20on%20Berakhot&category=Talmud&ref=2a'],
+    ['Ritva Kiddushin 4b', 'exact', 'name=Ritva%20on%20Kiddushin&category=Talmud&ref=4b'],
+    ['Ramban on Bava Metzia 2a', 'exact', 'name=Chiddushei%20Ramban%20on%20Bava%20Metzia&category=Talmud&ref=2a'],
+    ['Rashba on Bava Kamma 2a', 'exact', 'name=Rashba%20on%20Bava%20Kamma&category=Talmud&ref=2a'],
+    ['Rashbam on Bava Batra 29a', 'exact', 'name=Rashbam%20on%20Bava%20Batra&category=Talmud&ref=29a'],
+    ['Rashi on Bava Metzia 2a', 'exact', 'gemara.html?tractate=Bava%20Metzia&daf=2a'],
+    ['Bava Metzia 2a', 'exact', 'gemara.html?tractate=Bava%20Metzia&daf=2a'],
+    ['Bava Metzia', 'section', 'gemara.html?tractate=Bava%20Metzia&daf=2a'],
+    ['Rashba on Berakhot', 'unavailable', 'No matching text'],
+    ['Rashba on Berakhot 5a', 'unavailable', 'This edition has no section 5a.'],
+    ['Ramban on Shabbat 2a', 'unavailable', '"Ramban on Shabbat" is not in the library.'],
+    ['Kli Yakar on Jonah 1', 'unavailable', '"Kli Yakar on Jonah" is not in the library.'],
+    ['Or HaChaim on Exodus 23', 'exact', 'name=Or%20HaChaim%20on%20Exodus&category=Library&ref=23'],
+  ]) {
+    total++;
+    const r = await verify(q, { library: real }),
+      got = r.status + ' ' + (r.candidates[0]?.url || r.message);
+    const good = r.status === status && got.includes(want);
+    if (!good) failed++;
+    console.log((good ? '  ✓ ' : '  ✗ ') + 'citation ' + q + ' → ' + got);
+  }
+  total++;
+  {
+    // the opening words of the first comment are the pasuk it is on
+    const words = async (t, i) => {
+      const rec = await real.book(t);
+      return flat((await real.section(rec, rec.outline.find((o) => o.id === '23'))).he)[i].replace(/<[^>]*>/g, '').normalize('NFD').replace(/[^א-ת]/g, '');
+    };
+    const good = (await words('Exodus', 1)).startsWith('לאתהיהאחרירבים') && (await words('Or HaChaim on Exodus', 0)).startsWith('לאתהיהאחרירבים');
+    if (!good) failed++;
+    console.log((good ? '  ✓ ' : '  ✗ ') + 'the comments of Or HaChaim on Exodus 23 begin with the words of 23:2');
+  }
   total++;
   const bad = [];
   for (const q of ['noach','lech lecha','vayera','chayei sara','toldot','vayetzei','vayishlach','vayeshev','miketz','vayigash','vayechi','vaera','bo','beshalach','yitro','mishpatim','terumah','tetzaveh','ki tisa','vayakhel','pekudei','tzav','shemini','tazria','metzora','acharei mot','kedoshim','emor','behar','bechukotai','nasso','behaalotcha','shelach','korach','chukat','balak','pinchas','matot','masei','vaetchanan','eikev','reeh','parashat shoftim','ki teitzei','ki tavo','nitzavim','vayeilech','haazinu','vezot haberakhah']) {
