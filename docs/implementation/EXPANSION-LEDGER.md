@@ -20,15 +20,23 @@ Main `7f6988d3`, live 2026-12-31. Local build: 2,161 books shipped, 217 withheld
 | Live status and backlog | #360, this draft | 9 of 9 passed at `d8fa57ac`, [status](../STATUS.md) | Owner review |
 | Licenses lost to shortened edition names | #361 at `83798e7b`, in #366 | 9 of 9 passed. 31 books come back, 2,192 ship | Owner review |
 | Ready library work of #338 and held books from exact editions | #363 at `1f58dadf`, in #366 | 9 of 9 passed. 22 more books than main, 2,183 ship | Owner review |
-| Radak on Nach, 23 books | Evidence written, nothing changed. The words match the site, one letter in Isaiah apart | [Licensing](LICENSING-UNKNOWN-EDITIONS.md) | **Owner decides** |
+| Radak on Nach, 23 books | #367 at `7a742ac6`, in #366. The owner cleared the license | 9 of 9 passed. The words match the site, one letter in Isaiah apart. 2,184 books ship from this branch | Owner review |
 | Other held books, 147 | Held | No whole license found in the export or on the site | Ask the publisher or find another edition |
-| Ein Mishpat, 23 tractates we have | #364 at `96c35719`, eleven of 23 rebuilt | 9 of 9 passed at `32b608f7`. Every earlier link is the same except five wrong ones on Eruvin 75b (**wrong on the live site now**) and four notes with a question mark | Run `import-wikisource-margins.mjs` for each other tractate (the page cache is in the worktree, not in git), compare with main, commit |
-| Ein Mishpat, 14 tractates | Same importer and branch | None yet | After the 23 |
-| Rashi, Rashbam and Tosafot gaps | 184 pages listed as candidates in #338 | In the first four tractates checked against Hebrew Wikisource, 10 of 12 pages without Tosafot have none there either, and on two the last comment runs over from the page before | Check the other tractates the same way, then list the real gaps |
+| Ein Mishpat, 23 tractates we have | #364, all rebuilt, in #366 | 17,657 notes on 2,974 of 3,518 pages, before 4,436 on 1,226. 9 of 9 passed at `ae2bc931`. **Wrong on the live site now:** Eruvin 75b and Pesachim 76b. These two and Pesachim 69a, Shabbat 109b and Shevuot 27b are held | Owner review |
+| Ein Mishpat, 14 tractates | No source | Wikisource has none for Arakhin and none on three sampled pages of twelve others. Nedarim has notes without letters in the text | Another licensed edition |
+| Rashi, Rashbam and Tosafot gaps | Tosafot checked in 20 tractates, nothing missing | A page without Tosafot has none in Wikisource either, or its comment runs over from a neighbouring page and is stored there | Tosafot in the other tractates. Rashi on Makkot 24b, Zevachim 51b and 71a, and Tamid |
 | Masoret HaShas, Torah Or, Hagahos HaBach and HaGra | Not started | | Find a licensed source |
 | Golem, model on the same computer | #362 at `321aed31`, in #366, off by default | 9 of 9 passed. 77 checks with a stand-in, no real model asked | Owner review. A page and more tractates later |
 | Shiur player, made-up sample only | #365 at `6e9aa9c2`, in #366, off by default | 9 of 9 passed. The sample's word keys match a full build. [Evaluation](SHIUR-EVALUATION.md) | Owner review. Upload, queue and storage wait for permission, consent and review rules |
-| All of the above joined | #366 at `ec21d75a` | 2,214 books ship, library built from this branch | Hosted checks, then add #364 when it is finished |
+| All of the above joined | #366 at `a1d500c7` | 9 of 9 passed | Owner review |
+| Golem evaluation | #368 at `686d4816`, in #366 | 9 of 9 passed. No real model measured | A model on a tester's computer |
+| Study sets kept at sign-in | #369 at `ffaa8dd3` | 9 of 9 passed. **The live site loses sets made signed out** | Owner review |
+| Research registry and task queue | #370 at `c09ea78e` | 9 of 9 passed. 2,188 candidates, each with a disposition | Owner review |
+| Study backup | #371 at `d2367677` | 9 of 9 passed | Owner review |
+| Search without nikud | #372 at `849b067c` | 9 of 9 passed. **The live site drops the maqaf with Nikud off** | Independent review is running |
+| Group passages and discussion | #373 at `1982a99b` | 9 of 9 passed | Independent review is running |
+| Collections list | #374 | One real failure (blocked storage) fixed, hosted checks running again | Independent review is running |
+| Deleted old cards, account deletion told to groups | #375 at `326ed829` | Hosted checks running | Independent review |
 
 The conflicts between these drafts are resolved in #366. #364 and #363 both change the margin importer.
 
