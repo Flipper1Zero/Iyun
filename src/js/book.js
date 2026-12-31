@@ -1090,20 +1090,31 @@
     },
 
     collections(root, dataKey) {
-      paragraph(root, 'Save the current line to your collection.');
+      paragraph(root, 'Save the current line to a named collection in this browser.');
       let items = read(dataKey, []);
       const list = node('div');
       root.append(list);
       const show = () => {
         list.replaceChildren();
-        items.forEach((c) => button(list, c.he.slice(0, 80), () => goSegment(c.segment)));
+        items.forEach((c) => button(list, (c.name ? c.name + ' · ' : '') + (c.he || 'Line ' + (c.segment + 1)).slice(0, 80), () => goSegment(c.segment)));
       };
+      const name = document.createElement('input');
+      name.placeholder = 'Collection name';
+      name.setAttribute('aria-label', 'Collection name');
+      name.maxLength = 80;
+      root.append(name);
       button(root, 'Save current line', () => {
         items = read(dataKey, []); // another tab may have added lines
-        items.push({ segment: active, he: segments[active]?.he || '' });
+        items.push({ name: name.value.trim() || 'Study list', segment: active, he: segments[active]?.he || '' });
         write(dataKey, items);
+        name.value = '';
         show();
       });
+      const all = document.createElement('p'), link = document.createElement('a');
+      link.href = 'notes.html#collections';
+      link.textContent = 'All collections';
+      all.append(link);
+      root.append(all);
       show();
     },
 

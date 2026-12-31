@@ -102,6 +102,12 @@
         No bookmarks yet. Press Bookmark at the top of the daf or the book reader and the place will be listed here.
       </p>
 
+      <h2 id="collections" tabindex="-1">Collections</h2>
+      <p id="collectionMsg" role="status"></p>
+      <div id="collectionList" aria-labelledby="collections"></div>
+      <p id="collectionEmpty" class="muted" hidden>
+        No collections yet. In a reader, open Tools, then Collections, to save a passage to one.
+      </p>
       <h2 id="words">My words <span id="wordCount" class="small muted"></span></h2>
       <p class="small muted">
         The words you want to keep, each with a meaning in your own words. They stay in this browser: they are
@@ -203,6 +209,8 @@
     <script src="flowchart.js"></script>
     <script src="open-export.js"></script>
     <script src="notes.js"></script>
+    <script src="collections.js"></script>
+    <script src="notes-collections.js"></script>
     <script src="pwa.js"></script>
   </body>
 </html>

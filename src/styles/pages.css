@@ -1360,6 +1360,12 @@ body.iy .ss-flash {
 }
 .chz-edit :is(input, textarea) { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; }
 .page-main .bookmark-list { list-style: none; padding: 0; }
+.collection ul { list-style: none; padding: 0; margin: 10px 0; }
+.collection summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+.collection-row { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; margin: 0 0 12px; }
+.collection-row > div { min-width: 0; }
+.collection-row .he-text { display: block; }
+.collection form.row { flex-wrap: wrap; }
 /* a group of fields in the study tools: the site's own line and room between the rows */
 .page-main fieldset {
   min-width: 0;
