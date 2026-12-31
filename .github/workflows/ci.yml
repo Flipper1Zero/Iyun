@@ -190,6 +190,8 @@ jobs:
         run: npm run test:sync-fault
       - name: AI budget and atomic limits (FND-02)
         run: npm run test:ai-budget
+      - name: Local Golem, exact sources only and off by default
+        run: npm run test:golem-local
       - name: AI limits on the real Worker (wrangler local D1)
         run: npm run test:worker-ai
       - name: Local Worker and R2 release checks
