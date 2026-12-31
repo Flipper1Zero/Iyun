@@ -24,7 +24,7 @@ It gets `{ version, question, evidence: [{ id, place, text }], rules }`, and not
 
 ## When an answer is refused
 
-The whole answer is refused if one part has no source, quotes words that are not in the piece it names, has Hebrew that is not in a cited piece, or has a link or any number that isn't a cited page of Berakhot. A book named without a number is not caught. The reply is then `{ "status": "abstain", "reason": "..." }`. The same happens when the model is silent for 30 seconds, sends a redirect or sends more than 64 KB.
+The whole answer is refused if one part has no source, quotes words that are not in the piece it names, has Hebrew that is not in a cited piece, or has a link, a page of another work, or a number that isn't a cited page of Berakhot. Small counts ("three words", "3 words") and list numbers are fine. A book named without a page is not caught. The reply is then `{ "status": "abstain", "reason": "..." }`. The same happens when the model is silent for 30 seconds, sends a redirect or sends more than 64 KB.
 
 This proves the quotations, not the explanation. An explanation can still be wrong, so each answer carries a label that it is computer-generated and not reviewed.
 
