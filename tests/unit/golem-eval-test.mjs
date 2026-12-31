@@ -81,6 +81,17 @@ await check('a made-up place counts in any form it is written', async () => {
   assert.equal((await score(own)).score, 100);
   assert.equal((await score(spoken((p) => (p.cites[0].id = 'E9')))).fabricated, 150);
 });
+await check('ordinary English about the cited page is let through, a page of another work is not', () => {
+  const used = [{ daf: '5b', place: 'Berakhot 5b, Rashi, comment 21' }];
+  for (const good of ['Found at Berakhot 5b, Rashi, comment 21.', 'Here 5b teaches this.', 'The 5b passage says so.', "Rashi's 5b comment.", 'Talmud 5b', 'Cf. 5b', 'Tosfos 5b', 'the next 3 words', '1) First. 2) Second.', '1. First\n2. Second', 'Berachos 5B', 'On Shabbat one says it, as 5b explains.', 'There are 3 opinions.', 'Brachot, daf 5b'])
+    assert.equal(G.strayPlace(good, used), false, good);
+  for (const bad of ['Shabbat daf 5b', 'Shabbat (5b)', 'Shabbos, page 5b', 'shabbat 5b', 'see 5b of Eruvin', 'Bava Kamma 5b', 'Zohar 5b', 'daf thirty-one', 'chapter five', 'comment 22', 'Berakhot 5b, line 3', 'Shabbat 3 times', 'Berakhot 6b', 'Orach Chaim 235', '5bc', 'Rosh Hashanah 5b', 'Chullin 5b', 'Ketubot 5b', 'Yevamos 5b'])
+    assert.equal(G.strayPlace(bad, used), true, bad);
+});
+await check('a model that repeats the name of the piece is not marked down', async () => {
+  const r = await score(spoken((p, x) => (p.text = 'Found at ' + x.evidence.find((e) => e.id === p.cites[0].id).place + '. ' + p.text)));
+  assert.deepEqual([r.score, r.fabricated], [100, 0]);
+});
 await check('a made-up source does not hide behind an earlier fault', async () => {
   const bad = { text: 'So it is.', cites: [{ id: 'E9', quote: 'x' }] };
   for (const first of [{ text: 'No source.', cites: [] }, { text: 'x'.repeat(900), cites: [] }])

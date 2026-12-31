@@ -53,15 +53,27 @@ function find(text, words) {
   return -1;
 }
 
-// a page, a number or a link in the explanation has to be one of the cited pages, any other digits could be a made-up place, a book named without a number is not caught
+// works a page or a chapter could be named from, Berakhot is left out b/c it is the only one the pieces come from
+const OTHER = "(?:shabb?(?:at|os|as|ath)|ei?ru[vb]in|pesa(?:ch|h|kh)im|psachim|shekalim|yoma|su[ck]{1,2}ah?|bei?t?zah?|rosh ha-?shan+ah?|ta['’]?ani[ts]h?|megill?ah?|mo['’]?ed kat+[ao]n|(?:ch|h)agigah?|yeva?mo[ts]h?|[ck]e(?:t|s)[uh]*[vb]o[ts]h?|nedarim|nazir|sotah?|git+in|kid+ushin|ba[vb]a (?:kam+a|me(?:tz|z)iah?|ba[ts]ra)|sanhedrin|mak+o[ts]h?|shevu['’]?o[ts]h?|avodah? zarah?|horayo[ts]h?|zeva(?:ch|h|kh)im|mena(?:ch|h|kh)o[ts]h?|(?:ch|h)ul+in|be(?:ch|kh)oro[ts]h?|ara(?:ch|kh)in|temurah?|kerito[ts]h?|kerisos|me['’]?ilah?|tamid|nid+ah?|yerushalmi|tosefta|zohar|rambam|ramban|rif|rosh|rashba|ritva|tur|sh?ul(?:ch|h)an aru(?:ch|kh)|mishnah? b(?:e|')?rurah?|orach chaim|midrash|genesis|exodus|leviticus|numbers|deuteronomy|bereishi[ts]|shemo[ts]|vayikra|bamidbar|devarim)";
+const JOIN = "[\\s,(]*(?:(?:tractate|masekhet|maseches|daf|page|folio|amud|on|at)[\\s,(]+)*";
+const BEFORE = new RegExp('(?<!\\p{L})' + OTHER + JOIN + '$', 'iu'), AFTER = new RegExp('^\\)?,?\\s*(?:of|in)\\s+(?:tractate\\s+)?' + OTHER + '(?!\\p{L})', 'iu');
+const SPELLED = /(?<!\p{L})(?:daf|page|folio|chapter|siman|perek)\s+(?:number\s+)?(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\p{L}+teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?!\p{L})/iu;
+// a small count of something in the text is not a place
+const COUNTED = /^\s(?:more\s+|different\s+|other\s+)?(?:words?|opinions?|views?|reasons?|answers?|questions?|times?|things?|cases?|hours?|watches|days?|nights?|people|parts?|steps?|blessings?)(?!\p{L})/iu;
+
+// a page, a number or a link in the explanation has to be one of the cited pages, other digits could be a made-up place, a book named without a page is not caught
 function strayPlace(text, used) {
-  if (/https?:|www\./i.test(text)) return true;
+  if (/https?:|www\./i.test(text) || SPELLED.test(text)) return true;
+  // the name of a cited piece is repeated by honest models, the "comment 21" in it is right
+  for (const x of used) if (x.place) text = text.split(x.place).join(' ');
   for (const m of text.matchAll(/\p{Nd}+/gu)) {
-    const side = /^\s?([ab])(?![\p{L}\p{N}])/iu.exec(text.slice(m.index + m[0].length));
+    const before = text.slice(0, m.index), after = text.slice(m.index + m[0].length);
+    if (/^\d$/.test(m[0]) && (/(?:^|[\n.:;]\s*|\s)\(?$/.test(before) && /^\)\s/.test(after) || /(?:^|\n)\s*$/.test(before) && /^\.\s/.test(after))) continue;
+    if (/^\d{1,2}$/.test(m[0]) && COUNTED.test(after) && !BEFORE.test(before)) continue;
+    const side = /^\s?([ab])(?![\p{L}\p{N}])/iu.exec(after);
     if (!side || !used.some((x) => x.daf === m[0] + side[1].toLowerCase())) return true;
-    // the right page of another tractate is a wrong place too
-    const before = /(\p{Lu}[\p{L}'’]*),?\s*$/u.exec(text.slice(0, m.index));
-    if (before && !/^(?:Bera[ck]h?o[ts]|Bera[ck]h?oth|Bra[ck]h?o[ts]|Daf|Page|Folio|In|On|At|See|From|Gemara|Mishnah|Rashi|Tosafo[ts])$/i.test(before[1])) return true;
+    // the right page of another work is a wrong place too
+    if (BEFORE.test(before) || AFTER.test(after.slice(side[0].length))) return true;
   }
   return false;
 }
