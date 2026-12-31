@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { countSegments } from './build-library-inventory.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -48,6 +49,45 @@ export function summarizeTractate(tractate, dapim) {
     missingEither: rows.filter((r) => (!r.hasRashi && !r.hasRashbamFallback) || !r.hasTosafot).length,
     missingBoth: rows.filter((r) => !r.hasRashi && !r.hasRashbamFallback && !r.hasTosafot).length,
   };
+}
+
+// Compare each absent reader layer to the corresponding canonical book at
+// the identical amud slot; absence in a book is not proof of printed absence.
+export function sourceAmud(book, daf) {
+  const match=/^([1-9]\d*)([ab])$/.exec(daf);
+  if (!match) throw Error('Invalid daf label: '+daf);
+  if (!book) return { state:'book-not-indexed',segments:0 };
+  if (!Array.isArray(book.he)) return { state:'source-shape-review',segments:0 };
+  const index=(Number(match[1])-1)*2+(match[2]==='b'?1:0);
+  const segments=countSegments(book.he[index]);
+  return { state:segments?'source-present':'source-empty',segments };
+}
+export function classifyGap({raw,publicSource,action}) {
+  if(publicSource.segments>0) return 'reader-layer-gap-review';
+  if(raw.segments>0 && action==='withhold') return 'source-withheld-rights';
+  if(raw.segments>0) return 'public-source-gap-review';
+  if(raw.state==='source-shape-review'||publicSource.state==='source-shape-review') return 'source-shape-review';
+  if(raw.state==='book-not-indexed') return 'acquire-or-reconcile-source';
+  return 'source-empty-check-printed-edition';
+}
+export function traceGaps(rows, readRaw, readPublic, decisionFor) {
+  const gaps=[];
+  for(const r of rows) {
+    const layers=[];
+    if(!r.hasRashi&&!r.hasRashbamFallback) layers.push('Rashi','Rashbam');
+    if(!r.hasTosafot) layers.push('Tosafot');
+    for(const layer of layers) {
+      const title=layer+' on '+r.tractate;
+      const raw=sourceAmud(readRaw(title),r.daf);
+      // Rashbam is a fallback, not a separate mandatory commentary on every page.
+      if(layer==='Rashbam'&&raw.state==='book-not-indexed') continue;
+      const publicSource=sourceAmud(readPublic(title),r.daf),action=decisionFor(title)||'not-indexed';
+      gaps.push({tractate:r.tractate,daf:r.daf,layer,title,sourceState:raw.state,sourceSegments:raw.segments,
+        publicState:publicSource.state,publicSegments:publicSource.segments,rightsAction:action,
+        status:classifyGap({raw,publicSource,action})});
+    }
+  }
+  return gaps;
 }
 
 export function commentaryCoverage(index) {
@@ -169,6 +209,26 @@ function main() {
     }
   }
 
+  // Cache only the books touched by absent layers; no whole-library rescan.
+  function bookReader(dir, index) {
+    const cache=new Map();
+    return (title)=>{
+      if(cache.has(title)) return cache.get(title);
+      const slug=index.books?.[title];
+      if(!slug) { cache.set(title,null); return null; }
+      if(!/^[a-z0-9-]+$/i.test(slug)) throw Error('Invalid source slug: '+slug);
+      const file=path.join(dir,'b',slug+'.json');
+      if(!fs.existsSync(file)) throw Error('Indexed source file absent: '+title);
+      const rec=JSON.parse(fs.readFileSync(file,'utf8'));
+      cache.set(title,rec);
+      return rec;
+    };
+  }
+  const gaps=traceGaps(dafRows,bookReader(path.join(root,'texts'),sourceNames),bookReader(textDir,names),
+    title=>rights.books?.[sourceNames.books?.[title]]?.action);
+  const gapCounts={};
+  for(const row of gaps) gapCounts[row.status]=(gapCounts[row.status]||0)+1;
+
   const commentaryPath = path.join(textDir, 'commentary-index.json');
   const cIndex = fs.existsSync(commentaryPath) ? JSON.parse(fs.readFileSync(commentaryPath, 'utf8')) : {};
   const cRows = commentaryCoverage(cIndex);
@@ -204,6 +264,7 @@ function main() {
     source: 'post-rights-filter allow-nc production dist',
     rights_policy: rights.policy,
     totals,
+    gap_triage: { layer_checks: gaps.length, statuses: gapCounts },
     tractates: tractateRows,
     other_commentaries: {
       totalCommentaryBooks: cRows.length,
@@ -221,7 +282,7 @@ function main() {
     },
     notes: [
       'Rashbam is counted as the expected primary commentary on Bava Batra, not as a missing Rashi layer.',
-      'Missing-either counts a daf only when it lacks both Rashi/Rashbam and Tosafot.',
+      'Missing-either counts a daf lacking either required layer; missing-both counts those lacking both.',
       'Presence of a commentary on an amud does not prove that its source text is complete or editorially reviewed.',
       'No imported Ein Mishpat file means no imported margin data, not proof that the printed page has no references.',
       'This report measures the public allow-nc production build after rights filtering.',
@@ -231,6 +292,8 @@ function main() {
   fs.mkdirSync(outDir, { recursive: true });
   writeCsv(path.join(outDir, 'DAF-COMMENTARY-COVERAGE.csv'),
     ['tractate', 'daf', 'rashiCount', 'tosafotCount', 'hasRashi', 'hasRashbamFallback', 'hasTosafot', 'rashiEnglishCount', 'tosafotEnglishCount', 'hasGemara', 'rightsAction', 'rightsReason'], dafRows);
+  writeCsv(path.join(outDir, 'DAF-GAP-TRIAGE.csv'),
+    ['tractate','daf','layer','title','sourceState','sourceSegments','publicState','publicSegments','rightsAction','status'],gaps);
   writeCsv(path.join(outDir, 'DAF-TRACTATE-COVERAGE.csv'),
     ['tractate', 'dapim', 'withRashi', 'withRashbamFallback', 'withRashiOrRashbam', 'withTosafot', 'withBoth', 'withBothRashiOrRashbam', 'missingRashiOrRashbam', 'missingTosafot', 'missingEither', 'missingBoth', 'rightsAction', 'rightsReason'], tractateRows);
   writeCsv(path.join(outDir, 'DAF-OTHER-COMMENTARIES.csv'),

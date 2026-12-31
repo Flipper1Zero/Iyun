@@ -7,6 +7,7 @@ import { annotationPublishable, punctuationPublishable, nikudPublishable, source
 import { classify, classifySentence, policyAllows } from '../lib/rights-lib.mjs';
 import { approval as relatedApproval } from './build-related.mjs';
 import { buildManifest } from './build-rights-manifest.mjs';
+import { filterDafCommentaryRights } from '../lib/daf-commentary-rights.mjs';
 import { loadTractates, buildIndex, writeIndex } from './build-search-index.mjs';
 import { buildPackList } from './build-pack-list.mjs';
 import { loadTractate } from '../editorial/review-lib.mjs';
@@ -208,6 +209,7 @@ function applyRights() {
   const tdir = path.join(dist, 'texts');
   if (!fs.existsSync(path.join(tdir, 'b'))) return null;
   const m = buildManifest(path.join(root, 'texts'));
+  const originalBookIndex = JSON.parse(fs.readFileSync(path.join(root, 'texts', 'names.json'), 'utf8')).books;
   const gone = new Set();
   for (const [slug, d] of Object.entries(m.books)) {
     const f = path.join(tdir, 'b', slug + '.json');
@@ -235,6 +237,19 @@ function applyRights() {
     } else {
       const rec = JSON.parse(fs.readFileSync(f, 'utf8'));
       let changed = false;
+      if (PRODUCTION) {
+        const gate=filterDafCommentaryRights(rec,title,originalBookIndex,m.books);
+        changed=gate.changed;
+        d.commentaryBookRights=gate.decisions;
+        for (const key of ['rashi','tosafot']) {
+          const kinds=key==='rashi'?['Rashi','Rashbam']:['Tosafot'];
+          const published=kinds.filter(k=>gate.publishedKinds.includes(k)).map(k=>gate.decisions[k]);
+          const classes=published.map(k=>k.licenseClass);
+          const cls=classes.includes('unknown')?'unknown':classes.includes('nc')?'nc':classes.length?'open':'withheld-or-absent';
+          d.layers[key]={class:cls,text:rec.sources[key]||'',allowed:!!rec.sources[key]};
+        }
+        if(gate.removed) console.log('daf commentary rights: '+title+' withheld '+gate.removed+' copied comments');
+      }
       for (const dp of rec.dapim) {
         if (d.action === 'strip-en') { dp.translations = []; changed = true; }
         // Commentary English is an independent edition, not the Gemara translation.
@@ -345,7 +360,7 @@ function applyRights() {
   if (fs.existsSync(path.join(tdir, 'packs.json'))) writeDist(path.join(tdir, 'packs.json'), JSON.stringify(buildPackList(dist)));
   // the public copy of the manifest, what each shipped edition is and under which license (attribution), withheld books are listed by title only
   const pub = { production: PRODUCTION, policy: m.policy, counts: m.counts, books: {}, dafs: {} };
-  for (const [t, d] of Object.entries(m.dafs || {})) pub.dafs[t] = { action: d.action, layers: Object.fromEntries(Object.entries(d.layers).map(([k, v]) => [k, { class: v.class, text: v.text }])) };
+  for (const [t, d] of Object.entries(m.dafs || {})) pub.dafs[t] = { action: d.action, layers: Object.fromEntries(Object.entries(d.layers).map(([k, v]) => [k, { class: v.class, text: v.text }])), ...(d.commentaryBookRights?{commentaryBookRights:d.commentaryBookRights}:{}) };
   for (const [slug, d] of Object.entries(m.books))
     pub.books[slug] = d.action === 'withhold' ? { title: d.title, action: d.action } : { title: d.title, action: d.action, he: d.he.present ? { edition: d.he.edition, license: d.he.license, mixed: d.he.mixed || undefined, parts: d.he.parts } : undefined, en: d.en.present && d.action === 'ship' ? { edition: d.en.edition, license: d.en.license } : undefined };
   writeDist(path.join(tdir, 'rights-manifest.json'), JSON.stringify(pub));

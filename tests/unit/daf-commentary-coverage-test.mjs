@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { commentaryCoverage, countComments, marginCoverage, summarizeDaf, summarizeTractate } from '../../scripts/research/audit-daf-commentary-coverage.mjs';
+import { commentaryCoverage, countComments, marginCoverage, summarizeDaf, summarizeTractate, sourceAmud, classifyGap, traceGaps } from '../../scripts/research/audit-daf-commentary-coverage.mjs';
 
 const d = { dafEn: '2a', gemara: 'גמרא', rashi: [{ dh: 'א', text: ' פירוש' }, { text: 'עוד' }], tosafot: [], rashiName: '' };
 assert.equal(countComments(d.rashi), 2);
@@ -51,3 +51,18 @@ try {
 }
 
 console.log('daf commentary coverage helpers: 18 checks passed');
+
+const fake={he:[[],[],[['test']],[],[['next']]]};
+assert.deepEqual(sourceAmud(fake,'2a'),{state:'source-present',segments:1});
+assert.deepEqual(sourceAmud(fake,'2b'),{state:'source-empty',segments:0});
+assert.deepEqual(sourceAmud(fake,'3a'),{state:'source-present',segments:1});
+assert.throws(()=>sourceAmud(fake,'0a'));
+assert.equal(sourceAmud(null,'2a').state,'book-not-indexed');
+assert.equal(sourceAmud({he:{}},'2a').state,'source-shape-review');
+const row={tractate:'Example',daf:'2a',hasRashi:true,hasRashbamFallback:false,hasTosafot:false};
+const present=traceGaps([row],()=>fake,()=>fake,()=>'ship');
+assert.equal(present.length,1);
+assert.equal(present[0].status,'reader-layer-gap-review');
+assert.equal(traceGaps([row],()=>fake,()=>null,()=>'withhold')[0].status,'source-withheld-rights');
+assert.equal(traceGaps([row],()=>null,()=>null,()=>null)[0].status,'acquire-or-reconcile-source');
+assert.equal(traceGaps([{...row,daf:'2b'}],()=>fake,()=>fake,()=>'ship')[0].status,'source-empty-check-printed-edition');

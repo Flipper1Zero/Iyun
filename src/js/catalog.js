@@ -498,7 +498,10 @@ window.IYUN_CATALOG = {
         "Eight Chapters",
         "Sefer Kuzari",
         "Minhat Kenaot",
-        "Yesod Mora"
+        "Yesod Mora",
+        "Guide for the Perplexed",
+        "Akeidat Yitzchak",
+        "Sefer HaIkkarim"
       ]
     },
     {
@@ -533,13 +536,17 @@ window.IYUN_CATALOG = {
         "Likutei Moharan",
         "Shivchei Haran",
         "Sichot HaRan",
-        "Sippurei Maasiyot"
+        "Sippurei Maasiyot",
+        "Sefer HaMiddot",
+        "Likutei Halakhot"
       ]
     },
     {
       "group": "Chabad",
       "books": [
-        "Likutei Amarim"
+        "Likutei Amarim",
+        "Likkutei Torah",
+        "Torah Ohr"
       ]
     },
     {

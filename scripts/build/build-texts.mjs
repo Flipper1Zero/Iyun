@@ -7,6 +7,8 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { isRetryableStatus, retryDelay } from '../lib/http-retry.mjs';
 import { tidyEnglish } from './tidy-en.mjs';
+import { choosePinnedHebrew, validatePinnedHebrew } from './library-edition-pins.mjs';
+import { repairEntries, buildRepair } from '../lib/edition-repair.mjs';
 import { expandCollectionChildren, getUnavailableReason } from '../lib/collection-children.mjs';
 import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
 import { stripHtmlResidue, stripFootnotes, stripStuckNoteNumbers } from '../lib/text-residue.mjs';
@@ -463,8 +465,27 @@ function outlineOf(he, en, talmud) {
   })(he, en, [], []);
   return o;
 }
+const REPAIRS = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'library-edition-repairs.json'), 'utf8')).titles;
 // hebrew side of a book, the sefaria merged version when there is one, else the first usable version
 async function loadHebrew(entry, rec) {
+  const pinned = choosePinnedHebrew(rec.title, entry.he);
+  if (pinned) {
+    const j = await fetchCached(pinned.json_url);
+    rec.heV = validatePinnedHebrew(rec.title, j);
+    rec.he = cleanAll(j.text);
+    rec.heTitle = j.heTitle || '';
+    if (!countSegments(rec.he)) throw new Error('Pinned Hebrew edition empty: ' + rec.title);
+    return;
+  }
+  if (Object.hasOwn(REPAIRS, rec.title)) {
+    const repair = REPAIRS[rec.title], files = [];
+    for (const e of repairEntries(rec.title, repair, entry.he)) files.push(await fetchCached(e.json_url));
+    const built = buildRepair(rec.title, repair, files);
+    rec.he = cleanAll(built.text);
+    rec.heTitle = files[0].heTitle || '';
+    rec.heV = built.heV;
+    return;
+  }
   const merged = entry.he.find((x) => x.versionTitle === 'merged');
   if (merged) {
     const j = await fetchCached(merged.json_url);
