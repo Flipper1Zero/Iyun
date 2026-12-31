@@ -12,6 +12,8 @@ same("ר' עקיבא", 'ר עקיבא');
 same('שׂדה', 'שדה', 'one letter with its dot built in');
 same('L-rd, “the Heaven’s”', 'l rd the heavens');
 same('Café', 'cafe');
+same('יְרוּשָׁלַ͏ִם', 'ירושלם', 'an invisible joiner inside a word does not count');
+same('הל\u200dכה', 'הלכה');
 same(null, '');
 assert.deepEqual(hits(['וְחֹ֖שֶׁךְ', 'עַל־פְּנֵ֣י', 'תְה֑וֹם'], 'על פני'), [1]);
 assert.deepEqual(hits(['וחשך', 'על', 'פני', 'תהום'], 'על פני'), [1, 2]);
