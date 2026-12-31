@@ -11,7 +11,13 @@ Where the work after the 30 December release stands: the library, the daf margin
 
 ## Baseline
 
-Main `7f6988d3`, live 2026-12-31. Local build: 2,161 books shipped, 217 withheld, one English text withheld. Ein Mishpat covers 23 tractates.
+Live and main: `0fc8facc`, the merge of #366, deployed 2026-12-31 with run 53054677471 after the owner approved it. Release `9b4850ca9234`, service worker v529, 10,252 files. Before it: `7f6988d3`.
+
+- The rights manifest ships 2,410 records, 147 books and Tamid's daf texts are withheld and one English text. The library lists 2,374 titles, 2,125 before.
+- Checked on the live site: every title file answers, flags as before with the AI off, the upload route is closed, the pages at desktop and phone width, offline reading, and the opening words of eight commentaries on their lines.
+- Not done: nobody who knows the texts has looked at the new books or the placed comments, and no real phone was used.
+
+Faults marked below as live were on `7f6988d3` and this release fixes them. New work starts from this main, "in #366" below means merged and live.
 
 ## Work
 
@@ -34,7 +40,7 @@ Main `7f6988d3`, live 2026-12-31. Local build: 2,161 books shipped, 217 withheld
 | The same for all 37 tractates | #383 at `5eaf3992`, in #366, off by default | 340 checks with a stand-in, no real model asked | Owner review |
 | The assistant is called Leviathan | #380 at `6c13aa52`, in #366. The owner decided the name | 9 of 9 passed. A second agent found no faults. Routes, storage keys, settings and file names keep the old word | Owner review |
 | Shiur player, made-up sample only | #365 at `6e9aa9c2`, in #366, off by default | 9 of 9 passed. The sample's word keys match a full build. [Evaluation](SHIUR-EVALUATION.md) | Owner review. Upload, queue and storage wait for permission, consent and review rules |
-| All drafts #360 to #385 joined | #366. The owner asked for #380 to #385 to be joined on 2026-12-31 | 2,410 books and 10,230 files in the production build. The suites of each draft pass on the joined branch. Joining showed that 43 volumes of glosses on the Rif would have gone back beside single lines, fixed there and now tested | Owner review, then the merge |
+| All drafts #360 to #385 joined | #366. The owner asked for #380 to #385 to be joined on 2026-12-31 | 2,410 books and 10,230 files in the production build. The suites of each draft pass on the joined branch. Joining showed that 43 volumes of glosses on the Rif would have gone back beside single lines, fixed there and now tested | Deployed. A look by someone who knows the texts and a real phone. The single drafts are still open, the owner decides about closing them |
 | Golem evaluation | #368 at `686d4816`, in #366 | 9 of 9 passed. No real model measured | A model on a tester's computer |
 | Study sets kept at sign-in | #369 at `ffaa8dd3`, in #366 | 9 of 9 passed. **The live site loses sets made signed out** | Owner review |
 | Research registry and task queue | #370, in #366 | 9 of 9 passed at `c09ea78e`, only the queue changed since. 2,188 candidates, each with a disposition | Owner review |
