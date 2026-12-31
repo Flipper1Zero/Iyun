@@ -30,7 +30,8 @@ export function marksOf(text) {
   (sections(text) || []).forEach((lines, s) => (Array.isArray(lines) ? lines : []).forEach((line, l) => {
     if (typeof line !== 'string') return;
     for (const [tag] of line.matchAll(/<i\s[^>]*data-commentator[^>]*>/g)) {
-      const who = /data-commentator="([^"]+)"/.exec(tag)?.[1];
+      // eight marks of the Mishnah Berurah lack the first quote
+      const who = /data-commentator="?([^"]+)"/.exec(tag)?.[1];
       const label = /data-label="([^"]*)"/.exec(tag)?.[1], given = Number(/data-order="(\d+)"/.exec(tag)?.[1]);
       const order = given || labelNumber(label);
       if (!who || !order) continue;
@@ -55,8 +56,8 @@ export function commentPlaces(title, base, he, marks) {
     const places = list.map((node, s) => {
       const comments = Array.isArray(node) ? node : [], { at = [], marked = new Set(), lettered } = found[s] || {};
       // where the marks skip a number, 1 to 5 and then 7 to 50 for 49 comments, they belong to the comments in their order
-      // the letters of the Mishnah Berurah are only right where there are as many of them as comments, one split comment moves all after it
-      const used = Object.values(at), lines = used.length === comments.length ? used : lettered ? [] : at;
+      // the letters of the Mishnah Berurah follow the comments only where there are as many of them, one split comment moves all after it. elsewhere a comment goes by the letter it opens with
+      const used = Object.values(at), lines = used.length === comments.length ? used : lettered ? comments.map((c) => at[labelNumber(/^\s*\(([^)]*)\)/.exec([c].flat(9)[0] || '')?.[1]) - 1]) : at;
       beyond += Math.max(0, lines.length - comments.length);
       for (let k = 0; k < Math.max(comments.length, ...[...marked].map((x) => x + 1)); k++) {
         slots++;

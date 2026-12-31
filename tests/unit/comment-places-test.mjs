@@ -17,7 +17,7 @@ is('a number the marks skip does not move the comments after it', commentPlaces(
 is('a book that keeps its chapters under an empty name', commentPlaces('Sma on ' + base, base, { '': [['a', 'b', 'c']], Preface: ['x'] }, marksOf({ '': text })), [[0, 0, 2]]);
 is('more marks than comments count something else', commentPlaces('Sma on ' + base, base, [['a']], marksOf(text)), null);
 is('entries that already follow the lines stay', commentPlaces('Sma on ' + base, base, [[['a', 'b'], [], ['c']]], marksOf(text)), null);
-is('nor do those with several marks on a line, numbered anew on each', commentPlaces('Sma on ' + base, base, [[['a', 'b'], [], ['c'], ['d', 'e']]], marksOf([[mark('Sma', 1) + mark('Sma', 2), 'x', mark('Sma', 1), mark('Sma', 1) + mark('Sma', 2)]])), null);
+is('nor do those with several marks on a line, numbered anew on each', commentPlaces('Sma on ' + base, base, [[['a', 'b', 'c'], ['d'], ['e'], ['f']]], marksOf([[mark('Sma', 1) + mark('Sma', 2) + mark('Sma', 3), mark('Sma', 1), mark('Sma', 1), mark('Sma', 1)]])), null);
 is('a number that is only in the label', commentPlaces('Sma on ' + base, base, [['a', 'b', 'c']], marksOf([['<i data-commentator="Sma" data-label="1"></i><i data-commentator="Sma" data-label="2"></i>', '<i data-commentator="Sma" data-label="3"></i>']])), [[0, 0, 1]]);
 is('without marks a known one is shown by section', commentPlaces('Yachin on Mishnah Peah', 'Mishnah Peah', [['a']], undefined), 'section');
 is('and an unknown one is left alone', commentPlaces('Bartenura on Mishnah Peah', 'Mishnah Peah', [['a']], undefined), null);
@@ -26,6 +26,8 @@ const letters = (...x) => x.map((l) => '<i data-commentator="Mishnah Berurah" da
 const lettered = marksOf([[letters('(א)'), letters('ב', 'ג')], [letters('א')]]);
 is('a letter is read as a number', commentPlaces('Mishnah Berurah', oc0, [['a', 'b', 'c'], ['d']], lettered), [[0, 1, 1], [0]]);
 is('letters are not used in a section with another count', commentPlaces('Mishnah Berurah', oc0, [['a', 'b', 'c'], ['d', 'e']], lettered), [[0, 1, 1], [null, null]]);
+is('there a comment goes by the letter it opens with', commentPlaces('Mishnah Berurah', oc0, [['(א) a', 'more of a', '(ב) b', '(ג) c'], ['d']], lettered), [[0, null, 1, 1], [0]]);
+is('a mark without its first quote is read', marksOf([['<i data-commentator=Mishnah Berurah" data-label="א">']]).get('Mishnah Berurah')[0].at, [0]);
 is('letters above ten', marksOf([[letters('טו', 'קכ״ג')]]).get('Mishnah Berurah')[0].at.map((l, k) => k + 1).filter(Boolean), [15, 123]);
 
 const file = path.join(root, 'texts/names.json');
