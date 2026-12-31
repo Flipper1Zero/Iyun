@@ -347,6 +347,65 @@
       if (had == null) return localStorage.setItem(at, value);
     }
   }
+  // whose set-aside copies may be shown: the signed-in account's, or a guest's when this browser belongs to nobody, when the two do not agree (session ended, another tab signed in) none are
+  function asideOwner() {
+    if (cloud.storageBlocked) return null;
+    const marker = localStorage.getItem('iyun.cloud.owner');
+    if (cloud.user) return marker === cloud.user.id ? cloud.user.id : null;
+    return marker ? null : 'guest';
+  }
+  // kept for the sync itself, nothing a person made
+  const NOT_SHOWN = ['iyun.recent.clearedAt', 'iyun.notesync.v1', 'iyun.clashes.v1'];
+  cloud.setAside = function () {
+    try {
+      const owner = asideOwner(), out = [];
+      if (!owner) return out;
+      const pre = STASH + owner + '.';
+      for (let i = 0; i < localStorage.length; i++) {
+        const slot = localStorage.key(i);
+        if (!slot || !slot.startsWith(pre)) continue;
+        const key = slot.slice(pre.length).replace(/(\.\d+)?\.guest$/, '');
+        // only the values that never leave this browser can be put back here, a synced one would be sent over the account's own copy
+        if (!NOT_SHOWN.includes(key)) out.push({ slot, key, value: localStorage.getItem(slot), usable: LOCAL_PRIVATE.includes(key) });
+      }
+      return out.sort((a, b) => (a.slot < b.slot ? -1 : 1));
+    } catch {
+      return [];
+    }
+  };
+  // still there, still the same and still this person's
+  function asideCopy(copy) {
+    return cloud.setAside().find((x) => copy && x.slot === copy.slot && x.value === copy.value);
+  }
+  // the copy and what is in use change places, so nothing is lost either way
+  cloud.useSetAside = function (copy) {
+    const c = asideCopy(copy);
+    if (!c || !c.usable) return false;
+    const live = localStorage.getItem(c.key);
+    try {
+      localStorage.setItem(c.key, c.value);
+      if (live == null) localStorage.removeItem(c.slot);
+      else localStorage.setItem(c.slot, live);
+      return true;
+    } catch {
+      // the slot still holds the copy, what was in use fitted before
+      try {
+        if (live == null) localStorage.removeItem(c.key);
+        else localStorage.setItem(c.key, live);
+      } catch {}
+      return false;
+    }
+  };
+  cloud.dropSetAside = function (copy) {
+    const c = asideCopy(copy);
+    if (!c) return false;
+    try {
+      localStorage.removeItem(c.slot);
+      return true;
+    } catch {
+      return false;
+    }
+  };
   // guest data kept aside because the person declined to add it to an account: merged with anything already set aside, never overwritten
   function setAsideGuest(k) {
     const v = localStorage.getItem(k),

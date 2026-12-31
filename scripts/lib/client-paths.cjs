@@ -135,6 +135,7 @@ const jsFiles = Object.freeze([
   'library.js',
   'media-manager.js',
   'notes-words.js',
+  'notes-aside.js',
   'notes.js',
   'offline-packs.js',
   'open-export.js',

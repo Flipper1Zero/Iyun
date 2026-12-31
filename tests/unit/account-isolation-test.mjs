@@ -817,5 +817,37 @@ for (const mode of ['pull', 'progress put', 'first sync']) {
   await tick();
   ok('a different account ignores the previous account\'s sync record', st['iyun.sheet.draft'] === '[{"t":"B draft"}]' && !/user-a/.test(st['iyun.cloud.synced'] || ''));
 }
+{
+  // the set-aside copies a person may see, use and delete
+  const st = {
+    'iyun.sheet.draft': 'now', 'iyun.sets.v1': 'live', 'iyun.stash.user-a.iyun.sets.v1.guest': 'one', 'iyun.stash.user-a.iyun.sets.v1.2.guest': 'two', 'iyun.stash.user-a.iyun.sheet.draft': 'draft',
+    'iyun.stash.user-a.iyun.notesync.v1.guest': 'x', 'iyun.stash.user-b.iyun.sets.v1.guest': 'of B', 'iyun.stash.guest.iyun.journal.v1.guest': 'of a guest', 'iyun.cloud.owner': 'user-a',
+  };
+  let full = false;
+  const page = browser(st, { withServer: true, initialUser: A, quota: () => full });
+  await page.cloud().ready;
+  await new Promise((r) => setTimeout(r, 20));
+  const seen = () => page.cloud().setAside().map((x) => x.key + '=' + x.value + (x.usable ? '' : ' (file only)')).join('|');
+  ok('an account sees its own set-aside copies and no one else\'s', seen() === 'iyun.sets.v1=two|iyun.sets.v1=one|iyun.sheet.draft=draft (file only)', seen());
+  const pick = (v) => page.cloud().setAside().find((x) => x.value === v);
+  full = true;
+  ok('a copy that does not fit changes nothing', !page.cloud().useSetAside(pick('one')) && st['iyun.sets.v1'] === 'live' && pick('one'));
+  full = false;
+  const stale = pick('one');
+  ok('a copy and what is in use change places', page.cloud().useSetAside(stale) && st['iyun.sets.v1'] === 'one' && st[stale.slot] === 'live');
+  ok('a copy that has changed since it was listed is left alone', !page.cloud().useSetAside(stale) && !page.cloud().dropSetAside(stale) && st[stale.slot] === 'live');
+  ok('a synced value can only be downloaded', !page.cloud().useSetAside(pick('draft')) && st['iyun.sheet.draft'] === 'now');
+  ok('another account\'s copy cannot be used by its name', !page.cloud().useSetAside({ slot: 'iyun.stash.user-b.iyun.sets.v1.guest', value: 'of B' }) && !page.cloud().dropSetAside({ slot: 'iyun.stash.user-b.iyun.sets.v1.guest', value: 'of B' }));
+  ok('a deleted copy is gone', page.cloud().dropSetAside(pick('two')) && !Object.values(st).includes('two'));
+  st['iyun.cloud.owner'] = 'user-b';
+  ok('nothing is shown when another tab changed the account', page.cloud().setAside().length === 0);
+  st['iyun.cloud.owner'] = 'user-a';
+  const away = browser(st, { initiallyOffline: true });
+  await away.cloud().ready;
+  ok('nothing is shown while it is not known who is signed in', away.cloud().setAside().length === 0);
+  const guest = browser({ 'iyun.stash.guest.iyun.journal.v1.guest': 'of a guest', 'iyun.stash.user-a.iyun.sets.v1.guest': 'one' }, { withServer: true });
+  await guest.cloud().ready;
+  ok('a guest sees only what a guest left', guest.cloud().setAside().map((x) => x.value).join() === 'of a guest');
+}
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

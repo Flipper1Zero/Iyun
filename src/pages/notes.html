@@ -96,6 +96,14 @@
         </div>
       </section>
 
+      <section id="setAside" aria-labelledby="setAsideH" hidden>
+        <h2 id="setAsideH">Set aside at sign-in</h2>
+        <p class="muted">
+          These differed from what was already in use, so both were kept. They are only in this browser.
+        </p>
+        <p id="setAsideMsg" role="status"></p>
+        <ul id="setAsideList" class="bookmark-list"></ul>
+      </section>
       <h2 id="bookmarks" tabindex="-1">Bookmarks</h2>
       <ul id="bookmarkList" class="bookmark-list" aria-labelledby="bookmarks"></ul>
       <p id="bookmarkEmpty" class="muted" hidden>
@@ -203,6 +211,7 @@
     <script src="flowchart.js"></script>
     <script src="open-export.js"></script>
     <script src="notes.js"></script>
+    <script src="notes-aside.js"></script>
     <script src="pwa.js"></script>
   </body>
 </html>
