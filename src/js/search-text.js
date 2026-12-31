@@ -5,7 +5,7 @@
     return String(text || '')
       .normalize('NFD')
       .replace(/[\u05be\u05c0\u05c3]/g, ' ')
-      .replace(/[\u0591-\u05c7\u0300-\u036f]/g, '')
+      .replace(/[\u0591-\u05c7\u0300-\u036f\u200b-\u200f\u2060\ufeff]/g, '')
       .replace(/["'\u05f3\u05f4\u2018-\u201f]/g, '')
       .replace(/[.,:;?!()[\]\u2013\u2014-]/g, ' ')
       .replace(/\s+/g, ' ')
