@@ -340,7 +340,7 @@
         body.replaceChildren();
         var heNode = rec.he,
           enNode = rec.en;
-        // the glosses on the Rif are numbered by page and do not say which line each one is on, so all of the page's are shown and none is put beside a line
+        // the glosses on the Rif are numbered by page and only some are marked in the text, so all of the page's are shown and none is put beside a line
         var byPage = /^Hagahot (HaBach|Chavot Yair|MeAlfas Yashan) on /.test(title);
         var he = flat(byPage ? heNode : heNode && heNode[seg]),
           en = flat(byPage ? enNode : enNode && enNode[seg]);
@@ -349,7 +349,7 @@
           body.appendChild(
             el('p', 'comment-note', byPage ? 'No glosses on this page.' : 'No comment on this verse. Use the arrows to move to another.')
           );
-        } else if (byPage) body.appendChild(el('p', 'comment-note', 'All the glosses on this page. The edition does not say which line each one is on.'));
+        } else if (byPage) body.appendChild(el('p', 'comment-note', 'All the glosses on this page. They are not matched to single lines.'));
         appendCommentItems(body, he, en);
         body.appendChild(el('p', 'comment-credit', creditText(rec)));
       },
