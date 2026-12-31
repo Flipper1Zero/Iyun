@@ -8,6 +8,7 @@
     'iyun.daf.marks.v4': 'map2',
     'iyun.daf.punctuation.v1': 'map2',
     'iyun.marks.v1': 'map2',
+    'iyun.learned.chapters.v1': 'map2',
     'iyun.notes.organize.v1': 'map1',
     'iyun.daf.collections.v1': 'list',
     'iyun.daf.media.v1': 'list',
