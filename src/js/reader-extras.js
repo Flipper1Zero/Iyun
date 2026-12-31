@@ -340,15 +340,28 @@
         body.replaceChildren();
         var heNode = rec.he,
           enNode = rec.en;
-        var he = flat(heNode && heNode[seg]),
-          en = flat(enNode && enNode[seg]);
-        body.appendChild(el('h3', 'comment-ref', commentatorName(title) + ' on ' + citeLabel()));
+        // these count their comments through the section, so entry 3 is not the one on line 3 (scripts/lib/comment-places.mjs)
+        var whole = rec.at === 'section', placed = Array.isArray(rec.at);
+        function pick(node, line) {
+          return whole ? node : placed ? (node || []).filter(function (_, k) { return (rec.at[k] == null ? null : rec.at[k]) === line; }) : node && node[seg];
+        }
+        var he = flat(pick(heNode, seg)),
+          en = flat(pick(enNode, seg));
+        body.appendChild(el('h3', 'comment-ref', commentatorName(title) + ' on ' + (whole ? B.displayName + ' ' + section : citeLabel())));
         if (!he.length && !en.length) {
           body.appendChild(
-            el('p', 'comment-note', 'No comment on this verse. Use the arrows to move to another.')
+            el('p', 'comment-note', whole ? 'No comments here.' : 'No comment on this verse. Use the arrows to move to another.')
           );
-        }
+        } else if (whole) body.appendChild(el('p', 'comment-note', 'All the comments on this section. They are not matched to single lines.'));
         appendCommentItems(body, he, en);
+        // a few have no mark in the text, they are kept and not put on a line by guess
+        var loose = placed ? flat(pick(heNode, null)) : [];
+        if (loose.length) {
+          var more = el('details', 'comment-loose');
+          more.appendChild(el('summary', null, loose.length === 1 ? '1 comment here is not matched to a line' : loose.length + ' comments here are not matched to a line'));
+          appendCommentItems(more, loose, flat(pick(enNode, null)));
+          body.appendChild(more);
+        }
         body.appendChild(el('p', 'comment-credit', creditText(rec)));
       },
       function (err) {
