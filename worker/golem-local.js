@@ -31,18 +31,25 @@ function configured({ env = {}, publicOnly, host, peer }) {
 // true when a slice starts and ends between words
 const whole = (text, start, end) => !(inWord.test(text.charAt(start - 1)) && inWord.test(text.charAt(start))) && !(inWord.test(text.charAt(end)) && inWord.test(text.charAt(end - 1)));
 
-// the reader sends places and never words, the words are always read here from the checked text, returns null when any place is wrong
+// from Bava Batra 29b on and on Pesachim 121b the page has Rashbam where Rashi stands elsewhere, and the text says so
+const placeOf = (d, tractate, field) => tractate + ' ' + d.dafEn + ', ' + (d.rashiName === 'RASHBAM' ? E.place(field).replace(/^Rashi/, 'Rashbam') : E.place(field));
+
+// the reader sends places and never words, the words are always read here from the text, returns null when any place is wrong
+// pages is the list for Berakhot, or a function that gives the list of a tractate
 function evidence(pages, places) {
   if (!Array.isArray(places) || !places.length || places.length > LIMITS.pieces) return null;
   const out = [];
   for (const p of places) {
     const m = /^(?:(mishnah|gemara)|(rashi|tosafot)\[(\d{1,3})\]\.(dh|text))$/.exec((p && p.field) || '');
-    const d = m && pages.find((x) => x.id === p.daf);
+    const tractate = p && p.tractate === undefined ? 'Berakhot' : p && p.tractate;
+    if (!m || typeof tractate !== 'string' || !Object.hasOwn(TRACTATES, tractate)) return null;
+    const list = typeof pages === 'function' ? pages(tractate) : tractate === 'Berakhot' ? pages : null;
+    const d = list && list.find((x) => x.dafEn === p.daf);
     if (!d) return null;
     const text = m[1] ? d[m[1]] : d[m[2]] && d[m[2]][m[3]] && d[m[2]][m[3]][m[4]];
     if (typeof text !== 'string' || !Number.isInteger(p.start) || !Number.isInteger(p.end) || p.start < 0 || p.end <= p.start || p.end > text.length) return null;
     if (p.end - p.start > LIMITS.pieceChars || !whole(text, p.start, p.end) || !text.slice(p.start, p.end).trim()) return null;
-    out.push({ id: 'E' + (out.length + 1), daf: p.daf, field: p.field, start: p.start, end: p.end, place: 'Berakhot ' + p.daf + ', ' + E.place(p.field), text: text.slice(p.start, p.end) });
+    out.push({ id: 'E' + (out.length + 1), tractate, daf: p.daf, field: p.field, start: p.start, end: p.end, place: placeOf(d, tractate, p.field), text: text.slice(p.start, p.end) });
   }
   return out;
 }
@@ -53,10 +60,52 @@ function find(text, words) {
   return -1;
 }
 
-// works a page or a chapter could be named from, Berakhot is left out b/c it is the only one the pieces come from
-const OTHER = "(?:shabb?(?:at|os|as|ath)|ei?ru[vb]in|pesa(?:ch|h|kh)im|psachim|shekalim|yoma|su[ck]{1,2}ah?|bei?t?zah?|rosh ha-?shan+ah?|ta['’]?ani[ts]h?|megill?ah?|mo['’]?ed kat+[ao]n|(?:ch|h)agigah?|yeva?mo[ts]h?|[ck]e(?:t|s)[uh]*[vb]o[ts]h?|nedarim|nazir|sotah?|git+in|kid+ushin|ba[vb]a (?:kam+a|me(?:tz|z)iah?|ba[ts]ra)|sanhedrin|mak+o[ts]h?|shevu['’]?o[ts]h?|avodah? zarah?|horayo[ts]h?|zeva(?:ch|h|kh)im|mena(?:ch|h|kh)o[ts]h?|(?:ch|h)ul+in|be(?:ch|kh)oro[ts]h?|ara(?:ch|kh)in|temurah?|kerito[ts]h?|kerisos|me['’]?ilah?|tamid|nid+ah?|yerushalmi|tosefta|zohar|rambam|ramban|rif|rosh|rashba|ritva|tur|sh?ul(?:ch|h)an aru(?:ch|kh)|mishnah? b(?:e|')?rurah?|orach chaim|midrash|genesis|exodus|leviticus|numbers|deuteronomy|bereishi[ts]|shemo[ts]|vayikra|bamidbar|devarim)";
+// how each tractate is written in English, the title is the one the library uses
+const TRACTATES = Object.freeze({
+  Berakhot: "b(?:e|['’])?ra(?:ch|kh)[ou][ts]h?",
+  Shabbat: "shabb?(?:at|os|as|ath)",
+  Eruvin: "ei?ru[vb]in",
+  Pesachim: "(?:pesa(?:ch|h|kh)im|psachim)",
+  Yoma: "yoma",
+  Sukkah: "su[ck]{1,2}ah?",
+  Beitzah: "bei?t?zah?",
+  "Rosh Hashanah": "rosh ha-?shan+ah?",
+  Taanit: "ta['’]?ani[ts]h?",
+  Megillah: "megill?ah?",
+  "Moed Katan": "mo['’]?ed kat+[ao]n",
+  Chagigah: "(?:ch|h)agigah?",
+  Yevamot: "yeva?mo[ts]h?",
+  Ketubot: "[ck]e(?:t|s)[uh]*[vb]o[ts]h?",
+  Nedarim: "nedarim",
+  Nazir: "nazir",
+  Sotah: "sotah?",
+  Gittin: "git+in",
+  Kiddushin: "kid+ushin",
+  "Bava Kamma": "ba[vb]a kam+a",
+  "Bava Metzia": "ba[vb]a me(?:tz|z)iah?",
+  "Bava Batra": "ba[vb]a ba[ts]ra",
+  Sanhedrin: "sanhedrin",
+  Makkot: "mak+o[ts]h?",
+  Shevuot: "shevu['’]?o[ts]h?",
+  "Avodah Zarah": "avodah? zarah?",
+  Horayot: "horayo[ts]h?",
+  Zevachim: "zeva(?:ch|h|kh)im",
+  Menachot: "mena(?:ch|h|kh)o[ts]h?",
+  Chullin: "(?:ch|h)ul+in",
+  Bekhorot: "be(?:ch|kh)oro[ts]h?",
+  Arakhin: "ara(?:ch|kh)in",
+  Temurah: "temurah?",
+  Keritot: "(?:kerito[ts]h?|kerisos)",
+  Meilah: "me['’]?ilah?",
+  Tamid: "tamid",
+  Niddah: "nid+ah?",
+});
+// other works a page or a chapter could be named from
+const WORKS = "shekalim|yerushalmi|tosefta|zohar|rambam|ramban|rif|rosh|rashba|ritva|tur|sh?ul(?:ch|h)an aru(?:ch|kh)|mishnah? b(?:e|')?rurah?|orach chaim|midrash|genesis|exodus|leviticus|numbers|deuteronomy|bereishi[ts]|shemo[ts]|vayikra|bamidbar|devarim";
+const NAMED = '(' + Object.values(TRACTATES).join('|') + '|' + WORKS + ')';
+const IS = Object.fromEntries(Object.entries(TRACTATES).map(([title, spelled]) => [title, new RegExp('^(?:' + spelled + ')$', 'iu')]));
 const JOIN = "[\\s,(]*(?:(?:tractate|masekhet|maseches|daf|page|folio|amud|on|at)[\\s,(]+)*";
-const BEFORE = new RegExp('(?<!\\p{L})' + OTHER + JOIN + '$', 'iu'), AFTER = new RegExp('^\\)?,?\\s*(?:of|in)\\s+(?:tractate\\s+)?' + OTHER + '(?!\\p{L})', 'iu');
+const BEFORE = new RegExp('(?<!\\p{L})' + NAMED + JOIN + '$', 'iu'), AFTER = new RegExp('^\\)?,?\\s*(?:of|in)\\s+(?:tractate\\s+)?' + NAMED + '(?!\\p{L})', 'iu');
 const SPELLED = /(?<!\p{L})(?:daf|page|folio|chapter|siman|perek)\s+(?:number\s+)?(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\p{L}+teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?!\p{L})/iu;
 // a small count of something in the text is not a place
 const COUNTED = /^\s(?:more\s+|different\s+|other\s+)?(?:words?|opinions?|views?|reasons?|answers?|questions?|times?|things?|cases?|hours?|watches|days?|nights?|people|parts?|steps?|blessings?)(?!\p{L})/iu;
@@ -66,14 +115,17 @@ function strayPlace(text, used) {
   if (/https?:|www\./i.test(text) || SPELLED.test(text)) return true;
   // the name of a cited piece is repeated by honest models, the "comment 21" in it is right
   for (const x of used) if (x.place) text = text.split(x.place).join(' ');
+  // true when a work is named and no cited piece of this page is from it
+  const elsewhere = (name, daf) => !!name && !used.some((x) => (!daf || x.daf === daf) && IS[x.tractate || 'Berakhot'].test(name[1]));
   for (const m of text.matchAll(/\p{Nd}+/gu)) {
     const before = text.slice(0, m.index), after = text.slice(m.index + m[0].length);
     if (/^\d$/.test(m[0]) && (/(?:^|[\n.:;]\s*|\s)\(?$/.test(before) && /^\)\s/.test(after) || /(?:^|\n)\s*$/.test(before) && /^\.\s/.test(after))) continue;
-    if (/^\d{1,2}$/.test(m[0]) && COUNTED.test(after) && !BEFORE.test(before)) continue;
+    if (/^\d{1,2}$/.test(m[0]) && COUNTED.test(after) && !elsewhere(BEFORE.exec(before))) continue;
     const side = /^\s?([ab])(?![\p{L}\p{N}])/iu.exec(after);
-    if (!side || !used.some((x) => x.daf === m[0] + side[1].toLowerCase())) return true;
+    const daf = side && m[0] + side[1].toLowerCase();
+    if (!side || !used.some((x) => x.daf === daf)) return true;
     // the right page of another work is a wrong place too
-    if (BEFORE.test(before) || AFTER.test(after.slice(side[0].length))) return true;
+    if (elsewhere(BEFORE.exec(before), daf) || elsewhere(AFTER.exec(after.slice(side[0].length)), daf)) return true;
   }
   return false;
 }
@@ -98,7 +150,7 @@ function check(reply, pieces) {
       const at = quote.trim() && quote === quote.trim() ? find(piece.text, quote) : -1;
       if (at < 0) return abstain('misquote');
       used.push(piece);
-      cites.push({ daf: piece.daf, field: piece.field, place: piece.place, start: piece.start + at, end: piece.start + at + quote.length, quote });
+      cites.push({ tractate: piece.tractate, daf: piece.daf, field: piece.field, place: piece.place, start: piece.start + at, end: piece.start + at + quote.length, quote });
     }
     // Hebrew inside the explanation has to stand in a cited piece too, so no phrase is made up
     for (const run of text.match(/[\u0590-\u05FF\uFB1D-\uFB4F"']+(?: [\u0590-\u05FF\uFB1D-\uFB4F"']+)*/g) || []) {
@@ -106,6 +158,8 @@ function check(reply, pieces) {
       if (HEBREW.test(words) && !used.some((x) => find(x.text, words) >= 0)) return abstain('hebrew-not-in-source');
     }
     if (strayPlace(text, used)) return abstain('unknown-source');
+    // Rashbam's words are easily given to Rashi, whose column they are in
+    if (/(?<!\p{L})rashi(?!\p{L})/iu.test(text) && used.some((x) => / Rashbam,/.test(' ' + x.place)) && !used.some((x) => / Rashi,/.test(x.place))) return abstain('wrong-author');
     parts.push({ text, cites });
   }
   return { status: 'answer', label: LABEL, parts };

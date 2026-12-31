@@ -50,6 +50,34 @@ is(why(part('See also 64a.')), 'abstain unknown-source', 'a page nobody supplied
 is(why(part('See https://example.test/x')), 'abstain unknown-source');
 is(why({ parts: [part('Fine.').parts[0], part('Not fine.', []).parts[0]] }), 'abstain uncited', 'one bad part rejects the answer');
 
+// other tractates, with a made-up page 3a in each so the page number alone never tells them apart
+const stand = (tractate, rashiName) => [{ dafEn: '3a', mishnah: '', gemara: d.gemara, rashi: [{ dh: 'אמר', text: d.rashi[0].text }], tosafot: [], ...(rashiName ? { rashiName } : {}) }];
+const titles = JSON.parse(fs.readFileSync(path.join(root, 'annotations/index.json'), 'utf8')).tractates.map((t) => t.name).filter((t) => t !== 'Berakhot');
+is(titles.length, 36);
+const all = (t) => (t === 'Berakhot' ? pages : stand(t, t === 'Bava Batra' ? 'RASHBAM' : ''));
+const inT = (tractate, field = 'gemara', stop = end) => G.evidence(all, [{ tractate, daf: '3a', field, start: 0, end: stop }]);
+for (const t of titles) {
+  const e = inT(t);
+  is([e[0].place, e[0].tractate], [t + ' 3a, Gemara', t]);
+  const says = (text) => G.check(part(text), e);
+  is(says('This is ' + t + ' 3a.').status, 'answer', t);
+  is(says('This is on 3a of ' + t + '.').status, 'answer', t);
+  is(says('This is on 3a.').parts[0].cites[0].tractate, t);
+  is(says('This is Berakhot 3a.').reason, 'unknown-source', t + ' called Berakhot');
+  is(says('See 3a in ' + (t === 'Yoma' ? 'Gittin' : 'Yoma') + '.').reason, 'unknown-source');
+}
+for (const t of ['Shekalim', 'constructor', '__proto__', '', null, 7, ['Yoma']]) is(G.evidence(all, [{ ...place, tractate: t }]), null, String(t));
+is(G.evidence(pages, [{ ...place, tractate: 'Yoma' }]), null, 'the list alone is Berakhot');
+is(G.evidence(() => null, [{ ...place, tractate: 'Yoma' }]), null, 'a library that is not built');
+const two = G.evidence(all, [{ ...place, tractate: 'Yoma' }, { ...place, daf: '4a', end: pages.find((x) => x.id === '4a').gemara.split(' ').slice(0, 12).join(' ').length }]);
+is(G.check({ parts: [{ text: 'Berakhot 4a and Yoma 3a.', cites: two.map((e) => ({ id: e.id, quote: e.text.split(' ')[0] })) }] }, two).status, 'answer');
+is(G.check({ parts: [{ text: 'Berakhot 3a.', cites: two.map((e) => ({ id: e.id, quote: e.text.split(' ')[0] })) }] }, two).reason, 'unknown-source', 'the page of one and the name of the other');
+const rashbam = inT('Bava Batra', 'rashi[0].text', d.rashi[0].text.length), first = [{ id: 'E1', quote: d.rashi[0].text.trim().split(' ').slice(1, 4).join(' ') }];
+is(rashbam[0].place, 'Bava Batra 3a, Rashbam, comment 1');
+is(G.check(part('Rashi explains it.', first), rashbam).reason, 'wrong-author');
+is(G.check(part('Rashbam explains it.', first), rashbam).status, 'answer');
+is(G.check(part('Rashi explains it.', first), inT('Yoma', 'rashi[0].text', d.rashi[0].text.length)).status, 'answer');
+
 // only this computer
 for (const u of ['http://127.0.0.1:9/x', 'http://[::1]:9/x']) is(!!G.endpoint(u), true);
 for (const u of [undefined, '', 'https://127.0.0.1/', 'http://localhost:9/', 'http://10.0.0.1/', 'http://example.test/', 'http://127.0.0.1.example.test/', 'http://a:b@127.0.0.1/', 'http://127.0.0.1/?k=1', 'file:///etc/hosts']) is(G.endpoint(u), null, String(u));
@@ -116,6 +144,15 @@ try {
     mode = m;
     is((await call('/api/golem/local', input, tester.cookie)).data, { status: 'abstain', reason }, m);
   }
+  mode = 'good';
+  is((await call('/api/golem/local', { ...input, places: [{ ...place, tractate: '../names' }] }, tester.cookie)).status, 400);
+  // the library is not built in every checkout, without it the other tractates are refused
+  const file = path.join(root, 'texts/names.json');
+  const name = fs.existsSync(file) && JSON.parse(fs.readFileSync(file, 'utf8')).dafs?.['Bava Batra'];
+  const page = name && JSON.parse(fs.readFileSync(path.join(root, 'texts/daf', name + '.json'), 'utf8')).dapim.find((x) => x.dafEn === '30a');
+  const before = asked, far = await call('/api/golem/local', { ...input, places: [{ tractate: 'Bava Batra', daf: '30a', field: 'rashi[0].text', start: 0, end: page ? page.rashi[0].text.length : 5 }] }, tester.cookie);
+  is([far.status, asked - before], page ? [200, 1] : [400, 0]);
+  if (page) is(last.body.evidence, [{ id: 'E1', place: 'Bava Batra 30a, Rashbam, comment 1', text: page.rashi[0].text }], 'the words of the library, under the name of who wrote them');
   mode = 'slow';
   is(await G.answer({ pages, env: { IYUN_GOLEM_LOCAL_URL: url }, input, timeout: 100 }), { status: 'abstain', reason: 'unavailable' }, 'a silent model');
 } finally {
