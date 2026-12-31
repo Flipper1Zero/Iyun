@@ -2,6 +2,20 @@
 
 Historical implementation notes. For current scope, consult [MASTER-TRACKER.md](MASTER-TRACKER.md) and [REPOSITORY-AUDIT.md](REPOSITORY-AUDIT.md).
 
+## Where the project memory is
+
+| What | File |
+|---|---|
+| Plan | `MASTER-TRACKER.md`, `../library-expansion/MASTER-EXPANSION-PLAN.md` |
+| Next tasks with acceptance criteria | `TASK-QUEUE.json` |
+| Decision on every research candidate | `RESEARCH-REGISTRY.json`, edited in `../library-expansion/RESEARCH-DECISIONS.csv` |
+| The 87 capabilities | `FEATURE-MATRIX.md` |
+| Licenses | `../LICENSES.md`, `LICENSING-UNKNOWN-EDITIONS.md`, `../../NOTICE.md` |
+| Decisions | `DECISIONS.md` |
+| Test results | `TEST-RESULTS.md` |
+| Blockers | `BLOCKERS.md` |
+| Progress | `../BACKLOG.md`, `../STATUS.md` |
+
 ## Done this session (batch 1: P0 safeguards)
 - FND-01 partial: private local words/verb scores isolated per account (`cloud.js`, `tests/unit/account-isolation-test.mjs`).
 - FND-02 partial: `worker/limits.js` atomic limiter + site daily budget + timeouts; Node parity (`server.js`); `tests/integration/ai-budget-test.mjs`.

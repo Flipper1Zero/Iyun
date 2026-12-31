@@ -186,6 +186,8 @@
     "test:comment-compare": "node tests/unit/comment-compare-test.mjs",
     "test:study-sets-ui": "node tests/browser/study-sets-test.mjs",
     "test:rights": "node tests/unit/rights-lib-test.mjs && node tests/unit/edition-lookup-test.mjs",
+    "test:research-registry": "node tests/unit/research-registry-test.mjs && node scripts/research/build-registry.mjs",
+    "test:rights": "node tests/unit/rights-lib-test.mjs",
     "test:publish-policy": "node tests/unit/publish-policy-test.mjs",
     "test:build-integrity": "node tests/browser/build-integrity-test.mjs",
     "test:annotation-requests": "node tests/browser/annotation-requests-test.mjs",
