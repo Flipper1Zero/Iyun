@@ -114,7 +114,8 @@ try {
   ok('results that arrive above do not move the choice', /gemara\.html/.test(before) && (await picked()) === before, before + ' / ' + (await picked()));
   await page.unroute('**/search-books/**');
   await page.route('**/search-books/**', (r) => r.fulfill({ status: 404, body: '' }));
-  await page.goto(BASE + '/index.html#search');
+  // going to the same address keeps the page, and what it already loaded of the index could answer this search
+  await page.reload();
   await page.fill('#searchInput', 'בראשית ברא');
   ok('a missing index is said', await page.waitForFunction(() => /not available here/.test(document.querySelector('#searchResults [aria-label="Tanach and Mishnah"] p')?.textContent)).then(() => true, () => false));
   ok('no script errors', !errors.length, errors.join(' | '));
