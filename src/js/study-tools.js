@@ -692,18 +692,7 @@
     });
   }
 
-  // letters only: no vowels, cantillation, quote marks or punctuation, so a word is found however it is pointed
-  function plain(text) {
-    return String(text || '')
-      .normalize('NFD')
-      .replace(/[\u0591-\u05bd\u05bf-\u05c7\u0300-\u036f]/g, '')
-      .replace(/\u05be/g, ' ')
-      .replace(/["'\u05f3\u05f4\u2018-\u201f]/g, '')
-      .replace(/[.,:;?!()[\]\u2013\u2014-]/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .toLocaleLowerCase();
-  }
+  var plain = window.IYUN_SEARCH_TEXT.plain;
   function found(texts, query) {
     return texts.some(function (t) {
       return plain(t).indexOf(query) >= 0;

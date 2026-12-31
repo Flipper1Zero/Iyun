@@ -504,8 +504,8 @@
         w.className = 'word';
         w.dataset.segment = si;
         w.dataset.word = wi;
-        // nikud (vowel signs and cantillation) is hidden unless the vowels checkbox is on
-        const raw = vowels ? token : token.replace(/[\u0591-\u05c7]/g, '');
+        // nikud (vowel signs and cantillation) is hidden unless the vowels checkbox is on, the maqaf stays b/c without it two words run into one
+        const raw = vowels ? token : token.replace(/[\u0591-\u05bd\u05bf-\u05c7]/g, '');
         w.textContent = raw + (punctuation[si + ':' + wi] || '');
         if (marks[si + ':' + wi]) w.dataset.mark = marks[si + ':' + wi];
         w.onclick = () => onWordClick(si, wi);
@@ -936,10 +936,10 @@
       root.append(results);
       q.oninput = () => {
         results.replaceChildren();
-        const query = q.value.trim().toLowerCase();
+        const query = window.IYUN_SEARCH_TEXT.plain(q.value);
         if (!query) return;
         segments.forEach((s, i) => {
-          if ((s.he + ' ' + s.en).toLowerCase().includes(query))
+          if ([s.he, s.en].some((t) => window.IYUN_SEARCH_TEXT.plain(t).includes(query)))
             button(results, i + 1 + '. ' + (s.he || s.en).slice(0, 60), () => goSegment(i));
         });
       };

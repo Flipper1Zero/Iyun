@@ -1,0 +1,23 @@
+// what a person types against what stands on the page, in both readers
+import assert from 'node:assert';
+import { createRequire } from 'node:module';
+const { plain, hits } = createRequire(import.meta.url)('../../src/js/search-text.js');
+let n = 0;
+const same = (a, b, why) => { assert.equal(plain(a), b, why); n++; };
+same('עַל־פְּנֵ֣י הַמָּֽיִם׃', 'על פני המים', 'a maqaf stands between two words');
+same('עַל פְּנֵי', 'על פני');
+same('אֱלֹהִים׀לָאוֹר', 'אלהים לאור', 'a paseq too');
+same('רש"י', plain('רש״י'), 'typed and printed gershayim');
+same("ר' עקיבא", 'ר עקיבא');
+same('שׂדה', 'שדה', 'one letter with its dot built in');
+same('L-rd, “the Heaven’s”', 'l rd the heavens');
+same('Café', 'cafe');
+same(null, '');
+assert.deepEqual(hits(['וְחֹ֖שֶׁךְ', 'עַל־פְּנֵ֣י', 'תְה֑וֹם'], 'על פני'), [1]);
+assert.deepEqual(hits(['וחשך', 'על', 'פני', 'תהום'], 'על פני'), [1, 2]);
+assert.deepEqual(hits(['על', 'פני', 'על', 'פני'], 'על פני'), [0, 1, 2, 3]);
+assert.deepEqual(hits(['מעל', 'פני', ':'], 'על פ'), [0, 1], 'part of a word');
+assert.deepEqual(hits(['על', 'פני'], 'תהום'), []);
+assert.deepEqual(hits(['על', 'פני'], ''), []);
+n += 6;
+console.log('Search text: ' + n + ' checks passed');
