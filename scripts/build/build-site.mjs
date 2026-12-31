@@ -347,7 +347,7 @@ function applyRights() {
   const pub = { production: PRODUCTION, policy: m.policy, counts: m.counts, books: {}, dafs: {} };
   for (const [t, d] of Object.entries(m.dafs || {})) pub.dafs[t] = { action: d.action, layers: Object.fromEntries(Object.entries(d.layers).map(([k, v]) => [k, { class: v.class, text: v.text }])) };
   for (const [slug, d] of Object.entries(m.books))
-    pub.books[slug] = d.action === 'withhold' ? { title: d.title, action: d.action } : { title: d.title, action: d.action, he: d.he.present ? { edition: d.he.edition, license: d.he.license, mixed: d.he.mixed || undefined, parts: d.he.parts } : undefined, en: d.en.present && d.action === 'ship' ? { edition: d.en.edition, license: d.en.license } : undefined };
+    pub.books[slug] = d.action === 'withhold' ? { title: d.title, action: d.action } : { title: d.title, action: d.action, he: d.he.present ? { edition: d.he.edition, license: d.he.license, cleared: d.he.override ? 'by the owner, see scripts/rights-overrides.json' : undefined, mixed: d.he.mixed || undefined, parts: d.he.parts } : undefined, en: d.en.present && d.action === 'ship' ? { edition: d.en.edition, license: d.en.license } : undefined };
   writeDist(path.join(tdir, 'rights-manifest.json'), JSON.stringify(pub));
   return m.counts;
 }
