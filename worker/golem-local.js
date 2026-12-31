@@ -53,6 +53,19 @@ function find(text, words) {
   return -1;
 }
 
+// a page, a number or a link in the explanation has to be one of the cited pages, any other digits could be a made-up place, a book named without a number is not caught
+function strayPlace(text, used) {
+  if (/https?:|www\./i.test(text)) return true;
+  for (const m of text.matchAll(/\p{Nd}+/gu)) {
+    const side = /^\s?([ab])(?![\p{L}\p{N}])/iu.exec(text.slice(m.index + m[0].length));
+    if (!side || !used.some((x) => x.daf === m[0] + side[1].toLowerCase())) return true;
+    // the right page of another tractate is a wrong place too
+    const before = /(\p{Lu}[\p{L}'’]*),?\s*$/u.exec(text.slice(0, m.index));
+    if (before && !/^(?:Bera[ck]h?o[ts]|Bera[ck]h?oth|Bra[ck]h?o[ts]|Daf|Page|Folio|In|On|At|See|From|Gemara|Mishnah|Rashi|Tosafo[ts])$/i.test(before[1])) return true;
+  }
+  return false;
+}
+
 const abstain = (reason) => ({ status: 'abstain', reason });
 
 // one bad part rejects the whole answer, b/c the rest may lean on it
@@ -80,9 +93,7 @@ function check(reply, pieces) {
       const words = run.replace(/^["' ]+|["' ]+$/g, '');
       if (HEBREW.test(words) && !used.some((x) => find(x.text, words) >= 0)) return abstain('hebrew-not-in-source');
     }
-    // a page or a link named in the explanation has to be one of the cited pages
-    if (/https?:|www\./i.test(text)) return abstain('unknown-source');
-    for (const m of text.matchAll(/(?<![\p{L}\p{N}])(\d{1,3})\s?([ab])(?![\p{L}\p{N}])/giu)) if (!used.some((x) => x.daf === m[1] + m[2].toLowerCase())) return abstain('unknown-source');
+    if (strayPlace(text, used)) return abstain('unknown-source');
     parts.push({ text, cites });
   }
   return { status: 'answer', label: LABEL, parts };
@@ -124,7 +135,8 @@ function ask(url, payload, timeout = LIMITS.timeout) {
   });
 }
 
-async function answer({ pages, env, input, timeout }) {
+// inspect sees the raw reply next to the pieces, for measuring a model, the reader never gets it
+async function answer({ pages, env, input, timeout, inspect }) {
   const question = typeof input.question === 'string' ? input.question.trim() : '';
   if (input.consent !== true) return { error: 'Confirm that the question may be sent to the model on this computer.' };
   if (!question || question.length > LIMITS.question) return { error: 'Enter a question of up to ' + LIMITS.question + ' characters.' };
@@ -136,7 +148,8 @@ async function answer({ pages, env, input, timeout }) {
     evidence: pieces.map(({ id, place, text }) => ({ id, place, text })),
     rules: 'Use only the evidence. Every part cites at least one piece by id with an exact quote from it. Return {"abstain":true} when the evidence does not answer the question.',
   }, timeout);
+  if (reply !== null && inspect) inspect(reply, pieces);
   return reply === null ? abstain('unavailable') : check(reply, pieces);
 }
 
-module.exports = { LABEL, LIMITS, answer, check, configured, endpoint, evidence };
+module.exports = { LABEL, LIMITS, answer, check, configured, endpoint, evidence, find, strayPlace };
