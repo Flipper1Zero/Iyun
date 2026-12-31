@@ -34,10 +34,10 @@
   }
   // asks in place of the button that was pressed
   function confirm(row, question, yes, work, done) {
-    var ask = el('div', 'row'), old = row.querySelector('.row');
+    var ask = el('div', 'row'), old = row.querySelector('.row'), from = document.activeElement;
     function back() {
       ask.replaceWith(old);
-      old.querySelector('button').focus();
+      (old.contains(from) ? from : old.querySelector('button')).focus();
     }
     var no = button('Cancel', question, back);
     ask.append(el('p', null, question), button(yes, question, function () {
@@ -60,7 +60,12 @@
       li.append(el('h3', null, name), el('p', 'small muted', copy.value.length < 1024 ? 'Less than 1 KB' : Math.round(copy.value.length / 1024) + ' KB'));
       row.append(button('Download', name, function () { download(copy); }));
       if (copy.usable) row.append(button('Use this copy', name, function () {
-        confirm(li, 'Use this copy? What is in use now is set aside in its place.', 'Use it', function () { return cloud.useSetAside(copy); }, 'This copy is in use now. The other one is listed here.');
+        confirm(li, 'Use this copy? What is in use now is set aside in its place.', 'Use it', function () {
+          if (!cloud.useSetAside(copy)) return false;
+          // the browser tells only the other tabs, the lists on this page read the change the same way
+          window.dispatchEvent(new StorageEvent('storage', { key: copy.key }));
+          return true;
+        }, 'This copy is in use now. The other one is listed here.');
       }));
       row.append(button('Delete', name, function () {
         confirm(li, 'Delete this copy? This cannot be undone.', 'Delete it', function () { return cloud.dropSetAside(copy); }, 'Deleted.');

@@ -62,6 +62,7 @@ try {
   await page.getByRole('button', { name: 'Use this copy: Study sets' }).click();
   ok('using it asks first, with the keyboard on Cancel', (await get(KEY)).includes('In use') && (await page.evaluate(() => document.activeElement.textContent)) === 'Cancel');
   await page.keyboard.press('Escape');
+  ok('Escape goes back to the button that was pressed', (await page.evaluate(() => document.activeElement.textContent)) === 'Use this copy');
   await page.getByRole('button', { name: 'Use this copy: Study sets' }).click();
   await page.getByRole('button', { name: /^Use it/ }).click();
   ok('the two copies change places', (await get(KEY)).includes('<img') && (await get(SLOT)).includes('In use'));
@@ -70,6 +71,35 @@ try {
   await page.getByRole('button', { name: /^Delete it/ }).click();
   ok('and then deletes only the copy', (await get(SLOT)) === null && (await get(KEY)).includes('<img'));
   ok('it says so', (await page.locator('#setAsideMsg').innerText()) === 'Deleted.');
+  // a set that is open in another tab while its copy is put in use
+  const cards = (id, title) => JSON.stringify({ v: 1, sets: [{ id, title, updated: '', cards: [{ id: 'c', t: title + ' term', d: 'meaning', star: false }] }] });
+  const word = (w) => JSON.stringify([{ id: w, head: w, form: w, gloss: 'meaning' }]);
+  await page.evaluate(([k, a, s, b, w1, w2]) => {
+    localStorage.setItem(k, a);
+    localStorage.setItem(s, b);
+    localStorage.setItem('iyun.words.v1', w1);
+    localStorage.setItem('iyun.stash.guest.iyun.words.v1.guest', w2);
+  }, [KEY, cards('s', 'First'), SLOT, cards('s', 'Second'), word('oldword'), word('newword')]);
+  const tab = await ctx.newPage();
+  tab.on('pageerror', (e) => errors.push(String(e)));
+  await tab.goto(BASE + '/sets.html');
+  const openSet = (name) => tab.getByRole('button', { name }).click();
+  await openSet(/^First/);
+  await page.reload();
+  for (const name of ['Study sets', 'My words']) {
+    await page.getByRole('button', { name: 'Use this copy: ' + name }).click();
+    await page.getByRole('button', { name: /^Use it/ }).click();
+  }
+  ok('the lists on the page show the copy at once', /newword/.test(await page.locator('#wordList').innerText()) && !/oldword/.test(await page.locator('#wordList').innerText()));
+  await tab.getByRole('button', { name: 'Star', exact: true }).click();
+  ok('a star in the other tab does not write over the copy', (await get(KEY)).includes('Second term') && (await get(SLOT)).includes('First term') && /changed in another tab/.test(await tab.locator('body').innerText()), await get(KEY));
+  await tab.locator('#ss-mode-edit').click();
+  await tab.getByRole('button', { name: 'Save changes' }).click();
+  ok('nor does saving an edit', (await get(KEY)).includes('Second term') && /changed in another tab/.test(await tab.locator('body').innerText()));
+  await tab.locator('#ss-back').click();
+  await openSet(/^Second/);
+  await tab.getByRole('button', { name: 'Star', exact: true }).click();
+  ok('opened again, a star is saved', JSON.parse(await get(KEY)).sets[0].cards[0].star === true);
   ok('nothing is wider than a phone', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   ok('no script errors', !errors.length, errors.join(' | '));
 } finally {
