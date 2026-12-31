@@ -136,7 +136,7 @@ await scenario(
     );
     ok(
       'admitted requests return the answer',
-      burst.filter((r) => r.status === 200).every((r) => r.json.answer === 'stub answer')
+      burst.filter((r) => r.status === 200).length === 3 && burst.filter((r) => r.status === 200).every((r) => r.json.answer === 'stub answer')
     );
     const others = await Promise.all([2, 3, 4].map(user));
     const more = await Promise.all(others.flatMap((u) => [ask(u), ask(u)]));

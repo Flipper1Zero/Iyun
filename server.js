@@ -732,6 +732,11 @@ async function deleteAccount(req, res, u) {
     actual = (await scrypt(String(d.password || ''), row.salt, 64)).toString('hex');
   if (!crypto.timingSafeEqual(Buffer.from(actual, 'hex'), Buffer.from(row.hash, 'hex')))
     return error(res, 401, 'Password is incorrect.');
+  // the other people of their groups, read before the rows are gone: an owned group closes, in the others only a member leaves
+  const groups = db
+    .prepare('SELECT r.id,r.owner_id FROM rooms r JOIN room_members m ON m.room_id=r.id WHERE m.user_id=?')
+    .all(u.id)
+    .map((r) => ({ id: r.id, event: r.owner_id === u.id ? 'roomgone' : 'roomchange', users: roomUsers(r.id).filter((x) => x !== u.id) }));
   // messages and owned groups do not cascade from the user row, so remove them by hand
   inTransaction(() => {
     // their reports go too, and the reported sheets get their count back
@@ -743,6 +748,7 @@ async function deleteAccount(req, res, u) {
     db.prepare('DELETE FROM rooms WHERE owner_id=?').run(u.id);
     db.prepare('DELETE FROM users WHERE id=?').run(u.id);
   });
+  for (const g of groups) g.users.forEach((x) => emit(x, g.event, { roomId: g.id }));
   return send(res, 200, { ok: true }, { 'set-cookie': CLEAR_SESSION_COOKIE });
 }
 

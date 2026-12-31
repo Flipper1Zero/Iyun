@@ -662,15 +662,15 @@ async function api(req, env) {
       row = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(u.id).first();
     if (!row || !same(await hashPw(String(d.password || ''), row.salt), row.hash))
       return fail(401, 'Password is incorrect.');
-    // find the other members of rooms this user owns, so they can be told once the delete succeeds
-    const owned = (
-      await env.DB.prepare('SELECT id FROM rooms WHERE owner_id=?').bind(u.id).all()
-    ).results.map((x) => x.id);
+    // the other people of their groups, so they can be told once the delete succeeds: an owned group closes, in the others only a member leaves
+    const groups = (
+      await env.DB.prepare('SELECT r.id,r.owner_id FROM rooms r JOIN room_members m ON m.room_id=r.id WHERE m.user_id=?').bind(u.id).all()
+    ).results;
     // lookups run in parallel b/c one query per owned room in turn adds a round trip each for a teacher with many rooms
-    const memberLists = await Promise.all(owned.map((rid) => roomUsers(env, rid))),
+    const memberLists = await Promise.all(groups.map((r) => roomUsers(env, r.id))),
       mates = [];
-    owned.forEach((rid, i) => {
-      for (const x of memberLists[i]) if (x !== u.id) mates.push([x, rid]);
+    groups.forEach((r, i) => {
+      for (const x of memberLists[i]) if (x !== u.id) mates.push([x, r.owner_id === u.id ? 'roomgone' : 'roomchange', r.id]);
     });
     // messages and owned rooms are not removed by a cascade from users, so delete them by hand, batch() runs the deletes in one transaction
     // the person's reports go too, and the sheets they reported get their count back so the admin queue does not show a reporter who no longer exists
@@ -688,7 +688,7 @@ async function api(req, env) {
       env.DB.prepare('DELETE FROM rooms WHERE owner_id=?').bind(u.id),
       env.DB.prepare('DELETE FROM users WHERE id=?').bind(u.id),
     ]);
-    await Promise.all(mates.map(([x, rid]) => emit(env, x, 'roomgone', { roomId: rid })));
+    await Promise.all(mates.map(([x, event, rid]) => emit(env, x, event, { roomId: rid })));
     return json(
       200,
       { ok: true },
