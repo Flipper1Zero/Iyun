@@ -900,25 +900,30 @@
         line = node('div', 'tool-row group-passage'),
         name = known ? dafRef(item.id) + ' · ' + (typeof item.text === 'string' ? item.text : '') : 'Saved without its daf, line ' + (Number(item) + 1 || '?');
       list.appendChild(line);
-      if (known && item.id === currentId())
-        button(line, name, function () {
+      var at = known && /^(.*) (\S+)$/.exec(dafRef(item.id));
+      if (at) {
+        var link = node('a', null, name);
+        link.href = 'gemara.html?tractate=' + encodeURIComponent(item.tractate || at[1]) + '&daf=' + encodeURIComponent(at[2]) + '&phrase=' + (item.segment + 1);
+        // asked at the click, b/c the reader can move to another daf while this panel is open
+        link.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || item.id !== currentId()) return;
+          e.preventDefault();
           reader.goSegment(item.segment);
           closeTool();
         });
-      else if (known) {
-        var link = node('a', null, name), at = /^(.*) (\S+)$/.exec(dafRef(item.id));
-        link.href = 'gemara.html?tractate=' + encodeURIComponent(item.tractate || at[1]) + '&daf=' + encodeURIComponent(at[2]) + '&phrase=' + (item.segment + 1);
         line.appendChild(link);
       } else line.appendChild(node('span', null, name));
       var remove = button(line, 'Remove', function () {
+        var place = -1;
         change(title, function (g) {
           var i = g.findIndex(function (x) { return same(x, item); });
+          place = i;
           if (i >= 0) g.splice(i, 1);
         });
         undo.replaceChildren(node('span', null, 'Removed from ' + title + '.'));
         button(undo, 'Undo', function () {
           change(title, function (g) {
-            if (!g.some(function (x) { return same(x, item); })) g.push(item);
+            if (!g.some(function (x) { return same(x, item); })) g.splice(place < 0 ? g.length : place, 0, item);
           });
           undo.replaceChildren();
         }).focus();

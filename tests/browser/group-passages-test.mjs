@@ -66,10 +66,17 @@ try {
   ok('and opens 2a at that line', (await page.evaluate(() => window.IYUN_READER.segment())) === list[1].segment);
   await open('2a', 'networks');
   await page.getByRole('button', { name: /^Remove Saved without/ }).click();
-  ok('an entry can be removed', (await saved())['Night seder'].length === 1);
+  ok('an entry can be removed', (await saved())['Night seder'].length === 1 && typeof (await saved())['Night seder'][0] === 'object');
   ok('the keyboard is on Undo afterwards', (await page.evaluate(() => document.activeElement.textContent)) === 'Undo');
   await page.keyboard.press('Enter');
-  ok('and brought back', (await saved())['Night seder'].length === 2);
+  ok('and brought back where it was', (await saved())['Night seder'].length === 2 && (await saved())['Night seder'][0] === 3);
+  await page.evaluate(() => window.IYUN_READER.openDaf('5b'));
+  await page.waitForFunction(() => window.IYUN_READER.daf().dafEn === '5b');
+  await page.locator('.group-passage a').click();
+  ok('a passage opens its own daf when the reader has moved on under the panel', await page.waitForFunction(() => window.IYUN_READER?.daf().dafEn === '2a', null, { timeout: 8000 }).then(() => true, () => false));
+  await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ Odd: [{ id: 'shabbat:', segment: 1 }, null, { id: 5 }] })), NET);
+  await open('2a', 'networks');
+  ok('damaged entries are listed and can be removed', (await page.locator('.group-passage').count()) === 3);
   ok('nothing is wider than a phone', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
 
@@ -88,6 +95,16 @@ try {
   const seen = await page.waitForSelector('text=The early one', { timeout: 8000 }).then(() => true, () => false);
   ok('the older message still shows on its passage', seen);
   ok('and messages of the other daf do not', !(await page.locator('#toolContent').innerText()).includes('later 1'));
+  const second = (await (await call('POST', 'rooms', { name: 'Other group' })).json()).room;
+  await page.reload();
+  await page.waitForSelector('text=Shared discussion for');
+  const pick = page.locator('#toolContent select');
+  await pick.selectOption(room.id);
+  await page.waitForSelector('text=The early one');
+  await page.route('**/api/rooms/' + second.id + '/messages*', (r) => r.abort());
+  await pick.selectOption(second.id);
+  await page.waitForFunction(() => /fetch|failed|connection/i.test(document.getElementById('toolContent').innerText), null, { timeout: 5000 }).catch(() => {});
+  ok('one group’s messages never stay under another', !(await page.locator('#toolContent').innerText()).includes('The early one'));
   ok('no script errors', !errors.length, errors.join(' | '));
 } finally {
   await browser.close();

@@ -1152,6 +1152,7 @@
         const data = await request('rooms/' + select.value + '/messages?ref=' + encodeURIComponent(place));
         if (mine !== asked) return; // another group was chosen meanwhile
         list.replaceChildren();
+        status.textContent = '';
         data.messages.forEach((item) => {
           const p = node('p');
           p.append(node('strong', item.name + ': '), document.createTextNode(item.body));
@@ -1159,7 +1160,7 @@
         });
         if (!list.children.length) list.append(node('p', 'No messages on this passage yet.'));
       } catch (e) {
-        status.textContent = e.message;
+        if (mine === asked) status.textContent = e.message;
       }
     }
     try {
@@ -1176,7 +1177,12 @@
     } catch (e) {
       status.textContent = e.message;
     }
-    select.onchange = show;
+    // what one group wrote never stays under the name of another, however slow or broken the connection is
+    select.onchange = () => {
+      list.replaceChildren();
+      status.textContent = '';
+      show();
+    };
     button(root, 'Post to group', async () => {
       try {
         if (!select.value || !message.value.trim()) return;
