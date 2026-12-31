@@ -35,6 +35,8 @@ is('a commentary with a list for each line of the daf follows the lines', dafPla
 is('one that counts through the daf is shown for the daf', dafPlaces('Ritva on Shabbat', daf, daf, [[], [], ['a', 'b'], ['c']]), 'section');
 is('one by chapter or siman does not stand on a daf', [['1a', '1b', '2a'], ['1b', '2a'], ['Text, 1']].map((ids) => dafPlaces('Korban Netanel on Shabbat', daf, ids, [['a']])), ['apart', 'apart', 'apart']);
 is('nor the Rosh where its first chapters are empty', dafPlaces('Rosh on Shevuot', daf, ['2a', '2b'], [[], [], ['a']]), 'apart');
+is('a tractate that does not begin on 2a', dafPlaces('Petach Einayim on Tamid', ['25b', '26a'], ['25b'], [['a']]), 'section');
+is('a book with an introduction, by the number of its main part', dafPlaces('Beur Reuven on Bava Kamma', daf, ['Introduction', 'Text, 3', 'Text, 4'], { Introduction: ['x'], '': [[], [], ['a'], ['b']] }), 'section');
 is('a book that is not a tractate is left to the other rules', dafPlaces('Rashi on Genesis', ['1', '2'], ['1', '2'], [['a']]), null);
 
 const file = path.join(root, 'texts/names.json');
@@ -83,7 +85,7 @@ if (fs.existsSync(file)) {
   ok('the Yachin and the Kaf HaChayim are shown by section', ['Yachin on Mishnah Berakhot', 'Kaf HaChayim on ' + oc].every((t) => book(t).at === 'section'));
   ok('those that follow the lines are left as they were', ['Rashi on Genesis', 'Bartenura on Mishnah Berakhot', 'Metzudat David on Joshua', 'Mesorat HaShas on Tractate Avadim', 'Mesorat HaShas on Tractate Tzitzit', "Gra's Nuschah on Tractate Kallah", "Haggahot R' Yeshaya Berlin on Tractate Semachot"].every((t) => !('at' in book(t))));
   const at = (t) => book(t).at;
-  is('on real tractates', ['Rashi on Yevamot', 'Tosafot on Yevamot', 'Rashbam on Bava Batra', 'Ritva on Yevamot', 'Rashba on Yevamot', 'Korban Netanel on Yevamot', 'Rosh on Yevamot', 'Rosh on Shevuot'].map((t) => at(t) ?? null), [null, null, null, 'section', 'section', 'apart', 'apart', 'apart']);
+  is('on real tractates', ['Rashi on Yevamot', 'Tosafot on Yevamot', 'Rashbam on Bava Batra', 'Ritva on Yevamot', 'Rashba on Yevamot', 'Korban Netanel on Yevamot', 'Rosh on Yevamot', 'Rosh on Shevuot', 'Petach Einayim on Tamid', 'Beur Reuven on Bava Kamma', 'Korban Netanel on Yoma'].map((t) => at(t) ?? null), [null, null, null, 'section', 'section', 'apart', 'apart', 'apart', 'section', 'section', 'apart']);
   if (fs.existsSync(path.join(root, 'texts/commentary-index.json'))) {
     const listed = Object.values(JSON.parse(fs.readFileSync(path.join(root, 'texts/commentary-index.json'), 'utf8'))).flat().map((x) => x.t);
     ok('the daf reader lists none that does not follow the daf, of ' + listed.length, listed.length > 300 && listed.every((t) => at(t) !== 'apart'), listed.filter((t) => at(t) === 'apart').join(', '));

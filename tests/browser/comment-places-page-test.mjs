@@ -73,13 +73,18 @@ try {
   const ritva = flat(sections('Ritva on Yevamot')[2]);
   await show(ritva.length);
   ok('the Ritva is shown for the whole daf, ' + ritva.length, (await drawn()).join() === ritva.join(), String((await drawn()).length));
-  await page.selectOption('#commentSelect', 'Rosh on Yevamot');
+  await page.selectOption('#commentSelect', 'Korban Netanel on Yevamot');
   const link = page.locator('#commentBody a');
   await link.waitFor();
-  ok('the third chapter of the Rosh does not stand on 2a', (await drawn()).length === 0 && /does not follow the daf/.test(await page.locator('#commentBody').innerText()));
+  ok('a book by simanim does not stand on 2a', (await drawn()).length === 0 && /does not follow the daf/.test(await page.locator('#commentBody').innerText()));
   await link.click();
   await page.waitForFunction(() => document.querySelectorAll('.verse, .bk-row').length > 0);
-  ok('and can be opened from there', /Rosh/.test(decodeURIComponent(page.url())) && /Rosh/.test(await page.title()), page.url() + ' ' + (await page.title()));
+  const first = book('Korban Netanel on Yevamot').outline[0].id;
+  ok('and opens at its beginning, ' + first, first !== '2a' && new URL(page.url()).searchParams.get('ref') === first && /Korban Netanel/.test(await page.title()), page.url() + ' ' + (await page.title()));
+  await open('Tamid', 'Talmud', '27b', 'Chidushei Agadot on Tamid');
+  const tamid = flat(sections('Chidushei Agadot on Tamid')[53]);
+  await show(tamid.length);
+  ok('Tamid, which begins on 25b, too', tamid.length > 1 && (await drawn()).join() === tamid.join(), String(tamid.length));
   ok('no script errors', !errors.length, errors.join(' | '));
 } finally {
   await browser?.close();

@@ -136,7 +136,7 @@
     }
     const rec = await lib.book(title);
     return { he: chapters(rec.he)?.[index] ?? null, en: chapters(rec.en)?.[index] ?? null,
-      heV: rec.heV, enV: rec.enV, at: Array.isArray(rec.at) ? rec.at[index] : rec.at };
+      heV: rec.heV, enV: rec.enV, at: Array.isArray(rec.at) ? rec.at[index] : rec.at, first: rec.outline?.[0]?.id };
   };
   // typed links for a book (texts/related/<slug>.json, see scripts/build-related.mjs), or null when there is none
   lib.related = async function (title) {

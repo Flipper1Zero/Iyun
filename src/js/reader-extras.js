@@ -334,7 +334,7 @@
           body.appendChild(el('h3', 'comment-ref', commentatorName(title) + ' on ' + B.displayName));
           body.appendChild(el('p', 'comment-note', 'This commentary has its own order and does not follow the daf.'));
           var link = el('a', null, 'Open it');
-          link.href = 'book.html?name=' + encodeURIComponent(title) + '&category=Talmud';
+          link.href = 'book.html?name=' + encodeURIComponent(title) + '&category=Talmud' + (rec.first ? '&ref=' + encodeURIComponent(rec.first) : ''); // without a ref the reader goes to 2a, here a third chapter
           body.appendChild(link);
           return;
         }

@@ -78,12 +78,16 @@ export function commentPlaces(title, base, he, marks) {
 }
 
 // the outline labels every list on the Talmud by daf, also a book by chapter, whose third chapter would then stand on 2a
-// no tractate has a daf 1, so a 1a or 1b in the outline is a first chapter or siman. the Rosh on Shevuot has nothing in its first two, so the Rosh is named
-export const byDaf = (title, ids) => ids.some((id) => /^\d+[ab]$/.test(id)) && !ids.includes('1a') && !ids.includes('1b') && !/^Rosh on /.test(title);
+// no tractate has a daf 1, so a 1a or 1b in the outline is a first chapter or siman. two books have nothing in their first ones, so the Rosh and the Korban Netanel on it are named
+const isDaf = (id) => /^\d+[ab]$/.test(id);
+export const byDaf = (title, ids) => ids.some(isDaf) && !ids.includes('1a') && !ids.includes('1b') && !/^(Rosh|Korban Netanel) on /.test(title);
 
 // a commentary on a tractate of the Bavli. Rashi and Tosafot have a list for each line, the Ritva and most others count their comments through the daf
 export function dafPlaces(title, baseIds, ids, he) {
-  if (!baseIds.includes('2a') || baseIds.includes('1a')) return null;
-  if (!Array.isArray(he) || !byDaf(title, ids)) return 'apart';
-  return he.some((daf) => Array.isArray(daf) && daf.some(Array.isArray)) ? null : 'section';
+  if (!baseIds.some(isDaf) || baseIds.includes('1a')) return null;
+  // a book with an introduction numbers its main part, "Text, 3" is the third list, which is 2a
+  const labels = ids.map((id) => id.replace(/^Text, (\d+)$/, (_, n) => Math.ceil(n / 2) + (n % 2 ? 'a' : 'b')));
+  const list = sections(he);
+  if (!list || !byDaf(title, labels)) return 'apart';
+  return list.some((daf) => Array.isArray(daf) && daf.some(Array.isArray)) ? null : 'section';
 }
