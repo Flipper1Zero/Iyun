@@ -24,8 +24,26 @@ It gets `{ version, question, evidence: [{ id, place, text }], rules }`, and not
 
 ## When an answer is refused
 
-The whole answer is refused if one part has no source, quotes words that are not in the piece it names, has Hebrew that is not in a cited piece, or names a page or link that was not supplied. The reply is then `{ "status": "abstain", "reason": "..." }`. The same happens when the model is silent for 30 seconds, sends a redirect or sends more than 64 KB.
+The whole answer is refused if one part has no source, quotes words that are not in the piece it names, has Hebrew that is not in a cited piece, or has a link or any number that isn't a cited page of Berakhot. A book named without a number is not caught. The reply is then `{ "status": "abstain", "reason": "..." }`. The same happens when the model is silent for 30 seconds, sends a redirect or sends more than 64 KB.
 
 This proves the quotations, not the explanation. An explanation can still be wrong, so each answer carries a label that it is computer-generated and not reviewed.
 
 Nothing is stored or logged. One tester can ask 30 questions an hour.
+
+## Measuring a model
+
+`IYUN_GOLEM_LOCAL_URL=http://127.0.0.1:8080/answer node scripts/research/golem-eval.mjs --count=100 --seed=1`
+
+It asks questions cut from the bundled Berakhot text, so the right answer is known without anyone's judgment. The same seed always asks the same questions.
+
+| Kind | What is asked | Right |
+|---|---|---|
+| `find` | where five words stand, and the three that follow | the whole quote, only from its own piece |
+| `layer` | the same, ending with the word Gemara, Rashi or Tosafot | the right name too |
+| `page` | what a supplied page says after the words | the whole quote |
+| `wrong-page` | what a page says that was not supplied | no answer |
+| `missing` | words that are in none of the pieces | no answer |
+
+Half of the questions can only be answered with silence. A model passes with 95 of 100, at least 100 questions, and no made-up quotation, page or number. One of those fails it, also when the site would have hidden the answer. The command ends with 0 for a pass, 1 for a fail and 2 when it could not run.
+
+This measures exact sources and silence only. It says nothing about explanations, translation, reasoning or who said what in an argument. Those need questions and answers from qualified people, which don't exist yet. No real model has been measured.
