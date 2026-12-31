@@ -59,7 +59,7 @@
         offline, and sync across your devices when you are signed in.
       </p>
 
-      <nav class="study-workspace-nav" aria-label="Notes workspace"><a href="#notesH">Notes</a><a href="#bookmarks">Bookmarks</a><a href="#words">My words</a><a href="#sheet">Source sheet</a><a href="#publishedSheets">Published sheets</a></nav>
+      <nav class="study-workspace-nav" aria-label="Notes workspace"><a href="#notesH">Notes</a><a href="#bookmarks">Bookmarks</a><a href="#words">My words</a><a href="#sheet">Source sheet</a><a href="#publishedSheets">Published sheets</a><a href="#backup">Study backup</a></nav>
       <section id="noteConflicts" aria-live="polite" hidden></section>
       <section aria-labelledby="notesH">
         <h2 id="notesH">Notes</h2>
@@ -184,6 +184,23 @@
 
       <h2 id="publishedSheets">My published sheets</h2>
       <div id="mySheets"><p class="muted small">Checking your sheets…</p></div>
+
+      <h2 id="backup" tabindex="-1">Study backup</h2>
+      <p class="muted">
+        Your words, study sets, lessons, worksheets, chiddushim, journal, learning plans, tests, flowcharts,
+        teaching board and saved conversations stay in this browser and are not synced. Clearing the browser removes them.
+        Keep a file of them here, or use it to move them to another device.
+      </p>
+      <p class="small muted">
+        Restoring only adds what is missing. It never replaces what is here. Notes, bookmarks and the sheet draft
+        have their own Export and Import at the top. The file is not encrypted, so keep it private.
+      </p>
+      <div class="row">
+        <button class="btn secondary" id="backupSave" type="button">Download a backup</button>
+        <label class="btn secondary backup-pick">Restore from a file<input id="backupFile" class="sr-only" type="file" accept="application/json,.json" /></label>
+      </div>
+      <p id="backupMsg" class="small" role="status" aria-live="polite"></p>
+      <ul id="backupReport" class="small" hidden></ul>
     </main>
     <div data-iy-footer></div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -203,6 +220,8 @@
     <script src="flowchart.js"></script>
     <script src="open-export.js"></script>
     <script src="notes.js"></script>
+    <script src="backup.js"></script>
+    <script src="backup-page.js"></script>
     <script src="pwa.js"></script>
   </body>
 </html>

@@ -1414,3 +1414,12 @@ body.iy.page .page-main p:has(> .btn + .btn) > .btn:not(:first-child) {
   height: 24px;
   vertical-align: middle;
 }
+/* the file field inside the button is hidden from sight, the ring shows where the keyboard is */
+.page .row label.backup-pick {
+  margin: 0;
+  cursor: pointer;
+}
+.backup-pick:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
