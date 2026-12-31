@@ -771,6 +771,9 @@ window.IYUN_CATALOG = {
         "Chochmat Shlomo",
         "Divrey Chamudot",
         "Gilyon HaShas",
+        "Hagahot Chavot Yair",
+        "Hagahot HaBach",
+        "Hagahot MeAlfas Yashan",
         "Korban Netanel",
         "Maadanei Yom Tov",
         "Maharam",
@@ -798,6 +801,16 @@ window.IYUN_CATALOG = {
     {
       "group": "Talmud Yerushalmi",
       "books": [
+        "Beur HaGra on Jerusalem Talmud Bikkurim",
+        "Beur HaGra on Jerusalem Talmud Challah",
+        "Beur HaGra on Jerusalem Talmud Demai",
+        "Beur HaGra on Jerusalem Talmud Kilayim",
+        "Beur HaGra on Jerusalem Talmud Maaser Sheni",
+        "Beur HaGra on Jerusalem Talmud Maasrot",
+        "Beur HaGra on Jerusalem Talmud Orlah",
+        "Beur HaGra on Jerusalem Talmud Peah",
+        "Beur HaGra on Jerusalem Talmud Sheviit",
+        "Beur HaGra on Jerusalem Talmud Terumot",
         "Chiddushei Ridbaz on Jerusalem Talmud Avodah Zarah",
         "Chiddushei Ridbaz on Jerusalem Talmud Bava Batra",
         "Chiddushei Ridbaz on Jerusalem Talmud Bava Kamma",
@@ -1510,6 +1523,9 @@ window.IYUN_CATALOG["Talmud Yerushalmi"] = [
     if (prefix) return (prefix[1] === 'Jerusalem Talmud' || prefix[1] === 'Talmud Yerushalmi' ? 'Yerushalmi' : prefix[1]) + ' ' + title(prefix[2]);
     // the Rif's volumes are stored as Rif Berakhot, without the word on
     if (/^Rif [A-Z]/.test(s)) return 'Rif on ' + title(s.slice(4));
+    // these are on the Rif too, and their own titles do not say so
+    var gloss = /^(Hagahot (?:Chavot Yair|MeAlfas Yashan)) on ([A-Z].*)$/.exec(s);
+    if (gloss) return gloss[1] + ' on Rif on ' + title(gloss[2]);
     var on = s.indexOf(' on ');
     if (on >= 0) return title(s.slice(0,on)) + ' on ' + title(s.slice(on+4));
     return s;
