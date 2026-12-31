@@ -575,7 +575,7 @@ jobs:
       - name: Chapter openings the source does not mark keep every word key
         run: npm run test:chapter-opener
       - name: Search on the daf in Hebrew, a chapter opening mid-amud, readable type on narrow screens, amud totals
-        run: npm run test:audit-reader
+        run: npm run test:audit-reader && npm run test:group-passages
       - name: Header search finds commentaries, Hebrew places, short names and other books by place
         run: npm run test:audit-search
       - name: Signed-in name at once, one theme for site and readers, readable fields, chapter names

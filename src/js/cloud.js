@@ -1141,18 +1141,22 @@
     message.rows = 3;
     message.placeholder = 'Your thought or question…';
     root.append(select, list, message, status);
+    // the servers keep the first 160 characters of a place
+    const place = ref.slice(0, 160);
+    let asked = 0;
     async function show() {
-      list.replaceChildren();
-      if (!select.value) return;
+      const mine = ++asked;
+      if (!select.value) return list.replaceChildren();
       try {
-        const data = await request('rooms/' + select.value + '/messages');
-        data.messages
-          .filter((x) => x.ref === ref)
-          .forEach((item) => {
-            const p = node('p');
-            p.append(node('strong', item.name + ': '), document.createTextNode(item.body));
-            list.append(p);
-          });
+        // asked for by place, the newest 100 of the whole group can all be about other passages
+        const data = await request('rooms/' + select.value + '/messages?ref=' + encodeURIComponent(place));
+        if (mine !== asked) return; // another group was chosen meanwhile
+        list.replaceChildren();
+        data.messages.forEach((item) => {
+          const p = node('p');
+          p.append(node('strong', item.name + ': '), document.createTextNode(item.body));
+          list.append(p);
+        });
         if (!list.children.length) list.append(node('p', 'No messages on this passage yet.'));
       } catch (e) {
         status.textContent = e.message;
@@ -1188,7 +1192,7 @@
     });
     // refresh when a message arrives for the group and passage shown, the cleanup hook is called by study-tools.js and book.js when the panel is torn down
     const listener = (e) => {
-      if (e.detail.roomId === select.value && e.detail.message.ref === ref && root.isConnected)
+      if (e.detail.roomId === select.value && e.detail.message.ref === place && root.isConnected)
         show();
     };
     window.addEventListener('iyun:cloudmessage', listener);

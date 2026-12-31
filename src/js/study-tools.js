@@ -882,24 +882,60 @@
       show();
     });
     content.appendChild(list);
+    var undo = node('div', 'tool-row');
+    undo.setAttribute('role', 'status');
+    content.appendChild(undo);
+    function change(title, edit) {
+      groups = read('iyun.daf.networks.v1', groups); // another tab may have changed the groups
+      edit(groups[title] || (groups[title] = []));
+      write('iyun.daf.networks.v1', groups);
+      show();
+    }
+    function same(x, y) {
+      return JSON.stringify(x) === JSON.stringify(y);
+    }
+    // a passage is kept with its daf, a bare number is from before that and nobody knows which daf it was on, so it is not opened and not guessed
+    function entry(title, item) {
+      var known = !!item && typeof item === 'object' && typeof item.id === 'string' && Number.isSafeInteger(item.segment),
+        line = node('div', 'tool-row group-passage'),
+        name = known ? dafRef(item.id) + ' · ' + (typeof item.text === 'string' ? item.text : '') : 'Saved without its daf, line ' + (Number(item) + 1 || '?');
+      list.appendChild(line);
+      if (known && item.id === currentId())
+        button(line, name, function () {
+          reader.goSegment(item.segment);
+          closeTool();
+        });
+      else if (known) {
+        var link = node('a', null, name), at = /^(.*) (\S+)$/.exec(dafRef(item.id));
+        link.href = 'gemara.html?tractate=' + encodeURIComponent(item.tractate || at[1]) + '&daf=' + encodeURIComponent(at[2]) + '&phrase=' + (item.segment + 1);
+        line.appendChild(link);
+      } else line.appendChild(node('span', null, name));
+      var remove = button(line, 'Remove', function () {
+        change(title, function (g) {
+          var i = g.findIndex(function (x) { return same(x, item); });
+          if (i >= 0) g.splice(i, 1);
+        });
+        undo.replaceChildren(node('span', null, 'Removed from ' + title + '.'));
+        button(undo, 'Undo', function () {
+          change(title, function (g) {
+            if (!g.some(function (x) { return same(x, item); })) g.push(item);
+          });
+          undo.replaceChildren();
+        }).focus();
+      });
+      remove.setAttribute('aria-label', 'Remove ' + name + ' from ' + title);
+    }
     function show() {
       list.replaceChildren();
       Object.keys(groups).forEach(function (title) {
-        var heading = node('h3', null, title);
-        list.appendChild(heading);
+        list.appendChild(node('h3', null, title));
         button(list, 'Add current passage', function () {
-          groups = read('iyun.daf.networks.v1', groups);
-          if (!groups[title]) groups[title] = [];
-          if (groups[title].indexOf(currentSegment()) < 0) groups[title].push(currentSegment());
-          write('iyun.daf.networks.v1', groups);
-          show();
-        });
-        groups[title].forEach(function (index) {
-          button(list, snippet(index), function () {
-            reader.goSegment(index);
-            closeTool();
+          var item = { id: currentId(), tractate: window.IYUN_TRACTATE || 'Berakhot', segment: currentSegment(), text: snippet(currentSegment()) };
+          change(title, function (g) {
+            if (!g.some(function (x) { return x && x.id === item.id && x.segment === item.segment; })) g.push(item);
           });
         });
+        groups[title].forEach(function (item) { entry(title, item); });
       });
     }
     show();
