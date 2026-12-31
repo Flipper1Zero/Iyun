@@ -62,6 +62,29 @@ try {
   const open = (await S1.call('POST', 'sheets', { title: 'o', blocks, allowQuestions: true })).json.id;
   await S2.call('POST', 'sheets/' + open + '/questions', { body: 'open?' });
   ok('a sheet outside a class still shows names to its author', (await S1.call('GET', 'sheets/' + open + '/questions')).json.questions[0].name === S2.name);
+
+  // the classmates are told when an account is deleted, here b/c this test already has a worker and a class
+  const stop = new AbortController(), stream = await fetch(base + '/api/events', { headers: { cookie: S1.cookie }, signal: stop.signal });
+  let heard = '';
+  (async () => {
+    const text = new TextDecoder();
+    for await (const part of stream.body) heard += text.decode(part, { stream: true });
+  })().catch(() => {});
+  const hears = async (type) => {
+    for (let i = 0; i < 25; i++) {
+      if (heard.split('\n\n').some((e) => e.includes('event: ' + type) && e.includes(room.id))) return true;
+      await wait(200);
+    }
+    return false;
+  };
+  await wait(500);
+  heard = '';
+  ok('a student deletes their account', (await S2.call('DELETE', 'account', { password: 'password-stutwo' })).status === 200);
+  ok('the class is told that a member left', await hears('roomchange'), heard);
+  ok('and not that the class is gone', !heard.includes('roomgone'), heard);
+  ok('the teacher deletes their account', (await T.call('DELETE', 'account', { password: 'password-teach' })).status === 200);
+  ok('the class is told that it is gone', await hears('roomgone'), heard);
+  stop.abort();
 } finally {
   w.kill('SIGKILL');
   await wait(300);

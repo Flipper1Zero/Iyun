@@ -299,8 +299,9 @@
     return (c && c.sched && c.sched.last_review) || '';
   }
   // the last time the learner made, reworded or brought back a card
+  // a card brought in from the old study tools carries the time of the move, not of the making, a second device that moves the same old card later would otherwise bring back a deleted one
   function lastKept(c) {
-    return [c.created, c.edited, c.restored].filter(function (t) { return typeof t === 'string'; }).sort().pop() || '';
+    return [c.legacy ? '' : c.created, c.edited, c.restored].filter(function (t) { return typeof t === 'string'; }).sort().pop() || '';
   }
   function withWording(c, from) {
     if (String(from.edited || '') <= String(c.edited || '')) return c;
