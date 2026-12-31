@@ -182,7 +182,7 @@ jobs:
       - name: Local Worker and R2 release checks
         run: node tests/integration/worker-release-test.mjs
       - name: Notes sync rules and engine
-        run: npm run test:notes-sync && npm run test:item-merge && npm run test:tab-saves
+        run: npm run test:notes-sync && npm run test:backup && npm run test:item-merge && npm run test:tab-saves
       - name: Sheet question names on the worker
         run: npm run test:worker-sheet-questions
       - name: Who may do what on the worker, signed out, outsider, student, teacher
@@ -442,7 +442,7 @@ jobs:
         run: npm run test:build-integrity
       - name: Notes (folders, tags, search, export and import)
         if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
-        run: npm run test:notes
+        run: npm run test:notes && npm run test:backup-page
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
