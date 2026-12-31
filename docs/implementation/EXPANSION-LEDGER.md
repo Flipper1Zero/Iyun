@@ -28,15 +28,18 @@ Main `7f6988d3`, live 2026-12-31. Local build: 2,161 books shipped, 217 withheld
 | Masoret HaShas, Torah Or, Hagahos HaBach and HaGra | Not started | | Find a licensed source |
 | Golem, model on the same computer | #362 at `321aed31`, in #366, off by default | 9 of 9 passed. 77 checks with a stand-in, no real model asked | Owner review. A page and more tractates later |
 | Shiur player, made-up sample only | #365 at `6e9aa9c2`, in #366, off by default | 9 of 9 passed. The sample's word keys match a full build. [Evaluation](SHIUR-EVALUATION.md) | Owner review. Upload, queue and storage wait for permission, consent and review rules |
-| All of the above joined | #366 at `a1d500c7` | 9 of 9 passed | Owner review |
+| All drafts #361 to #378 joined, with the ledger and the registry | #366 at `64fd08ca` | The new unit and browser suites pass locally, hosted checks running. 9 of 9 passed at `a1d500c7`, before the study drafts were added | Final audit is running |
 | Golem evaluation | #368 at `686d4816`, in #366 | 9 of 9 passed. No real model measured | A model on a tester's computer |
-| Study sets kept at sign-in | #369 at `ffaa8dd3` | 9 of 9 passed. **The live site loses sets made signed out** | Owner review |
-| Research registry and task queue | #370 at `c09ea78e` | 9 of 9 passed. 2,188 candidates, each with a disposition | Owner review |
-| Study backup | #371 at `d2367677` | 9 of 9 passed | Owner review |
-| Search without nikud | #372 at `849b067c` | 9 of 9 passed. **The live site drops the maqaf with Nikud off** | Independent review is running |
-| Group passages and discussion | #373 at `1982a99b` | 9 of 9 passed | Independent review is running |
-| Collections list | #374 | One real failure (blocked storage) fixed, hosted checks running again | Independent review is running |
-| Deleted old cards, account deletion told to groups | #375 at `326ed829` | Hosted checks running | Independent review |
+| Study sets kept at sign-in | #369 at `ffaa8dd3`, in #366 | 9 of 9 passed. **The live site loses sets made signed out** | Owner review |
+| Research registry and task queue | #370, in #366 | 9 of 9 passed at `c09ea78e`, only the queue changed since. 2,188 candidates, each with a disposition | Owner review |
+| Study backup | #371 at `d2367677`, in #366 | 9 of 9 passed | Owner review |
+| Search without nikud | #372 at `849b067c`, in #366 | 9 of 9 passed. Checked by a second agent, no faults. **The live site drops the maqaf with Nikud off** | Owner review |
+| Group passages and discussion | #373 at `cab01d38`, in #366 | A second agent found faults, all fixed. Hosted checks running | Owner review |
+| Collections list | #374 at `49b25126`, in #366 | A second agent found faults, all fixed. Hosted checks running | Owner review |
+| Deleted old cards, account deletion told to groups | #375 at `ea2ebe36`, in #366 | A second agent found one rare case, accepted: an old card deleted, then made again by hand, can go once more when a second device moves its old copy. Hosted checks running | Owner review |
+| Chumash and Mishnah offline | #376, in #366 | A second agent found that a page saved before a release could be shown after it, fixed. Hosted checks running | Owner review. Safari and a real phone not checked |
+| Copies set aside at sign-in | #377 at `a8de9bf9`, on top of #369, in #366 | 10 account and 10 browser checks pass locally | Independent review is running |
+| Learned chapters | #378, on top of #376, in #366 | 7 unit and 12 browser checks pass locally | Independent review is running |
 
 The conflicts between these drafts are resolved in #366. #364 and #363 both change the margin importer.
 
