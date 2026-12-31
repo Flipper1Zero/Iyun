@@ -46,7 +46,8 @@
       return false;
     }
     try {
-      localStorage.setItem(key, JSON.stringify(value));
+      if (window.IYUN_ITEMS) window.IYUN_ITEMS.save(key, JSON.stringify(value));
+      else localStorage.setItem(key, JSON.stringify(value));
       return true;
     } catch (e) {
       toast('Could not save (storage is full or blocked).');

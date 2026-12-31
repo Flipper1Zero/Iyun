@@ -182,7 +182,7 @@ jobs:
       - name: Local Worker and R2 release checks
         run: node tests/integration/worker-release-test.mjs
       - name: Notes sync rules and engine
-        run: npm run test:notes-sync && npm run test:item-merge
+        run: npm run test:notes-sync && npm run test:item-merge && npm run test:tab-saves
       - name: Sheet question names on the worker
         run: npm run test:worker-sheet-questions
       - name: Who may do what on the worker, signed out, outsider, student, teacher

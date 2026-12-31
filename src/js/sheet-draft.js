@@ -37,7 +37,8 @@
     if (!store || !validBlocks(blocks) || !status.ok || (blocks.length > MAX_BLOCKS && blocks.length > status.blocks.length)) return false;
     if (base && items) blocks = items.merge(DRAFT_KEY, status.blocks, blocks, items.slim(DRAFT_KEY, base), { mine: true }).value;
     try {
-      store.setItem(DRAFT_KEY, JSON.stringify(blocks));
+      if (items && items.save) items.save(DRAFT_KEY, JSON.stringify(blocks));
+      else store.setItem(DRAFT_KEY, JSON.stringify(blocks));
       return true;
     } catch (e) {
       return false;

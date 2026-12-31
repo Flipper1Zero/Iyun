@@ -1,4 +1,4 @@
-// item-level merge for stored values that hold many small things (highlighted words, marks, punctuation, collections, the sheet draft), see docs/NOTES-SYNC.md, a stored value is split into items, two copies are joined against what both started from, and only a real clash (the same item changed in both) is reported so both versions can be kept, the pages, server.js and the worker all use this file, the merge has no dom and no storage, the field helper at the end is only for pages
+// item-level merge for stored values that hold many small things (highlighted words, marks, punctuation, collections, the sheet draft), see docs/NOTES-SYNC.md, a stored value is split into items, two copies are joined against what both started from, and only a real clash (the same item changed in both) is reported so both versions can be kept, the pages, server.js and the worker all use this file, the merge has no dom and no storage, the field and save helpers at the end are only for pages
 (function (root) {
   'use strict';
   var BOOK = /^iyun\.book\..+\.[^.]+\.(marks|punctuation|collections|media|networks|chavruta)$/;
@@ -29,9 +29,14 @@
   function plain(o) {
     return !!o && typeof o === 'object' && !Array.isArray(o);
   }
+  // bookmarks reach the account through their own record (progress.js), here they are only joined between tabs
+  var TAB_SHAPES = { 'iyun.daf.bm': 'list', 'iyun.book.bookmarks': 'list', 'iyun.bm.state.v1': 'map1' };
+  function kind(key) {
+    return shapeOf(key) || (Object.prototype.hasOwnProperty.call(TAB_SHAPES, key) ? TAB_SHAPES[key] : null);
+  }
   // true when the value has the shape its key should have, anything else is left to the plain whole-value path so nothing in it is dropped
   function valid(key, v) {
-    var s = shapeOf(key);
+    var s = kind(key);
     if (s === 'list') return Array.isArray(v);
     if (s === 'text') return typeof v === 'string';
     if (s === 'one') return v !== null && v !== undefined;
@@ -60,7 +65,7 @@
   }
   // a stored value as a Map id -> { v, f }, in order, a list entry is known by its content (the second copy of the same entry is #1), so two devices that add different entries never clash
   function items(key, value) {
-    var out = new Map(), s = shapeOf(key);
+    var out = new Map(), s = kind(key);
     if (!valid(key, value)) return out;
     function list(prefix, arr) {
       var seen = Object.create(null);
@@ -86,7 +91,7 @@
   }
   // items back into the stored value
   function build(key, map) {
-    var s = shapeOf(key), out;
+    var s = kind(key), out;
     if (s === 'text') return map.has('') ? map.get('').v : '';
     if (s === 'one') return map.has('') ? map.get('').v : null;
     if (s === 'list') return Array.from(map.values(), function (x) { return x.v; });
@@ -109,7 +114,7 @@
     return out;
   }
   function isList(key) {
-    var s = shapeOf(key);
+    var s = kind(key);
     return s === 'list' || s === 'lists';
   }
   // did the entries both sides know end up in another order
@@ -195,7 +200,7 @@
   }
   // a save as the servers do it: what is stored, what came in, and the delta that came with it, null when this key or these values are not merged item by item
   function mergeSave(key, saved, incoming, d) {
-    if (!plain(d) || !valid(key, incoming)) return null;
+    if (!plain(d) || !shapeOf(key) || !valid(key, incoming)) return null;
     if (saved === null || saved === undefined || !valid(key, saved)) return { value: incoming, clashes: [] };
     return merge(key, saved, incoming, d.all ? null : baseOf(key, incoming, d), { moved: !d.all && d.o === 1 });
   }
@@ -310,9 +315,134 @@
     return { load: load, refresh: refresh };
   }
 
+  // two tabs that save in the same instant: a tab may not see the other's write yet, so the whole value it stores puts the other's change back to how it was, so each save also tells the other tabs what it started from and what it wrote, and once storage has settled every tab checks that all of those changes are in it
+  var KEEP = 10000, // how long a save is remembered, in ms
+    QUIET = 80, // no save for this long means storage has had time to reach every tab
+    AGAIN = 500,
+    OLD = 2000; // every tab has heard of a save by now
+  var log = Object.create(null), timers = Object.create(null), me = Math.random().toString(36).slice(2), lastAt = 0, channel;
+  function joined(key) {
+    return /^(list|lists|map1|map2)$/.test(kind(key) || '');
+  }
+  function owner() {
+    return root.localStorage.getItem('iyun.cloud.owner');
+  }
+  function parse(key, raw) {
+    try {
+      var v = JSON.parse(raw);
+      return valid(key, v) ? v : undefined;
+    } catch (e) {
+      return undefined;
+    }
+  }
+  // the saves in the order they were made
+  function remember(e) {
+    var list = (log[e.key] = log[e.key] || []), i = list.length;
+    e.got = Date.now();
+    while (i && (list[i - 1].at > e.at || (list[i - 1].at === e.at && list[i - 1].by > e.by))) i--;
+    list.splice(i, 0, e);
+    if (isList(e.key)) for (i = list.length - 1; i > 0; i--) if (e.got - list[i].got > OLD) fold(e.key, list, i);
+  }
+  // long typing in one block becomes one save, only once nothing made in between can still arrive, the joined save keeps what was removed on the way b/c another tab may have stored that step
+  function fold(key, list, i) {
+    var a = list[i - 1], b = list[i];
+    if (a.by !== b.by || a.owner !== b.owner) return;
+    var was = slim(key, a.value), now = slim(key, b.value), base = Object.assign(Object.create(null), a.base);
+    if (canon(was) !== canon(b.base)) return;
+    Object.keys(was).forEach(function (id) { if (now[id] === undefined) base[id] = was[id]; });
+    Object.keys(now).forEach(function (id) { if (was[id] === undefined) delete base[id]; });
+    b.base = base;
+    list.splice(i - 1, 1);
+  }
+  function later(key, ms) {
+    if (!timers[key]) timers[key] = root.setTimeout(function () {
+      timers[key] = 0;
+      check(key);
+    }, ms);
+  }
+  function forget(key) {
+    delete log[key];
+  }
+  function check(key) {
+    if (!log[key]) return;
+    var now = Date.now(), who = owner(), raw = root.localStorage.getItem(key), stored = raw === null ? undefined : parse(key, raw);
+    // a value that was taken away (sign-out, account change, delete my data) is never brought back
+    if (stored === undefined) return forget(key);
+    var list = (log[key] = log[key].filter(function (e) { return e.owner === who; }));
+    // forgotten oldest first: a removal must not be forgotten before the save that added the item
+    while (list.length && now - list[0].got >= KEEP) list.shift();
+    if (!list.some(function (e) { return e.by !== list[0].by; })) {
+      if (!list.length) forget(key);
+      return;
+    }
+    if (list.some(function (e) { return now - e.got < QUIET; })) return later(key, QUIET);
+    var want = list.reduce(function (v, e) { return merge(key, v, e.value, e.base, { mine: true }).value; }, stored);
+    if (canon(slim(key, want)) !== canon(slim(key, stored))) {
+      try {
+        root.localStorage.setItem(key, JSON.stringify(want));
+      } catch (e) {
+        return;
+      }
+      // the page shows it the way it shows any change from another tab
+      root.dispatchEvent(new root.StorageEvent('storage', { key: key, oldValue: raw, newValue: JSON.stringify(want), storageArea: root.localStorage }));
+    }
+    later(key, AGAIN);
+  }
+  function listen() {
+    if (channel !== undefined) return;
+    channel = null;
+    try {
+      channel = new root.BroadcastChannel('iyun.saves');
+      channel.onmessage = function (m) {
+        var e = m.data;
+        if (!e || !joined(e.key) || !valid(e.key, e.value) || !plain(e.base) || typeof e.at !== 'number') return;
+        lastAt = Math.max(lastAt, e.at); // a save made after hearing of this one counts as later
+        remember(e);
+        later(e.key, QUIET);
+      };
+      root.addEventListener('storage', function (ev) {
+        if (ev.key === null) log = Object.create(null);
+        else if (ev.newValue === null) forget(ev.key);
+        else if (log[ev.key]) later(ev.key, QUIET);
+      });
+    } catch (e) {} // without the channel a save works as before, only this check is missing
+  }
+  // stores a value a page has just read and changed, throws when storage is full or blocked like setItem does
+  function save(key, text) {
+    var store = root.localStorage;
+    if (!joined(key)) return store.setItem(key, text);
+    var was = store.getItem(key);
+    store.setItem(key, text);
+    listen();
+    if (!channel || was === text) return;
+    var value = parse(key, text), old = was === null ? undefined : parse(key, was);
+    // what was there could not be read, so there is nothing to compare with
+    if (value === undefined || (was !== null && old === undefined)) return forget(key);
+    var base = slim(key, old);
+    if (!isList(key)) {
+      // a map is as large as everything ever marked, only what changed is sent
+      var d = delta(key, value, base), now = items(key, value), part = new Map();
+      if (!d) return;
+      base = Object.create(null);
+      Object.keys(d.c).forEach(function (id) {
+        if (d.c[id] !== null) base[id] = d.c[id];
+        if (now.has(id)) part.set(id, now.get(id));
+      });
+      value = build(key, part);
+    }
+    lastAt = Math.max(Date.now(), lastAt + 1);
+    var e = { key: key, at: lastAt, by: me, owner: owner(), base: base, value: value };
+    remember(e);
+    try {
+      channel.postMessage({ key: key, at: e.at, by: me, owner: e.owner, base: base, value: value });
+    } catch (err) {}
+    later(key, QUIET);
+  }
+  if (root.document && root.BroadcastChannel) listen();
+
   var api = {
     shapeOf: shapeOf, valid: valid, canon: canon, items: items, build: build, slim: slim, delta: delta, merge: merge, mergeSave: mergeSave, settle: settle, put: put,
-    mergeText: mergeText, DIVIDER: DIVIDER, field: field, changed: changed,
+    mergeText: mergeText, DIVIDER: DIVIDER, field: field, changed: changed, save: save,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.IYUN_ITEMS = api;

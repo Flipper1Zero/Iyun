@@ -90,7 +90,20 @@ Every write reads what is stored first, and open tabs follow the `storage` event
 * On the notes page the sheet draft is redrawn when the reader leaves the box they are typing in.
 * A sync that brings something in does not reload the page while a field has the focus or a phrase note is open.
 
+### Two saves in the same instant
+
+A browser can show one tab's write to another a moment late. The second tab then stores the whole value without the first one's change. `save` in `src/js/item-merge.js` covers this for highlights, marks, punctuation, collections, media, groups, private discussion drafts, the sheet draft, the folders and tags of notes, and bookmarks:
+
+* Each save tells the other tabs what it started from and what it wrote, over the `iyun.saves` channel. Nothing leaves the browser.
+* When no tab has saved for 80 ms and two tabs saved within the last 10 seconds, each tab joins those saves again in the order they were made. It writes only if something is missing or a removed item is back.
+* The same item changed in both tabs keeps the later save. Two wordings of one sheet block both stay.
+* A value that was taken away, or that belongs to another account, is never brought back.
+* The order of a list is not repaired, only what is in it.
+
 ## Known limits
+
+* The writing page keeps one document, so two tabs that write in it in the same instant keep the later save.
+* In a browser without `BroadcastChannel` two saves in the same instant can still keep only one.
 
 * An older page still replaces a whole key of marks or collections when it saves.
 * Clashes in marks are listed only on the device that found them.

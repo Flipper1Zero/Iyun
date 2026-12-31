@@ -55,7 +55,8 @@
   }
   function write(k, v) {
     try {
-      localStorage.setItem(k, JSON.stringify(v));
+      if (window.IYUN_ITEMS) window.IYUN_ITEMS.save(k, JSON.stringify(v));
+      else localStorage.setItem(k, JSON.stringify(v));
     } catch {
       /* blocked or full, the choice just wont be remembered */
     }

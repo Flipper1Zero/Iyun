@@ -152,7 +152,9 @@
   function writeStored(k, v) {
     if (new URLSearchParams(location.search).get('tour') === '1') return;
     try {
-      localStorage.setItem(k, JSON.stringify(v));
+      // save also covers another tab saving in the same instant (item-merge.js)
+      if (window.IYUN_ITEMS) window.IYUN_ITEMS.save(k, JSON.stringify(v));
+      else localStorage.setItem(k, JSON.stringify(v));
       delete unstored[k];
     } catch (e) {
       unstored[k] = true;

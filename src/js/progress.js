@@ -245,7 +245,10 @@
     if (!BM_LISTS[kind] || !id) return;
     var rec = cleanBm(readJson(storage, BM_KEY, {}));
     rec[kind + ':' + id] = [now || Date.now(), on ? 1 : 0];
-    storage.setItem(BM_KEY, JSON.stringify(rec));
+    // in a page, save also covers another tab saving in the same instant (item-merge.js)
+    var items = typeof window !== 'undefined' && window.IYUN_ITEMS;
+    if (items && items.save && storage === window.localStorage) items.save(BM_KEY, JSON.stringify(rec));
+    else storage.setItem(BM_KEY, JSON.stringify(rec));
   }
   // rebuilds both lists from the record (bookmarks that are in a list but not in the record yet count as added long ago), returns true when a list changed, so a page that is open can reload
   function reconcileBookmarks(storage) {

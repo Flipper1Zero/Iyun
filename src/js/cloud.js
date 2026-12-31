@@ -159,7 +159,7 @@
     if (useOther) {
       const now = itemValue(c.key, localStorage.getItem(c.key));
       if (now === undefined) throw Error('This item is no longer on this device.');
-      localStorage.setItem(c.key, JSON.stringify(M().put(c.key, now, c.id, c.other)));
+      M().save(c.key, JSON.stringify(M().put(c.key, now, c.id, c.other)));
       M().changed(c.key);
     }
     list.splice(index, 1);

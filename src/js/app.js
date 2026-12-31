@@ -42,7 +42,8 @@
   // a failed save is ignored, the marks stay on screen for this visit
   function save(key, val) {
     try {
-      localStorage.setItem(key, JSON.stringify(val));
+      if (window.IYUN_ITEMS) window.IYUN_ITEMS.save(key, JSON.stringify(val));
+      else localStorage.setItem(key, JSON.stringify(val));
     } catch (e) {
       /* storage full or blocked */
     }
