@@ -142,6 +142,7 @@ const jsFiles = Object.freeze([
   'notes-aside.js',
   'notes.js',
   'offline-packs.js',
+  'chapters.js',
   'open-export.js',
   'oshb-align.js',
   'oshb-card.js',

@@ -188,6 +188,7 @@ var PRECACHE = [
   'search-list.js',
   'daf-search.js',
   'offline-packs.js',
+  'chapters.js',
   'open-export.js',
   'daf-live.js',
   'fonts/fonts.css',

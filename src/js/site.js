@@ -435,8 +435,30 @@
     detail.append(back, edition, flourish, title, flourish.cloneNode(true), sections, note);
     return { detail, edition, sections, note };
   }
-  // one heading and its grid of links, a directory entry links to whole books, otherwise to sections of this book, in a tractate the learned amudim are marked, and in checklist mode the cells turn into buttons that mark an amud learned (or not) instead of opening it
-  function sectionBlock(part, book, group, directory, checklist, he, named) {
+  // what can be marked learned in an open book: amudim of a tractate, or chapters of a tanach or mishnah book, null for everything else
+  function learnedMarks(book, canonical, directory, groups) {
+    if (directory) return null;
+    if (category === 'Talmud' && progress) {
+      const tractate = progress.titleFor(book);
+      return {
+        title: tractate, unit: 'amudim', last: progress.last(),
+        isLearned: (ref) => progress.isLearned(tractate, ref),
+        toggle: (ref) => !!progress.toggle(tractate, ref).learned[ref],
+        summary: () => progress.summary(tractate),
+      };
+    }
+    const chapters = window.IYUN_CHAPTERS;
+    if (!chapters || !canonical || !['Tanach', 'Mishnah'].includes(category) || / on /.test(canonical)) return null;
+    const refs = groups.flatMap((part) => part.refs);
+    return {
+      title: showTitle(book), unit: 'chapters', last: null,
+      isLearned: (ref) => chapters.isLearned(canonical, ref),
+      toggle: (ref) => chapters.toggle(canonical, ref),
+      summary: () => chapters.summary(canonical, refs),
+    };
+  }
+  // one heading and its grid of links, a directory entry links to whole books, otherwise to sections of this book, the learned ones are marked, and in checklist mode the cells turn into buttons that mark one learned (or not) instead of opening it
+  function sectionBlock(part, book, group, directory, checklist, he, named, marks) {
     const block = document.createElement('section');
     block.className = 'detail-section';
     const h = document.createElement('h3');
@@ -444,20 +466,23 @@
     block.append(h);
     const grid = document.createElement('div');
     grid.className = 'detail-grid' + (directory ? ' volumes' : '');
-    const tractate =
-      !directory && category === 'Talmud' && progress ? progress.titleFor(book) : null;
     part.refs.forEach((ref) => {
-      const learned = !!tractate && progress.isLearned(tractate, ref);
+      const learned = !!marks && marks.isLearned(ref);
       let cell;
-      if (checklist && tractate) {
+      if (checklist && marks) {
         cell = document.createElement('button');
         cell.type = 'button';
+        cell.dataset.ref = ref;
         cell.setAttribute('aria-pressed', String(learned));
         cell.onclick = () => {
-          const on = progress.toggle(tractate, ref).learned[ref];
-          cell.setAttribute('aria-pressed', String(!!on));
-          cell.classList.toggle('learned', !!on);
-          updateDetailProgress(tractate);
+          const on = marks.toggle(ref);
+          // a chapter that ends one portion and opens the next is shown in both
+          document.querySelectorAll('#libraryBody .detail-grid button').forEach((b) => {
+            if (b.dataset.ref !== ref) return;
+            b.setAttribute('aria-pressed', String(on));
+            b.classList.toggle('learned', on);
+          });
+          updateDetailProgress(marks);
         };
       } else {
         cell = document.createElement('a');
@@ -479,9 +504,8 @@
     block.append(grid);
     return block;
   }
-  // summary line at the top of a tractate: a bar, a count, a resume link and the checklist switch
-  function detailProgress(tractate, total, onChecklist) {
-    progress.setTotal(tractate, total);
+  // summary line at the top of a book: a bar, a count, a resume link and the checklist switch
+  function detailProgress(marks, onChecklist) {
     const box = document.createElement('div');
     box.className = 'detail-progress';
     box.id = 'detailProgress';
@@ -490,7 +514,7 @@
     const track = document.createElement('span');
     track.className = 'progress-mini wide';
     track.setAttribute('role', 'progressbar');
-    track.setAttribute('aria-label', tractate + ' progress');
+    track.setAttribute('aria-label', marks.title + ' progress');
     track.setAttribute('aria-valuemin', '0');
     track.setAttribute('aria-valuemax', '100');
     track.append(document.createElement('span'));
@@ -499,7 +523,7 @@
     toggle.className = 'detail-checklist';
     toggle.setAttribute('aria-pressed', 'false');
     toggle.textContent = 'Checklist';
-    toggle.title = 'Mark amudim as learned by hand';
+    toggle.title = 'Mark ' + marks.unit + ' as learned by hand';
     toggle.onclick = () => {
       const on = toggle.getAttribute('aria-pressed') !== 'true';
       toggle.setAttribute('aria-pressed', String(on));
@@ -507,8 +531,8 @@
       onChecklist(on);
     };
     box.append(track, text, toggle);
-    const last = progress.last();
-    if (last && last.title === tractate) {
+    const last = marks.last;
+    if (last && last.title === marks.title) {
       const resume = document.createElement('a');
       resume.className = 'detail-resume';
       resume.href = progress.href(last.title, last.daf);
@@ -517,12 +541,12 @@
     }
     return box;
   }
-  function updateDetailProgress(tractate) {
+  function updateDetailProgress(marks) {
     const box = $('detailProgress');
     if (!box) return;
-    const sum = progress.summary(tractate);
+    const sum = marks.summary();
     box.querySelector('.detail-progress-text').textContent =
-      sum.learned + ' of ' + sum.total + ' amudim learned · ' + sum.percent + '%';
+      sum.learned + ' of ' + sum.total + ' ' + marks.unit + ' learned · ' + sum.percent + '%';
     const track = box.querySelector('.progress-mini');
     track.setAttribute('aria-valuenow', String(sum.percent));
     track.firstChild.style.width = sum.percent + '%';
@@ -543,12 +567,15 @@
           'This title is unavailable here because it is not in the open text library.';
         return;
       }
+      const groups = result.directory ? result.groups : result.groups.flatMap(window.IYUN_NAV.partsOf);
+      let marks = null;
       const drawSections = (checklist) =>
         panel.sections.replaceChildren(
-          ...(result.directory ? result.groups : result.groups.flatMap(window.IYUN_NAV.partsOf)).map((part) =>
-            sectionBlock(part, book, group, result.directory, checklist, result.he, result.canonical)
+          ...groups.map((part) =>
+            sectionBlock(part, book, group, result.directory, checklist, result.he, result.canonical, marks)
           )
         );
+      marks = learnedMarks(book, result.canonical, result.directory, groups);
       drawSections(false);
       if (category === 'Talmud' && !result.directory && progress) {
         // progress is saved under the library's title, which needs the name list
@@ -556,10 +583,18 @@
         if (selected !== book) return;
         const tractate = progress.titleFor(book),
           total = new Set(result.groups.flatMap((part) => part.refs)).size; // an amud where one chapter ends and the next opens is listed under both
-        panel.sections.before(detailProgress(tractate, total, drawSections));
-        updateDetailProgress(tractate);
+        progress.setTotal(tractate, total);
+        // the name list may have changed the title the marks are under
+        marks = learnedMarks(book, result.canonical, false, groups);
+        drawSections(false);
+        panel.sections.before(detailProgress(marks, drawSections));
+        updateDetailProgress(marks);
         if (window.IYUN_PACKS) panel.sections.before(window.IYUN_PACKS.control(tractate));
-      } else if (result.canonical && window.IYUN_PACKS && window.IYUN_PACKS.supported) {
+      } else if (marks) {
+        panel.sections.before(detailProgress(marks, drawSections));
+        updateDetailProgress(marks);
+      }
+      if (category !== 'Talmud' && result.canonical && window.IYUN_PACKS && window.IYUN_PACKS.supported) {
         // a chumash or mishnah book can be saved too, any other title has no pack and nothing is shown
         const packs = await window.IYUN_PACKS.list().catch(() => null);
         if (selected !== book) return;
