@@ -338,6 +338,15 @@
     document.body.append(dialog);
     dialog.showModal();
   }
+  // a copy that could not be joined goes to the first free place, <slot>.guest, then <slot>.2.guest and so on, a second clash must neither replace the first copy nor stop the sign-in
+  function keepAside(slot, value) {
+    for (let n = 1; ; n++) {
+      const at = slot + (n > 1 ? '.' + n : '') + '.guest',
+        had = localStorage.getItem(at);
+      if (had === value) return;
+      if (had == null) return localStorage.setItem(at, value);
+    }
+  }
   // guest data kept aside because the person declined to add it to an account: merged with anything already set aside, never overwritten
   function setAsideGuest(k) {
     const v = localStorage.getItem(k),
@@ -346,7 +355,7 @@
     try {
       const had = localStorage.getItem(slot);
       const merged = had == null || had === v ? { value: v } : mergePrivate(k, had, v);
-      if (merged.spill != null) return false;
+      if (merged.spill != null) keepAside(slot, merged.spill);
       localStorage.setItem(slot, merged.value);
       localStorage.removeItem(k);
       return true;
@@ -360,7 +369,7 @@
       all = [];
     for (let i = 0; i < localStorage.length; i++) all.push(localStorage.key(i));
     all.forEach((s) => {
-      if (!s || !s.startsWith(pre)) return;
+      if (!s || !s.startsWith(pre) || s.endsWith('.guest')) return;
       const k = s.slice(pre.length),
         mine = localStorage.getItem(s),
         live = localStorage.getItem(k);
@@ -400,7 +409,19 @@
     }
     if (typeof a === 'number' && typeof b === 'number') return { value: JSON.stringify(Math.max(a, b)) };
     const obj = (x) => x && typeof x === 'object' && !Array.isArray(x);
-    if (obj(a) && obj(b)) return { value: JSON.stringify({ ...b, ...a }) };
+    // study sets are a list inside an object, joining only the object would keep one side's list and lose the other's
+    if (key === 'iyun.sets.v1' && obj(a) && obj(b) && Array.isArray(a.sets) && Array.isArray(b.sets)) {
+      const mineById = new Map(a.sets.map((x) => [x && x.id, JSON.stringify(x)]));
+      const value = JSON.stringify({ ...b, ...a, sets: a.sets.concat(b.sets.filter((x) => x && !mineById.has(x.id))) });
+      // the same set changed on both sides, the account's stays in use and the other copy is kept aside
+      return b.sets.some((x) => x && mineById.has(x.id) && mineById.get(x.id) !== JSON.stringify(x)) ? { value, spill: guest } : { value };
+    }
+    if (obj(a) && obj(b)) {
+      const value = JSON.stringify({ ...b, ...a });
+      // two different charts of one passage cannot be joined, so the second is kept aside too
+      const clash = key === 'iyun.workspace.flow.v1' && Object.keys(b).some((k) => k in a && JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+      return clash ? { value, spill: guest } : { value };
+    }
     return { value: mine, spill: guest };
   }
   function restorePrivate(owner) {
@@ -428,12 +449,8 @@
         if (live == null || live === mine) localStorage.setItem(k, mine);
         else {
           const m = mergePrivate(k, mine, live);
-          if (m.spill != null) {
-            const slot = s + '.guest', prior = localStorage.getItem(slot);
-            if (prior != null && prior !== m.spill) return;
-            // write the conflicting copy before replacing the live value
-            localStorage.setItem(slot, m.spill);
-          }
+          // write the conflicting copy before replacing the live value
+          if (m.spill != null) keepAside(s, m.spill);
           localStorage.setItem(k, m.value);
         }
         localStorage.removeItem(s);
