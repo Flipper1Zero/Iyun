@@ -32,7 +32,7 @@ try {
   await page.waitForFunction((k) => document.querySelectorAll('#commentBody .comment-he').length === k, want.length, { timeout: 8000 }).catch(() => {});
   ok('every gloss of the page is shown, ' + want.length + ' of them', want.length > 1 && (await drawn()).length === want.length, String((await drawn()).length));
   const text = await page.locator('#commentBody').innerText();
-  ok('it says they are for the page, not for a line', /does not say which line/.test(text) && /Rif (on )?Bera\S+ 4a/.test(text), text.slice(0, 120));
+  ok('it says they are for the page, not for a line', /not matched to single lines/.test(text) && /Rif (on )?Bera\S+ 4a/.test(text), text.slice(0, 120));
   ok('the edition and its license are named', /Vilna Edition/.test(text) && /Public Domain/i.test(text), text.slice(-140));
   await page.evaluate(() => document.getElementById('commentPanel').scrollIntoView());
   ok('nothing is wider than the phone', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
