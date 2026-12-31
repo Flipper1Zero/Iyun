@@ -553,6 +553,9 @@
   }
   async function showBook(book, group) {
     selected = book;
+    // two categories can have a book of the same name (Brachot is a mishnah and a tractate), so the name alone does not say it is still open
+    const opened = category,
+      left = () => selected !== book || category !== opened;
     const root = $('libraryBody');
     root.replaceChildren();
     const panel = bookDetailPanel(book);
@@ -560,7 +563,7 @@
     try {
       const result = await window.IYUN_NAV.detail(book, category, group);
       // the user may have chosen another book or category while this one was loading
-      if (selected !== book) return;
+      if (left()) return;
       panel.edition.textContent = result.edition;
       if (result.unavailable) {
         panel.note.textContent =
@@ -580,7 +583,7 @@
       if (category === 'Talmud' && !result.directory && progress) {
         // progress is saved under the library's title, which needs the name list
         await window.IYUN_LIB.load().catch(() => {});
-        if (selected !== book) return;
+        if (left()) return;
         const tractate = progress.titleFor(book),
           total = new Set(result.groups.flatMap((part) => part.refs)).size; // an amud where one chapter ends and the next opens is listed under both
         progress.setTotal(tractate, total);
@@ -597,7 +600,7 @@
       if (category !== 'Talmud' && result.canonical && window.IYUN_PACKS && window.IYUN_PACKS.supported) {
         // a chumash or mishnah book can be saved too, any other title has no pack and nothing is shown
         const packs = await window.IYUN_PACKS.list().catch(() => null);
-        if (selected !== book) return;
+        if (left()) return;
         if (packs && window.IYUN_PACKS.plan(packs, result.canonical))
           panel.sections.before(window.IYUN_PACKS.control(result.canonical, window.IYUN_DISPLAY ? window.IYUN_DISPLAY.title(result.canonical) : book));
       }

@@ -77,6 +77,20 @@ try {
   const keys = await page.evaluate(() => [JSON.parse(localStorage.getItem('iyun.learned.chapters.v1')), JSON.parse(localStorage.getItem('iyun.progress.berakhot'))]);
   ok('the two are stored apart', Object.keys(keys[0]).sort().join() === 'Genesis,Mishnah Berakhot' && Object.keys(keys[1].learned).join() === '2a', JSON.stringify(keys));
 
+  // Mishnah Brachot is still loading when the tractate of the same name is opened
+  await page.goto(BASE + '/index.html');
+  let go;
+  const held = new Promise((r) => (go = r));
+  await page.route('**/texts/b/mishnah-berakhot*', async (r) => (await held, r.continue()));
+  await page.evaluate(() => window.IYUN_OPEN_LIBRARY('Mishnah'));
+  await page.locator('#library .book-button', { hasText: /^(Mishnah )?Bera(khot|chos|chot)/ }).first().click();
+  await page.evaluate(() => window.IYUN_OPEN_LIBRARY('Talmud'));
+  await page.locator('#library .book-button', { hasText: /^Bera(khot|chos|chot)/ }).first().click();
+  await page.waitForSelector('.detail-progress-text');
+  go();
+  await page.waitForTimeout(1200);
+  ok('a mishnah that arrives late does not change the tractate', (await text()).startsWith('1 of 125') && (await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.progress.berakhot')).total)) === 125, await text());
+
   // a second device of the same account
   const sign = (c, route, more) => c.request.post(BASE + '/api/auth/' + route, { data: { email: 'learner@example.test', password: 'a long test password 1', ...more }, headers: { origin: BASE } });
   ok('a test account is made', (await sign(ctx, 'signup', { name: 'Learner', ageConfirmed: true })).ok());
