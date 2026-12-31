@@ -400,7 +400,19 @@
     }
     if (typeof a === 'number' && typeof b === 'number') return { value: JSON.stringify(Math.max(a, b)) };
     const obj = (x) => x && typeof x === 'object' && !Array.isArray(x);
-    if (obj(a) && obj(b)) return { value: JSON.stringify({ ...b, ...a }) };
+    // study sets are a list inside an object, joining only the object would keep one side's list and lose the other's
+    if (key === 'iyun.sets.v1' && obj(a) && obj(b) && Array.isArray(a.sets) && Array.isArray(b.sets)) {
+      const mineById = new Map(a.sets.map((x) => [x && x.id, JSON.stringify(x)]));
+      const value = JSON.stringify({ ...b, ...a, sets: a.sets.concat(b.sets.filter((x) => x && !mineById.has(x.id))) });
+      // the same set changed on both sides, the account's stays in use and the other copy is kept aside
+      return b.sets.some((x) => x && mineById.has(x.id) && mineById.get(x.id) !== JSON.stringify(x)) ? { value, spill: guest } : { value };
+    }
+    if (obj(a) && obj(b)) {
+      const value = JSON.stringify({ ...b, ...a });
+      // two different charts of one passage cannot be joined, so the second is kept aside too
+      const clash = key === 'iyun.workspace.flow.v1' && Object.keys(b).some((k) => k in a && JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+      return clash ? { value, spill: guest } : { value };
+    }
     return { value: mine, spill: guest };
   }
   function restorePrivate(owner) {
