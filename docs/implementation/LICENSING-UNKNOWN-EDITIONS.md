@@ -26,7 +26,7 @@ Two layers must both be clear before shipping a text:
 
 - Where to look: `https://www.sefaria.org/api/v3/texts/Radak_on_Amos?version=hebrew|all`, fields `versionTitle`, `license` and `versionSource`, and the same address for the other books.
 - I and II Chronicles are printed first from the 2003 and 2007 critical edition, which is CC-BY-NC. Only their added part is "Radak on Nach".
-- Not checked: whether the words in the export are the same as the words on the site today, and which printed edition was typed.
+- The words were compared on 2026-12-31, export against site, under this edition name. All 15,368 comments are the same except one in Isaiah. Not checked: which printed edition was typed.
 - Nothing is changed. A yes means an entry in `scripts/rights-overrides.json`. Without one they stay held until a new export carries the license.
 
 All 170 books that would still be held after #361 and #363 were compared the same way. No other book has its whole missing license stated on the site.
