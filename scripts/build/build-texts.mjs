@@ -7,6 +7,7 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { isRetryableStatus, retryDelay } from '../lib/http-retry.mjs';
 import { tidyEnglish } from './tidy-en.mjs';
+import { findEdition, statedLicense } from '../lib/edition-lookup.mjs';
 import { expandCollectionChildren, getUnavailableReason } from '../lib/collection-children.mjs';
 import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
 import { stripHtmlResidue, stripFootnotes, stripStuckNoteNumbers } from '../lib/text-residue.mjs';
@@ -478,8 +479,8 @@ async function loadHebrew(entry, rec) {
         }
       if (!pairs.length) pairs.push({ title: 'merged', source: '' });
       for (const x of pairs) {
-        const e = entry.he.find((h) => h.versionTitle === x.title);
-        x.license = ((e ? await fetchVersionMeta(e) : {}).license || '').trim();
+        const e = findEdition(entry.he, x.title);
+        x.license = statedLicense(x.title, e, e && (await fetchVersionMeta(e)));
       }
       const lic = [...new Set(pairs.map((x) => x.license))];
       rec.heV = {
