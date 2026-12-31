@@ -20,6 +20,9 @@ const books = {
   'ritva-x': { heTitle: 'ריטב״א על ברכותְ', outline: [{ id: '3b' }] },
   'bartenura-x': { heTitle: 'x', outline: [{ id: '2a' }] },
   // a book arranged by chapter, its chapters were labelled 1a, 1b, 2a... (IY-T030)
+  // the first two chapters are empty, or the first list is
+  'rosh-late-x': { heTitle: 'רא״ש', outline: [{ id: '2a' }, { id: '2b' }] },
+  'netanel-x': { heTitle: 'קרבן נתנאל', outline: [{ id: '1b' }, { id: '2a' }] },
   'rosh-x': { heTitle: 'רא״ש', outline: [{ id: '1a' }, { id: '1b' }, { id: '2a' }] },
 };
 const names = {
@@ -33,6 +36,8 @@ const names = {
     'NoOutline on Shabbat': 'noutline-x',
     'Ritva on Berakhot': 'ritva-x',
     'Rosh on Shabbat': 'rosh-x',
+    'Rosh on Shevuot': 'rosh-late-x',
+    'Korban Netanel on Shabbat': 'netanel-x',
     'Bartenura on Mishnah Shabbat': 'bartenura-x',
   },
   commentaries: {
@@ -45,6 +50,8 @@ const names = {
       'NoOutline on Shabbat',
       'Bartenura on Mishnah Shabbat',
       'Rosh on Shabbat',
+      'Rosh on Shevuot',
+      'Korban Netanel on Shabbat',
     ],
     Berakhot: ['Ritva on Berakhot'],
     Genesis: ['Rashi on Genesis'],
@@ -61,7 +68,7 @@ ok(
   idx.Shabbat.length === 1 && idx.Shabbat[0].t === 'Rashba on Shabbat',
   JSON.stringify(idx.Shabbat)
 );
-ok('a commentary arranged by chapter (ids start at 1a) is not offered as amud links', !idx.Shabbat.some((c) => /Rosh/.test(c.t)), JSON.stringify(idx.Shabbat));
+ok('a commentary arranged by chapter (ids start at 1a) is not offered as amud links', !idx.Shabbat.some((c) => /Rosh|Netanel/.test(c.t)), JSON.stringify(idx.Shabbat));
 ok('only real amud ids are kept, in order', idx.Shabbat[0].a === '2a,2b,5a', idx.Shabbat[0].a);
 ok(
   'the Hebrew title is kept without vowel marks',

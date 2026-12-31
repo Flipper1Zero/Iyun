@@ -13,6 +13,7 @@ import { findEdition, statedLicense } from '../lib/edition-lookup.mjs';
 import { choosePinnedHebrew, validatePinnedHebrew } from './library-edition-pins.mjs';
 import { repairEntries, buildRepair } from '../lib/edition-repair.mjs';
 import { expandCollectionChildren, getUnavailableReason } from '../lib/collection-children.mjs';
+import { marksOf, commentPlaces, dafPlaces, UNNAMED_BASE } from '../lib/comment-places.mjs';
 import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
 import { stripHtmlResidue, stripFootnotes, stripStuckNoteNumbers } from '../lib/text-residue.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
@@ -469,6 +470,12 @@ function outlineOf(he, en, talmud) {
   return o;
 }
 const REPAIRS = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'library-edition-repairs.json'), 'utf8')).titles;
+// the marks of the comments in each text, kept until all books are there
+const marks = new Map();
+function noteMarks(title, text) {
+  const found = marksOf(text);
+  if (found.size) marks.set(title, found);
+}
 // hebrew side of a book, the sefaria merged version when there is one, else the first usable version
 async function loadHebrew(entry, rec) {
   const pinned = choosePinnedHebrew(rec.title, entry.he);
@@ -476,6 +483,7 @@ async function loadHebrew(entry, rec) {
     const j = await fetchCached(pinned.json_url);
     rec.heV = validatePinnedHebrew(rec.title, j);
     rec.he = cleanAll(j.text);
+    noteMarks(rec.title, j.text);
     rec.heTitle = j.heTitle || '';
     if (!countSegments(rec.he)) throw new Error('Pinned Hebrew edition empty: ' + rec.title);
     return;
@@ -485,6 +493,7 @@ async function loadHebrew(entry, rec) {
     for (const e of repairEntries(rec.title, repair, entry.he)) files.push(await fetchCached(e.json_url));
     const built = buildRepair(rec.title, repair, files);
     rec.he = cleanAll(built.text);
+    noteMarks(rec.title, built.text);
     rec.heTitle = files[0].heTitle || '';
     rec.heV = built.heV;
     return;
@@ -494,6 +503,7 @@ async function loadHebrew(entry, rec) {
     const j = await fetchCached(merged.json_url);
     if (j) {
       rec.he = cleanAll(j.text);
+    noteMarks(rec.title, j.text);
       rec.heTitle = j.heTitle || '';
       const pairs = [];
       for (const x of j.versions || [])
@@ -524,6 +534,7 @@ async function loadHebrew(entry, rec) {
   const j = await fetchCached(v.json_url);
   if (!j) return;
   rec.he = cleanAll(j.text);
+    noteMarks(rec.title, j.text);
   rec.heTitle = j.heTitle || '';
   const m = await fetchVersionMeta(v);
   rec.heV = {
@@ -720,6 +731,22 @@ for (const t of Object.keys(built)) {
   const base = baseOf(t);
   if (built[base]) (commentaries[base] = commentaries[base] || []).push(t);
 }
+for (const [base, list] of Object.entries(UNNAMED_BASE))
+  if (built[base]) (commentaries[base] = commentaries[base] || []).push(...list.filter((t) => built[t]));
+// the line of each comment that is numbered through its section, written once both books are there
+let placedBooks = 0;
+const idsOf = (rec) => (rec.outline || []).map((o) => o.id);
+for (const [base, list] of Object.entries(commentaries)) {
+  const baseIds = idsOf(JSON.parse(fs.readFileSync(path.join(outDir, 'b', built[base] + '.json'), 'utf8')));
+  for (const t of list) {
+    const file = path.join(outDir, 'b', built[t] + '.json'), rec = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const at = rec.parts ? null : dafPlaces(t, baseIds, idsOf(rec), rec.he) || commentPlaces(t, base, rec.he, marks.get(base));
+    if (!at) continue;
+    fs.writeFileSync(file, JSON.stringify({ ...rec, at }));
+    placedBooks++;
+  }
+}
+console.log('commentaries numbered through the section', placedBooks);
 // readable aliases, 'genesis' maps to the hashed file name, so the site can link to texts/b/genesis.json
 const aliases = {};
 for (const f of Object.values(built)) {

@@ -31,5 +31,7 @@ if (fs.existsSync(file)) {
   ok('every edition is the one checked, Public Domain in its own file', !wrong.length, wrong.map((t) => t + ' ' + JSON.stringify(book(t).heV)).join(', '));
   const past = volumes.filter((t) => book(t).he.length > book(baseOf(t)).he.length);
   ok('no gloss is on a page the Rif does not have', !past.length, past.join(', '));
+  const lined = volumes.filter((t) => book(t).at !== 'section');
+  ok('all are shown for the page and not put beside a line', !lined.length, lined.length + ' ' + lined[0]);
 } else console.log('  (the library is not built, only the lists were checked)');
 console.log('\nall ' + n + ' passed');

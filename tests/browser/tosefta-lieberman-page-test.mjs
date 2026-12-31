@@ -25,7 +25,7 @@ try {
   await page.evaluate(() => window.IYUN_OPEN_LIBRARY('Tosefta'));
   await page.locator('#library .book-button', { hasText: 'Berachos (Lieberman)' }).first().click();
   await page.locator('#libraryBody a[href*="book.html"]').first().click();
-  await page.waitForFunction(() => /מאמתי קורין/.test(document.body.innerText));
+  await page.waitForFunction(() => /מאמתי קורין/.test(document.body?.innerText));
   ok('the shelf opens the text of the Vienna manuscript', /Berachos \(Lieberman\)/.test(await page.locator('body').innerText()));
   await page.waitForSelector('#commentToggle:not([hidden])', { state: 'attached' });
   const list = await page.locator('#commentSelect option').allTextContents();
@@ -39,7 +39,7 @@ try {
   ok('the edition and its license are named', /codex Vienna/.test(text) && /CC-BY/i.test(text), text.slice(-160));
   ok('nothing is wider than the phone', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.goto(BASE + '/book.html?name=' + 'Brachot' + '&category=Tosefta&ref=1');
-  await page.waitForFunction(() => /מאימתי קורין/.test(document.body.innerText));
+  await page.waitForFunction(() => /מאימתי קורין/.test(document.body?.innerText));
   const vilna = await page.locator('#commentSelect option').allTextContents();
   ok('the Vilna Tosefta stays as it was, without these notes', !vilna.some((x) => /Brief Commentary|Masoret/.test(x)), vilna.join(', '));
   await page.goto(BASE + '/index.html');
