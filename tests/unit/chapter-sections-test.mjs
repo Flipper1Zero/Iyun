@@ -25,4 +25,26 @@ assert.equal(at('Rosh on Taanit', upTo(41), '2a'), 0);
 assert.equal(at('Korban Netanel on Eruvin', upTo(146), '2a'), 0);
 // books numbered another way are untouched
 assert.equal(at('Genesis', ['1', '2'], '2'), 0);
+// the numbered cells may be short, but their identities and order survive a change in part
+const shelf = { IYUN_LIB: {
+  load: async () => ({}),
+  unavailable: () => '',
+  resolve: async (category, name) => ({ title: category + ' ' + name }),
+  book: async () => ({ outline: [{ id: '1a' }, { id: '1b' }] }),
+} };
+vm.runInNewContext(fs.readFileSync(new URL('../../src/js/reader-library.js', import.meta.url), 'utf8'), {
+  window: shelf, fetch: () => { throw Error('unexpected lookup in the Bavli index'); },
+});
+const nav = shelf.IYUN_NAV;
+const ids = ['Preface', 'Part I; A, 1', 'Part I; A, 2', 'Part II; B, 1', 'Appendix', 'Part I; A, 3'];
+const parts = nav.partsOf({ name: 'Sections', refs: ids });
+assert.equal(parts.length, 5);
+assert.equal(parts[1].name, 'Part I · A');
+assert.equal(parts[2].name, 'Part II · B');
+assert.deepEqual(Array.from(parts.flatMap(part => part.refs)), ids);
+for (const id of ids) assert.equal(new URL(nav.href('Example', 'Musar', id), 'https://example.test/').searchParams.get('ref'), id);
+assert.equal(nav.partsOf({refs: ['Text, 1']})[0].prefix, '');
+const yer = await nav.detail('Shabbat', 'Talmud Yerushalmi', 'Moed');
+assert.equal(yer.groups[0].refs.join(), '1a,1b');
+assert.equal(yer.edition, 'TALMUD YERUSHALMI');
 console.log('chapter-sections: ok');

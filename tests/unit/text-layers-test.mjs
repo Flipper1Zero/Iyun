@@ -174,6 +174,22 @@ ok(
   L.expandAbbreviation('וא"ר') === 'ואמר רבי' && L.expandAbbreviation("אפי׳") === 'אפילו' && L.expandAbbreviation("(שנא')") === 'שנאמר' && L.expandAbbreviation('דריב״ל:') === 'דרבי יהושע בן לוי'
 );
 ok('an abbreviation that can be read in two ways is not explained', ['ר"א', 'ר"ש', 'ר"י', 'ש"מ', 'ע"ג', 'ראב"י', "ה'"].every((x) => L.expandAbbreviation(x) === null));
+{
+  const rows = (values) => values.map((w, i) => ({ key: 'g' + i, word: L.letters(w) }));
+  const n = { start: 'g0', end: 'g1', quote: words.slice(0, 2).join(' ') };
+  const shifted = rows(['בן', ...words]);
+  ok('old keys pointing at another phrase follow the one complete quote',
+    String(L.locateNote(n, shifted)) === '1,2');
+  ok('old keys without a matching quote remain detached',
+    L.locateNote(n, rows(words.slice(1))) === null);
+  ok('word boundaries are preserved and vowels do not change them',
+    !L.locateNote(n, rows([words[0] + words[1]])) && String(L.locateNote(n, rows(voc))) === '0,1');
+  ok('an ambiguous move never picks the first occurrence',
+    !L.locateNote(n, shifted.concat(shifted)) && String(L.locateNote(n, rows(words.concat(words)))) === '0,1');
+  ok('a moved note cannot cross from Mishnah to Gemara',
+    !L.locateNote({ ...n, start: 'm0', end: 'm1' }, rows(words)));
+  ok('an empty quotation cannot attach by key', !L.locateNote({ ...n, quote: '' }, rows(words)));
+}
 // prefs
 const mem = {};
 const store = {

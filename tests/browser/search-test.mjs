@@ -702,6 +702,33 @@ try {
       () => document.documentElement.scrollWidth <= window.innerWidth + 1
     );
     ok('the search fits a phone screen', wide);
+    await page.goto(BASE + '/reference.html');
+    ok('local evidence is closed and the edition has not loaded',
+      !await page.isVisible('#evidenceWords') && !await page.evaluate(() => !!window.IYUN_DAFS));
+    await page.focus('#evidence summary');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => !document.querySelector('#evidenceControls').disabled);
+    await page.selectOption('#evidenceLayer', 'mishnah');
+    const sample = await page.evaluate(() => window.IYUN_DAFS[0].mishnah.split(' ').slice(0, 2).join(' '));
+    const requests = [];
+    page.on('request', (r) => requests.push(r.url()));
+    await page.fill('#evidenceWords', sample);
+    await page.press('#evidenceWords', 'Enter');
+    ok('the mobile result quotes the original and opens the exact page',
+      await page.textContent('#evidenceList mark') === sample &&
+      await page.getAttribute('#evidenceList a', 'href') === 'gemara.html?tractate=Berakhot&daf=2a' &&
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+    ok('a result names its place in words, not in data fields',
+      /^ · Mishnah$/.test(await page.textContent('#evidenceList small')) &&
+      /^Found in \d+ places?\.$|^Showing the first 20 of \d+ places\.$/.test(await page.textContent('#evidenceStatus')));
+    await page.selectOption('#evidencePage', '2b');
+    ok('changing scope clears the old evidence', !await page.textContent('#evidenceList'));
+    await page.press('#evidenceWords', 'Enter');
+    ok('absent evidence produces no citation or query request',
+      /These exact words were not found/.test(await page.textContent('#evidenceStatus')) &&
+      !await page.textContent('#evidenceList') && !requests.some((url) => decodeURIComponent(url).includes(sample)));
+    await page.click('#evidence summary');
+    await page.waitForFunction(() => !document.querySelector('#evidenceWords').value);
     await context.close();
   }
   ok('no script errors on any page', errors.length === 0, errors.join(' | '));

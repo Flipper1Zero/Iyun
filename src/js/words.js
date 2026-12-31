@@ -194,7 +194,57 @@
           .join('')
       );
   }
-  var api = { KEY: KEY, MAX: MAX, store: store, csv: csv, search: search, senseId: senseId, picked: picked, savePicked: savePicked };
+  // group only the learner's input, keep the original offsets for jumping back to the exact occurrence
+  function passage(text, saved, normalize, roots) {
+    if (typeof text !== 'string' || text.length > 6000) return null;
+    var terms = new Map(), index = new Map();
+    function add(key, entry) {
+      if (!key) return;
+      if (!index.has(key)) index.set(key, new Set());
+      index.get(key).add(entry);
+    }
+    saved.forEach(function (entry) {
+      [entry.form, entry.head].forEach(function (form) {
+        if (typeof form === 'string' && !/[a-z0-9]/i.test(form)) add(normalize(form), entry);
+      });
+    });
+    var matches = Array.from(text.matchAll(/[א-תיִ-ﭏ][א-תיִ-ﭏ֑-ֽֿׁׂׄ-ׇ"'׳״‘’“”]*/gu));
+    matches.forEach(function (start, i) {
+      var key = '';
+      for (var n = i; n < Math.min(i + PHRASE, matches.length); n++) {
+        var part = matches[n], last = matches[n - 1];
+        if (n > i && !/^[ \t־]+$/.test(text.slice(last.index + last[0].length, part.index))) break;
+        var token = normalize(part[0]);
+        if (!token) break;
+        key += (key ? ' ' : '') + token;
+        if (n !== i && !index.has(key)) continue;
+        var end = part.index + part[0].length;
+        var form = text.slice(start.index, end);
+        var marked = /["'׳״‘’“”]/.test(form);
+        var id = (marked ? 'marked:' : 'plain:') + key;
+        if (!terms.has(id)) {
+          var direct = Array.from(index.get(key) || []);
+          var guesses = new Set();
+          if (!direct.length && !marked && n === i && token.length <= 32 && roots) {
+            roots.candidates(token).forEach(function (candidate) {
+              if (index.has(candidate)) index.get(candidate).forEach(function (entry) {
+                guesses.add(entry);
+              });
+            });
+          }
+          terms.set(id, {
+            key: key, form: form, marked: marked, direct: direct,
+            guesses: Array.from(guesses), locations: [],
+          });
+        }
+        terms.get(id).locations.push([start.index, end]);
+      }
+    });
+    return Array.from(terms.values()).sort(function (a, b) {
+      return b.locations.length - a.locations.length || a.locations[0][0] - b.locations[0][0];
+    });
+  }
+  var api = { passage: passage, KEY: KEY, MAX: MAX, store: store, csv: csv, search: search, senseId: senseId, picked: picked, savePicked: savePicked };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else {
     var shared;
@@ -211,6 +261,7 @@
       });
     }
     root.IYUN_WORDS = {
+      passage: passage,
       list: shared.list,
       add: shared.add,
       has: shared.has,

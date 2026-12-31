@@ -61,6 +61,7 @@
       >
         <button type="button" id="swap" data-i18n="compare.swap">Swap sides</button>
         <button type="button" id="layout" aria-pressed="false">Stack top and bottom</button>
+        <button type="button" id="showReadings" lang="en">Compare readings</button>
         <a id="closeCompare" href="gemara.html" data-i18n="compare.back">Back to one text</a>
         <button
           class="lang-toggle"
@@ -117,6 +118,47 @@
     <script src="ref-resolver.js"></script>
     <script src="i18n.js"></script>
     <script src="pwa.js"></script>
+    <dialog id="readings" aria-labelledby="readingTitle" lang="en" dir="ltr">
+      <button id="closeReadings" type="button">Clear and close</button>
+      <h2 id="readingTitle">Compare two readings</h2>
+      <p>Enter two versions of the same passage that you may use. You supply the references.
+        Iyun does not verify them, save or send your text. Closing clears this comparison.</p>
+      <p>Words are matched in order, including vowel marks and punctuation. Spacing is ignored.
+        Repeated words can align in several ways. This comparison is not rabbi-reviewed.</p>
+      <label>Shared work and exact passage
+        <input id="readingRef" maxlength="200" dir="auto" autocomplete="off" spellcheck="false" />
+      </label>
+      <div class="reading-pair">
+        <fieldset>
+          <legend>Reading A</legend>
+          <label>Edition or witness ID
+            <input id="editionA" maxlength="200" dir="auto" autocomplete="off" spellcheck="false" />
+          </label>
+          <label>Page, line or segment
+            <input id="placeA" maxlength="200" dir="auto" autocomplete="off" spellcheck="false" />
+          </label>
+          <label>Text (up to 500 words)
+            <textarea id="textA" maxlength="6000" dir="auto" rows="5" autocomplete="off" spellcheck="false"></textarea>
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>Reading B</legend>
+          <label>Edition or witness ID
+            <input id="editionB" maxlength="200" dir="auto" autocomplete="off" spellcheck="false" />
+          </label>
+          <label>Page, line or segment
+            <input id="placeB" maxlength="200" dir="auto" autocomplete="off" spellcheck="false" />
+          </label>
+          <label>Text (up to 500 words)
+            <textarea id="textB" maxlength="6000" dir="auto" rows="5" autocomplete="off" spellcheck="false"></textarea>
+          </label>
+        </fieldset>
+      </div>
+      <button id="compareReadings" type="button" class="btn">Find differences</button>
+      <p id="readingStatus" role="status"></p>
+      <ol id="readingList"></ol>
+    </dialog>
+    <script src="comment-compare.js"></script>
     <script src="compare.js"></script>
   </body>
 </html>

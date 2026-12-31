@@ -38,6 +38,8 @@
     };
   }
   function draw() {
+    if ($('wl-list').querySelector('.word-edit')) return;
+    $('wl-q').disabled = $('wl-f').disabled = false;
     var list = $('wl-list'),
       all = W.list().slice().reverse(),
       f = $('wl-f').value,
@@ -145,7 +147,9 @@
     draw();
   }
   function edit(li, w) {
-    var box = el('div');
+    var box = el('div', 'word-edit');
+    var status = el('p', 'small');
+    status.setAttribute('role', 'alert');
     var g = el('input');
     g.type = 'text';
     g.maxLength = 300;
@@ -164,11 +168,27 @@
       el('p', 'small', 'Note:'),
       n,
       btn('Save changes', 'Save changes to ' + w.head, function () {
-        if (!W.update(w.id, { gloss: g.value, note: n.value }))
-          $('wl-summary').textContent = 'Could not save. The device storage may be full.';
+        if (!box.isConnected) return;
+        var latest = W.list().find(function (entry) { return entry.id === w.id; });
+        if (JSON.stringify(latest) !== JSON.stringify(w)) {
+          status.textContent = 'This word changed or is unavailable. Copy your edits before you discard them and reload the list.';
+          return;
+        }
+        if (!W.update(w.id, { gloss: g.value, note: n.value })) {
+          status.textContent = 'Could not save. Your edits are still here. Check device storage and try again.';
+          return;
+        }
+        box.remove();
         draw();
-      })
+      }),
+      btn('Discard edits', 'Discard edits to ' + w.head, function () {
+        box.remove();
+        draw();
+      }),
+      status
     );
+    $('wl-q').disabled = $('wl-f').disabled = true;
+    $('wl-list').querySelectorAll('button').forEach(function (button) { button.disabled = true; });
     li.append(box);
     g.focus();
   }
@@ -208,6 +228,86 @@
     });
   }
   if (!W) return ($('wl-summary').textContent = 'Saved words are not available in this browser.');
+  var passage = $('wl-passage'), output = $('wl-occurrences'), note = $('wl-result');
+  function clearResults() {
+    output.replaceChildren();
+    note.textContent = '';
+  }
+  function showPassage() {
+    clearResults();
+    var entries = W.passage(passage.value, W.list(), window.IYUN_DAF_SEARCH.normalize,
+      $('wl-related').checked ? window.IYUN_LEXROOTS : null);
+    if (!entries || !entries.length) {
+      note.textContent = entries ? 'Enter Hebrew or Aramaic words first.' : 'Use up to 6,000 characters.';
+      passage.focus();
+      return;
+    }
+    var shown = entries.slice(0, 60);
+    note.textContent = 'Showing ' + shown.length + ' of ' + entries.length +
+      ' distinct words and saved phrases, most frequent first.';
+    shown.forEach(function (entry) {
+      var li = el('li', 'card');
+      var label = el('bdi', 'he-text', entry.form);
+      label.dir = 'rtl';
+      li.append(label, ' · ' + entry.locations.length +
+        (entry.locations.length === 1 ? ' occurrence' : ' occurrences'));
+      if (entry.marked) li.append(el('p', 'small', 'Possible abbreviation. Check the context.'));
+      var senses = entry.direct.length ? entry.direct : entry.guesses;
+      if (!senses.length) li.append(el('p', 'small', 'No match in your saved words.'));
+      else {
+        li.append(el('p', 'small', entry.direct.length
+          ? 'Saved entries with this spelling after normalization'
+          : 'Possible related entries. These are guesses.'));
+        var list = el('ul');
+        senses.forEach(function (word) {
+          var item = el('li');
+          item.append(el('bdi', null, word.head), ' · ',
+            el('bdi', null, word.gloss || word.def || 'No meaning saved.'));
+          if (word.exact === false) item.append(' (closest match)');
+          if (word.source && word.source.label) item.append(' · ', el('bdi', null, word.source.label));
+          list.append(item);
+        });
+        li.append(list);
+      }
+      var next = 0;
+      var go = btn('Find in passage', 'Find in passage · ' + entry.form, function () {
+        var range = entry.locations[next];
+        passage.focus();
+        passage.setSelectionRange(range[0], range[1]);
+        note.textContent = 'Selected occurrence ' + (next + 1) + ' of ' + entry.locations.length + '.';
+        next = (next + 1) % entry.locations.length;
+      });
+      li.append(go);
+      output.append(li);
+    });
+  }
+  $('wl-analyze').onclick = showPassage;
+  passage.oninput = clearResults;
+  $('wl-related').onchange = clearResults;
+  function forgetPassage() {
+    passage.value = '';
+    $('wl-related').checked = false;
+    clearResults();
+  }
+  $('wl-clear').onclick = function () {
+    forgetPassage();
+    passage.focus();
+  };
+  window.addEventListener('pagehide', forgetPassage);
+  window.addEventListener('iyun:words', clearResults);
+  window.addEventListener('storage', function (event) {
+    if (event.key === 'iyun.cloud.owner' || event.key == null) {
+      forgetPassage();
+      $('wl-q').value = '';
+      $('wl-list').replaceChildren();
+      draw();
+    } else if (event.key === W.KEY) {
+      clearResults();
+      // another tab can invalidate the analysis without changing the reader's own input
+      if (!$('wl-list').querySelector('.word-edit')) return draw();
+      $('wl-summary').textContent = 'Saved words changed in another tab. Finish or discard your edits to refresh the list.';
+    }
+  });
   $('wl-q').addEventListener('input', draw);
   $('wl-f').addEventListener('change', draw);
   $('wl-csv').addEventListener('click', function () {

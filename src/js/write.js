@@ -249,6 +249,7 @@
       }
       if (b.en) box.appendChild(el('div', 'en', b.en));
       if (b.license) box.appendChild(el('div', 'lic', b.license));
+      if (b.ref) addCheck(box, b);
       row.appendChild(box);
       var rm = el('button', 'wr-handle', '✕');
       rm.type = 'button';
@@ -626,7 +627,7 @@
   // span is the lines of a halachah of the yerushalmi, seg one line, neither is the whole section
   function lines(list, seg, span) {
     var picked = span ? list.slice(span[0], span[1]) : seg ? [list[seg - 1]] : list;
-    return picked.map(plain).filter(Boolean).join(' ').slice(0, 4000);
+    return picked.map(plain).filter(Boolean).join(' ');
   }
   async function citeText(c) {
     // a daf is laid out by the gemara page, so only its reference is added here
@@ -643,7 +644,39 @@
       license = [he && record.heV ? 'Hebrew: ' + lib.licenseText(record.heV) : '', en && record.enV ? 'English: ' + lib.licenseText(record.enV) : '']
         .filter(Boolean)
         .join('. ');
-    return { he: he, en: en, license: license };
+    return { he: he, en: en, license: license,
+      incomplete: !!((he && !record.heV?.title?.trim()) || (en && !record.enV?.title?.trim())) };
+  }
+  function addCheck(box, block) {
+    var check = el('button', 'btn secondary', 'Check source');
+    check.type = 'button';
+    check.setAttribute('aria-label', 'Check source ' + block.ref);
+    var report = el('p', 'small');
+    report.setAttribute('role', 'status');
+    var controls = el('div', 'wr-check');
+    controls.append(check, report);
+    box.append(controls);
+    check.onclick = async function () {
+      check.disabled = true;
+      report.textContent = 'Checking the reference…';
+      try {
+        await loadCiteTools();
+        var result = await window.IYUN_REF.verify(block.ref);
+        if (result.status !== 'exact' || result.candidates.length !== 1) {
+          report.textContent = 'Could not establish one exact reference. Check the source in the reader.';
+          return;
+        }
+        var candidate = result.candidates[0];
+        var words = candidate.verified && candidate.edition && candidate.url === block.url
+          ? await citeText(candidate) : null;
+        report.textContent = window.IYUN_SHEET_DRAFT.checkPassage(block, candidate, words);
+        if (words && candidate.edition) report.append(' ', el('bdi', null, candidate.edition));
+      } catch (e) {
+        report.textContent = 'The source could not be checked. Try again when the edition is available.';
+      } finally {
+        check.disabled = false;
+      }
+    };
   }
   var citeBusy = false;
   $('wrCite').addEventListener('submit', async function (e) {
@@ -657,6 +690,12 @@
       return;
     }
     if (citeBusy) return;
+    var target = doc;
+    function changed() {
+      if (target === doc && text === input.value.trim()) return false;
+      note.textContent = 'The reference or sheet changed. Nothing was added. Try again.';
+      return true;
+    }
     citeBusy = true;
     note.textContent = 'Looking it up…';
     try {
@@ -664,6 +703,7 @@
       var R = window.IYUN_REF,
         r = R.resolve(text);
       if (r.status === 'unverified' || r.status === 'unavailable') r = await R.verify(text);
+      if (changed()) return;
       if (r.status !== 'exact') {
         note.textContent =
           r.status === 'ambiguous'
@@ -679,6 +719,22 @@
         return;
       }
       var words = await citeText(c);
+      if (changed()) return;
+      if (doc.blocks.length >= MAX_BLOCKS) {
+        note.textContent = 'This sheet is full.';
+        return;
+      }
+      var problem = window.IYUN_SHEET_DRAFT.passageError({
+        ref: c.ref, url: c.url, license: words.license, he: words.he, en: words.en,
+      });
+      if (problem || words.incomplete) {
+        note.textContent = problem || 'The source is missing an edition credit. Nothing was added.';
+        return;
+      }
+      if (c.edition && !words.he && !words.en) {
+        note.textContent = 'No text was available at that location. Nothing was added.';
+        return;
+      }
       var dup = doc.blocks.some(function (b) {
         return b.type === 'passage' && b.ref === c.ref && b.he === words.he && b.en === words.en;
       });

@@ -157,11 +157,11 @@
       toast(
         r.ok
           ? 'Added to your sheet draft (' + r.count + '). Open Notes or the sheet editor to arrange it.'
-          : r.error === 'duplicate'
+          : r.message || (r.error === 'duplicate'
             ? 'That passage is already in your sheet draft.'
             : r.error === 'full'
               ? 'The sheet draft is full. Open Notes to publish or clear it.'
-              : r.error === 'damaged' ? 'The saved draft is damaged. Open Notes to recover it.' : 'Could not save the draft.'
+              : r.error === 'damaged' ? 'The saved draft is damaged. Open Notes to recover it.' : 'Could not save the draft.')
       );
       window.getSelection().removeAllRanges();
     });

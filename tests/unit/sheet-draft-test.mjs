@@ -22,6 +22,21 @@ sandbox.globalThis = sandbox.window;
 vm.runInNewContext(src, sandbox);
 const draft = sandbox.window.IYUN_SHEET_DRAFT;
 
+// the last code unit can be half a character, no field should be silently cut
+{
+  const block = { type: 'passage', ref: 'r'.repeat(160), he: 'x'.repeat(4000),
+    en: 'y'.repeat(4000), license: 'c'.repeat(240), url: 'book.html?' + 'a'.repeat(390) };
+  assert.equal(draft.addPassage(block).ok, true);
+  assert.deepEqual(JSON.parse(JSON.stringify(draft.read())), [block]);
+  const prior = store.get(draft.key);
+  for (const key of ['ref', 'he', 'en', 'license', 'url']) {
+    const result = draft.addPassage({ ...block, [key]: block[key].slice(0, -1) + '📖' });
+    assert.equal(result.error, 'too-long', key);
+    assert.match(result.message, /too long/);
+    assert.equal(store.get(draft.key), prior);
+  }
+  store.delete(draft.key);
+}
 const r = draft.addPassage({
   type: 'passage',
   ref: 'Berakhot 2a',
@@ -85,3 +100,19 @@ store.set(draft.key,'{broken');
 assert.equal(draft.addNotes(['new']).error,'damaged');
 assert.equal(store.get(draft.key),'{broken');
 console.log('sheet-draft: existing and damaged-data recovery checks passed');
+{
+  const source = { url: 'book.html?name=sample&ref=1', verified: true, edition: 'sample' };
+  const passage = { url: source.url, he: 'א', en: 'sample text', license: 'test credit' };
+  const original = JSON.stringify(passage);
+  const check = (change, candidate = source) =>
+    draft.checkPassage({ ...passage, ...change }, candidate, passage);
+  assert.match(check({}), /match the displayed edition/);
+  assert.match(check({ url: 'book.html?name=sample&ref=2' }), /differs from the resolved/);
+  assert.match(check({ en: 'sample' }), /wording differs/);
+  assert.match(check({ he: 'ב' }), /wording differs/);
+  assert.match(check({ he: '', en: '' }), /Reference only/);
+  assert.match(check({ license: '' }), /credit is missing/);
+  assert.match(check({ license: 'other' }), /credit is missing/);
+  assert.match(check({}, { ...source, verified: false }), /Open this page/);
+  assert.equal(JSON.stringify(passage), original);
+}

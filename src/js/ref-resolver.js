@@ -9,6 +9,7 @@
       work: 'Talmud Bavli',
       kind: bare ? 'tractate' : 'daf',
       title: d.tractate,
+      daf: d.daf,
       ref: d.tractate + ' ' + d.daf,
       url: 'gemara.html?tractate=' + enc(d.tractate) + '&daf=' + enc(d.daf),
     };
@@ -75,7 +76,7 @@
       var c = COMMENTATORS[i];
       var m = null;
       c[1].some(function (w) {
-        m = new RegExp('^' + w.replace(/ /g, '\\s+') + '(?:\\s+on)?\\s+(.+)$').exec(lower);
+        m = new RegExp('^' + w.replace(/ /g, '\\s+') + '(?:\\s+(?:on|to))?\\s+(.+)$').exec(lower);
         return m;
       });
       if (m) return { who: c[0], onPage: c[3], rest: text.slice(text.length - m[1].length) };
@@ -91,12 +92,16 @@
   function hasBook(ctx, title) {
     return !ctx.books || Object.prototype.hasOwnProperty.call(ctx.books, title);
   }
+  // is this the name of a masechta with no daf after it, the names are compared without digits or doubled letters, so "bava metzia 2a" would pass for the name alone
+  function nameOnly(text, tractate, J) {
+    return !/[\s\d]/.test(text.replace(/["'.״׳]/g, '')) || (!/\d/.test(text) && J.resolveTractate(text) === tractate);
+  }
   // the places a commentator's cite can open, [] when the rest is not a cite or the library has no such commentary
   function commentaryCandidates(split, ctx, J, B) {
     var out = [];
     var d = J.parseDafJump(split.rest, { tractates: ctx.tractates, current: ctx.current });
     if (d && !d.error) {
-      var bare = !/[\s\d]/.test(split.rest.replace(/["'.״׳]/g, '')) || J.resolveTractate(split.rest) === d.tractate;
+      var bare = nameOnly(split.rest, d.tractate, J);
       if (split.onPage) {
         var c = dafCandidate(d, bare);
         c.layer = split.who;
@@ -106,7 +111,7 @@
         var t = split.who + ' on ' + d.tractate;
         if (hasBook(ctx, t))
           out.push({
-            work: 'Commentary', kind: 'daf', title: t, ref: t + ' ' + d.daf, verified: false,
+            work: 'Commentary', kind: 'daf', title: t, ref: t + ' ' + d.daf, complete: true, section: d.daf, segment: null, verified: false,
             url: 'book.html?name=' + enc(t) + '&category=Talmud&ref=' + enc(d.daf),
           });
       }
@@ -120,7 +125,7 @@
         // a commentary's lines are its comments, not verses, so a typed verse opens the chapter and says so
         out.push({
           work: 'Commentary', kind: !withChapter ? 'book' : 'chapter', title: title,
-          ref: title + (withChapter ? ' ' + b.ref : ''), complete: withChapter, section: withChapter ? String(b.ref) : '',
+          ref: title + (withChapter ? ' ' + b.ref : ''), complete: withChapter && !b.seg, section: withChapter ? String(b.ref) : '',
           segment: null, verified: false, verse: b.seg ? Number(b.seg) : null,
           url: 'book.html?name=' + enc(title) + '&category=Library' + (withChapter ? '&ref=' + enc(b.ref) : ''),
         });
@@ -170,9 +175,7 @@
     }
     if (d) {
       // a typed tractate name alone (no daf) opens its first daf: that is a container, not a place the person named
-      var bare =
-        !/[\s\d]/.test(text.replace(/["'.״׳]/g, '')) || J.resolveTractate(text) === d.tractate;
-      out.push(dafCandidate(d, bare));
+      out.push(dafCandidate(d, nameOnly(text, d.tractate, J)));
     }
     if (b) out.push(bookCandidate(b));
     if (!out.length)
@@ -247,6 +250,16 @@
     try {
       var info = c.work === 'Library' || c.work === 'Commentary' ? { title: c.title } : await lib.resolve(c.work, c.title);
       if (!info || !info.title || info.collection) return unavailable('The exact edition is not available.');
+      // a commentary the library does not have is a fact about the library, not about the connection
+      var have = c.work === 'Commentary' && typeof lib.load === 'function' ? (await lib.load()).books : null;
+      if (have && !Object.prototype.hasOwnProperty.call(have, info.title)) {
+        // the ralbag is "Ralbag Ruth" on two books, and the ramban on shas is "Chiddushei Ramban on Bava Metzia"
+        var filed = [c.title.replace(' on ', ' '), 'Chiddushei ' + c.title].filter(function (t) { return Object.prototype.hasOwnProperty.call(have, t); })[0];
+        if (!filed) return unavailable('"' + c.title + '" is not in the library.');
+        c.url = c.url.replace('name=' + enc(c.title) + '&', 'name=' + enc(filed) + '&');
+        c.ref = c.ref.replace(c.title, filed);
+        c.title = info.title = filed;
+      }
       var record = await lib.book(info.title);
       var yerushalmi = c.work === 'Talmud Yerushalmi',
         ids = (record.outline || []).map(function (o) { return o.id; });
@@ -254,6 +267,11 @@
       var item = (record.outline || []).find(function (o) {
         return yerushalmi && lib.chapterOf ? String(lib.chapterOf(info.title, ids, o.id)) === c.section : String(o.id) === c.section;
       });
+      // some editions name their chapters "Text, 1", the reader opens a link to chapter 1 there too
+      if (!item && !yerushalmi) {
+        item = (record.outline || []).find(function (o) { return o.id === 'Text, ' + c.section; });
+        if (item) c.section = item.id;
+      }
       if (!item) return unavailable('This edition has no section ' + c.section + '.');
       if (c.segment != null) {
         var section = await lib.section(record, item);
@@ -354,7 +372,17 @@
     if (p && p[6] && !PARASHA_PREFIX.test(String(text || '').trim())) p = null;
     return p ? { name: p[0], book: p[1], chapter: p[2], verse: p[3], ref: p[1] + ' ' + p[2] + ':' + p[3] } : null;
   }
-  var api = { resolve: resolve, verify: verify, titles: titles, parasha: parasha };
+  function portionHebrew(name) {
+    const label = (s) => {
+      const p = parasha('Parashat ' + s);
+      return p ? PARASHOT.find(row => row[0] === p.name)[5] : root.IYUN_BOOK_CITE?.dailyHebrew(s + ' 1').replace(/ 1$/, '');
+    };
+    const value = label(name);
+    if (value) return value;
+    const pair = String(name).split('-').map(label);
+    return pair.length === 2 && pair.every(Boolean) ? pair.join('־') : '';
+  }
+  var api = { resolve: resolve, verify: verify, titles: titles, parasha: parasha, portionHebrew };
   root.IYUN_REF = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

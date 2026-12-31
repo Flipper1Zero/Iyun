@@ -75,9 +75,13 @@
       title = p.name || p.tractate + ' from ' + p.from;
     li.appendChild(el('h3', null, title));
     var portion = P.portionOn(p, total, today),
-      s = P.standing(p, total, learnedFor(p.tractate), today),
+      learned = learnedFor(p.tractate),
+      remaining = P.remaining(p, total, learned, today),
+      s = P.standing(p, total, learned, today),
       siyum = P.siyumDate(p, total);
-    if (today < p.start) {
+    if (remaining && !remaining.count) {
+      li.appendChild(el('p', null, 'Every amud in this plan is marked as learned.'));
+    } else if (today < p.start) {
       li.appendChild(el('p', null, 'Starts ' + nice(p.start) + '.'));
     } else if (portion) {
       var line = el('p', null, 'Today: ' + p.tractate + ' ' + range(portion) + '. ');
@@ -86,7 +90,7 @@
       line.appendChild(a);
       li.appendChild(line);
     } else if (today > siyum) {
-      li.appendChild(el('p', null, 'The plan is finished.'));
+      li.appendChild(el('p', null, 'The planned finish date has passed.'));
     } else {
       li.appendChild(el('p', null, 'No portion today.'));
     }
@@ -101,8 +105,18 @@
     else
       stand = 'You are ' + plural(-s.ahead, 'amud', 'amudim') + ' behind, ' + s.done + ' learned.';
     li.appendChild(el('p', null, stand));
+    if (remaining && remaining.count && today >= p.start) {
+      var gap = el('p', null, plural(remaining.count, 'amud', 'amudim') + ' left. ');
+      var next = el('a', null, 'Open the first unmarked amud (' + remaining.first + ')');
+      next.href = G.href(G.titleFor(p.tractate), remaining.first);
+      gap.appendChild(next);
+      li.appendChild(gap);
+      if (remaining.finish !== siyum)
+        li.appendChild(el('p', 'small', 'At your current pace, the remaining work would end on ' +
+          nice(remaining.finish) + '.'));
+    }
     if (s.ahead < 0 && today <= siyum) {
-      var pace = P.catchUpPace(p, total, learnedFor(p.tractate), today);
+      var pace = P.catchUpPace(p, total, learned, today);
       if (pace)
         li.appendChild(
           el(

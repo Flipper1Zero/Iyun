@@ -59,6 +59,9 @@ ok(
     (await page.getAttribute('#cd-place-note a', 'href')).includes('daf=2a'),
   await page.textContent('#cd-place-note')
 );
+ok('only a canonical daf goes to the private chart, without draft text',
+  await page.getAttribute('#cd-place-note a[href^="flowchart"]', 'href') ===
+    'flowchart.html?ref=daf%3ABerakhot%3A2a');
 await page.fill('#cd-place', 'qwertyuiop');
 await page.waitForFunction(() => /not linked/.test(document.getElementById('cd-place-note').textContent));
 ok(

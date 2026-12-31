@@ -9,6 +9,14 @@
     GAP_X = 28,
     GAP_Y = 64;
 
+  var roles = ['Statement', 'Question', 'Position', 'Disagreement', 'Support', 'Objection',
+    'Answer', 'Rejected view', 'Conclusion', 'Unresolved'];
+  function roleOf(value) {
+    return roles.includes(value) ? value : '';
+  }
+  function caption(n) {
+    return (n.role ? '[' + n.role + '] ' : '') + n.label;
+  }
   function uid() {
     return window.crypto && window.crypto.randomUUID
       ? window.crypto.randomUUID()
@@ -31,25 +39,26 @@
   // saved data is untrusted: it may be old, hand-edited or imported, keep only what is well formed
   function clean(list) {
     if (!Array.isArray(list)) return [];
-    var seen = {};
+    var seen = Object.create(null);
     var nodes = list
       .filter(function (x) {
         return x && typeof x.label === 'string';
       })
       .slice(0, MAX_STEPS)
       .map(function (x) {
-        var id = typeof x.id === 'string' && x.id.length < 80 && !seen[x.id] ? x.id : uid();
+        var id = typeof x.id === 'string' && x.id.length > 0 && x.id.length < 80 && !seen[x.id] ? x.id : uid();
         seen[id] = true;
         return {
           id: id,
           segment: Number.isSafeInteger(x.segment) && x.segment >= 0 ? x.segment : null,
+          role: roleOf(x.role),
           label: x.label.slice(0, MAX_LABEL),
           parent: typeof x.parent === 'string' ? x.parent : null,
           x: Number.isFinite(x.x) ? Math.round(x.x) : null,
           y: Number.isFinite(x.y) ? Math.round(x.y) : null,
         };
       });
-    var byId = {};
+    var byId = Object.create(null);
     nodes.forEach(function (n) {
       byId[n.id] = n;
     });
@@ -58,7 +67,7 @@
     });
     // break any cycle by cutting the link where the walk meets itself
     nodes.forEach(function (n) {
-      var walked = {};
+      var walked = Object.create(null);
       var at = n;
       walked[n.id] = true;
       while (at.parent) {
@@ -79,7 +88,7 @@
       return n.x == null || n.y == null;
     });
     if (!need) return;
-    var kids = {};
+    var kids = Object.create(null);
     nodes.forEach(function (n) {
       (kids[n.parent || ''] = kids[n.parent || ''] || []).push(n);
     });
@@ -124,15 +133,42 @@
     mount: function (root, opts) {
       var section = el('section', 'personal-flow');
       root.append(section);
+      // the reader used to include the generated tractate file id in the key, prefer the exact old key and never combine two saved charts
+      var ref = opts.ref;
+      function storedKey(all) {
+        var parts = /^daf:([^:]+):(?:[a-z0-9-]+-[0-9a-f]{6}:)?(\d{1,3}[ab])$/.exec(opts.ref);
+        if (!parts || Object.hasOwn(all, opts.ref)) return opts.ref;
+        var short = 'daf:' + parts[1] + ':' + parts[2];
+        if (short !== opts.ref || Object.hasOwn(all, short)) return short;
+        var matches = Object.keys(all).filter(function (key) {
+          var old = /^daf:([^:]+):[a-z0-9-]+-[0-9a-f]{6}:(\d{1,3}[ab])$/.exec(key);
+          return old && old[1] === parts[1] && old[2] === parts[2];
+        });
+        return matches.length === 1 ? matches[0] : short;
+      }
       function readAll() {
         try {
-          var x = JSON.parse((opts.storage || localStorage).getItem(opts.key) || '{}');
-          return x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+          var storage = opts.storage || localStorage;
+          var raw = storage.getItem(opts.key);
+          var all = raw == null ? {} : JSON.parse(raw);
+          if (!all || typeof all !== 'object' || Array.isArray(all)) return null;
+          var key = storedKey(all);
+          var value = all[key];
+          if (value !== undefined && (!Array.isArray(value) || value.length > MAX_STEPS ||
+              value.some(function (n) { return !n || typeof n.label !== 'string'; }))) return null;
+          return { key: key, all: all, saved: JSON.stringify(value), owner: storage.getItem('iyun.cloud.owner') };
         } catch (e) {
-          return {};
+          return null;
         }
       }
-      var nodes = clean(readAll()[opts.ref]);
+      var baseline = readAll();
+      if (baseline) ref = baseline.key;
+      var nodes = clean(baseline && baseline.all[ref]);
+      function currentStore() {
+        var live = readAll();
+        return baseline && live && live.key === ref && baseline.owner === live.owner && baseline.saved === live.saved
+          ? live.all : null;
+      }
       layout(nodes);
       if (opts.onChange) opts.onChange(nodes);
       var selected = null,
@@ -142,17 +178,29 @@
       var status = el('p', 'ws-status');
       status.setAttribute('role', 'status');
 
+      var warning = el('p', 'ws-status');
+      warning.setAttribute('role', 'alert');
+      warning.hidden = true;
+      function unsaved(message) {
+        warning.hidden = false;
+        warning.textContent = message;
+        status.textContent = '';
+        return false;
+      }
       function persist() {
         try {
-          var data = readAll();
+          var data = currentStore();
+          if (!data) return unsaved('This chart or account changed, or storage is unreadable. Your changes are unsaved. Copy the outline before reopening.');
+
           // defineProperty keeps a ref like "__proto__" from becoming a real prototype change
-          Object.defineProperty(data, opts.ref, { value: nodes, enumerable: true, writable: true, configurable: true });
+          Object.defineProperty(data, ref, { value: nodes, enumerable: true, writable: true, configurable: true });
           (opts.storage || localStorage).setItem(opts.key, JSON.stringify(data));
+          baseline.saved = JSON.stringify(nodes);
+          warning.hidden = true;
           if (opts.onChange) opts.onChange(nodes);
           return true;
         } catch (e) {
-          status.textContent = 'Could not save here: browser storage is full or blocked. Your chart stays open until you leave.';
-          return false;
+          return unsaved('Storage is full or blocked. Copy the outline before leaving.');
         }
       }
       var snapshot = function () {
@@ -165,8 +213,7 @@
         redoStack = [];
       }
       function commit(message) {
-        persist();
-        if (message) status.textContent = message;
+        if (persist() && message) status.textContent = message;
         draw();
       }
       function restore(from, to, label) {
@@ -182,7 +229,7 @@
         })[0];
       }
       function descendants(id) {
-        var ids = {};
+        var ids = Object.create(null);
         ids[id] = true;
         var grew = true;
         while (grew) {
@@ -199,7 +246,7 @@
 
       section.append(el('h3', null, 'My flowchart'));
       section.append(
-        el('p', null, 'Draw how the argument moves. Boxes are your own sketch; they are not reviewed markup.')
+        el('p', null, 'Draw the argument and choose a role for each step if you wish. This is your private sketch. It is not rabbi-reviewed.')
       );
       var bar = el('div', 'ws-toolbar');
       function tool(text, fn, label) {
@@ -224,6 +271,7 @@
         var node = {
           id: uid(),
           segment: Number.isSafeInteger(i) && i >= 0 && text ? i : null,
+          role: '',
           label: input.value.trim() || (text ? text.split(/\s+/).slice(0, 4).join(' ') : 'New step'),
           parent: parent ? parent.id : null,
           x: parent ? parent.x : null,
@@ -269,6 +317,7 @@
         e.preventDefault();
         addBtn.click();
       });
+      input.dir = 'auto';
       section.append(input);
 
       var canvas = svg('svg', { class: 'pflow-canvas', role: 'group', tabindex: '0' });
@@ -426,23 +475,43 @@
       l1.append(label);
       var l2 = el('label', 'ws-label', 'Comes after');
       l2.append(parentSel);
-      inspector.append(l1, l2, preview, actions);
-      section.append(inspector, status);
+      label.dir = 'auto';
+      var roleLabel = el('label', 'ws-label', 'Role in the argument');
+      var role = el('select', 'ws-field');
+      role.setAttribute('aria-label', 'Role in the argument');
+      [''].concat(roles).forEach(function (name) {
+        var option = el('option', null, name || 'No role');
+        option.value = name;
+        role.append(option);
+      });
+      role.onchange = function () {
+        var n = byId(selected);
+        if (!n || n.role === role.value) return;
+        remember();
+        n.role = roleOf(role.value);
+        commit('Role updated.');
+      };
+      roleLabel.append(role);
+      inspector.append(l1, l2, roleLabel, preview, actions);
+      section.append(inspector, status, warning);
       // typing renames the box where it stands; nothing is redrawn, so focus and a drag in progress are not disturbed
       var labelBefore = null;
+      function boxFor(id) {
+        return Array.from(nodeLayer.children).find(function (g) { return g.dataset.node === id; });
+      }
       function renderLabel(n) {
-        var g = nodeLayer.querySelector('[data-node="' + n.id + '"]');
+        var g = boxFor(n.id);
         if (!g) return;
         var t = g.querySelector('text');
         t.replaceChildren();
-        var lines = wrapLabel(n.label, 20);
+        var lines = wrapLabel(caption(n), 20);
         t.setAttribute('y', lines.length > 1 ? 22 : 31);
         lines.forEach(function (ln, i) {
           var s = svg('tspan', { x: NODE_W / 2, dy: i ? 16 : 0 });
           s.textContent = ln;
           t.append(s);
         });
-        g.setAttribute('aria-label', 'Step: ' + n.label + (n.segment != null ? ', linked to a passage' : ''));
+        g.setAttribute('aria-label', 'Step: ' + caption(n) + (n.segment != null ? ', linked to a passage' : ''));
       }
       label.onfocus = function () {
         labelBefore = snapshot();
@@ -492,7 +561,7 @@
         drawInspector();
         drawGraph();
         if (focus) {
-          var g = nodeLayer.querySelector('[data-node="' + id + '"]');
+          var g = boxFor(id);
           if (g) g.focus();
         }
       }
@@ -525,11 +594,11 @@
             transform: 'translate(' + n.x + ' ' + n.y + ')',
             tabindex: '0',
             role: 'button',
-            'aria-label': 'Step: ' + n.label + (n.segment != null ? ', linked to a passage' : ''),
+            'aria-label': 'Step: ' + caption(n) + (n.segment != null ? ', linked to a passage' : ''),
             'aria-pressed': String(n.id === selected),
           });
           g.append(svg('rect', { width: NODE_W, height: NODE_H, rx: 6 }));
-          var lines = wrapLabel(n.label, 20);
+          var lines = wrapLabel(caption(n), 20);
           var t = svg('text', { x: NODE_W / 2, y: lines.length > 1 ? 22 : 31, 'text-anchor': 'middle' });
           lines.forEach(function (ln, i) {
             var s = svg('tspan', { x: NODE_W / 2, dy: i ? 16 : 0 });
@@ -551,7 +620,7 @@
           nodeLayer.append(g);
         });
         if (focused) {
-          var again = nodeLayer.querySelector('[data-node="' + focused + '"]');
+          var again = boxFor(focused);
           if (again) again.focus({ preventScroll: true });
         }
         applyView();
@@ -563,6 +632,7 @@
         redoBtn.disabled = !redoStack.length;
         if (!n) return;
         label.value = n.label;
+        role.value = n.role;
         parentSel.replaceChildren();
         var none = el('option', null, 'Nothing: a starting step');
         none.value = '';
@@ -608,6 +678,9 @@
           maxX = Math.max.apply(null, nodes.map(function (n) { return n.x + NODE_W; })) + 20,
           maxY = Math.max.apply(null, nodes.map(function (n) { return n.y + NODE_H; })) + 20;
         var copy = svg('svg', { xmlns: NS, viewBox: minX + ' ' + minY + ' ' + (maxX - minX) + ' ' + (maxY - minY), width: maxX - minX, height: maxY - minY, 'font-family': 'system-ui, sans-serif', 'font-size': '14' });
+        var title = svg('title');
+        title.textContent = 'Personal argument map · Not rabbi-reviewed';
+        copy.append(title);
         copy.append(svg('rect', { x: minX, y: minY, width: maxX - minX, height: maxY - minY, fill: '#fff' }));
         var d = svg('defs'),
           m = marker.cloneNode(true);
@@ -622,7 +695,7 @@
         });
         nodes.forEach(function (n) {
           copy.append(svg('rect', { x: n.x, y: n.y, width: NODE_W, height: NODE_H, rx: 6, fill: '#e6edf8', stroke: '#2a4f7a' }));
-          var lines = wrapLabel(n.label, 20);
+          var lines = wrapLabel(caption(n), 20);
           var t = svg('text', { x: n.x + NODE_W / 2, y: n.y + (lines.length > 1 ? 22 : 31), 'text-anchor': 'middle', fill: '#10243c' });
           lines.forEach(function (ln, i) {
             var s = svg('tspan', { x: n.x + NODE_W / 2, dy: i ? 16 : 0 });
@@ -642,10 +715,12 @@
               return n.parent === parent;
             })
             .forEach(function (n) {
-              lines.push('  '.repeat(depth) + '- ' + n.label);
+              lines.push('  '.repeat(depth) + '- ' + caption(n));
               walk(n.id, depth + 1);
             });
         })(null, 0);
+        if (lines.length && nodes.some(function (n) { return n.role; }))
+          lines.unshift('Personal argument map · Not rabbi-reviewed');
         return lines.join('\n');
       }
       function copyOutline() {
@@ -675,6 +750,10 @@
       });
       return {
         refresh: drawInspector, // the reader moved: re-check the "link to this passage" button
+        ref: ref,
+        canRemove: function () {
+          return !!currentStore() && warning.hidden;
+        },
         steps: function () {
           return nodes.length;
         },

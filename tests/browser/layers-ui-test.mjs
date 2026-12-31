@@ -161,6 +161,8 @@ try {
     'the credit line names the edition',
     /Fixture edition/.test(await page.innerText('.layer-credit'))
   );
+  ok('the mismatched layer reports why some words keep their original spelling',
+    await shown('nikudSkipped') && /did not match/.test(await page.textContent('#nikudSkipped')));
   const canon = await page.evaluate(() =>
     window.IYUN_DAFS.find((x) => x.dafEn === '2a').gemara.slice(0, 40)
   );
@@ -226,16 +228,26 @@ try {
     'punctuation off alone leaves the vocalized words',
     /[ְ-ּ]/.test(await word('m0')) && (await marks()).commas === base.commas
   );
+  ok('the abbreviation list starts hidden', !await shown('abbrevPanel'));
+  const previousText = await page.textContent('#colMain');
   await setBox('abbrevHelp', true);
-  const abbr = await page.evaluate(
-    () =>
-      [...document.querySelectorAll('#colMain .w')].filter((w) => /Abbreviation:/.test(w.title))
-        .length
-  );
-  ok(
-    'abbreviation help adds titles only on exact known abbreviations (the text itself is unchanged)',
-    abbr >= 0
-  );
+  const report = await page.evaluate(() => {
+    const titles = [...document.querySelectorAll('#colMain .w')].filter((w) => /Abbreviation:/.test(w.title));
+    const rows = [...document.querySelectorAll('#abbrevList li')];
+    return {
+      matched: titles.length,
+      allListed: titles.every((w) => rows.some((row) => row.textContent.includes(w.title.split('Abbreviation: ')[1]))),
+      isolated: rows.every((row) => row.querySelectorAll('bdi[dir="rtl"]').length === 2),
+    };
+  });
+  ok('every hover expansion is also listed in the settings with isolated Hebrew text',
+    await shown('abbrevPanel') && report.matched > 0 && report.allListed && report.isolated &&
+    previousText === await page.textContent('#colMain'), JSON.stringify(report));
+  await setBox('abbrevHelp', false);
+  ok('turning the help off removes its list and hover text',
+    !await shown('abbrevPanel') && !await page.textContent('#abbrevList') &&
+    !await page.locator('#colMain .w[title*="Abbreviation:"]').count());
+  await setBox('abbrevHelp', true);
   await page.reload();
   await page.waitForSelector('#colMain .w');
   await page

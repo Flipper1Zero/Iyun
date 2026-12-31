@@ -61,6 +61,8 @@ jobs:
             library-${{ hashFiles('scripts/build/*.mjs', 'scripts/editorial/*.mjs', 'scripts/lib/*.mjs', 'scripts/lib/*.cjs', 'src/js/catalog*.js') }}-
             library-
       # cheap early failure for a typo, before the slow library build
+      - name: Check historical research register
+        run: npm run test:report-register
       - name: Syntax check
         run: |
           node --check server.js
@@ -180,7 +182,7 @@ jobs:
       - name: Local Worker and R2 release checks
         run: node tests/integration/worker-release-test.mjs
       - name: Notes sync rules and engine
-        run: npm run test:notes-sync && npm run test:item-merge
+        run: npm run test:notes-sync && npm run test:item-merge && npm run test:tab-saves
       - name: Sheet question names on the worker
         run: npm run test:worker-sheet-questions
       - name: Who may do what on the worker, signed out, outsider, student, teacher
@@ -215,6 +217,8 @@ jobs:
         run: node tests/unit/argument-cues-test.mjs
       - name: Matching a recorded shiur to the text
         run: node tests/unit/shiur-match-test.mjs
+      - name: Synthetic transcript and location scores
+        run: npm run test:shiur-metrics
       - name: Ein Mishpat margin data
         run: node tests/unit/ein-mishpat-data-test.mjs
       - name: Punctuation tools (baseline, agreement, reviewer sheet)

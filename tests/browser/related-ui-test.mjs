@@ -81,10 +81,19 @@ ok(
   'provenance is stated and says the links are not reviewed',
   /Sefaria links dataset/.test(t) && /not reviewed by Iyun/.test(t)
 );
-ok(
-  'a target that is not in the library is said so, not linked',
-  /Rashi on Genesis 1:1:1[\s\S]*not in this library/.test(t)
-);
+const nested = page.locator('#toolBody li').filter({ hasText: 'Rashi on Genesis 1:1:1' });
+ok('an unsupported nested target stays unlinked without a claim about availability',
+  /exact location not checked/.test(await nested.textContent()) &&
+  !await nested.locator('a, button').count());
+const psalm = page.locator('#toolBody li').filter({ hasText: 'Psalms 33:6' });
+ok('an unchecked location does not start as a link', !await psalm.locator('a').count());
+await psalm.getByRole('button', { name: 'Check edition for Psalms 33:6' }).click();
+await psalm.locator('a').waitFor({ timeout: 12000 });
+const resolved = new URL(await psalm.locator('a').getAttribute('href'), base);
+ok('the link opens the supplied place and distinguishes evidence from interpretation',
+  resolved.pathname === '/book.html' && resolved.searchParams.get('ref') === '33' &&
+  resolved.searchParams.get('seg') === '6' && /Hebrew edition/.test(await psalm.textContent()) &&
+  /not rabbi-reviewed/.test(await psalm.textContent()));
 const links = await page.$$eval('#toolBody a', (l) =>
   l.map((a) => a.textContent + ' -> ' + a.getAttribute('href'))
 );

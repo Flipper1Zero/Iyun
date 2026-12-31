@@ -76,6 +76,15 @@ ok(
   (P.catchUpPace(plan, total, [], '2027-01-01') || 1) <= P.MAX_PER_DAY
 );
 ok('catch up is null after the siyum', P.catchUpPace(plan, total, [], '2031-01-01') === null);
+const gaps = P.remaining(plan, 5, ['2a', '3a', '3b', '3b', '10b'], '2026-12-19');
+ok('an expired plan finds a gap even with later and duplicate marks, skipping Shabbat',
+  gaps.first === '2b' && gaps.count === 2 && gaps.finish === '2026-12-20');
+ok('only actual completion clears the projection',
+  P.remaining(plan, 2, ['2b', '2a'], '2026-12-20').finish === null);
+const holiday = { ...plan, start: '2026-09-27', skipYomTov: true };
+ok('the region changes the remaining study days using the same calendar as the plan',
+  P.remaining(holiday, 1, [], holiday.start).finish === '2026-09-28' &&
+  P.remaining({ ...holiday, region: 'israel' }, 1, [], holiday.start).finish === holiday.start);
 const mem = () => {
   const m = {};
   return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => (m[k] = String(v)), m };

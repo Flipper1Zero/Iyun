@@ -177,3 +177,8 @@ html[dir=rtl] body.limud-page .ly-ref { text-align: right; }
   html[data-ui-motion=on] body.limud-page .ly-ref.go { animation: ly-fade .4s both; }
 }
 body.limud-page .limud-note button { min-height: 44px; padding: 6px 14px; margin-top: 8px; border: 1px solid currentColor; border-radius: 6px; color: inherit; background: none; font: inherit; font-weight: 600; cursor: pointer; }
+
+body.tools-page .tool-pair { display:flex; flex-direction:column; gap:4px; min-width:0; }
+body.tools-page .tool-pair .tool { flex:1; }
+body.tools-page .tool-pair > a + a { align-self:flex-start; margin-inline-start:32px; padding:6px 4px; color:var(--accent); text-decoration:underline; text-underline-offset:3px; font-size:14px; }
+body.tools-page .tool-pair > a + a:hover { color:var(--ink); }

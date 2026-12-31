@@ -93,6 +93,32 @@ ok(
   /gemara\.html\?tractate=Berakhot&daf=2a/.test(await page.getAttribute('#fc-open', 'href'))
 );
 ok('address keeps the chart', /ref=daf%3ABerakhot%3A2a/.test(page.url()));
+const role = page.getByLabel('Role in the argument');
+await page.locator('.pflow-node').nth(1).focus();
+await role.selectOption('Answer');
+ok('roles appear in both the outline and the keyboard-accessible step',
+  /\[Answer\] First answer/.test(await page.textContent('#fc-outline')) &&
+  /Answer/.test(await page.locator('.pflow-node').nth(1).getAttribute('aria-label')));
+await page.getByRole('button', { name: 'Undo', exact: true }).click();
+ok('undo restores an unclassified legacy step', (await role.inputValue()) === '');
+await page.getByRole('button', { name: 'Redo', exact: true }).click();
+await page.reload();
+ok('roles survive reload', /\[Answer\]/.test(await page.textContent('#fc-outline')));
+const second = await ctx.newPage();
+await second.goto(page.url());
+await page.locator('.pflow-node').nth(2).focus();
+await role.selectOption('Rejected view');
+await second.locator('.pflow-node').nth(2).focus();
+await second.getByLabel('Role in the argument').selectOption('Support');
+ok('a stale tab reports unsaved changes and keeps its draft available',
+  /unsaved/.test(await second.textContent('.personal-flow [role=alert]')) &&
+  (await second.getByLabel('Role in the argument').inputValue()) === 'Support');
+second.once('dialog', (d) => d.accept());
+await second.click('#fc-delete');
+ok('a stale tab cannot delete or overwrite the newer chart',
+  /Could not delete/.test(await second.textContent('#fc-msg')) &&
+  await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.workspace.flow.v1'))['daf:Berakhot:2a'][2].role === 'Rejected view'));
+await second.close();
 await page.fill('#fc-ref', 'nonsense words');
 await page.click('#fc-new button[type=submit]');
 ok('unclear daf gets a plain note', /Choose one daf/.test(await page.textContent('#fc-ref-note')));
@@ -142,6 +168,26 @@ await page.click('[aria-label="Zoom out"], [title="Zoom out"]');
 ok('zooming out from there never makes it bigger', (await cut()).w <= wide.w + 0.1);
 await page.click('[aria-label="Fit the chart in view"], [title="Fit the chart in view"]');
 ok('Fit brings every step back', (await cut()).cut === 0);
+await page.evaluate(() => {
+  localStorage.setItem('iyun.workspace.flow.v1', JSON.stringify({
+    'daf:Shabbat:shabbat-abcdef:10b': [{ id: 'old', label: 'Saved in reader', segment: 2 }],
+  }));
+});
+await page.goto(base + '/flowchart.html?ref=daf%3AShabbat%3A10b');
+ok('the short reference opens the old reader chart and its passage',
+  /Saved in reader.*reader passage 3/.test(await page.textContent('#fc-outline')));
+await page.locator('.pflow-node').first().focus();
+await role.selectOption('Objection');
+ok('editing retains the original storage key without a duplicate',
+  await page.evaluate(() => {
+    const all = JSON.parse(localStorage.getItem('iyun.workspace.flow.v1'));
+    return Object.keys(all).length === 1 && all['daf:Shabbat:shabbat-abcdef:10b'][0].role === 'Objection';
+  }));
+await page.evaluate(() => localStorage.setItem('iyun.workspace.flow.v1', '{broken'));
+await role.selectOption('Answer');
+ok('damaged storage cannot be replaced by an edit',
+  await page.evaluate(() => localStorage.getItem('iyun.workspace.flow.v1') === '{broken') &&
+  await page.isVisible('.personal-flow [role=alert]'));
 const over = await page.evaluate(
   () => document.documentElement.scrollWidth - document.documentElement.clientWidth
 );

@@ -139,6 +139,36 @@ ok('the saved date is the day', out.includes('"2026-12-09"') && out.includes('"2
   for (let i = 0; i < W.MAX; i++) st5.add({ head: 'א' + i, form: 'א' + i, gloss: 'x' }, i + 1);
   ok('a full list drops nothing', /full/.test(W.savePicked(st5, 'חדש', src)) && st5.list().length === W.MAX && st5.list()[0].head === 'א0');
 }
+{
+  const require = createRequire(import.meta.url);
+  const normalize = require('../../src/js/daf-search.js').normalize;
+  const roots = require('../../src/js/lexicon-roots.js');
+  const form = 'דינא';
+  const entries = [{ head: form, form, id: 'a' }, { head: form, form, id: 'b' }];
+  const original = JSON.stringify(entries);
+  const phrase = 'קב חומטון';
+  const text = '📚 ' + form + '־' + form + ' רש״י ' + phrase;
+  const found = W.passage(text, entries.concat({ head: phrase, form: phrase }), normalize);
+  const first = found[0];
+  ok('all saved senses are retained once per normalized spelling',
+    first.direct.length === 2 && first.locations.length === 2);
+  ok('the source range survives a surrogate pair and maqaf',
+    first.locations.every(([start, end]) => text.slice(start, end) === form));
+  ok('abbreviation markers are flagged without inventing an expansion',
+    found.some((row) => row.marked && !row.direct.length && !row.guesses.length));
+  ok('saved phrases are found but cannot span unrelated text',
+    found.some((row) => row.form === phrase) &&
+    !W.passage(phrase.replace(' ', ' other '), [{ head: phrase }], normalize)
+      .some((row) => row.form === phrase));
+  const inflected = 'ויאמרו';
+  const saved = [{ head: 'אמר' }];
+  ok('related forms are opt-in and stay separate from word matches',
+    !W.passage(inflected, saved, normalize)[0].guesses.length &&
+    W.passage(inflected, saved, normalize, roots)[0].guesses.length === 1 &&
+    !W.passage(inflected, saved, normalize, roots)[0].direct.length);
+  ok('passage lookup leaves words alone and limits input',
+    original === JSON.stringify(entries) && W.passage('x'.repeat(6001), [], normalize) === null);
+}
 if (bad) {
   console.log(bad + ' of ' + n + ' checks failed');
   process.exit(1);

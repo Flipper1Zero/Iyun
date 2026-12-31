@@ -152,7 +152,9 @@
   function writeStored(k, v) {
     if (new URLSearchParams(location.search).get('tour') === '1') return;
     try {
-      localStorage.setItem(k, JSON.stringify(v));
+      // save also covers another tab saving in the same instant (item-merge.js)
+      if (window.IYUN_ITEMS) window.IYUN_ITEMS.save(k, JSON.stringify(v));
+      else localStorage.setItem(k, JSON.stringify(v));
       delete unstored[k];
     } catch (e) {
       unstored[k] = true;
@@ -465,6 +467,28 @@
     $('nikudNone').hidden = has;
     $('qsVowels').hidden = !has;
   }
+  function describeLayers(abbreviations, skipped) {
+    var notice = $('nikudSkipped'), panel = $('abbrevPanel'), list = $('abbrevList');
+    if (notice) {
+      notice.hidden = !skipped;
+      notice.textContent = skipped ? 'Vocalization skipped at ' + skipped +
+        (skipped === 1 ? ' word' : ' words') + ' where the layer did not match. The original text is shown there.' : '';
+    }
+    if (!panel || !list) return;
+    panel.hidden = !layerPrefs.abbreviations;
+    list.replaceChildren();
+    if (panel.hidden) {
+      panel.open = false;
+      return;
+    }
+    $('abbrevCount').textContent = 'Abbreviations on this page (' + abbreviations.size + ')';
+    abbreviations.forEach(function (entry, word) {
+      var row = el('li'), form = el('bdi', null, word), expansion = el('bdi', null, entry.expansion);
+      form.dir = expansion.dir = 'rtl';
+      row.append(form, ' — ', expansion, ' · ' + entry.count);
+      list.append(row);
+    });
+  }
   function renderMain() {
     var c = R.colMain;
     c.innerHTML = '';
@@ -473,7 +497,7 @@
     var mk = currentMarks();
     var suggested = suggestedFor(D);
     var layer = nikudFor(D);
-    var layerApplied = 0;
+    var layerApplied = 0, skipped = 0, abbreviations = new Map();
     var hasMishnah = tokens.length && tokens[0].seg === 'm';
     var seg = el('div', 'seg');
     tokens.forEach(function (tk) {
@@ -493,7 +517,7 @@
         if (lw) {
           displayHebrew = lw;
           layerApplied++;
-        }
+        } else if (layer.dafim[D.dafEn][tk.key]) skipped++;
       }
       if (suggested)
         displayHebrew = (LAYERS ? LAYERS.filterMarks(suggested.p[tk.key], layerPrefs) : suggested.p[tk.key] || '') + displayHebrew + (LAYERS ? LAYERS.filterMarks(suggested.s[tk.key], layerPrefs) : suggested.s[tk.key] || '');
@@ -521,12 +545,17 @@
       if (hl) w.dataset.hl = hl;
       if (LAYERS && layerPrefs.abbreviations) {
         var ab = LAYERS.expandAbbreviation(tk.h);
-        if (ab) w.title = (w.title ? w.title + ' · ' : '') + 'Abbreviation: ' + ab;
+        if (ab) {
+          w.title = (w.title ? w.title + ' · ' : '') + 'Abbreviation: ' + ab;
+          if (!abbreviations.has(tk.h)) abbreviations.set(tk.h, { expansion: ab, count: 0 });
+          abbreviations.get(tk.h).count++;
+        }
       }
       w.appendChild(document.createTextNode(' '));
       seg.appendChild(w);
     });
     c.appendChild(seg);
+    describeLayers(abbreviations, skipped);
     if (layer && layerApplied && layer.edition) {
       var credit = el('div', 'layer-credit', LAYERS.attribution(layer.edition));
       credit.setAttribute('role', 'note');
@@ -3752,11 +3781,11 @@
       showToast(
         result.ok
           ? 'Added to your sheet draft (' + result.count + '). Open Notes to arrange and publish.'
-          : result.error === 'duplicate'
+          : result.message || (result.error === 'duplicate'
             ? 'That passage is already in your sheet draft.'
             : result.error === 'full'
               ? 'The sheet draft is full. Open Notes to publish or clear it.'
-              : 'Could not save the draft.'
+              : 'Could not save the draft.')
       );
       window.getSelection().removeAllRanges();
     });

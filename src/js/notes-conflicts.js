@@ -87,7 +87,15 @@
       host.appendChild(card);
     });
   }
+  var renderedUser;
   function render() {
+    var drafts = new Map();
+    if (C.user && C.user === renderedUser) {
+      host.querySelectorAll('textarea[data-edited]').forEach(function (field) {
+        drafts.set(field.dataset.edited, field.value);
+      });
+    }
+    renderedUser = C.user;
     var list = [],
       clashes = [];
     try {
@@ -98,14 +106,15 @@
     } catch (e) {}
     host.textContent = '';
     host.hidden = !list.length && !clashes.length;
-    renderNoteConflicts(list);
+    renderNoteConflicts(list, drafts);
     renderClashes(clashes);
   }
-  function renderNoteConflicts(list) {
+  function renderNoteConflicts(list, drafts) {
     if (!list.length) return;
     host.appendChild(el('h2', null, 'Notes that need a decision'));
     host.appendChild(el('p', 'small', 'These notes were changed on two devices at the same time. Both versions are kept until you choose. Nothing is lost while you decide.'));
     list.forEach(function (c) {
+      var account = C.user;
       var card = el('section', 'acct-card'),
         status = el('p', 'small');
       status.setAttribute('role', 'status');
@@ -118,6 +127,7 @@
         else {
           var ta = el('textarea');
           ta.readOnly = true;
+          ta.dir = 'auto';
           ta.rows = 6;
           ta.value = textOf(v);
           ta.setAttribute('aria-label', v.label + ' text');
@@ -126,7 +136,7 @@
         var keep = el('button', 'btn secondary', v.deleted ? 'Delete the note' : 'Keep this version');
         keep.type = 'button';
         keep.addEventListener('click', function () {
-          choose(v.deleted ? { deleted: true } : { value: v.value }, c, status);
+          choose(v.deleted ? { deleted: true } : { value: v.value }, c, status, account);
         });
         box.appendChild(keep);
         row.appendChild(box);
@@ -144,12 +154,19 @@
           .filter(function (t, i, a) { return t && a.indexOf(t) === i; })
           .join('\n\n— other version —\n');
         var save = el('button', 'btn', 'Save the combined note');
+        mix.dir = 'auto';
+        mix.oninput = function () { mix.dataset.edited = c.id; };
+        if (drafts.has(c.id)) {
+          mix.value = drafts.get(c.id);
+          mix.oninput();
+          say(status, 'Your unsaved draft is below. Compare it with the latest versions before saving.', true);
+        }
         save.type = 'button';
         save.addEventListener('click', function () {
           var text = mix.value;
           if (!text.trim()) return say(status, 'Write something first, or choose Delete the note.', true);
           var base = live[0].value;
-          choose({ value: typeof base === 'string' ? text : Object.assign({}, base, { text: text, updated: Date.now() }) }, c, status);
+          choose({ value: typeof base === 'string' ? text : Object.assign({}, base, { text: text, updated: Date.now() }) }, c, status, account);
         });
         card.append(lab, mix, save);
       }
@@ -157,15 +174,23 @@
       host.appendChild(card);
     });
   }
-  function choose(choice, c, status) {
+  function choose(choice, c, status, account) {
+    if (!account || C.user !== account) return render();
+    choice.shown = { rev: c.rev, local: c.versions[0].value };
     say(status, 'Saving…');
     C.resolveNote(c.id, choice).then(
       function () {
         render();
       },
       function (e) {
-        say(status, (e && e.message ? e.message : 'Could not save.') + ' Both versions are still kept.', true);
-        if (e && e.stale) render();
+        if (e && e.stale) {
+          render();
+          if (C.user === account && !host.hidden) {
+            var warning = el('p', 'small is-bad', e.message);
+            warning.setAttribute('role', 'alert');
+            host.prepend(warning);
+          }
+        } else say(status, (e && e.message) || 'Could not save. Check the connection and try again.', true);
       }
     );
   }

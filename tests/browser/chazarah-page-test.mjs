@@ -82,7 +82,16 @@ ok(
 await page.keyboard.press('3');
 const st2 = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.chazarah.v1')));
 ok('grading logs a review', (st2.log || []).length === 1, JSON.stringify(st2.log));
+await page.click('#chz-history summary');
+// details dispatches toggle in a later task, wait for the rows before checking the actual rating and storage
+await page.waitForFunction(() => document.querySelectorAll('#chz-days li').length === 7);
+ok('review history shows the rating without the answer or an extra write',
+  /1 review · Again 0 · Hard 0 · Good 1/.test(await page.textContent('#chz-days')) &&
+  !/peace/.test(await page.textContent('#chz-days')) &&
+  (await page.evaluate(() => localStorage.getItem('iyun.chazarah.v1'))) === JSON.stringify(st2));
+await page.focus('#chz-start');
 await page.keyboard.press('u');
+ok('undo updates history while it is open', !/1 review/.test(await page.textContent('#chz-days')));
 const st3 = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.chazarah.v1')));
 ok('U undoes it', (st3.log || []).length === 0);
 ok(
@@ -112,7 +121,18 @@ await bp.waitForSelector('text=Review in Chazarah', { timeout: 8000 }).catch(() 
 const hasTool = await bp.isVisible('text=Review in Chazarah');
 ok('the book reader card tool opens and uses Chazarah', hasTool);
 if (hasTool) {
+  await bp.evaluate(() => window.IYUN_BOOK.goSegment(1, false));
+  await bp.getByRole('button', { name: 'Attach current line' }).click();
+  await bp.evaluate(() => window.IYUN_BOOK.goSegment(2, false));
   await bp.fill('input[placeholder="Question"]', 'Book Q');
+  const beforeBrowse = bp.url();
+  await bp.locator('#readerMenuToggle').press('Enter');
+  await bp.waitForSelector('.library-picker #libraryTabs .active');
+  await bp.keyboard.press('Escape');
+  await bp.waitForSelector('.library-picker', { state: 'detached' });
+  ok('browsing returns focus without losing the unfinished card',
+    bp.url() === beforeBrowse && await bp.locator('#readerMenuToggle:focus').count() === 1 &&
+    await bp.inputValue('input[placeholder="Question"]') === 'Book Q');
   await bp.fill('input[placeholder="Answer"]', 'Book A');
   await bp.click('text="Add card"');
   await bp.waitForSelector('text=Saved.');
@@ -120,6 +140,20 @@ if (hasTool) {
     Object.values(JSON.parse(localStorage.getItem('iyun.chazarah.v1')).cards).map((c) => c.front)
   );
   ok('a book card is saved in Chazarah', fronts.includes('Book Q'), fronts.join());
+  const linked = await bp.evaluate(() => {
+    const card = Object.values(JSON.parse(localStorage.getItem('iyun.chazarah.v1')).cards)
+      .find((c) => c.front === 'Book Q');
+    return window.IYUN_CHAZARAH.bookLink(card?.source);
+  });
+  ok('moving after attachment keeps the original line', /&ref=1&seg=2$/.test(linked), linked);
+  if (linked) {
+    const reread = await ctx.newPage();
+    await reread.goto(base + '/' + linked);
+    await reread.waitForFunction(() => window.IYUN_BOOK?.picked);
+    ok('the saved link restores the selected reader line',
+      await reread.evaluate(() => window.IYUN_BOOK.active === 1));
+    await reread.close();
+  }
   ok('the old book card was brought in', fronts.includes('Old Q'), fronts.join());
   ok(
     'nothing new is written to the old book key',

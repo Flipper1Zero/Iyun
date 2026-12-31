@@ -34,6 +34,8 @@
       return s;
     }
     function save(s) {
+      // a failed request can also return after sign out
+      deps.assertOwner();
       try {
         storage.setItem(SIDE, JSON.stringify(s));
         return true;
@@ -223,29 +225,48 @@
       });
     }
     // the reader's choice: value (string, or a note object for phrase notes) to keep, or deleted:true, sent against the revision they were looking at, only after the account has it is anything on this device replaced and the other versions let go
-    async function resolve(id, choice) {
+    function stale(message) {
+      return Object.assign(new Error(message), { stale: true });
+    }
+    function resolve(id, choice) {
+      function apply() { return settle(id, choice); }
+      if (deps.locks && deps.locks.request) return deps.locks.request('iyun-notes-sync', apply);
+      return apply();
+    }
+    async function settle(id, choice) {
+      deps.assertOwner();
       var s = load(),
         c = s.conflicts[id];
-      if (!c) throw new Error('This note no longer needs a decision.');
+      if (!c) throw stale('This note no longer needs a decision.');
+      var original = N.canon(localItems().get(id));
+      if (choice && choice.shown && (choice.shown.rev !== c.rev ||
+          N.canon(choice.shown.local) !== original)) {
+        throw stale('This note changed again. Check the new versions before deciding.');
+      }
       var del = !!(choice && choice.deleted);
       if (!del) {
         var bad = N.check(id, choice.value);
         if (bad) throw new Error(bad);
       }
       deps.assertOwner();
+      // use a separate writer so typing during the request cannot count as a retry of the resolution
       var res = await deps.request('notes', {
         method: 'POST',
-        body: JSON.stringify({ ops: [{ id: id, base: c.rev, value: del ? undefined : choice.value, deleted: del, resolve: true, writer: s.writer }] }),
+        body: JSON.stringify({ ops: [{ id: id, base: c.rev, value: del ? undefined : choice.value, deleted: del, resolve: true, writer: uuid(root.crypto) }] }),
       });
       deps.assertOwner();
+      // reload the side record to retain unrelated changes on browsers without web locks
+      s = load();
+      if (!s.conflicts[id] || s.conflicts[id].rev !== c.rev ||
+          N.canon(localItems().get(id)) !== original) {
+        throw stale('This device changed during the save. Sync again to compare the latest versions.');
+      }
       var r = (res.results || [])[0] || {};
       if (r.status === 'stale') {
         // it changed again since the reader looked, show the newest versions instead of applying an old choice
         if (r.item) holdConflict(s, r.item, localItems().get(id));
         save(s);
-        var e = new Error('This note changed again. Look at the versions once more.');
-        e.stale = true;
-        throw e;
+        throw stale('This note changed again. Look at the versions once more.');
       }
       if (r.status !== 'ok' || !r.item) throw new Error(r.error || 'The note could not be saved. Nothing was changed.');
       var before = liveConflicts(s).length;

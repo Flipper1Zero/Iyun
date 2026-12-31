@@ -80,10 +80,13 @@ const PAGES = [
 ];
 const browser = await chromium.launch();
 try {
-  for (const [w, h] of [
+  for (const [w, h, lang] of [
     [320, 640],
     [390, 800],
     [768, 1024],
+    // right to left, something parked off the left edge makes the page scroll
+    [390, 800, 'he'],
+    [1280, 800, 'he'],
   ]) {
     const ctx = await browser.newContext({
       viewport: { width: w, height: h },
@@ -91,6 +94,7 @@ try {
       hasTouch: w < 600,
       serviceWorkers: 'block',
     });
+    if (lang) await ctx.addInitScript((l) => localStorage.setItem('iyun.ui.lang', l), lang);
     const page = await ctx.newPage();
     const errs = [];
     page.on('pageerror', (e) => errs.push(e.message));
@@ -105,7 +109,7 @@ try {
         extra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       }));
       ok(
-        w + 'px ' + u + ' loads cleanly and does not scroll sideways',
+        w + 'px ' + (lang ? lang + ' ' : '') + u + ' loads cleanly and does not scroll sideways',
         res && res.status() < 400 && o.extra <= 1 && errs.length === 0,
         'status ' +
           (res && res.status()) +

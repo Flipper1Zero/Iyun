@@ -86,6 +86,17 @@ ok(
   /3 learned/.test(await page.textContent('#pl-list')),
   await page.textContent('#pl-list')
 );
+ok('the first unmarked amud is linked after the three learned marks',
+  /first unmarked amud \(3b\)/.test(await page.textContent('#pl-list')));
+await page.evaluate(() => {
+  const plans = JSON.parse(localStorage.getItem('iyun.plans.v1'));
+  plans[0].start = '2025-01-01';
+  localStorage.setItem('iyun.plans.v1', JSON.stringify(plans));
+});
+await page.reload();
+ok('passing the original finish does not imply completion',
+  /planned finish date has passed/.test(await page.textContent('#pl-list')) &&
+  /remaining work would end/.test(await page.textContent('#pl-list')));
 await page.fill('#pl-from', 'nope');
 await page.click('#pl-form button[type=submit]');
 ok('a bad start amud is refused with a message', (await page.textContent('#pl-error')).length > 0);
