@@ -1,4 +1,4 @@
-// builds the index for searching every tractate at once (daf-search.js) into texts/search/, reads berakhot from daf-data.js and the rest from texts/daf/, so run it after build:dapim, run: node scripts/build/build-search-index.mjs
+// builds the index for searching every tractate at once (daf-search.js) into texts/search/, and the one of tanach and mishnah into texts/search-books/, reads berakhot from daf-data.js and the rest from texts/daf/, so run it after build:dapim, run: node scripts/build/build-search-index.mjs
 import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import crypto from 'node:crypto';
@@ -55,14 +55,44 @@ function sourcesOf(daf, lang = 'he') {
   ];
 }
 
-export function buildIndex(tractates, { pairMin, pairBuckets = PAIR_BUCKETS, lang = 'he' } = {}) {
+// the books of tanach and of the mishnah that are in this library, no commentaries, a place in their index is one verse or one mishnah instead of an amud, so a match opens on its own line
+export function loadBooks(rootDir = root) {
+  const list = [];
+  const namesFile = path.join(rootDir, 'texts', 'names.json');
+  if (!fs.existsSync(namesFile)) return list;
+  for (const file of Object.values(JSON.parse(fs.readFileSync(namesFile, 'utf8')).books || {})) {
+    const at = path.join(rootDir, 'texts', 'b', file + '.json');
+    if (!fs.existsSync(at)) continue;
+    const text = fs.readFileSync(at, 'utf8');
+    // the category stands at the start of the file, so the other two thousand books are not parsed
+    if (!/"categories":\["(?:Tanakh","(?:Torah|Prophets|Writings)|Mishnah","Seder [A-Z][a-z]+)"\]/.test(text.slice(0, 500))) continue;
+    const book = JSON.parse(text), dapim = [];
+    (book.he || []).forEach((chapter, c) => {
+      if (Array.isArray(chapter)) chapter.forEach((line, i) => typeof line === 'string' && line.trim() && dapim.push({ dafEn: c + 1 + ':' + (i + 1), line }));
+    });
+    if (dapim.length) list.push({ title: book.title, he: book.heTitle || '', kind: book.categories[0] === 'Mishnah' ? 'Mishnah' : 'Tanach', edition: book.heV?.title || '', dapim });
+  }
+  // the names list has its own order, so the tanach is put first
+  return list.sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'Tanach' ? -1 : 1));
+}
+// where the masorah reads a word otherwise than it is written both stand in the line, (written) [read], and a phrase across them would match neither, so the line is listed once as it is read and once as it is written
+export function linesOfVerse(place, kind) {
+  const line = place.line.replace(/\{[\u05D0-\u05EA]\}/g, ' ');
+  if (kind !== 'Tanach' || !/[([]/.test(line)) return [S.LANGS.he.display(line)];
+  const read = S.LANGS.he.display(line.replace(/\([^()]*\)/g, ' ')), written = S.LANGS.he.display(line.replace(/\[[^[\]]*\]/g, ' '));
+  return S.normalize(read) === S.normalize(written) ? [read] : [read, written];
+}
+// smaller than the talmud, so fewer files, and pairs start at a lower count b/c a verse is short and the common words are in thousands of them
+export const buildBooksIndex = (books) => buildIndex(books, { pairMin: 300, pairBuckets: 64, chunkSize: 128, linesOf: linesOfVerse });
+
+export function buildIndex(tractates, { pairMin, pairBuckets = PAIR_BUCKETS, chunkSize = CHUNK_SIZE, linesOf, lang = 'he' } = {}) {
   // english has no prefix letters and its common words are far more common, so it has no word pairs, a phrase is checked against the text
   if (pairMin === undefined) pairMin = lang === 'en' ? 0 : PAIR_MIN;
   const L = S.LANGS[lang];
   const manifest = {
     version: 2,
     normalizer: S.NORMALIZER_VERSION,
-    chunkSize: CHUNK_SIZE,
+    chunkSize,
     pairMin,
     pairBuckets,
     tractates: [],
@@ -78,14 +108,15 @@ export function buildIndex(tractates, { pairMin, pairBuckets = PAIR_BUCKETS, lan
       he: t.he,
       start: place,
       amudim: t.dapim.map((d) => d.dafEn),
+      ...(t.kind ? { kind: t.kind, edition: t.edition } : {}),
     });
     for (const daf of t.dapim) {
-      const sources = sourcesOf(daf, lang);
-      const chunk = Math.floor(place / CHUNK_SIZE);
+      const sources = linesOf ? linesOf(daf, t.kind) : sourcesOf(daf, lang);
+      const chunk = Math.floor(place / chunkSize);
       chunks[chunk] ||= [[], [], []];
       sources.forEach((shown, source) => {
         // the text is stored as shown and listed by its normalized words
-        chunks[chunk][source][place % CHUNK_SIZE] = shown;
+        chunks[chunk][source][place % chunkSize] = shown;
         const text = L.normalize(shown);
         const posting = place * 4 + source;
         if (text) texts.push([posting, text]);
@@ -139,9 +170,9 @@ export function writeIndex(index, dir = out) {
     files.push(['w/' + key + '.json', JSON.stringify(shard)]);
   index.pairFiles.forEach((bucket, n) => files.push(['p/' + n + '.json', JSON.stringify(bucket)]));
   index.chunks.forEach((chunk, n) =>
-    chunk.forEach((texts, source) =>
-      files.push(['t/' + source + '/' + n + '.json', JSON.stringify(texts)])
-    )
+    chunk.forEach((texts, source) => {
+      if (texts.length) files.push(['t/' + source + '/' + n + '.json', JSON.stringify(texts)]);
+    })
   );
   const hash = crypto.createHash('sha256');
   for (const [rel, text] of files) hash.update(rel + '\n' + text + '\n');
@@ -180,6 +211,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     (enBytes / 1e6).toFixed(1),
     'MB'
   );
+  const books = buildBooksIndex(loadBooks());
+  const bookBytes = writeIndex(books, path.join(root, 'texts', 'search-books'));
+  console.log('tanach and mishnah index:', books.manifest.tractates.length, 'books,', books.manifest.amudim, 'lines,', books.manifest.words, 'words,', (bookBytes / 1e6).toFixed(1), 'MB');
   const index = buildIndex(tractates);
   const bytes = writeIndex(index);
   console.log(

@@ -941,6 +941,8 @@
       run = ++searchRun;
     talmudResult?.cancel(); // the old talmud search stops reading files as soon as the query changes
     talmudResult = null;
+    versesResult?.cancel();
+    versesResult = null;
     root.replaceChildren();
     // starts the minisearch load in the background, results fall back to substring matching until it is ready
     loadSearchIndex();
@@ -999,6 +1001,11 @@
     const hebrew = /[\u05D0-\u05EA].*[\u05D0-\u05EA]/.test(raw);
     const talmud = resultGroup('Talmud');
     if (hebrew) {
+      if (scope !== 'talmud') {
+        const verses = resultGroup('Tanach and Mishnah');
+        root.append(verses);
+        searchVerses(raw, run, verses);
+      }
       const waiting = document.createElement('p');
       waiting.className = 'site-search-wait';
       waiting.textContent = 'Searching every tractate…';
@@ -1085,6 +1092,69 @@
     } catch {
       if (run === searchRun) waiting.textContent = 'The Talmud search index is not available here.';
     }
+  }
+  // the words of a verse or a mishnah, each match opens the book on its own line
+  let versesResult = null;
+  async function searchVerses(raw, run, group) {
+    const say = document.createElement('p');
+    say.className = 'site-search-wait';
+    say.textContent = 'Searching Tanach and Mishnah…';
+    group.append(say);
+    try {
+      const S = await loadDafSearch();
+      const [result] = await Promise.all([S.searchBooks(raw), window.IYUN_LIB.load()]);
+      if (run !== searchRun) return;
+      versesResult = result;
+      let found = 0;
+      const more = async (n) => {
+        const hits = await result.more(n, { budget: 400 });
+        if (run !== searchRun) return;
+        found += hits.length;
+        const links = hits.map((h) => verseHitLink(h));
+        group.append(...links);
+        say.textContent = !result.done ? (found ? '' : 'No matches in the first ' + result.scanned + ' places.') : found ? '' : 'No matches in Tanach or Mishnah.';
+        say.hidden = !say.textContent;
+        if (!result.done) {
+          const next = document.createElement('button');
+          next.type = 'button';
+          next.className = 'verse-more';
+          next.setAttribute('role', 'option');
+          next.textContent = found ? 'Show more matches' : 'Keep searching';
+          next.onclick = () => {
+            next.disabled = true;
+            more(20).then(() => {
+              next.remove();
+              resultsList?.refresh();
+            }, () => (next.disabled = false));
+          };
+          group.append(next);
+        }
+        resultsList?.refresh();
+      };
+      await more(6);
+    } catch {
+      if (run === searchRun) say.textContent = 'The Tanach and Mishnah search index is not available here.';
+    }
+  }
+  function verseHitLink(h) {
+    const [chapter, line] = h.daf.split(':'), at = window.IYUN_LIB.catalogPlace(h.tractate) || { category: h.kind, group: '', name: h.tractate };
+    const a = document.createElement('a');
+    a.setAttribute('role', 'option');
+    a.className = 'verse-hit';
+    a.href = bookTarget(at.name, at.category, chapter, at.group) + '&seg=' + line;
+    const strong = document.createElement('strong');
+    strong.textContent = (h.kind === 'Mishnah' && !/^(Mishnah|Pirkei) /.test(at.name) ? 'Mishnah ' : '') + showTitle(at.name) + ' ' + h.daf;
+    const snip = document.createElement('span');
+    snip.className = 'talmud-snip';
+    snip.lang = 'he';
+    snip.dir = 'rtl';
+    const mark = document.createElement('mark');
+    mark.textContent = h.snippet.match;
+    snip.append(h.snippet.before, mark, h.snippet.after);
+    const small = document.createElement('small');
+    small.textContent = h.kind + (h.source === 'WRITTEN' ? ', as it is written' : '') + (h.edition ? ' · ' + h.edition : '');
+    a.append(strong, snip, small);
+    return a;
   }
   function talmudHitLink(S, h, raw) {
     const a = document.createElement('a');

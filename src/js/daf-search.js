@@ -374,6 +374,9 @@
     },
   };
 
+  // tanach and mishnah: a place is one verse or one mishnah, and a verse with a word read otherwise than written is listed both ways
+  LANGS.books = Object.assign({}, LANGS.he, { SOURCES: ['TEXT', 'WRITTEN'] });
+
   var shared = {
     SOURCES: SOURCES,
     normalize: normalize,
@@ -398,8 +401,8 @@
   };
   // the search itself, `base` is where the index lives and `fetchJson` can be swapped in tests
   function createSearch(base, fetchJson, lang) {
-    var L = LANGS[lang === 'en' ? 'en' : 'he'];
-    base = base || (lang === 'en' ? 'texts/search-en/' : 'texts/search/');
+    var L = LANGS[lang] || LANGS.he;
+    base = base || (lang === 'en' ? 'texts/search-en/' : lang === 'books' ? 'texts/search-books/' : 'texts/search/');
     fetchJson =
       fetchJson ||
       function (url) {
@@ -475,12 +478,12 @@
         else hi = mid - 1;
       }
       var t = m.tractates[lo];
-      return { tractate: t.title, he: t.he, daf: t.amudim[place - t.start] };
+      return { tractate: t.title, he: t.he, daf: t.amudim[place - t.start], kind: t.kind, edition: t.edition };
     }
     // finds the places that have every query word and every pair of neighbouring common words resolves with a result whose more() checks the exact phrase against the text, an english-letter query that is a known word is searched as its hebrew, and the result says what was actually searched
     function search(q) {
       // an english-letter query that is a known word searches the hebrew index; the english engine never maps
-      var he = L === LANGS.he ? transliterate(q) : null;
+      var he = L !== LANGS.en ? transliterate(q) : null;
       return searchHebrew(he || q).then(function (result) {
         result.query = he || q;
         result.asked = he ? q : '';
@@ -492,7 +495,7 @@
         all = L.wordsOf(q),
         words = L.queryWords(q),
         // hebrew is always an exact phrase; english is any order unless the query is in "quotes"
-        exact = L === LANGS.he || /^\s*["\u201c].+["\u201d]\s*$/.test(q);
+        exact = L !== LANGS.en || /^\s*["\u201c].+["\u201d]\s*$/.test(q);
       if (!words.length) return Promise.resolve(emptyResult());
       return manifest().then(function (m) {
         return Promise.all(
@@ -541,6 +544,7 @@
     function resultFor(m, phrase, places, anyOrder) {
       var next = 0,
         cancelled = false,
+        lastHit = -1,
         AHEAD = 8;
       var result = {
         candidates: places.length,
@@ -585,12 +589,16 @@
                 if (lang !== 'en' && /['\u05F3\u2019]/.test(shown.charAt(at + len))) len++;
                 text = shown;
               }
-              if (at >= 0) {
+              // a verse listed as read and as written counts once
+              if (at >= 0 && !(m.tractates[0].kind && place === lastHit)) {
+                lastHit = place;
                 var where = locate(m, place);
                 hits.push({
                   tractate: where.tractate,
                   he: where.he,
                   daf: where.daf,
+                  kind: where.kind,
+                  edition: where.edition,
                   source: L.SOURCES[source],
                   lang: lang === 'en' ? 'en' : 'he',
                   snippet: snippet(text, at, len),
@@ -630,6 +638,12 @@
     // english letters that are not a known hebrew-spelling word: search the english translations
     if (!englishInstance) englishInstance = createSearch('texts/search-en/', null, 'en');
     return englishInstance.search(q);
+  };
+  // the same words in tanach and mishnah, hebrew only
+  var booksInstance = null;
+  shared.searchBooks = function (q) {
+    if (!booksInstance) booksInstance = createSearch(null, null, 'books');
+    return booksInstance.search(q);
   };
   // link to the daf, with the phrase to highlight once it opens
   shared.href = function (hit, q) {
