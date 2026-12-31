@@ -10,7 +10,7 @@ A machine made this list. `RESEARCH-COVERAGE.md` has the older baseline and the 
 
 | ID | Capability | State | Where | Missing |
 |---|---|---|---|---|
-| 1 | Ask / Golem | Gated | `worker/index.js:1465`, `src/js/study-tools.js:773` | Gate: OPENAI_API_KEY unset. No verified answer pipeline; search part works. |
+| 1 | Ask Leviathan | Gated | `worker/index.js:1465`, `src/js/study-tools.js:773` | Gate: OPENAI_API_KEY unset. No verified answer pipeline; search part works. |
 | 2 | Chipus | Partial | `src/js/book.js:941`, `src/js/study-tools.js:724` | Book search compares raw text: unpointed Hebrew misses pointed words. Daf search normalizes. |
 | 3 | Writer | Works | `src/js/study-tools.js:429`, `src/js/write.js:763` |  |
 | 4 | Punctuation | Works | `src/js/study-tools.js:297`, `src/js/book.js:878` |  |
