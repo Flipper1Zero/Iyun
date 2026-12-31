@@ -171,7 +171,7 @@ try {
   await page.click('#last-button');
   await page.click('#return-button');
   check('new replay after manual seek returns to new place',Math.abs(await page.evaluate(()=>document.getElementById('audio').currentTime)-21.2)<.2);
-  check('Golem resting and no new question controls', /Golem is resting/.test(await page.locator('#player').textContent()));
+  check('Leviathan resting and no new question controls', /Leviathan is resting/.test(await page.locator('#player').textContent()));
   check('no unexpected route requests', requests.every(x=>x.startsWith(route) && ['player','player.css','player.js','iyun-shiur.js','status','shiur.json','clean.wav'].includes(x.slice(route.length)) || x==='/favicon.ico'));
   check('no browser script errors', issues.length===0);
   console.log('All player assertions passed using the frozen synthetic fixture.');

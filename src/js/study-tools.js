@@ -9,7 +9,7 @@
     return document.getElementById(id);
   };
   var apps = [
-    ['ask', 'Ask a question', 'Ask about this passage (not connected on this site yet)', '#6b5bd2', '✦'],
+    ['ask', 'Ask Leviathan', 'Ask Leviathan about this passage (not connected on this site yet)', '#6b5bd2', '✦'],
     ['chipus', 'Search', 'Search this daf for a word or phrase', '#13bf78', '⌕'],
     ['writer', 'Writer', 'Write notes and a source sheet', '#ffbd00', '✎'],
     ['punctuate', 'Punctuation', 'Add your own punctuation to the text', '#ff5d15', '،'],
@@ -716,7 +716,7 @@
   // search for passages on this daf, the ai question is added later, once cloud.js reports whether this user can ask it
   function renderChipus() {
     paragraph(
-      'Search this daf for a word or phrase. Asking an AI question is available only where the site has it turned on.'
+      'Search this daf for a word or phrase. Asking Leviathan, the AI helper, is available only where the site has it turned on.'
     );
     var input = node('input');
     input.type = 'search';
@@ -747,13 +747,13 @@
         if (currentTool !== 'chipus' || generation !== toolGeneration) return;
         if (!cloud.ai) {
           paragraph(
-            'AI questions are not turned on for this site. Passage search above still works.'
+            'Leviathan, the AI helper, is not turned on for this site. Passage search above still works.'
           );
           return;
         }
         if (!cloud.user) {
           paragraph(
-            'Sign in to ask an AI question. Passage search above works without an account.'
+            'Sign in to ask Leviathan, the AI helper. Passage search above works without an account.'
           );
           return;
         }
@@ -764,7 +764,7 @@
   // the conversation itself (history, follow-ups, cancel) is in chipus-log.js, the question sent to the server is grounded in this daf's mishnah and gemara text
   // the question helper is part of the site but it only answers where the server has it connected, so say plainly when it is not and never show a made up answer
   function renderAsk() {
-    paragraph('Ask a question about the passage on screen.');
+    paragraph('Leviathan by Iyun is an AI helper. Ask it about the passage on screen.');
     var generation = toolGeneration;
     function unavailable(text) {
       var q = node('input');
@@ -779,12 +779,12 @@
       note.setAttribute('role', 'status');
       content.appendChild(note);
     }
-    if (!cloud) return unavailable('The question helper is not connected on this site yet, so it cannot answer. Search this daf and the other tools still work.');
+    if (!cloud) return unavailable('Leviathan is not connected on this site yet, so it cannot answer. Search this daf and the other tools still work.');
     cloud.ready.then(function () {
       if (currentTool !== 'ask' || generation !== toolGeneration) return;
       if (!cloud.ai)
-        return unavailable('The question helper is not connected on this site yet, so it cannot answer. Search this daf and the other tools still work.');
-      if (!cloud.user) return paragraph('Sign in to ask a question.');
+        return unavailable('Leviathan is not connected on this site yet, so it cannot answer. Search this daf and the other tools still work.');
+      if (!cloud.user) return paragraph('Sign in to ask Leviathan.');
       mountAsk();
     });
   }

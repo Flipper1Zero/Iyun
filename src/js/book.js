@@ -752,7 +752,7 @@
     ['media', 'Media'],
     ['live', 'Live'],
     ['networks', 'Chaburahs'],
-    ['ask', 'Ask'],
+    ['ask', 'Ask Leviathan'],
     ['chipus', 'Search'],
   ];
 
@@ -900,7 +900,7 @@
 
     // the question helper is part of the site but it only answers where the server has it connected, so say plainly when it is not and never show a made up answer
     ask(root) {
-      paragraph(root, 'Ask a question about this section.');
+      paragraph(root, 'Leviathan by Iyun is an AI helper. Ask it about this section.');
       const unavailable = (text) => {
         const q = input(root, 'Ask a question');
         q.disabled = true;
@@ -911,12 +911,12 @@
         note.setAttribute('role', 'status');
         root.append(note);
       };
-      const off = 'The question helper is not connected on this site yet, so it cannot answer. Search and the other tools still work.';
+      const off = 'Leviathan is not connected on this site yet, so it cannot answer. Search and the other tools still work.';
       if (!cloud) return unavailable(off);
       cloud.ready.then(() => {
         if (tool !== 'ask') return;
         if (!cloud.ai) return unavailable(off);
-        if (!cloud.user) return paragraph(root, 'Sign in to ask a question.');
+        if (!cloud.user) return paragraph(root, 'Sign in to ask Leviathan.');
         window.IYUN_CHIPUS.mount(root, {
           cloud,
           ref: 'book:' + sectionRef(),
@@ -929,7 +929,7 @@
     chipus(root) {
       paragraph(
         root,
-        'Find a word in the loaded section. Asking an AI question is available when you are signed in and the site has it turned on.'
+        'Find a word in the loaded section. Asking Leviathan, the AI helper, is available when you are signed in and the site has it turned on.'
       );
       const q = input(root, 'Search Hebrew or English');
       const results = node('div');
