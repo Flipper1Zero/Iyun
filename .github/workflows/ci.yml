@@ -217,7 +217,7 @@ jobs:
       - name: Related sources (links to shards)
         run: npm run test:related
       - name: Search normalization (RDR-04)
-        run: npm run test:search-normalize
+        run: npm run test:search-normalize && npm run test:search-books
       - name: Reference resolver contract (FND-04)
         run: npm run test:ref-resolver
       - name: Library retries and request deduplication
@@ -631,7 +631,7 @@ jobs:
       - name: Search on the daf in Hebrew, a chapter opening mid-amud, readable type on narrow screens, amud totals
         run: npm run test:audit-reader && npm run test:group-passages && npm run test:collections-page && npm run test:set-aside
       - name: Header search finds commentaries, Hebrew places, short names and other books by place
-        run: npm run test:audit-search
+        run: npm run test:audit-search && npm run test:search-books-page
       - name: Signed-in name at once, one theme for site and readers, readable fields, chapter names
         run: npm run test:audit-signin-theme
       - name: Study pages (cards edited, deleted and undone, My words, bookmarks list, note names, lesson undo, present text size, new group, compare titles)

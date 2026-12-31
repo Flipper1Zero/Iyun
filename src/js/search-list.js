@@ -36,8 +36,9 @@
         item.tabIndex = -1;
       });
       input.setAttribute('aria-expanded', all.length ? 'true' : 'false');
-      // keep the same hit selected when more results are added under it
-      select(Math.min(active, all.length - 1), false);
+      // keep the same hit selected when more results are added, above it or under it
+      var same = active < 0 ? -1 : all.findIndex(function (item) { return item.getAttribute('aria-selected') === 'true'; });
+      select(same >= 0 ? same : Math.min(active, all.length - 1), false);
     }
     function reset() {
       active = -1;

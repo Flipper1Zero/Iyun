@@ -8,7 +8,7 @@ import { classify, classifySentence, policyAllows } from '../lib/rights-lib.mjs'
 import { approval as relatedApproval } from './build-related.mjs';
 import { buildManifest } from './build-rights-manifest.mjs';
 import { filterDafCommentaryRights } from '../lib/daf-commentary-rights.mjs';
-import { loadTractates, buildIndex, writeIndex } from './build-search-index.mjs';
+import { loadTractates, loadBooks, buildIndex, buildBooksIndex, writeIndex } from './build-search-index.mjs';
 import { buildPackList } from './build-pack-list.mjs';
 import { loadTractate } from '../editorial/review-lib.mjs';
 import vm from 'node:vm';
@@ -356,6 +356,8 @@ function applyRights() {
     writeIndex(buildIndex(tr, { lang: 'en' }), path.join(tdir, 'search-en'));
     writeIndex(buildIndex(tr), path.join(tdir, 'search'));
   }
+  // the same for tanach and mishnah, always from the books that ship
+  writeIndex(buildBooksIndex(loadBooks(dist)), path.join(tdir, 'search-books'));
   // always regenerate the offline pack list from the final distributed files, so its sizes and sha256 values describe exactly what ships
   if (fs.existsSync(path.join(tdir, 'packs.json'))) writeDist(path.join(tdir, 'packs.json'), JSON.stringify(buildPackList(dist)));
   // the public copy of the manifest, what each shipped edition is and under which license (attribution), withheld books are listed by title only

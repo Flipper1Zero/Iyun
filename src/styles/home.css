@@ -615,7 +615,7 @@ body.iy .site-search-wait {
   color: var(--muted);
 }
 
-body.iy .site-search-results a.talmud-hit {
+body.iy .site-search-results :is(a.talmud-hit, a.verse-hit) {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: baseline;
@@ -627,6 +627,38 @@ body.iy .talmud-snip {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* on a phone the found words get a row of their own, beside the place and the edition nothing was left of them */
+@media (max-width: 600px) {
+  body.iy .site-search-results :is(a.talmud-hit, a.verse-hit) {
+    grid-template-columns: auto 1fr;
+    gap: 4px 12px;
+  }
+
+  body.iy :is(.talmud-hit, .verse-hit) .talmud-snip {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    white-space: normal;
+  }
+
+  body.iy :is(.talmud-hit, .verse-hit) small {
+    text-align: end;
+  }
+}
+
+body.iy .site-search-results .verse-more {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+  text-align: start;
+}
+
+body.iy .site-search-results .verse-more.active {
+  box-shadow: inset 3px 0 0 var(--accent);
+  padding-inline-start: 10px;
 }
 
 body.iy .talmud-snip mark {
