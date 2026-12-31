@@ -559,6 +559,12 @@
         panel.sections.before(detailProgress(tractate, total, drawSections));
         updateDetailProgress(tractate);
         if (window.IYUN_PACKS) panel.sections.before(window.IYUN_PACKS.control(tractate));
+      } else if (result.canonical && window.IYUN_PACKS && window.IYUN_PACKS.supported) {
+        // a chumash or mishnah book can be saved too, any other title has no pack and nothing is shown
+        const packs = await window.IYUN_PACKS.list().catch(() => null);
+        if (selected !== book) return;
+        if (packs && window.IYUN_PACKS.plan(packs, result.canonical))
+          panel.sections.before(window.IYUN_PACKS.control(result.canonical, window.IYUN_DISPLAY ? window.IYUN_DISPLAY.title(result.canonical) : book));
       }
       panel.note.textContent = '';
     } catch {

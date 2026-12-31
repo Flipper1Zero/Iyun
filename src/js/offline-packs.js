@@ -15,15 +15,20 @@
   }
   // what saving a tractate involves: its own files and the shared files that arent saved yet
   function planPack(list, title) {
-    var t = list && list.tractates && list.tractates[title];
+    function own(o) { return o && Object.prototype.hasOwnProperty.call(o, title) ? o[title] : null; }
+    var t = list && own(list.tractates), shared = list && list.shared;
+    if (!t) {
+      t = list && own(list.books);
+      shared = (list && list.bookShared) || [];
+    }
     if (!t) return null;
     return {
       title: title,
       own: t.files.slice(),
-      shared: list.shared.slice(),
+      shared: shared.slice(),
       annotations: t.annotations || null,
       bytes: t.bytes,
-      sharedBytes: list.sharedBytes,
+      sharedBytes: shared.reduce(function (n, f) { return n + (f.bytes || 0); }, 0),
     };
   }
 
@@ -229,16 +234,20 @@
         );
       });
     }
-    // deletes the shared files unless another saved tractate still needs them
-    function dropSharedIfUnused(cache, shared, except) {
+    // deletes the shared files no other saved title needs, a tractate and a book open in different readers but share some files
+    function dropSharedIfUnused(cache, packList, except) {
       return readSaved().then(function (left) {
         var others = left.filter(function (info) {
           return info.title !== except;
         });
-        if (others.length) return;
+        var plans = others.map(function (info) { return planPack(packList, info.title); });
+        // a saved title that has left the list may need any of them
+        if (plans.indexOf(null) >= 0) return;
+        var needed = Object.create(null);
+        plans.forEach(function (p) { p.shared.forEach(function (f) { needed[f.url || f] = true; }); });
         return Promise.all(
-          shared.map(function (f) {
-            return cache.delete(abs(f.url || f));
+          (packList.shared || []).concat(packList.bookShared || []).map(function (f) {
+            return needed[f.url || f] ? null : cache.delete(abs(f.url || f));
           })
         );
       });
@@ -362,7 +371,7 @@
                 return cache.delete(abs(infoKey(title)));
               })
               .then(function () {
-                return dropSharedIfUnused(cache, both[0].shared, title);
+                return dropSharedIfUnused(cache, both[0], title);
               })
               .then(function () {
                 return true;
@@ -474,8 +483,9 @@
     });
   }
 
-  // the control shown in the reader and on a tractates library page: the size, a save button, a progress bar while it downloads, and a remove button once it is saved
-  api.control = function (title) {
+  // the control shown in the reader and on the library page of a tractate or book, shown is the name the library uses when it is not the stored title: the size, a save button, a progress bar while it downloads, and a remove button once it is saved
+  api.control = function (title, shown) {
+    shown = shown || title;
     var doc = root.document,
       box = doc.createElement('div');
     box.className = 'pack-control';
@@ -489,7 +499,7 @@
     var bar = doc.createElement('div');
     bar.className = 'pack-bar';
     bar.setAttribute('role', 'progressbar');
-    bar.setAttribute('aria-label', 'Saving ' + title + ' for offline reading');
+    bar.setAttribute('aria-label', 'Saving ' + shown + ' for offline reading');
     bar.setAttribute('aria-valuemin', '0');
     bar.setAttribute('aria-valuemax', '100');
     bar.hidden = true;
@@ -512,11 +522,11 @@
       busy = true;
       check.disabled = true;
       note.hidden = true;
-      text.textContent = 'Checking ' + title + '…';
+      text.textContent = 'Checking ' + shown + '…';
       api
         .verify(title)
         .then(function (v) {
-          if (v.ok) return 'The saved copy of ' + title + ' is complete and unchanged.';
+          if (v.ok) return 'The saved copy of ' + shown + ' is complete and unchanged.';
           text.textContent = 'Repairing ' + (v.missing.length + v.corrupt.length) + ' file(s)…';
           return api.repair(title).then(function (r) {
             return r.ok ? 'Repaired ' + r.repaired.length + ' file(s). The saved copy is complete.' : 'Some files could not be repaired. Your connection may be down; the rest still works. Try again later.';
@@ -535,11 +545,11 @@
         });
     });
     box.append(text, bar, button, check, note);
-    var busy = false;
+    var busy = false, isBook = false;
 
     function showSaved(info) {
       text.textContent =
-        title +
+        shown +
         ' is saved on this device (' +
         formatBytes(info.bytes) +
         '), so it opens without a connection.';
@@ -555,13 +565,13 @@
     function showNotSaved(sizes) {
       text.textContent =
         'Save ' +
-        title +
+        shown +
         ' to read it with no connection. The download is ' +
         formatBytes(sizes.total) +
         (sizes.shared
           ? ', which includes ' +
             formatBytes(sizes.shared) +
-            ' of reader files saved once for every tractate.'
+            (isBook ? ' of reader files saved once for every book.' : ' of reader files saved once for every tractate.')
           : '.');
       button.textContent = 'Save for offline';
       button.dataset.action = 'save';
@@ -573,10 +583,12 @@
     function refresh() {
       return Promise.all([api.list(), api.status(title)])
         .then(function (both) {
-          if (!both[0].tractates[title]) {
+          if (!planPack(both[0], title)) {
             box.hidden = true;
             return;
           }
+          box.hidden = false;
+          isBook = !(both[0].tractates && both[0].tractates[title]);
           if (both[1]) return showSaved(both[1]);
           return api.size(title).then(showNotSaved);
         })
@@ -614,7 +626,7 @@
           bar.setAttribute('aria-valuenow', String(pct));
           bar.firstChild.style.width = pct + '%';
           text.textContent =
-            'Saving ' + title + '… ' + formatBytes(done) + ' of ' + formatBytes(total);
+            'Saving ' + shown + '… ' + formatBytes(done) + ' of ' + formatBytes(total);
         })
         .then(function (info) {
           busy = false;

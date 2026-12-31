@@ -29,6 +29,20 @@ export function readerFiles(rootDir = root) {
   return [...new Set(['gemara.html', 'texts/names.json', ...linked, ...loaded, ...optional, ...fonts])];
 }
 
+// the same for the reader every other book opens in
+export function bookReaderFiles(rootDir = root) {
+  const html = fs.readFileSync(clientPath(rootDir, 'book.html'), 'utf8');
+  const linked = [...html.matchAll(/(?:src|href)="([\w./-]+\.(?:js|css))"/g)].map((m) => m[1]);
+  const fonts = readerFiles(rootDir).filter((f) => f.startsWith('fonts/'));
+  // loaded by the media tool when it is opened
+  const optional = ['shiur-match.js', 'shiur-sync.js'];
+  return [...new Set(['book.html', 'texts/names.json', ...linked, ...optional, ...fonts])];
+}
+
+// the books that can be saved whole: the five of the chumash and the mishnah, each is one file
+const CHUMASH = ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy'];
+export const isBookPack = (title) => CHUMASH.includes(title) || /^(?:Mishnah (?!Berurah)|Pirkei Avot$)/.test(title);
+
 export function buildPackList(rootDir = root) {
   const entry = entryIn(rootDir);
   const names = JSON.parse(fs.readFileSync(path.join(rootDir, 'texts', 'names.json'), 'utf8'));
@@ -46,11 +60,23 @@ export function buildPackList(rootDir = root) {
   const shared = readerFiles(rootDir)
     .filter((f) => fs.existsSync(clientPath(rootDir, f)))
     .map(entry);
+  // names.json holds only what ships, so a withheld edition has no pack
+  const books = {};
+  for (const [title, file] of Object.entries(names.books || {})) {
+    if (!isBookPack(title) || !fs.existsSync(path.join(rootDir, 'texts/b', file + '.json'))) continue;
+    const files = [entry('texts/b/' + file + '.json')];
+    books[title] = { files, bytes: files[0].bytes };
+  }
+  const bookShared = fs.existsSync(clientPath(rootDir, 'book.html'))
+    ? bookReaderFiles(rootDir).filter((f) => fs.existsSync(clientPath(rootDir, f))).map(entry)
+    : [];
   return {
     version: 2,
     shared,
     sharedBytes: shared.reduce((n, f) => n + f.bytes, 0),
     tractates,
+    bookShared,
+    books,
   };
 }
 
@@ -69,6 +95,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     (list.sharedBytes / 1e6).toFixed(1),
     'MB of reader files in',
     list.shared.length,
-    'files'
+    'files, and',
+    Object.keys(list.books).length,
+    'books'
   );
 }
