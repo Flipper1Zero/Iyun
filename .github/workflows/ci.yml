@@ -70,6 +70,8 @@ jobs:
           find scripts tests src/js worker -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | xargs -0 -n 1 node --check
       - name: Fast checks before library generation
         run: npm run test:http-retry && npm run test:free-port && npm run test:client-paths && npm run test:library-inventory && node tests/unit/library-scale-test.mjs && node tests/unit/library-edition-pins-test.mjs && node tests/unit/edition-repair-test.mjs && node tests/unit/margin-anchor-review-test.mjs && node tests/unit/daf-commentary-rights-test.mjs && npm run test:collection-children && npm run test:sefaria-version-rights && npm run test:sefaria-index-audit && npm run test:opensiddur-tei && npm run test:daf-commentary-coverage && npm run test:rights && npm run test:open-titles && npm run test:chapter-sections && npm run test:rights-manifest && npm run test:search-berakhot-en && npm run test:range-boundaries && npm run test:review-access && npm run test:chazarah && npm run test:release-manifest && npm run test:release-stage && npm run test:about && npm run test:draft-notes && npm run test:button-names && npm run test:study-sets && npm run test:comment-compare && npm run test:deploy-head
+      - name: Verify frozen synthetic shiur fixture
+        run: node tests/unit/shiur-v1-frozen-test.mjs && node tests/unit/shiur-v1-player-test.mjs
       - name: Build text library (books, daf layouts, calendar)
         timeout-minutes: 60
         run: npm run build:library
@@ -145,6 +147,8 @@ jobs:
           path: ${{ runner.temp }}/iyun-opensiddur/
           retention-days: 7
           if-no-files-found: warn
+      - name: Synthetic shiur preview is absent from the public build
+        run: node tests/unit/shiur-v1-frozen-test.mjs
       # the index files are rewritten by the build and are tracked in git, so they travel with the library
       - name: Pack the built library for the test jobs
         run: |
@@ -184,6 +188,8 @@ jobs:
         run: npm run meta:check
       - name: API tests (accounts, sheets, moderation, groups, live events)
         run: npm run test:api
+      - name: Isolated shiur preview permission checks
+        run: node tests/integration/shiur-v1-preview-test.mjs
       - name: Account isolation (FND-01)
         run: npm run test:isolation
       - name: One refused key does not stop the sync, and sign-out keeps what could not be saved
@@ -762,6 +768,8 @@ jobs:
         run: npm run test:shiur-sync
       - name: Following a recorded shiur in a book
         run: npm run test:shiur-book
+      - name: Synthetic shiur preview player
+        run: node tests/browser/shiur-v1-player-test.mjs
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

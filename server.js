@@ -18,6 +18,7 @@ const golemLocal = require('./worker/golem-local.js');
 const golemEvidence = require('./src/js/golem-evidence.js');
 const { clientPath } = require('./scripts/lib/client-paths.cjs');
 const shiur = require('./src/js/shiur.js');
+const shiurV1Preview = require('./worker/shiur-v1-preview.js');
 const scrypt = promisify(crypto.scrypt),
   root = __dirname,
   host = process.env.HOST || '127.0.0.1',
@@ -376,6 +377,9 @@ const adminOk = (req) => {
 async function api(req, res, url) {
   const method = req.method,
     pathname = url.pathname;
+  // Frozen V1 synthetic player is a local opt-in preview, not an upload or production API.
+  if (pathname === '/api/shiur-v1' || pathname.startsWith('/api/shiur-v1/'))
+    return shiurV1Preview.serve(req, res, { pathname, root, publicOnly, host, env: process.env, lookupUser: () => user(req) });
   // automatic listening needs the hosted speech service (worker/listen.js), so this server always says it is off
   if (pathname === '/api/listen' && method === 'GET') return send(res, 200, { enabled: false });
   if (pathname === '/api/status' && method === 'GET')

@@ -1,0 +1,273 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "manifest.json, version 1",
+ "type": "object",
+ "required": [
+  "format",
+  "version",
+  "id",
+  "recordingSha256",
+  "revision",
+  "audience",
+  "rights",
+  "reviews",
+  "approval",
+  "files"
+ ],
+ "properties": {
+  "format": {
+   "const": "iyun-shiur-manifest"
+  },
+  "version": {
+   "const": 1
+  },
+  "draft": false,
+  "id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "recordingSha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "revision": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "audience": {
+   "enum": [
+    "private",
+    "people",
+    "public"
+   ]
+  },
+  "rights": {
+   "type": "object",
+   "required": [
+    "granted",
+    "from",
+    "uses",
+    "until",
+    "revoked",
+    "training"
+   ],
+   "properties": {
+    "granted": {
+     "type": "boolean"
+    },
+    "from": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "uses": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "process",
+       "process_external",
+       "store",
+       "transcribe",
+       "explain",
+       "show_text",
+       "stream",
+       "stream_original",
+       "offline",
+       "download",
+       "clip",
+       "search"
+      ]
+     }
+    },
+    "until": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "revoked": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "training": {
+     "type": "object",
+     "required": [
+      "granted",
+      "from",
+      "at"
+     ],
+     "properties": {
+      "granted": {
+       "type": "boolean",
+       "default": false
+      },
+      "from": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "at": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+      }
+     }
+    }
+   }
+  },
+  "reviews": {
+   "type": "object",
+   "required": [
+    "names",
+    "torah"
+   ],
+   "properties": {
+    "names": {
+     "type": "object",
+     "required": [
+      "text",
+      "sound",
+      "by",
+      "at",
+      "of",
+      "original"
+     ],
+     "properties": {
+      "text": {
+       "type": "boolean"
+      },
+      "sound": {
+       "type": "boolean"
+      },
+      "by": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "at": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "of": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^[0-9a-f]{64}$",
+       "description": "SHA-256 of the exact shiur.json that was looked at"
+      },
+      "original": {
+       "type": "boolean",
+       "description": "a person also listened to the whole ORIGINAL for names"
+      }
+     }
+    },
+    "torah": {
+     "type": "object",
+     "required": [
+      "passed",
+      "by",
+      "at",
+      "of"
+     ],
+     "properties": {
+      "passed": {
+       "type": "boolean"
+      },
+      "by": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "at": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "of": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^[0-9a-f]{64}$",
+       "description": "SHA-256 of the exact shiur.json that was looked at"
+      }
+     }
+    }
+   }
+  },
+  "approval": {
+   "type": "object",
+   "required": [
+    "approved",
+    "by",
+    "at",
+    "of"
+   ],
+   "properties": {
+    "approved": {
+     "type": "boolean"
+    },
+    "by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "at": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "of": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[0-9a-f]{64}$",
+     "description": "SHA-256 of the exact shiur.json that was looked at"
+    }
+   }
+  },
+  "files": {
+   "type": "array",
+   "minItems": 2,
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "bytes",
+     "sha256"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "pattern": "^[\\w-]+(\\.[\\w-]+)+$"
+     },
+     "bytes": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    }
+   }
+  }
+ }
+}
