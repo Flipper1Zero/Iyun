@@ -17,14 +17,19 @@ Main `7f6988d3`, live 2026-12-31. Local build: 2,161 books shipped, 217 withheld
 
 | Item | State | Evidence | Next step |
 | --- | --- | --- | --- |
-| Live status and backlog | This draft | [Status](../STATUS.md) | Owner review |
-| Existing library drafts | Compared by title | See below | Join what is ready on current main |
-| Daf commentary rights and credits | Written in #338 | #338 passed all nine jobs at `1e11aa31` | Join, then measure what changes on the page |
+| Live status and backlog | #360, this draft | 9 of 9 passed at `d8fa57ac`, [status](../STATUS.md) | Owner review |
+| Licenses lost to shortened edition names | #361 at `83798e7b` | 31 books come back, 2,192 ship. Eleven opened in the reader | Hosted checks, owner review |
+| Ready library work of #338 and held books from exact editions | #363 at `1f58dadf` | 22 more books than main, 2,183 ship. Library built from empty, all 22 opened | Hosted checks, owner review |
+| Radak on Nach, 23 books | Evidence written, nothing changed | [Licensing](LICENSING-UNKNOWN-EDITIONS.md) | **Owner decides** |
+| Other held books, 147 | Held | No whole license found in the export or on the site | Ask the publisher or find another edition |
+| Ein Mishpat, 23 tractates we have | In work on `claude/ein-mishpat-alignment` | Berakhot goes from 151 notes to 669 and Bava Batra from 299 to 1,379. No earlier link in Berakhot changed. The old importer read the eleventh letter as twenty and dropped long pages | Finish the downloads, compare every tractate, draft |
+| Ein Mishpat, 14 tractates | Same importer and branch | None yet | After the 23 |
 | Rashi, Rashbam and Tosafot gaps | 184 pages listed as candidates in #338 | Coverage artifact 18176933149 | Sort real gaps from pages that have none in print |
-| Ein Mishpat, 14 tractates | Importer in #338 has a review-only pilot | None yet | Run the strict check on each tractate |
 | Masoret HaShas, Torah Or, Hagahos HaBach and HaGra | Not started | | Find a licensed source |
-| Golem exact sources | Literal search in Berakhot is live | `test:golem-evidence` | Read the open requirements |
+| Golem, model on the same computer | #362 at `321aed31`, off by default | 77 checks with a stand-in, no real model asked | Hosted checks. A page and more tractates later |
 | Shiur processing | Synthetic metrics are on main, player preview is #327 | [Evaluation](SHIUR-EVALUATION.md) | Compare #327 with main |
+
+#361 and #363 both change `scripts/build/build-texts.mjs` and `docs/BACKLOG.md`. #363 and the Ein Mishpat branch both change the margin importer. Expect small conflicts when they are joined.
 
 ## Library drafts compared on 2026-12-31
 
@@ -32,5 +37,5 @@ Main `7f6988d3`, live 2026-12-31. Local build: 2,161 books shipped, 217 withheld
 | --- | --- | --- |
 | #338 at `1e11aa31` | 9 of 9 passed | The widest one. Adds seven pinned titles, the commentary rights fix and the gap lists |
 | #334 at `364d88d8` | `unit` and `build` failed | Its other titles are in #338. Chafetz Chaim and Chayyei Adam are not |
-| #331 at `0bab0c92` | 9 of 9 passed | Same titles in large part. Abudarham, Beit Yosef and Abarbanel on Torah are only here |
-| #337 at `51f566ed` | `library` and `build` failed | Choshen Mishpat and halacha titles, to compare with main one by one |
+| #331 at `0bab0c92` | 9 of 9 passed | Same titles in large part. Abudarham and Abarbanel on Torah are already in main's catalog. Only Beit Yosef is missing there, it needs several editions |
+| #337 at `51f566ed` | `library` and `build` failed | Nearly all already in main. Missing there: Beit Yosef, and the Taz, Shach and Chokhmat Shlomo on Choshen Mishpat |
