@@ -298,6 +298,8 @@ jobs:
         run: npm run test:commentary-index
       - name: The glosses on the Rif stay with the Rif
         run: npm run test:rif-glosses
+      - name: Lieberman's notes are on his text of the Tosefta
+        run: npm run test:tosefta-lieberman
       - name: The starter glossary is well formed and matches words
         run: npm run test:glossary
       - name: Grammar tags of the Hebrew Bible are read correctly
@@ -774,6 +776,8 @@ jobs:
         run: node tests/browser/shiur-v1-player-test.mjs
       - name: The glosses on the Rif in the commentary panel
         run: npm run test:rif-glosses-page
+      - name: Lieberman's Tosefta from the shelf to its notes
+        run: npm run test:tosefta-lieberman-page
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
