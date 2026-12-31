@@ -95,7 +95,10 @@
     input.select();
   }
   function render() {
-    var groups = C.list(localStorage);
+    var groups = [];
+    try {
+      groups = C.list(localStorage);
+    } catch (e) {} // storage is blocked, so nothing can have been saved
     box.replaceChildren();
     empty.hidden = groups.length > 0;
     groups.forEach(function (g) {
