@@ -29,3 +29,20 @@ The whole answer is refused if one part has no source, quotes words that are not
 This proves the quotations, not the explanation. An explanation can still be wrong, so each answer carries a label that it is computer-generated and not reviewed.
 
 Nothing is stored or logged. One tester can ask 30 questions an hour.
+
+## Measuring a model
+
+`IYUN_GOLEM_LOCAL_URL=http://127.0.0.1:8080/answer node scripts/research/golem-eval.mjs --count=100 --seed=1`
+
+It asks questions cut from the bundled Berakhot text, so the right answer is known without anyone's judgment. The same seed always asks the same questions.
+
+| Kind | What is asked | Right |
+|---|---|---|
+| `find` | where five words stand, and the three that follow | the whole quote, only from its own piece |
+| `layer` | the same, and whether it is Gemara, Rashi or Tosafot | the right name too |
+| `missing` | words that are in none of the pieces | no answer |
+| `wrong-page` | what a page says that was not supplied | no answer |
+
+A model passes with 95 of 100 and no made-up source or quotation. One made-up source fails it, also when the site would have hidden that answer.
+
+This measures exact sources and silence only. It says nothing about explanations, translation, reasoning or who said what in an argument. Those need questions and answers from qualified people, which don't exist yet. No real model has been measured.
