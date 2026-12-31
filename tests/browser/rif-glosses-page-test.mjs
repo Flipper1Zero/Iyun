@@ -40,6 +40,16 @@ try {
   await page.waitForFunction(() => window.IYUN_LIB);
   const onDaf = await page.evaluate(async () => { await window.IYUN_LIB.load(); return window.IYUN_LIB.commentaries('Berakhot'); });
   ok('the Gemara does not list them', onDaf.length > 5 && !onDaf.some((t) => /Hagahot (HaBach|Chavot|MeAlfas)/.test(t)));
+  await page.goto(BASE + '/index.html');
+  for (const q of ['hagahot habach on berachos', 'hagahot habach on rif berachos', 'hagahot chavot yair on berachos']) {
+    await page.evaluate((v) => window.IYUN_OPEN_SEARCH ? window.IYUN_OPEN_SEARCH(v) : document.getElementById('openSearch')?.click(), q);
+    await page.evaluate((v) => { const i = document.getElementById('searchInput'); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); }, q);
+    const hit = page.locator('#searchResults', { hasText: /on Rif on Berachos/ });
+    ok('the search finds "' + q + '"', await hit.waitFor({ state: 'attached', timeout: 6000 }).then(() => true, () => false), (await page.locator('#searchResults').textContent()).slice(0, 150));
+  }
+  await page.goto(BASE + '/book.html?name=' + encodeURIComponent('Hagahot MeAlfas Yashan on Yoma') + '&category=Commentaries');
+  await page.waitForFunction(() => /[א-ת]{3}/.test(document.querySelector('main')?.innerText || ''));
+  ok('a short volume has pages and not chapters', !/Chapter/.test(await page.title() + (await page.locator('body').innerText())), await page.title());
   ok('no script errors', !errors.length, errors.join(' | '));
 } finally {
   await browser?.close();

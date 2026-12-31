@@ -757,12 +757,12 @@
     const words = q.trim().split(/\s+/);
     for (let k = 1; k < words.length; k++) {
       const who = looseKey(words.slice(0, k).join(' ')),
-        on = looseKey(words.slice(k).join(' ').replace(/^on\s+/i, ''));
+        on = looseKey(words.slice(k).join(' ').replace(/^on\s+(?:rif\s+(?:on\s+)?)?/i, ''));
       if (!on) continue;
       for (const [key, volumes] of Object.entries(window.IYUN_DIRECTORIES || {})) {
         const [cat, group, parent] = key.split('|');
         if (cat !== 'Commentaries' || !names(parent).includes(who)) continue;
-        const name = volumes.find((v) => names(v.includes(' on ') ? v.split(' on ').pop() : v.replace(parent + ' ', '')).includes(on));
+        const name = volumes.find((v) => names(v.includes(' on ') ? v.split(' on ').pop().replace(/^Rif /, '') : v.replace(parent + ' ', '')).includes(on));
         if (name) return [{ cat, group, parent, name }];
       }
     }
