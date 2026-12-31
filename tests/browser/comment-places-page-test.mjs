@@ -55,6 +55,20 @@ try {
   await open('Shulchan Arukh, Choshen Mishpat', 'Halacha', ls + 1, loose);
   await page.waitForSelector('#commentBody .comment-loose', { timeout: 8000 }).catch(() => {});
   ok('a comment without a mark is kept and said to have no line', /not matched to a line/.test(await page.locator('#commentBody').innerText()));
+  // comment 2 of siman 141 has no english and comment 3 has
+  const pt = "Pitchei Teshuva on Shulchan Arukh, Yoreh De'ah", pr = book(pt);
+  await open("Shulchan Arukh, Yoreh De'ah", 'Halacha', '141&seg=3', pt);
+  await show(pr.at[140].filter((l) => l === 2).length);
+  const boxes = await page.locator('#commentBody .comment-item').evaluateAll((all) => all.map((b) => [b.querySelector('.comment-he')?.textContent, b.querySelector('.comment-en')?.textContent || '']));
+  const wantBoxes = pr.at[140].flatMap((l, k) => (l === 2 ? [[pr.he[140][k], pr.en?.[140]?.[k] || '']] : []));
+  ok('the English stands under its own Hebrew', wantBoxes.some((b) => b[1]) && !wantBoxes[0][1] && JSON.stringify(boxes) === JSON.stringify(wantBoxes), JSON.stringify(boxes).slice(0, 200));
+  await open('Derush al HaTorah', 'Musar', 'Introduction, 1', 'Notes by Rabbi Yehoshua Hartman on Derush al HaTorah');
+  ok('an introduction does not get the comments of chapter 1', /not shown for this part/.test(await page.locator('#commentBody').innerText()));
+  const ma = book('Magen Avraham').at, ms = ma.findIndex((x) => x.length > 4 && x.filter((l) => l === 0).length > 1);
+  await open('Shulchan Arukh, Orach Chayim', 'Halacha', ms + 1, 'Magen Avraham');
+  const mine = flat(sections('Magen Avraham')[ms].filter((_, k) => ma[ms][k] === 0));
+  await show(mine.length);
+  ok("the Magen Avraham stands on the first se'if of Orach Chayim, " + mine.length, (await drawn()).join() === mine.join(), String((await drawn()).length));
   ok('no script errors', !errors.length, errors.join(' | '));
 } finally {
   await browser?.close();

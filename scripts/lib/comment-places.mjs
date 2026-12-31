@@ -1,6 +1,8 @@
 // where the numbered comments of a section stand, the Sma's comment 3 on a siman is seldom on se'if 3
 // the export marks the place of each in the text it is on, <i data-commentator="Me'irat Einayim" data-order="3">, and the build strips the marks with the other tags
 const sections = (node) => (Array.isArray(node) ? node : node && Array.isArray(node['']) ? node[''] : null);
+// commentaries whose title does not name the text they are on
+export const UNNAMED_BASE = { 'Shulchan Arukh, Orach Chayim': ['Magen Avraham', 'Mishnah Berurah'] };
 const SPELLED = { 'Pithei Teshuva': 'Pitchei Teshuva' };
 // these count their comments through the section too, and nothing in the export says which line each is on, tests/unit/comment-places-test.mjs looks for others
 const BY_SECTION = [
@@ -13,18 +15,31 @@ const BY_SECTION = [
   /^Haggahot (Chadashot|Rabbeinu Peretz) on Sefer Mitzvot Katan$/,
 ];
 
-// commentator -> section -> number of the comment -> line of the text, the first mark counts when a number is marked twice
+const LETTERS = 'אבגדהוזחטיכלמנסעפצקרשת', VALUES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 300, 400];
+const FINALS = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+function labelNumber(label) {
+  const bare = (label || '').replace(/[^\dא-ת]/g, '').replace(/[ךםןףץ]/g, (x) => FINALS[x]);
+  if (/^\d+$/.test(bare)) return Number(bare);
+  return /^[א-ת]+$/.test(bare) ? [...bare].reduce((n, x) => n + VALUES[LETTERS.indexOf(x)], 0) : 0;
+}
+
+// commentator -> section -> { at: number of the comment -> line of the text, marked: the lines that have a mark }
+// some marks have the number only in the label, and the first mark counts when a number is marked twice
 export function marksOf(text) {
   const out = new Map();
   (sections(text) || []).forEach((lines, s) => (Array.isArray(lines) ? lines : []).forEach((line, l) => {
     if (typeof line !== 'string') return;
     for (const [tag] of line.matchAll(/<i\s[^>]*data-commentator[^>]*>/g)) {
-      const who = /data-commentator="([^"]+)"/.exec(tag)?.[1], order = Number(/data-order="(\d+)"/.exec(tag)?.[1]);
+      const who = /data-commentator="([^"]+)"/.exec(tag)?.[1];
+      const label = /data-label="([^"]*)"/.exec(tag)?.[1], given = Number(/data-order="(\d+)"/.exec(tag)?.[1]);
+      const order = given || labelNumber(label);
       if (!who || !order) continue;
       const name = SPELLED[who] || who;
       if (!out.has(name)) out.set(name, []);
-      const at = ((out.get(name))[s] ??= []);
-      at[order - 1] ??= l;
+      const found = ((out.get(name))[s] ??= { at: [], marked: new Set() });
+      found.at[order - 1] ??= l;
+      found.marked.add(l);
+      if (!given && /[א-ת]/.test(label)) found.lettered = true;
     }
   }));
   return out;
@@ -34,20 +49,26 @@ export function marksOf(text) {
 export function commentPlaces(title, base, he, marks) {
   const list = sections(he);
   if (!list) return null;
-  const at = marks && (marks.get(title.slice(0, -(' on ' + base).length)) || marks.get(title));
-  if (at) {
+  const found = marks && marks.get(UNNAMED_BASE[base]?.includes(title) ? title : title.slice(0, -(' on ' + base).length));
+  if (found) {
     let all = 0, placed = 0, beyond = 0, same = 0, slots = 0;
-    const places = list.map((comments, s) => (Array.isArray(comments) ? comments : []).map((c, k) => {
-      const line = at[s]?.[k] ?? null;
-      if (c && c.length) { all++; if (line !== null) placed++; }
-      return line;
-    }));
-    at.forEach((lines, s) => (beyond += Math.max(0, lines.length - (places[s]?.length || 0))));
-    // an entry for every line, filled only where the line has a mark, is already numbered like the lines, as the glosses on the minor tractates are
-    list.forEach((comments, s) => {
-      const lines = new Set(at[s] || []), entries = Array.isArray(comments) ? comments : [];
-      for (let k = 0; k < Math.max(entries.length, ...[...lines].map((x) => x + 1)); k++) { slots++; if (!!entries[k]?.length === lines.has(k)) same++; }
+    const places = list.map((node, s) => {
+      const comments = Array.isArray(node) ? node : [], { at = [], marked = new Set(), lettered } = found[s] || {};
+      // where the marks skip a number, 1 to 5 and then 7 to 50 for 49 comments, they belong to the comments in their order
+      // the letters of the Mishnah Berurah are only right where there are as many of them as comments, one split comment moves all after it
+      const used = Object.values(at), lines = used.length === comments.length ? used : lettered ? [] : at;
+      beyond += Math.max(0, lines.length - comments.length);
+      for (let k = 0; k < Math.max(comments.length, ...[...marked].map((x) => x + 1)); k++) {
+        slots++;
+        if (!!comments[k]?.length === marked.has(k)) same++;
+      }
+      return comments.map((c, k) => {
+        const line = lines[k] ?? null;
+        if (c && c.length) { all++; if (line !== null) placed++; }
+        return line;
+      });
     });
+    // an entry for every line, filled only where the line has a mark, is already numbered like the lines, as the glosses on the minor tractates are
     if (same >= slots * 0.95) return null;
     // more marks than comments means that the marks count something else than these entries
     if (all && placed >= all / 2 && beyond <= all / 50) return places;

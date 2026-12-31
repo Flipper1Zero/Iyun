@@ -11,7 +11,7 @@ import { findEdition, statedLicense } from '../lib/edition-lookup.mjs';
 import { choosePinnedHebrew, validatePinnedHebrew } from './library-edition-pins.mjs';
 import { repairEntries, buildRepair } from '../lib/edition-repair.mjs';
 import { expandCollectionChildren, getUnavailableReason } from '../lib/collection-children.mjs';
-import { marksOf, commentPlaces } from '../lib/comment-places.mjs';
+import { marksOf, commentPlaces, UNNAMED_BASE } from '../lib/comment-places.mjs';
 import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
 import { stripHtmlResidue, stripFootnotes, stripStuckNoteNumbers } from '../lib/text-residue.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
@@ -726,6 +726,8 @@ for (const t of Object.keys(built)) {
   const m = /^(.+?) on (.+)$/.exec(t);
   if (m && built[m[2]]) (commentaries[m[2]] = commentaries[m[2]] || []).push(t);
 }
+for (const [base, list] of Object.entries(UNNAMED_BASE))
+  if (built[base]) (commentaries[base] = commentaries[base] || []).push(...list.filter((t) => built[t]));
 // the line of each comment that is numbered through its section, written once both books are there
 let placedBooks = 0;
 for (const [base, list] of Object.entries(commentaries))
