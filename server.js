@@ -1524,6 +1524,23 @@ function localGolemPages() {
   require('node:vm').runInNewContext(bytes.toString('utf8'), box);
   return (checkedPages = box.window.IYUN_DAFS);
 }
+// the other tractates come from the built library, the same file the reader opens, one is kept b/c questions come in runs
+let libraryTractate = null;
+function localGolemText(tractate) {
+  if (tractate === 'Berakhot') return localGolemPages();
+  try {
+    const file = JSON.parse(fs.readFileSync(path.join(staticRoot, 'texts/names.json'), 'utf8')).dafs[tractate];
+    const from = path.join(staticRoot, 'texts/daf', path.basename(file) + '.json'), changed = fs.statSync(from).mtimeMs;
+    // read again after the library is rebuilt, the reader shows the new words then
+    if (libraryTractate && libraryTractate.from === from && libraryTractate.changed === changed) return libraryTractate.dapim;
+    const data = JSON.parse(fs.readFileSync(from, 'utf8'));
+    if (data.tractate !== tractate || !Array.isArray(data.dapim)) return null;
+    libraryTractate = { from, changed, dapim: data.dapim };
+    return data.dapim;
+  } catch {
+    return null;
+  }
+}
 async function askLocalGolem(req, res, method) {
   const nothing = () => error(res, 404, 'API route not found.');
   const on = () => golemLocal.configured({ env: process.env, publicOnly, host, peer: req.socket.remoteAddress });
@@ -1532,7 +1549,7 @@ async function askLocalGolem(req, res, method) {
   if (!u || u.id !== process.env.IYUN_GOLEM_LOCAL_TESTER_ID) return nothing();
   const input = await body(req);
   if (!limiter('golem-local:' + u.id, 30, 3600e3)) return error(res, 429, 'You have asked a lot of questions this hour. Try again in a little while.');
-  const out = await golemLocal.answer({ pages: localGolemPages(), env: process.env, input });
+  const out = await golemLocal.answer({ pages: localGolemText, env: process.env, input });
   return out.error ? error(res, 400, out.error) : send(res, 200, out);
 }
 // answers a question about a passage with openai, needs OPENAI_API_KEY on the server

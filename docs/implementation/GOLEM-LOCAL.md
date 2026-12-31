@@ -1,6 +1,6 @@
 # Asking a model on the same computer
 
-`POST /api/golem/local` on the Node server sends a question and exact pieces of the bundled Berakhot text to a model on the same computer. It is off by default. The live Worker does not have it. No real model has been tried.
+`POST /api/golem/local` on the Node server sends a question and exact pieces of the Gemara, Rashi and Tosafot to a model on the same computer. It is off by default. The live Worker does not have it. No real model has been tried.
 
 ## Turning it on for a test
 
@@ -16,7 +16,11 @@ All three settings are needed. The route answers 404 without them, in production
 
 `{ "consent": true, "question": "...", "places": [{ "daf": "3a", "field": "gemara", "start": 0, "end": 60 }] }`
 
-The places are the ones the exact search on the reference page returns. The browser never sends the words. The server reads them from `daf-data.js` after checking its hash. Up to 6 places, 1,500 characters each, cut between words.
+The places are the ones the exact search on the reference page returns. The browser never sends the words. The server reads them itself, for Berakhot from `daf-data.js` after checking its hash.
+
+A place in another tractate names it, `"tractate": "Bava Batra"`, with the title the library uses. Those words come from `texts/daf` of the built library, the file the reader opens. That file is built and not pinned, so its hash is not checked. Without a built library, only Berakhot works. On Bava Batra from 29b on, and on Pesachim 121b, the commentary beside the Gemara is Rashbam, and the place says Rashbam. Other columns keep the name they are printed under, also where the author is doubted, as on Nedarim and Nazir.
+
+Up to 6 places, 1,500 characters each, cut between words.
 
 ## What the model gets and returns
 
@@ -24,7 +28,7 @@ It gets `{ version, question, evidence: [{ id, place, text }], rules }`, and not
 
 ## When an answer is refused
 
-The whole answer is refused if one part has no source, quotes words that are not in the piece it names, has Hebrew that is not in a cited piece, or has a link, a page of another work, or a number that isn't a cited page of Berakhot. Small counts ("three words", "3 words") and list numbers are fine. A book named without a page is not caught. The reply is then `{ "status": "abstain", "reason": "..." }`. The same happens when the model is silent for 30 seconds, sends a redirect or sends more than 64 KB.
+The whole answer is refused if one part has no source, quotes words that are not in the piece it names, has Hebrew that is not in a cited piece, or has a link, a page of another work, or a number that isn't a cited page. A page named with a tractate has to be cited from that tractate. An unusual spelling or an abbreviation of a tractate ("B.M.") is not recognized, and a common word that is also a tractate can refuse a true answer. An answer that says Rashi when it cites only pages where Rashbam stands in his place is refused too. Small counts ("three words", "3 words") and list numbers are fine. A book named without a page is not caught. The reply is then `{ "status": "abstain", "reason": "..." }`. The same happens when the model is silent for 30 seconds, sends a redirect or sends more than 64 KB.
 
 This proves the quotations, not the explanation. An explanation can still be wrong, so each answer carries a label that it is computer-generated and not reviewed.
 
@@ -34,7 +38,7 @@ Nothing is stored or logged. One tester can ask 30 questions an hour.
 
 `IYUN_GOLEM_LOCAL_URL=http://127.0.0.1:8080/answer node scripts/research/golem-eval.mjs --count=100 --seed=1`
 
-It asks questions cut from the bundled Berakhot text, so the right answer is known without anyone's judgment. The same seed always asks the same questions.
+It asks questions cut from the bundled Berakhot text only, so the right answer is known without anyone's judgment. The same seed always asks the same questions.
 
 | Kind | What is asked | Right |
 |---|---|---|
