@@ -1,0 +1,27 @@
+// Ein Mishpat notes are linked by the letters they name, run: node tests/unit/ein-mishpat-link-test.mjs
+import assert from 'node:assert/strict';
+import { linkNotes, noteLetters, place } from '../../scripts/lib/ein-mishpat-link.mjs';
+assert.deepEqual(['א', 'י', 'כ', 'ל', '(ע)', 'ת'].map(place), [1, 10, 11, 12, 16, 22], 'the letters run through the alphabet');
+assert.deepEqual(['יא', 'טו', 'טז', 'יט', 'כא'].map(place), [11, 15, 16, 19, 21]);
+assert.deepEqual(['x', '', 'אי', 'קא', 'ייא'].map(place), [0, 0, 0, 0, 0], 'anything else has no place');
+assert.deepEqual(noteLetters('{{נר מצוה פתיחה|ב}} {{ד"מ|ב}} {{ד"מ|ג}} text'), [2, 3], 'the chapter number is not a letter on the page');
+const n = (letters, text = 't' + letters.join()) => ({ letters, text });
+const at = (r) => [...r.notes].sort((a, b) => a[0] - b[0]).map((x) => x[1]).join(' ');
+assert.equal(at(linkNotes(['א', 'ב', 'ג'], [n([1]), n([2, 3])])), 't1 t2,3 t2,3', 'one note for two letters');
+assert.equal(at(linkNotes(['א', 'ב'], [n([2]), n([1])])), 't1 t2', 'by letter and not by place');
+assert.equal(at(linkNotes(['א', 'ב'], [n([], 'a'), n([], 'b')])), 'a b', 'notes without letters are counted');
+const eleven = [...'אבגדהוזחטיכ'];
+assert.equal(linkNotes(eleven, eleven.map((l) => n([place(l)], l))).notes.get(11), 'כ');
+const why = (m, x) => linkNotes(m, x).why;
+assert.equal(why([], [n([1])]), 'noMarkers');
+assert.equal(why(['א', 'ג'], [n([1]), n([3])]), 'irregular');
+assert.equal(why(['א', '(ב)', 'ב'], [n([1]), n([2])]), 'irregular', 'a letter printed twice');
+assert.equal(why(['א'], null), 'noNotes');
+assert.equal(why(['א'], []), 'noNotes');
+assert.equal(why(['א', 'ב'], [n([], 'a')]), 'countMismatch');
+assert.equal(why(['א', 'ב'], [n([1]), n([], 'b')]), 'letterMissing');
+assert.equal(why(['א', 'ב'], [n([1]), n([1])]), 'letterTwice', 'the same count, but a letter without its note');
+assert.equal(why(['א', 'ב'], [n([1]), n([3])]), 'letterNotOnPage');
+assert.equal(why(['א', 'ב', 'ג'], [n([1]), n([3])]), 'letterWithoutNote');
+assert.equal(linkNotes(['א', 'ב'], [n([1]), n([2], null)]).notes.get(2), null, 'a note we could not read stays marked');
+console.log('Ein Mishpat links: 19 checks passed');

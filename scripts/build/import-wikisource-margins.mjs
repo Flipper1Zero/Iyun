@@ -12,6 +12,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { uniqueContextAnchor } from '../lib/margin-anchor-review.mjs';
+import { linkNotes, noteLetters, place } from '../lib/ein-mishpat-link.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const args = Object.fromEntries(
@@ -68,10 +69,6 @@ const gersh = (s) => {
   return l.length === 1 ? l + GERESH : l.slice(0, -1) + GERSHAYIM + l.slice(-1);
 };
 
-// the number a marker letter stands for (א=1 ... ת=400), 0 when it is not a plain letter numeral
-const VAL = { א: 1, ב: 2, ג: 3, ד: 4, ה: 5, ו: 6, ז: 7, ח: 8, ט: 9, י: 10, כ: 20, ל: 30, מ: 40, נ: 50, ס: 60, ע: 70, פ: 80, צ: 90, ק: 100, ר: 200, ש: 300, ת: 400 };
-const gem = (s) => [...letters(s)].reduce((n, c) => n + (VAL[c] || 0), 0);
-
 // ---- the notes
 // the templates a note may use, anything else makes the note withheld
 function expandNote(body) {
@@ -90,7 +87,8 @@ function expandNote(body) {
     .replace(/'''?/g, '')
     .replace(/<[^>]+>/g, '')
     .replace(/&nbsp;|&#32;/g, ' ');
-  if (/\{\{|\}\}|<ref|\[\[/.test(out)) unknown = true;
+  // a question mark is the typist's own doubt about a number
+  if (/\{\{|\}\}|<ref|\[\[|\?/.test(out)) unknown = true;
   return { text: out.replace(/\s+/g, ' ').trim(), unknown };
 }
 
@@ -101,13 +99,12 @@ function amudNotes(chapter, label) {
   const re = new RegExp('==\\s*דף ' + d + ' עמוד ' + a + '\\s*==([\\s\\S]*?)(?=\\n==|$)');
   const m = chapter.match(re);
   if (!m) return null;
-  // in the order they stand, the note letters run on through the chapter while the markers in the gemara start again from א on every amud, so the n-th marker belongs to the n-th note
   const notes = [];
   for (const para of m[1].split(/\n\s*\n/)) {
     const lm = para.match(/\{\{נר מצוה פתיחה\|([^}|]+)\}\}/);
     if (!lm) continue;
     const e = expandNote(para.replace(/<קטע[^>]*\/>/g, ''));
-    notes.push(e.unknown || !e.text ? null : e.text);
+    notes.push({ letters: noteLetters(para), text: e.unknown || !e.text ? null : e.text });
   }
   return notes;
 }
@@ -212,7 +209,7 @@ const dapim = iyunDapim(tractate);
 const limit = args.limit ? +args.limit : Infinity;
 if (args.limit && (!Number.isSafeInteger(limit)||limit<1)) throw Error('Invalid positive page limit');
 const result = {};
-const report = { dapim: 0, noPage: 0, noEm: 0, markers: 0, kept: 0, unaligned: 0, noNote: 0, withheldNotes: 0, notesOnly: 0 };
+const report = { dapim: 0, noPage: 0, noEm: 0, markers: 0, kept: 0, unaligned: 0, noNote: 0, withheldNotes: 0 };
 const chapterCache = {};
 const provenance = {};
 let done = 0;
@@ -260,17 +257,11 @@ for (const D of dapim) {
   const map = g ? lcsMap(g.toks.map((x) => x.l), keepL) : new Map();
   const refs = [],
     outNotes = {};
-  // the markers have to run א, ב, ג ... without a gap, a page that does not is withheld whole
-  const order = g ? g.toks.flatMap((tk) => tk.marks) : [];
-  const regular = order.every((m, i) => gem(m) === i + 1) && (!args['strict-context'] || !g.trailing.length);
-  // and there has to be exactly one note for each marker, a page where the numbers differ has a note missing somewhere we cannot see, so every later marker could point at the wrong note, it is withheld whole
-  if (regular && order.length && (!notes || notes.length !== order.length)) {
-    report.countMismatch = (report.countMismatch || 0) + 1;
-    report.markers += order.length;
-    continue;
-  }
-  if (!regular) {
-    report.irregular = (report.irregular || 0) + 1;
+  // a page whose letters and notes do not match one for one is withheld whole, b/c every later letter could point at the wrong note
+  const order = g ? g.toks.flatMap((tk) => tk.marks).concat(g.trailing) : [];
+  const link = args['strict-context'] && g?.trailing.length ? { why: 'irregular' } : linkNotes(order, notes);
+  if (!link.notes) {
+    report[link.why] = (report[link.why] || 0) + 1;
     report.markers += order.length;
     continue;
   }
@@ -285,7 +276,7 @@ for (const D of dapim) {
         report.ambiguousContext=(report.ambiguousContext||0)+1;
         continue;
       }
-      const text = notes ? notes[gem(m) - 1] : undefined;
+      const text = link.notes.get(place(m));
       if (text === undefined) {
         report.noNote++;
         continue;
