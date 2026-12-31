@@ -11,6 +11,14 @@ const named = { url: 'https://github.com/A/B/', resource: 'B', section: '6A', so
 
 check('a quoted field keeps its commas, quotes and line breaks', () =>
   assert.deepEqual(parseCsv('a,b\n"x, ""y""\nz",2\n'), [{ a: 'x, "y"\nz', b: '2' }]));
+check('a damaged file is refused instead of read short', () => {
+  assert.throws(() => parseCsv('a,b\n"x,1\n2,3\n'), /never closed/);
+  assert.throws(() => parseCsv('a,b\nx\n'), /1 fields/);
+  assert.throws(() => parseCsv('a,b\nx,y,z\n'), /3 fields/);
+  assert.deepEqual(parseCsv('\ufeffa,b\nx,\n'), [{ a: 'x', b: '' }]);
+});
+check('the same site with and without www is one candidate', () =>
+  assert.equal(buildRegistry([], [{ ...named, url: 'https://www.example.test/' }, { ...named, url: 'https://example.test' }], [d('https://example.test')])[0].passes.length, 2));
 check('the same repository in both lists is one candidate', () => {
   const r = buildRegistry([g('https://github.com/a/b')], [named], [d('https://github.com/a/b')]);
   assert.equal(r.length, 1);
@@ -24,15 +32,18 @@ check('two decisions, an unknown address and an unknown decision are refused', (
   assert.throws(() => buildRegistry(one, [], [d('https://github.com/a/b'), d('https://github.com/A/b')]), /Two decisions/);
   assert.throws(() => buildRegistry(one, [], [d('https://github.com/a/c')]), /unknown candidate/);
   assert.throws(() => buildRegistry(one, [], [d('https://github.com/a/b', 'approved')]), /Unknown decision/);
+  assert.throws(() => buildRegistry(one, [], [{ ...d('https://github.com/a/b'), engine: 'magic' }]), /Unknown engine/);
+  assert.throws(() => buildRegistry(one, [], [{ ...d('https://github.com/a/b'), capabilities: '88' }]), /Unknown capability/);
 });
 
 const all = load(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'));
 check('all 1,534 repositories are there once', () => assert.equal(all.filter((e) => e.screening).length, 1534));
+check('no row of the hand-made register is lost', () => assert.equal(all.reduce((s, e) => s + (e.passes?.length || 0), 0), 875));
 check('every candidate has a known decision and a reason', () => assert(all.every((e) => DECISIONS.includes(e.decision) && e.reason)));
-check('code is only offered for a trial when an open license was recorded', () => {
-  const open = /\b(MIT|BSD|Apache|MPL|L?GPL|CC0|CC[- ]BY|Unlicense|OFL)/i;
-  const wrong = all.filter((e) => e.decision === 'adapt' && !open.test([e.license, ...(e.passes || []).map((p) => p.licenseOrRisk)].join(' ')));
-  assert.deepEqual(wrong.map((e) => e.url), []);
+check('code is only offered for a trial when a note names an open license without a doubt', () => {
+  const open = /\b(MIT|BSD|Apache|MPL|L?GPL|CC0|CC[- ]BY(?![- ](NC|ND))|Unlicense|OFL)/i, doubt = /\b(no license|unconfirmed|unlicensed|hold)\b|\?/i;
+  const wrong = all.filter((e) => ['adapt', 'adopt'].includes(e.decision) && ![e.license, ...(e.passes || []).map((p) => p.licenseOrRisk)].some((l) => l && open.test(l) && !doubt.test(l)));
+  assert.deepEqual(wrong.map((e) => [e.url, e.decision, e.license, ...(e.passes || []).map((p) => p.licenseOrRisk)]), []);
 });
 check('no email address is stored', () => assert(!/[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(JSON.stringify(all))));
 console.log(`Research registry: ${n} checks passed, ${all.length} candidates`);

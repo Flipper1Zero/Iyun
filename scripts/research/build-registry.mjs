@@ -5,8 +5,10 @@ import { fileURLToPath } from 'node:url';
 
 export const DECISIONS = ['adopt', 'adapt', 'independently-implement', 'benchmark', 'reference-only', 'permission-required', 'defer', 'reject', 'already-implemented', 'unable-to-verify'];
 
-// quoted fields may hold commas, quotes and line breaks
+const ENGINES = ['ai', 'alignment', 'audio', 'collaboration', 'digitization', 'knowledge', 'language', 'learning', 'library', 'reader', 'review', 'sugya'];
+// quoted fields may hold commas, quotes and line breaks, a damaged file stops the build b/c a lost row would look like a candidate nobody listed
 export function parseCsv(text) {
+  if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
   const rows = [[]];
   let field = '', quoted = false;
   for (let i = 0; i < text.length; i++) {
@@ -22,13 +24,16 @@ export function parseCsv(text) {
       if (c === '\n') rows.push([]);
     } else if (c !== '\r') field += c;
   }
+  if (quoted) throw Error('A quoted field is never closed');
   if (field || rows.at(-1).length) rows.at(-1).push(field);
-  const [head, ...body] = rows.filter((r) => r.length > 1);
-  return body.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
+  const [head, ...body] = rows.filter((r) => r.length);
+  const odd = body.findIndex((r) => r.length !== head.length);
+  if (odd >= 0) throw Error('Row ' + (odd + 2) + ' has ' + body[odd].length + ' fields, not ' + head.length);
+  return body.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
 }
 
-// github names ignore case, so the same repository in both inventories is one candidate
-export const key = (url) => url.toLowerCase().replace(/\/+$/, '');
+// github names ignore case and www. is the same site, so an address in both inventories is one candidate
+export const key = (url) => url.toLowerCase().replace(/^(https?:\/\/)www\./, '$1').replace(/\/+$/, '');
 
 export function buildRegistry(github, named, decisions) {
   const byUrl = new Map();
@@ -47,6 +52,8 @@ export function buildRegistry(github, named, decisions) {
     if (chosen.has(key(d.url))) throw Error('Two decisions for ' + d.url);
     if (!byUrl.has(key(d.url))) throw Error('Decision for an unknown candidate ' + d.url);
     if (!DECISIONS.includes(d.decision)) throw Error('Unknown decision ' + d.decision);
+    if (d.engine && !ENGINES.includes(d.engine)) throw Error('Unknown engine ' + d.engine);
+    if (d.capabilities && !d.capabilities.split(',').every((c) => /^\d+$/.test(c) && c >= 1 && c <= 87)) throw Error('Unknown capability for ' + d.url);
     if (!d.reason) throw Error('No reason for ' + d.url);
     chosen.set(key(d.url), d);
   }
@@ -85,7 +92,7 @@ export function render(entries) {
   return JSON.stringify(head, null, 2).slice(0, -2) + ',\n  "candidates": [\n' + entries.map((e) => '    ' + JSON.stringify(e)).join(',\n') + '\n  ]\n}\n';
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
   const file = path.join(root, 'docs/implementation/RESEARCH-REGISTRY.json');
   const text = render(load(root));
