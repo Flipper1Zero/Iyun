@@ -47,4 +47,7 @@ assert.equal(nav.partsOf({refs: ['Text, 1']})[0].prefix, '');
 const yer = await nav.detail('Shabbat', 'Talmud Yerushalmi', 'Moed');
 assert.equal(yer.groups[0].refs.join(), '1a,1b');
 assert.equal(yer.edition, 'TALMUD YERUSHALMI');
+// a short gloss book has no more pages than the tractate has chapters, and they are still pages
+assert.equal(at('Hagahot MeAlfas Yashan on Yoma', ['1a', '2a'], '2a'), 0);
+assert.equal(at('Hagahot HaBach on Rif Yoma', ['1a', '2a'], '2a'), 0);
 console.log('chapter-sections: ok');
