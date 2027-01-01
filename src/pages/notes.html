@@ -49,176 +49,162 @@
     <link rel="stylesheet" href="iyun.css" />
         <link rel="stylesheet" href="common.css" />
     <link rel="stylesheet" href="pages.css" />
+    <link rel="stylesheet" href="notes-clean.css" />
   </head>
-  <body class="iy page study-notes" data-theme="blue">
+  <body class="iy page study-notes notes-clean" data-theme="blue">
     <a class="skip-link" href="#main">Skip to content</a>
     <script src="shell.js"></script>
-    <main id="main" class="page-main">
-      <h1 data-i18n="notes.title">My notes</h1>
-      <p class="muted">
-        Everything you have written while studying, in one place. Notes live in this browser, work
-        offline, and sync across your devices when you are signed in.
-      </p>
-
-      <nav class="study-workspace-nav" aria-label="Notes workspace"><a href="#notesH">Notes</a><a href="#bookmarks">Bookmarks</a><a href="#words">My words</a><a href="#sheet">Source sheet</a><a href="#publishedSheets">Published sheets</a><a href="#backup">Study backup</a></nav>
-      <section id="noteConflicts" aria-live="polite" hidden></section>
-      <section aria-labelledby="notesH">
-        <h2 id="notesH">Notes</h2>
-        <div class="row">
-          <div class="grow">
-            <label for="q" class="muted" data-i18n="notes.search">Search notes</label
-            ><input
-              id="q"
-              type="search"
-              placeholder="Search by text or source…"
-              autocomplete="off"
-            />
-          </div>
-          <button class="btn secondary" id="exportJson" type="button" data-i18n="notes.export">
-            Export
-          </button>
-          <button class="btn secondary" id="exportMd" type="button">Export Markdown</button>
-          <button class="btn secondary" id="exportOpen" type="button" title="Notes and argument maps in the W3C Web Annotation format">Export for other tools</button>
-          <label class="btn secondary" style="margin: 0; cursor: pointer"
-            ><span data-i18n="notes.import">Import</span
-            ><input id="importFile" type="file" accept="application/json,.json" hidden
-          /></label>
+    <main id="main" class="page-main notes-main">
+      <header class="notes-page-heading">
+        <div>
+          <p class="notes-kicker">YOUR STUDY SPACE</p>
+          <h1 data-i18n="notes.title">My notes</h1>
+          <p class="notes-intro">Everything you have written while learning, in one quiet place.</p>
         </div>
-        <div class="row note-filters"><label>Folder <select id="noteFolder"><option value="">All folders</option></select></label><label>Tag <select id="noteTag"><option value="">All tags</option></select></label></div>
-        <p id="count" class="small" role="status" aria-live="polite"></p>
-        <div id="list"></div>
-        <p id="empty" class="muted" hidden data-i18n="notes.empty">
-          No notes yet. Write one in the reader and it will appear here.
-        </p>
-        <div class="row" style="margin-top: 8px">
-          <button class="btn secondary" id="addSelected" type="button">
-            Add selected notes to my sheet draft
-          </button>
+        <a class="notes-reader-link" href="gemara.html">Return to learning <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <nav class="notes-nav" aria-label="Notes workspace">
+        <a href="#notesH">Notes</a>
+        <a href="#bookmarks">Bookmarks</a>
+        <a href="#collections">Collections</a>
+        <a href="#words">My words</a>
+        <a href="#sheet">Source sheets</a>
+        <a href="#publishedSheets">Published</a>
+        <a href="#backup">Backup</a>
+      </nav>
+
+      <section id="noteConflicts" aria-live="polite" hidden></section>
+      <section class="notes-primary" aria-labelledby="notesH">
+        <div class="notes-section-heading">
+          <h2 id="notesH">All notes</h2>
+          <span id="count" class="notes-count" role="status" aria-live="polite"></span>
+        </div>
+        <div class="notes-toolbar">
+          <label class="notes-search-label" for="q">Search</label>
+          <input id="q" type="search" placeholder="Search your notes and sources…" autocomplete="off" />
+          <details class="notes-manage">
+            <summary>Manage</summary>
+            <div class="notes-manage-menu">
+              <button class="btn secondary" id="exportJson" type="button" data-i18n="notes.export">Export backup</button>
+              <button class="btn secondary" id="exportMd" type="button">Export Markdown</button>
+              <button class="btn secondary" id="exportOpen" type="button" title="Notes and argument maps in the W3C Web Annotation format">Export for other tools</button>
+              <label class="btn secondary notes-import-label"><span data-i18n="notes.import">Import</span><input id="importFile" type="file" accept="application/json,.json" hidden /></label>
+            </div>
+          </details>
+        </div>
+        <div class="notes-filters">
+          <label for="noteFolder">Folder <select id="noteFolder"><option value="">All folders</option></select></label>
+          <label for="noteTag">Tag <select id="noteTag"><option value="">All tags</option></select></label>
+        </div>
+        <div id="list" class="notes-list"></div>
+        <p id="empty" class="notes-empty" hidden data-i18n="notes.empty">No notes yet. Write one in the reader and it will appear here.</p>
+        <div class="notes-selection-actions">
+          <button class="btn secondary" id="addSelected" type="button">Add selected notes to source sheet</button>
         </div>
       </section>
 
       <section id="setAside" aria-labelledby="setAsideH" hidden>
         <h2 id="setAsideH">Set aside at sign-in</h2>
-        <p class="muted">
-          These differed from what was already in use, so both were kept. They are only in this browser.
-        </p>
+        <p class="muted">These differed from what was already in use, so both were kept. They are only in this browser.</p>
         <p id="setAsideMsg" role="status"></p>
         <ul id="setAsideList" class="bookmark-list"></ul>
       </section>
-      <h2 id="bookmarks" tabindex="-1">Bookmarks</h2>
-      <ul id="bookmarkList" class="bookmark-list" aria-labelledby="bookmarks"></ul>
-      <p id="bookmarkEmpty" class="muted" hidden>
-        No bookmarks yet. Press Bookmark at the top of the daf or the book reader and the place will be listed here.
-      </p>
 
-      <h2 id="collections" tabindex="-1">Collections</h2>
-      <p id="collectionMsg" role="status"></p>
-      <div id="collectionList" aria-labelledby="collections"></div>
-      <p id="collectionEmpty" class="muted" hidden>
-        No collections yet. In a reader, open Tools, then Collections, to save a passage to one.
-      </p>
-      <h2 id="words">My words <span id="wordCount" class="small muted"></span></h2>
-      <p class="small muted">
-        The words you want to keep, each with a meaning in your own words. They stay in this browser: they are
-        not sent anywhere and not synced to your account.
-      </p>
-      <p class="small"><a href="wordlab.html">Open Word Lab</a> to search, add notes and practise these words.</p>
-      <form id="wordForm" class="card">
-        <label for="wordNew">Word</label>
-        <input id="wordNew" type="text" maxlength="80" dir="auto" autocomplete="off" />
-        <label for="wordMeaning">Meaning</label>
-        <input id="wordMeaning" type="text" maxlength="300" dir="auto" autocomplete="off" />
-        <label for="wordPlace">Where you met it (optional)</label>
-        <input id="wordPlace" type="text" maxlength="120" dir="auto" autocomplete="off" />
-        <p><button class="btn" type="submit">Save word</button> <span id="wordMsg" class="small" role="status"></span></p>
-      </form>
-      <div id="wordList"></div>
-      <p id="wordEmpty" class="muted" hidden>
-        No saved words yet. Write a word and its meaning, then press “Save word”.
-      </p>
-      <p>
-        <button class="btn secondary" id="wordsCsv" type="button" hidden>Download as CSV</button>
-      </p>
+      <details class="notes-secondary">
+        <summary id="bookmarks" tabindex="-1">Bookmarks</summary>
+        <ul id="bookmarkList" class="bookmark-list" aria-labelledby="bookmarks"></ul>
+        <p id="bookmarkEmpty" class="notes-empty" hidden>No bookmarks yet. Press Bookmark in a reader to save a place here.</p>
+      </details>
 
-      <h2 id="sheet">Source sheet</h2>
-      <p class="muted">
-        Collect passages (pick a line in the reader and press <strong>+ Sheet</strong>, or select text and
-        choose <strong>Add to sheet</strong>) and
-        your notes, arrange them, and publish a public link anyone can read. Sheets are public: do
-        not include private information.
-      </p>
-      <div class="card">
-        <label for="sheetTitle">Title</label>
-        <input
-          id="sheetTitle"
-          type="text"
-          maxlength="120"
-          placeholder="For example: The first mishnah of Berakhot"
-        />
-        <label for="sheetDedication" style="margin-top: 12px">Dedication (optional)</label>
-        <input
-          id="sheetDedication"
-          type="text"
-          maxlength="200"
-          placeholder="For example: לעילוי נשמת … or In honor of …"
-        />
-        <p class="small muted">
-          Shown at the top of the sheet. Do not include private information.
-        </p>
-        <p id="sheetAskRow" hidden>
-          <label>
-            <input id="sheetAllowQuestions" type="checkbox" />
-            Let signed-in readers send me questions about this sheet
-          </label>
-        </p>
-        <label for="sheetAudience">Who can open it</label>
-        <select id="sheetAudience">
-          <option value="">Anyone with the link</option>
-        </select>
-        <p id="sheetAudienceNote" class="small muted"></p>
-        <div class="row" style="margin-top: 12px">
-          <label for="sheetTemplate">Start from a template</label>
-          <select id="sheetTemplate">
-            <option value="">Choose a template…</option>
-            <option value="hevruta">Chavruta worksheet (for two people learning together)</option>
-            <option value="shiur">Shiur outline (for a teacher)</option>
-          </select>
-          <button class="btn secondary" id="addTemplate" type="button">Add the template</button>
-          <a class="btn secondary" href="write.html">Write a sheet in the editor</a>
+      <details class="notes-secondary">
+        <summary id="collections" tabindex="-1">Collections</summary>
+        <p id="collectionMsg" role="status"></p>
+        <div id="collectionList" aria-labelledby="collections"></div>
+        <p id="collectionEmpty" class="notes-empty" hidden>No collections yet. Save passages from a reader using Tools → Collections.</p>
+      </details>
+
+      <details class="notes-secondary">
+        <summary id="words" tabindex="-1"><span>My words</span> <span id="wordCount" class="small muted"></span></summary>
+        <p class="notes-section-copy">Words and phrases you want to remember, with meanings in your own words.</p>
+        <p class="small"><a href="wordlab.html">Open Word Lab</a> to practise and explore your vocabulary.</p>
+        <form id="wordForm" class="notes-form">
+          <label for="wordNew">Word</label>
+          <input id="wordNew" type="text" maxlength="80" dir="auto" autocomplete="off" />
+          <label for="wordMeaning">Meaning</label>
+          <input id="wordMeaning" type="text" maxlength="300" dir="auto" autocomplete="off" />
+          <label for="wordPlace">Where you met it <span>(optional)</span></label>
+          <input id="wordPlace" type="text" maxlength="120" dir="auto" autocomplete="off" />
+          <p><button class="btn" type="submit">Save word</button> <span id="wordMsg" class="small" role="status"></span></p>
+        </form>
+        <div id="wordList"></div>
+        <p id="wordEmpty" class="notes-empty" hidden>No saved words yet.</p>
+        <p><button class="btn secondary" id="wordsCsv" type="button" hidden>Download as CSV</button></p>
+      </details>
+
+      <details class="notes-secondary">
+        <summary id="sheet" tabindex="-1">Create a source sheet</summary>
+        <p class="notes-section-copy">Collect passages from the reader, add your own explanations, arrange the blocks, and publish a shareable sheet. Published sheets are public unless restricted to a class.</p>
+        <div class="notes-form notes-sheet-form">
+          <label for="sheetTitle">Title</label>
+          <input id="sheetTitle" type="text" maxlength="120" placeholder="A title for your source sheet" />
+          <label for="sheetDedication">Dedication <span>(optional)</span></label>
+          <input id="sheetDedication" type="text" maxlength="200" placeholder="לעילוי נשמת… or In honor of…" />
+          <p class="small muted">Do not include private information in a public sheet.</p>
+          <p id="sheetAskRow" hidden><label><input id="sheetAllowQuestions" type="checkbox" /> Let signed-in readers send me questions about this sheet</label></p>
+          <label for="sheetAudience">Audience</label>
+          <select id="sheetAudience"><option value="">Anyone with the link</option></select>
+          <p id="sheetAudienceNote" class="small muted"></p>
+          <div class="notes-template-row">
+            <label for="sheetTemplate">Template</label>
+            <select id="sheetTemplate">
+              <option value="">Choose a template…</option>
+              <option value="hevruta">Chavruta worksheet</option>
+              <option value="shiur">Shiur outline</option>
+            </select>
+            <button class="btn secondary" id="addTemplate" type="button">Add template</button>
+            <a class="btn secondary" href="write.html">Open sheet editor</a>
+          </div>
+          <p class="small muted">Reorder blocks with the handles or arrow buttons.</p>
+          <div id="blocks" class="notes-sheet-blocks"></div>
+          <details class="sheet-preview"><summary>Preview draft</summary><button id="refreshSheetPreview" class="btn secondary" type="button">Refresh preview</button><div id="sheetDraftPreview"></div></details>
+          <div class="notes-sheet-actions">
+            <button class="btn secondary" id="addText" type="button">Add text block</button>
+            <button class="btn secondary" id="clearDraft" type="button">Clear draft</button>
+            <button class="btn" id="publish" type="button" data-i18n="notes.share">Publish source sheet</button>
+          </div>
+          <p id="publishMsg" class="small" role="status" aria-live="polite"></p>
         </div>
-        <p class="small muted">Drag blocks by their handles, or use the arrow buttons.</p><div id="blocks" style="margin-top: 12px"></div><details class="sheet-preview"><summary>Preview draft (refresh after editing)</summary><button id="refreshSheetPreview" class="btn secondary" type="button">Refresh preview</button><div id="sheetDraftPreview"></div></details>
-        <div class="row" style="margin-top: 10px">
-          <button class="btn secondary" id="addText" type="button">Add a text block</button>
-          <button class="btn secondary" id="clearDraft" type="button">Clear draft</button>
-          <button class="btn" id="publish" type="button" data-i18n="notes.share">
-            Publish as a source sheet
-          </button>
+      </details>
+
+      <details class="notes-secondary">
+        <summary id="publishedSheets" tabindex="-1">Published sheets</summary>
+        <div id="mySheets"><p class="muted small">Checking your sheets…</p></div>
+      </details>
+
+      <details class="notes-secondary">
+        <summary id="backup" tabindex="-1">Study backup</summary>
+        <p class="notes-section-copy">Download your local study data so you can keep it safe or move it to another device.</p>
+        <p class="small muted">This includes words, study sets, lessons, worksheets, chiddushim, journal entries, plans, tests, flowcharts, teaching board and saved conversations. The file is not encrypted, so keep it private. Restoring only adds missing items; it does not replace existing data.</p>
+        <div class="notes-backup-actions">
+          <button class="btn secondary" id="backupSave" type="button">Download a backup</button>
+          <label class="btn secondary backup-pick">Restore from a file<input id="backupFile" class="sr-only" type="file" accept="application/json,.json" /></label>
         </div>
-        <p id="publishMsg" class="small" role="status" aria-live="polite"></p>
-      </div>
-
-      <h2 id="publishedSheets">My published sheets</h2>
-      <div id="mySheets"><p class="muted small">Checking your sheets…</p></div>
-
-      <h2 id="backup" tabindex="-1">Study backup</h2>
-      <p class="muted">
-        Your words, study sets, lessons, worksheets, chiddushim, journal, learning plans, tests, flowcharts,
-        teaching board and saved conversations stay in this browser and are not synced. Clearing the browser removes them.
-        Keep a file of them here, or use it to move them to another device.
-      </p>
-      <p class="small muted">
-        Restoring only adds what is missing. It never replaces what is here. Notes, bookmarks and the sheet draft
-        have their own Export and Import at the top. The file is not encrypted, so keep it private.
-      </p>
-      <div class="row">
-        <button class="btn secondary" id="backupSave" type="button">Download a backup</button>
-        <label class="btn secondary backup-pick">Restore from a file<input id="backupFile" class="sr-only" type="file" accept="application/json,.json" /></label>
-      </div>
-      <p id="backupMsg" class="small" role="status" aria-live="polite"></p>
-      <ul id="backupReport" class="small" hidden></ul>
+        <p id="backupMsg" class="small" role="status" aria-live="polite"></p>
+        <ul id="backupReport" class="small" hidden></ul>
+      </details>
     </main>
     <div data-iy-footer></div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script>
+      document.querySelectorAll('.notes-nav a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var target = document.querySelector(link.getAttribute('href'));
+          var details = target && target.closest('details');
+          if (details) details.open = true;
+        });
+      });
+    </script>
     <script src="catalog.js"></script>
     <script src="catalog-directories.js"></script>
     <script src="library.js"></script>
