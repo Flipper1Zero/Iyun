@@ -171,11 +171,8 @@ try {
   }, key);
   await page.reload();
   await page.waitForSelector('#colMain .w');
-  ok('it is offered once they have', !(await page.$eval('#exportMarkup', (b) => b.hidden)));
-  await page.$eval('#exportMarkup', (b) => b.click());
-  const hint = await page.textContent('#annotationHint'),
-    word = (await page.textContent('#colMain .w')).trim();
-  ok('and its message names the word, not an internal id', hint.includes(word) && !/first: |\b[mg]\d+\b/.test(hint), hint);
+  // the reader offers no markup draft download any more, the owner asked for no draft sign there (jan 1)
+  ok('it is not offered after marking either', await page.$eval('#exportMarkup', (b) => b.hidden && !b.offsetParent));
   let let_through;
   const held = new Promise((r) => (let_through = r));
   await page.route('**/texts/daf/**', async (r) => (await held, r.continue()));

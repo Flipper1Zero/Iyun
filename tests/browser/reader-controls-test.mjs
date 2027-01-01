@@ -109,8 +109,12 @@ try {
   ok('a note written on the daf in an earlier release is still kept with it', (await page.inputValue('#notes')) === 'a note on this daf');
   if (!(await closed(page))) await page.keyboard.press('Escape');
 
+  console.log('labels');
+  // the owner asked for no draft or review sign anywhere in the reader (jan 1)
+  ok('the translation carries no draft label', (await page.$$('.xl-prov-draft')).length === 0 && !/not reviewed/i.test(await page.textContent('#xlation')));
   await page.keyboard.press('s');
   await page.waitForTimeout(400);
+  ok('the map bar carries no draft label', (await page.$$('#markbar .review-chip')).length === 0 && !/not reviewed|draft/i.test(await page.textContent('#markbar')));
 
   console.log('roles');
   const marks = () => page.evaluate(() => JSON.stringify(localStorage.getItem('iyun.daf.marks.v4')));
@@ -203,6 +207,7 @@ try {
   await m.waitForTimeout(500);
   const bars = await m.evaluate(() => ['mobileAmud', 'xlation', 'markbar'].map((i) => { const r = document.getElementById(i).getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom)]; }));
   ok('the arrows, the strip and the map bar stand over each other', bars[0][1] <= bars[1][0] && bars[1][1] <= bars[2][0] && bars[2][1] <= 844, JSON.stringify(bars));
+  ok('no draft label on a phone either', (await m.$$('.xl-prov-draft, .review-chip-amud')).length === 0);
   const moving = await m.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect.getTiming().duration > 20).length);
   ok('nothing moves for someone who asked for less motion', moving === 0, String(moving));
   await ph.ctx.close();
@@ -211,6 +216,9 @@ try {
   await Promise.all([
     (async () => {
       const { ctx, page } = await open({ width: 1280, height: 800 });
+      await page.click('#controlToggle');
+      ok('the card says nothing about a draft', !/draft|review/i.test(await page.innerText('#controlCenter')));
+      await page.keyboard.press('Escape');
       await page.evaluate(() => document.getElementById('showMarkbar').click());
       await page.click('.mb-cat:not([disabled])');
       await page.keyboard.press('Escape');

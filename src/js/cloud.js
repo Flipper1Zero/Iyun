@@ -1317,6 +1317,8 @@
       if (cloud.user) {
         a.removeAttribute('data-i18n');
         a.textContent = cloud.user.name;
+        // a signed-in name opens the account page, not the sign-in form
+        if (/#signin$/.test(a.getAttribute('href') || '')) a.setAttribute('href', 'account.html');
       } else if (!a.hasAttribute('data-i18n')) {
         a.setAttribute('data-i18n', 'nav.signin');
         a.textContent = window.IYUN_I18N?.t('nav.signin', 'Sign in') || 'Sign in';

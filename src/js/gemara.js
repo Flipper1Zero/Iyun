@@ -182,15 +182,10 @@
     writeStored(LS_MARK, allMarks);
     offerExport();
   }
-  // the draft download is for a reader who has marked this daf; for anyone else it only led to a message about unmarked words
+  // the draft download is not offered in the reader any more, the owner asked for no draft sign there and the prototype took the button out
   function offerExport() {
-    var b = $('exportMarkup'),
-      mk = currentMarks(),
-      seeded = mk.__seeded || {};
-    if (b)
-      b.hidden = !Object.keys(mk).some(function (k) {
-        return k.slice(0, 2) !== '__' && mk[k] !== seeded[k];
-      });
+    var b = $('exportMarkup');
+    if (b) b.hidden = true;
   }
   function $(id) {
     return document.getElementById(id);
@@ -1857,10 +1852,10 @@
         title = 'This wording was signed off with the rest of the markup on this daf.';
         cls = 'xl-prov xl-prov-ok';
       } else {
-        text = 'Draft translation · not reviewed';
-        title =
-          'Machine-assisted wording that goes with the markup. Nobody has checked it against the Hebrew yet.';
-        cls = 'xl-prov xl-prov-draft';
+        // the wording written with the markup is named as iyun's own, with no draft label, the owner asked for none in the reader
+        text = 'Iyun translation';
+        title = 'Written for Iyun to go with the argument map of this daf.';
+        cls = 'xl-prov xl-prov-iyun';
       }
     } else {
       // the edition credit lives on the about page and in the daf footer, the strip only says what the wording is
@@ -1879,7 +1874,7 @@
       cue.role && catById(cue.role) ? catById(cue.role).color : '#9a7527'
     );
     badge.title =
-      'Only the printed discourse formula is identified; the full argument span still needs review.';
+      'Only the printed discourse formula is identified, not the whole argument.';
     R.xlText.querySelector('.xl-meta').appendChild(badge);
   }
   // the phrases of the same argument as the one being read get a lighter tint, only where a reviewed preset names the argument (optional arg on its ranges), so nothing is guessed
@@ -2246,17 +2241,10 @@
   function updateAnnotationHint(status) {
     var hint = $('annotationHint');
     if (!hint) return;
-    var ai = window.IYUN_AI_CHECK && window.IYUN_AI_CHECK[D.id];
+    // a draft map gets no note, the owner asked for no draft sign in the reader
     hint.textContent =
       status === 'draft'
-        ? ai
-          ? 'Shakla v’Tarya: draft for this daf. ' +
-            ai.actor +
-            (ai.verdict === 'agrees'
-              ? ' checked it and agreed'
-              : ' checked it and flagged problems') +
-            ', but no person has reviewed it yet.'
-          : 'Shakla v’Tarya: complete draft for this daf; labels await editorial review.'
+        ? ''
         : status === 'reviewed'
           ? 'Shakla v’Tarya: reviewed preset for this daf.'
           : 'Shakla v’Tarya: no preset for this daf yet. Manual marking is available.';
@@ -2268,7 +2256,7 @@
       hint.textContent =
         'Shakla v’Tarya: no complete preset. ' +
         cues +
-        ' aligned English argument cues appear in the translation strip; these identify only the opening move of a line and need Hebrew review.';
+        ' aligned English argument cues appear in the translation strip; these identify only the opening move of a line.';
     if (Object.keys(hebrewCueByKey).length)
       hint.textContent +=
         ' Dotted Hebrew terms show literal discourse cues, not full argument ranges.';

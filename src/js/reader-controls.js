@@ -39,7 +39,7 @@
   }
   function measure() {
     var h = 0;
-    ['xlation', 'markbar'].forEach(function (id) {
+    ['xlation', 'markbar', 'mobileAmud'].forEach(function (id) {
       var el = $(id) || document.querySelector('.' + id);
       if (!shown(el)) return;
       var r = el.getBoundingClientRect();
@@ -49,7 +49,7 @@
     root.style.setProperty('--bars-h', barsH + 'px');
   }
   window.addEventListener('resize', measure);
-  if (window.ResizeObserver) { var ro = new ResizeObserver(measure); ['xlation', 'markbar'].forEach(function (id) { var el = $(id) || document.querySelector('.' + id); if (el) ro.observe(el); }); }
+  if (window.ResizeObserver) { var ro = new ResizeObserver(measure); ['xlation', 'markbar', 'mobileAmud'].forEach(function (id) { var el = $(id) || document.querySelector('.' + id); if (el) ro.observe(el); }); }
   new MutationObserver(function () { syncXl(); measure(); }).observe(body, { attributes: true, attributeFilter: ['class'] });
   // the phrase being read stays above the bars when the arrow keys step through the daf
   function keepInView() {
@@ -196,7 +196,14 @@
   });
   var cats = document.getElementById('mbCats');
   if (cats) new MutationObserver(function () { setTimeout(counts, 0); }).observe(cats, { childList: true });
-  document.addEventListener('cc:daf', function () { setTimeout(counts, 50); });
+  // a pressed role belongs to the daf it was pressed on, another daf opens with every role showing
+  var focusDaf = null;
+  document.addEventListener('cc:daf', function (e) {
+    var d = e.detail, id = d && typeof d === 'object' ? (d.t || '') + ':' + (d.d || '') : String(d);
+    if (focusDaf !== null && id !== focusDaf && document.body.dataset.roleFocus) window.ccRoleFocus(null);
+    focusDaf = id;
+    setTimeout(counts, 50);
+  });
   setTimeout(counts, 0);
   window.ccRoleCounts = counts;
 })();

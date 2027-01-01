@@ -65,7 +65,8 @@ try {
     ok(label + ': the record is a draft with no reviewer', info.status === 'draft' && !info.reviewer, JSON.stringify(info));
     ok(label + ': only the unreviewed file is requested, never a reviewed one', asked.some((u) => u.includes('/annotations/unreviewed/' + slugHint)) && !asked.some((u) => /\/annotations\/(berakhot|shabbat|sukkah)[^/]*\.json$/.test(u)), asked.join(' '));
     const chip = await page.evaluate(() => [...document.querySelectorAll('.review-chip')].map((c) => (c.textContent || '').trim()).filter(Boolean));
-    ok(label + ': the badge says the daf is a draft and not reviewed', chip.some((t) => /not reviewed/i.test(t)), JSON.stringify(chip));
+    // the owner asked for no draft or review sign in the reader (jan 1)
+    ok(label + ': no badge says the daf is a draft', chip.length === 0, JSON.stringify(chip));
     // a new reader starts with the map off, switching it on shows the role colours, off removes them
     ok(label + ': the map starts off', (await page.getAttribute('#fabAnnotate', 'aria-pressed')) === 'false');
     const coloured = () => page.$$eval('#colMain .w[data-cat]', (ws) => ws.filter((w) => (w.classList.contains('xl-active') ? !document.body.classList.contains('svt-off') && w.hasAttribute('data-cat-active') : !/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(w).backgroundColor)) || getComputedStyle(w).textDecorationLine !== 'none').length);
@@ -78,10 +79,10 @@ try {
     ok(label + ': the reading modes are there', modes.length >= 2, JSON.stringify(modes));
     const cats = await page.evaluate(() => [...new Set([...document.querySelectorAll('#colMain .w[data-cat]')].map((w) => w.dataset.cat))]);
     ok(label + ': categories come from the six roles only', cats.length > 0 && cats.every((c) => ['statement', 'proof', 'attack', 'defense', 'question', 'answer'].includes(c)), JSON.stringify(cats));
-    // phrase-by-phrase translation: the strip names the draft, next moves it
+    // phrase-by-phrase translation: the strip shows the line with no draft label, next moves it
     const first = await page.evaluate(() => (document.getElementById('xlText') || {}).textContent || '');
     ok(label + ': the translation strip shows a line', first.trim().length > 0, JSON.stringify(first));
-    ok(label + ': and says it is a draft that was not reviewed', /draft|not reviewed/i.test(await page.evaluate(() => (document.getElementById('xlation') || {}).textContent || '')));
+    ok(label + ': and carries no draft label', !/draft|not reviewed/i.test(await page.evaluate(() => (document.getElementById('xlation') || {}).textContent || '')));
     const before = await page.evaluate(() => [...document.querySelectorAll('#colMain .xl-active')].map((w) => w.dataset.key).join(','));
     await page.click('#xlNext');
     await page.waitForTimeout(400);
