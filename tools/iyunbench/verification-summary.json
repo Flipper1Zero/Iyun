@@ -1,0 +1,107 @@
+{
+  "scope": "public fictional software checks only, no inference or expert review",
+  "passed": 230,
+  "failed_suites": 0,
+  "skipped": 8,
+  "rankable": false,
+  "suites": [
+    {
+      "suite": "core/test_source_intake",
+      "observed_passed": 36,
+      "skipped": 0,
+      "private_input_tests": 1,
+      "exit_code": 0
+    },
+    {
+      "suite": "core/test_local_runner",
+      "observed_passed": 38,
+      "skipped": 0,
+      "private_input_tests": 2,
+      "exit_code": 0
+    },
+    {
+      "suite": "core/test_public_evidence",
+      "observed_passed": 6,
+      "skipped": 0,
+      "private_input_tests": 0,
+      "exit_code": 0
+    },
+    {
+      "suite": "leviathan/test_server",
+      "observed_passed": 30,
+      "skipped": 8,
+      "private_input_tests": 0,
+      "exit_code": 0
+    },
+    {
+      "suite": "runtime/test_oss_runtime",
+      "observed_passed": 27,
+      "skipped": 0,
+      "private_input_tests": 0,
+      "exit_code": 0
+    },
+    {
+      "suite": "retrieval/oss/test_bridge",
+      "observed_passed": 30,
+      "skipped": 0,
+      "private_input_tests": 0,
+      "exit_code": 0
+    },
+    {
+      "suite": "evaluation/oss/test_public_interchange",
+      "observed_passed": 5,
+      "skipped": 0,
+      "private_input_tests": 0,
+      "exit_code": 0
+    },
+    {
+      "suite": "review/test_review",
+      "observed_passed": 9,
+      "skipped": 0,
+      "private_input_tests": 0,
+      "exit_code": 0
+    },
+    {
+      "suite": "translation/test_score",
+      "observed_passed": 12,
+      "skipped": 0,
+      "private_input_tests": 0,
+      "exit_code": 0
+    },
+    {
+      "suite": "corpus/test_index",
+      "observed_passed": 6,
+      "skipped": 0,
+      "private_input_tests": 0,
+      "exit_code": 0
+    },
+    {
+      "suite": "corpus/test_stage",
+      "observed_passed": 10,
+      "skipped": 0,
+      "private_input_tests": 1,
+      "exit_code": 0
+    },
+    {
+      "suite": "retrieval/portable/test_paired_diagnosis",
+      "observed_passed": 10,
+      "skipped": 0,
+      "private_input_tests": 0,
+      "exit_code": 0
+    },
+    {
+      "suite": "retrieval/portable/test_portable_context_search",
+      "observed_passed": 7,
+      "skipped": 0,
+      "private_input_tests": 0,
+      "exit_code": 0
+    },
+    {
+      "suite": "historical/local_experiments/test_readiness_gate",
+      "observed_passed": 4,
+      "skipped": 0,
+      "private_input_tests": 0,
+      "exit_code": 0
+    }
+  ]
+}

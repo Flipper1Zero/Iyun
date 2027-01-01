@@ -1,0 +1,25 @@
+{
+  "privateOfflineAttested": false,
+  "cohort": "individual-intake",
+  "sourceConfig": {
+    "intakeDir": "/private/previously-verified-individual-source-intake",
+    "store": "/private/approved-source-store",
+    "key": "/private/operator.key"
+  },
+  "embed": {
+    "version": "REPLACE_WITH_EXACT_TEI_VERSION",
+    "service": {"port": 8081, "pid": 0, "startTicks": 0, "exeSHA256": "REPLACE"},
+    "artifact": {
+      "model": "BAAI/bge-m3", "license": "MIT",
+      "revision": "REPLACE_WITH_EXACT_REVIEWED_40_HEX_COMMIT",
+      "directory": "/private/models/BGE-M3",
+      "files": {"config.json": "REPLACE", "model.safetensors": "REPLACE"}
+    }
+  },
+  "qdrant": {
+    "version": "REPLACE_WITH_EXACT_QDRANT_VERSION",
+    "service": {"port": 6333, "pid": 0, "startTicks": 0, "exeSHA256": "REPLACE"}
+  },
+  "rerank": null,
+  "ner": null
+}

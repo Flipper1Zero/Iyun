@@ -1,0 +1,21 @@
+<View>
+  <Header value="IyunBench independent question and source review"/>
+  <Header value="Work independently. No model answer, grading key, or other reviewer is provided."/>
+  <Text name="question" value="$question"/>
+  <Header value="Exact source text"/>
+  <Text name="evidence" value="$evidence"/>
+  <Header value="Is this question suitable with the provided source and context?"/>
+  <Choices name="suitability" toName="question" choice="single" required="true">
+    <Choice value="Suitable"/><Choice value="Needs revision"/><Choice value="Unsuitable"/>
+  </Choices>
+  <Header value="Your independent answer and valid alternative readings"/>
+  <TextArea name="independent_answer" toName="question" rows="6" required="true"/>
+  <Header value="Required rubric points"/>
+  <TextArea name="rubric_atoms" toName="question" rows="5" required="true"/>
+  <Header value="Edition, page, folio, section or exact evidence span (state what you independently checked)"/>
+  <TextArea name="evidence_coordinates" toName="question" rows="5" required="true"/>
+  <Header value="Critical errors an answer must avoid"/>
+  <TextArea name="critical_errors" toName="question" rows="5" required="true"/>
+  <Header value="Remaining uncertainty, missing context or proposed replacement question"/>
+  <TextArea name="uncertainties" toName="question" rows="5" required="true"/>
+</View>

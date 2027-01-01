@@ -1,0 +1,31 @@
+<View>
+  <Header value="IyunBench independent diagnostic review"/>
+  <Header value="Do not look at another review or rely on the candidate response as an answer key."/>
+  <Text name="question" value="$question"/>
+  <Header value="Exact evidence provided to the private diagnostic"/>
+  <Text name="evidence" value="$evidence"/>
+  <Header value="Unreviewed candidate response"/>
+  <Text name="candidate_response" value="$candidate_response"/>
+  <Header value="Is the question suitable?"/>
+  <Choices name="suitability" toName="question" choice="single" required="true">
+    <Choice value="Suitable"/><Choice value="Needs revision"/><Choice value="Unsuitable"/>
+  </Choices>
+  <Header value="Record your own reading and applicable alternatives; this is candidate assessment, not blinded gold authoring."/>
+  <TextArea name="independent_answer" toName="question" rows="6" required="true"/>
+  <Header value="Required rubric points"/>
+  <TextArea name="rubric_atoms" toName="question" rows="5" required="true"/>
+  <Header value="Exact citation, source location or evidence span (note if unverified)"/>
+  <TextArea name="evidence_coordinates" toName="question" rows="5" required="true"/>
+  <Header value="Assessment of the candidate's textual support"/>
+  <Choices name="assessment" toName="question" choice="single" required="true">
+    <Choice value="Supported"/><Choice value="Partially supported"/><Choice value="Unsupported"/><Choice value="Cannot determine"/>
+  </Choices>
+  <Header value="Critical errors: negation, omitted material, invented text, speakers, quantities, citations, argument structure. Write none observed if appropriate."/>
+  <TextArea name="critical_errors" toName="question" rows="5" required="true"/>
+  <Header value="Remaining uncertainty, alternative readings or missing context"/>
+  <TextArea name="uncertainties" toName="question" rows="5" required="true"/>
+  <Header value="Confidence in your assessment (not confidence in the candidate's answer)"/>
+  <Choices name="confidence" toName="question" choice="single" required="true">
+    <Choice value="High"/><Choice value="Medium"/><Choice value="Low"/>
+  </Choices>
+</View>

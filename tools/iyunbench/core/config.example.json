@@ -1,0 +1,79 @@
+{
+  "schema": "iyunbench-local-comparison-diagnostic-v1",
+  "purpose": "authorized_local_diagnostic",
+  "cases": [
+    {
+      "id": "example-question",
+      "question": {
+        "path": "questions/example.txt",
+        "bytes": 0,
+        "sha256": "REPLACE_WITH_EXACT_SHA256"
+      },
+      "sources": [
+        {
+          "source_sha256": "REPLACE_WITH_EXACT_SHA256",
+          "source_id": "REPLACE_WITH_EXACT_SHA256",
+          "record_sha256": "REPLACE_WITH_EXACT_SHA256",
+          "coordinate": [
+            1,
+            1
+          ],
+          "segment_sha256": "REPLACE_WITH_EXACT_SHA256"
+        }
+      ],
+      "review": {
+        "status": "not_reviewed",
+        "receipt": null
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "EXACT_LOCAL_MODEL_ID",
+      "port": 8000,
+      "listener_pid": 0,
+      "listener_start_ticks": 0,
+      "runtime_sha256": "REPLACE_WITH_EXACT_SHA256",
+      "metadata_sha256": "REPLACE_WITH_EXACT_SHA256",
+      "files": [
+        {
+          "role": "weights",
+          "path": "models/model-a/model.safetensors",
+          "bytes": 0,
+          "sha256": "REPLACE_WITH_EXACT_SHA256"
+        },
+        {
+          "role": "config",
+          "path": "models/model-a/config.json",
+          "bytes": 0,
+          "sha256": "REPLACE_WITH_EXACT_SHA256"
+        },
+        {
+          "role": "tokenizer",
+          "path": "models/model-a/tokenizer.json",
+          "bytes": 0,
+          "sha256": "REPLACE_WITH_EXACT_SHA256"
+        },
+        {
+          "role": "license",
+          "path": "models/model-a/LICENSE",
+          "bytes": 0,
+          "sha256": "REPLACE_WITH_EXACT_SHA256"
+        },
+        {
+          "role": "template",
+          "path": "models/model-a/chat-template.txt",
+          "bytes": 0,
+          "sha256": "REPLACE_WITH_EXACT_SHA256"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "repeats": 1,
+    "max_tokens": 512,
+    "temperature": 0,
+    "timeout_seconds": 120,
+    "retries": 1
+  }
+}

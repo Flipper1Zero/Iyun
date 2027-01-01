@@ -1,0 +1,57 @@
+{
+  "schema": "iyun-oss-runtime-v1",
+  "engine": "llama.cpp",
+  "model_id": "REPLACE_EXACT_ALIAS",
+  "port": 8123,
+  "context": 4096,
+  "runtime": {
+    "path": "bin/llama-server",
+    "bytes": 0,
+    "sha256": "REPLACE"
+  },
+  "listener_executable_sha256": "REPLACE",
+  "version_receipt": {
+    "path": "runtime-receipt.json",
+    "bytes": 0,
+    "sha256": "REPLACE"
+  },
+  "model_path": "models/model.gguf",
+  "template": "models/chat.jinja",
+  "model_files": [
+    {
+      "role": "weights",
+      "path": "models/model.gguf",
+      "bytes": 0,
+      "sha256": "REPLACE"
+    },
+    {
+      "role": "config",
+      "path": "models/config.json",
+      "bytes": 0,
+      "sha256": "REPLACE"
+    },
+    {
+      "role": "tokenizer",
+      "path": "models/tokenizer.json",
+      "bytes": 0,
+      "sha256": "REPLACE"
+    },
+    {
+      "role": "license",
+      "path": "models/LICENSE",
+      "bytes": 0,
+      "sha256": "REPLACE"
+    },
+    {
+      "role": "template",
+      "path": "models/chat.jinja",
+      "bytes": 0,
+      "sha256": "REPLACE"
+    }
+  ],
+  "operator": {
+    "trusted_installed_runtime": false,
+    "offline_egress_verified": false,
+    "receipt_version": "REPLACE"
+  }
+}

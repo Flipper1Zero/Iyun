@@ -23,5 +23,6 @@
 - [Design checklist](REDESIGN-CHECKLIST.md) · [Interactive preview](demos/iyun-preview.html)
 - [QA screenshots](screens/README.md)
 - [Historical reports](archive/README.md)
+- [IyunBench and Leviathan local research workspace](../tools/iyunbench/README.md)
 
 Research notes and proposals are not approved features or dependencies. Follow the tracker and decision records for current acceptance criteria.
