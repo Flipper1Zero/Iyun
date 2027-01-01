@@ -683,7 +683,7 @@ try {
     await select();
     await page.waitForSelector('.sheet-menu');
     const labels = await page.$$eval('.sheet-menu button', (a) =>
-      a.map((b) => b.textContent.trim())
+      a.map((b) => (b.getAttribute('aria-label') || b.textContent).trim())
     );
     ok(
       'selecting words offers copy, share, sheet, note and highlight in one toolbar',
@@ -695,7 +695,11 @@ try {
           'Share',
           'Add to sheet',
           'Make a note',
-          'Highlight',
+          'Highlight yellow',
+          'Highlight green',
+          'Highlight blue',
+          'Highlight pink',
+          'Remove highlight',
         ]),
       JSON.stringify(labels)
     );
@@ -708,14 +712,14 @@ try {
     );
     ok(
       'the first button has the focus and the arrow keys move along',
-      await page.evaluate(() => document.activeElement.textContent.trim() === 'Copy selection')
+      await page.evaluate(() => document.activeElement.getAttribute('aria-label') === 'Copy selection')
     );
     await page.keyboard.press('ArrowRight');
     ok(
       'the right arrow moves to the next button',
-      await page.evaluate(() => document.activeElement.textContent.trim() === 'Copy translation')
+      await page.evaluate(() => document.activeElement.getAttribute('aria-label') === 'Copy translation')
     );
-    await page.click('text=Copy both');
+    await page.click('.sheet-menu [aria-label="Copy both"]');
     const clip = await readClip(page);
     ok(
       'Copy both puts the Hebrew, the English and where they are from on the clipboard',
@@ -726,7 +730,7 @@ try {
     );
     await select();
     await page.waitForSelector('.sheet-menu');
-    await page.click('text=Copy selection');
+    await page.click('.sheet-menu [aria-label="Copy selection"]');
     const heOnly = await readClip(page);
     ok(
       'Copy selection gives the Hebrew and its source only',
@@ -735,7 +739,7 @@ try {
     );
     await select();
     await page.waitForSelector('.sheet-menu');
-    await page.click('.sheet-menu >> text=Share');
+    await page.click('.sheet-menu [aria-label="Share"]');
     const shared = await page.evaluate(() => window.__shared);
     ok(
       'Share hands the text and a link to the share sheet',
@@ -744,7 +748,7 @@ try {
     );
     await select();
     await page.waitForSelector('.sheet-menu');
-    await page.click('.sheet-menu >> text=Make a note');
+    await page.click('.sheet-menu [aria-label="Make a note"]');
     await page.waitForSelector('.pn-card');
     ok(
       'Make a note opens the phrase note card with the selected words quoted',
@@ -754,16 +758,16 @@ try {
     await page.evaluate(() => document.querySelectorAll('.pn-card').forEach((n) => n.remove()));
     await select();
     await page.waitForSelector('.sheet-menu');
-    await page.click('.sheet-menu >> text=Highlight');
+    await page.click('.sheet-menu .sm-dot[data-hl=yellow]');
     ok(
       'Highlight colours the selected words',
       (await page.$$eval('#colMain .w[data-hl]', (a) => a.length)) >= 6
     );
     await select();
     await page.waitForSelector('.sheet-menu');
-    await page.click('.sheet-menu >> text=Highlight');
+    await page.click('.sheet-menu .sm-dot-clear');
     ok(
-      'and a second Highlight on the same words takes it off',
+      'and Remove on the same words takes it off',
       (await page.$$eval('#colMain .w[data-hl]', (a) => a.length)) === 0
     );
     await c.close();
@@ -797,6 +801,7 @@ try {
     await page.waitForSelector('#colMain .w');
     const lang = () => page.evaluate(() => window.IYUN_I18N.lang());
     const before = await lang();
+    if (!(await page.isVisible('#tbMenu'))) await page.click('#tbMore'); // Escape closes the language list first and leaves the menu open
     await page.click('#langToggle');
     await page.waitForSelector('.lang-menu');
     ok(
@@ -806,12 +811,14 @@ try {
     );
     await page.keyboard.press('Escape');
     ok('Escape closes it', (await page.$('.lang-menu')) === null);
+    if (!(await page.isVisible('#tbMenu'))) await page.click('#tbMore'); // Escape closes the language list first and leaves the menu open
     await page.click('#langToggle');
     await page.click('.lang-menu button[lang="he"]');
     ok(
       'choosing a language switches it',
       (await lang()) === 'he' && (await page.$('.lang-menu')) === null
     );
+    if (!(await page.isVisible('#tbMenu'))) await page.click('#tbMore'); // Escape closes the language list first and leaves the menu open
     await page.click('#langToggle');
     await page.click('.lang-menu button[lang="en"]');
     ok('and back again', (await lang()) === 'en');
@@ -930,8 +937,13 @@ try {
       ok('/: the name stands in the header without a mark', (await page.locator('.iy-head .brand').count()) === 1 && (await page.locator('.iy-head .brand svg').count()) === 0);
       await ctx.close();
     }
+    {
+      const { page, ctx } = await open(DAF, 1280, 800);
+      const r = await page.evaluate(() => { const b = document.getElementById('readerMenuToggle'); return { href: b.getAttribute('href'), text: b.innerText.trim(), marks: b.querySelectorAll('.logo-mark').length }; });
+      ok('the daf reader opens the library from the name of the daf, with no mark', /#library=/.test(r.href) && /\d/.test(r.text) && !r.marks, JSON.stringify(r));
+      await ctx.close();
+    }
     for (const [url, sel] of [
-      [DAF, '#readerMenuToggle'],
       ['/book.html?name=Genesis&category=Tanakh&ref=1', '#readerMenuToggle'],
     ]) {
       const { page, ctx } = await open(url, 1280, 800);
@@ -1034,6 +1046,7 @@ try {
   console.log('Daf reader with the Control Center open (a window about 1000 px wide)');
   {
     const { page, ctx, errors } = await open(DAF, 1000, 710);
+    await page.click('#tbMore');
     await page.click('#readModeBtn');
     if (await page.evaluate(() => document.body.classList.contains('control-hidden')))
       await page.click('#controlToggle');
@@ -1048,12 +1061,13 @@ try {
         panelRight: panel.right,
         tabsRight: tabs.right,
         nextRight: next.right,
-        appsRight: apps.right,
+        appsBottom: apps.bottom,
+        panelTop: panel.top,
       };
     });
     ok(
-      'the reading-mode tabs stop at the edge of the Control Center',
-      r.tabsRight <= r.panelLeft + 1,
+      'the settings card lies over the page, which keeps its width, and stays on the screen',
+      r.tabsRight >= 990 && r.panelRight <= 1000 && r.panelLeft >= 0,
       JSON.stringify(r)
     );
     ok(
@@ -1062,8 +1076,8 @@ try {
       JSON.stringify(r)
     );
     ok(
-      'the floating Apps button is beside the panel, not on it',
-      r.appsRight <= r.panelLeft,
+      'the Study tools button stays clear above the card',
+      r.appsBottom <= r.panelTop,
       JSON.stringify(r)
     );
     ok(
@@ -1107,17 +1121,19 @@ try {
   for (const w of [1280, 1180, 1101, 390, 320]) {
     const { page, ctx } = await open(DAF, w, 800);
     const r = await page.evaluate(() => {
-      const box = (e) => e.getBoundingClientRect(), b = box(document.getElementById('appsToggle')), bar = box(document.querySelector('.topbar'));
+      const box = (e) => e.getBoundingClientRect(), b = box([...document.querySelectorAll('#appsToggle, #tbMore')].find((e) => e.getClientRects().length)), bar = box(document.querySelector('.topbar'));
       const shown = [...document.querySelectorAll('.topbar :is(a, button)')].filter((e) => e.getClientRects().length).map(box);
-      return { inBar: b.top >= bar.top && b.bottom <= bar.bottom, label: document.querySelector('.reader-tools-label').getClientRects().length > 0,
+      return { inBar: b.top >= bar.top && b.bottom <= bar.bottom, label: document.getElementById('appsToggle').getAttribute('aria-label') || document.getElementById('appsToggle').title,
         fits: shown.every((x) => x.left >= 0 && x.right <= innerWidth), apart: shown.every((x, i) => shown.every((y, k) => i === k || x.right <= y.left + 1 || y.right <= x.left + 1)) };
     });
-    ok('the button is in the bar, and nothing in the bar overlaps, at ' + w + ' px', r.inBar && r.fits && r.apart && r.label === (w > 1260), JSON.stringify(r));
-    await page.click('#appsToggle');
+    ok('the button is in the bar, and nothing in the bar overlaps, at ' + w + ' px', r.inBar && r.fits && r.apart && /Study tools/.test(r.label), JSON.stringify(r));
+    const direct = await page.isVisible('#appsToggle');
+    if (direct) await page.click('#appsToggle');
+    else { await page.click('#tbMore'); await page.click('#tbAppsItem'); }
     await page.click('#appsList button:has-text("Search this daf")');
     ok('the daf search opens from it at ' + w + ' px', (await page.textContent('#toolTitle')) === 'Search' && (await page.isVisible('#toolPanel')));
     await page.click('#toolClose');
-    ok('closing the tool gives the focus back to the button at ' + w + ' px', await page.evaluate(() => document.activeElement.id === 'appsToggle'));
+    ok('closing the tool gives the focus back to the button at ' + w + ' px', await page.evaluate((id) => document.activeElement.id === id, direct ? 'appsToggle' : 'tbMore'));
     await ctx.close();
   }
 
@@ -1290,6 +1306,7 @@ try {
   }
   {
     const { page, ctx } = await open(DAF, 1000, 710);
+    await page.click('#tbMore');
     await page.click('#readModeBtn');
     await page.waitForTimeout(500);
     ok('reading mode has a visible way out', await page.isVisible('#paneExit'));
@@ -1302,6 +1319,7 @@ try {
     if (await page.evaluate(() => document.body.classList.contains('control-hidden')))
       await page.click('#controlToggle');
     await page.waitForTimeout(400);
+    await page.evaluate(() => { for (let d = document.getElementById('dafJump').closest('details'); d; d = d.parentElement.closest('details')) d.open = true; });
     ok('the box to go to a daf has a visible label', await page.isVisible('label[for=dafJump]'));
     await ctx.close();
   }
