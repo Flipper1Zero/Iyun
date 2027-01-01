@@ -7,7 +7,9 @@
   // this page has no shared header, the bar over the two readers still follows the theme they open in
   function theme() {
     try {
-      document.body.dataset.theme = JSON.parse(localStorage.getItem('iyun.workspace.appearance.v1') || '{}').theme || 'light';
+      // the readers stay light until a theme was picked by hand, a saved blue alone is only the default
+      var saved = JSON.parse(localStorage.getItem('iyun.workspace.appearance.v1') || '{}');
+      document.body.dataset.theme = (saved.themePicked && saved.theme) || 'light';
     } catch (e) {
       document.body.dataset.theme = 'light';
     }

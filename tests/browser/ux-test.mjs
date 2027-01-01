@@ -872,6 +872,19 @@ try {
       const found = await page.evaluate(dark);
       ok(url.split('?')[0] + ': no dark band, and it does not open dark', found.length === 0, found.join(' ; '));
     }));
+    // a colour of one's own must stay readable in the band, a dark one and a light one
+    const page = await ctx.newPage();
+    for (const color of ['#1c2a1c', '#f0e0e8']) {
+      await page.goto(BASE + '/tools.html');
+      await page.evaluate((c) => window.IYUN_SHELL.set({ theme: 'light', customSurface: c }), color);
+      await page.waitForTimeout(400);
+      const ratio = await page.evaluate(() => {
+        const lum = (c) => c.match(/[\d.]+/g).slice(0, 3).map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+        const a = lum(getComputedStyle(document.querySelector('.tools-hero h1')).color), b = lum(getComputedStyle(document.querySelector('.tools-hero')).backgroundColor);
+        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      });
+      ok('the title of the band reads on a surface of ' + color, ratio >= 4.5, ratio.toFixed(2));
+    }
     await ctx.close();
   }
 

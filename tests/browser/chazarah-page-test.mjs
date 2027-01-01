@@ -138,6 +138,12 @@ if (hasTool) {
   ok('browsing the library does not lose the unfinished card or its line',
     bp.url() === beforeBrowse && await bp.inputValue('input[placeholder="Question"]') === 'Book Q' &&
     await bp.isVisible('text=Remove line link'));
+  ok('the card of another account is not shown on this tab', await bp.evaluate(() => {
+    const field = document.createElement('input');
+    sessionStorage.setItem('iyun.draft.probe', JSON.stringify({ owner: 'someone-else', text: ['private'] }));
+    window.IYUN_SHELL.draft('probe', [field]);
+    return field.value === '' && sessionStorage.getItem('iyun.draft.probe') === null;
+  }));
   await bp.fill('input[placeholder="Answer"]', 'Book A');
   await bp.click('text="Add card"');
   await bp.waitForSelector('text=Saved.');

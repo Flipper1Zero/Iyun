@@ -420,6 +420,13 @@ try {
     ok('closing the library goes back to the tools page', tab.url() === before);
     await tab.locator('a[href="index.html#library"]:visible').first().click();
     await tab.waitForSelector('#library:not([hidden])');
+    await tab.click('#librarySearch');
+    await tab.waitForSelector('#siteSearch:not([hidden])');
+    ok('the search of the library stands over it', await tab.evaluate(() => document.activeElement.id === 'searchInput' &&
+      !!document.elementFromPoint(innerWidth / 2, document.querySelector('.search-card').getBoundingClientRect().top + 20).closest('#siteSearch')));
+    await tab.keyboard.press('Escape');
+    await tab.waitForTimeout(300);
+    ok('closing the search leaves the library open', await tab.isHidden('#siteSearch') && await tab.isVisible('#library') && tab.url().includes('#library'));
     await tab.keyboard.press('Escape');
     await tab.waitForURL(before);
     await tab.goto(BASE + '/index.html#library');

@@ -1974,6 +1974,16 @@ body.iy[data-theme=sepia] {
   --hero-line: #cdbd98;
 }
 
+/* a surface colour of one's own brings its own ink, the band and the card on it take that and not the ink of the theme */
+html[data-ui-custom-theme] body.iy {
+  --hero-text: var(--ink);
+  --hero-soft: var(--muted);
+  --hero-line: var(--line);
+}
+html[data-ui-custom-theme] body.iy .resume-card, html[data-ui-custom-theme] body.iy .resume-card:is(:hover, :focus-visible) {
+  background: var(--paper);
+}
+
 /* light theme: warm near white surfaces and a quiet blue accent, no blue wash */
 body.iy[data-theme=light] .hero {
   background-image: none;

@@ -625,10 +625,8 @@
     }
   }
   $('menuClose').onclick = leaveLibrary;
-  $('librarySearch').onclick = () => {
-    closeLibrary();
-    openSearch();
-  };
+  // over the library, so closing the search is still the library and its way back
+  $('librarySearch').onclick = () => openSearch();
   window.IYUN_OPEN_SEARCH = (q, origin) => openSearch(q, origin);
   window.IYUN_OPEN_LIBRARY = (cat) => openLibrary(cat);
   // the card grows out of the box it was opened from (the home page's search bar) instead of appearing from nowhere
@@ -1274,9 +1272,10 @@
   $('searchInput').addEventListener('input', renderSearch);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      leaveLibrary();
-      closeSearch();
-      closeAccount();
+      // one press closes the one panel on top, or leaving the library would take the page away under an open search
+      if (!$('siteSearch').hidden) closeSearch();
+      else if (!$('accountDialog').hidden) closeAccount();
+      else leaveLibrary();
     }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();

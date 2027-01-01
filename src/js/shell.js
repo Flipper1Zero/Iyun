@@ -841,14 +841,22 @@
     draft: function (key, fields, extra) {
       var name = 'iyun.draft.' + key;
       var old = null;
+      // whose card it is goes in with it, the next person on this tab must not find it
+      function owner() {
+        return localStorage.getItem('iyun.cloud.owner') || '';
+      }
       try {
         old = JSON.parse(sessionStorage.getItem(name));
+        if (old && old.owner !== owner()) {
+          old = null;
+          sessionStorage.removeItem(name);
+        }
       } catch (e) {}
       if (old && Array.isArray(old.text)) fields.forEach(function (f, i) { f.value = String(old.text[i] || ''); });
       function keep() {
         var text = fields.map(function (f) { return f.value; });
         try {
-          if (text.join('')) sessionStorage.setItem(name, JSON.stringify({ text: text, extra: extra ? extra() : null }));
+          if (text.join('')) sessionStorage.setItem(name, JSON.stringify({ owner: owner(), text: text, extra: extra ? extra() : null }));
           else sessionStorage.removeItem(name);
         } catch (e) {}
       }
