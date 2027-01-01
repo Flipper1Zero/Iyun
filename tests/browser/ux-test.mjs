@@ -1027,7 +1027,7 @@ try {
   }
 
   console.log('Daf reader: study tools are in the top bar');
-  for (const w of [1280, 390, 320]) {
+  for (const w of [1280, 1180, 1101, 390, 320]) {
     const { page, ctx } = await open(DAF, w, 800);
     const r = await page.evaluate(() => {
       const box = (e) => e.getBoundingClientRect(), b = box(document.getElementById('appsToggle')), bar = box(document.querySelector('.topbar'));
@@ -1035,7 +1035,7 @@ try {
       return { inBar: b.top >= bar.top && b.bottom <= bar.bottom, label: document.querySelector('.reader-tools-label').getClientRects().length > 0,
         fits: shown.every((x) => x.left >= 0 && x.right <= innerWidth), apart: shown.every((x, i) => shown.every((y, k) => i === k || x.right <= y.left + 1 || y.right <= x.left + 1)) };
     });
-    ok('the button is in the bar, and nothing in the bar overlaps, at ' + w + ' px', r.inBar && r.fits && r.apart && r.label === (w > 1100), JSON.stringify(r));
+    ok('the button is in the bar, and nothing in the bar overlaps, at ' + w + ' px', r.inBar && r.fits && r.apart && r.label === (w > 1260), JSON.stringify(r));
     await page.click('#appsToggle');
     await page.click('#appsList button:has-text("Search this daf")');
     ok('the daf search opens from it at ' + w + ' px', (await page.textContent('#toolTitle')) === 'Search' && (await page.isVisible('#toolPanel')));

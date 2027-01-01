@@ -39,16 +39,12 @@
     $('gateMsg').textContent = message;
     $('authLinks').hidden = !withLinks;
   }
-  // the one sign-in form is on the home page, it reads this to come back here with the invite still in the address
-  ['chavSignIn', 'chavSignUp'].forEach(function (id) {
-    $(id).addEventListener('click', function () {
-      try {
-        sessionStorage.setItem('iyun.signin.next', 'chavruta.html' + location.search);
-      } catch (e) {
-        // without storage the person lands on the home page, signed in
-      }
+  // the one sign-in form is on the home page, every link to it from here carries the way back with the invite. it is in the address and not in storage, b/c a stored one would still be there for a sign-in much later
+  function carryInvite() {
+    document.querySelectorAll('a[href="index.html#signin"], a[href="index.html#signup"]').forEach(function (a) {
+      a.href = 'index.html?next=' + encodeURIComponent('chavruta.html' + location.search) + a.hash;
     });
-  });
+  }
 
   // rooms (the group list in the side panel) fetches the list and opens one room, preference order: the room asked for, the room open before, the room remembered for this tab, the room used for live
   // only the newest answer is used, an older one still on its way would take a new group off the list again
@@ -614,6 +610,7 @@
           : 'Sign in to study with others. Reading and notes never need an account.',
         true
       );
+      carryInvite();
       return;
     }
     $('gate').hidden = true;

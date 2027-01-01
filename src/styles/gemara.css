@@ -763,7 +763,8 @@ body.svt-off .w[data-cat] {
 .reader-tools-btn[aria-expanded='true'] {
   color: var(--accent);
 }
-@media (max-width: 1100px) {
+/* under this the sign-in links would be pushed into the name of the site in the middle */
+@media (max-width: 1260px) {
   .reader-tools-label {
     display: none;
   }

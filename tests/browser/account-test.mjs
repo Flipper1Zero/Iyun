@@ -191,9 +191,13 @@ try {
     ok('with the invite still used', (await joined).includes('abc-123'), await joined);
     await guest.close();
     const other = await browser.newContext({ serviceWorkers: 'block' }), o = await other.newPage();
-    await o.goto(BASE + '/index.html');
-    await o.evaluate(() => sessionStorage.setItem('iyun.signin.next', 'https://example.test/chavruta.html'));
-    await o.evaluate(() => { location.hash = '#signin'; });
+    await o.goto(BASE + '/chavruta.html?join=abc-123');
+    await o.waitForSelector('#chavSignIn');
+    ok('the sign-in link of the header keeps the invite too', (await o.locator('a[href*="join%3Dabc-123"][href$="#signin"]').count()) > 1);
+    await o.click('#chavSignIn');
+    await o.click('#accountClose');
+    ok('closing the form forgets the invite', !o.url().includes('next='));
+    await o.goto(BASE + '/index.html?next=' + encodeURIComponent('https://example.test/chavruta.html') + '#signin');
     await o.fill('#accountEmail', 'invited@example.test');
     await o.fill('#accountPassword', 'correct horse battery');
     await o.click('#accountSubmit');

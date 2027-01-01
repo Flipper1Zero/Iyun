@@ -1321,20 +1321,18 @@
   $('accountForgot').onclick = () => {
     $('accountForgotNote').hidden = !$('accountForgotNote').hidden;
   };
-  // where the sign-in was asked for, only the chavruta page sets it and only its own address is followed
+  // where the sign-in was asked for, only the chavruta page sends one and only its own address is followed
   function signInNext() {
-    try {
-      const next = sessionStorage.getItem('iyun.signin.next') || '';
-      return /^chavruta\.html(\?[\w=&%.-]*)?$/.test(next) ? next : '';
-    } catch {
-      return '';
-    }
+    const next = new URLSearchParams(location.search).get('next') || '';
+    return /^chavruta\.html(\?[\w=&%.-]*)?$/.test(next) ? next : '';
   }
   function closeAccount() {
     // leaving the dialog forgets it, so a later sign-in from the home page stays there
-    try {
-      sessionStorage.removeItem('iyun.signin.next');
-    } catch {}
+    const here = new URL(location.href);
+    if (here.searchParams.has('next')) {
+      here.searchParams.delete('next');
+      history.replaceState(null, '', here);
+    }
     const wasOpen = !$('accountDialog').hidden;
     $('accountDialog').hidden = true;
     document.body.style.overflow = '';
