@@ -382,7 +382,8 @@
     $('count').textContent = notes.length
       ? (shown.length!==notes.length ? shown.length + ' of ' : '') + plural(notes.length, 'note')
       : '';
-    $('empty').hidden = notes.length > 0;
+    $('empty').hidden = shown.length > 0;
+    $('empty').textContent = notes.length ? 'No notes match your search or filters.' : 'No notes yet. Write one in the reader and it will appear here.';
     // Keep the existing source-sheet workflow available whenever notes exist.
     $('addSelected').parentElement.hidden = !notes.length;
     shown.forEach(function (n) {
