@@ -8,7 +8,10 @@
   // switches
   ['fabAnnotate', 'xlToggle'].forEach(function (id) {
     var b = $(id);
-    if (b) new MutationObserver(function () { once(b, 'an-flip', 360); }).observe(b, { attributes: true, attributeFilter: ['aria-pressed'] });
+    if (b) new MutationObserver(function (list) {
+      // the state is written again when the other button is pressed, only a real change moves the icon
+      if (list[0].oldValue !== b.getAttribute('aria-pressed')) once(b, 'an-flip', 360);
+    }).observe(b, { attributes: true, attributeFilter: ['aria-pressed'], attributeOldValue: true });
   });
   // a highlight set by a press is drawn on (a whole redraw of the page keeps them still)
   var main = $('colMain');

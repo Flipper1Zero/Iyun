@@ -676,7 +676,8 @@ body[data-role-focus='answer'] .col-main .w[data-cat='answer'] { text-decoration
 }
 @keyframes an-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes an-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes an-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* translate and not transform, the bars are centered by their own transform and would lose it while this plays and start half a bar to the right */
+@keyframes an-up { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: none; } }
 @keyframes an-tick { 0% { transform: scale(.8); } 100% { transform: none; } }
 @keyframes an-pop { 0% { transform: none; } 45% { transform: translateY(-2px) scale(1.15) rotate(-6deg); } 100% { transform: none; } }
 @keyframes an-pop-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }

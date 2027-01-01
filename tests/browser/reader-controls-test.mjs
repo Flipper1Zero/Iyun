@@ -262,6 +262,34 @@ try {
   ]);
   ok('no page errors', errors.length === 0, errors.join(' | '));
   {
+    console.log('the two side buttons');
+    const { ctx, page } = await open({ width: 1440, height: 900 });
+    // the place of a bar in every frame after the press, and whether the other button's icon moved
+    const press = (id, bar, other) => page.evaluate(([id, bar, other]) => new Promise((done) => {
+      const at = [], o = document.getElementById(other), from = performance.now();
+      let moved = false;
+      document.getElementById(id).click();
+      const look = () => {
+        const r = document.getElementById(bar).getBoundingClientRect();
+        if (r.width) at.push(Math.round(r.left + r.width / 2));
+        moved = moved || o.classList.contains('an-flip') || o.getAnimations({ subtree: true }).some((a) => a.animationName);
+        if (performance.now() - from < 600) requestAnimationFrame(look);
+        else done({ frames: at.length, off: Math.max(...at) - Math.min(...at), moved });
+      };
+      requestAnimationFrame(look);
+    }), [id, bar, other]);
+    const map = await press('fabAnnotate', 'markbar', 'xlToggle');
+    ok('the map bar comes out in the middle and stays there', map.frames > 3 && map.off <= 1, JSON.stringify(map));
+    ok('the Translation button keeps still when the other is pressed', !map.moved);
+    await page.click('#xlToggle');
+    await page.waitForTimeout(500);
+    const xl = await press('xlToggle', 'xlation', 'fabAnnotate');
+    ok('the translation comes out in the middle and stays there', xl.frames > 3 && xl.off <= 1, JSON.stringify(xl));
+    ok('the Shakla v\'tarya button keeps still too', !xl.moved);
+    await ctx.close();
+  }
+
+  {
     console.log('Hebrew names and the focus');
     const { ctx, page } = await open({ width: 1440, height: 900 }, { locale: 'he-IL' });
     await page.evaluate(() => window.IYUN_I18N && window.IYUN_I18N.set && window.IYUN_I18N.set('he'));
