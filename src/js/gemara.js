@@ -2118,6 +2118,10 @@
       prefs.translationLang === 'en' ? c.enCredit : null,
       'commentary'
     );
+    if (c.pics && window.IYUN_LIB) {
+      R.xlText.appendChild(window.IYUN_LIB.pictures(c.pics));
+      fitStrip();
+    }
     if (prefs.barOpen) R.xlation.style.display = '';
     if (first && scroll !== false)
       first.scrollIntoView({ block: 'center', behavior: smoothScroll() });

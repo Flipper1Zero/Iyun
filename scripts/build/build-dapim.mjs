@@ -205,7 +205,7 @@ function splitMishnahAndGemara(segs) {
   return { opening, mish, gm };
 }
 // rashi and tosafot are [daf][gemara line][comment], flattens one daf in order, and attaches the english at the same position when there is some
-function dafComments(hebrew, english, dafIndex, englishVersion) {
+function dafComments(hebrew, english, dafIndex, englishVersion, drawings) {
   const lines = hebrew?.[dafIndex] || [],
     englishLines = english?.[dafIndex] || [],
     result = [],
@@ -225,6 +225,8 @@ function dafComments(hebrew, english, dafIndex, englishVersion) {
         c.en = clean(t);
         if (creditLine) c.enCredit = creditLine;
       }
+      const pics = drawings?.he?.find(([text]) => text === str)?.[1];
+      if (pics) c.pics = pics;
       result.push(c);
     });
   });
@@ -299,10 +301,10 @@ for (const [title, menuName] of tractates) {
       running = (firstWord || perekOpening) + ' פרק ' + perekName(perek) + ' ' + heName;
     }
     const translations = dafTranslations(main?.he, main?.en, i, main?.enV);
-    let rashiList = dafComments(rashiBook?.he, rashiBook?.en, i, rashiBook?.enV),
+    let rashiList = dafComments(rashiBook?.he, rashiBook?.en, i, rashiBook?.enV, rashiBook?.drawings),
       rashiName = '';
     if (!rashiList.length && rashbamBook) {
-      const rashbam = dafComments(rashbamBook.he, rashbamBook.en, i, rashbamBook.enV);
+      const rashbam = dafComments(rashbamBook.he, rashbamBook.en, i, rashbamBook.enV, rashbamBook.drawings);
       if (rashbam.length) {
         rashiList = rashbam;
         rashiName = 'RASHBAM';
@@ -322,7 +324,7 @@ for (const [title, menuName] of tractates) {
       gemara: gm.join(' '),
       rashi: rashiList,
       ...(rashiName ? { rashiName } : {}),
-      tosafot: dafComments(tosBook?.he, tosBook?.en, i, tosBook?.enV),
+      tosafot: dafComments(tosBook?.he, tosBook?.en, i, tosBook?.enV, tosBook?.drawings),
       translations,
     });
   }

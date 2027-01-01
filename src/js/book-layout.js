@@ -236,6 +236,10 @@
       enBox.lang = 'en';
       enBox.dir = 'ltr';
       if (!en) row.classList.add('no-en');
+      var drawnHe = B.drawing('he', B.segments[i] && B.segments[i].he),
+        drawnEn = B.drawing('en', en);
+      if (drawnHe) heBox.appendChild(drawnHe);
+      if (drawnEn) enBox.appendChild(drawnEn);
       if (!B.segments[i]?.he) row.classList.add('no-he');
       row.append(heBox, enBox, el('div', 'bk-extra'));
       root.appendChild(row);

@@ -136,7 +136,7 @@
     }
     const rec = await lib.book(title);
     return { he: chapters(rec.he)?.[index] ?? null, en: chapters(rec.en)?.[index] ?? null,
-      heV: rec.heV, enV: rec.enV, at: Array.isArray(rec.at) ? rec.at[index] : rec.at, first: rec.outline?.[0]?.id };
+      heV: rec.heV, enV: rec.enV, drawings: rec.drawings, at: Array.isArray(rec.at) ? rec.at[index] : rec.at, first: rec.outline?.[0]?.id };
   };
   // typed links for a book (texts/related/<slug>.json, see scripts/build-related.mjs), or null when there is none
   lib.related = async function (title) {
@@ -231,6 +231,26 @@
     const line = from + (Number(m[2]) || 1);
     if (exact && (line > to || Number(m[2]) === 0)) return 0;
     return line <= to ? line : from + 1;
+  };
+  // the drawings of a line, an element to put under it, or null. they are kept by the text of their line (scripts/lib/drawings.mjs)
+  lib.drawing = function (rec, lang, text) {
+    const found = text && rec?.drawings?.[lang]?.find((d) => d[0] === text);
+    return found ? lib.pictures(found[1]) : null;
+  };
+  lib.pictures = function (list) {
+    const box = document.createElement('div');
+    box.className = 'text-drawings';
+    list.forEach((src) => {
+      // only pictures that are in the library file itself, never an address
+      const inside = /^data:image\/(png|jpe?g|gif);base64,/.test(src),
+        one = document.createElement(inside ? 'img' : 'p');
+      if (inside) {
+        one.src = src;
+        one.alt = 'Drawing from this edition';
+      } else one.textContent = 'This edition has a drawing here that is not shown.';
+      box.append(one);
+    });
+    return box;
   };
   lib.licenseText = function (v, fallback) {
     if (!v) return fallback;
