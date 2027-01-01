@@ -14,6 +14,8 @@ is('comments go to their marks', commentPlaces('Sma on ' + base, base, [['a', 'b
 is('the other spelling of a name is known', commentPlaces('Pitchei Teshuva on ' + base, base, [['a']], marksOf(text)), [[2]]);
 is('a comment without a mark is not placed', commentPlaces('Sma on ' + base, base, [['a', 'b', 'c', 'd']], marksOf(text)), [[0, 0, 2, null]]);
 is('a number the marks skip does not move the comments after it', commentPlaces('Sma on ' + base, base, [['a', 'b', 'c']], marksOf([[mark('Sma', 1) + mark('Sma', 3), mark('Sma', 4)]])), [[0, 0, 1]]);
+is('a number printed twice for two comments does not move those after it', commentPlaces('Sma on ' + base, base, [['a', 'b', 'c', 'd']], marksOf([[mark('Sma', 1) + mark('Sma', 2), mark('Sma', 2), mark('Sma', 3)]])), [[0, 0, 1, 2]]);
+is('a comment marked at two places stays at the first', commentPlaces('Sma on ' + base, base, [['a', 'b', 'c']], marksOf([[mark('Sma', 1) + mark('Sma', 2), mark('Sma', 2) + mark('Sma', 3)]])), [[0, 0, 1]]);
 is('a book that keeps its chapters under an empty name', commentPlaces('Sma on ' + base, base, { '': [['a', 'b', 'c']], Preface: ['x'] }, marksOf({ '': text })), [[0, 0, 2]]);
 is('more marks than comments count something else', commentPlaces('Sma on ' + base, base, [['a']], marksOf(text)), null);
 is('entries that already follow the lines stay', commentPlaces('Sma on ' + base, base, [[['a', 'b'], [], ['c']]], marksOf(text)), null);
@@ -62,8 +64,15 @@ if (fs.existsSync(file)) {
     }));
     return { words, atMark, atNumber };
   };
-  const measured = (name, r, least) => ok(name + ': opening words at the mark ' + r.atMark + ' of ' + r.words + ', at the same number ' + r.atNumber, r.words > 1500 && r.atMark / r.words > least && r.atMark > r.atNumber * 3, JSON.stringify(r));
+  const measured = (name, r, least, size = 1500) => ok(name + ': opening words at the mark ' + r.atMark + ' of ' + r.words + ', at the same number ' + r.atNumber, r.words > size && r.atMark / r.words > least && r.atMark > r.atNumber * 3, JSON.stringify(r));
   for (const [t, b, least] of [["Me'irat Einayim", cm, 0.8], ['Turei Zahav', oc, 0.78], ['Pitchei Teshuva', yd, 0.85], ['Beur HaGra', cm, 0.65], ['Siftei Kohen', yd, 0.6]]) measured(t, compare(t + ' on ' + b, b), least);
+  const eh = 'Shulchan Arukh, Even HaEzer';
+  for (const t of ['Beit Shmuel', 'Chelkat Mechokek']) {
+    ok(t + ' is offered on Even HaEzer', names.commentaries[eh].includes(t));
+    measured(t, compare(t, eh), 0.7);
+  }
+  for (const [t, b, size] of [['Turei Zahav', eh, 1200], ['Turei Zahav', yd], ['Siftei Kohen', cm]]) measured(t + ' on ' + b, compare(t + ' on ' + b, b), 0.6, size); // the Taz on Even HaEzer has 1,359 comments
+  ok('the Taz on Choshen Mishpat has no marks and is shown by section', book('Turei Zahav on ' + cm).at === 'section');
   for (const t of ['Mishnah Berurah', 'Magen Avraham']) {
     ok(t + ' is offered on Orach Chayim', names.commentaries[oc].includes(t));
     measured(t, compare(t, oc), 0.7);

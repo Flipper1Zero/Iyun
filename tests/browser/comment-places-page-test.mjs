@@ -69,6 +69,15 @@ try {
   const mine = flat(sections('Magen Avraham')[ms].filter((_, k) => ma[ms][k] === 0));
   await show(mine.length);
   ok("the Magen Avraham stands on the first se'if of Orach Chayim, " + mine.length, (await drawn()).join() === mine.join(), String((await drawn()).length));
+  // the number 9 is printed twice in this siman, the comment on the last se'if was without a line
+  const bs = flat(sections('Beit Shmuel')[84].filter((_, k) => book('Beit Shmuel').at[84][k] === 0));
+  await open('Shulchan Arukh, Even HaEzer', 'Halacha', 85, 'Beit Shmuel');
+  await show(bs.length);
+  ok("the Beit Shmuel stands on the first se'if of Even HaEzer 85, " + bs.length, bs.length === 2 && (await drawn()).join() === bs.join(), String((await drawn()).length));
+  const taz = 'Turei Zahav on Shulchan Arukh, Choshen Mishpat', whole = flat(sections(taz)[11]);
+  await open('Shulchan Arukh, Choshen Mishpat', 'Halacha', 12, taz);
+  await show(whole.length);
+  ok('the Taz on Choshen Mishpat is shown for the whole siman and says so', (await drawn()).length === whole.length && /not matched to single lines/.test(await page.locator('#commentBody').innerText()), String((await drawn()).length));
   await open('Yevamot', 'Talmud', '2a', 'Ritva on Yevamot');
   const ritva = flat(sections('Ritva on Yevamot')[2]);
   await show(ritva.length);

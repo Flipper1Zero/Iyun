@@ -2,12 +2,13 @@
 // the export marks the place of each in the text it is on, <i data-commentator="Me'irat Einayim" data-order="3">, and the build strips the marks with the other tags
 const sections = (node) => (Array.isArray(node) ? node : node && Array.isArray(node['']) ? node[''] : null);
 // commentaries whose title does not name the text they are on
-export const UNNAMED_BASE = { 'Shulchan Arukh, Orach Chayim': ['Magen Avraham', 'Mishnah Berurah'] };
+export const UNNAMED_BASE = { 'Shulchan Arukh, Orach Chayim': ['Magen Avraham', 'Mishnah Berurah'], 'Shulchan Arukh, Even HaEzer': ['Beit Shmuel', 'Chelkat Mechokek'] };
 const SPELLED = { 'Pithei Teshuva': 'Pitchei Teshuva' };
 // these count their comments through the section too, and nothing in the export says which line each is on, tests/unit/comment-places-test.mjs looks for others
 const BY_SECTION = [
   /^(Yachin|Boaz) on /,
   /^(Kaf HaChayim|Rabbi Akiva Eiger|Chokhmat Shlomo|Haggahot Imrei Barukh|Kessef HaKodashim|Mateh Yehonatan|Chatam Sofer) on Shulchan Arukh, /,
+  /^Turei Zahav on Shulchan Arukh, Choshen Mishpat$/,
   /^Beur HaRadal on Pirkei DeRabbi Eliezer$/,
   /^Notes and Corrections on Midrash Lekach Tov on Esther$/,
   /^Notes by Rabbi Yehoshua Hartman on /,
@@ -23,7 +24,7 @@ function labelNumber(label) {
   return /^[א-ת]+$/.test(bare) ? [...bare].reduce((n, x) => n + VALUES[LETTERS.indexOf(x)], 0) : 0;
 }
 
-// commentator -> section -> { at: number of the comment -> line of the text, marked: the lines that have a mark }
+// commentator -> section -> { at: number of the comment -> line of the text, marked: the lines that have a mark, order: the line of every mark as they come }
 // some marks have the number only in the label, and the first mark counts when a number is marked twice
 export function marksOf(text) {
   const out = new Map();
@@ -37,9 +38,10 @@ export function marksOf(text) {
       if (!who || !order) continue;
       const name = SPELLED[who] || who;
       if (!out.has(name)) out.set(name, []);
-      const found = ((out.get(name))[s] ??= { at: [], marked: new Set() });
+      const found = ((out.get(name))[s] ??= { at: [], marked: new Set(), order: [] });
       found.at[order - 1] ??= l;
       found.marked.add(l);
+      found.order.push(l);
       if (!given && /[א-ת]/.test(label)) found.lettered = true;
     }
   }));
@@ -54,10 +56,11 @@ export function commentPlaces(title, base, he, marks) {
   if (found) {
     let all = 0, placed = 0, beyond = 0, same = 0, slots = 0;
     const places = list.map((node, s) => {
-      const comments = Array.isArray(node) ? node : [], { at = [], marked = new Set(), lettered } = found[s] || {};
+      const comments = Array.isArray(node) ? node : [], { at = [], marked = new Set(), order = [], lettered } = found[s] || {};
       // where the marks skip a number, 1 to 5 and then 7 to 50 for 49 comments, they belong to the comments in their order
       // the letters of the Mishnah Berurah follow the comments only where there are as many of them, one split comment moves all after it. elsewhere a comment goes by the letter it opens with
-      const used = Object.values(at), lines = used.length === comments.length ? used : lettered ? comments.map((c) => at[labelNumber(/^\s*\(([^)]*)\)/.exec([c].flat(9)[0] || '')?.[1]) - 1]) : at;
+      // a number printed twice for two comments, siman 85 of the Beit Shmuel has two 9s, would move all after it, there the marks go in their order too
+      const used = Object.values(at), lines = used.length === comments.length ? used : order.length === comments.length ? order : lettered ? comments.map((c) => at[labelNumber(/^\s*\(([^)]*)\)/.exec([c].flat(9)[0] || '')?.[1]) - 1]) : at;
       beyond += Math.max(0, lines.length - comments.length);
       for (let k = 0; k < Math.max(comments.length, ...[...marked].map((x) => x + 1)); k++) {
         slots++;
