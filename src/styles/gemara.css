@@ -829,6 +829,9 @@ body.control-hidden .xlation {
   overflow: hidden;
   max-height: none;
 }
+.xlation:not(.xlation-expanded) .text-drawings {
+  display: none;
+}
 .xl-expand {
   appearance: none;
   border: 1px solid var(--chrome-edge, var(--rule));

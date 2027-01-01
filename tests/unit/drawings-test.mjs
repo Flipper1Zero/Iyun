@@ -12,6 +12,8 @@ is('nor an svg, which could hold a script', drawingsOf(['x ' + img('data:image/s
 is('nor anything after the picture data', drawingsOf(['x ' + "<img src='" + pic + "\" onerror=x'>"], clean), [['x', ['']]]);
 is('a picture without a source is said to be missing', drawingsOf(['x <img>'], clean), [['x', ['']]]);
 is('a drawing in a footnote goes with the footnote', drawingsOf(['x<sup class="footnote-marker">1</sup><i class="footnote">see ' + img(pic) + '</i>'], clean), []);
+is('a drawing on a line of its own goes with the line before', drawingsOf([['shape:', img(pic), 'next']], clean), [['shape:', [pic]]]);
+is('and with the line after when there is none before', drawingsOf([[img(pic), 'next']], clean), [['next', [pic]]]);
 is('the parts of a book', drawingsOf({ '': ['a'], Intro: ['b ' + img(pic)] }, clean), [['b', [pic]]]);
 const names = new URL('../../texts/names.json', import.meta.url);
 if (fs.existsSync(names)) {
@@ -29,6 +31,7 @@ if (fs.existsSync(names)) {
   }
   console.log('  ' + JSON.stringify(seen));
   is('every drawing belongs to a line that is in the book', lost, []);
+  is('the Ritva on Sukkah keeps those that stand alone', seen['Ritva on Sukkah'], 3);
   is('Tosafot on Shabbat has its three', seen['Tosafot on Shabbat'], 3);
 }
 console.log('\nall ' + n + ' passed');

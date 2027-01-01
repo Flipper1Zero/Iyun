@@ -1809,7 +1809,17 @@
   // the strip shows three lines, More opens the rest, so a long passage never covers the daf
   function fitStrip() {
     if (R.xlation.classList.contains('xlation-expanded')) return;
-    R.xlExpand.hidden = R.xlText.scrollHeight <= R.xlText.clientHeight + 2;
+    R.xlExpand.textContent = moreLabel();
+    R.xlExpand.hidden = !R.xlText.querySelector('.text-drawings') && R.xlText.scrollHeight <= R.xlText.clientHeight + 2;
+  }
+  // a drawing can be taller than the daf, so it waits behind the button
+  function moreLabel() {
+    return R.xlText.querySelector('.text-drawings') ? 'Drawing' : 'More';
+  }
+  function addDrawings(pics) {
+    if (!pics || !window.IYUN_LIB) return;
+    R.xlText.appendChild(window.IYUN_LIB.pictures(pics));
+    fitStrip();
   }
   window.addEventListener('resize', fitStrip);
   // says where the english under the strip comes from, so a draft line is never mistaken for a reviewed one: the preset markup's own wording follows that daf's review status, the open translation names its edition
@@ -2054,6 +2064,7 @@
       R.xlText.querySelector('.xl-meta').appendChild(cueBadge);
     }
     appendHebrewCue();
+    addDrawings(t.pics);
     highlightSegment(i, scroll);
     if (scroll) syncPhraseUrl(i + 1);
     window.dispatchEvent(
@@ -2118,10 +2129,7 @@
       prefs.translationLang === 'en' ? c.enCredit : null,
       'commentary'
     );
-    if (c.pics && window.IYUN_LIB) {
-      R.xlText.appendChild(window.IYUN_LIB.pictures(c.pics));
-      fitStrip();
-    }
+    addDrawings(c.pics);
     if (prefs.barOpen) R.xlation.style.display = '';
     if (first && scroll !== false)
       first.scrollIntoView({ block: 'center', behavior: smoothScroll() });
@@ -2186,7 +2194,7 @@
   R.xlExpand.addEventListener('click', function () {
     var expanded = R.xlation.classList.toggle('xlation-expanded');
     R.xlExpand.setAttribute('aria-expanded', String(expanded));
-    R.xlExpand.textContent = expanded ? 'Less' : 'More';
+    R.xlExpand.textContent = expanded ? 'Less' : moreLabel();
   });
 
   function updateNav() {

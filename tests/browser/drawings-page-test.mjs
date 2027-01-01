@@ -52,11 +52,29 @@ try {
   await page.goto(BASE + '/gemara.html?tractate=Shabbat&daf=85a');
   await page.waitForSelector('.cw[data-src="tosafot"][data-ci="' + DAF.ci + '"]', { state: 'attached', timeout: 20000 });
   await page.evaluate((ci) => document.querySelector('.cw[data-src="tosafot"][data-ci="' + ci + '"]').click(), DAF.ci);
-  ok('Tosafot on the daf shows its drawing when it is chosen', await loaded('#xlText'));
-  await page.evaluate(() => { const b = document.getElementById('xlExpand'); if (b && !b.hidden) b.click(); });
+  const more = () => page.locator('#xlExpand').textContent();
+  const tall = () => page.evaluate(() => { const r = document.querySelector('.xlation').getBoundingClientRect(); return { top: r.top, height: r.height, of: innerHeight }; });
+  const folded = await tall();
+  ok('a chosen comment does not cover the daf', folded.height < folded.of * 0.4, JSON.stringify(folded));
+  ok('the button says there is a drawing', (await more()) === 'Drawing' && (await page.locator('#xlExpand').isVisible()));
+  await page.click('#xlExpand');
+  ok('and opens it', (await loaded('#xlText')) && (await page.locator('#xlText .text-drawings img').first().isVisible()));
   await page.locator('#xlText .text-drawings').scrollIntoViewIfNeeded().catch(() => {});
   await shot('drawings-daf');
   ok('the daf is not wider than the phone', await fits());
+  // three drawings in one comment, on a phone lying on its side
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.goto(BASE + '/gemara.html?tractate=Bava%20Batra&daf=101a');
+  await page.waitForSelector('.cw[data-src="tosafot"][data-ci="4"]', { state: 'attached', timeout: 20000 });
+  await page.evaluate(() => document.querySelector('.cw[data-src="tosafot"][data-ci="4"]').click());
+  await page.click('#xlExpand');
+  await loaded('#xlText');
+  const open = await tall();
+  ok('opened on its side the strip stays on the screen', open.top >= 0 && (await page.evaluate(() => { const t = document.getElementById('xlText'); return t.scrollHeight <= t.clientHeight + 2 || getComputedStyle(t).overflowY === 'auto'; })), JSON.stringify(open));
+  // the gemara of sukkah 7b has its own, at the line about a sukkah like a kiln
+  const sukkah = JSON.parse(fs.readFileSync(path.join(root, 'texts/daf', fs.readdirSync(path.join(root, 'texts/daf')).find((f) => /^sukkah-/.test(f))), 'utf8')).dapim;
+  const own = sukkah.find((d) => d.dafEn === '7b').translations.find((t) => t.pics);
+  ok('the drawing of the gemara itself is at its own line', /ככבשן/.test((own?.he || '').replace(/[\u0591-\u05c7]/g, '')) && sukkah.flatMap((d) => d.translations).filter((t) => t.pics).length === 5);
   ok('no page errors', !errors.length, errors.join(' | '));
 } catch (e) { failed++; console.log(e); } finally { await browser?.close(); srv.kill(); }
 console.log(failed ? '\n' + failed + ' failed' : '\nall ' + n + ' passed');
