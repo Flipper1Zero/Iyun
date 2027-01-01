@@ -107,9 +107,11 @@
     say('');
   });
   $('bd-new').addEventListener('click', function () {
-    var n = B.boards(localStorage).length;
+    var all = B.boards(localStorage), n = all.length;
     if (n >= B.MAX_BOARDS) return say('You can keep ' + B.MAX_BOARDS + ' boards on this device. Delete one first.');
     if (!mayLeave()) return;
+    var used = all.map(function (b) { return b.name; });
+    while (used.indexOf('Board ' + (n + 1)) >= 0) n++;
     var name = window.prompt('Name of the new board', 'Board ' + (n + 1));
     if (name === null) return;
     try {
@@ -276,7 +278,9 @@
         srcs = now.filter(function (x) {
           return x.url !== s.url;
         });
-        $('bd-src-msg').textContent = keepSources() ? 'Removed.' : 'The change could not be saved on this device.';
+        var kept = keepSources();
+        if (!kept) srcs = board().sources;
+        $('bd-src-msg').textContent = kept ? 'Removed.' : 'The change could not be saved on this device.';
         drawSources();
       });
       li.appendChild(a);

@@ -105,6 +105,8 @@ ok('bad sources json loads empty', B.loadSources(st).length === 0);
   ok('a deleted board is not written again', B.saveOf(s, id, 'items', []) === false && B.loadOf(s, id) === null);
   for (let i = 0; i < 30; i++) B.addBoard(s, 'n' + i);
   ok('twenty boards at most', B.boards(s).length === B.MAX_BOARDS && B.addBoard(s, 'x') === '');
+  B.removeBoard(s, B.FIRST);
+  ok('after the first is deleted there is room for one again', B.boards(s).length === B.MAX_BOARDS - 1 && B.addBoard(s, 'Again') === B.FIRST && B.boards(s).length === B.MAX_BOARDS && B.boards(s)[0].name === 'Again' && B.loadOf(s, B.FIRST).items.length === 0);
   d[B.BKEY] = '{bad';
   ok('a damaged list leaves the first board', B.boards(s).length === 1);
 }

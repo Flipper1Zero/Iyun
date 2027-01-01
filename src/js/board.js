@@ -171,8 +171,14 @@
   }
   function addBoard(storage, name) {
     var more = readMore(storage);
-    if (more.boards.length >= MAX_BOARDS - 1) return '';
-    if (more.gone && !hidden(storage, more)) more.gone = false;
+    if (more.boards.length >= MAX_BOARDS - 1) {
+      if (!hidden(storage, more)) return '';
+      // the deleted first board is the one place left
+      more.gone = false;
+      more.first = cleanName(name) || 'Board 1';
+      writeMore(storage, more);
+      return FIRST;
+    }
     var id = 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     more.boards.push({ id: id, name: cleanName(name) || 'Board ' + (more.boards.length + 2), items: [], sources: [] });
     writeMore(storage, more);
