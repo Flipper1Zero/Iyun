@@ -2,13 +2,14 @@
 // the export marks the place of each in the text it is on, <i data-commentator="Me'irat Einayim" data-order="3">, and the build strips the marks with the other tags
 const sections = (node) => (Array.isArray(node) ? node : node && Array.isArray(node['']) ? node[''] : null);
 // commentaries whose title does not name the text they are on
-export const UNNAMED_BASE = { 'Shulchan Arukh, Orach Chayim': ['Magen Avraham', 'Mishnah Berurah'], 'Shulchan Arukh, Even HaEzer': ['Beit Shmuel', 'Chelkat Mechokek'] };
+export const UNNAMED_BASE = { 'Shulchan Arukh, Orach Chayim': ['Magen Avraham', 'Mishnah Berurah'], 'Shulchan Arukh, Even HaEzer': ['Beit Shmuel', 'Chelkat Mechokek'], "Shulchan Arukh, Yoreh De'ah": ["Yad Avraham on Shulchan Arukh, Yoreh Deah"], 'Shulchan Arukh, Choshen Mishpat': ['Urim VeTumim, Urim'] };
 const SPELLED = { 'Pithei Teshuva': 'Pitchei Teshuva' };
 // these count their comments through the section too, and nothing in the export says which line each is on, tests/unit/comment-places-test.mjs looks for others
 const BY_SECTION = [
   /^(Yachin|Boaz) on /,
   /^(Kaf HaChayim|Rabbi Akiva Eiger|Chokhmat Shlomo|Haggahot Imrei Barukh|Kessef HaKodashim|Mateh Yehonatan|Chatam Sofer) on Shulchan Arukh, /,
   /^Turei Zahav on Shulchan Arukh, Choshen Mishpat$/,
+  /^(Eliyah Rabbah|Levushei Serad|Dagul MeRevava|Netiv Chayim|Yad Ephraim|Yad Avraham|Nekudot HaKesef|Tiferet Yisrael|Beit Meir|Ezer MiKodesh) on Shulchan Arukh, /,
   /^Beur HaRadal on Pirkei DeRabbi Eliezer$/,
   /^Notes and Corrections on Midrash Lekach Tov on Esther$/,
   /^Notes by Rabbi Yehoshua Hartman on /,
