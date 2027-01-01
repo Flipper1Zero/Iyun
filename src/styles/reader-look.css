@@ -654,7 +654,7 @@ body[data-role-focus='answer'] .col-main .w[data-cat='answer'] { text-decoration
   html:not([data-ui-motion='off']) .sheet-menu[data-side='below'] { transform-origin: var(--arrow-x, 50%) 0; animation: an-pop-in 180ms var(--an-out) both !important; }
   html:not([data-ui-motion='off']) .pn-card.pn-anchored[data-side='above'] { transform-origin: var(--arrow-x, 50%) 100%; animation: an-pop-in 200ms var(--an-out) both !important; }
   html:not([data-ui-motion='off']) .pn-card.pn-anchored[data-side='below'] { transform-origin: var(--arrow-x, 50%) 0; animation: an-pop-in 200ms var(--an-out) both !important; }
-  html:not([data-ui-motion='off']) .pn-card.pn-sheet { animation: an-up 240ms var(--an-out) both !important; }
+  html:not([data-ui-motion='off']) .pn-card.pn-sheet { animation: an-fade 240ms var(--an-out) both !important; }
 
   /* side panels (notes, apps) slide in over a soft shade */
   html:not([data-ui-motion='off']) .an-scrim, html:not([data-ui-motion='off']) .apps-shade:not([hidden]) { animation: an-fade 200ms ease-out both; }
@@ -676,7 +676,8 @@ body[data-role-focus='answer'] .col-main .w[data-cat='answer'] { text-decoration
 }
 @keyframes an-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes an-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes an-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* translate and not transform, the bars are centered by their own transform and would lose it while this plays and start half a bar to the right */
+@keyframes an-up { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: none; } }
 @keyframes an-tick { 0% { transform: scale(.8); } 100% { transform: none; } }
 @keyframes an-pop { 0% { transform: none; } 45% { transform: translateY(-2px) scale(1.15) rotate(-6deg); } 100% { transform: none; } }
 @keyframes an-pop-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
