@@ -177,10 +177,14 @@ body.page.study-notes.notes-clean .page-main.notes-main {
   font:11px 'Open Sans',system-ui,sans-serif;
 }
 .notes-clean .notes-list { border-top:1px solid var(--notes-line); }
-.notes-clean .note-row {
+.notes-clean #list>.card.note-row {
+  margin:0;
   padding:13px 2px 12px;
+  border:0;
   border-bottom:1px solid var(--notes-line);
+  border-radius:0;
   background:transparent;
+  box-shadow:none;
 }
 .notes-clean .note-row-top {
   display:grid;
@@ -223,14 +227,14 @@ body.page.study-notes.notes-clean .page-main.notes-main {
 .notes-clean .note-row-kind { color:#71819a; }
 .notes-clean .note-row-date::before { content:'·'; margin-right:9px; color:#c2c9d2; }
 .notes-clean .note-row-delete {
-  width:24px;
-  height:24px;
-  padding:0;
+  width:auto;
+  min-height:25px;
+  padding:3px 7px;
   border:0;
   border-radius:5px;
   background:transparent;
   color:#a1aab6;
-  font-size:17px;
+  font-size:10px;
   line-height:1;
   opacity:0;
 }
