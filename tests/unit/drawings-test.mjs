@@ -14,6 +14,7 @@ is('a picture without a source is said to be missing', drawingsOf(['x <img>'], c
 is('a drawing in a footnote goes with the footnote', drawingsOf(['x<sup class="footnote-marker">1</sup><i class="footnote">see ' + img(pic) + '</i>'], clean), []);
 is('a drawing on a line of its own goes with the line before', drawingsOf([['shape:', img(pic), 'next']], clean), [['shape:', [pic]]]);
 is('and with the line after when there is none before', drawingsOf([[img(pic), 'next']], clean), [['next', [pic]]]);
+is('but never with the chapter before', drawingsOf([['end'], [img(pic), 'begin']], clean), [['begin', [pic]]]);
 is('the parts of a book', drawingsOf({ '': ['a'], Intro: ['b ' + img(pic)] }, clean), [['b', [pic]]]);
 const names = new URL('../../texts/names.json', import.meta.url);
 if (fs.existsSync(names)) {

@@ -1816,8 +1816,15 @@
   function moreLabel() {
     return R.xlText.querySelector('.text-drawings') ? 'Drawing' : 'More';
   }
+  // a phrase can begin in one line and go on in the next, so it has the drawings of every line it touches
+  function drawingsOfStrip(i) {
+    return D.translations.reduce(function (all, t, s) {
+      var mine = t.pics && (s === i || (activeRangeId !== null && t._range && tokens.slice(t._range[0], t._range[1] + 1).some(function (tk) { return rangeByKey[tk.key] === activeRangeId; })));
+      return mine ? all.concat(t.pics) : all;
+    }, []);
+  }
   function addDrawings(pics) {
-    if (!pics || !window.IYUN_LIB) return;
+    if (!pics || !pics.length || !window.IYUN_LIB) return;
     R.xlText.appendChild(window.IYUN_LIB.pictures(pics));
     fitStrip();
   }
@@ -2064,7 +2071,7 @@
       R.xlText.querySelector('.xl-meta').appendChild(cueBadge);
     }
     appendHebrewCue();
-    addDrawings(t.pics);
+    addDrawings(drawingsOfStrip(i));
     highlightSegment(i, scroll);
     if (scroll) syncPhraseUrl(i + 1);
     window.dispatchEvent(

@@ -75,6 +75,13 @@ try {
   const sukkah = JSON.parse(fs.readFileSync(path.join(root, 'texts/daf', fs.readdirSync(path.join(root, 'texts/daf')).find((f) => /^sukkah-/.test(f))), 'utf8')).dapim;
   const own = sukkah.find((d) => d.dafEn === '7b').translations.find((t) => t.pics);
   ok('the drawing of the gemara itself is at its own line', /ככבשן/.test((own?.he || '').replace(/[\u0591-\u05c7]/g, '')) && sukkah.flatMap((d) => d.translations).filter((t) => t.pics).length === 5);
+  // on eruvin 9a the phrase begins a line before the one with the drawing
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(BASE + '/gemara.html?tractate=Eruvin&daf=9a');
+  await page.waitForFunction(() => /\d+ \/ \d+/.test(document.querySelector('#xlText .xl-count')?.textContent || ''), null, { timeout: 20000 });
+  let met = false;
+  for (let i = 0; i < 40 && !met; i++) { await page.evaluate(() => document.getElementById('xlNext').click()); met = (await page.locator('#xlText .text-drawings').count()) > 0; }
+  ok('the arrows reach the drawing of Eruvin 9a', met, await page.locator('#xlText').innerText());
   ok('no page errors', !errors.length, errors.join(' | '));
 } catch (e) { failed++; console.log(e); } finally { await browser?.close(); srv.kill(); }
 console.log(failed ? '\n' + failed + ' failed' : '\nall ' + n + ' passed');

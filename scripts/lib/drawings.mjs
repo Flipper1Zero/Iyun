@@ -28,7 +28,10 @@ export function drawingsOf(raw, clean) {
       }
       last = text;
       if (pics.length || waiting.length) add(text, [...waiting.splice(0), ...pics]);
-    } else if (v && typeof v === 'object') for (const x of Object.values(v)) walk(x);
+    } else if (v && typeof v === 'object') {
+      last = ''; // never the end of another chapter
+      for (const x of Object.values(v)) walk(x);
+    }
   };
   walk(raw);
   return out;
