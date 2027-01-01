@@ -475,6 +475,13 @@
       // the same set changed on both sides, the account's stays in use and the other copy is kept aside
       return b.sets.some((x) => x && mineById.has(x.id) && mineById.get(x.id) !== JSON.stringify(x)) ? { value, spill: guest } : { value };
     }
+    // the teaching boards too, and the guest's list is kept aside when not all of them have room
+    if (key === 'iyun.boards.v1' && obj(a) && obj(b) && Array.isArray(a.boards) && Array.isArray(b.boards)) {
+      const mineById = new Map(a.boards.map((x) => [x && x.id, JSON.stringify(x)]));
+      const all = a.boards.concat(b.boards.filter((x) => x && !mineById.has(x.id)));
+      const value = JSON.stringify({ ...b, ...a, boards: all.slice(0, 19) });
+      return all.length > 19 || b.boards.some((x) => x && mineById.has(x.id) && mineById.get(x.id) !== JSON.stringify(x)) ? { value, spill: guest } : { value };
+    }
     if (obj(a) && obj(b)) {
       const value = JSON.stringify({ ...b, ...a });
       // two different charts of one passage cannot be joined, so the second is kept aside too

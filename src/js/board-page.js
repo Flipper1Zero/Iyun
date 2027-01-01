@@ -68,7 +68,7 @@
     var found = B.loadOf(localStorage, open);
     if (found) return found;
     unsaved = [];
-    show(B.FIRST);
+    show(B.boards(localStorage)[0].id);
     say('That board was deleted in another tab.');
     return B.loadOf(localStorage, open);
   }
@@ -102,7 +102,7 @@
     var id = this.value;
     if (!mayLeave()) return (this.value = open);
     unsaved = [];
-    if (!B.loadOf(localStorage, id)) id = B.FIRST;
+    if (!B.loadOf(localStorage, id)) id = B.boards(localStorage)[0].id;
     show(id);
     say('');
   });
@@ -146,15 +146,24 @@
       say('The board could not be deleted.');
     }
   });
+  // false when the board was deleted in another tab, the change was meant for that board and goes with it
   function commit(change) {
+    var was = open;
     unsaved.push(change);
     reload();
+    if (open !== was) {
+      paint();
+      return false;
+    }
     try {
       if (B.saveOf(localStorage, open, 'items', items)) unsaved = [];
     } catch (e) {
       say('The board is too large to keep on this device.');
+      paint();
+      return false;
     }
     paint();
+    return true;
   }
   cv.addEventListener('pointerdown', function (ev) {
     var tool = $('bd-tool').value,
@@ -162,7 +171,7 @@
     if (tool === 'label') {
       var t = $('bd-text').value;
       if (!t.trim()) return say('Type the label text first.');
-      commit(function (list) {
+      var kept = commit(function (list) {
         return B.add(list, {
           type: 'label',
           text: t,
@@ -172,7 +181,7 @@
           color: $('bd-color').value,
         });
       });
-      say('Label added.');
+      if (kept) say('Label added.');
       return;
     }
     cv.setPointerCapture && cv.setPointerCapture(ev.pointerId);
@@ -218,10 +227,9 @@
   });
   $('bd-clear').addEventListener('click', function () {
     if (items.length && !window.confirm('Clear the whole board?')) return;
-    commit(function () {
+    if (commit(function () {
       return [];
-    });
-    say('The board is clear.');
+    })) say('The board is clear.');
   });
   $('bd-png').addEventListener('click', function () {
     cv.toBlob(function (b) {
@@ -242,6 +250,13 @@
   });
   // pinned sources
   var srcs = [];
+  function keepSources() {
+    try {
+      return B.saveOf(localStorage, open, 'sources', srcs);
+    } catch (e) {
+      return false;
+    }
+  }
   function drawSources() {
     var ul = $('bd-srcs');
     ul.textContent = '';
@@ -261,9 +276,8 @@
         srcs = now.filter(function (x) {
           return x.url !== s.url;
         });
-        B.saveOf(localStorage, open, 'sources', srcs);
+        $('bd-src-msg').textContent = keepSources() ? 'Removed.' : 'The change could not be saved on this device.';
         drawSources();
-        $('bd-src-msg').textContent = 'Removed.';
       });
       li.appendChild(a);
       li.appendChild(document.createTextNode(' '));
@@ -295,7 +309,10 @@
     )
       return (msg.textContent = 'That text is already pinned.');
     srcs.push({ label: typed, url: c.url });
-    B.saveOf(localStorage, open, 'sources', srcs);
+    if (!keepSources()) {
+      srcs.pop();
+      return (msg.textContent = 'There is no room on this device for another source.');
+    }
     $('bd-src').value = '';
     msg.textContent = 'Pinned.';
     drawSources();
@@ -322,6 +339,6 @@
   try {
     last = sessionStorage.getItem('iyun.board.open') || B.FIRST;
   } catch (e) {}
-  show(B.loadOf(localStorage, last) ? last : B.FIRST);
+  show(B.loadOf(localStorage, last) ? last : B.boards(localStorage)[0].id);
   theme();
 })();

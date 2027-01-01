@@ -53,6 +53,14 @@ check('every private key is in the backup, except the bookkeeping ones', () => {
   assert.deepEqual(B.keys(m).sort(), list.filter((k) => !books.includes(k)).sort());
   assert.deepEqual(Object.keys(data('a')).sort(), B.keys(m).sort());
 });
+check('the name of the first board comes along, a damaged list of boards does not stop the rest', () => {
+  const to = store();
+  B.restore(to, m, file(store(data('a'))));
+  assert.equal(m.board.boards(to)[0].name, 'Shiur');
+  const odd = file(store(data('a')));
+  odd.keys['iyun.boards.v1'] = null;
+  assert.equal(by(B.restore(store(), m, odd)).Lessons.added, 1);
+});
 check('an empty browser gets every tool back, and each tool reads it', () => {
   const from = store(data('a')), to = store();
   const report = B.restore(to, m, file(from));

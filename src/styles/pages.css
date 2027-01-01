@@ -1269,7 +1269,7 @@ body.iy.page.present-page .page-main .pr-block .small { font-size: 0.7em; }
 /* teaching board: the canvas keeps its 16 to 9 shape and never scrolls the page sideways */
 .bd-tools { display: flex; flex-wrap: wrap; gap: 0.5em 0.75em; align-items: center; margin-bottom: 14px; }
 /* one row of tools over the board, not a column of full-width boxes that pushes it down the page */
-body.iy.page .bd-tools select { width: auto; }
+body.iy.page .bd-tools select { width: auto; min-width: 0; max-width: min(100%, 320px); }
 body.iy.page .bd-tools input { flex: 1 1 160px; min-width: 0; max-width: 280px; }
 /* opening a chart scrolls to it: its heading stays clear of the bar at the top */
 #fc-work { scroll-margin-top: 90px; }

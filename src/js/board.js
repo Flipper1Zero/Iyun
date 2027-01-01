@@ -128,27 +128,32 @@
     try {
       v = JSON.parse(storage.getItem(BKEY) || 'null');
     } catch (e) {}
-    return { first: cleanName(v && v.first) || 'Board 1', boards: cleanBoards(v && v.boards) };
+    return { first: cleanName(v && v.first) || 'Board 1', gone: !!(v && v.gone), boards: cleanBoards(v && v.boards) };
   }
   function writeMore(storage, more) {
-    storage.setItem(BKEY, JSON.stringify({ first: more.first, boards: cleanBoards(more.boards) }));
+    storage.setItem(BKEY, JSON.stringify(Object.assign({ first: more.first }, more.gone ? { gone: true } : {}, { boards: cleanBoards(more.boards) })));
   }
   function find(more, id) {
     return more.boards.filter(function (b) {
       return b.id === id;
     })[0];
   }
+  // the first board was deleted, it shows again when an older page or a backup puts something on it, or when it is the only one
+  function hidden(storage, more) {
+    return more.gone && more.boards.length > 0 && !load(storage).length && !loadSources(storage).length;
+  }
   function boards(storage) {
     var more = readMore(storage);
-    return [{ id: FIRST, name: more.first }].concat(
+    return (hidden(storage, more) ? [] : [{ id: FIRST, name: more.first }]).concat(
       more.boards.map(function (b) {
         return { id: b.id, name: b.name };
       })
     );
   }
   function loadOf(storage, id) {
-    if (id === FIRST) return { items: load(storage), sources: loadSources(storage) };
-    var b = find(readMore(storage), id);
+    var more = readMore(storage);
+    if (id === FIRST) return hidden(storage, more) ? null : { items: load(storage), sources: loadSources(storage) };
+    var b = find(more, id);
     return b ? { items: b.items, sources: b.sources } : null;
   }
   // part is items or sources. false when the board was deleted in another tab
@@ -167,6 +172,7 @@
   function addBoard(storage, name) {
     var more = readMore(storage);
     if (more.boards.length >= MAX_BOARDS - 1) return '';
+    if (more.gone && !hidden(storage, more)) more.gone = false;
     var id = 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     more.boards.push({ id: id, name: cleanName(name) || 'Board ' + (more.boards.length + 2), items: [], sources: [] });
     writeMore(storage, more);
@@ -181,21 +187,22 @@
     writeMore(storage, more);
     return true;
   }
-  // gives the board to open next, or nothing when it is the only one. when the first is deleted the second takes its place
+  // gives the board to open next, or nothing when it is the only one. no other board is moved, a second tab may be drawing on it
   function removeBoard(storage, id) {
     var more = readMore(storage);
-    if (!more.boards.length) return '';
+    if (boards(storage).length < 2) return '';
     if (id === FIRST) {
-      var next = more.boards.shift();
-      more.first = next.name;
-      save(storage, next.items);
-      saveSources(storage, next.sources);
+      // emptied before the list is written, which makes the room for it on a full device
+      save(storage, []);
+      saveSources(storage, []);
+      more.gone = true;
+      more.first = '';
     } else
       more.boards = more.boards.filter(function (b) {
         return b.id !== id;
       });
     writeMore(storage, more);
-    return FIRST;
+    return boards(storage)[0].id;
   }
   var api = {
     BKEY: BKEY,

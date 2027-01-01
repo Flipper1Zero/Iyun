@@ -263,6 +263,11 @@ ok(
   ok('the same set is not doubled', r.now.sets.length === 1 && r.aside === undefined);
   r = await again(sets(set('a', 'Mine')), sets(set('a', 'Changed'), set('b', 'New')));
   ok('a set changed on both sides keeps the account copy and sets the other aside', r.now.sets.map((x) => x.title).join() === 'Mine,New' && JSON.parse(r.aside).sets[0].title === 'Changed');
+  const more = 'iyun.boards.v1', brd = (id, name) => ({ id, name, items: [], sources: [] });
+  r = await again({ first: 'Mine', boards: [brd('ba', 'A')] }, { first: 'Guest', boards: [brd('bb', 'B')] }, more);
+  ok('a teaching board made while signed out joins the account', r.now.boards.map((x) => x.name).join() === 'A,B' && r.now.first === 'Mine' && r.aside === undefined, JSON.stringify(r.now));
+  r = await again({ first: '', boards: Array.from({ length: 19 }, (_, i) => brd('b' + i, 'n')) }, { first: '', boards: [brd('bz', 'Guest board')] }, more);
+  ok('when there is no room for the board it is set aside', r.now.boards.length === 19 && /Guest board/.test(r.aside || ''));
   const flow = 'iyun.workspace.flow.v1', node = (text) => [{ id: 'n1', text }];
   r = await again({ 'daf:Berakhot:2a': node('mine') }, { 'daf:Berakhot:2b': node('guest') }, flow);
   ok('charts of different passages are joined', Object.keys(r.now).length === 2 && r.aside === undefined);

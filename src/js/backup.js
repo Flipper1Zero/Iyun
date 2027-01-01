@@ -113,7 +113,7 @@
       { key: 'iyun.workspace.flow.v1', name: 'Flowcharts', kind: 'map', clean: function (v) { return cleanCharts(v, m.flowchart); } },
       { key: 'iyun.board.v1', name: 'Teaching board', kind: 'whole', clean: through(m.board.load) },
       { key: 'iyun.board.sources.v1', name: 'Sources beside the board', kind: 'whole', clean: through(m.board.loadSources) },
-      { key: 'iyun.boards.v1', name: 'More teaching boards', kind: 'wrap', field: 'boards', base: {}, max: m.board.MAX_BOARDS - 1, clean: function (v) { return m.board.cleanBoards(v.boards); } },
+      { key: 'iyun.boards.v1', name: 'More teaching boards', kind: 'wrap', field: 'boards', base: {}, carry: function (v) { return v && typeof v.first === 'string' ? { first: v.first.slice(0, 60) } : {}; }, max: m.board.MAX_BOARDS - 1, clean: function (v) { return m.board.cleanBoards(v && v.boards); } },
       { key: 'iyun.golem.v1', name: 'Saved conversations', kind: 'wrap', field: 'conversations', base: {}, max: 30, clean: cleanTalks, order: newest('created') },
     ];
   }
@@ -242,7 +242,7 @@
         // words keeps its newest at the end and cuts from the front, the other lists start with the newest
         var joined = t.key === 'iyun.words.v1' ? extra.concat(list) : list.concat(extra);
         if (t.order) joined = joined.slice().sort(t.order);
-        var value = t.kind === 'wrap' ? Object.assign({}, t.base, here || {}) : joined;
+        var value = t.kind === 'wrap' ? Object.assign({}, t.base, t.carry ? t.carry(file.keys[t.key]) : {}, here || {}) : joined;
         if (t.kind === 'wrap') value[t.field] = joined;
         writes.push([t.key, JSON.stringify(value), raw]);
       }

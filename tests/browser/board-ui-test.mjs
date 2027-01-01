@@ -124,6 +124,11 @@ ok(
   ok('a board deleted in another tab is said here', await page.waitForFunction(() => /deleted in another tab/.test(document.getElementById('bd-msg').textContent), null, { timeout: 5000 }).then(() => true, () => false));
   await gone.close();
   ok('the first board still has its sources, and cannot be deleted alone', (await page.locator('#bd-srcs li').count()) === 1 && (await page.isDisabled('#bd-delete')) && (await items()).length === first);
+  await page.evaluate(() => { const m = JSON.parse(localStorage.getItem('iyun.boards.v1')); m.boards.push({ id: 'blong', name: 'A very long name for a board that a teacher could type '.slice(0, 60), items: [], sources: [] }); localStorage.setItem('iyun.boards.v1', JSON.stringify(m)); });
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.reload();
+  ok('a long name does not widen the page on a phone', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.setViewportSize({ width: 1280, height: 720 });
   // the board follows the theme, and what was drawn stays readable on it
   const look = (t) => page.evaluate(async (t) => {
     document.body.dataset.theme = t;
