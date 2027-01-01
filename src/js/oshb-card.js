@@ -88,7 +88,7 @@
         close.setAttribute('aria-label', 'Close dictionary');
         close.textContent = '✕';
         close.addEventListener('click', function () {
-          card.hidden = true;
+          window.IYUN_LEX.close();
         });
         card.insertBefore(close, card.firstChild);
       }

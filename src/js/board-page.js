@@ -5,6 +5,7 @@
     cv = document.getElementById('bd-canvas'),
     ctx = cv.getContext('2d'),
     items = B.load(localStorage),
+    unsaved = false,
     live = null;
   function $(id) {
     return document.getElementById(id);
@@ -41,11 +42,14 @@
     var r = cv.getBoundingClientRect();
     return [((ev.clientX - r.left) / r.width) * B.W, ((ev.clientY - r.top) / r.height) * B.H];
   }
-  function commit(list) {
-    items = list;
+  // every change is made to the board as it is stored now, b/c another tab may have drawn on it since, a board that could not be saved is only here and is kept
+  function commit(change) {
+    items = change(unsaved ? items : B.load(localStorage));
     try {
       B.save(localStorage, items);
+      unsaved = false;
     } catch (e) {
+      unsaved = true;
       say('The board is too large to keep on this device.');
     }
     paint();
@@ -56,16 +60,16 @@
     if (tool === 'label') {
       var t = $('bd-text').value;
       if (!t.trim()) return say('Type the label text first.');
-      commit(
-        B.add(items, {
+      commit(function (list) {
+        return B.add(list, {
           type: 'label',
           text: t,
           x: p[0],
           y: p[1],
           size: 36,
           color: $('bd-color').value,
-        })
-      );
+        });
+      });
       say('Label added.');
       return;
     }
@@ -91,12 +95,14 @@
     var s = live;
     live = null;
     s.points = B.thin(s.points);
-    commit(B.add(items, s));
+    commit(function (list) {
+      return B.add(list, s);
+    });
   }
   cv.addEventListener('pointerup', end);
   cv.addEventListener('pointercancel', end);
   $('bd-undo').addEventListener('click', function () {
-    commit(B.undo(items));
+    commit(B.undo);
   });
   document.addEventListener('keydown', function (ev) {
     if (
@@ -105,12 +111,14 @@
       !/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)
     ) {
       ev.preventDefault();
-      commit(B.undo(items));
+      commit(B.undo);
     }
   });
   $('bd-clear').addEventListener('click', function () {
     if (items.length && !window.confirm('Clear the whole board?')) return;
-    commit([]);
+    commit(function () {
+      return [];
+    });
     say('The board is clear.');
   });
   $('bd-png').addEventListener('click', function () {
@@ -135,7 +143,7 @@
   function drawSources() {
     var ul = $('bd-srcs');
     ul.textContent = '';
-    srcs.forEach(function (s, i) {
+    srcs.forEach(function (s) {
       var li = document.createElement('li'),
         a = document.createElement('a'),
         rm = document.createElement('button');
@@ -146,7 +154,9 @@
       rm.textContent = 'Remove';
       rm.setAttribute('aria-label', 'Remove ' + s.label);
       rm.addEventListener('click', function () {
-        srcs.splice(i, 1);
+        srcs = B.loadSources(localStorage).filter(function (x) {
+          return x.url !== s.url;
+        });
         B.saveSources(localStorage, srcs);
         drawSources();
         $('bd-src-msg').textContent = 'Removed.';
@@ -165,6 +175,7 @@
       typed = $('bd-src').value.trim(),
       msg = $('bd-src-msg');
     if (!typed) return (msg.textContent = 'Type a text first.');
+    srcs = B.loadSources(localStorage); // another tab may have pinned one
     if (srcs.length >= B.MAX_SOURCES) return (msg.textContent = 'The list is full.');
     var r = R ? R.resolve(typed) : null,
       c = r && (r.status === 'exact' || r.status === 'section') && r.candidates && r.candidates[0];
@@ -182,6 +193,17 @@
     $('bd-src').value = '';
     msg.textContent = 'Pinned.';
     drawSources();
+  });
+  // a change in another tab shows here at once, so undo takes back what is seen
+  window.addEventListener('storage', function (e) {
+    if ((e.key === B.KEY || e.key === null) && !unsaved) {
+      items = B.load(localStorage);
+      paint();
+    }
+    if (e.key === B.SKEY || e.key === null) {
+      srcs = B.loadSources(localStorage);
+      drawSources();
+    }
   });
   drawSources();
   paint();

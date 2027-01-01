@@ -109,6 +109,10 @@
           });
       return listPromise;
     }
+    // the list, or null when it can not be had, as with no connection
+    function listOrNone() {
+      return list().catch(function () { return null; });
+    }
     function readInfo(cache, title) {
       return cache.match(abs(infoKey(title))).then(function (hit) {
         return hit ? hit.json() : null;
@@ -234,12 +238,18 @@
         );
       });
     }
-    // deletes the shared files no other saved title needs, a tractate and a book open in different readers but share some files
+    // deletes the shared files no other saved title needs, a tractate and a book open in different readers but share some files, without a connection there is no list, so they only go with the last saved title
     function dropSharedIfUnused(cache, packList, except) {
       return readSaved().then(function (left) {
         var others = left.filter(function (info) {
           return info.title !== except;
         });
+        if (!packList) {
+          if (others.length) return;
+          return cache.keys().then(function (keys) {
+            return Promise.all(keys.map(function (k) { return cache.delete(k); }));
+          });
+        }
         var plans = others.map(function (info) { return planPack(packList, info.title); });
         // a saved title that has left the list may need any of them
         if (plans.indexOf(null) >= 0) return;
@@ -326,6 +336,8 @@
                       return f.url;
                     })
                     .concat(plan.annotations ? [plan.annotations] : []),
+                  // the sizes and checksums of what was saved, so the copy can be checked with no connection
+                  check: plan.own.concat(plan.shared),
                   savedAt: Date.now(),
                 };
                 return replace(
@@ -358,7 +370,7 @@
     // removes one tractate, the readers shared files go too once no other pack needs them
     function remove(title) {
       return exclusive(function () {
-        return Promise.all([list(), open()]).then(function (both) {
+        return Promise.all([listOrNone(), open()]).then(function (both) {
           var cache = both[1];
           return readInfo(cache, title).then(function (info) {
             if (!info) return false;
@@ -383,13 +395,14 @@
     // reads what is stored for a saved tractate and reports what is wrong, files the browser evicted (missing) and files whose bytes no longer match the list (corrupt), nothing is changed
     function verify(title) { return exclusive(function () { return readVerify(title); }); }
     function readVerify(title) {
-      return Promise.all([list(), open()]).then(function (both) {
-        var plan = planPack(both[0], title),
+      return Promise.all([listOrNone(), open()]).then(function (both) {
+        var plan = both[0] && planPack(both[0], title),
           cache = both[1];
-        if (!plan) throw new Error(title + ' has no offline pack.');
+        if (both[0] && !plan) throw new Error(title + ' has no offline pack.');
         return readInfo(cache, title).then(function (info) {
           if (!info) return { title: title, saved: false, ok: false, missing: [], corrupt: [] };
-          var files = plan.own.concat(plan.shared),
+          if (!plan && !info.check) throw new Error('Connect to the internet to check this copy.');
+          var files = plan ? plan.own.concat(plan.shared) : info.check,
             missing = [],
             corrupt = [];
           return Promise.all(
@@ -405,7 +418,7 @@
               });
             })
           ).then(function () {
-            return { title: title, saved: true, ok: !missing.length && !corrupt.length, missing: missing, corrupt: corrupt };
+            return { title: title, saved: true, ok: !missing.length && !corrupt.length, missing: missing, corrupt: corrupt, files: files };
           });
         });
       });
@@ -444,6 +457,11 @@
                 });
             }
             return one(0).then(function () {
+              return readInfo(cache, title);
+            }).then(function (info) {
+              info.check = v.files;
+              return cache.put(abs(infoKey(title)), new Response(JSON.stringify(info), { headers: { 'content-type': 'application/json' } }));
+            }).then(function () {
               return { title: title, saved: true, ok: true, repaired: bad.map(function (f) { return f.url; }), missing: [], corrupt: [] };
             });
           });
@@ -581,8 +599,13 @@
       note.hidden = true;
     }
     function refresh() {
-      return Promise.all([api.list(), api.status(title)])
+      return Promise.all([api.list().catch(function () { return null; }), api.status(title)])
         .then(function (both) {
+          // with no connection a saved copy can still be checked and removed
+          if (!both[0] && both[1]) {
+            box.hidden = false;
+            return showSaved(both[1]);
+          }
           if (!planPack(both[0], title)) {
             box.hidden = true;
             return;
