@@ -875,18 +875,11 @@ try {
       )
     );
     await page.goto(BASE + '/chavruta.html');
-    await page.waitForSelector('#aSwitch', { timeout: 15000 });
-    ok(
-      'the chavruta sign-in form has no age statement',
-      await page.$eval('#ageRow', (e) => e.hidden)
-    );
-    await page.click('#aSwitch');
-    ok(
-      'and creating an account there shows a required one',
-      await page.evaluate(
-        () => !document.getElementById('ageRow').hidden && document.getElementById('aAge').required
-      )
-    );
+    await page.waitForSelector('#chavSignUp', { timeout: 15000 });
+    ok('the chavruta page has no sign-in form of its own', (await page.locator('input[type=password]').count()) === 0);
+    await page.click('#chavSignUp');
+    await page.waitForSelector('#accountAgeRow:visible');
+    ok('its sign-up link opens the form on the home page', /\/(index\.html)?$/.test(new URL(page.url()).pathname));
     await ctx.close();
   }
   // study cards, the reader card tab saves into chazarah and brings the old reader cards in
@@ -949,7 +942,7 @@ try {
     await page.waitForSelector('#bookTitle');
     await page.waitForFunction(() => getComputedStyle(document.querySelector('.reader-tools')).display === 'flex');
     await page.waitForTimeout(400);
-    const spots = () => page.evaluate(() => ['findToggle', 'citeBtn', 'shareBtn', 'sheetBtn'].map((id) => { const r = document.getElementById(id).getBoundingClientRect(); return Math.round(r.x) + ',' + Math.round(r.y); }).join(' '));
+    const spots = () => page.evaluate(() => ['appsToggle', 'findToggle', 'moreTools', 'citeBtn', 'shareBtn', 'sheetBtn'].map((id) => { const r = document.getElementById(id).getBoundingClientRect(); return Math.round(r.x) + ',' + Math.round(r.y); }).join(' '));
     ok(width + 'px: the Control Center does not cover the page while it loads', await page.locator('#controls').isHidden());
     ok(width + 'px: the credit waits for the text', !(await page.locator('.attribution').isVisible()));
     ok(width + 'px: a button that is not ready is not offered', !(await page.locator('#commentToggle').isVisible()));

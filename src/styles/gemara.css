@@ -685,8 +685,7 @@ body.svt-off .w.xl-arg {
   white-space: nowrap;
 }
 
-.fab-annotate,
-.fab-apps {
+.fab-annotate {
   position: fixed;
   width: 34px;
   height: 34px;
@@ -754,23 +753,27 @@ body.svt-off .w[data-cat]:not(.xl-active):not([data-hl]) {
 body.svt-off .w[data-cat] {
   text-decoration: none !important;
 }
-.fab-apps {
-  right: max(30px, calc((100vw - 1080px) / 2 + 10px));
-  bottom: 8px;
-  display: grid;
-  place-items: center;
-  /* a round button with its own background, so it reads as a control and not as a stray symbol over the text */
-  width: 40px;
-  height: 40px;
-  background: var(--panel, #fff);
-  color: var(--accent);
-  border: 1px solid var(--rule, #d8d0bd);
-  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.35);
+/* the tools button stands in the top bar with its name beside it, floating over the page it covered the text and the line under it */
+.reader-tools-btn {
+  align-items: center;
+  gap: 7px;
+  font: 600 13px/1 'Open Sans', sans-serif;
+  cursor: pointer;
 }
-/* beside the docked control center, not on top of it */
-@media (min-width: 901px) {
-  body:not(.control-hidden) .fab-apps {
-    right: calc(var(--control-w, 300px) + 16px);
+.reader-tools-btn[aria-expanded='true'] {
+  color: var(--accent);
+}
+/* under this the sign-in links would be pushed into the name of the site in the middle */
+@media (max-width: 1260px) {
+  .reader-tools-label {
+    display: none;
+  }
+}
+
+/* the narrowest phones have no room for two texts side by side, and the gear has to stay on the screen */
+@media (max-width: 350px) {
+  .topbar #compareBtn {
+    display: none;
   }
 }
 
@@ -1621,13 +1624,6 @@ body.control-hidden .control {
     content: '';
     position: absolute;
     inset: -13px;
-  }
-  .fab-apps {
-    display: grid;
-    right: 25px;
-    bottom: 6px;
-    width: 36px;
-    height: 36px;
   }
   .fab-annotate {
     top: auto;
@@ -2608,8 +2604,6 @@ body.is-highlighting .col-main .w {
   .control,
   #controlCenter,
   #fabAnnotate,
-  .chipus-fab,
-  .fab-apps,
   .apps-fab,
   .quick-toggle,
   .quick,
@@ -2737,17 +2731,6 @@ body.mb-collapsed:not(.mb-expanded) {
 body.mb-collapsed .markbar {
   display: none;
 }
-/* on a phone the floating apps button sat on top of the reading text: half faded until it is touched or focused */
-@media (max-width: 700px) {
-  .fab-apps {
-    opacity: 0.6;
-  }
-  .fab-apps:hover,
-  .fab-apps:focus-visible,
-  .fab-apps[aria-expanded='true'] {
-    opacity: 1;
-  }
-}
 /* the share icon turns green for a moment once the link is copied */
 .top-ico.done {
   color: #0a6b2d;
@@ -2782,49 +2765,6 @@ body.mb-collapsed .markbar {
   .pane-tab,.pane-exit { color:var(--chrome-ink); border-color:var(--chrome-edge); }
   .pane-tab[aria-selected=true] { color:var(--chrome-ink); background:#376088; border-color:#8ac4f7; }
   .ctl-title { font:600 14px 'Open Sans',sans-serif; text-transform:none; letter-spacing:.02em; }
-}
-
-/* the search button sits beside the apps button, in the same style, and no longer floats over the commentary at the left edge */
-body .chipus-fab {
-  left: auto;
-  top: auto;
-  bottom: 8px;
-  right: calc(max(30px, calc((100vw - 1080px) / 2 + 10px)) + 48px);
-  width: 40px;
-  height: 40px;
-  background: var(--panel, #fff);
-  color: var(--accent);
-  border: 1px solid var(--rule, #d8d0bd);
-  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.35);
-}
-body .chipus-fab[aria-pressed='true'] {
-  outline: 3px solid color-mix(in srgb, var(--accent) 30%, transparent);
-}
-@media (min-width: 901px) {
-  body:not(.control-hidden) .chipus-fab {
-    right: calc(var(--control-w, 300px) + 64px);
-  }
-}
-@media (max-width: 900px) {
-  body .chipus-fab {
-    right: 73px;
-    bottom: 6px;
-    width: 36px;
-    height: 36px;
-    opacity: 0.6;
-  }
-  body .chipus-fab:hover,
-  body .chipus-fab:focus-visible,
-  body .chipus-fab[aria-pressed='true'] {
-    opacity: 1;
-  }
-}
-/* while its panel is open the search button moves to the panel's left edge, above it, so a second press can close it */
-@media (min-width: 901px) {
-  body .chipus-fab[aria-pressed='true'] {
-    z-index: 60;
-    right: calc(min(420px, 100vw - 30px) + 24px);
-  }
 }
 
 /* the translation strip sits on the chrome colour, so its text follows the chrome's ink rather than the page's */

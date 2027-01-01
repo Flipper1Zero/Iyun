@@ -1,6 +1,5 @@
 /* reader pages inside the compare page: keep the top bar (it has the book picker + prev/next) and the text, drop the rest */
 .is-embed .site-footer,
-.is-embed .chipus-fab,
 .is-embed .sections,
 .is-embed .controls,
 .is-embed #controlCenter,
@@ -10,6 +9,7 @@
 }
 .is-embed .topbar .wordmark,
 .is-embed .topbar #searchBtn,
+.is-embed .topbar #appsToggle,
 .is-embed .topbar #shareDaf,
 .is-embed .topbar #bookmarkBtn,
 .is-embed #compareBtn,
@@ -32,11 +32,9 @@
   min-height: 0;
   padding-bottom: 24px;
 }
-/* the markup tools and the floating apps button cover the text of a frame that is only half the screen high, and the button that opens the markup tools is already hidden here */
+/* the markup tools cover the text of a frame that is only half the screen high, and the button that opens the markup tools is already hidden here */
 .is-embed .markbar,
-.is-embed .marking-pill,
-.is-embed .apps-fab,
-.is-embed .fab-apps {
+.is-embed .marking-pill {
   display: none !important;
 }
 /* a frame only 380 px high (compare on a phone, or stacked on a laptop) cannot hold the prev/next bar with its draft label (it sat on top of the tabs and hid them) and the caption strip as well as the text: they step aside there */

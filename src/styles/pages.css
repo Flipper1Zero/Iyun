@@ -1041,7 +1041,8 @@ body.iy.page .changelog h3 {
   margin: 22px 0 8px;
 }
 
-body.iy.page .account-page {
+/* the cards stay narrow, the page itself starts at the same edge as every other page */
+body.iy.page .account-page > * {
   max-width: 720px;
 }
 
@@ -1272,7 +1273,8 @@ body.iy.page .bd-tools select { width: auto; }
 body.iy.page .bd-tools input { flex: 1 1 160px; min-width: 0; max-width: 280px; }
 /* opening a chart scrolls to it: its heading stays clear of the bar at the top */
 #fc-work { scroll-margin-top: 90px; }
-.bd-wrap { max-width: 100%; background: #0b1448; }
+/* as wide as the page, and never taller than what is left of the screen under the tools */
+body.iy.page .page-main > .bd-wrap { max-width: min(100%, calc((100vh - 190px) * 16 / 9)); min-width: min(100%, 480px); background: #0b1448; }
 .bd-wrap canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
 .bd-wrap:fullscreen canvas { height: 100%; object-fit: contain; }
 
@@ -1428,4 +1430,10 @@ body.iy.page .page-main p:has(> .btn + .btn) > .btn:not(:first-child) {
 .backup-pick:focus-within {
   outline: 2px solid currentColor;
   outline-offset: 2px;
+}
+
+/* these pages fill in a moment after they open, the room is kept so the footer does not jump when they do */
+body.iy.study-chavruta main,
+body.iy.page .page-main.fills-later {
+  min-height: 100vh;
 }

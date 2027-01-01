@@ -33,48 +33,18 @@
   if (!cloud) return;
 
   // sign-in gate, it covers the app until the user can use it
-  function showGate(message, withForm) {
+  function showGate(message, withLinks) {
     $('gate').hidden = false;
     $('app').hidden = true;
     $('gateMsg').textContent = message;
-    $('authForm').hidden = !withForm;
+    $('authLinks').hidden = !withLinks;
   }
-  var signup = false;
-  function paintAuth() {
-    $('authTitle').textContent = signup ? 'Create an account' : 'Sign in';
-    $('nameRow').hidden = !signup;
-    $('ageRow').hidden = !signup;
-    $('aAge').required = signup;
-    $('aSubmit').textContent = signup ? 'Create account' : 'Sign in';
-    $('aSwitch').textContent = signup ? 'I already have an account' : 'Create an account';
-    // password managers use this hint to decide whether to offer a saved or a new password
-    $('aPw').autocomplete = signup ? 'new-password' : 'current-password';
-  }
-  $('aSwitch').addEventListener('click', function () {
-    signup = !signup;
-    paintAuth();
-  });
-  $('authForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var msg = $('aMsg');
-    msg.textContent = 'One moment…';
-    $('aSubmit').disabled = true;
-    var p = signup
-      ? cloud.signUp(
-          $('aName').value.trim(),
-          $('aEmail').value.trim(),
-          $('aPw').value,
-          $('aAge').checked
-        )
-      : cloud.signIn($('aEmail').value.trim(), $('aPw').value);
-    p.then(function () {
-      // reload so the whole page starts over as a signed-in user
-      location.reload();
-    }).catch(function (err) {
-      msg.textContent = err.message;
-      $('aSubmit').disabled = false;
+  // the one sign-in form is on the home page, every link to it from here carries the way back with the invite. it is in the address and not in storage, b/c a stored one would still be there for a sign-in much later
+  function carryInvite() {
+    document.querySelectorAll('a[href="index.html#signin"], a[href="index.html#signup"]').forEach(function (a) {
+      a.href = 'index.html?next=' + encodeURIComponent('chavruta.html' + location.search) + a.hash;
     });
-  });
+  }
 
   // rooms (the group list in the side panel) fetches the list and opens one room, preference order: the room asked for, the room open before, the room remembered for this tab, the room used for live
   // only the newest answer is used, an older one still on its way would take a new group off the list again
@@ -640,7 +610,7 @@
           : 'Sign in to study with others. Reading and notes never need an account.',
         true
       );
-      paintAuth();
+      carryInvite();
       return;
     }
     $('gate').hidden = true;

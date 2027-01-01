@@ -1321,7 +1321,18 @@
   $('accountForgot').onclick = () => {
     $('accountForgotNote').hidden = !$('accountForgotNote').hidden;
   };
+  // where the sign-in was asked for, only the chavruta page sends one and only its own address is followed
+  function signInNext() {
+    const next = new URLSearchParams(location.search).get('next') || '';
+    return /^chavruta\.html(\?[\w=&%.-]*)?$/.test(next) ? next : '';
+  }
   function closeAccount() {
+    // leaving the dialog forgets it, so a later sign-in from the home page stays there
+    const here = new URL(location.href);
+    if (here.searchParams.has('next')) {
+      here.searchParams.delete('next');
+      history.replaceState(null, '', here);
+    }
     const wasOpen = !$('accountDialog').hidden;
     $('accountDialog').hidden = true;
     document.body.style.overflow = '';
@@ -1408,9 +1419,10 @@
       }
       $('accountStatus').textContent = 'Signed in. Your study data is syncing.';
       // leave the dialog and the address clean, then reload so the page shows the account
+      const next = signInNext();
       closeAccount();
       history.replaceState(null, '', location.pathname + location.search);
-      setTimeout(() => location.reload(), 300);
+      setTimeout(() => (next ? location.assign(next) : location.reload()), 300);
     } catch (err) {
       $('accountStatus').textContent = err.message;
     } finally {

@@ -822,6 +822,10 @@
     commands.showModal();
     $('appsToggle').setAttribute('aria-expanded', 'true');
   };
+  $('moreTools').onclick = () => {
+    const open = $('moreTools').parentElement.classList.toggle('more-open');
+    $('moreTools').setAttribute('aria-expanded', String(open));
+  };
   $('appsClose').onclick = () => commands.close();
   commands.onclose = () => $('appsToggle').setAttribute('aria-expanded', 'false');
   $('toolClose').onclick = closeTool;

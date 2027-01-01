@@ -581,6 +581,18 @@ body[data-theme='night'] .reader-tools button[aria-expanded='true'] {
 .reader-tools button[hidden] {
   display: none;
 }
+/* on a phone the whole row took three lines above the text, the tools used less wait behind More */
+.reader-tools #moreTools {
+  display: none;
+}
+@media (max-width: 700px) {
+  .reader-tools #moreTools {
+    display: inline-flex;
+  }
+  .reader-tools:not(.more-open) > :is(#citeBtn, #shareBtn, #sheetBtn, #compareBtn, #printBtn, #helpBtn) {
+    display: none;
+  }
+}
 .find-bar {
   display: flex;
   align-items: center;

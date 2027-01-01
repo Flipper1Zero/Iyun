@@ -354,7 +354,7 @@ try {
         shown = (e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden',
         pill = document.getElementById('markingPill'),
         p = box(pill);
-      const under = [...document.querySelectorAll('.topbar, #headRunning, .pane-tabs, #xlation, #markbar, #mobileAmud, .fab-apps, .chipus-fab, .quick-toggle')].filter(shown).filter((e) => {
+      const under = [...document.querySelectorAll('.topbar, #headRunning, .pane-tabs, #xlation, #markbar, #mobileAmud, .quick-toggle')].filter(shown).filter((e) => {
         const q = box(e);
         return q.left < p.right && q.right > p.left && q.top < p.bottom && q.bottom > p.top;
       }).map((e) => e.id || e.className);
