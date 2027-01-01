@@ -746,6 +746,8 @@ jobs:
         run: npm run test:dafload
       - name: Stale seeded marks go, learner marks stay, the opener is clean
         run: npm run test:stale-marks
+      - name: Settings card, role buttons and More menu of the daf reader (in a browser)
+        run: npm run test:reader-controls
       - name: The rest of the argument being read gets a lighter tint, and none when the map is off
         run: npm run test:arg-tint
       - name: Phrase by phrase translation, click, next and previous, arrow keys, exact range, reload, attribution

@@ -335,7 +335,7 @@
         console.warn('daf load failed:', e.message);
         fail(
           navigator.onLine === false
-            ? 'This tractate could not be loaded because you are offline and it is not saved on this device. When you are back online, open it and use Save for offline in the Control Center.'
+            ? 'This tractate could not be loaded because you are offline and it is not saved on this device. When you are back online, open it and use Save for offline in Settings.'
             : 'This tractate’s text could not be loaded. Check your connection and try again.',
           true
         );

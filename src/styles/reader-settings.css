@@ -1,0 +1,107 @@
+/* settings: the home page's own settings panel made small, same tokens (iyun.css body.iy and its blue default), same type (14px system sans, Georgia only for the size letters), same rows (.pref: 13px apart, one thin rule between), same select with its own arrow, same 6px corners and 12px card with the soft deep shadow and the show animation; it follows the site theme the home page sets on <html> and lies over the page so the daf never moves, on a phone it rises from the bottom */
+:root { --control-w: 0px; }
+.cc {
+  /* blue, the home page default */
+  --cc-bg: #112442; --cc-paper: #1a3559; --cc-ink: #eef4ff; --cc-muted: #b3c4db; --cc-line: #314969;
+  --cc-accent: var(--workspace-custom-accent, #8ac4f7); --cc-arrow: #9fb4d0; --cc-shade: #07142ba8;
+  --cc-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; --cc-serif: Georgia, 'Times New Roman', serif;
+  color-scheme: dark;
+  position: fixed !important; top: 58px !important; right: 14px; left: auto; bottom: auto;
+  width: 320px !important; height: auto !important; max-height: calc(100vh - 72px);
+  display: block !important; padding: 50px 26px 12px !important; overflow: auto !important; z-index: 45;
+  background: var(--cc-paper); color: var(--cc-ink); font: 14px/1.55 var(--cc-sans);
+  border: 1px solid var(--cc-line) !important; border-radius: 12px;
+  box-shadow: 0 18px 80px #0004;
+  opacity: 0; visibility: hidden; transform: translateY(12px) scale(.99);
+  transition: opacity 240ms ease-out, transform 240ms ease-out, visibility 0s linear 240ms;
+}
+body:not(.control-hidden) .cc { opacity: 1; visibility: visible; transform: none; transition: opacity 240ms ease-out, transform 240ms ease-out; }
+/* a tap while the card is still fading out belongs to the page under it */
+body.control-hidden .cc { pointer-events: none; }
+/* the card takes the look of the page colour picked in it: day and sepia use the home page's light and sepia tokens, night its blue */
+.cc[data-look='sepia'], .cc[data-look='light'] {
+  --cc-bg: #f8f6f0; --cc-paper: #fffdf8; --cc-ink: #222b35; --cc-muted: #626970; --cc-line: #dedbd2;
+  --cc-accent: var(--workspace-custom-accent, #175d98); --cc-arrow: #566b88; --cc-shade: #0c182766; color-scheme: light;
+}
+.cc[data-look='light'] { --cc-bg: #f6f8fa; --cc-paper: #fff; --cc-line: #dce2e8; }
+.cc button, .cc input, .cc select { font: inherit; color: inherit; }
+.cc :focus-visible { outline: 2px solid var(--cc-accent); outline-offset: 4px; }
+.cc svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the home page's icon button */
+.cc-close { position: absolute; top: 8px; right: 8px; width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; cursor: pointer; transition: background 240ms; }
+.cc-close:hover { background: var(--cc-line); }
+
+/* the home page's settings row */
+.cc-pref { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0; padding: 13px 0; border-bottom: 1px solid var(--cc-line); cursor: default; }
+.cc-pref.cc-last { border-bottom: 0; }
+label.cc-pref { cursor: pointer; }
+.cc-pref > span:first-child { display: flex; flex-direction: column; }
+.cc-pref small { font-size: 12px; color: var(--cc-muted); }
+.cc-pref select { background-color: var(--cc-bg); border: 1px solid var(--cc-line); padding: 7px 30px 7px 10px; border-radius: 6px; cursor: pointer;
+  -webkit-appearance: none; appearance: none; background-repeat: no-repeat; background-position: right 10px center; background-size: 11px 7px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239fb4d0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.cc[data-look='sepia'] .cc-pref select, .cc[data-look='light'] .cc-pref select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23566b88' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+/* the home page's boxes are the plain ones, here in its accent */
+.cc-pref input[type='checkbox'] { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--cc-accent); cursor: pointer; }
+.cc-pref input[type='checkbox']:disabled { opacity: .4; cursor: default; }
+/* the home page's small bordered buttons, the two letters in its serif */
+.cc-step { display: flex; gap: 6px; }
+.cc-step button { min-width: 36px; height: 32px; padding: 0 10px; border: 1px solid var(--cc-line); border-radius: 5px; background: transparent; cursor: pointer; line-height: 1; font-family: var(--cc-serif); transition: background 240ms; }
+.cc-step button:hover:not(:disabled) { background: var(--cc-line); }
+.cc-step button:disabled { opacity: .4; cursor: default; }
+.cc-step button[id$="Smaller"] { font-size: 13px; } .cc-step button[id$="Larger"] { font-size: 18px; }
+/* the home page's reset button */
+.cc-reset-row { display: flex; align-items: center; gap: 10px; margin: 14px 0 4px; }
+.cc-reset { border: 1px solid var(--cc-line); border-radius: 6px; padding: 10px 14px; background: transparent; cursor: pointer; transition: background 240ms; }
+.cc-reset:hover { background: var(--cc-line); }
+#ccResetNote { font-size: 12px; color: var(--cc-muted); }
+/* the word buttons (print, offline) take the page's sans at the home page's small size */
+.cc .cc-words button { flex: none; width: auto !important; font: 550 13px/1 var(--cc-sans); padding: 0 11px; white-space: nowrap !important; }
+/* while a tractate saves, the rule under its row fills in the accent */
+.cc-pack { background: linear-gradient(var(--cc-accent), var(--cc-accent)) left bottom / var(--cc-pct, 0%) 2px no-repeat; transition: background-size 240ms; }
+.cc-wired, .cc [hidden] { display: none !important; }
+/* more: a quiet disclosure row in the same rule-and-label style */
+.cc-more { border-bottom: 0; }
+.cc-more > summary { list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 13px 0; cursor: pointer; color: var(--cc-muted); }
+.cc-more > summary::-webkit-details-marker { display: none; }
+.cc-more > summary::after { content: ''; width: 8px; height: 8px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 240ms; }
+.cc-more[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.cc-more > summary:hover { color: var(--cc-ink); }
+.cc-more .cc-pref { padding-left: 12px; }
+.cc-more .cc-pref:last-child { border-bottom: 0; }
+
+/* translation off: the strip at the bottom goes */
+body.cc-xl-off #xlation { display: none !important; }
+/* line numbers: every fifth line gets a small number just to the right of the line, in the gap beside the column, level with the line, so no line moves */
+.cc-ln { position: relative; display: inline; }
+.cc-ln::before { content: attr(data-n); position: absolute; left: 100%; top: 0; bottom: 0; display: flex; align-items: center; margin-left: 7px; font: 600 10px/1 system-ui, sans-serif; color: var(--ink-soft, #6b7178); opacity: .75; pointer-events: none; direction: ltr; white-space: nowrap; }
+
+/* the bottom tray goes: its few useful buttons are here or already in the top bar */
+.quick-toggle, .quick-settings { display: none !important; }
+.cc-scrim { display: none; }
+
+@media (max-width: 900px) {
+  .cc { top: auto !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: 100% !important; max-height: 82dvh; border-radius: 12px 12px 0 0;
+    border-bottom: 0 !important; padding: 12px 24px calc(14px + env(safe-area-inset-bottom)) !important; transform: translateY(100%); }
+  .cc::before { content: ""; display: block; width: 36px; height: 4px; margin: 0 auto 34px; border-radius: 2px; background: var(--cc-line); }
+  .cc-close { top: 10px; right: 10px; }
+  body:not(.control-hidden) .cc { transform: none; }
+  .cc-scrim { display: block; position: fixed; inset: 0; z-index: 44; border: 0; padding: 0; background: #07142ba8; backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity 240ms ease-out; }
+  .cc[data-look='sepia'] ~ .cc-scrim, .cc[data-look='light'] ~ .cc-scrim { background: #0c182766; }
+  body:not(.control-hidden) .cc-scrim { opacity: 1; pointer-events: auto; }
+  .cc-pref { padding: 14px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc, .cc *, .cc-scrim { transition: none !important; animation: none !important; }
+}
+#pnBar { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 12px; }
+#pnBar .pn-btn { min-height: 34px; padding: 0 12px; border: 1px solid var(--cc-line); border-radius: 8px; background: transparent; color: inherit; font: 550 13px/1 var(--cc-sans); cursor: pointer; }
+/* the workspace settings are drawn by a script that the book reader shares, in this card their boxes and buttons are the card's own */
+.cc .reader-workspace-settings select { font-size: 14px; padding: 7px 10px; border-radius: 6px; background-color: var(--cc-bg); border-color: var(--cc-line); }
+.cc .reader-workspace-settings :is(button:not(.ws-reset), .ws-import), .cc #exportMarkup { font: 550 13px/1.2 var(--cc-sans); padding: 8px 11px; border: 1px solid var(--cc-line); border-radius: 8px; background: transparent; text-decoration: none; }
+/* the status of the markup under its switch, it belongs to the row above */
+.cc .cc-note { margin: 0; padding: 10px 0 12px; border-bottom: 1px solid var(--cc-line); font-size: 12px; line-height: 1.45; color: var(--cc-muted); }
+.cc #ccMapRow { border-bottom: 0; padding-bottom: 0; }
+.cc #exportMarkup:not([hidden]) { margin: 10px 0; }

@@ -1,0 +1,680 @@
+/* the daf's marks, the argument map bar and the translation strip, in the settings card's language: one calm set of colours for every theme, each kind of mark with its own look so none depends on colour alone
+   - argument roles (shakla v'tarya): a soft fill of the same six hues the reader already uses, muted so the letters stay the darkest thing on the page, and the role's own line (solid, wavy, double, dashed, over) kept
+   - the phrase being read: the page accent as a bar under the words (and a faint tint where nothing else colours them), so it reads the same on a marked or an unmarked word
+   - the rest of that argument: only a thin accent line under it
+   - your own highlights: four soft marker colours, always over the role colour
+   - a search hit: a warm yellow with an edge, the one loud mark, because it is the thing you went looking for */
+
+/* the six role colours, line (c) and fill (f), per page colour */
+:root {
+  --k-statement-c: #2f6fb0; --k-statement-f: #d4e4f5;
+  --k-proof-c: #6a54a6;     --k-proof-f: #e2daf3;
+  --k-attack-c: #b0443d;    --k-attack-f: #f3d3d1;
+  --k-defense-c: #b3641f;   --k-defense-f: #f4dfc6;
+  --k-question-c: #957610;  --k-question-f: #f1e5b6;
+  --k-answer-c: #3b8a4d;    --k-answer-f: #d4ebd6;
+  --read-bar: var(--accent, #0669bd);
+  --read-tint: color-mix(in srgb, var(--accent, #0669bd) 13%, transparent);
+  --read-soft: color-mix(in srgb, var(--accent, #0669bd) 45%, transparent);
+  --hl-yellow: #fbe8a3; --hl-green: #cfeacb; --hl-blue: #cce2f7; --hl-pink: #f6d3e3; --hl-ink: #1b2430;
+  --hit: #ffd45c; --hit-edge: #c99400; --hit-ink: #1b2430;
+}
+:root[data-theme='sepia'] {
+  --k-statement-c: #2c6399; --k-statement-f: #dde2df;
+  --k-proof-c: #60499a;     --k-proof-f: #e0d3e0;
+  --k-attack-c: #a23f38;    --k-attack-f: #efd0c6;
+  --k-defense-c: #a35a1b;   --k-defense-f: #f0d9bb;
+  --k-question-c: #86690d;  --k-question-f: #ecdca6;
+  --k-answer-c: #367d45;    --k-answer-f: #d7e3c6;
+  --read-tint: color-mix(in srgb, var(--accent, #0a5ca8) 12%, transparent);
+  --hl-yellow: #f5e09a; --hl-green: #d2e2bd; --hl-blue: #cddbe6; --hl-pink: #efd0d6;
+}
+:root[data-theme='night'] {
+  --k-statement-c: #86b8ea; --k-statement-f: #244a73;
+  --k-proof-c: #b8a8e8;     --k-proof-f: #3e3567;
+  --k-attack-c: #ee8b83;    --k-attack-f: #5b2d30;
+  --k-defense-c: #e6ab70;   --k-defense-f: #573d22;
+  --k-question-c: #dcc56c;  --k-question-f: #4f461d;
+  --k-answer-c: #8bd09c;    --k-answer-f: #284c33;
+  --read-bar: #8ac4f7;
+  --read-tint: color-mix(in srgb, #8ac4f7 16%, transparent);
+  --read-soft: color-mix(in srgb, #8ac4f7 50%, transparent);
+  --hl-yellow: #5e511d; --hl-green: #284c31; --hl-blue: #25476f; --hl-pink: #5c2c47; --hl-ink: #eef4ff;
+  --hit: #7f630b; --hit-edge: #e0bd4a; --hit-ink: #fff;
+}
+/* every place a role colour shows takes it from the set above (the reader sets the old bright ones on each word) */
+.w[data-cat='statement'], .mb-cat[data-cat='statement'] { --c: var(--k-statement-c) !important; --fill: var(--k-statement-f) !important; }
+.w[data-cat='proof'], .mb-cat[data-cat='proof'] { --c: var(--k-proof-c) !important; --fill: var(--k-proof-f) !important; }
+.w[data-cat='attack'], .mb-cat[data-cat='attack'] { --c: var(--k-attack-c) !important; --fill: var(--k-attack-f) !important; }
+.w[data-cat='defense'], .mb-cat[data-cat='defense'] { --c: var(--k-defense-c) !important; --fill: var(--k-defense-f) !important; }
+.w[data-cat='question'], .mb-cat[data-cat='question'] { --c: var(--k-question-c) !important; --fill: var(--k-question-f) !important; }
+.w[data-cat='answer'], .mb-cat[data-cat='answer'] { --c: var(--k-answer-c) !important; --fill: var(--k-answer-f) !important; }
+
+/* words */
+.w:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
+@media screen {
+  /* a role: its fill, the same at every size and in every theme, the letters stay full ink */
+  .w[data-cat] { background-color: var(--fill) !important; color: inherit; }
+  .w[data-cat]:is([data-cat='proof'], [data-cat='attack'], [data-cat='defense'], [data-cat='question'], [data-cat='answer']) { text-decoration-color: var(--c); text-decoration-thickness: 1.5px; text-underline-offset: .28em; }
+
+  /* the phrase being read: an accent bar under it, a faint tint on plain words, a deeper shade of the role on marked ones */
+  .w.xl-active, .cw.xl-active { --reading: var(--read-tint); background-color: var(--read-tint) !important; box-shadow: inset 0 -2px 0 var(--read-bar) !important; }
+  .w.xl-active[data-cat] { background-color: color-mix(in srgb, var(--c) 26%, var(--fill)) !important; }
+  /* the rest of that argument: a thin accent line only, so the roles under it stay readable */
+  .w.xl-arg:not(.xl-active) { box-shadow: inset 0 -1px 0 var(--read-soft); }
+  .w.xl-arg:not(.xl-active):not([data-cat]) { background: transparent; }
+
+  /* your highlights sit over everything but a search hit */
+  .col-main .w[data-hl] { color: var(--hl-ink) !important; }
+  .col-main .w[data-hl='yellow'] { --hl: var(--hl-yellow); background-color: var(--hl-yellow) !important; }
+  .col-main .w[data-hl='green'] { --hl: var(--hl-green); background-color: var(--hl-green) !important; }
+  .col-main .w[data-hl='blue'] { --hl: var(--hl-blue); background-color: var(--hl-blue) !important; }
+  .col-main .w[data-hl='pink'] { --hl: var(--hl-pink); background-color: var(--hl-pink) !important; }
+
+  /* a search hit */
+  :is(.w, .cw, #_).search-hit { background: var(--hit) !important; color: var(--hit-ink) !important; box-shadow: inset 0 0 0 1px var(--hit-edge) !important; border-radius: 3px; }
+
+  /* a discourse cue with no role: a quiet dotted line */
+  .col-main .w[data-cue]:not([data-cat]) { text-decoration-color: var(--ink-soft); }
+}
+/* the argument map off, and the single or multiple views, still clear the roles as before (their own rules outrank these) */
+body.svt-off .w.w.xl-arg:not(.xl-active) { box-shadow: none; }
+/* and the phrase is then one plain highlight, whatever roles its words have, rounded at its two ends only */
+@media screen {
+  :root body.svt-off .w.xl-active.w:not([data-hl]) { --reading: var(--read-tint); background-color: var(--read-tint) !important; background-image: none !important; }
+  body.svt-off .w.xl-active + .w.xl-active { border-start-start-radius: 0 !important; border-end-start-radius: 0 !important; }
+  body.svt-off .w.xl-active:has(+ .w.xl-active) { border-start-end-radius: 0 !important; border-end-end-radius: 0 !important; }
+}
+
+/* the argument map switch beside the page: a button like the top bar's, its name under it */
+.fab-annotate .fab-glyph { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--rule); background: var(--panel, #fff); color: var(--accent); font-size: 17px; box-shadow: 0 4px 14px -8px var(--shadow, rgba(20, 30, 60, .3)); transition: background .2s ease, color .2s ease, border-color .2s ease; }
+.fab-annotate:hover .fab-glyph { border-color: var(--accent); }
+.fab-annotate[aria-pressed='true'] .fab-glyph { background: var(--accent); border-color: var(--accent); color: var(--page, #fff); box-shadow: 0 6px 16px -8px var(--shadow, rgba(20, 30, 60, .4)); }
+.fab-annotate:focus-visible .fab-glyph { outline: 2px solid var(--accent); outline-offset: 3px; }
+.fab-label { font: 600 11px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink-soft); background: var(--page); padding: 3px 6px; border-radius: 5px; }
+
+/* the argument map bar: the card's paper, one thin rule, small bordered controls */
+.markbar { background: var(--panel, var(--chrome)) !important; color: var(--ink); border-top: 1px solid var(--rule) !important; gap: 14px; font: 13px/1.4 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.mb-modes { gap: 0; padding: 2px; border: 1px solid var(--rule); border-radius: 8px; }
+.mb-modes button { padding: 4px 10px; border-radius: 6px; color: var(--ink-soft) !important; font-size: 13px; }
+.mb-modes button:hover { color: var(--ink) !important; }
+.mb-modes button.active { background: color-mix(in srgb, var(--accent) 15%, transparent) !important; color: var(--ink) !important; font-weight: 600; }
+.mb-cats { gap: 4px; }
+.mb-cat { color: var(--ink) !important; font-size: 13px; padding: 4px 10px 4px 8px; min-height: 28px; border: 1px solid transparent; border-radius: 999px; transition: background .2s ease, border-color .2s ease; }
+.mb-cat:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.mb-cat .chip { width: 10px; height: 10px; border-radius: 50%; background: var(--fill); box-shadow: inset 0 0 0 1.5px var(--c); }
+.mb-cat.is-current { border-color: var(--rule); }
+.mb-cat[aria-pressed='true'] { background: var(--fill) !important; border-color: var(--c); }
+.mb-clear, .markbar .pn-btn, .markbar .hl-clear, .sp-btn { border: 1px solid var(--rule) !important; border-radius: 6px !important; background: transparent !important; color: var(--ink) !important; padding: 4px 10px !important; font: 13px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif !important; text-transform: none !important; cursor: pointer; }
+.mb-clear:hover, .markbar .pn-btn:hover, .markbar .hl-clear:hover, .sp-btn:hover { background: color-mix(in srgb, var(--ink) 6%, transparent) !important; }
+.markbar .pn-btn[aria-pressed='true'], .sp-btn[aria-pressed='true'] { border-color: var(--accent) !important; color: var(--accent) !important; }
+.mb-empty, .mb-name, .pn-hint, .sp-hint { color: var(--ink-soft); font-size: 12px; }
+.mb-name { font-weight: 600; }
+.mb-close { width: 30px !important; height: 30px !important; border-radius: 8px !important; background: transparent !important; color: var(--ink-soft) !important; font-size: 14px !important; transition: background .2s ease; }
+.mb-close:hover { background: color-mix(in srgb, var(--ink) 8%, transparent) !important; color: var(--ink) !important; }
+.hl-bar { gap: 8px; }
+.hl-btn { width: 22px; height: 22px; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent) !important; }
+.hl-btn[data-hl='yellow'] { background: var(--hl-yellow); }
+.hl-btn[data-hl='green'] { background: var(--hl-green); }
+.hl-btn[data-hl='blue'] { background: var(--hl-blue); }
+.hl-btn[data-hl='pink'] { background: var(--hl-pink); }
+.hl-btn[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--panel, #fff), 0 0 0 4px var(--accent) !important; border-color: transparent !important; }
+:is(.markbar, .fab-annotate) :focus-visible, .markbar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* the translation strip: the card's paper, a small quiet heading line, the english in full ink at the size you chose */
+.xlation { background: color-mix(in srgb, var(--panel, var(--chrome)) 96%, transparent) !important; border-top: 1px solid var(--rule) !important; gap: 12px; padding: 12px 18px !important; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.xl-chev { width: 34px !important; height: 34px !important; border: 0 !important; border-radius: 8px !important; color: var(--ink) !important; font-size: 18px; transition: background .2s ease; }
+.xl-chev:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink) !important; }
+.xl-chev:disabled { opacity: .35; }
+.xl-chev:focus-visible, .xl-expand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.xlation:not(.xlation-expanded) .xl-text { -webkit-line-clamp: 4; line-clamp: 4; }
+.xl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 3px; }
+.xl-label { font: 600 11px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif !important; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft) !important; text-decoration: none !important; }
+.xl-label::after { content: none !important; }
+.xl-count { display: inline !important; font-size: 11px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.xl-category { display: inline-flex !important; font-size: 11px; font-weight: 600; color: var(--ink-soft) !important; }
+.xl-category::before { width: 9px !important; height: 9px !important; border-radius: 50% !important; background: var(--c) !important; opacity: .85; }
+.xl-prov { margin: 0 !important; padding: 0 7px !important; font-size: 10.5px !important; line-height: 1.7; border-color: var(--rule) !important; color: var(--ink-soft) !important; }
+.xl-prov-draft { border-color: color-mix(in srgb, var(--accent) 45%, var(--rule)) !important; color: var(--accent) !important; }
+.xl-en { display: block !important; color: var(--ink) !important; line-height: 1.5 !important; }
+.xl-en .xl-plain { color: var(--ink-soft); }
+.xl-he { line-height: 1.6 !important; color: var(--ink) !important; }
+.xl-expand { border: 1px solid var(--rule) !important; background: transparent !important; color: var(--ink) !important; border-radius: 6px !important; padding: 5px 10px !important; font: 13px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif !important; }
+.xl-expand:hover { background: color-mix(in srgb, var(--ink) 6%, transparent) !important; }
+@media (max-width: 900px) {
+  .xlation { border: 1px solid var(--rule) !important; border-radius: 12px !important; padding: 10px 12px !important; }
+  .markbar { border: 1px solid var(--rule) !important; border-radius: 12px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w, .mb-cat, .fab-glyph, .xl-chev, .mb-close { transition: none !important; }
+}
+
+/* the strip carries the words and, under them, where they come from: the phrase name, the count and the role are on the daf and the bar already, the draft or reviewed state is not, so that line stays */
+.xl-meta > :not(.xl-prov):not(.xl-cue) { display: none !important; }
+.xl-meta { justify-content: center; margin: 3px 0 0; }
+.xl-meta:not(:has(.xl-prov, .xl-cue)) { display: none; }
+/* the highlighter and phrase-note rows are gone from the map bar: select words for Highlight or Make a note, and the daf's notes are in the More menu */
+#hlBar, #mbMore { display: none !important; }
+/* the english sits in the middle of the strip, the draft tag right after its last word; a long passage keeps lines of a readable length */
+.xlation .xl-text, .xlation-expanded .xl-text { text-align: center !important; padding-inline: 0 !important; }
+.xl-en, .xl-he { max-width: 72ch; margin-inline: auto !important; }
+
+/* lighter marks, more air: the gemara lines sit a little further apart, and a role or your own highlight is a band through the lower part of the letters (like a marker stroke), not a full box, so marks on two lines never touch and a long passage does not turn into a block of colour; the phrase being read and a search hit stay full height, so they still stand out */
+.daf:not(.tw-page) .col-main { line-height: 1.55; } /* the traditional page is measured by its own line, looser it no longer has the shape of a printed page */
+@media screen {
+  .w[data-cat] {
+    background-color: transparent !important;
+    background-image: linear-gradient(to bottom, transparent 36%, var(--fill) 36%, var(--fill) 94%, transparent 94%) !important;
+    border-block: 0 !important;
+    background-clip: border-box !important;
+  }
+  .w[data-cat][data-edge='start'] { border-start-start-radius: .4em; border-end-start-radius: .4em; }
+  .w[data-cat][data-edge='end'] { border-start-end-radius: .4em; border-end-end-radius: .4em; }
+  .w[data-cat][data-edge='both'] { border-radius: .4em; }
+  .col-main .w[data-hl] {
+    background-color: transparent !important;
+    background-image: linear-gradient(to bottom, transparent 36%, var(--hl) 36%, var(--hl) 94%, transparent 94%) !important;
+    color: inherit !important;
+  }
+  .w.xl-active[data-cat], .col-main .w.xl-active[data-hl] { background-image: none !important; }
+  .col-main .w.xl-active[data-hl] { background-color: var(--hl) !important; }
+}
+
+/* the phrase being read is marked in the ink colour, not blue, so it never reads as a statement; the role colours are statement blue, answer green; proof purple (authority, a source being brought), defense orange (argument maps colour a rebuttal, an answer to an objection, orange), attack red and question gold stay */
+:root { --read-bar: color-mix(in srgb, var(--ink) 78%, transparent); --read-tint: color-mix(in srgb, var(--ink) 8%, transparent); --read-soft: color-mix(in srgb, var(--ink) 35%, transparent); }
+:root[data-theme='sepia'] { --read-tint: color-mix(in srgb, var(--ink) 8%, transparent); }
+:root[data-theme='night'] { --read-bar: color-mix(in srgb, #eef4ff 80%, transparent); --read-tint: color-mix(in srgb, #eef4ff 12%, transparent); --read-soft: color-mix(in srgb, #eef4ff 40%, transparent); }
+
+/* the chapter's big opening word takes a highlight like any other word */
+@media screen {
+  .col-main .pk-opener[data-hl] { background-image: linear-gradient(to bottom, transparent 36%, var(--hl) 36%, var(--hl) 94%, transparent 94%); border-radius: 4px; }
+  .col-main .pk-opener[data-hl='yellow'] { --hl: var(--hl-yellow); }
+  .col-main .pk-opener[data-hl='green'] { --hl: var(--hl-green); }
+  .col-main .pk-opener[data-hl='blue'] { --hl: var(--hl-blue); }
+  .col-main .pk-opener[data-hl='pink'] { --hl: var(--hl-pink); }
+}
+
+/* the floating set (shakla v'tarya, search this daf, apps), the amud arrows beside the page, the apps drawer and the tool panel, and the daf box's motion: one look with the top bar, 20px line icons (1.7 stroke, round ends) on 40px rounded squares of the card's paper, the accent for the icon, filled in the accent while on or open; hover is the approved lift and tilt, played once and held, nothing at all under reduced motion */
+:root {
+  --fl-paper: var(--panel, #fff);
+  --fl-edge: var(--rule, #dde3ec);
+  --fl-ink: var(--accent, #0669bd);
+  --fl-on-ink: var(--page, #fff);
+  --fl-shadow: 0 6px 18px -10px rgba(16, 28, 52, .45);
+  --fl-spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+:root[data-theme='night'] { --fl-ink: #8ac4f7; --fl-on-ink: #0b0f1a; --fl-shadow: 0 6px 18px -10px rgba(0, 0, 0, .8); }
+
+
+/* the shakla v'tarya switch: the same square, its name under it in two short lines */
+.fab-annotate { width: 56px !important; left: 4px !important; gap: 4px !important; }
+.fab-annotate .fab-glyph { width: 40px !important; height: 40px !important; border-radius: 12px !important; border: 1px solid var(--fl-edge) !important; background: var(--fl-paper) !important; color: var(--fl-ink) !important; box-shadow: var(--fl-shadow) !important; }
+.fab-annotate .fab-glyph svg { width: 20px; height: 20px; }
+.fab-annotate:hover .fab-glyph { border-color: var(--fl-ink) !important; }
+.fab-annotate[aria-pressed='true'] .fab-glyph { background: var(--fl-ink) !important; border-color: var(--fl-ink) !important; color: var(--fl-on-ink) !important; }
+.fab-annotate .fab-label { font: 600 10.5px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif !important; text-align: center; color: var(--ink-soft) !important; padding: 2px 5px !important; }
+
+/* the approved hover: the icon lifts, grows and tilts once and stays there while the pointer rests */
+.fab-annotate .fab-glyph svg { transition: transform .45s var(--fl-spring); }
+
+/* the amud arrows: two rounded squares with arrows, up for the amud before and down for the next, the amud's name between them */
+.page-rail { gap: 8px !important; }
+.rail-chev {
+  display: grid !important; place-items: center; width: 34px !important; height: 34px !important; padding: 0 !important;
+  border: 1px solid var(--fl-edge) !important; border-radius: 10px !important; background: var(--fl-paper) !important; color: var(--ink) !important;
+  box-shadow: var(--fl-shadow); cursor: pointer; transition: border-color .2s ease, color .2s ease;
+}
+.rail-chev svg { width: 18px; height: 18px; transition: transform .45s var(--fl-spring); }
+.rail-chev:hover:not(:disabled) { border-color: var(--fl-ink) !important; color: var(--fl-ink) !important; }
+#railPrev:hover:not(:disabled) svg { transform: translateY(-2px) scale(1.12); }
+#railNext:hover:not(:disabled) svg { transform: translateY(2px) scale(1.12); }
+.rail-chev:active:not(:disabled) svg { transform: scale(.9); transition-duration: .12s; }
+.rail-chev:disabled { opacity: .35 !important; box-shadow: none; }
+.rail-chev:focus-visible { outline: 2px solid var(--fl-ink); outline-offset: 2px; }
+.rail-daf { font: 600 12.5px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif !important; color: var(--ink-soft) !important; letter-spacing: .02em; }
+
+/* the daf box: lifts a little and its caret drops a step on hover, settles back on press */
+.topbar.tb .tb-daf { transition: background .2s ease, transform .45s var(--fl-spring), box-shadow .2s ease !important; }
+.topbar.tb .tb-daf:hover { transform: translateY(-2px); box-shadow: 0 6px 14px -10px rgba(16, 28, 52, .5); }
+.topbar.tb .tb-daf:active { transform: translateY(0) scale(.97); transition-duration: .12s !important; }
+.topbar.tb .tb-caret { transition: transform .45s var(--fl-spring); }
+.topbar.tb .tb-daf:hover .tb-caret { transform: translateY(2px); }
+.topbar.tb .tb-daf[aria-expanded='true'] .tb-caret { transform: rotate(180deg); }
+
+/* the gear: the same weight as the other icons, it turns a sixth once on hover */
+.topbar.tb #controlToggle svg { transition: transform .6s var(--fl-spring); }
+.topbar.tb #controlToggle:hover svg { transform: rotate(60deg); }
+
+/* the apps drawer and the tool panel (search this daf and the other tools): the settings card's paper, a left title, a quiet square close */
+.apps-drawer, .tool-panel { border: 1px solid var(--fl-edge) !important; border-radius: 14px !important; background: var(--fl-paper) !important; box-shadow: 0 22px 50px -24px rgba(16, 28, 52, .5) !important; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.apps-drawer:not([hidden]), .tool-panel:not([hidden]) { animation: fl-in .28s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes fl-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.apps-drawer h2, .tool-panel h2 { justify-content: flex-start !important; padding: 0 56px 0 18px !important; min-height: 54px !important; background: var(--fl-paper) !important; border-bottom: 1px solid var(--fl-edge) !important; font: 600 15px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif !important; color: var(--ink) !important; }
+.apps-drawer h2 button, .tool-panel h2 button { right: 12px !important; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border-radius: 8px !important; color: var(--ink-soft) !important; transition: background .2s ease; }
+.apps-drawer h2 button svg, .tool-panel h2 button svg { width: 18px; height: 18px; }
+.apps-drawer h2 button:hover, .tool-panel h2 button:hover { background: color-mix(in srgb, var(--ink) 8%, transparent) !important; color: var(--ink) !important; }
+.apps-drawer h2 button:focus-visible, .tool-panel h2 button:focus-visible { outline: 2px solid var(--fl-ink); outline-offset: 2px; }
+.apps-drawer #appsList { padding: 6px; }
+.apps-drawer .app-item, .apps-drawer #appsList > button { min-height: 56px !important; padding: 10px 12px !important; gap: 12px !important; border: 0 !important; border-radius: 10px !important; transition: background .2s ease; }
+.apps-drawer .app-item + .app-item { margin-top: 2px; }
+.apps-drawer .app-item:hover, .apps-drawer #appsList > button:hover { background: color-mix(in srgb, var(--ink) 6%, transparent) !important; }
+.apps-drawer .app-item:focus-visible { outline: 2px solid var(--fl-ink); outline-offset: -2px; }
+.apps-drawer .app-icon { width: 38px !important; height: 38px !important; border-radius: 10px !important; border: 1px solid var(--fl-edge); color: var(--fl-ink) !important; font-size: 17px; }
+.apps-drawer .app-icon svg { width: 22px !important; height: 22px !important; stroke-width: 2.8; transition: transform .45s var(--fl-spring); }
+.apps-drawer .app-item:hover .app-icon svg { transform: translateY(-2px) scale(1.15) rotate(-6deg); }
+.apps-drawer .app-copy strong { font-size: 14px !important; font-weight: 600 !important; color: var(--ink); }
+.apps-drawer .app-copy small { font-size: 12.5px !important; color: var(--ink-soft) !important; }
+.tool-panel #toolContent { padding: 14px 18px 18px; font-size: 14px; color: var(--ink); }
+.tool-panel #toolContent :is(button, .btn):not(.study-highlight-choice) { border: 1px solid var(--fl-edge); border-radius: 8px; background: transparent; color: var(--ink); padding: 6px 12px; font: 13px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+.tool-panel #toolContent :is(button, .btn):not(.study-highlight-choice):hover { background: color-mix(in srgb, var(--ink) 6%, transparent); border-color: color-mix(in srgb, var(--ink) 25%, var(--fl-edge)); }
+.tool-panel #toolContent :is(input[type='search'], input[type='text'], select, textarea) { border: 1px solid var(--fl-edge); border-radius: 8px; background: var(--page, #fff); color: var(--ink); padding: 8px 10px; font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.tool-panel #toolContent :is(input, select, textarea, button):focus-visible { outline: 2px solid var(--fl-ink); outline-offset: 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.fab-annotate .fab-glyph, .rail-chev, .apps-drawer .app-icon) svg,
+  .topbar.tb .tb-daf, .topbar.tb .tb-caret, .topbar.tb #controlToggle svg { transition: none !important; transform: none !important; }
+  .apps-drawer:not([hidden]), .tool-panel:not([hidden]) { animation: none !important; }
+}
+
+
+/* less empty page: no footer, the bottom band that covered 190px of the daf is gone (the strip and the bar have their own ground), and the room kept under the daf is what the strip and bar need, no more */
+@media (min-width: 901px) {
+  body.control-hidden::after { display: none !important; }
+}
+
+/* the role chips and the colour picker in the settings card's look: its paper, thin line, 14px sans, 6px corners, quiet outlined buttons, the card's deep soft shadow; tokens follow the page colour the way the card's do */
+:root { --rc-paper: #fff; --rc-line: #dce2e8; --rc-ink: #222b35; --rc-muted: #626970; --rc-accent: #175d98; --rc-bg: #f6f8fa; }
+:root[data-theme='sepia'] { --rc-paper: #fffdf8; --rc-line: #dedbd2; --rc-muted: #626970; --rc-bg: #f8f6f0; }
+:root[data-theme='night'] { --rc-paper: #1a3559; --rc-line: #314969; --rc-ink: #eef4ff; --rc-muted: #b3c4db; --rc-accent: #8ac4f7; --rc-bg: #112442; }
+.markbar { background: var(--rc-paper) !important; border-top: 1px solid var(--rc-line) !important; color: var(--rc-ink) !important; font: 14px/1.55 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important; }
+.markbar .mb-modes { border-color: var(--rc-line) !important; border-radius: 6px !important; background: var(--rc-bg); }
+.markbar .mb-modes button { border-radius: 5px !important; color: var(--rc-muted) !important; }
+.markbar .mb-modes button.active { background: var(--rc-paper) !important; color: var(--rc-ink) !important; box-shadow: 0 0 0 1px var(--rc-line); }
+.markbar .mb-cats { gap: 6px !important; }
+.markbar .mb-cat { height: 32px; min-height: 32px !important; padding: 0 11px 0 9px !important; gap: 7px !important; border: 1px solid var(--rc-line) !important; border-radius: 6px !important; background: transparent; color: var(--rc-ink) !important; font: 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif !important; transition: background 240ms, border-color 240ms !important; }
+.markbar .mb-cat:hover { background: var(--rc-line) !important; }
+.markbar .mb-cat .chip { width: 12px !important; height: 12px !important; border-radius: 3px !important; background: var(--fill) !important; box-shadow: inset 0 0 0 1.5px var(--c) !important; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+.markbar .mb-cat:hover .chip { transform: translateY(-1px) scale(1.15) rotate(-6deg); }
+.markbar .mb-cat.is-current { border-color: color-mix(in srgb, var(--c) 55%, var(--rc-line)) !important; }
+.markbar .mb-cat[aria-pressed='true'] { background: var(--fill) !important; border-color: var(--c) !important; font-weight: 600 !important; }
+.markbar .mb-cat:focus-visible { outline: 2px solid var(--rc-accent) !important; outline-offset: 3px; }
+.markbar .mb-name { color: var(--rc-muted) !important; }
+.markbar .mb-close { color: var(--rc-muted) !important; }
+.markbar .mb-close:hover { background: var(--rc-line) !important; color: var(--rc-ink) !important; }
+
+@media (prefers-reduced-motion: reduce) { .markbar .mb-cat .chip { transition: none !important; } .markbar .mb-cat:hover .chip { transform: none !important; } }
+/* nothing in the bar moves when clear appears: its place is kept while it is hidden; the bar's own title is gone, the switch beside the page already names it */
+.markbar .mb-clear[hidden] { display: inline-block !important; visibility: hidden; }
+.markbar #mbName { display: none !important; }
+
+/* search: a centred panel on the settings card's paper over a soft shade (it used to be a bare white page with a huge centred field), one search field with its icon, the scope as a small segmented switch, a quiet esc key, results as roomy rows with the daf and the column on one line and the words under it, the hit in the search-hit yellow; full screen on a phone */
+.search-overlay { background: color-mix(in srgb, #07142b 38%, transparent) !important; padding: 12vh 16px 16px !important; backdrop-filter: blur(2px); }
+.search-overlay:not([hidden]) .search-box { animation: sx-in 240ms ease-out both; }
+@keyframes sx-in { from { opacity: 0; transform: translateY(12px) scale(.99); } to { opacity: 1; transform: none; } }
+.search-box { width: min(640px, 100%) !important; max-height: 76vh; display: flex; flex-direction: column; background: var(--rc-paper) !important; color: var(--rc-ink); border: 1px solid var(--rc-line) !important; border-radius: 12px !important; box-shadow: 0 18px 80px #0004 !important; font: 14px/1.55 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; overflow: hidden; }
+.search-top { gap: 12px !important; padding: 14px 16px !important; border-bottom: 1px solid var(--rc-line) !important; color: var(--rc-muted) !important; }
+.search-top svg { width: 20px !important; height: 20px !important; stroke-width: 1.7; stroke-linecap: round; flex: none; }
+.search-top input, #searchInput { text-align: start !important; font: 17px/1.4 'Frank Ruhl Libre', system-ui, -apple-system, 'Segoe UI', serif !important; color: var(--rc-ink) !important; min-width: 0; }
+#searchInput::placeholder { color: var(--rc-muted); opacity: 1; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; }
+#searchInput::-webkit-search-cancel-button { display: none; }
+.search-scope { gap: 10px !important; padding: 10px 16px !important; border-bottom: 1px solid var(--rc-line) !important; }
+.search-scope button { margin: 0 !important; height: 30px; padding: 0 12px !important; border: 1px solid var(--rc-line) !important; border-radius: 0 !important; background: transparent !important; color: var(--rc-muted) !important; font: 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif !important; transition: background 240ms, color 240ms; }
+#scopeHere { border-radius: 6px 0 0 6px !important; }
+#scopeAll { border-radius: 0 6px 6px 0 !important; border-left: 0 !important; }
+.search-scope button:hover { color: var(--rc-ink) !important; background: var(--rc-bg) !important; }
+.search-scope button[aria-pressed='true'] { background: var(--rc-line) !important; color: var(--rc-ink) !important; font-weight: 600 !important; }
+.search-scope button:focus-visible, .search-close:focus-visible { outline: 2px solid var(--rc-accent) !important; outline-offset: 2px; }
+.search-results { flex: 1; max-height: none !important; overflow-y: auto; padding: 6px; }
+.search-results:focus-visible { outline: 2px solid var(--rc-accent) !important; outline-offset: -2px; }
+.sr-count { padding: 8px 10px 6px !important; font: 12px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif !important; color: var(--rc-muted) !important; }
+.sr-count:empty { padding: 0 !important; }
+/* until something is typed the panel is just the field and the scope: the results area (and the hint the reader puts there) folds away */
+.search-box:has(#searchInput:placeholder-shown) .search-results { display: none !important; }
+.search-results:has(#searchList:empty):has(.sr-count:empty) { display: none !important; }
+.sr-item { padding: 10px 12px !important; border: 0 !important; border-radius: 8px !important; transition: background 240ms; }
+.sr-item + .sr-item { margin-top: 2px; }
+.sr-item:hover { background: var(--rc-bg) !important; }
+.sr-item.active { background: color-mix(in srgb, var(--rc-accent) 12%, transparent) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rc-accent) 45%, transparent) !important; }
+.sr-head { margin-bottom: 4px !important; align-items: center !important; }
+.sr-daf { font: 600 13px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif !important; color: var(--rc-ink) !important; }
+.sr-src { font: 600 10.5px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif !important; letter-spacing: .08em !important; color: var(--rc-muted) !important; padding: 2px 6px; border: 1px solid var(--rc-line); border-radius: 4px; }
+.sr-snip { font-size: 16px !important; line-height: 1.6 !important; color: var(--rc-ink) !important; }
+.sr-snip mark { background: var(--hit) !important; color: var(--hit-ink) !important; box-shadow: inset 0 0 0 1px var(--hit-edge); padding: 0 2px; border-radius: 3px; }
+.sr-more { color: var(--rc-accent) !important; font: 600 13px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif !important; text-align: center; }
+@media (max-width: 600px) {
+  .search-overlay { padding: 0 !important; }
+  .search-box { width: 100% !important; height: 100%; max-height: none; border-radius: 0 !important; border: 0 !important; }
+  .search-top { padding: 12px 14px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .search-overlay:not([hidden]) .search-box { animation: none; } }
+/* no close button: esc or a click outside closes search; a phone has no esc, so there the same button is a small cancel at the end of the field */
+.search-close { display: none !important; }
+@media (max-width: 600px) {
+  .search-close { display: inline-block !important; height: auto; padding: 4px 2px !important; border: 0 !important; background: none !important; color: var(--rc-accent) !important; font: 15px/1 system-ui, -apple-system, 'Segoe UI', sans-serif !important; letter-spacing: 0; font-size: 0 !important; }
+  .search-close::after { content: 'Cancel'; font-size: 15px; }
+}
+
+/* the scope: one slim segmented switch, like the other switches, the chosen one raised on the card's paper; short names on a phone */
+.search-scope { padding: 8px 16px 10px !important; }
+.search-keys { display: none !important; }
+.sx-seg { display: inline-flex; padding: 2px; border: 1px solid var(--rc-line); border-radius: 8px; background: var(--rc-bg); }
+.sx-seg button, #scopeDaf, #scopeDaf + #scopeHere, #scopeAll { height: 28px !important; padding: 0 12px !important; border: 0 !important; border-radius: 6px !important; background: transparent !important; color: var(--rc-muted) !important; font: 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif !important; }
+.sx-seg button:hover { color: var(--rc-ink) !important; background: transparent !important; }
+.sx-seg button[aria-pressed='true'] { background: var(--rc-paper) !important; color: var(--rc-ink) !important; font-weight: 600 !important; box-shadow: 0 0 0 1px var(--rc-line), 0 2px 6px -4px rgba(7, 20, 43, .4); }
+@media (max-width: 600px) {
+  .sx-seg button { font-size: 0 !important; padding: 0 14px !important; }
+  .sx-seg button::after { content: attr(data-short); font-size: 13px; }
+}
+
+/* the scope switch, nicer: full width, each choice with its icon (one page, one book, a shelf), a raised thumb that slides to the chosen one */
+.search-scope { display: block !important; padding: 12px 16px 14px !important; }
+.sx-seg { position: relative; display: flex !important; width: 100%; padding: 3px !important; border-radius: 999px !important; background: var(--rc-bg) !important; border: 1px solid var(--rc-line) !important; --i: 1; }
+.sx-seg::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: calc(3px + var(--i) * (100% - 6px) / 3); width: calc((100% - 6px) / 3); border-radius: 999px; background: var(--rc-paper); box-shadow: 0 0 0 1px var(--rc-line), 0 3px 10px -6px rgba(7, 20, 43, .5); transition: left .35s cubic-bezier(.34, 1.3, .64, 1); }
+.sx-seg button, .sx-seg #scopeDaf, .sx-seg #scopeHere, .sx-seg #scopeAll { position: relative; z-index: 1; flex: 1 1 0; display: inline-flex !important; align-items: center; justify-content: center; gap: 7px; height: 34px !important; padding: 0 8px !important; background: transparent !important; box-shadow: none !important; border: 0 !important; color: var(--rc-muted) !important; font: 500 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif !important; transition: color .2s ease; }
+.sx-seg button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sx-seg button:hover { color: var(--rc-ink) !important; background: transparent !important; }
+.sx-seg button[aria-pressed='true'] { background: transparent !important; box-shadow: none !important; color: var(--rc-ink) !important; font-weight: 600 !important; }
+.sx-seg button[aria-pressed='true'] svg { color: var(--rc-accent); }
+.sx-seg button:focus-visible { outline: 2px solid var(--rc-accent) !important; outline-offset: -2px; border-radius: 999px !important; }
+@media (max-width: 600px) { .sx-seg button { font-size: 0 !important; } .sx-seg button .sx-t { display: none; } .sx-seg button::after { content: attr(data-short); font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .sx-seg::before { transition: none; } }
+
+/* the select-words menu: the card's paper instead of the dark bar, icon over a short name, the four highlight colours as dots with a clear, a small pointer at the words; the note box: the same card, a roomy text box, save in the accent, and its own pointer */
+.sheet-menu { gap: 2px !important; padding: 5px !important; background: var(--rc-paper) !important; color: var(--rc-ink) !important; border: 1px solid var(--rc-line); border-radius: 12px !important; box-shadow: 0 14px 40px -12px rgba(7, 20, 43, .45) !important; align-items: center; max-width: min(560px, calc(100vw - 16px)) !important; }
+.sheet-menu button { display: inline-flex !important; flex-direction: column; align-items: center; gap: 3px; min-width: 52px; padding: 6px 7px 5px !important; border-radius: 8px !important; background: transparent !important; color: var(--rc-ink) !important; font: 500 11px/1.1 system-ui, -apple-system, 'Segoe UI', sans-serif !important; transition: background 240ms !important; }
+.sheet-menu button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; color: var(--rc-accent); transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+.sheet-menu button:hover, .sheet-menu button:focus-visible { background: var(--rc-bg) !important; }
+.sheet-menu button:hover svg { transform: translateY(-2px) scale(1.15) rotate(-6deg); }
+.sheet-menu button:focus-visible { outline: 2px solid var(--rc-accent) !important; outline-offset: -2px; }
+.sheet-menu .sm-label { white-space: nowrap; }
+.sheet-menu .sm-hl { display: inline-flex; align-items: center; gap: 5px; margin-inline-start: 4px; padding: 0 0 0 10px; border-inline-start: 1px solid var(--rc-line); min-height: 40px; }
+.sheet-menu .sm-dot { min-width: 0 !important; width: 22px; height: 22px; padding: 0 !important; border-radius: 50% !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rc-ink) 22%, transparent); }
+.sheet-menu .sm-dot[data-hl='yellow'] { background: var(--hl-yellow) !important; }
+.sheet-menu .sm-dot[data-hl='green'] { background: var(--hl-green) !important; }
+.sheet-menu .sm-dot[data-hl='blue'] { background: var(--hl-blue) !important; }
+.sheet-menu .sm-dot[data-hl='pink'] { background: var(--hl-pink) !important; }
+.sheet-menu .sm-dot:hover { transform: translateY(-2px) scale(1.15); }
+.sheet-menu .sm-dot-clear { margin-inline-start: 4px; }
+.sheet-menu .sm-dot-clear svg { color: var(--rc-muted); }
+.sheet-menu .sm-dot { transition: transform .45s cubic-bezier(.34, 1.56, .64, 1) !important; }
+/* the pointer: a small square turned on its corner, on the edge that faces the words */
+.sheet-menu::after, .pn-card.pn-anchored::after { content: ''; position: absolute; left: var(--arrow-x, 50%); width: 12px; height: 12px; margin-left: -6px; background: inherit; border: 1px solid var(--rc-line); transform: rotate(45deg); }
+.sheet-menu[data-side='above']::after, .pn-card.pn-anchored[data-side='above']::after { bottom: -7px; border-top: 0; border-left: 0; }
+.sheet-menu[data-side='below']::after, .pn-card.pn-anchored[data-side='below']::after { top: -7px; border-bottom: 0; border-right: 0; }
+.sheet-menu:not([data-side])::after { display: none; }
+
+.pn-card { background: var(--rc-paper) !important; color: var(--rc-ink) !important; border: 1px solid var(--rc-line) !important; border-radius: 12px !important; box-shadow: 0 18px 60px -18px rgba(7, 20, 43, .5) !important; font: 14px/1.55 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important; padding: 14px 16px 12px !important; overflow: visible !important; animation: rc-pop 240ms ease-out both; }
+@keyframes rc-pop { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; } }
+.pn-card.pn-anchored { transform: none !important; bottom: auto !important; width: min(420px, calc(100vw - 24px)) !important; }
+.pn-card:not(.pn-anchored):not(.pn-sheet) { animation-name: rc-pop-centre; }
+@keyframes rc-pop-centre { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translateX(-50%); } }
+.pn-card .pn-quote { font-size: 18px !important; line-height: 1.5; padding: 2px 0 10px !important; margin: 0 0 10px !important; border-bottom: 1px solid var(--rc-line) !important; color: var(--rc-ink); }
+.pn-card .pn-text { min-height: 96px; padding: 10px 12px !important; border: 1px solid var(--rc-line) !important; border-radius: 8px !important; background: var(--rc-bg) !important; color: var(--rc-ink) !important; font: 14px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif !important; resize: vertical; }
+.pn-card .pn-text:focus { outline: 2px solid var(--rc-accent); outline-offset: 1px; }
+.pn-card .pn-row { justify-content: flex-end; gap: 8px !important; margin-top: 10px !important; }
+.pn-card :is(.pn-save, .pn-cancel, .pn-small) { height: 32px; min-height: 32px !important; padding: 0 14px !important; border: 1px solid var(--rc-line) !important; border-radius: 6px !important; background: transparent !important; color: var(--rc-ink) !important; font: 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif !important; cursor: pointer; transition: background 240ms; }
+.pn-card :is(.pn-cancel, .pn-small):hover { background: var(--rc-line) !important; }
+.pn-card .pn-save { order: 2; background: var(--rc-accent) !important; border-color: var(--rc-accent) !important; color: var(--rc-paper) !important; font-weight: 600 !important; }
+.pn-card .pn-save:hover { filter: brightness(1.08); }
+.pn-card :is(.pn-save, .pn-cancel, .pn-small, .pn-x):focus-visible { outline: 2px solid var(--rc-accent); outline-offset: 2px; }
+.pn-card .pn-x { width: 30px; height: 30px; padding: 0 !important; border-radius: 8px !important; color: var(--rc-muted) !important; }
+.pn-card .pn-x:hover { background: var(--rc-line) !important; }
+.pn-card .pn-item { border-top: 1px solid var(--rc-line) !important; }
+/* a phone: a sheet along the bottom, above the bars */
+.pn-card.pn-sheet { left: 0 !important; right: 0 !important; bottom: 0 !important; transform: none !important; width: auto !important; border-radius: 14px 14px 0 0 !important; border-bottom: 0 !important; max-height: 70vh; z-index: 70 !important; }
+@media (prefers-reduced-motion: reduce) { .pn-card { animation: none !important; } .sheet-menu button svg, .sheet-menu .sm-dot { transition: none !important; transform: none !important; } }
+
+/* the translation switch sits under the shakla v'tarya one, the same size and look */
+.fab-annotate.fab-xl { top: calc(44% + 88px) !important; }
+/* on a narrow screen the text runs to both edges, so there is no margin for the two buttons, and the card has both switches */
+@media (max-width: 900px) { .fab-annotate { display: none !important; } }
+.fab-xl[aria-pressed='true'] .fab-glyph { background: var(--fl-ink) !important; border-color: var(--fl-ink) !important; color: var(--fl-on-ink) !important; }
+#scopeDaf { border-radius: 6px 0 0 6px !important; }
+#scopeDaf + #scopeHere { border-radius: 0 !important; border-left: 0 !important; }
+
+/* room under the daf follows the bars that are open, so the last lines can always be scrolled clear of them */
+.reader { padding-bottom: calc(var(--bars-h, 0px) + 32px) !important; }
+body.mb-collapsed .reader { padding-bottom: calc(var(--bars-h, 0px) + 32px) !important; }
+html, .reader { scroll-padding-bottom: calc(var(--bars-h, 0px) + 16px) !important; }
+
+/* the close is a quiet x at the far end of the bar */
+.markbar .mb-right { margin-inline-start: auto; }
+.markbar .mb-close { width: 32px !important; height: 32px !important; }
+.markbar .mb-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.markbar .mb-close:focus-visible { outline: 2px solid var(--rc-accent); outline-offset: 2px; }
+
+/* the daf's notes: a panel that slides in on the right, over the page, a sheet along the bottom on a phone */
+.pn-card.pn-listcard { position: fixed !important; top: 64px !important; right: 12px !important; bottom: 12px !important; left: auto !important; transform: none !important; width: min(380px, calc(100vw - 24px)) !important; max-height: none !important; overflow-y: auto !important; padding: 56px 16px 16px !important; animation: ux-side 260ms cubic-bezier(.2, .8, .2, 1) both !important; }
+@keyframes ux-side { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+.pn-card.pn-listcard::before { content: 'Notes on this daf'; position: absolute; top: 16px; left: 18px; font: 600 15px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--rc-ink); }
+.pn-card.pn-listcard .pn-x { top: 10px !important; inset-inline-end: 10px !important; font-size: 14px; }
+.pn-card.pn-listcard .pn-item { margin: 0 0 10px; padding: 12px 14px !important; border: 1px solid var(--rc-line) !important; border-radius: 10px; background: var(--rc-paper); }
+.pn-card.pn-listcard .pn-itemquote { font-size: 17px !important; line-height: 1.5; padding: 0 0 6px !important; border-radius: 4px; }
+.pn-card.pn-listcard .pn-itemquote:hover:not(:disabled) { color: var(--rc-accent); }
+.pn-card.pn-listcard .pn-itemtext { font-size: 14px; color: var(--rc-ink); margin: 2px 0 10px !important; }
+.pn-card.pn-listcard .pn-item .pn-small { height: 28px; min-height: 28px !important; padding: 0 10px !important; margin-inline-end: 6px; }
+.pn-card.pn-listcard .pn-empty { margin: 24px 4px; color: var(--rc-muted); text-align: center; font-size: 14px; }
+@media (max-width: 600px) { .pn-card.pn-listcard { top: auto !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: auto !important; max-height: 75vh !important; border-radius: 14px 14px 0 0 !important; animation-name: ux-up !important; } }
+@keyframes ux-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* reading mode: one small segmented switch for gemara, rashi and tosafos, and a quiet x to leave */
+body:not(.reading-mode) .pane-tabs { display: none !important; }
+body.reading-mode .pane-tabs { display: flex !important; }
+.pane-tabs { align-items: center; gap: 10px; padding: 8px 12px !important; background: color-mix(in srgb, var(--rc-paper) 94%, transparent) !important; border-bottom: 1px solid var(--rc-line); backdrop-filter: blur(6px); }
+.pane-tablist { display: inline-flex !important; gap: 0 !important; padding: 2px; border: 1px solid var(--rc-line); border-radius: 8px; background: var(--rc-bg); margin-inline: auto; }
+.pane-tab { height: 32px; padding: 0 14px !important; border: 0 !important; border-radius: 6px !important; background: transparent !important; color: var(--rc-muted) !important; font: 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif !important; cursor: pointer; transition: background 240ms, color 240ms; }
+.pane-tab:hover { color: var(--rc-ink) !important; }
+.pane-tab[aria-selected='true'] { background: var(--rc-paper) !important; color: var(--rc-ink) !important; font-weight: 600 !important; box-shadow: 0 0 0 1px var(--rc-line), 0 2px 6px -4px rgba(7, 20, 43, .4); }
+.pane-tab:focus-visible, .pane-exit:focus-visible { outline: 2px solid var(--rc-accent) !important; outline-offset: 2px; }
+.pane-exit { display: inline-grid !important; place-items: center; width: 32px; height: 32px; padding: 0 !important; border: 0 !important; border-radius: 8px !important; background: transparent !important; color: var(--rc-muted) !important; cursor: pointer; transition: background 240ms; }
+.pane-exit:hover { background: var(--rc-line) !important; color: var(--rc-ink) !important; }
+.pane-exit .pane-exit-t { display: none; }
+
+/* the language choice: a small card under its button, each language in its own script, the one in use ticked */
+.lang-menu { min-width: 200px; padding: 8px !important; background: var(--rc-paper) !important; color: var(--rc-ink) !important; border: 1px solid var(--rc-line) !important; border-radius: 12px !important; box-shadow: 0 18px 60px -18px rgba(7, 20, 43, .5) !important; font: 14px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; z-index: 80; animation: rc-pop 200ms ease-out both; }
+.lang-menu-title { margin: 2px 8px 6px !important; font-size: 12px !important; font-weight: 600; color: var(--rc-muted) !important; letter-spacing: .02em; }
+.lang-menu button { display: flex !important; align-items: center; justify-content: space-between; width: 100%; height: 38px; padding: 0 10px !important; border: 0 !important; border-radius: 8px !important; background: transparent !important; color: var(--rc-ink) !important; font: 15px/1 system-ui, -apple-system, 'Segoe UI', sans-serif !important; cursor: pointer; transition: background 240ms; }
+.lang-menu button[lang='he'] { font-family: 'Frank Ruhl Libre', serif !important; font-size: 17px !important; }
+.lang-menu button:hover { background: var(--rc-bg) !important; }
+.lang-menu button[aria-pressed='true'] { font-weight: 600 !important; }
+.lang-menu button[aria-pressed='true']::after { content: ''; width: 14px; height: 8px; border-left: 2px solid var(--rc-accent); border-bottom: 2px solid var(--rc-accent); transform: rotate(-45deg) translateY(-2px); }
+.lang-menu button:focus-visible { outline: 2px solid var(--rc-accent); outline-offset: -2px; }
+
+/* the apps drawer: a panel sliding in on the right over the page, rows with a line icon, name and one line; a sheet on a phone */
+.apps-drawer { top: 64px !important; right: 12px !important; bottom: 12px !important; width: min(360px, calc(100vw - 24px)) !important; background: var(--rc-paper) !important; border-color: var(--rc-line) !important; }
+.apps-drawer:not([hidden]) { animation: ux-side 260ms cubic-bezier(.2, .8, .2, 1) both !important; }
+.apps-drawer h2 { min-height: 52px !important; font-size: 14px !important; color: var(--rc-muted) !important; letter-spacing: .02em; background: var(--rc-paper) !important; border-color: var(--rc-line) !important; }
+.apps-drawer #appsList { padding: 8px !important; display: grid; gap: 2px; }
+.apps-drawer .app-item { min-height: 60px !important; padding: 10px 12px !important; }
+.apps-drawer .app-item:hover { background: var(--rc-bg) !important; }
+.apps-drawer .app-icon { width: 40px !important; height: 40px !important; border-radius: 10px !important; border: 1px solid var(--rc-line) !important; background: var(--rc-bg) !important; color: var(--rc-accent) !important; }
+.apps-drawer .app-copy strong { color: var(--rc-ink) !important; }
+.apps-drawer .app-copy small { color: var(--rc-muted) !important; line-height: 1.4; }
+@media (max-width: 600px) { .apps-drawer { top: auto !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: auto !important; max-height: 78vh; border-radius: 14px 14px 0 0 !important; } .apps-drawer:not([hidden]) { animation-name: ux-up !important; } }
+
+@media (prefers-reduced-motion: reduce) { .pn-card.pn-listcard, .apps-drawer:not([hidden]), .lang-menu { animation: none !important; } }
+
+
+
+/* role focus: while one chip is pressed every passage of that role is marked, whatever the map mode, and the other roles go back to plain text */
+body[data-role-focus='statement'] .col-main .w[data-cat]:not([data-cat='statement']),
+body[data-role-focus='proof'] .col-main .w[data-cat]:not([data-cat='proof']),
+body[data-role-focus='attack'] .col-main .w[data-cat]:not([data-cat='attack']),
+body[data-role-focus='defense'] .col-main .w[data-cat]:not([data-cat='defense']),
+body[data-role-focus='question'] .col-main .w[data-cat]:not([data-cat='question']),
+body[data-role-focus='answer'] .col-main .w[data-cat]:not([data-cat='answer']) { background: none !important; text-decoration: none !important; }
+body[data-role-focus='statement'] .col-main .w[data-cat='statement'],
+body[data-role-focus='proof'] .col-main .w[data-cat='proof'],
+body[data-role-focus='attack'] .col-main .w[data-cat='attack'],
+body[data-role-focus='defense'] .col-main .w[data-cat='defense'],
+body[data-role-focus='question'] .col-main .w[data-cat='question'],
+body[data-role-focus='answer'] .col-main .w[data-cat='answer'] { background-color: transparent !important; background-image: linear-gradient(to bottom, transparent 30%, color-mix(in srgb, var(--c) 30%, var(--fill)) 30%, color-mix(in srgb, var(--c) 30%, var(--fill)) 96%, transparent 96%) !important; text-decoration-color: var(--c) !important; text-decoration-thickness: 2px !important; text-underline-offset: .28em; }
+body[data-role-focus='proof'] .col-main .w[data-cat='proof'] { text-decoration: underline solid var(--c) 2px !important; }
+body[data-role-focus='attack'] .col-main .w[data-cat='attack'] { text-decoration: underline wavy var(--c) 2px !important; }
+body[data-role-focus='defense'] .col-main .w[data-cat='defense'] { text-decoration: underline double var(--c) 2px !important; }
+body[data-role-focus='question'] .col-main .w[data-cat='question'] { text-decoration: underline dashed var(--c) 2px !important; }
+body[data-role-focus='answer'] .col-main .w[data-cat='answer'] { text-decoration: overline solid var(--c) 2px !important; }
+.mb-cat[aria-pressed='true'] { background: var(--fill) !important; border-color: var(--c) !important; color: var(--rc-ink) !important; font-weight: 600; }
+.mb-cat .mb-n { color: var(--rc-muted); font-variant-numeric: tabular-nums; font-weight: 500; }
+.mb-cat:disabled { opacity: .45; cursor: default; }
+/* the daf label is a go-to box: the label keeps its place (hidden while editing) and the box sits right on top of it, so nothing moves */
+.page-rail { position: relative; }
+.rail-daf { cursor: text; border-radius: 6px; padding: 2px 4px; }
+.rail-daf:hover { background: var(--rc-bg); color: var(--rc-ink) !important; }
+.rail-daf:focus-visible { outline: 2px solid var(--rc-accent); outline-offset: 1px; }
+.rail-daf.is-editing { visibility: hidden; }
+.rail-go { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 52px; box-sizing: border-box; padding: 3px 4px; border: 1px solid var(--rc-accent); border-radius: 7px; background: var(--rc-paper); color: var(--rc-ink); font: 600 12.5px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif; text-align: center; outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--rc-accent) 18%, transparent); z-index: 5; }
+.rail-go-tip { position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; padding: 6px 10px; border: 1px solid var(--rc-line); border-radius: 8px; background: var(--rc-paper); color: var(--rc-ink); font: 12px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif; box-shadow: 0 6px 18px rgba(20, 30, 45, .12); z-index: 6; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-ui-motion='off']) .rail-go.an-shake { animation: rail-shake .32s ease; }
+  @keyframes rail-shake { 0%, 100% { transform: translate(-50%, -50%); } 25% { transform: translate(calc(-50% - 4px), -50%); } 75% { transform: translate(calc(-50% + 4px), -50%); } }
+}
+
+/* the opening word takes the same role colour and reading tint as the word after it (gemara.js copies the marks); colour only, so its size and place stay as they are. the mark is drawn behind the letters alone (not its wide side padding), as a band across the letters from top to foot (the big word's letters sit high in its box), with the same soft ends as the other words */
+@media screen {
+  .col-main .pk-opener[data-cat='statement'] { --fill: var(--k-statement-f); --c: var(--k-statement-c); }
+  .col-main .pk-opener[data-cat='proof'] { --fill: var(--k-proof-f); --c: var(--k-proof-c); }
+  .col-main .pk-opener[data-cat='attack'] { --fill: var(--k-attack-f); --c: var(--k-attack-c); }
+  .col-main .pk-opener[data-cat='defense'] { --fill: var(--k-defense-f); --c: var(--k-defense-c); }
+  .col-main .pk-opener[data-cat='question'] { --fill: var(--k-question-f); --c: var(--k-question-c); }
+  .col-main .pk-opener[data-cat='answer'] { --fill: var(--k-answer-f); --c: var(--k-answer-c); }
+  .col-main .pk-opener { --pk-band: transparent; position: relative; isolation: isolate; background: none; }
+  /* the band is its own rounded shape behind the letters, so its ends are round at this size too; it takes no room, so the word stays where it is */
+  .col-main .pk-opener::before { content: ''; position: absolute; z-index: -1; inset-inline: 10px; top: 14%; bottom: 18%; border-radius: 999px; background: var(--pk-band); pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) { html:not([data-ui-motion='off']) .col-main .pk-opener::before { transition: background-color .25s ease; } }
+  /* the reading bar's blue underline is left off the big word: the tint alone marks it */
+  .col-main .pk-opener.xl-active { text-decoration: none !important; box-shadow: none !important; }
+  body.mode-all .col-main .pk-opener[data-cat], .col-main .pk-opener[data-cat][data-cat-active] { --pk-band: var(--fill); }
+  body[data-role-focus] .col-main .pk-opener[data-cat] { --pk-band: transparent; }
+  body[data-role-focus='statement'] .col-main .pk-opener[data-cat='statement'], body[data-role-focus='proof'] .col-main .pk-opener[data-cat='proof'], body[data-role-focus='attack'] .col-main .pk-opener[data-cat='attack'], body[data-role-focus='defense'] .col-main .pk-opener[data-cat='defense'], body[data-role-focus='question'] .col-main .pk-opener[data-cat='question'], body[data-role-focus='answer'] .col-main .pk-opener[data-cat='answer'] { --pk-band: color-mix(in srgb, var(--c) 30%, var(--fill)); }
+  .col-main .pk-opener.xl-active { --pk-band: var(--read-tint); }
+  .col-main .pk-opener.xl-active[data-cat][data-cat-active] { --pk-band: color-mix(in srgb, var(--c) 26%, var(--fill)); }
+}
+
+/* motion across the reader, each plays once and holds, nothing loops or pulses, hovers lift and tilt like the daily learning icons, 150-250ms and easing out; the text of the daf itself never moves; none of it for anyone who asks for less motion (the system setting or the site's motion switch) */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-ui-motion='off']) {
+    --an-out: cubic-bezier(.2, .8, .2, 1);
+    --an-spring: cubic-bezier(.34, 1.56, .64, 1);
+  }
+
+  /* settings card: its rows come up one after another as it opens, a size button gives under the finger, a box being ticked pops once, the more section unfolds */
+  html:not([data-ui-motion='off']) body:not(.control-hidden) .cc .cc-pref { animation: an-rise 220ms var(--an-out) both; }
+  html:not([data-ui-motion='off']) body:not(.control-hidden) .cc .cc-pref:nth-of-type(2) { animation-delay: 20ms; }
+  html:not([data-ui-motion='off']) body:not(.control-hidden) .cc .cc-pref:nth-of-type(3) { animation-delay: 40ms; }
+  html:not([data-ui-motion='off']) body:not(.control-hidden) .cc .cc-pref:nth-of-type(4) { animation-delay: 60ms; }
+  html:not([data-ui-motion='off']) body:not(.control-hidden) .cc .cc-pref:nth-of-type(5) { animation-delay: 80ms; }
+  html:not([data-ui-motion='off']) body:not(.control-hidden) .cc .cc-pref:nth-of-type(n+6) { animation-delay: 100ms; }
+  html:not([data-ui-motion='off']) .cc-step button:active:not(:disabled), html:not([data-ui-motion='off']) .cc-reset:active { transform: scale(.94); transition: transform 90ms ease-out; }
+  html:not([data-ui-motion='off']) .cc-step button, html:not([data-ui-motion='off']) .cc-reset { transition: background 240ms, transform 160ms var(--an-spring); }
+  html:not([data-ui-motion='off']) .cc-pref input[type='checkbox']:checked { animation: an-tick 200ms var(--an-spring); }
+  html:not([data-ui-motion='off']) .cc-more[open] > :not(summary) { animation: an-rise 200ms var(--an-out) both; }
+  html:not([data-ui-motion='off']) .cc-pref select { transition: border-color 200ms, box-shadow 200ms; }
+  html:not([data-ui-motion='off']) .cc-pref select:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--cc-accent) 30%, transparent); }
+  html:not([data-ui-motion='off']) .cc-reset.an-did { animation: an-pop 320ms var(--an-spring); }
+
+  /* the floating switches: a press gives, turning on or off pops the icon once */
+  html:not([data-ui-motion='off']) .fab-annotate .fab-glyph { transition: background .2s ease, color .2s ease, border-color .2s ease, transform 160ms var(--an-spring) !important; }
+  html:not([data-ui-motion='off']) .fab-annotate:active .fab-glyph { transform: scale(.93); transition-duration: 90ms !important; }
+  html:not([data-ui-motion='off']) .fab-annotate.an-flip .fab-glyph svg { animation: an-pop 320ms var(--an-spring); }
+
+  /* the map bar and the translation strip come up from the bottom edge as they open */
+  html:not([data-ui-motion='off']) body:not(.mb-collapsed) .markbar { animation: an-up 240ms var(--an-out); }
+  html:not([data-ui-motion='off']) body:not(.cc-xl-off) .xlation { animation: an-up 240ms var(--an-out); }
+  html:not([data-ui-motion='off']) #xlText.an-swap > * { animation: an-fade 180ms var(--an-out); }
+
+  /* search: results come in a few at a time, each row a little after the one above */
+  html:not([data-ui-motion='off']) #searchList .sr-item { animation: an-rise 200ms var(--an-out) both; }
+  html:not([data-ui-motion='off']) #searchList .sr-item:nth-child(2) { animation-delay: 25ms; }
+  html:not([data-ui-motion='off']) #searchList .sr-item:nth-child(3) { animation-delay: 50ms; }
+  html:not([data-ui-motion='off']) #searchList .sr-item:nth-child(4) { animation-delay: 75ms; }
+  html:not([data-ui-motion='off']) #searchList .sr-item:nth-child(5) { animation-delay: 100ms; }
+  html:not([data-ui-motion='off']) #searchList .sr-item:nth-child(n+6) { animation-delay: 120ms; }
+
+  /* the select-words menu and the note box grow out of the words they point at */
+  html:not([data-ui-motion='off']) .sheet-menu[data-side='above'] { transform-origin: var(--arrow-x, 50%) 100%; animation: an-pop-in 180ms var(--an-out) both !important; }
+  html:not([data-ui-motion='off']) .sheet-menu[data-side='below'] { transform-origin: var(--arrow-x, 50%) 0; animation: an-pop-in 180ms var(--an-out) both !important; }
+  html:not([data-ui-motion='off']) .pn-card.pn-anchored[data-side='above'] { transform-origin: var(--arrow-x, 50%) 100%; animation: an-pop-in 200ms var(--an-out) both !important; }
+  html:not([data-ui-motion='off']) .pn-card.pn-anchored[data-side='below'] { transform-origin: var(--arrow-x, 50%) 0; animation: an-pop-in 200ms var(--an-out) both !important; }
+  html:not([data-ui-motion='off']) .pn-card.pn-sheet { animation: an-up 240ms var(--an-out) both !important; }
+
+  /* side panels (notes, apps) slide in over a soft shade */
+  html:not([data-ui-motion='off']) .an-scrim, html:not([data-ui-motion='off']) .apps-shade:not([hidden]) { animation: an-fade 200ms ease-out both; }
+
+  /* a highlight is drawn on like a marker stroke, right to left as hebrew reads */
+  html:not([data-ui-motion='off']) .col-main .w.an-hl { background-repeat: no-repeat !important; background-position: right center !important; animation: an-stroke 260ms var(--an-out) both; }
+
+  /* the amud arrows give on press; a new amud fades in (the words fade, they do not move) */
+  html:not([data-ui-motion='off']) #daf.an-turn .daf-grid { animation: an-fade 200ms ease-out; }
+
+  /* a toast comes up from below */
+  html:not([data-ui-motion='off']) .toast.show { animation: an-toast 220ms var(--an-out); }
+
+  /* a new page colour eases in rather than snapping */
+  html.an-xfade:not([data-ui-motion='off']) body, html.an-xfade:not([data-ui-motion='off']) :is(.daf, .reader, .topbar, .markbar, .xlation, .cc, .pn-card, .apps-drawer, .search-box, .col, .w) { transition: background-color 250ms ease-out, color 250ms ease-out, border-color 250ms ease-out !important; }
+
+  /* the hover tip fades and rises a touch */
+  html:not([data-ui-motion='off']) .iy-tip.iy-tip-in { animation: an-tip 150ms ease-out !important; }
+}
+@keyframes an-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes an-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes an-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes an-tick { 0% { transform: scale(.8); } 100% { transform: none; } }
+@keyframes an-pop { 0% { transform: none; } 45% { transform: translateY(-2px) scale(1.15) rotate(-6deg); } 100% { transform: none; } }
+@keyframes an-pop-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes an-stroke { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+@keyframes an-toast { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes an-tip { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.an-scrim { position: fixed; inset: 0; z-index: 60; background: color-mix(in srgb, #07142b 22%, transparent); }
+.pn-card.pn-listcard { z-index: 61 !important; }
+
+/* the apps panel as a launcher: three small groups, square tiles three to a row, each a tinted rounded square with one line icon and the name under it; the description is the hover tip (and stays in the tile for screen readers) */
+.apps-drawer { --ap-study: #dfe9f6; --ap-study-ink: #2c63a0; --ap-notes: #f5e8cf; --ap-notes-ink: #94620f; --ap-share: #d9eeea; --ap-share-ink: #1f7a70; }
+:root[data-theme='sepia'] .apps-drawer { --ap-study: #e2e3dc; --ap-study-ink: #2c6399; --ap-notes: #efdfc0; --ap-notes-ink: #86590d; --ap-share: #dde4d2; --ap-share-ink: #25705f; }
+:root[data-theme='night'] .apps-drawer { --ap-study: #23426a; --ap-study-ink: #a9cdf5; --ap-notes: #4a3c1e; --ap-notes-ink: #ecc77a; --ap-share: #1f4a46; --ap-share-ink: #8fd8cc; }
+.apps-drawer #appsList { display: block !important; padding: 6px 16px 18px !important; }
+.ap-group { margin-top: 14px; }
+.ap-title { margin: 0 2px 8px; font: 600 11.5px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--rc-muted); }
+.ap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.apps-drawer .app-item.ap-tile { flex-direction: column !important; justify-content: flex-start; align-items: center !important; gap: 8px !important; min-height: 0 !important; height: auto; padding: 12px 6px 10px !important; margin: 0 !important; border: 1px solid transparent !important; border-radius: 12px !important; background: transparent !important; text-align: center !important; transition: background 200ms ease, border-color 200ms ease, transform 200ms cubic-bezier(.34, 1.56, .64, 1) !important; }
+.apps-drawer .app-item.ap-tile:hover { background: var(--rc-bg) !important; border-color: var(--rc-line) !important; }
+.apps-drawer .app-item.ap-tile:focus-visible { outline: 2px solid var(--rc-accent) !important; outline-offset: 1px; }
+.apps-drawer .ap-tile .app-icon { width: 48px !important; height: 48px !important; border-radius: 14px !important; border: 0 !important; display: grid !important; place-items: center; }
+.apps-drawer .ap-tile .app-icon svg { width: 24px !important; height: 24px !important; fill: none !important; stroke: currentColor !important; stroke-width: 1.7 !important; stroke-linecap: round; stroke-linejoin: round; }
+.apps-drawer .ap-study .app-icon { background: var(--ap-study) !important; color: var(--ap-study-ink) !important; }
+.apps-drawer .ap-notes .app-icon { background: var(--ap-notes) !important; color: var(--ap-notes-ink) !important; }
+.apps-drawer .ap-share .app-icon { background: var(--ap-share) !important; color: var(--ap-share-ink) !important; }
+.apps-drawer .ap-tile .app-copy strong { font: 500 12.5px/1.25 system-ui, -apple-system, 'Segoe UI', sans-serif !important; color: var(--rc-ink) !important; }
+.apps-drawer .ap-tile .ap-desc { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-ui-motion='off']) .apps-drawer .ap-tile .app-icon svg { transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+  html:not([data-ui-motion='off']) .apps-drawer .ap-tile:hover .app-icon svg { transform: translateY(-2px) scale(1.15) rotate(-6deg); }
+  html:not([data-ui-motion='off']) .apps-drawer .ap-tile:hover { transform: translateY(-2px); }
+  html:not([data-ui-motion='off']) .apps-drawer:not([hidden]) .ap-tile { animation: an-rise 220ms cubic-bezier(.2, .8, .2, 1) both; }
+}
+@media (prefers-reduced-motion: reduce) { .apps-drawer .app-item.ap-tile { transition: none !important; } }
+
+/* where the strip and the map bar stand: the old tray's button kept 45 to 60px free under them, without it they sit just off the bottom edge, and the strip stands on the bar (--mb-now is the bar's real height, from gemara.js) */
+body .markbar { bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important; height: auto !important; min-height: 52px !important; }
+body .xlation { bottom: calc(18px + var(--mb-now, 52px) + env(safe-area-inset-bottom, 0px)) !important; }
+body.mb-collapsed .xlation { bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important; }
+@media (max-width: 900px) {
+  /* all six roles stand in one row, each name under its colour, so none is off the screen and the bar leaves the page its room */
+  body .markbar .mb-cats { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px !important; order: 4; flex: 0 0 100% !important; overflow: visible !important; padding: 0 !important; }
+  body .markbar .mb-cat { display: inline-flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 4px !important; height: 44px; padding: 0 !important; margin: 0 !important; font-size: 11px !important; line-height: 1.1 !important; }
+  body .markbar .mb-modes button { min-height: 36px !important; padding-block: 0 !important; }
+  .markbar { row-gap: 6px !important; }
+  .markbar { padding: 6px 8px !important; }
+}
+/* a finger needs more room between the colours than a mouse does, and the touch rules for buttons would stretch them into ovals */
+.sheet-menu .sm-dot { min-height: 0 !important; flex: none; }
+@media (pointer: coarse) {
+  .sheet-menu .sm-dot { width: 30px; height: 30px; }
+  .sheet-menu .sm-hl { gap: 14px; }
+}
+/* what to tap next while a phrase is picked, the button that asked for it is in the closed card */
+.pn-float { position: fixed; z-index: 60; inset-inline: 0; top: 64px; width: max-content; max-width: calc(100vw - 32px); margin: 0 auto; padding: 9px 14px; border: 1px solid var(--rc-line); border-radius: 999px; background: var(--rc-paper); color: var(--rc-ink) !important; font: 14px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif; box-shadow: var(--fl-shadow); pointer-events: none; }
+body:not(.is-phrase-noting) .pn-float { display: none; }
+.pn-float { display: flex; align-items: center; gap: 12px; }
+.pn-float .pn-hint { margin: 0; font: inherit; color: inherit; }
+.pn-float button { pointer-events: auto; min-height: 32px; padding: 0 12px; border: 1px solid var(--rc-line); border-radius: 6px; background: transparent; color: inherit; font: 600 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer; }

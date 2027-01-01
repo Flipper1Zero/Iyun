@@ -472,6 +472,8 @@ try {
     await tab.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
     await tab.waitForSelector('#colMain .w');
     if (!await tab.isVisible('#controlCenter')) await tab.click('#controlToggle');
+    await tab.click('#ccMore > summary');
+    await tab.click('#dafBlock > summary');
     await tab.waitForSelector('#dafPicker');
     await shot('daf-controls');
     ok('no errors across study views', !issues.length, issues.join(' | '));

@@ -72,10 +72,11 @@ try {
   await press(p, 'b');
   ok('a plain b still bookmarks', (await state()).split('|')[1] === 'true', await state());
   await press(p, 'b');
-  await p.click('#quickToggle');
-  for (const [id, name] of [['qsSmaller', 'Decrease page size'], ['qsLarger', 'Increase page size'], ['qsTextSmaller', 'Decrease translation size'], ['qsTextLarger', 'Increase translation size']])
-    ok(id + ' has a spoken name', (await p.getAttribute('#' + id, 'aria-label')) === name);
-  await p.click('#qsWords');
+  await p.click('#controlToggle');
+  for (const [id, name] of [['ccMainSmaller', 'Smaller Gemara text'], ['ccMainLarger', 'Larger Gemara text'], ['ccXlSmaller', 'Smaller translation text'], ['ccXlLarger', 'Larger translation text']])
+    ok(id + ' has a spoken name', (await p.getAttribute('#' + id, 'aria-label')) === name, await p.getAttribute('#' + id, 'aria-label'));
+  await p.click('#ccMore > summary');
+  await p.selectOption('#ccStep', 'words');
   await press(p, 'Escape');
   await p.click('#controlToggle');
   await p.locator('#showMarkbar').evaluate((n) => { if (!n.checked) n.click(); });

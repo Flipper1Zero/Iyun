@@ -296,6 +296,8 @@ try {
     const { ctx, page, errors } = await openDaf('markup');
     await page.click('#toolClose');
     await page.click('#controlToggle');
+    await page.click('#ccMore > summary');
+    await page.click('#ccWorkspace > summary');
     const section = '.reader-workspace-settings';
     await page.locator(section + ' .workspace-pin-options label:has-text("Markup") input').evaluate((e) => e.click());
     await page.locator(section + ' .workspace-pin-options label:has-text("Media") input').evaluate((e) => e.click());

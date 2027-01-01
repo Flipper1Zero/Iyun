@@ -524,6 +524,8 @@ try {
       if (document.body.classList.contains('control-hidden'))
         document.getElementById('controlToggle').click();
     });
+    await page.click('#ccMore > summary');
+    await page.click('#progressBlock > summary');
     await page.click('#amudChecklist .amud-cell[data-amud="2a"]');
     ok(
       'the checklist marks another amud by hand',

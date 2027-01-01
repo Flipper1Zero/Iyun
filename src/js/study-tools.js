@@ -16,7 +16,7 @@
     ['markup', 'Markup', 'See the argument markup (Shakla v’Tarya)', '#2685ee', 'A'],
     ['flowcharts', 'Flowcharts', 'Draw the argument as a chart', '#ffb824', '◇'],
     ['sync', 'Audio sync', 'Follow a recorded shiur word by word on the daf', '#f72485', '▷'],
-    ['rashitos', 'Rashi & Tosafot', 'Rashi and Tosafot that open on the same words', '#0f8a8a', '⇄'],
+    ['rashitos', 'Rashi & Tosafos', 'Rashi and Tosafos that open on the same words', '#0f8a8a', '⇄'],
     ['touchquiz', 'TouchQuiz', 'Make flash cards from this daf', '#00acd6', '?'],
     ['collections', 'Collections', 'Save passages into lists', '#ef003b', '▤'],
     ['chavruta', 'Chavruta', 'Private discussion draft', '#8646c7', '☷'],
@@ -106,12 +106,16 @@
     $('appsList').appendChild(button);
   });
 
+  // on a phone the button is a row in the More menu, which is closed by now, so the focus goes back to More
+  function opener() {
+    return $('appsToggle').getClientRects().length || !$('tbMore') ? $('appsToggle') : $('tbMore');
+  }
   function closeDrawer(returnFocus) {
     var wasOpen = !drawer.hidden;
     drawer.hidden = true;
     shade.hidden = true;
     $('appsToggle').setAttribute('aria-expanded', 'false');
-    if (wasOpen && returnFocus === true) $('appsToggle').focus();
+    if (wasOpen && returnFocus === true) opener().focus();
   }
   // runs cleanup hooks that tools attach to their elements and resets punctuation mode so the reader stops treating taps as marks, audio sync releases its own file when its panel is emptied
   function closeTool(returnFocus) {
@@ -127,7 +131,7 @@
     panel.hidden = true;
     currentTool = null;
     window.IYUN_PUNCTUATE_CHAR = undefined;
-    if (wasOpen && returnFocus === true) $('appsToggle').focus();
+    if (wasOpen && returnFocus === true) opener().focus();
   }
   $('appsToggle').addEventListener('click', function () {
     if (!drawer.hidden) {
@@ -280,6 +284,16 @@
       var b=button(highlights,color[0].toUpperCase()+color.slice(1),function(){closeTool();if(document.body.classList.contains('mb-collapsed'))$('fabAnnotate').click();original.click();});
       b.classList.add('study-highlight-choice');b.dataset.highlightColor=color;
     });
+    // tapping a role here arms it, then each word tapped in the daf takes it until Stop is pressed
+    var ui=window.IYUN_UI;
+    if(ui&&ui.markAs){
+      content.appendChild(node('h3',null,'Mark words yourself'));
+      var roles=row();roles.classList.add('study-mark-choices');
+      ui.roles().forEach(function(cat){
+        var b=button(roles,cat.label,function(){closeTool();ui.markAs(cat.id);});
+        b.dataset.markRole=cat.id;
+      });
+    }
     button(row(), 'Show markup bar', function () {
       if (getComputedStyle($('markbar')).display === 'none') $('fabAnnotate').click();
       closeTool();
@@ -559,10 +573,10 @@
   function renderRashitos() {
     var C = window.IYUN_COMMENT_COMPARE, d = reader.daf();
     paragraph(
-      'Rashi and Tosafot comments on this daf that open on the same words, side by side. They are matched only by their opening words, so read each pair against the page.'
+      'Rashi and Tosafos comments on this daf that open on the same words, side by side. They are matched only by their opening words, so read each pair against the page.'
     );
     var found = C ? C.pairs(d.rashi, d.tosafot) : [];
-    if (!found.length) return paragraph('No Rashi and Tosafot comment on this daf opens on the same words.');
+    if (!found.length) return paragraph('No Rashi and Tosafos comment on this daf opens on the same words.');
     var count = node('p', 'small muted', found.length + (found.length === 1 ? ' pair' : ' pairs'));
     count.setAttribute('role', 'status');
     content.appendChild(count);
@@ -584,7 +598,7 @@
       var cols = node('div', 'rt-cols');
       cols.appendChild(col('Rashi', pair.rashi.text));
       pair.tosafot.forEach(function (t) {
-        cols.appendChild(col('Tosafot', t.text));
+        cols.appendChild(col('Tosafos', t.text));
       });
       box.appendChild(cols);
       content.appendChild(box);

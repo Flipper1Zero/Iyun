@@ -1,5 +1,5 @@
 /* service worker: makes the site installable and readable offline, the shell (pages, scripts, styles, key fonts, icons) is precached and refreshed in the background, texts are cached as you open them up to a limit so books you have read still open offline, a tractate saved with offline-packs.js lives in its own cache and is never trimmed, /api/ is never cached, page loads fall back to the cached page and then to an offline notice, bump VERSION whenever a precached file changes otherwise returning visitors keep the old copy */
-var VERSION = 'v543-more-commentaries';
+var VERSION = 'v544-reader-redesign';
 var SHELL = 'shell-' + VERSION,
   TEXTS = 'texts-' + VERSION,
   TEXT_LIMIT = 60,
@@ -119,6 +119,9 @@ var PRECACHE = [
   'shiur-room.css',
   'phrase-notes.css',
   'reader-panes.css',
+  'reader-bar.css',
+  'reader-look.css',
+  'reader-settings.css',
   'review-chip.css',
   'embed.css',
   'book.css',
@@ -164,6 +167,13 @@ var PRECACHE = [
   'shiur-room.js',
   'phrase-notes.js',
   'reader-panes.js',
+  'reader-controls.js',
+  'reader-more-menu.js',
+  'reader-motion.js',
+  'reader-select.js',
+  'reader-settings.js',
+  'reader-tips.js',
+  'reader-tools-grid.js',
   'review-chip.js',
   'embed.js',
   'book.js',
