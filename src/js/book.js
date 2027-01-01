@@ -24,6 +24,8 @@
     place = catalogPlace(displayName, params.get('category') || 'Tanach', params.get('group') || ''),
     category = place.category,
     group = place.group;
+  // the library opens on the shelf this book stands on
+  if ((window.IYUN_CATALOG || {})[category]) $('readerMenuToggle').href = 'index.html#library=' + encodeURIComponent(category);
   const cloud = window.IYUN_CLOUD;
   let section = params.get('ref') || (category === 'Talmud' ? '2a' : '1'),
     canonical = '',
@@ -1070,14 +1072,22 @@
         attached = { ref, readerName: displayName, segment: String(active), label: sectionRef() + ', displayed line ' + (active + 1), url: liveUrl() };
         place.textContent = 'Attached to ' + attached.label;
         detach.hidden = false;
+        draft.keep();
       });
       const detach = button(root, 'Remove line link', () => {
         attached = null;
         place.textContent = 'This card is for the section.';
         detach.hidden = true;
+        draft.keep();
         attach.focus();
       });
       detach.hidden = true;
+      const draft = window.IYUN_SHELL.draft('book.' + ref, [question, answer], () => attached);
+      if (draft.extra) {
+        attached = draft.extra;
+        place.textContent = 'Attached to ' + attached.label;
+        detach.hidden = false;
+      }
       msg.setAttribute('role', 'status');
       root.append(msg, list);
       const show = () => {
@@ -1106,6 +1116,7 @@
             place.textContent = '';
             question.value = '';
             answer.value = '';
+            draft.keep();
           }
         } catch (e) {
           msg.textContent = e.message;

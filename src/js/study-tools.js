@@ -484,6 +484,8 @@
     answer.setAttribute('aria-label', 'Answer');
     answer.maxLength = 2100;
     content.appendChild(answer);
+    var draft = window.IYUN_SHELL.draft('daf.' + id, [question, answer], function () { return attached; });
+    attached = draft.extra == null ? null : draft.extra;
     var msg = node('p', 'small muted');
     msg.setAttribute('role', 'status');
     var list = node('div', 'tool-list');
@@ -500,6 +502,7 @@
       }
       attached = currentSegment();
       question.value = seg.he;
+      draft.keep();
       msg.textContent = 'Attached to passage ' + (attached + 1) + '. Type your answer, then save the card.';
       answer.focus();
     });
@@ -522,6 +525,7 @@
           attached = null;
           question.value = '';
           answer.value = '';
+          draft.keep();
         }
       } catch (e) {
         msg.textContent = e.message;

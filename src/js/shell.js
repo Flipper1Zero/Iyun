@@ -174,6 +174,14 @@
           body.classList.remove('iy-theming');
         }, 520);
       }
+      // the page is written in the blue theme, going from it to the saved one at the start is not a change and must not fade, or every light page opens dark
+      if (!body._themed) {
+        body._themed = true;
+        body.style.transition = 'none';
+        body.dataset.theme = prefs.theme;
+        getComputedStyle(body).backgroundColor;
+        body.style.transition = '';
+      }
       body.dataset.theme = prefs.theme;
       body.dataset.density = prefs.density;
       body.dataset.motion = prefs.motion ? 'on' : 'off';
@@ -307,7 +315,6 @@
     return (
       '<div class="shell top">' +
       '<a class="brand" href="index.html" aria-label="Iyun home">' +
-      ICON('shelf') +
       'Iyun <small lang="he">עיון</small></a>' +
       '<nav class="nav" aria-label="Main">' +
       links +
@@ -829,56 +836,33 @@
   }
 
 
-  // use the same local catalog as the readers, without starting another account or sync session
-  let pickerLoad;
-  async function loadPicker() {
-    for (const [key, src] of [
-      ['IYUN_CATALOG', 'catalog.js'], ['IYUN_DIRECTORIES', 'catalog-directories.js'],
-      ['IYUN_LIB', 'library.js'], ['IYUN_NAV', 'reader-library.js'],
-    ]) {
-      if (window[key]) continue;
-      await new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.onload = resolve;
-        script.onerror = reject;
-        script.src = src;
-        document.head.append(script);
-      });
-    }
-  }
-  document.addEventListener('click', async function (event) {
-    const opener = event.target.closest?.('#readerMenuToggle, a[href="index.html#library"]');
-    if (!opener || $('library') || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const panel = el('dialog', 'library-picker');
-    panel.id = 'library';
-    panel.setAttribute('aria-label', window.IYUN_I18N?.t('nav.library', 'Library') || 'Library');
-    const bar = el('header'), close = el('button', '', '×'), body = el('div', 'picker-body');
-    close.type = 'button';
-    close.id = 'menuClose';
-    close.setAttribute('aria-label', 'Close library');
-    close.onclick = () => panel.close();
-    bar.append(el('strong', '', panel.getAttribute('aria-label')), close);
-    body.setAttribute('role', 'status');
-    body.textContent = 'Loading library…';
-    panel.append(bar, body);
-    panel.onclose = () => {
-      panel.remove();
-      opener.focus({ preventScroll: true });
-    };
-    panel.onkeydown = e => e.stopPropagation();
-    document.body.append(panel);
-    panel.showModal();
-    try {
-      await (pickerLoad ||= loadPicker());
-      if (panel.open) window.IYUN_NAV.browse(panel, body);
-    } catch {
-      pickerLoad = null;
-      body.textContent = 'Library unavailable. Check your connection and reopen the library.';
-    }
-  });
-
   window.IYUN_SHELL = {
+    // a half-typed card waits in this tab, b/c the library is a page of its own and opening it leaves the reader
+    draft: function (key, fields, extra) {
+      var name = 'iyun.draft.' + key;
+      var old = null;
+      // whose card it is goes in with it, the next person on this tab must not find it
+      function owner() {
+        return localStorage.getItem('iyun.cloud.owner') || '';
+      }
+      try {
+        old = JSON.parse(sessionStorage.getItem(name));
+        if (old && old.owner !== owner()) {
+          old = null;
+          sessionStorage.removeItem(name);
+        }
+      } catch (e) {}
+      if (old && Array.isArray(old.text)) fields.forEach(function (f, i) { f.value = String(old.text[i] || ''); });
+      function keep() {
+        var text = fields.map(function (f) { return f.value; });
+        try {
+          if (text.join('')) sessionStorage.setItem(name, JSON.stringify({ owner: owner(), text: text, extra: extra ? extra() : null }));
+          else sessionStorage.removeItem(name);
+        } catch (e) {}
+      }
+      fields.forEach(function (f) { f.addEventListener('input', keep); });
+      return { extra: old && old.extra, keep: keep };
+    },
     // a closed panel gives focus back to the control that opened it (or the fallback when that control is gone or hidden), otherwise keyboard and screen reader users land at the top of the page, nothing moves when focus already sits somewhere else outside the panel
     focusBack: function (panel, opener, fallback) {
       var a = document.activeElement;

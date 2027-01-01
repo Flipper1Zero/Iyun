@@ -153,7 +153,7 @@
     searchOpener = null;
   function openLibrary(cat) {
     if ($('library').hidden) libraryOpener = document.activeElement;
-    category = cat || tabs[0] || 'Tanach';
+    category = (Object.hasOwn(catalog, cat || '') && cat) || tabs[0] || 'Tanach';
     selected = null;
     $('library').hidden = false;
     renderTabs();
@@ -163,9 +163,24 @@
   function closeLibrary() {
     if (/^#library/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     const wasOpen = !$('library').hidden;
+    libraryIsArrival = false;
     $('library').hidden = true;
     document.body.style.overflow = '';
     if (wasOpen) window.IYUN_SHELL?.focusBack($('library'), libraryOpener);
+  }
+  // someone who came to the library from another page goes back to that page when they close it
+  function fromPage() {
+    try {
+      const from = new URL(document.referrer);
+      return from.origin === location.origin && !/^\/(index(\.html)?)?$/.test(from.pathname) && history.length > 1;
+    } catch {
+      return false;
+    }
+  }
+  let libraryIsArrival = /^#library/.test(location.hash) && fromPage();
+  function leaveLibrary() {
+    if (libraryIsArrival && !$('library').hidden) history.back();
+    else closeLibrary();
   }
   function renderTabs() {
     $('libraryTabs').replaceChildren();
@@ -609,11 +624,9 @@
       panel.note.textContent = 'Could not load sections. Check the library build.';
     }
   }
-  $('menuClose').onclick = closeLibrary;
-  $('librarySearch').onclick = () => {
-    closeLibrary();
-    openSearch();
-  };
+  $('menuClose').onclick = leaveLibrary;
+  // over the library, so closing the search is still the library and its way back
+  $('librarySearch').onclick = () => openSearch();
   window.IYUN_OPEN_SEARCH = (q, origin) => openSearch(q, origin);
   window.IYUN_OPEN_LIBRARY = (cat) => openLibrary(cat);
   // the card grows out of the box it was opened from (the home page's search bar) instead of appearing from nowhere
@@ -1259,9 +1272,10 @@
   $('searchInput').addEventListener('input', renderSearch);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      closeLibrary();
-      closeSearch();
-      closeAccount();
+      // one press closes the one panel on top, or leaving the library would take the page away under an open search
+      if (!$('siteSearch').hidden) closeSearch();
+      else if (!$('accountDialog').hidden) closeAccount();
+      else leaveLibrary();
     }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();

@@ -4,6 +4,18 @@
   var $ = function (id) {
     return document.getElementById(id);
   };
+  // this page has no shared header, the bar over the two readers still follows the theme they open in
+  function theme() {
+    try {
+      // the readers stay light until a theme was picked by hand, a saved blue alone is only the default
+      var saved = JSON.parse(localStorage.getItem('iyun.workspace.appearance.v1') || '{}');
+      document.body.dataset.theme = (saved.themePicked && saved.theme) || 'light';
+    } catch (e) {
+      document.body.dataset.theme = 'light';
+    }
+  }
+  theme();
+  window.addEventListener('storage', theme);
   var dialog = $('readings'), results = $('readingList'), status = $('readingStatus');
   function clearComparison() {
     results.replaceChildren();

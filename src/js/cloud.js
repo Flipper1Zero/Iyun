@@ -967,6 +967,8 @@
     keys().forEach((k) => localStorage.removeItem(k));
     localStorage.removeItem('iyun.cloud.owner');
     localStorage.removeItem('iyun-ui-user');
+    // half-typed cards of this tab
+    Object.keys(sessionStorage).filter((k) => k.startsWith('iyun.draft.')).forEach((k) => sessionStorage.removeItem(k));
     restoreGuest();
     location.reload();
   }

@@ -127,12 +127,23 @@ if (hasTool) {
   await bp.fill('input[placeholder="Question"]', 'Book Q');
   const beforeBrowse = bp.url();
   await bp.locator('#readerMenuToggle').press('Enter');
-  await bp.waitForSelector('.library-picker #libraryTabs .active');
+  await bp.waitForSelector('#library:not([hidden]) #libraryTabs .active');
   await bp.keyboard.press('Escape');
-  await bp.waitForSelector('.library-picker', { state: 'detached' });
-  ok('browsing returns focus without losing the unfinished card',
-    bp.url() === beforeBrowse && await bp.locator('#readerMenuToggle:focus').count() === 1 &&
-    await bp.inputValue('input[placeholder="Question"]') === 'Book Q');
+  await bp.waitForURL(beforeBrowse);
+  await bp.waitForTimeout(1500);
+  if (!(await bp.isVisible('input[placeholder="Question"]'))) {
+    await bp.click('#appsToggle');
+    await bp.click('[data-workspace-tool="touchquiz"]');
+  }
+  ok('browsing the library does not lose the unfinished card or its line',
+    bp.url() === beforeBrowse && await bp.inputValue('input[placeholder="Question"]') === 'Book Q' &&
+    await bp.isVisible('text=Remove line link'));
+  ok('the card of another account is not shown on this tab', await bp.evaluate(() => {
+    const field = document.createElement('input');
+    sessionStorage.setItem('iyun.draft.probe', JSON.stringify({ owner: 'someone-else', text: ['private'] }));
+    window.IYUN_SHELL.draft('probe', [field]);
+    return field.value === '' && sessionStorage.getItem('iyun.draft.probe') === null;
+  }));
   await bp.fill('input[placeholder="Answer"]', 'Book A');
   await bp.click('text="Add card"');
   await bp.waitForSelector('text=Saved.');

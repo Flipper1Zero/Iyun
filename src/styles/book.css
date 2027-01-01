@@ -905,9 +905,13 @@ body[data-theme='night'] .reader-tools button[aria-expanded='true'] {
 @media screen {
   :root { --bg:#e9f0fa; --page:#fff; --ink:#24272c; --muted:#59616d; --line:#d6e1ef; --panel:#f8fbff; }
   body[data-theme='night'] { --bg:#112442; --page:#172f4f; --ink:#eef4ff; --muted:#b3c4db; --line:#314969; --panel:#1a3559; --accent:#8ac4f7; }
-  body:not([data-theme='sepia']) .topbar { background:#112442; color:#eef4ff; border-color:#314969; }
-  body:not([data-theme='sepia']) .topbar :is(a,button) { color:#eef4ff; }
-  body:not([data-theme='sepia']) .topbar :is(.top-daf,.icon-btn) { border-color:#597397; }
+  /* the bar is light on a light page, as on the daf */
+  body:not([data-theme='sepia']) .topbar { background:#fffefb; color:#1c2633; border-color:#e4dfd3; }
+  body:not([data-theme='sepia']) .topbar :is(a,button) { color:#1c2633; }
+  body:not([data-theme='sepia']) .topbar :is(.top-daf,.icon-btn) { border-color:#c9c2b2; }
+  body[data-theme='night'] .topbar { background:#112442; color:#eef4ff; border-color:#314969; }
+  body[data-theme='night'] .topbar :is(a,button) { color:#eef4ff; }
+  body[data-theme='night'] .topbar :is(.top-daf,.icon-btn) { border-color:#597397; }
   .topbar .wordmark { letter-spacing:.025em; }
   .topbar :is(a,button),.tool-panel button { transition:color .18s ease,background .18s ease,border-color .18s ease; }
   @media (prefers-reduced-motion:reduce) { .topbar :is(a,button),.tool-panel button { transition:none; } }

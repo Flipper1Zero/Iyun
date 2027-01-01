@@ -136,10 +136,15 @@ html[data-ui-lang='he'] .compare-pick {
 
 
 @media screen {
-  .compare-bar { background:#112442; color:#eef4ff; border-color:#314969; }
-  .compare-actions :is(button,a) { border-color:#597397; border-radius:6px; transition:background .18s ease; }
-  .compare-actions :is(button,a):hover { background:#1a3559; }
-  .compare-pane { border-color:#314969; }
+  .compare-bar { background:#fffefb; color:#1c2633; border-color:#e4dfd3; }
+  .compare-actions :is(button,a) { border-color:#c9c2b2; border-radius:6px; transition:background .18s ease; }
+  .compare-actions :is(button,a):hover { background:#eef2f7; }
+  .compare-pane { border-color:#e4dfd3; }
+  /* the two readers are dark in these themes, so the bar over them is too */
+  body:is([data-theme=blue],[data-theme=night]) .compare-bar { background:#112442; color:#eef4ff; border-color:#314969; }
+  body:is([data-theme=blue],[data-theme=night]) .compare-actions :is(button,a) { border-color:#597397; }
+  body:is([data-theme=blue],[data-theme=night]) .compare-actions :is(button,a):hover { background:#1a3559; }
+  body:is([data-theme=blue],[data-theme=night]) .compare-pane { border-color:#314969; }
   @media (prefers-reduced-motion:reduce) { .compare-actions :is(button,a) { transition:none; } }
 }
 

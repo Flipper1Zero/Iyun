@@ -409,11 +409,11 @@ try {
   await p.click('#readerMenuToggle');
   await p.waitForSelector('#library:not([hidden])');
   await p.waitForSelector('#libraryTabs .active');
-  ok('book reader opens the library in place', p.url() === bookLocation && await p.isVisible('#bookText'));
+  ok('the book reader opens the library page on the shelf of this book', /index\.html#library=Tana/.test(p.url()) && (await p.textContent('#libraryTabs .active')) === 'Tanach', p.url());
   await p.screenshot({ path: path.join(shots, 'book-library.png') });
   await p.keyboard.press('Escape');
-  await p.waitForSelector('#library', { state: 'detached' });
-  ok('library returns to this book and its opener', p.url() === bookLocation && await p.evaluate(() => document.activeElement.id === 'readerMenuToggle'));
+  await p.waitForSelector('#bookText');
+  ok('closing the library returns to this book', p.url() === bookLocation, p.url());
   await p.goto(BASE + '/book.html?name=Bereishit&category=Tanach&ref=1');
   await wait(1500);
   ok('commentary button appears for Bereishit', await p.isVisible('#commentToggle'));

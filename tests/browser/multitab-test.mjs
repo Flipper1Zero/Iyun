@@ -72,9 +72,10 @@ try {
   );
   await t3.close();
   // tab 1 signs out and b signs up in the same browser, b/c tab 2 is still signed in as a and that stale state is what the checks below test
-  await t1.evaluate(() => window.IYUN_CLOUD.signOut()).catch(() => {});
+  await t1.evaluate(() => { sessionStorage.setItem('iyun.draft.probe', '{}'); return window.IYUN_CLOUD.signOut(); }).catch(() => {});
   await t1.waitForLoadState();
   t1.on('pageerror', () => {});
+  ok('signing out clears the half-typed cards of the tab', await t1.waitForFunction(() => sessionStorage.getItem('iyun.draft.probe') === null, null, { timeout: 10000 }).then(() => true, () => false));
   const t1b = await open();
   await t1b.evaluate(() =>
     window.IYUN_CLOUD.signUp('Tab B', 'b@example.com', 'another long password', true)
