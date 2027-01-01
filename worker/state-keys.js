@@ -15,6 +15,7 @@ const LOCAL_ONLY = new Set([
   'iyun.journal.v1',
   'iyun.board.v1',
   'iyun.board.sources.v1',
+  'iyun.boards.v1',
   'iyun.bechina.v1',
   'iyun.workspace.flow.v1',
   'iyun.notesync.v1',

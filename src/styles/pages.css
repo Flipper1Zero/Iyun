@@ -1269,12 +1269,13 @@ body.iy.page.present-page .page-main .pr-block .small { font-size: 0.7em; }
 /* teaching board: the canvas keeps its 16 to 9 shape and never scrolls the page sideways */
 .bd-tools { display: flex; flex-wrap: wrap; gap: 0.5em 0.75em; align-items: center; margin-bottom: 14px; }
 /* one row of tools over the board, not a column of full-width boxes that pushes it down the page */
-body.iy.page .bd-tools select { width: auto; }
+body.iy.page .bd-tools select { width: auto; min-width: 0; max-width: min(100%, 320px); }
 body.iy.page .bd-tools input { flex: 1 1 160px; min-width: 0; max-width: 280px; }
 /* opening a chart scrolls to it: its heading stays clear of the bar at the top */
 #fc-work { scroll-margin-top: 90px; }
 /* as wide as the page, and never taller than what is left of the screen under the tools */
 body.iy.page .page-main > .bd-wrap { max-width: min(100%, calc((100vh - 190px) * 16 / 9)); min-width: min(100%, 480px); background: #0b1448; }
+body.iy.page .page-main > .bd-wrap.bd-light { background: #fff; outline: 1px solid var(--line, #d5dbe6); }
 .bd-wrap canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
 .bd-wrap:fullscreen canvas { height: 100%; object-fit: contain; }
 

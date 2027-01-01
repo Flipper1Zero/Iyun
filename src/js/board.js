@@ -11,6 +11,10 @@
     MAX_LABEL = 120,
     SKEY = 'iyun.board.sources.v1',
     MAX_SOURCES = 20,
+    BKEY = 'iyun.boards.v1',
+    FIRST = '1',
+    MAX_BOARDS = 20,
+    MAX_NAME = 60,
     LINK = /^(gemara|book)\.html\?[A-Za-z0-9=&%._+\-]{1,200}$/;
 
   function num(v, lo, hi, d) {
@@ -104,7 +108,119 @@
   function saveSources(storage, list) {
     storage.setItem(SKEY, JSON.stringify(cleanSources(list)));
   }
+  // the first board stays where the one board always was, so nothing is moved and an older page still opens it. the others are in a list of their own
+  function cleanName(v) {
+    return typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, MAX_NAME) : '';
+  }
+  function cleanBoards(list) {
+    var seen = {};
+    return (Array.isArray(list) ? list : [])
+      .map(function (b) {
+        if (!b || typeof b.id !== 'string' || !/^b[a-z0-9]{1,30}$/.test(b.id) || seen[b.id]) return null;
+        seen[b.id] = 1;
+        return { id: b.id, name: cleanName(b.name) || 'Board', items: clean(b.items), sources: cleanSources(b.sources) };
+      })
+      .filter(Boolean)
+      .slice(0, MAX_BOARDS - 1);
+  }
+  function readMore(storage) {
+    var v = null;
+    try {
+      v = JSON.parse(storage.getItem(BKEY) || 'null');
+    } catch (e) {}
+    return { first: cleanName(v && v.first) || 'Board 1', gone: !!(v && v.gone), boards: cleanBoards(v && v.boards) };
+  }
+  function writeMore(storage, more) {
+    storage.setItem(BKEY, JSON.stringify(Object.assign({ first: more.first }, more.gone ? { gone: true } : {}, { boards: cleanBoards(more.boards) })));
+  }
+  function find(more, id) {
+    return more.boards.filter(function (b) {
+      return b.id === id;
+    })[0];
+  }
+  // the first board was deleted, it shows again when an older page or a backup puts something on it, or when it is the only one
+  function hidden(storage, more) {
+    return more.gone && more.boards.length > 0 && !load(storage).length && !loadSources(storage).length;
+  }
+  function boards(storage) {
+    var more = readMore(storage);
+    return (hidden(storage, more) ? [] : [{ id: FIRST, name: more.first }]).concat(
+      more.boards.map(function (b) {
+        return { id: b.id, name: b.name };
+      })
+    );
+  }
+  function loadOf(storage, id) {
+    var more = readMore(storage);
+    if (id === FIRST) return hidden(storage, more) ? null : { items: load(storage), sources: loadSources(storage) };
+    var b = find(more, id);
+    return b ? { items: b.items, sources: b.sources } : null;
+  }
+  // part is items or sources. false when the board was deleted in another tab
+  function saveOf(storage, id, part, list) {
+    if (id === FIRST) {
+      if (part === 'items') save(storage, list);
+      else saveSources(storage, list);
+      return true;
+    }
+    var more = readMore(storage), b = find(more, id);
+    if (!b) return false;
+    b[part] = list;
+    writeMore(storage, more);
+    return true;
+  }
+  function addBoard(storage, name) {
+    var more = readMore(storage);
+    if (more.boards.length >= MAX_BOARDS - 1) {
+      if (!hidden(storage, more)) return '';
+      // the deleted first board is the one place left
+      more.gone = false;
+      more.first = cleanName(name) || 'Board 1';
+      writeMore(storage, more);
+      return FIRST;
+    }
+    var id = 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    more.boards.push({ id: id, name: cleanName(name) || 'Board ' + (more.boards.length + 2), items: [], sources: [] });
+    writeMore(storage, more);
+    return id;
+  }
+  function renameBoard(storage, id, name) {
+    var more = readMore(storage), b = find(more, id);
+    name = cleanName(name);
+    if (!name || (id !== FIRST && !b)) return false;
+    if (b) b.name = name;
+    else more.first = name;
+    writeMore(storage, more);
+    return true;
+  }
+  // gives the board to open next, or nothing when it is the only one. no other board is moved, a second tab may be drawing on it
+  function removeBoard(storage, id) {
+    var more = readMore(storage);
+    if (boards(storage).length < 2) return '';
+    if (id === FIRST) {
+      // emptied before the list is written, which makes the room for it on a full device
+      save(storage, []);
+      saveSources(storage, []);
+      more.gone = true;
+      more.first = '';
+    } else
+      more.boards = more.boards.filter(function (b) {
+        return b.id !== id;
+      });
+    writeMore(storage, more);
+    return boards(storage)[0].id;
+  }
   var api = {
+    BKEY: BKEY,
+    FIRST: FIRST,
+    MAX_BOARDS: MAX_BOARDS,
+    cleanBoards: cleanBoards,
+    boards: boards,
+    loadOf: loadOf,
+    saveOf: saveOf,
+    addBoard: addBoard,
+    renameBoard: renameBoard,
+    removeBoard: removeBoard,
     SKEY: SKEY,
     MAX_SOURCES: MAX_SOURCES,
     cleanSources: cleanSources,

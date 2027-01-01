@@ -385,8 +385,11 @@ await part('Drop-downs show their arrow', async () => {
   }
   const { ctx, page } = await open({});
   await page.goto(BASE + '/board.html');
-  const tops = await page.$$eval('.bd-tools select', (ns) => ns.map((n) => Math.round(n.getBoundingClientRect().top)));
+  const tops = await page.$$eval('.bd-tools[aria-label="Board tools"] select', (ns) => ns.map((n) => Math.round(n.getBoundingClientRect().top)));
   ok('the board tools stand in one row', tops.length === 3 && new Set(tops).size === 1, tops.join());
+  // the picker and its buttons differ in height, so their middles are compared
+  const mids = await page.$$eval('.bd-tools[aria-label="Your boards"] :is(select, button)', (ns) => ns.map((n) => { const r = n.getBoundingClientRect(); return Math.round(r.top + r.height / 2); }));
+  ok('and the board picker with its buttons in one above it', mids.length === 4 && Math.max(...mids) - Math.min(...mids) <= 2 && mids[0] < tops[0], mids.join());
   await ctx.close();
 });
 

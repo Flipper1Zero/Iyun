@@ -250,7 +250,7 @@
     '<symbol id="icon-sheet" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8m-8 4h8"/></symbol>' +
     '<symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>' +
     '<symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></symbol>' +
-    '<symbol id="icon-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4m11.4 0a8 8 0 0 0 0-11.4M3.5 3.5a12 12 0 0 0 0 17m17 0a12 12 0 0 0 0-17"/></symbol>' +
+    '<symbol id="icon-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.76 7.76a6 6 0 0 0 0 8.48m8.48 0a6 6 0 0 0 0-8.48M4.93 4.93a10 10 0 0 0 0 14.14m14.14 0a10 10 0 0 0 0-14.14"/></symbol>' +
     '<symbol id="icon-quote" viewBox="0 0 24 24"><path d="M5 8h5v5c0 3-1.5 5-4.5 6M14 8h5v5c0 3-1.5 5-4.5 6"/></symbol>' +
     '<symbol id="icon-group" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="4.5" cy="10.5" r="2.2"/><circle cx="19.5" cy="10.5" r="2.2"/><path d="M6.5 20v-2a5.5 5.5 0 0 1 11 0v2M1.5 18.5V17a3.5 3.5 0 0 1 3.2-3.5M22.5 18.5V17a3.5 3.5 0 0 0-3.2-3.5"/></symbol>' +
     '<symbol id="icon-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>' +

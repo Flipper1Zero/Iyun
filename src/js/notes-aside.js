@@ -6,7 +6,7 @@
   var NAMES = {
     'iyun.golem.v1': 'Saved conversations', 'iyun.sets.v1': 'Study sets', 'iyun.words.v1': 'My words', 'iyun.verbs.score.v1': 'Verb practice score',
     'iyun.plans.v1': 'Study plans', 'iyun.chiddush.v1': 'Chiddushim', 'iyun.tests.v1': 'Tests', 'iyun.worksheets.v1': 'Worksheets', 'iyun.lessons.v1': 'Lessons',
-    'iyun.journal.v1': 'Journal', 'iyun.board.v1': 'Board', 'iyun.board.sources.v1': 'Board sources', 'iyun.bechina.v1': 'Bechina', 'iyun.workspace.flow.v1': 'Flowcharts',
+    'iyun.journal.v1': 'Journal', 'iyun.board.v1': 'Board', 'iyun.board.sources.v1': 'Board sources', 'iyun.boards.v1': 'More boards', 'iyun.bechina.v1': 'Bechina', 'iyun.workspace.flow.v1': 'Flowcharts',
   };
   function el(tag, cls, text) {
     var e = document.createElement(tag);

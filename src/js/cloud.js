@@ -258,7 +258,7 @@
   }
 
   // personal content kept on this device and never uploaded (ai conversations can be long and are private, words and scores are a learner's own), it belongs to one account, on sign-out or account change it is set aside under that account id (iyun.stash.<id>.<key>) and put back when the same account signs in again, nothing is lost and the next person on this browser never sees it (fnd-01)
-  const LOCAL_PRIVATE = ['iyun.golem.v1', 'iyun.sets.v1', 'iyun.recent.clearedAt', 'iyun.words.v1', 'iyun.verbs.score.v1', 'iyun.plans.v1', 'iyun.chiddush.v1', 'iyun.tests.v1', 'iyun.worksheets.v1', 'iyun.lessons.v1', 'iyun.journal.v1', 'iyun.board.v1', 'iyun.board.sources.v1', 'iyun.bechina.v1', 'iyun.workspace.flow.v1', 'iyun.notesync.v1', 'iyun.clashes.v1'];
+  const LOCAL_PRIVATE = ['iyun.golem.v1', 'iyun.sets.v1', 'iyun.recent.clearedAt', 'iyun.words.v1', 'iyun.verbs.score.v1', 'iyun.plans.v1', 'iyun.chiddush.v1', 'iyun.tests.v1', 'iyun.worksheets.v1', 'iyun.lessons.v1', 'iyun.journal.v1', 'iyun.board.v1', 'iyun.board.sources.v1', 'iyun.boards.v1', 'iyun.bechina.v1', 'iyun.workspace.flow.v1', 'iyun.notesync.v1', 'iyun.clashes.v1'];
   const STASH = 'iyun.stash.';
   // every synced localStorage key, the local profile and the owner marker stay on this device
   function keys() {
@@ -474,6 +474,13 @@
       const value = JSON.stringify({ ...b, ...a, sets: a.sets.concat(b.sets.filter((x) => x && !mineById.has(x.id))) });
       // the same set changed on both sides, the account's stays in use and the other copy is kept aside
       return b.sets.some((x) => x && mineById.has(x.id) && mineById.get(x.id) !== JSON.stringify(x)) ? { value, spill: guest } : { value };
+    }
+    // the teaching boards too, and the guest's list is kept aside when not all of them have room
+    if (key === 'iyun.boards.v1' && obj(a) && obj(b) && Array.isArray(a.boards) && Array.isArray(b.boards)) {
+      const mineById = new Map(a.boards.map((x) => [x && x.id, JSON.stringify(x)]));
+      const all = a.boards.concat(b.boards.filter((x) => x && !mineById.has(x.id)));
+      const value = JSON.stringify({ ...b, ...a, boards: all.slice(0, 19) });
+      return all.length > 19 || b.boards.some((x) => x && mineById.has(x.id) && mineById.get(x.id) !== JSON.stringify(x)) ? { value, spill: guest } : { value };
     }
     if (obj(a) && obj(b)) {
       const value = JSON.stringify({ ...b, ...a });

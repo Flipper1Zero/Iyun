@@ -62,6 +62,20 @@ ok(
   (await page.locator('nav.nav a[data-i18n="nav.tools"]').getAttribute('href')) === 'tools.html'
 );
 await page.goto(base + '/tools.html');
+// an icon drawn past the edge of its box is cut off there, the line itself has a width too
+const cut = await page.evaluate(() => {
+  const half = parseFloat(getComputedStyle(document.querySelector('a.tool svg')).strokeWidth) / 2;
+  return [...document.querySelectorAll('symbol[id^=icon-]')].filter((s) => {
+    const v = s.viewBox.baseVal, g = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    g.setAttribute('viewBox', [v.x, v.y, v.width, v.height].join(' '));
+    g.append(...[...s.childNodes].map((n) => n.cloneNode(true)));
+    document.body.append(g);
+    const b = g.getBBox();
+    g.remove();
+    return Math.min(b.x - v.x, b.y - v.y, v.x + v.width - b.x - b.width, v.y + v.height - b.y - b.height) < half - 0.01;
+  }).map((s) => s.id);
+});
+ok('no icon is cut off at its edge', cut.length === 0, cut.join());
 // the tools page moves like the home page, and only when motion is allowed (system setting and the site's own switch)
 {
   const anim = (sel) => page.$eval(sel, (e) => getComputedStyle(e).animationName);

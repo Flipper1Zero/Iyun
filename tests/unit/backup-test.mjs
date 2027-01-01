@@ -41,6 +41,7 @@ const data = (id, text = 'text ' + id) => ({
   'iyun.workspace.flow.v1': J({ ['book:' + id]: [{ id: 'n1', segment: 2, role: '', label: text, parent: null, x: 1, y: 2 }] }),
   'iyun.board.v1': J([{ type: 'label', text, x: 1, y: 1, size: 36, color: '#ffffff' }]),
   'iyun.board.sources.v1': J([{ label: text, url: 'gemara.html?tractate=Berakhot&daf=2a' }]),
+  'iyun.boards.v1': J({ first: 'Shiur', boards: [{ id: 'b' + id, name: text, items: [], sources: [] }] }),
   'iyun.golem.v1': J({ conversations: [{ id, ref: 'daf:2a', label: text, created: 1, turns: [{ q: 'What?', a: 'This.', at: 1 }] }] }),
 });
 const file = (s) => B.parse(J(B.make(s, m, now).file));
@@ -52,10 +53,18 @@ check('every private key is in the backup, except the bookkeeping ones', () => {
   assert.deepEqual(B.keys(m).sort(), list.filter((k) => !books.includes(k)).sort());
   assert.deepEqual(Object.keys(data('a')).sort(), B.keys(m).sort());
 });
+check('the name of the first board comes along, a damaged list of boards does not stop the rest', () => {
+  const to = store();
+  B.restore(to, m, file(store(data('a'))));
+  assert.equal(m.board.boards(to)[0].name, 'Shiur');
+  const odd = file(store(data('a')));
+  odd.keys['iyun.boards.v1'] = null;
+  assert.equal(by(B.restore(store(), m, odd)).Lessons.added, 1);
+});
 check('an empty browser gets every tool back, and each tool reads it', () => {
   const from = store(data('a')), to = store();
   const report = B.restore(to, m, file(from));
-  assert.equal(report.length, 14);
+  assert.equal(report.length, 15);
   assert(report.every((r) => r.added === 1 && !r.bad && !r.full && !r.kept), J(report));
   assert.equal(m.lesson.load(to)[0].title, 'text a');
   assert.equal(m.plans.load(to)[0].tractate, 'Berakhot');
