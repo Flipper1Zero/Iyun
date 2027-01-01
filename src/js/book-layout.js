@@ -122,7 +122,7 @@
   // loads one commentary for this section and adds it under each row that has text for it, commentary is optional, so a failed load is ignored
   function addCommentary(rows, item, spec, myGen) {
     if (!spec.title || item.i == null) return;
-    lib.commentaryChapter(spec.title, item.i).then(
+    return lib.commentaryChapter(spec.title, item.i).then(
       function (rec) {
         if (myGen !== gen) return;
         var node = rec.he;
@@ -175,6 +175,7 @@
     if (!verses.length) return; // already laid out, or still loading
     var fmt = formatOf(rec),
       myGen = ++gen;
+    root.classList.remove('settling');
     document.body.dataset.format = fmt;
     document.body.dataset.family = familyOf(rec);
     renderHeading(rec);
@@ -283,15 +284,18 @@
     });
   }
   // adds the targum (tanakh only) and the main commentary under the rows, both need the outline item's chapter index (item.i) to find the matching chapter in the commentary file
+  var settled = '';
   function addCommentaries(rows, fmt, myGen) {
     var item = B.outline.filter(function (o) {
       return o.id === B.section;
     })[0];
     if (!item || item.i == null) return;
     var tg = fmt === 'chumash' ? pickTargum(B.canonical) : null,
-      cm = pickCommentary(fmt, B.canonical);
+      cm = pickCommentary(fmt, B.canonical),
+      place = B.canonical + ' ' + B.section,
+      targum;
     if (tg)
-      addCommentary(
+      targum = addCommentary(
         rows,
         item,
         {
@@ -302,6 +306,16 @@
         },
         myGen
       );
+    // the targum makes the verses beside it wrap and move, so a new section is shown once it is in place, or after a moment when it is slow. only the first time, b/c hidden words would lose the focus when the nikud is switched
+    if (targum && place !== settled) {
+      root.classList.add('settling');
+      var show = function () {
+        if (myGen === gen) root.classList.remove('settling');
+      };
+      targum.then(show);
+      setTimeout(show, 800);
+    }
+    settled = place;
     if (cm) {
       var name = commentator(cm);
       addCommentary(

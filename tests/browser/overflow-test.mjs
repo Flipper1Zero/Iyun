@@ -140,7 +140,7 @@ try {
       const daf = document.querySelector('.daf').getBoundingClientRect();
       return {
         floating: shown(
-          '.markbar,.xlation,.page-rail,.chipus-fab,.fab-apps,.quick-toggle,#mobilePrev,#mobileNext,.pane-tabs,.mobile-amud'
+          '.markbar,.xlation,.page-rail,.quick-toggle,#mobilePrev,#mobileNext,.pane-tabs,.mobile-amud'
         ),
         words: shown('.w'),
         width: Math.round(daf.width),

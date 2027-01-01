@@ -524,3 +524,7 @@ body[data-format='error'] #bookText { text-align: center; }
   body[data-book-view=he] .mg-block .bk-he, body[data-book-view=line] .mg-block .bk-he { grid-column:1; }
   body:is([data-book-view=he],[data-book-view=line]) .mg-block .bk-row.no-he .bk-en { grid-column:1; }
 }
+
+@media screen {
+  #bookText.settling { visibility:hidden; }
+}

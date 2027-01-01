@@ -126,7 +126,6 @@
     }
     panel.hidden = true;
     currentTool = null;
-    if ($('chipusFab')) $('chipusFab').setAttribute('aria-pressed', 'false');
     window.IYUN_PUNCTUATE_CHAR = undefined;
     if (wasOpen && returnFocus === true) $('appsToggle').focus();
   }
@@ -160,7 +159,6 @@
     closeDrawer();
     currentTool = id;
     panel.dataset.studyTool = id;
-    if ($('chipusFab')) $('chipusFab').setAttribute('aria-pressed', id === 'chipus' ? 'true' : 'false');
     var app = apps.filter(function (item) {
       return item[0] === id;
     })[0];
@@ -212,11 +210,6 @@
     else if (id === 'networks') renderNetworks();
   }
   window.IYUN_OPEN_TOOL = openTool;
-  $('chipusFab')?.addEventListener('click', function () {
-    // a second press closes the search again
-    if (currentTool === 'chipus' && !panel.hidden) closeTool(false);
-    else openTool('chipus');
-  });
   // ?tool=<id> lets the home page and book browser open a specific tool directly
   var requestedTool = new URLSearchParams(window.location.search).get('tool');
   if (

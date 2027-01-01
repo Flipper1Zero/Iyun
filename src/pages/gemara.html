@@ -96,6 +96,23 @@
           >Sign up</a
         >
         <button
+          class="top-ico reader-tools-btn"
+          id="appsToggle"
+          type="button"
+          title="Study tools"
+          aria-label="Study tools"
+          aria-expanded="false"
+          aria-controls="appsDrawer"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span class="reader-tools-label" data-i18n="nav.tools">Study tools</span>
+        </button>
+        <button
           class="top-ico"
           id="searchBtn"
           title="Search the tractate (⌘/Ctrl-K)"
@@ -346,35 +363,6 @@
           title="Argument map and markup, on or off (S)"
         >
           <span class="fab-glyph" aria-hidden="true">A</span><span class="fab-label">Map</span>
-        </button>
-        <button class="chipus-fab" id="chipusFab" type="button" title="Search this daf" aria-label="Search this daf" aria-pressed="false">
-          <svg
-            viewBox="0 0 28 28"
-            width="24"
-            height="24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="7.5" />
-            <path d="m18 18 6 6" />
-          </svg>
-        </button>
-        <button
-          class="fab-apps"
-          id="appsToggle"
-          title="Apps"
-          aria-label="Apps"
-          aria-expanded="false"
-          aria-controls="appsDrawer"
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-            <rect x="3" y="3" width="7" height="7" rx="1.5" />
-            <rect x="14" y="3" width="7" height="7" rx="1.5" />
-            <rect x="3" y="14" width="7" height="7" rx="1.5" />
-            <rect x="14" y="14" width="7" height="7" rx="1.5" />
-          </svg>
         </button>
       </main>
 
@@ -741,8 +729,8 @@
     </div>
 
     <div class="apps-shade" id="appsShade" hidden></div>
-    <aside class="apps-drawer" id="appsDrawer" aria-label="Apps" hidden>
-      <h2>Apps <button id="appsClose" aria-label="Close apps">✕</button></h2>
+    <aside class="apps-drawer" id="appsDrawer" aria-label="Study tools" hidden>
+      <h2>Study tools <button id="appsClose" aria-label="Close study tools">✕</button></h2>
       <div id="appsList"></div>
     </aside>
     <aside class="tool-panel" id="toolPanel" aria-label="Study tool" hidden>

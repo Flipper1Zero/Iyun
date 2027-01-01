@@ -1026,22 +1026,38 @@ try {
     await ctx.close();
   }
 
-  console.log('Search button: closes on a second press, sits beside Apps');
-  {
-    const { page, ctx } = await open(DAF, 1280, 800);
-    await page.waitForTimeout(600);
-    await page.click('#chipusFab');
-    const open1 = await page.evaluate(() => !document.getElementById('toolPanel').hidden);
-    const pressed = await page.getAttribute('#chipusFab', 'aria-pressed');
-    await page.click('#chipusFab');
-    const open2 = await page.evaluate(() => !document.getElementById('toolPanel').hidden);
-    const box = await page.evaluate(() => {
-      const a = document.querySelector('.chipus-fab').getBoundingClientRect();
-      const b = document.querySelector('.fab-apps').getBoundingClientRect();
-      return { left: a.left, apps: b.left, right: a.right, bottom: a.bottom, apBottom: b.bottom };
+  console.log('Daf reader: study tools are in the top bar');
+  for (const w of [1280, 390, 320]) {
+    const { page, ctx } = await open(DAF, w, 800);
+    const r = await page.evaluate(() => {
+      const box = (e) => e.getBoundingClientRect(), b = box(document.getElementById('appsToggle')), bar = box(document.querySelector('.topbar'));
+      const shown = [...document.querySelectorAll('.topbar :is(a, button)')].filter((e) => e.getClientRects().length).map(box);
+      return { inBar: b.top >= bar.top && b.bottom <= bar.bottom, label: document.querySelector('.reader-tools-label').getClientRects().length > 0,
+        fits: shown.every((x) => x.left >= 0 && x.right <= innerWidth), apart: shown.every((x, i) => shown.every((y, k) => i === k || x.right <= y.left + 1 || y.right <= x.left + 1)) };
     });
-    ok('the search button opens the panel and a second press closes it', open1 && pressed === 'true' && !open2, JSON.stringify({ open1, pressed, open2 }));
-    ok('the search button sits beside the Apps button, not at the left edge', box.left > 400 && box.right <= box.apps, JSON.stringify(box));
+    ok('the button is in the bar, and nothing in the bar overlaps, at ' + w + ' px', r.inBar && r.fits && r.apart && r.label === (w > 1100), JSON.stringify(r));
+    await page.click('#appsToggle');
+    await page.click('#appsList button:has-text("Search this daf")');
+    ok('the daf search opens from it at ' + w + ' px', (await page.textContent('#toolTitle')) === 'Search' && (await page.isVisible('#toolPanel')));
+    await page.click('#toolClose');
+    ok('closing the tool gives the focus back to the button at ' + w + ' px', await page.evaluate(() => document.activeElement.id === 'appsToggle'));
+    await ctx.close();
+  }
+
+  console.log('Book reader on a phone: one row of tools, the rest behind More');
+  {
+    const { page, ctx } = await open('/book.html?name=Genesis&category=Tanakh&ref=1', 390, 844);
+    await page.waitForSelector('#commentToggle:visible');
+    const rows = () => page.evaluate(() => new Set([...document.querySelectorAll('.reader-tools > *')].filter((e) => e.getClientRects().length).map((e) => Math.round(e.getBoundingClientRect().top))).size);
+    ok('the tools take one row', (await rows()) === 1 && (await page.isHidden('#citeBtn')), String(await rows()));
+    await page.click('#moreTools');
+    ok('More shows the others', (await page.isVisible('#citeBtn')) && (await page.isVisible('#printBtn')) && (await page.getAttribute('#moreTools', 'aria-expanded')) === 'true');
+    await page.click('#moreTools');
+    ok('and puts them away again', await page.isHidden('#citeBtn'));
+    await page.waitForSelector('.bk-comm.tg', { state: 'attached' });
+    ok('the text shows once the targum is in place', !(await page.locator('#bookText.settling').count()) && (await page.isVisible('.bk-row')));
+    await page.setViewportSize({ width: 1280, height: 800 });
+    ok('a wide window shows them all without More', (await page.isVisible('#citeBtn')) && (await page.isHidden('#moreTools')));
     await ctx.close();
   }
 
@@ -1049,7 +1065,7 @@ try {
   for (const w of [390, 600]) {
     const { page, ctx } = await open(DAF, w, 844);
     const r = await page.evaluate(() => {
-      const fab = document.querySelector('.chipus-fab').getBoundingClientRect();
+      const fab = document.getElementById('appsToggle').getBoundingClientRect();
       const t = document.querySelector('.xl-text');
       const range = document.createRange();
       range.selectNodeContents(t);

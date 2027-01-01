@@ -60,23 +60,6 @@
   background: none;
   cursor: pointer;
 }
-/* floating buttons */
-.chipus-fab {
-  position: fixed;
-  z-index: 25;
-  left: 15px;
-  top: 44%;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: 50%;
-  color: #fff;
-  background: #0788e8;
-  font-size: 20px;
-  cursor: pointer;
-  box-shadow: 0 2px 8px #0002;
-}
-/* the argument map switch keeps the left edge that the search button left (gemara.css styles it) */
 /* page rail and search overlay */
 .page-rail {
   position: fixed !important;
@@ -121,17 +104,9 @@ body:not(.control-hidden) .page-rail {
   .topbar .reader-divider {
     display: none;
   }
-  .chipus-fab {
-    top: auto;
-    bottom: 70px;
-  }
   .page-rail {
     display: none !important;
   }
-}
-.chipus-fab {
-  display: grid;
-  place-items: center;
 }
 .reader-library .progress-mini {
   display: block;

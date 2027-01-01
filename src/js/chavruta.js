@@ -33,46 +33,20 @@
   if (!cloud) return;
 
   // sign-in gate, it covers the app until the user can use it
-  function showGate(message, withForm) {
+  function showGate(message, withLinks) {
     $('gate').hidden = false;
     $('app').hidden = true;
     $('gateMsg').textContent = message;
-    $('authForm').hidden = !withForm;
+    $('authLinks').hidden = !withLinks;
   }
-  var signup = false;
-  function paintAuth() {
-    $('authTitle').textContent = signup ? 'Create an account' : 'Sign in';
-    $('nameRow').hidden = !signup;
-    $('ageRow').hidden = !signup;
-    $('aAge').required = signup;
-    $('aSubmit').textContent = signup ? 'Create account' : 'Sign in';
-    $('aSwitch').textContent = signup ? 'I already have an account' : 'Create an account';
-    // password managers use this hint to decide whether to offer a saved or a new password
-    $('aPw').autocomplete = signup ? 'new-password' : 'current-password';
-  }
-  $('aSwitch').addEventListener('click', function () {
-    signup = !signup;
-    paintAuth();
-  });
-  $('authForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var msg = $('aMsg');
-    msg.textContent = 'One moment…';
-    $('aSubmit').disabled = true;
-    var p = signup
-      ? cloud.signUp(
-          $('aName').value.trim(),
-          $('aEmail').value.trim(),
-          $('aPw').value,
-          $('aAge').checked
-        )
-      : cloud.signIn($('aEmail').value.trim(), $('aPw').value);
-    p.then(function () {
-      // reload so the whole page starts over as a signed-in user
-      location.reload();
-    }).catch(function (err) {
-      msg.textContent = err.message;
-      $('aSubmit').disabled = false;
+  // the one sign-in form is on the home page, it reads this to come back here with the invite still in the address
+  ['chavSignIn', 'chavSignUp'].forEach(function (id) {
+    $(id).addEventListener('click', function () {
+      try {
+        sessionStorage.setItem('iyun.signin.next', 'chavruta.html' + location.search);
+      } catch (e) {
+        // without storage the person lands on the home page, signed in
+      }
     });
   });
 
@@ -640,7 +614,6 @@
           : 'Sign in to study with others. Reading and notes never need an account.',
         true
       );
-      paintAuth();
       return;
     }
     $('gate').hidden = true;

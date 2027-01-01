@@ -11,13 +11,13 @@ Where the work after the 30 December release stands: the library, the daf margin
 
 ## Baseline
 
-Live and main: `0fc8facc`, the merge of #366, deployed 2026-12-31 with run 53054677471 after the owner approved it. Release `9b4850ca9234`, service worker v529, 10,252 files. Before it: `7f6988d3`.
+Live and main: `60cc46ea`, the merge of #389, deployed 2027-01-01 with run 53088871297 after the owner approved it. Service worker v538, 10,275 files. Before it: `0fc8facc` (run 53054677471) and `7f6988d3`.
 
-- The rights manifest ships 2,410 records, 147 books and Tamid's daf texts are withheld and one English text. The library lists 2,374 titles, 2,125 before.
-- Checked on the live site: every title file answers, flags as before with the AI off, the upload route is closed, the pages at desktop and phone width, offline reading, and the opening words of eight commentaries on their lines.
+- The library lists 2,397 titles, 2,374 before. 147 books and Tamid's daf texts are withheld and one English text.
+- Checked on the live site: the flags as before with the AI off, the upload route closed, the new commentaries and drawings, and the pages at desktop and phone width.
 - Not done: nobody who knows the texts has looked at the new books or the placed comments, and no real phone was used.
 
-Faults marked below as live were on `7f6988d3` and this release fixes them. New work starts from this main, "in #366" below means merged and live.
+Faults marked below as live were on `7f6988d3` and are fixed. New work starts from this main. "In #366" below means merged and live, whatever the last column still asks for.
 
 ## Work
 
@@ -40,7 +40,7 @@ Faults marked below as live were on `7f6988d3` and this release fixes them. New 
 | The same for all 37 tractates | #383 at `5eaf3992`, in #366, off by default | 340 checks with a stand-in, no real model asked | Owner review |
 | The assistant is called Leviathan | #380 at `6c13aa52`, in #366. The owner decided the name | 9 of 9 passed. A second agent found no faults. Routes, storage keys, settings and file names keep the old word | Owner review |
 | Shiur player, made-up sample only | #365 at `6e9aa9c2`, in #366, off by default | 9 of 9 passed. The sample's word keys match a full build. [Evaluation](SHIUR-EVALUATION.md) | Owner review. Upload, queue and storage wait for permission, consent and review rules |
-| All drafts #360 to #385 joined | #366. The owner asked for #380 to #385 to be joined on 2026-12-31 | 2,410 books and 10,230 files in the production build. The suites of each draft pass on the joined branch. Joining showed that 43 volumes of glosses on the Rif would have gone back beside single lines, fixed there and now tested | Deployed. A look by someone who knows the texts and a real phone. The single drafts are still open, the owner decides about closing them |
+| All drafts #360 to #385 joined | #366. The owner asked for #380 to #385 to be joined on 2026-12-31 | 2,410 books and 10,230 files in the production build. The suites of each draft pass on the joined branch. Joining showed that 43 volumes of glosses on the Rif would have gone back beside single lines, fixed there and now tested | Deployed. A look by someone who knows the texts and a real phone. The single drafts are closed |
 | Golem evaluation | #368 at `686d4816`, in #366 | 9 of 9 passed. No real model measured | A model on a tester's computer |
 | Study sets kept at sign-in | #369 at `ffaa8dd3`, in #366 | 9 of 9 passed. **The live site loses sets made signed out** | Owner review |
 | Research registry and task queue | #370, in #366 | 9 of 9 passed at `c09ea78e`, only the queue changed since. 2,188 candidates, each with a disposition | Owner review |
@@ -54,9 +54,9 @@ Faults marked below as live were on `7f6988d3` and this release fixes them. New 
 | Learned chapters | #378 at `973e8db5`, on top of #376, in #366 | A second agent found no fault in it. 7 unit and 13 browser checks pass locally, 9 of 9 hosted. **The live site can set the pages of Brachot to 9** when Mishnah Brachot loads late, fixed here | Owner review |
 | Search in Tanach and Mishnah | #379 at `6d380937`, in #366 | A second agent found two faults, both fixed: an invisible character hid ירושלם and לא תרצח, and a lost connection lost matches. 22 unit, 20 browser and 91 Talmud search checks pass locally, 9 of 9 hosted | Owner review. English translations not done |
 | Strokes of two tabs, saved copies offline, words by keyboard | #386, merged as `cba01e8a` | A second agent found four faults, all fixed. 9 of 9 hosted | Not deployed |
-| Shach, Taz, Beit Shmuel and Chelkat Mechokek | #387, merged as `0e9e7736` | 15,077 of 15,080 comments of five books stand at their marks. 9 of 9 hosted | Not deployed. No human text review |
-| 17 more commentaries on the Shulchan Aruch | #388, draft | A second agent compared the Hebrew with the source editions word for word | Owner review. Some could still be placed by line, Q-40 |
-| Drawings inside the editions | #389, draft, on #388 | A second agent matched 601 of 601 picture tags and found four faults, all fixed | Owner review. 104 drawings are not in the files |
+| Shach, Taz, Beit Shmuel and Chelkat Mechokek | #387, merged as `0e9e7736` | 15,077 of 15,080 comments of five books stand at their marks. 9 of 9 hosted | Live. No human text review |
+| 17 more commentaries on the Shulchan Aruch | #388, merged as `3427b044` | A second agent compared the Hebrew with the source editions word for word | Live. Some could still be placed by line, Q-40 |
+| Drawings inside the editions | #389, merged as `60cc46ea` | A second agent matched 601 of 601 picture tags and found four faults, all fixed | Live. 104 drawings are not in the files |
 
 The conflicts between these drafts are resolved in #366. #364 and #363 both change the margin importer.
 

@@ -152,25 +152,10 @@
           Study with a partner or a group: private groups, live messages, and following someone
           through a text.
         </p>
-        <form id="authForm" class="card" hidden>
-          <h2 id="authTitle" style="font-size: 1.17em">Sign in</h2>
-          <div id="nameRow" hidden>
-            <label for="aName">Name</label><input id="aName" type="text" autocomplete="name" />
-          </div>
-          <label id="ageRow" class="small" hidden
-            ><input type="checkbox" id="aAge" /> I am 13 or older, or my teacher set this up for me
-            with my school’s or a parent’s permission (see the
-            <a href="terms.html#groups">terms</a>).</label
-          ><label for="aEmail">Email</label
-          ><input id="aEmail" type="email" autocomplete="email" required />
-          <label for="aPw">Password (8+ characters)</label
-          ><input id="aPw" type="password" autocomplete="current-password" required minlength="8" />
-          <p>
-            <button class="btn" type="submit" id="aSubmit">Sign in</button>
-            <button class="btn secondary" type="button" id="aSwitch">Create an account</button>
-          </p>
-          <p id="aMsg" class="small" role="status"></p>
-        </form>
+        <p id="authLinks" hidden>
+          <a class="btn" id="chavSignIn" href="index.html#signin" data-i18n="nav.signin">Sign in</a>
+          <a class="btn secondary" id="chavSignUp" href="index.html#signup" data-i18n="nav.signup">Sign up</a>
+        </p>
       </div>
       <div id="app" class="chav" hidden>
         <aside aria-label="Groups">

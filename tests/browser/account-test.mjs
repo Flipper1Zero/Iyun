@@ -173,6 +173,35 @@ try {
   const thanked = await page.waitForFunction(() => /Sent/.test(document.getElementById('contactStatus').textContent), null, { timeout: 5000 }).then(() => true, () => false);
   ok('a message is sent and thanked', answered && thanked);
   ok('the footer links to the contact page on every page', (await page.locator('.foot a[href="contact.html"]').count()) === 1);
+  // the chavruta page sends people to this form and an invite is not lost on the way
+  {
+    const guest = await browser.newContext({ serviceWorkers: 'block' }), g = await guest.newPage();
+    await g.goto(BASE + '/chavruta.html?join=abc-123');
+    await g.click('#chavSignUp');
+    await g.waitForSelector('#accountDialog:not([hidden])');
+    ok('signing up from the chavruta page opens the sign-up form', await g.isVisible('#accountName'));
+    await g.fill('#accountName', 'Invited Person');
+    await g.fill('#accountEmail', 'invited@example.test');
+    await g.fill('#accountPassword', 'correct horse battery');
+    await g.check('#accountAge');
+    const joined = g.waitForRequest((r) => /\/api\/rooms\/join/.test(r.url()), { timeout: 15000 }).then((r) => r.postData() || '', () => '');
+    await g.click('#accountSubmit');
+    await g.waitForSelector('#app:not([hidden])', { timeout: 15000 });
+    ok('and comes back to it, signed in', new URL(g.url()).pathname === '/chavruta.html');
+    ok('with the invite still used', (await joined).includes('abc-123'), await joined);
+    await guest.close();
+    const other = await browser.newContext({ serviceWorkers: 'block' }), o = await other.newPage();
+    await o.goto(BASE + '/index.html');
+    await o.evaluate(() => sessionStorage.setItem('iyun.signin.next', 'https://example.test/chavruta.html'));
+    await o.evaluate(() => { location.hash = '#signin'; });
+    await o.fill('#accountEmail', 'invited@example.test');
+    await o.fill('#accountPassword', 'correct horse battery');
+    await o.click('#accountSubmit');
+    await o.waitForFunction(() => localStorage.getItem('iyun-ui-user'), null, { timeout: 8000 });
+    await o.waitForTimeout(1000);
+    ok('an address of another site is not followed after signing in', o.url().startsWith(BASE));
+    await other.close();
+  }
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 } finally {
