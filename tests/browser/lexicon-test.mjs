@@ -582,6 +582,39 @@ try {
     await page.waitForTimeout(800);
     const text = await page.$eval('.lex-card', (c) => c.innerText);
     if (mode === 'data') {
+      // the same with the keyboard: one tab stop in the text, arrows by word, enter opens the card
+      const at = () => page.evaluate(() => document.activeElement?.dataset?.segment + ':' + document.activeElement?.dataset?.word);
+      await page.keyboard.press('Escape');
+      ok('the text has one tab stop', (await page.locator('.bk-he .word[tabindex="0"]').count()) === 1);
+      ok('and only that word is called a button', (await page.locator('.bk-he .word[role="button"]').count()) === 1);
+      await page.locator('.bk-he .word[tabindex="0"]').focus();
+      const line = await page.evaluate(() => window.IYUN_BOOK.active);
+      await page.keyboard.press('ArrowRight');
+      ok('the right arrow goes back a word', (await at()) === '0:0', await at());
+      await page.keyboard.press('ArrowLeft');
+      ok('the left arrow goes on a word and stays on the line', (await at()) === '0:1' && (await page.evaluate(() => window.IYUN_BOOK.active)) === line, await at());
+      await page.keyboard.press('Enter');
+      ok('enter opens the dictionary and goes into it', await page.waitForFunction(() => document.activeElement?.classList.contains('lex-close'), null, { timeout: 8000 }).then(() => true, () => false));
+      await page.keyboard.press('Escape');
+      ok('escape closes it and goes back to the word', (await page.locator('.lex-card').isHidden()) && (await at()) === '0:1', await at());
+      // closed while the grammar is still on its way
+      await page.evaluate(() => {
+        const real = window.IYUN_OSHB_CARD.fill;
+        window.IYUN_OSHB_CARD.fill = (c, w, s) => new Promise((r) => setTimeout(r, 700)).then(() => real(c, w, s)).finally(() => { window.IYUN_OSHB_CARD.fill = real; window.lateFill = true; });
+      });
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => document.activeElement?.classList.contains('lex-close'));
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => window.lateFill);
+      ok('a card closed early does not open again', (await page.locator('.lex-card').isHidden()) && (await at()) === '0:1', await at());
+      await page.evaluate(() => document.getElementById('vowels').click());
+      await page.evaluate(() => document.querySelector('.bk-he .word[tabindex="0"]').focus());
+      await page.evaluate(() => document.getElementById('vowels').dispatchEvent(new Event('change', { bubbles: true })));
+      await page.waitForTimeout(200);
+      ok('the place is kept when the text is drawn again', (await at()) === '0:1', await at());
+      await page.keyboard.press('Enter');
+      await page.waitForSelector('.lex-card:not([hidden])');
+      await page.waitForSelector('.lex-gram', { timeout: 8000 }).catch(() => {});
       ok(
         'the grammar part names the form of the tapped word',
         /Grammar of this word/.test(text) &&

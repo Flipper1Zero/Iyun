@@ -363,6 +363,48 @@ console.log('Integrity: checksums, verify and repair (MED-06)');
   packs = Packs.makePacks({ caches, fetch: net.fetch, base: BASE, crypto: webcrypto });
   await packs.download('Meilah');
   ok('a version 1 list without checksums still downloads (size check only)', (await packs.verify('Meilah')).ok);
+  // case 8, no connection and no list: a saved copy can still be checked and removed
+  const cut = async () => { throw new TypeError('Failed to fetch'); };
+  const offline = (c) => Packs.makePacks({ caches: c, fetch: cut, base: BASE, crypto: webcrypto });
+  caches = fakeCaches();
+  await Packs.makePacks({ caches, fetch: serve(), base: BASE, crypto: webcrypto }).download('Tamid');
+  const kept = await caches.open(Packs.CACHE);
+  ok('with no connection a good copy verifies', (await offline(caches).verify('Tamid')).ok);
+  await kept.put(BASE + 'gemara.js', new Response('Z'.repeat(20)));
+  v = await offline(caches).verify('Tamid');
+  ok('and a damaged one is found', v.corrupt.map((f) => f.url).join() === 'gemara.js', JSON.stringify(v));
+  const infoAt = (await kept.keys()).map((k) => k.url).find((u) => !/texts|gemara/.test(u));
+  const older = await (await kept.match(infoAt)).json();
+  delete older.check;
+  await kept.put(infoAt, new Response(JSON.stringify(older)));
+  err = null;
+  try { await offline(caches).verify('Tamid'); } catch (e) { err = e; }
+  ok('a copy saved before this asks for a connection', err && /Connect to the internet/.test(err.message), err && err.message);
+  await offline(caches).remove('Tamid');
+  ok('removing the last one leaves nothing', !(await kept.keys()).length, (await kept.keys()).map((k) => k.url).join());
+  caches = fakeCaches();
+  packs = Packs.makePacks({ caches, fetch: net.fetch, base: BASE, crypto: webcrypto });
+  await packs.download('Meilah');
+  await packs.download('Tamid');
+  // a release changes a shared file, saving one title brings the new one in for both
+  {
+    const old = body['gemara.js'], two = { ...mk().tractates, Meilah: { files: [{ url: 'texts/daf/meilah.json', bytes: 50, sha256: sha('M'.repeat(50)) }], bytes: 50 } };
+    const site = (c) => Packs.makePacks({ caches: c, base: BASE, crypto: webcrypto, fetch: async (url) => (url.replace(BASE, '').startsWith('texts/packs.json') ? new Response(JSON.stringify(mk({ tractates: two }))) : serve({ 'texts/daf/meilah.json': 'M'.repeat(50) })(url)) });
+    const c = fakeCaches();
+    await site(c).download('Tamid');
+    body['gemara.js'] = 'N'.repeat(20);
+    await site(c).download('Meilah');
+    ok('after a release the other saved copy still checks clean with no connection', (await offline(c).verify('Tamid')).ok && (await offline(c).verify('Meilah')).ok);
+    const st = await c.open(Packs.CACHE);
+    await st.put(BASE + 'gemara.js', new Response('Z'.repeat(20)));
+    body['gemara.js'] = 'P'.repeat(20);
+    await site(c).repair('Meilah');
+    ok('and after the other one was repaired', (await offline(c).verify('Tamid')).ok);
+    body['gemara.js'] = old;
+  }
+  await offline(caches).remove('Meilah');
+  const rest = await caches.open(Packs.CACHE);
+  ok('removing one of two keeps the files the other needs', !(await rest.match(BASE + 'texts/daf/meilah.json')) && !!(await rest.match(BASE + 'gemara.js')) && !!(await rest.match(BASE + 'texts/daf/tamid.json')));
 }
 
 console.log('The built pack list');
@@ -542,6 +584,15 @@ try {
   ok(
     'offline, the Gemara text is on the page',
     ((await page.textContent('#colMain')) || '').trim().length > 50
+  );
+  ok(
+    'offline, the saved copy can still be checked and removed',
+    await page
+      .waitForFunction(() => {
+        const slot = document.querySelector('#packSlot .pack-control');
+        return slot && !slot.hidden && /Remove/.test(slot.querySelector('.pack-button').textContent);
+      }, null, { timeout: 8000 })
+      .then(() => true, () => false)
   );
   await page.goto(SITE + '/gemara.html?tractate=Meilah&daf=2a');
   await page.waitForTimeout(1500);
