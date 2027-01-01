@@ -293,11 +293,17 @@ try {
 
   console.log('Reader workspace');
   {
-    const { ctx, page, errors } = await openDaf('markup');
-    await page.click('#toolClose');
-    await page.click('#controlToggle');
-    await page.click('#ccMore > summary');
-    await page.click('#ccWorkspace > summary');
+    // the daf reader's card does not carry these, the book reader's panel does
+    const daf = await openDaf('markup');
+    ok('the daf reader has no workspace part and no pinned row', (await daf.page.locator('.reader-workspace-settings, .workspace-pinned').count()) === 0);
+    await daf.ctx.close();
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 860 }, acceptDownloads: true });
+    const page = await ctx.newPage(),
+      errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.goto(BASE + '/book.html?name=Bereishit&category=Tanach&ref=1');
+    await page.waitForSelector('.bk-he .word, #bookText .word', { timeout: 30000 });
+    if (!(await page.isVisible('#controls'))) await page.click('#settingsToggle');
     const section = '.reader-workspace-settings';
     await page.locator(section + ' .workspace-pin-options label:has-text("Markup") input').evaluate((e) => e.click());
     await page.locator(section + ' .workspace-pin-options label:has-text("Media") input').evaluate((e) => e.click());

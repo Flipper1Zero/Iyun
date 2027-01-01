@@ -51,8 +51,10 @@
     });
     return b;
   }
+  // the owner asked for no draft or review sign anywhere in the reader (jan 1), so no chip is put on the page, state() and open() stay for the code that asks
+  var SHOW_CHIPS = false;
   function mount() {
-    if (chips.length) return;
+    if (chips.length || !SHOW_CHIPS) return;
     var amud = document.getElementById('mobileAmud');
     var prev = document.getElementById('mobilePrev');
     if (amud && prev) {

@@ -1,4 +1,3 @@
-/* the daf reader (gemara.html), lays the page out like the vilna edition, with the gemara in the middle and rashi and tosafot on the sides, a palette lets readers mark words, and a strip under the page shows the translation one phrase at a time, daf data comes from daf-loader.js */
 
 (function () {
   'use strict';
@@ -15,9 +14,6 @@
   var LS_PREF = 'iyun.daf.prefs.v4';
   var LS_MARK = 'iyun.daf.marks.v4';
 
-  // what the reader's own control files (reader-settings.js, reader-controls.js, reader-select.js) and this one share, whichever runs first makes it
-  var UI = (window.IYUN_UI = window.IYUN_UI || {});
-  UI.off = UI.off || {};
   // reader preferences, merged over whatever was saved last time
   var prefs = Object.assign(
     {
@@ -186,15 +182,10 @@
     writeStored(LS_MARK, allMarks);
     offerExport();
   }
-  // the draft download is for a reader who has marked this daf; for anyone else it only led to a message about unmarked words
+  // the draft download is not offered in the reader any more, the owner asked for no draft sign there and the prototype took the button out
   function offerExport() {
-    var b = $('exportMarkup'),
-      mk = currentMarks(),
-      seeded = mk.__seeded || {};
-    if (b)
-      b.hidden = !Object.keys(mk).some(function (k) {
-        return k.slice(0, 2) !== '__' && mk[k] !== seeded[k];
-      });
+    var b = $('exportMarkup');
+    if (b) b.hidden = true;
   }
   function $(id) {
     return document.getElementById(id);
@@ -792,7 +783,7 @@
   function twMarginNotes() {
     var name = D.masechetEn === 'Berachot' ? 'Berakhot' : D.masechetEn;
     var key = name + ' ' + D.dafEn;
-    if (gilyon.key === key) return UI.off.gilyon ? [] : gilyon.items || [];
+    if (gilyon.key === key) return window.ccOff && window.ccOff.gilyon ? [] : gilyon.items || [];
     gilyon.key = key;
     gilyon.items = null;
     if (window.IYUN_GILYON)
@@ -803,16 +794,16 @@
       });
     return [];
   }
-  UI.redraw = function () { renderDaf(); };
-  UI.dafList = function () { return DAFS.map(function (d) { return d.dafEn || d.id; }); };
-  UI.goTo = function (i) { loadDaf(i); };
-  UI.current = function () { return curIdx; };
+  window.ccRedraw = function () { renderDaf(); };
+  window.ccDafList = function () { return DAFS.map(function (d) { return d.dafEn || d.id; }); };
+  window.ccGoIdx = function (i) { loadDaf(i); };
+  window.ccCurIdx = function () { return curIdx; };
   var rish = { key: '', items: [] };
   // Rabbeinu Chananel and Rav Nissim Gaon for this amud (the printed margin beside Ein Mishpat), [] while they load (the layout is drawn again when they arrive) and when there are none
   function twRishonim() {
     var name = D.masechetEn === 'Berachot' ? 'Berakhot' : D.masechetEn;
     var key = name + ' ' + D.dafEn;
-    if (rish.key === key) return UI.off.rish ? [] : rish.items;
+    if (rish.key === key) return window.ccOff && window.ccOff.rish ? [] : rish.items;
     rish.key = key;
     rish.items = [];
     if (window.IYUN_GILYON && window.IYUN_GILYON.loadRishonim)
@@ -828,7 +819,7 @@
   function twEin() {
     var name = D.masechetEn === 'Berachot' ? 'Berakhot' : D.masechetEn;
     var key = name + ' ' + D.dafEn;
-    if (ein.key === key) return UI.off.ein ? null : ein.data;
+    if (ein.key === key) return window.ccOff && window.ccOff.ein ? null : ein.data;
     ein.key = key;
     ein.data = null;
     if (window.IYUN_EIN_MISHPAT)
@@ -1389,8 +1380,8 @@
       b.appendChild(el('span', 'chip'));
       b.appendChild(document.createTextNode(cat.label));
       b.addEventListener('click', function () {
-        // a chip shows its role across the daf, marking words by hand starts in the markup tool (UI.markAs)
-        if (UI.roleFocus) UI.roleFocus(cat.id);
+        // tapping the chip thats already armed turns marking off
+        if (window.ccRoleFocus) window.ccRoleFocus(cat.id);
       });
       R.mbCats.appendChild(b);
     });
@@ -1399,30 +1390,24 @@
   }
   function setActiveCat(id) {
     if (id && activeHl) setActiveHl(null);
-    prefs.activeCat = id || null;
+    prefs.activeCat = null;
     savePrefs();
     renderCats();
   }
-  UI.roles = function () { return PAL.categories; };
-  UI.markAs = function (id) {
-    if (id && !prefs.markbarOpen) toggleMarkbar(true); // the colours are off until the bar is open, so the new marks would not show
-    setActiveCat(id);
-  };
-  // while a role or a highlighter is armed word taps mark words instead of showing the translation (easy to miss) so a pill above the bottom bars says whats being marked + has a stop button
+  // while a chip is armed word taps mark words instead of showing the translation (easy to miss) so a pill above the bottom bars says whats being marked + has a stop button
   function updateMarkingPill() {
     var pill = $('markingPill'),
       cat = prefs.activeCat && catById(prefs.activeCat);
     document.body.classList.toggle('is-marking', !!cat);
     if (!pill) return;
-    pill.hidden = !cat && !activeHl;
-    if (pill.hidden) return;
-    $('markingName').textContent = cat ? cat.label : activeHl + ' highlight';
-    $('markingChip').style.background = cat ? cat.color : 'var(--hl-' + activeHl + ')';
+    pill.hidden = !cat;
+    if (!cat) return;
+    $('markingName').textContent = cat.label;
+    $('markingChip').style.background = cat.color;
     placeAmudBar();
   }
   if ($('markingStop'))
     $('markingStop').addEventListener('click', function () {
-      if (activeHl) setActiveHl(null);
       setActiveCat(null);
     });
   document.addEventListener('keydown', function (e) {
@@ -1471,7 +1456,6 @@
     Array.prototype.forEach.call(document.querySelectorAll('#hlBar .hl-btn'), function (b) {
       b.setAttribute('aria-pressed', b.dataset.hl === activeHl ? 'true' : 'false');
     });
-    updateMarkingPill();
   }
   Array.prototype.forEach.call(document.querySelectorAll('#hlBar .hl-btn'), function (b) {
     b.addEventListener('click', function () {
@@ -1484,7 +1468,7 @@
       allHl = freshStored(LS_HL, allHl);
       delete allHl[D.id];
       writeStored(LS_HL, allHl);
-      Array.prototype.forEach.call(R.colMain.querySelectorAll('.w[data-hl], .pk-opener[data-hl]'), function (w) {
+      Array.prototype.forEach.call(R.colMain.querySelectorAll('.w[data-hl]'), function (w) {
         delete w.dataset.hl;
       });
     });
@@ -1744,7 +1728,7 @@
     // the keyboard shortcut leaves focus where it was, so the new state is said out loud
     var t = say && document.getElementById('toast');
     if (t) {
-      t.textContent = open ? "Shakla v'tarya on" : "Shakla v'tarya off";
+      t.textContent = open ? 'Argument map on' : 'Argument map off';
       t.classList.add('show');
       setTimeout(function () {
         t.classList.remove('show');
@@ -1868,10 +1852,10 @@
         title = 'This wording was signed off with the rest of the markup on this daf.';
         cls = 'xl-prov xl-prov-ok';
       } else {
-        text = 'Draft translation · not reviewed';
-        title =
-          'Machine-assisted wording that goes with the markup. Nobody has checked it against the Hebrew yet.';
-        cls = 'xl-prov xl-prov-draft';
+        // the wording written with the markup is named as iyun's own, with no draft label, the owner asked for none in the reader
+        text = 'Iyun translation';
+        title = 'Written for Iyun to go with the argument map of this daf.';
+        cls = 'xl-prov xl-prov-iyun';
       }
     } else {
       // the edition credit lives on the about page and in the daf footer, the strip only says what the wording is
@@ -1890,7 +1874,7 @@
       cue.role && catById(cue.role) ? catById(cue.role).color : '#9a7527'
     );
     badge.title =
-      'Only the printed discourse formula is identified; the full argument span still needs review.';
+      'Only the printed discourse formula is identified, not the whole argument.';
     R.xlText.querySelector('.xl-meta').appendChild(badge);
   }
   // the phrases of the same argument as the one being read get a lighter tint, only where a reviewed preset names the argument (optional arg on its ranges), so nothing is guessed
@@ -2241,8 +2225,8 @@
     var shown = window.IYUN_DISPLAY?.title(currentTractate()) || currentTractate();
     if ($('topDafName')) $('topDafName').textContent = shown;
     document.title = shown + ' ' + D.dafEn + ' · Iyun';
-    UI.daf = { t: D.masechetEn === 'Berachot' ? 'Berakhot' : D.masechetEn, d: D.dafEn, rashi: !!(D.rashi && D.rashi.length), tosafot: !!(D.tosafot && D.tosafot.length), vilna: traditionalOn() && !isReadingMode() };
-    document.dispatchEvent(new CustomEvent('iyun:daf-drawn', { detail: UI.daf }));
+    window.ccDaf = { t: D.masechetEn === 'Berachot' ? 'Berakhot' : D.masechetEn, d: D.dafEn, rashi: !!(D.rashi && D.rashi.length), tosafot: !!(D.tosafot && D.tosafot.length), vilna: traditionalOn() && !isReadingMode() };
+    document.dispatchEvent(new CustomEvent('cc:daf', { detail: window.ccDaf }));
     if (R.dafPicker) R.dafPicker.value = D.id;
     var first = curIdx === 0,
       last = curIdx === DAFS.length - 1;
@@ -2257,17 +2241,10 @@
   function updateAnnotationHint(status) {
     var hint = $('annotationHint');
     if (!hint) return;
-    var ai = window.IYUN_AI_CHECK && window.IYUN_AI_CHECK[D.id];
+    // a draft map gets no note, the owner asked for no draft sign in the reader
     hint.textContent =
       status === 'draft'
-        ? ai
-          ? 'Shakla v’Tarya: draft for this daf. ' +
-            ai.actor +
-            (ai.verdict === 'agrees'
-              ? ' checked it and agreed'
-              : ' checked it and flagged problems') +
-            ', but no person has reviewed it yet.'
-          : 'Shakla v’Tarya: complete draft for this daf; labels await editorial review.'
+        ? ''
         : status === 'reviewed'
           ? 'Shakla v’Tarya: reviewed preset for this daf.'
           : 'Shakla v’Tarya: no preset for this daf yet. Manual marking is available.';
@@ -2279,7 +2256,7 @@
       hint.textContent =
         'Shakla v’Tarya: no complete preset. ' +
         cues +
-        ' aligned English argument cues appear in the translation strip; these identify only the opening move of a line and need Hebrew review.';
+        ' aligned English argument cues appear in the translation strip; these identify only the opening move of a line.';
     if (Object.keys(hebrewCueByKey).length)
       hint.textContent +=
         ' Dotted Hebrew terms show literal discourse cues, not full argument ranges.';
@@ -2422,7 +2399,7 @@
     var reading = isReadingMode();
     document.body.classList.toggle('reading-mode', reading);
     var readBtn = $('readModeBtn');
-    if (readBtn) readBtn.setAttribute('aria-checked', reading ? 'true' : 'false');
+    if (readBtn) readBtn.setAttribute('aria-pressed', reading ? 'true' : 'false');
     var main = reading ? Math.max(18, prefs.mainSize - 2) : prefs.mainSize;
     var comm = reading ? Math.max(16, prefs.commSize - 3) : prefs.commSize;
     R.colMain.style.fontSize = main + 'px';
@@ -2653,6 +2630,20 @@
     }
     jumpMessage(parsed.tractate + ' ' + parsed.daf + ' is missing from this edition.');
   }
+  // opens the control center if it is closed, then puts the cursor in the jump box
+  function openDafJump() {
+    if ($('readerMenuToggle')) return $('readerMenuToggle').click(); // the j key opens the library, as the daf button does
+    if (!R.dafJump) return;
+    if (prefs.controlHidden) R.controlToggle.click();
+    R.dafJump.focus();
+    R.dafJump.select();
+  }
+  if ($('jumpBtn'))
+    $('jumpBtn').addEventListener('click', function () {
+      // phone: the gear is hidden so the same button closes the panel again
+      if (window.innerWidth <= 900 && !prefs.controlHidden) R.controlToggle.click();
+      else openDafJump();
+    });
   if (R.dafJump)
     R.dafJump.addEventListener('input', function () {
       jumpMessage('');
@@ -2749,7 +2740,10 @@
   // phone only, the panel is full screen so it needs its own way out
   function closeControls() {
     if (!prefs.controlHidden) R.controlToggle.click();
-    R.controlToggle.focus();
+    var back = $('jumpBtn');
+    if (back && back.offsetParent) back.focus();
+    else if (quickToggle && quickToggle.offsetParent) quickToggle.focus();
+    else R.controlToggle.focus();
   }
   if ($('controlClose')) $('controlClose').addEventListener('click', closeControls);
   $('qsBookmark').addEventListener('click', function () {
@@ -2879,7 +2873,7 @@
     var q = normHeb(raw);
     var hits = [],
       MAX = from + HERE_PAGE + 1; // one more than is shown tells whether there are more
-    for (var i = UI.scopeDaf ? curIdx : 0; i < (UI.scopeDaf ? curIdx + 1 : DAFS.length) && hits.length < MAX; i++) {
+    for (var i = window.ccScopeDaf ? curIdx : 0; i < (window.ccScopeDaf ? curIdx + 1 : DAFS.length) && hits.length < MAX; i++) {
       var d = DAFS[i];
       var fields = [['GEMARA', (d.mishnah ? d.mishnah + ' ' : '') + d.gemara]];
       d.rashi.forEach(function (c) {
@@ -3282,8 +3276,11 @@
       return;
     }
     if (e.key === 'Escape') {
-      // the settings card lies over the page at every width, so it goes first
-      if (!prefs.controlHidden) {
+      // phone: the full screen panel sits on top of everything so it goes first, b/c on a wide screen the panel sits beside the text, so escape closes it only when focus is inside it
+      if (
+        !prefs.controlHidden &&
+        (window.innerWidth <= 900 || $('controlCenter').contains(document.activeElement))
+      ) {
         closeControls();
         return;
       }
@@ -3297,8 +3294,10 @@
     if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.target.closest && e.target.closest('dialog[open], [aria-modal="true"]')) return;
     if (e.key === 'j' || e.key === 'J') {
-      e.preventDefault();
-      $('readerMenuToggle').click(); // the library, as the daf button does
+      if (R.dafJump) {
+        e.preventDefault();
+        openDafJump();
+      }
       return;
     }
     if (e.key === '/') {
@@ -3517,7 +3516,6 @@
     barWatch.observe(R.markbar);
     new ResizeObserver(function () {
       if (R.markbar.offsetHeight) document.documentElement.style.setProperty('--mb-now', R.markbar.offsetHeight + 'px');
-      placeAmudBar(); // the strip stands on the bar, so it has just moved
     }).observe(R.markbar, { box: 'border-box' });
   }
   window.addEventListener('resize', placeAmudBar);
@@ -3783,8 +3781,8 @@
     var buttons = [];
     function tool(label, fn) {
       var b = el('button', null);
-      b.innerHTML = UI.menuIcon ? UI.menuIcon(label) : '';
-      b.appendChild(el('span', 'sm-label', UI.menuShort ? UI.menuShort(label) : label));
+      b.innerHTML = window.ccSmIcon ? window.ccSmIcon(label) : '';
+      b.appendChild(el('span', 'sm-label', window.ccSmShort ? window.ccSmShort(label) : label));
       b.setAttribute('aria-label', label);
       b.title = label;
       b.type = 'button';
@@ -3872,7 +3870,7 @@
       );
       window.getSelection().removeAllRanges();
     });
-    if (UI.menuDots) UI.menuDots(sheetMenu, buttons, function (c) {
+    if (window.ccSmDots) window.ccSmDots(sheetMenu, buttons, function (c) {
       closeSheetMenu();
       // the page may have been drawn again since the menu opened (closing the settings card does that), so the words are found again by their keys
       var live = noteWords.map(function (w) { return R.colMain.querySelector('.w[data-key="' + w.dataset.key + '"]'); }).filter(Boolean);

@@ -55,8 +55,8 @@ try {
   console.log('Reading mode tabs');
   const tabs = await page.$$eval('.pane-tab:not([hidden])', (b) => b.map((x) => x.textContent));
   ok(
-    'tabs are Gemara, Rashi, Tosafos, All',
-    tabs.join(',') === 'Gemara,Rashi,Tosafos,All',
+    'tabs are Gemara, Rashi, Tosafos',
+    tabs.join(',') === 'Gemara,Rashi,Tosafos',
     tabs.join(',')
   );
   ok(
@@ -106,16 +106,9 @@ try {
       !(await shown(page, 'colRashi')) &&
       !(await shown(page, 'colMain'))
   );
-  await tapTab(page, 'paneTab-all');
-  await page.waitForTimeout(200);
-  ok(
-    'All shows the three stacked',
-    (await shown(page, 'colMain')) &&
-      (await shown(page, 'colRashi')) &&
-      (await shown(page, 'colTosafot'))
-  );
   console.log('Keyboard + state');
-  await page.focus('#paneTab-all');
+  await tapTab(page, 'paneTab-gemara');
+  await page.focus('#paneTab-gemara');
   await page.keyboard.press('ArrowLeft');
   ok(
     'arrow keys move between tabs',
@@ -143,7 +136,11 @@ try {
     'the choice is remembered after a reload',
     await page.evaluate(() => document.body.dataset.pane === 'tosafot')
   );
-  await tapTab(page, 'paneTab-gemara');
+  // the All tab of the earlier releases is gone, a device that still has it saved opens on the Gemara
+  await page.evaluate(() => localStorage.setItem('iyun.reader.pane', 'all'));
+  await page.reload();
+  await page.waitForFunction(() => !document.body.hasAttribute('data-reader-loading') && !!document.querySelector('#colMain .w'));
+  ok('a saved All tab opens on the Gemara', await page.evaluate(() => document.body.dataset.pane === 'gemara' && document.getElementById('paneTab-gemara').getAttribute('aria-selected') === 'true'));
   console.log('Words still work');
   await page.tap('#colMain .w >> nth=2');
   await page.waitForTimeout(600);

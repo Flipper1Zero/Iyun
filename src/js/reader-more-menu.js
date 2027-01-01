@@ -1,3 +1,4 @@
+/* new top bar */
 // the top bar's More menu: opens and closes, moves with the arrow keys, closes on escape or a press outside it, and on a phone its learned and bookmark rows press the real buttons and show their state; the buttons inside are the reader's own (share, compare, reading mode, language), so their code works them as before
 (function () {
   'use strict';
@@ -39,10 +40,7 @@
     if (it.dataset.proxy) { $(it.dataset.proxy).click(); sync(); }
     if (it.dataset.press && $(it.dataset.press)) $(it.dataset.press).click();
     if (it.id === 'langToggle') return;
-    setTimeout(function () {
-      var at = document.activeElement;
-      close(!at || at === document.body || menu.contains(at)); // the row goes away with the focus on it, unless what it opened took the focus
-    }, it.id === 'shareDaf' ? 700 : 0);
+    setTimeout(function () { close(false); }, it.id === 'shareDaf' ? 700 : 0);
   });
   document.addEventListener('click', function (e) {
     if (menu.hidden || menu.contains(e.target) || more.contains(e.target)) return;
@@ -57,8 +55,10 @@
       it.setAttribute('aria-checked', on ? 'true' : 'false');
       it.querySelector('span').textContent = it.dataset.proxy === 'learnedBtn' ? (on ? 'Learned' : 'Mark learned') : (on ? 'Bookmarked' : 'Bookmark');
     });
+    var rm = $('readModeBtn');
+    if (rm) rm.setAttribute('aria-checked', rm.getAttribute('aria-pressed') === 'true' ? 'true' : 'false');
   }
-  if (window.MutationObserver) ['learnedBtn', 'bookmarkBtn'].forEach(function (id) {
+  if (window.MutationObserver) ['learnedBtn', 'bookmarkBtn', 'readModeBtn'].forEach(function (id) {
     if ($(id)) new MutationObserver(sync).observe($(id), { attributes: true, attributeFilter: ['aria-pressed', 'class'] });
   });
   sync();

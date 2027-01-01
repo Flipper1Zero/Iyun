@@ -170,6 +170,7 @@ const jsFiles = Object.freeze([
   'reader-select.js',
   'reader-settings.js',
   'reader-tips.js',
+  'reader-update.js',
   'reader-tools-grid.js',
   'reader-workspace.js',
   'reading-progress.js',

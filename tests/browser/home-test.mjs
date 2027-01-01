@@ -382,7 +382,8 @@ try {
       const file = 'study-' + name + '-' + width + '-' + lang;
       await tab.evaluate(() => document.fonts.ready);
       const box = await tab.evaluate(() => ({
-        dir: getComputedStyle(document.querySelector('.book-display, #controlCenter .daf-nav') || document.documentElement).direction,
+        // the daf reader keeps its layout in both languages and says the language on the page itself
+        dir: document.querySelector('.topbar.tb') ? (document.documentElement.dataset.uiLang === 'he' ? 'rtl' : 'ltr') : getComputedStyle(document.querySelector('.book-display') || document.documentElement).direction,
         spill: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       }));
       ok(file + ' fits and follows the chosen language', box.dir === (lang === 'he' ? 'rtl' : 'ltr') && box.spill <= 1, JSON.stringify(box));
@@ -473,8 +474,6 @@ try {
     await tab.waitForSelector('#colMain .w');
     if (!await tab.isVisible('#controlCenter')) await tab.click('#controlToggle');
     await tab.click('#ccMore > summary');
-    await tab.click('#dafBlock > summary');
-    await tab.waitForSelector('#dafPicker');
     await shot('daf-controls');
     ok('no errors across study views', !issues.length, issues.join(' | '));
     await check.close();

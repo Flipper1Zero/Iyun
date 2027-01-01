@@ -435,6 +435,7 @@ try {
     await page.waitForSelector('.search-hit');
     ok('the phrase is highlighted on the daf', (await page.$$('.search-hit')).length > 0);
     // the class alone is not enough: on an annotated daf the rule that hides the markup also took the ground away
+    await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => 0)))); // the words fade to their colour
     const grounds = await page.$$eval('.col-main .search-hit', (a) => a.map((e) => getComputedStyle(e).backgroundColor));
     ok('and every found word can be seen, on an annotated daf too', grounds.length > 0 && grounds.every((c) => c === 'rgb(255, 212, 92)'), JSON.stringify(grounds.slice(0, 5)));
 
@@ -456,6 +457,8 @@ try {
       'the status says the hits are across the Talmud',
       /across the Talmud/.test(await page.textContent('#searchStatus'))
     );
+    // as in the home search below, axe reads half-faded colours as low contrast
+    await page.waitForTimeout(800);
     ok(
       'axe finds no serious problems in the open search',
       (await axeProblems(page, '#searchOverlay')).length === 0,

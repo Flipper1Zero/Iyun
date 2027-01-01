@@ -7,7 +7,6 @@
     { id: 'gemara', label: 'Gemara', col: 'colMain' },
     { id: 'rashi', label: 'Rashi', col: 'colRashi' },
     { id: 'tosafot', label: 'Tosafos', col: 'colTosafot' },
-    { id: 'all', label: 'All', col: null },
   ];
   var bar = null,
     cur = 'gemara',

@@ -1,3 +1,4 @@
+/* apps launcher */
 // the apps panel as a launcher: square tiles in three groups, one line icon each in the same style as the rest of the reader, the name under it, what it does in the hover tip; arrow keys move between tiles
 (function () {
   'use strict';

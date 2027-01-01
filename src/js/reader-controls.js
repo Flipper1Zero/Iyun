@@ -1,7 +1,7 @@
-// the translation switch beside the shakla v'tarya one, room under the daf for the bottom bars, the search kept to this daf, ways to take a highlight off, the role chips and the go-to box beside the page
+/* translation switch, room for the bars, search scope, highlights, panels */
+// the translation switch beside the shakla v'tarya one, room under the daf for the bottom bars, the search kept to this daf, ways to take a highlight off, and small fixes for the bar's close, the notes list and the markup status
 (function () {
   'use strict';
-  window.IYUN_UI = window.IYUN_UI || {};
   var $ = function (id) { return document.getElementById(id); };
   var body = document.body, root = document.documentElement;
 
@@ -39,7 +39,7 @@
   }
   function measure() {
     var h = 0;
-    ['xlation', 'markbar'].forEach(function (id) {
+    ['xlation', 'markbar', 'mobileAmud'].forEach(function (id) {
       var el = $(id) || document.querySelector('.' + id);
       if (!shown(el)) return;
       var r = el.getBoundingClientRect();
@@ -49,7 +49,7 @@
     root.style.setProperty('--bars-h', barsH + 'px');
   }
   window.addEventListener('resize', measure);
-  if (window.ResizeObserver) { var ro = new ResizeObserver(measure); ['xlation', 'markbar'].forEach(function (id) { var el = $(id) || document.querySelector('.' + id); if (el) ro.observe(el); }); }
+  if (window.ResizeObserver) { var ro = new ResizeObserver(measure); ['xlation', 'markbar', 'mobileAmud'].forEach(function (id) { var el = $(id) || document.querySelector('.' + id); if (el) ro.observe(el); }); }
   new MutationObserver(function () { syncXl(); measure(); }).observe(body, { attributes: true, attributeFilter: ['class'] });
   // the phrase being read stays above the bars when the arrow keys step through the daf
   function keepInView() {
@@ -64,7 +64,7 @@
   var sd = $('scopeDaf'), sh = $('scopeHere'), sa = $('scopeAll'), si = $('searchInput');
   function rerun() { if (si && si.value.trim()) si.dispatchEvent(new Event('input', { bubbles: true })); }
   function setDaf(on) {
-    window.IYUN_UI.scopeDaf = on;
+    window.ccScopeDaf = on;
     if (sd) sd.setAttribute('aria-pressed', on ? 'true' : 'false');
     if (on && sh) sh.setAttribute('aria-pressed', 'false');
     if (on && si) si.placeholder = 'Search this amud: Gemara, Rashi, Tosafos…';
@@ -120,15 +120,35 @@
     }, 30);
   });
 
+  // the bar's close: a quiet x at its far end
+  var mc = $('mbClose');
+  if (mc) { mc.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg>'; mc.title = "Hide shakla v'tarya (S)"; mc.setAttribute('aria-label', "Hide shakla v'tarya"); }
+
+  // the owner asked for no review status anywhere in the reader (no tag, chip, line or tip)
+  var fab = $('fabAnnotate');
+  if (fab) fab.title = "Shakla v'tarya: questions, answers and proofs on the daf, on or off (S)";
+
+  // the empty line where an amud has no map says just that, with no review wording
+  var me = $('mbEmpty');
+  function plainEmpty() { if (me && /reviewed /i.test(me.textContent)) me.textContent = me.textContent.replace(/reviewed /i, ''); }
+  if (me) { plainEmpty(); new MutationObserver(plainEmpty).observe(me, { childList: true, characterData: true, subtree: true }); }
+
+  // apps lives in the top bar now (in More on a phone); the floating button stays in the page, hidden, as the one the study tools open and close
+  var ta = $('tbApps'), fa = $('appsToggle');
+  if (ta && fa) {
+    ta.addEventListener('click', function () { fa.click(); });
+    var syncApps = function () { ta.setAttribute('aria-expanded', fa.getAttribute('aria-expanded') === 'true' ? 'true' : 'false'); };
+    new MutationObserver(syncApps).observe(fa, { attributes: true, attributeFilter: ['aria-expanded'] });
+    syncApps();
+  }
 
   syncXl();
   measure();
   setTimeout(measure, 300);
 })();
-// role chips only show the marks the daf came with: one press lights up every passage of that role on the whole daf, in its colour, whatever the map mode or the phrase being read, and the rest go back to plain text; the same press again (or esc) shows every role; a role with no passages on this daf is greyed out (no counts shown); nothing here paints words
+// role chips only show the marks the daf came with: one press lights up every passage of that role on the whole daf, in its colour, whatever the map mode or the phrase being read, and the rest go back to plain text; the same press again (or esc) shows every role; a role with no passages on this daf is greyed out (no counts shown, the owner asked for none); nothing here paints words
 (function () {
   'use strict';
-  window.IYUN_UI = window.IYUN_UI || {};
   function words(id) { return document.querySelectorAll('.col-main .w[data-cat="' + id + '"]'); }
   function passages(id) {
     var seen = {}, n = 0, runs = 0, prev = null;
@@ -161,7 +181,7 @@
     });
     busy = false;
   }
-  window.IYUN_UI.roleFocus = function (id) {
+  window.ccRoleFocus = function (id) {
     var b = document.body;
     if (!id || b.dataset.roleFocus === id) delete b.dataset.roleFocus;
     else b.dataset.roleFocus = id;
@@ -171,32 +191,30 @@
     var inView = Array.prototype.some.call(ws, function (w) { var r = w.getBoundingClientRect(); return r.bottom > 56 && r.top < vh - bars; });
     if (!inView && ws[0] && ws[0].scrollIntoView) ws[0].scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
-  // one escape closes one thing: what is open over the page goes first, and it is looked at before the other handlers close it
-  var over = false;
-  window.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') over = !document.body.classList.contains('control-hidden') || !!document.querySelector('#tbMenu:not([hidden]), .pn-card, .sheet-menu, dialog[open], .review-pop:not([hidden])');
-  }, true);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !over && document.body.dataset.roleFocus) window.IYUN_UI.roleFocus(null);
+    if (e.key === 'Escape' && document.body.dataset.roleFocus) window.ccRoleFocus(null);
   });
   var cats = document.getElementById('mbCats');
   if (cats) new MutationObserver(function () { setTimeout(counts, 0); }).observe(cats, { childList: true });
-  document.addEventListener('iyun:daf-drawn', function () { setTimeout(counts, 50); });
+  // a pressed role belongs to the daf it was pressed on, another daf opens with every role showing
+  var focusDaf = null;
+  document.addEventListener('cc:daf', function (e) {
+    var d = e.detail, id = d && typeof d === 'object' ? (d.t || '') + ':' + (d.d || '') : String(d);
+    if (focusDaf !== null && id !== focusDaf && document.body.dataset.roleFocus) window.ccRoleFocus(null);
+    focusDaf = id;
+    setTimeout(counts, 50);
+  });
   setTimeout(counts, 0);
-  window.IYUN_UI.roleCounts = counts;
+  window.ccRoleCounts = counts;
 })();
 // the daf label between the amud arrows is also a go-to box: click it (or focus it and press enter), type 12a, 12, 12: or the hebrew ב. / ב ע"ב and press enter; esc or clicking away puts it back, a daf this tractate does not have shakes it and says which dafim it does have
 (function () {
   'use strict';
-  window.IYUN_UI = window.IYUN_UI || {};
   var lab = document.getElementById('railDaf');
   if (!lab) return;
   lab.tabIndex = 0;
   lab.setAttribute('role', 'button');
-  // the name starts with the daf that is written on it, so a voice command with that word finds it
-  function name() { lab.setAttribute('aria-label', (lab.textContent.trim() ? lab.textContent.trim() + ', ' : '') + 'go to a daf'); }
-  name();
-  document.addEventListener('iyun:daf-drawn', name);
+  lab.setAttribute('aria-label', 'Go to a daf');
   lab.title = 'Go to a daf';
   var HEB = { 'א': 1, 'ב': 2, 'ג': 3, 'ד': 4, 'ה': 5, 'ו': 6, 'ז': 7, 'ח': 8, 'ט': 9, 'י': 10, 'כ': 20, 'ך': 20, 'ל': 30, 'מ': 40, 'ם': 40, 'נ': 50, 'ן': 50, 'ס': 60, 'ע': 70, 'פ': 80, 'ף': 80, 'צ': 90, 'ץ': 90, 'ק': 100, 'ר': 200, 'ש': 300, 'ת': 400 };
   function parse(raw) {
@@ -215,8 +233,8 @@
   }
   var box = null;
   function open() {
-    if (box || !window.IYUN_UI.dafList) return;
-    var list = window.IYUN_UI.dafList(), cur = list[window.IYUN_UI.current ? window.IYUN_UI.current() : 0] || lab.textContent;
+    if (box || !window.ccDafList) return;
+    var list = window.ccDafList(), cur = list[window.ccCurIdx ? window.ccCurIdx() : 0] || lab.textContent;
     box = document.createElement('input');
     box.className = 'rail-go';
     box.type = 'text';
@@ -245,11 +263,11 @@
     if (t) t.remove();
   }
   function go() {
-    var list = window.IYUN_UI.dafList(), want = parse(box.value), i = want ? list.indexOf(want) : -1;
+    var list = window.ccDafList(), want = parse(box.value), i = want ? list.indexOf(want) : -1;
     if (i < 0 && want && /a$/.test(want)) i = list.indexOf(want.replace(/a$/, 'b')); // a tractate that starts on an amud b
     if (i < 0) return bad(list);
     close();
-    window.IYUN_UI.goTo(i);
+    window.ccGoIdx(i);
     lab.focus();
   }
   function bad(list) {
@@ -262,5 +280,5 @@
   }
   lab.addEventListener('click', open);
   lab.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-  window.IYUN_UI.parseDaf = parse;
+  window.ccParseDaf = parse;
 })();

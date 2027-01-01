@@ -258,7 +258,7 @@
       if (e.key === 'Escape') closeCards();
     });
     document.body.appendChild(card);
-    if (window.IYUN_UI && window.IYUN_UI.placeNote) window.IYUN_UI.placeNote(card, n);
+    if (window.ccPlaceNote) window.ccPlaceNote(card, n);
     ta.focus();
   }
 
@@ -379,16 +379,8 @@
     if (s)
       s.addEventListener('click', function () {
         setMode(!mode);
-        var gear = document.getElementById('controlToggle');
-        if (mode && gear && s.closest('#controlCenter') && !document.body.classList.contains('control-hidden')) gear.click(); // the words are behind the card
       });
     if (l) l.addEventListener('click', showList);
-    // the button that started it is in the closed card, so there is a way to stop right here
-    var stop = document.getElementById('pnStop');
-    if (stop) stop.addEventListener('click', function () { setMode(false); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && mode) setMode(false);
-    });
   }
   function reread() {
     all = read();

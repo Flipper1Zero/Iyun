@@ -519,14 +519,9 @@ try {
       !!(await stored(page, 'iyun.progress.shabbat'))?.learned?.['10a']
     );
 
-    await page.evaluate(() => document.querySelector('.amud-checklist').setAttribute('open', ''));
-    await page.evaluate(() => {
-      if (document.body.classList.contains('control-hidden'))
-        document.getElementById('controlToggle').click();
-    });
-    await page.click('#ccMore > summary');
-    await page.click('#progressBlock > summary');
-    await page.click('#amudChecklist .amud-cell[data-amud="2a"]');
+    // the checklist, the review button and the switch are in the page but not on the screen, so they are pressed from the page
+    const press = (sel) => page.evaluate((s) => document.querySelector(s).click(), sel);
+    await press('#amudChecklist .amud-cell[data-amud="2a"]');
     ok(
       'the checklist marks another amud by hand',
       !!(await stored(page, 'iyun.progress.shabbat'))?.learned?.['2a']
@@ -545,7 +540,7 @@ try {
       /Not gone over again yet/.test(await page.textContent('#reviewInfo')) &&
         /Only you see this/.test(await page.textContent('#reviewInfo'))
     );
-    await page.click('#reviewToggle');
+    await press('#reviewToggle');
     const reviewed = await stored(page, 'iyun.progress.shabbat');
     ok(
       'going over it again is saved as a day and counted',
@@ -554,15 +549,15 @@ try {
         (await page.getAttribute('#reviewToggle', 'aria-pressed')) === 'true',
       JSON.stringify(reviewed?.reviews)
     );
-    await page.click('#reviewToggle');
+    await press('#reviewToggle');
     ok('tapping again takes it back', !(await stored(page, 'iyun.progress.shabbat'))?.reviews);
     ok(
       'the progress bar counts both',
       (await page.textContent('#progressText')).startsWith('2 of ')
     );
 
-    // the control center is already open from above
-    await page.uncheck('#autoLearn', { force: true });
+    await press('#autoLearn');
+    ok('the switch is off', !(await page.$eval('#autoLearn', (e) => e.checked)));
     await page.evaluate(() => document.activeElement.blur());
     await page.keyboard.press(']');
     for (let i = 0; i < 8; i++) {

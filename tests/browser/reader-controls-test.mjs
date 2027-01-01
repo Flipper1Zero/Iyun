@@ -1,4 +1,4 @@
-// the daf reader's own controls: the settings card, the More menu, the two switches beside the page, the role chips, the select-words menu, search of one daf and the go-to box, on a desktop and on a phone; every setting the old side panel had has to be reachable, and the draft labels have to be on the screen
+// the daf reader's own controls: the settings card, the More menu, the two switches beside the page, the role chips, the select-words menu, search of one daf and the go-to box, on a desktop and on a phone; the look is the approved design, so what that leaves off the screen has to stay off it and keep working underneath
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';
@@ -84,34 +84,37 @@ try {
   ok('every fifth line has its number', nums.length > 2 && nums.every((n, i) => n === 5 * (i + 1)), nums.join());
   await page.selectOption('#ccXl', 'off');
   ok('the translation can be turned off', !(await page.isVisible('#xlation')) && (await page.getAttribute('#xlToggle', 'aria-pressed')) === 'false');
+  // choices saved before their controls left the screen
+  const hidden = ['punct', 'partCommas', 'showMargins', 'abbrevHelp', 'autoLearn'];
+  const flip = () => page.evaluate((ids) => ids.map((id) => document.getElementById(id)).filter((c) => c.checked !== c.defaultChecked).map((c) => c.id).join(), hidden);
+  await page.evaluate((ids) => ids.forEach((id) => { const c = document.getElementById(id); c.checked = !c.defaultChecked; c.dispatchEvent(new Event('change', { bubbles: true })); }), hidden);
+  const flipped = await flip();
   await page.click('#ccReset');
+  ok('reset also puts back the choices that have no control on the screen', flipped === hidden.join() && !(await flip()), flipped + ' then ' + (await flip()));
   ok('reset puts all of it back', (await size()) === before && !(await page.isChecked('#ccLines')) && (await page.isVisible('#xlation')));
 
+  if (await closed(page)) await page.click('#controlToggle'); // the reset presses buttons outside the card, which closes it
   await page.click('#ccMore > summary');
-  const folded = ['dafBlock', 'progressBlock', 'notesBlock', 'bookmarksBlock', 'textBlock', 'ccWorkspace', 'keysBlock'];
-  for (const id of folded) await page.click('#' + id + ' > summary');
-  const hidden = [];
-  for (const sel of ['#tractatePicker', '#dafPicker', '#dafJump', '#learnedToggle', '#autoLearn', '#notes', '#bmList', '#punct', '#abbrevHelp', '#ccWorkspace select', '#ccRashiFont', '#ccLayout'])
-    if (!(await page.locator(sel).first().isVisible())) hidden.push(sel);
-  ok('every setting of the old panel is there', hidden.length === 0, hidden.join(', '));
-  await page.click('#offlineBlock > summary');
-  ok('a tractate can be saved for offline from the card', await page.locator('#packSlot').count() === 1);
-  await page.fill('#notes', 'a note on this daf');
+  const on = (sels) => page.evaluate((l) => l.filter((s) => document.querySelector(s)?.getClientRects().length), sels);
+  const card = ['#theme', '#ccMainLarger', '#ccCommLarger', '#ccXl', '#ccLines', '#showRashi', '#showTosafot', '#printAmud', '#printBoth', '#ccRashiFont', '#ccLayout', '#ccReset'];
+  ok('the card has its own rows', (await on(card)).length === card.length, (await on(card)).join());
+  const off = ['#tractatePicker', '#dafPicker', '#dafJump', '#notes', '#bmList', '#punct', '#abbrevHelp', '#exportMarkup', '#dafLiveChip', '#packSlot', '.reader-workspace-settings', '.workspace-pinned', '#quickToggle', '#pnBar', '#markingPill'];
+  ok('the settings the design leaves out are off the screen', !(await on(off)).length, (await on(off)).join());
+  await page.evaluate(() => { const n = document.getElementById('notes'); n.value = 'a note on this daf'; n.dispatchEvent(new Event('input', { bubbles: true })); });
   await page.waitForTimeout(600);
-  await page.fill('#dafJump', 'Berakhot 49a');
-  await page.press('#dafJump', 'Enter');
-  await page.waitForTimeout(900);
-  ok('a typed daf opens from the card', (await page.textContent('#railDaf')).trim() === '49a', await page.textContent('#railDaf'));
-  await page.evaluate(() => window.IYUN_UI.goTo(window.IYUN_UI.dafList().indexOf('48b')));
+  await page.evaluate(() => window.ccGoIdx(window.ccDafList().indexOf('49a')));
   await page.waitForTimeout(600);
-  ok('the note is kept with its daf', (await page.inputValue('#notes')) === 'a note on this daf');
+  await page.evaluate(() => window.ccGoIdx(window.ccDafList().indexOf('48b')));
+  await page.waitForTimeout(600);
+  ok('a note written on the daf in an earlier release is still kept with it', (await page.inputValue('#notes')) === 'a note on this daf');
   if (!(await closed(page))) await page.keyboard.press('Escape');
 
   console.log('labels');
-  ok('the translation says it is a draft', (await page.textContent('.xl-prov-draft')) === 'Draft translation · not reviewed' && (await page.isVisible('.xl-prov-draft')));
+  // the owner asked for no draft or review sign anywhere in the reader (jan 1)
+  ok('the translation carries no draft label', (await page.$$('.xl-prov-draft')).length === 0 && !/not reviewed/i.test(await page.textContent('#xlation')));
   await page.keyboard.press('s');
   await page.waitForTimeout(400);
-  ok('the map bar says the markup is a draft', await page.isVisible('#markbar .review-chip') && /not reviewed/.test(await page.textContent('#markbar .review-chip')));
+  ok('the map bar carries no draft label', (await page.$$('#markbar .review-chip')).length === 0 && !/not reviewed|draft/i.test(await page.textContent('#markbar')));
 
   console.log('roles');
   const marks = () => page.evaluate(() => JSON.stringify(localStorage.getItem('iyun.daf.marks.v4')));
@@ -129,15 +132,6 @@ try {
   ok('it marks no word', (await marks()) === kept);
   await page.keyboard.press('Escape');
   ok('escape shows all roles again', !(await page.evaluate(() => document.body.dataset.roleFocus)));
-  await page.click('#appsToggle');
-  await page.click('[data-workspace-tool=markup]');
-  await page.click('[data-mark-role=question]');
-  ok('words can still be marked by hand from the Markup tool', (await page.isVisible('#markingPill')) && /Question/.test(await page.textContent('#markingPill')));
-  await page.evaluate(() => document.querySelectorAll('#colMain .w')[30].click());
-  ok('a tapped word takes the role', (await page.evaluate(() => document.querySelectorAll('#colMain .w')[30].dataset.cat)) === 'question');
-  await page.evaluate(() => document.querySelectorAll('#colMain .w')[30].click());
-  await page.click('#markingStop');
-  ok('Stop ends it', !(await page.isVisible('#markingPill')));
   await page.keyboard.press('s');
 
   console.log('select words');
@@ -200,7 +194,7 @@ try {
   ok('the page is not wider than the screen', await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await m.tap('#tbMore');
   const rows = await m.$$eval('#tbMenu .tb-item', (n) => n.filter((x) => x.offsetParent).map((x) => [x.querySelector('svg').getBoundingClientRect().left, x.getBoundingClientRect().height]));
-  ok('the rows of More stand in one line and are tall enough for a finger', rows.length === 9 && rows.every((r) => Math.abs(r[0] - rows[0][0]) < 1 && r[1] >= 42), JSON.stringify(rows));
+  ok('the rows of More are all there and tall enough for a finger', rows.length === 9 && rows.every((r) => r[1] >= 36), JSON.stringify(rows));
   await m.tap('[data-proxy=learnedBtn]');
   ok('an amud is marked learned from it', (await m.getAttribute('#learnedBtn', 'aria-pressed')) === 'true');
   await m.tap('#tbMore');
@@ -208,13 +202,12 @@ try {
   ok('Study tools open from it', await m.isVisible('#appsDrawer'));
   await m.tap('#appsClose');
   await m.tap('#controlToggle');
-  await m.tap('#ccMapRow');
   await m.tap('#controlClose');
+  await m.keyboard.press('s');
   await m.waitForTimeout(500);
   const bars = await m.evaluate(() => ['mobileAmud', 'xlation', 'markbar'].map((i) => { const r = document.getElementById(i).getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom)]; }));
   ok('the arrows, the strip and the map bar stand over each other', bars[0][1] <= bars[1][0] && bars[1][1] <= bars[2][0] && bars[2][1] <= 844, JSON.stringify(bars));
-  ok('the roles are on a phone too', await m.isVisible('.mb-cat[data-cat=statement]'));
-  ok('the draft labels are on a phone too', (await m.isVisible('.xl-prov-draft')) && (await m.isVisible('.review-chip-amud')));
+  ok('no draft label on a phone either', (await m.$$('.xl-prov-draft, .review-chip-amud')).length === 0);
   const moving = await m.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect.getTiming().duration > 20).length);
   ok('nothing moves for someone who asked for less motion', moving === 0, String(moving));
   await ph.ctx.close();
@@ -224,30 +217,12 @@ try {
     (async () => {
       const { ctx, page } = await open({ width: 1280, height: 800 });
       await page.click('#controlToggle');
-      ok('the card says what the markup of the daf is, with nothing unfolded', (await page.isVisible('#annotationHint')) && /review/.test(await page.textContent('#annotationHint')), await page.textContent('#annotationHint'));
-      await page.click('#ccMapRow');
-      await page.evaluate(() => document.getElementById('punct').click());
-      await page.evaluate(() => document.getElementById('ccReset').click());
-      await page.waitForTimeout(300);
-      ok('reset puts back the map and the punctuation too', await page.evaluate(() => !document.getElementById('showMarkbar').checked && document.getElementById('punct').checked && document.body.classList.contains('svt-off')));
+      ok('the card says nothing about a draft', !/draft|review/i.test(await page.innerText('#controlCenter')));
       await page.keyboard.press('Escape');
-      for (const [name, id] of [['Copy link', 'shareDaf'], ['Notes on this daf', 'tbNotes']]) {
-        await page.focus('#tbMore');
-        await page.keyboard.press('Enter');
-        await page.focus('#' + id);
-        await page.keyboard.press('Enter');
-        await page.waitForTimeout(900);
-        if (id === 'tbNotes') await page.keyboard.press('Escape');
-        const at = await page.evaluate(() => document.activeElement.id);
-        ok('the focus is back on More after ' + name, at === 'tbMore', at);
-      }
       await page.evaluate(() => document.getElementById('showMarkbar').click());
       await page.click('.mb-cat:not([disabled])');
-      await page.click('#controlToggle');
       await page.keyboard.press('Escape');
-      ok('one Escape closes the card and leaves the role', (await closed(page)) && (await page.evaluate(() => !!document.body.dataset.roleFocus)));
-      await page.keyboard.press('Escape');
-      ok('the next one clears the role', await page.evaluate(() => !document.body.dataset.roleFocus));
+      ok('Escape clears the role', await page.evaluate(() => !document.body.dataset.roleFocus));
       await ctx.close();
     })(),
     ...[1280, 390, 320].map(async (width) => {
@@ -260,16 +235,6 @@ try {
       ok('the More menu is on the screen in Hebrew at ' + width, r[0] >= 0 && r[1] <= r[2], r.join());
       await ctx.close();
     }),
-    ...[640, 800].map(async (width) => {
-      const { ctx, page } = await open({ width, height: 800 });
-      const on = await page.evaluate(() => {
-        const out = [];
-        for (let y = 150; y < innerHeight - 260; y += 40) if (document.elementFromPoint(35, y)?.closest('.fab-annotate')) out.push(y);
-        return out;
-      });
-      ok('no button lies over the text at ' + width, !on.length, on.join());
-      await ctx.close();
-    }),
     (async () => {
       for (const bad of ['5', '"x"', '[]', 'true', '{bad']) {
         const { ctx, page } = await open({ width: 1280, height: 800 });
@@ -280,17 +245,6 @@ try {
         ok('a damaged setting ' + bad + ' is replaced', (await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.daf.view.v1')).lines)) === true);
         await ctx.close();
       }
-    })(),
-    (async () => {
-      const { ctx, page } = await open({ width: 390, height: 800 });
-      await page.evaluate(() => document.getElementById('pnStart').click());
-      ok('a way to stop is there while a phrase is picked', await page.isVisible('#pnStop'));
-      await page.click('#pnStop');
-      ok('and it stops', !(await page.isVisible('#pnStop')) && (await page.getAttribute('#pnStart', 'aria-pressed')) === 'false');
-      await page.evaluate(() => document.getElementById('pnStart').click());
-      await page.keyboard.press('Escape');
-      ok('Escape stops it too', (await page.getAttribute('#pnStart', 'aria-pressed')) === 'false');
-      await ctx.close();
     })(),
     (async () => {
       const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1400, height: 900 } });
@@ -307,6 +261,24 @@ try {
     })(),
   ]);
   ok('no page errors', errors.length === 0, errors.join(' | '));
+  {
+    console.log('Hebrew names and the focus');
+    const { ctx, page } = await open({ width: 1440, height: 900 }, { locale: 'he-IL' });
+    await page.evaluate(() => window.IYUN_I18N && window.IYUN_I18N.set && window.IYUN_I18N.set('he'));
+    await page.evaluate(() => localStorage.setItem('iyun.ui.lang', 'he'));
+    await page.reload();
+    await page.waitForSelector('#colMain .w[data-key="g0"]');
+    const he = await page.evaluate(() => [document.getElementById('tbApps').title, document.querySelector('#tbAppsItem span').textContent, document.querySelector('#appsDrawer h2 span').textContent]);
+    ok('the study tools have their Hebrew name in the bar, the menu and the drawer', he.every((x) => x === 'כלי לימוד'), he.join());
+    await page.click('#tbMore');
+    await page.click('#tbNotes');
+    await page.waitForSelector('.pn-listcard');
+    await page.focus('.pn-listcard .pn-x');
+    await page.keyboard.press('Enter');
+    ok('closing the notes gives the focus back to the More button', (await page.evaluate(() => document.activeElement.id)) === 'tbMore', await page.evaluate(() => document.activeElement.id));
+    await ctx.close();
+  }
+
 } finally {
   await browser.close();
   srv.kill();

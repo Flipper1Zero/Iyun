@@ -1,3 +1,4 @@
+/* hover help */
 // hover help: one small card that says what a button or setting does, its name, one plain line and its key if it has one; it comes after a short pause under the mouse or at once on keyboard focus, never on touch, stays inside the screen, and the browser's own slow title box is held back while it shows
 (function () {
   'use strict';
@@ -7,7 +8,7 @@
     ['#searchBtn', 'Search', 'Find a word or phrase in this tractate', '/ or Ctrl K'],
     ['#learnedBtn', 'Learned', 'Mark this amud as learned, press again to undo', 'L'],
     ['#bookmarkBtn', 'Bookmark', 'Save this daf to your bookmarks, press again to remove it', 'B'],
-    ['#controlToggle', 'Settings', 'Text size, page color, commentaries and more', ''],
+    ['#controlToggle', 'Settings', 'Text size, page colour, commentaries and more', ''],
     ['#tbMore', 'More', 'Copy a link, compare, reading mode and language', ''],
     ['[data-proxy=learnedBtn]', 'Learned', 'Mark this amud as learned, press again to undo', 'L'],
     ['[data-proxy=bookmarkBtn]', 'Bookmark', 'Save this daf to your bookmarks, press again to remove it', 'B'],
@@ -16,25 +17,26 @@
     ['#fabAnnotate', "Shakla v'tarya", 'Show or hide the flow of the argument on the daf: questions, answers, proofs and challenges', 'S'],
     ['#railPrev', 'Previous amud', 'Go back one amud', '['],
     ['#railNext', 'Next amud', 'Go on to the next amud', ']'],
+    ['#chipusFab', 'Search this daf', 'Find a word on this amud and jump to it', ''],
     ['#appsToggle', 'Study tools', 'Flash cards, your writing, punctuation, collections and the other tools', ''],
     ['#xlToggle', 'Translation', 'Show or hide the English of the phrase you are reading', 'T'],
     ['#tbClearHl', 'Clear highlights', 'Remove every highlight on this daf, after a check', ''],
-    ['#mbClose', "Hide shakla v'tarya", 'Turn the argument colors off', 'S'],
+    ['#mbClose', "Hide shakla v'tarya", 'Turn the argument colours off', 'S'],
     ['#scopeDaf', 'This daf', 'Search only the amud on screen', ''],
+    ['#tbApps', 'Study tools', 'Flash cards, your writing, punctuation, collections and the other tools', ''],
     ['#tbAppsItem', 'Study tools', 'Flash cards, your writing, punctuation, collections and the other tools', ''],
     ['#compareBtn', 'Compare', 'Open this daf next to another text', ''],
     ['#readModeBtn', 'Reading mode', 'The Gemara at a readable size, with Rashi and Tosafos below it', ''],
     ['#langToggle', 'Language', 'Show the site in English or Hebrew', ''],
     ['.wordmark', 'Iyun', 'Go to the home page', ''],
     ['#controlClose', 'Close', 'Close the settings', 'Esc'],
-    ['label[for=theme]', 'Page', 'The color of the page: Light, Sepia or Night', ''],
+    ['label[for=theme]', 'Page', 'The colour of the page: Day, Sepia or Night', ''],
     ['#ccMainSmaller', 'Smaller Gemara', 'Make the Gemara text smaller', ''],
     ['#ccMainLarger', 'Larger Gemara', 'Make the Gemara text bigger', ''],
     ['#ccCommSmaller', 'Smaller mefarshim', 'Make Rashi and Tosafos smaller', ''],
     ['#ccCommLarger', 'Larger mefarshim', 'Make Rashi and Tosafos bigger', ''],
     ['label[for=ccXl]', 'Translation', 'English, Hebrew, or no translation strip at the bottom', '← →'],
-    ['#suggestRow', 'Suggested punctuation', 'Commas and full stops added by a program, not yet checked by a person', ''],
-    ['#ccMapRow', "Shakla v'tarya", 'Show or hide the flow of the argument on the daf: questions, answers, proofs and challenges', 'S'],
+    ['#suggestRow', 'Punctuation', 'Commas and full stops added by a program, not yet checked by a person', ''],
     ['#ccNikudRow', 'Nikud', 'Show the vowels under the letters', ''],
     ['label.cc-pref:has(#ccLines)', 'Line numbers', 'A small number beside every fifth line of the Gemara', ''],
     ['#ccRashiRow', 'Rashi', 'Show or hide Rashi beside the Gemara', ''],
@@ -43,15 +45,16 @@
     ['#ccGilyonRow', 'Gilyon HaShas', 'Show or hide the Gilyon HaShas notes in the margin', ''],
     ['#ccRishRow', 'Margin Rishonim', 'Show or hide Rabbeinu Chananel or Rav Nissim Gaon in the margin', ''],
     ['#ccAwakeRow', 'Keep screen on', 'Stop the screen from going dark while you read', ''],
-    ['#printAmud', 'Print this amud', 'Print the amud on the screen, without colors or buttons', ''],
+    ['#printAmud', 'Print this amud', 'Print the amud on the screen, without colours or buttons', ''],
     ['#printBoth', 'Print both sides', 'Print both sides of this daf, one on each page', ''],
+    ['#ccPackBtn', 'Offline', 'Save this tractate on this device to read it with no connection, or remove it', ''],
     ['#ccMore > summary', 'More', 'Layout, translation size, arrow keys and Rashi script', ''],
     ['label[for=ccLayout]', 'Layout', 'Daf as printed, the full page, or reading layout', ''],
     ['#ccXlSmaller', 'Smaller translation', 'Make the translation strip text smaller', ''],
     ['#ccXlLarger', 'Larger translation', 'Make the translation strip text bigger', ''],
     ['label[for=ccStep]', 'Arrow keys', 'What the arrow keys step through: phrase, word or markup', '← →'],
     ['label.cc-pref:has(#ccRashiFont)', 'Rashi script', 'Show Rashi and Tosafos in Rashi letters', ''],
-    ['#ccReset', 'Reset', 'Put the settings of this card back to how they started; notes, marks, the workspace and a saved offline copy stay', '']
+    ['#ccReset', 'Reset', 'Put every setting here back to how it started; a saved offline copy stays', '']
   ];
   var tip = document.createElement('div');
   tip.className = 'iy-tip';
