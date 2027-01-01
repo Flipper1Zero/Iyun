@@ -4,7 +4,7 @@
   const params = new URLSearchParams(location.search);
   // the home page offers the tour (button and first visit card) again once it is finished, ?tour=1 still opens it
   const OFFER_TOUR = false;
-  const demo = /\/gemara\.html$/.test(location.pathname) && params.get('tour') === '1';
+  const demo = /\/gemara(\.html)?$/.test(location.pathname) && params.get('tour') === '1';
   const roles = ['student', 'rebbe', 'learner'];
   const valid = r => roles.includes(r) ? r : 'learner';
   function savedRole() {
@@ -83,7 +83,7 @@
     frozen.forEach(n => n.inert = false);
     frozen = [];
     previous?.focus();
-    if (params.has('tour')) history.replaceState(null, '', 'index.html');
+    if (params.has('tour')) history.replaceState(null, '', './');
   }
   function render() {
     const generation = ++renderGeneration;

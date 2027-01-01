@@ -1724,8 +1724,8 @@ function staticFile(req, res, url) {
   if (decoded === '/' || decoded === '/app/') decoded = '/index.html';
   else if (/^\/s\/[0-9a-f]{12,40}$/.test(decoded))
     decoded = '/sheet.html'; // /s/<id> is a shared sheet
-  else if (/^\/(about|privacy|terms|notes|chavruta|sheet|book|gemara|markup)$/.test(decoded))
-    decoded += '.html'; // so /about works without the extension
+  else if (/^\/[a-z][a-z-]*$/.test(decoded))
+    decoded += '.html'; // /tools is the page tools.html, as on the worker
   else if (libraryPaths.has(decoded)) return sendLibraryListing(res, decoded);
   if (isBlockedPath(decoded)) return error(res, 404, 'Not found.');
   const file = publicOnly ? path.resolve(staticRoot, '.' + decoded) : clientPath(staticRoot, decoded);

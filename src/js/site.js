@@ -1338,7 +1338,7 @@
   // where the sign-in was asked for, only the chavruta page sends one and only its own address is followed
   function signInNext() {
     const next = new URLSearchParams(location.search).get('next') || '';
-    return /^chavruta\.html(\?[\w=&%.-]*)?$/.test(next) ? next : '';
+    return /^chavruta(\.html)?(\?[\w=&%.-]*)?$/.test(next) ? next : '';
   }
   function closeAccount() {
     // leaving the dialog forgets it, so a later sign-in from the home page stays there
@@ -1356,7 +1356,7 @@
   }
   // the header's button is part of the shared shell; on this page it opens the dialog instead of navigating
   document.addEventListener('click', (e) => {
-    const a = e.target.closest && e.target.closest('a[href="index.html#signin"], a[href="index.html#library"]');
+    const a = e.target.closest && e.target.closest('a[href="index.html#signin"], a[href="index.html#library"], a[href="./#signin"], a[href="./#library"]');
     if (!a) return;
     e.preventDefault();
     if (a.getAttribute('href').endsWith('#library')) openLibrary();

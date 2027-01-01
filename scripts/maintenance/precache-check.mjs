@@ -71,7 +71,7 @@ for (const page of list.filter((f) => f.endsWith('.html'))) {
 // a page marked noindex does not belong in the sitemap
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 for (const m of sitemap.matchAll(/<loc>https:\/\/orbitdodge\.com\/([^<?]*)/g)) {
-  const f = m[1] || 'index.html';
+  const f = (m[1] || 'index') + '.html';
   const file = clientPath(root, f);
   if (
     f.endsWith('.html') &&
@@ -82,7 +82,7 @@ for (const m of sitemap.matchAll(/<loc>https:\/\/orbitdodge\.com\/([^<?]*)/g)) {
 }
 // the other way round: every indexable page is listed, or named here as a page of personal state that is left out on purpose (IY-T083)
 const LEFT_OUT = new Set(['journal.html', 'board.html', 'sets.html', 'present.html']);
-const listed = new Set([...sitemap.matchAll(/<loc>https:\/\/orbitdodge\.com\/([^<?]*)/g)].map((m) => m[1] || 'index.html'));
+const listed = new Set([...sitemap.matchAll(/<loc>https:\/\/orbitdodge\.com\/([^<?]*)/g)].map((m) => (m[1] || 'index') + '.html'));
 for (const f of fs.readdirSync(path.join(root, 'src', 'pages')).filter((n) => n.endsWith('.html'))) {
   const noindex = /name="robots" content="[^"]*noindex/.test(fs.readFileSync(path.join(root, 'src', 'pages', f), 'utf8'));
   if (!noindex && !LEFT_OUT.has(f) && !listed.has(f)) fail('sitemap.xml does not list ' + f + ' (list it, or mark the page noindex, or add it to LEFT_OUT with a reason)');

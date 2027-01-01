@@ -71,6 +71,7 @@ const pageFiles = Object.freeze([
 
 const jsFiles = Object.freeze([
   'account.js',
+  'address.js',
   'annotation-data.js',
   'app.js',
   'argument-cues.js',
@@ -204,6 +205,8 @@ function clientPath(root, rel) {
     if (styleFiles.includes(name)) return path.join(root, 'src', 'styles', name);
     if (pageFiles.includes(name)) return path.join(root, 'src', 'pages', name);
     if (jsFiles.includes(name)) return path.join(root, 'src', 'js', name);
+    // pages are opened without .html
+    if (pageFiles.includes(name + '.html')) return path.join(root, 'src', 'pages', name + '.html');
   }
   return path.join(root, rel);
 }

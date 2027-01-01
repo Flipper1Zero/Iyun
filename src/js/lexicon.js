@@ -285,7 +285,7 @@
           save.disabled = saved;
           save.setAttribute('aria-label', (saved ? 'In my words: ' : 'Save this meaning of ') + e.h);
           save.addEventListener('click', function () {
-            var page = (location.pathname.split('/').pop() || 'index.html') + location.search;
+            var page = window.IYUN_ADDRESS.file(location.pathname) + location.search;
             var ok = window.IYUN_WORDS.add({
               form: text,
               head: e.h,

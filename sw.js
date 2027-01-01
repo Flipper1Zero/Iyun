@@ -1,5 +1,5 @@
 /* service worker: makes the site installable and readable offline, the shell (pages, scripts, styles, key fonts, icons) is precached and refreshed in the background, texts are cached as you open them up to a limit so books you have read still open offline, a tractate saved with offline-packs.js lives in its own cache and is never trimmed, /api/ is never cached, page loads fall back to the cached page and then to an offline notice, bump VERSION whenever a precached file changes otherwise returning visitors keep the old copy */
-var VERSION = 'v540-light-theme';
+var VERSION = 'v541-short-addresses';
 var SHELL = 'shell-' + VERSION,
   TEXTS = 'texts-' + VERSION,
   TEXT_LIMIT = 60,
@@ -11,6 +11,7 @@ var SHELL = 'shell-' + VERSION,
 var PRECACHE = [
   './',
   'index.html',
+  'address.js',
   'book.html',
   'gemara.html',
   'markup.html',
@@ -384,6 +385,14 @@ self.addEventListener('fetch', function (e) {
   // the api and the dev-server internals must always hit the network
   if (url.pathname.indexOf('/api/') === 0 || url.pathname.indexOf('/__') === 0) return;
   if (req.mode === 'navigate') {
+    // pages are shown without .html, an old link goes straight to the short address
+    var named = /^\/([a-z][a-z-]*)\.html$/.exec(url.pathname);
+    if (named) {
+      e.respondWith(Response.redirect(url.origin + '/' + (named[1] === 'index' ? '' : named[1]) + url.search, 302));
+      return;
+    }
+    // the file the page is saved under
+    var pageFile = /^\/[a-z][a-z-]*$/.test(url.pathname) ? url.pathname + '.html' : req;
     e.respondWith(
       fetch(req)
         .then(function (res) {
@@ -398,7 +407,11 @@ self.addEventListener('fetch', function (e) {
         .catch(function () {
           // this release's own page first, a saved book or tractate may hold the page of an older one
           return caches.match(req, { ignoreSearch: true, cacheName: SHELL }).then(function (hit) {
+            return hit || caches.match(pageFile, { ignoreSearch: true, cacheName: SHELL });
+          }).then(function (hit) {
             return hit || caches.match(req, { ignoreSearch: true });
+          }).then(function (hit) {
+            return hit || caches.match(pageFile, { ignoreSearch: true });
           }).then(function (hit) {
             return (
               hit ||

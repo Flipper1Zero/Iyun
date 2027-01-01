@@ -195,7 +195,7 @@ try {
     await page.inputValue('#wrCiteInput') === 'Bereishit 1:2' && originalSheet === await storedSheet());
   console.log('Publish hands the sheet to the Notes draft');
   const before = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.sheet.draft') || '[]'));
-  await Promise.all([page.waitForURL(/notes\.html#sheet$/), page.click('#wrPublish')]);
+  await Promise.all([page.waitForURL(/\/notes#sheet$/), page.click('#wrPublish')]);
   const after = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.sheet.draft') || '[]'));
   ok('what was already in the Notes draft is kept', before.every((b, i) => JSON.stringify(after[i]) === JSON.stringify(b)), JSON.stringify(after).slice(0, 200));
   ok('the sheet text and the cited passage join the Notes draft', after.some((b) => b.type === 'note' && b.text === 'A heading') && after.some((b) => b.type === 'passage' && b.ref === 'Bereishit 1:1' && /^book\.html\?/.test(b.url)), JSON.stringify(after).slice(0, 300));
@@ -203,7 +203,7 @@ try {
   ok('the sheet title fills the empty Notes title', (await page.inputValue('#sheetTitle')) === 'Shema sheet');
   await page.goto(BASE + '/write.html');
   await page.click('#wrPublish');
-  await page.waitForURL(/notes\.html#sheet$/);
+  await page.waitForURL(/\/notes#sheet$/);
   ok('publishing twice does not repeat blocks', (await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.sheet.draft') || '[]').length)) === after.length);
   await page.goto(BASE + '/write.html');
   await page.evaluate(() => {
@@ -215,7 +215,7 @@ try {
   await page.click('#wrShare');
   await page.waitForFunction(() => window.__copied);
   const link = await page.evaluate(() => window.__copied);
-  ok('the share link holds the sheet after a #', /\/write\.html#d=[zp][\w-]+$/.test(link), link.slice(0, 80));
+  ok('the share link holds the sheet after a #', /\/write#d=[zp][\w-]+$/.test(link), link.slice(0, 80));
   const other = await ctx.newPage();
   await other.goto(BASE + '/write.html');
   await other.evaluate(() => localStorage.clear());

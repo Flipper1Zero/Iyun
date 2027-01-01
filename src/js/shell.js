@@ -367,7 +367,7 @@
     if (!chromeless) {
       var head = el('header', 'iy-head');
       head.id = 'iyHead';
-      head.innerHTML = headerHTML(location.pathname.split('/').pop());
+      head.innerHTML = headerHTML(window.IYUN_ADDRESS ? window.IYUN_ADDRESS.file(location.pathname) : location.pathname.split('/').pop());
       if (script && script.parentNode) script.parentNode.insertBefore(head, script);
       else document.body.insertBefore(head, document.body.firstChild);
       $('iyTheme').onclick = function () {

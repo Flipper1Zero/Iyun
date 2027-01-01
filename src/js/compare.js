@@ -79,7 +79,9 @@
   if (!state.a) state.a = 'book.html?name=Bereishit&category=Tanach';
 
   function clean(v) {
-    return v && SAFE.test(v) ? v : '';
+    // the address says gemara?daf=2a, an older one gemara.html?daf=2a
+    v = String(v || '').replace(/^(book|gemara)\?/, '$1.html?');
+    return SAFE.test(v) ? v : '';
   }
   function frameOf(side) {
     return $(side === 'a' ? 'frameA' : 'frameB');
@@ -88,7 +90,7 @@
   function currentOf(side) {
     try {
       var l = frameOf(side).contentWindow.location;
-      var addr = l.pathname.split('/').pop() + l.search;
+      var addr = window.IYUN_ADDRESS.file(l.pathname) + l.search;
       return SAFE.test(addr) ? addr : '';
     } catch (e) {
       return '';
@@ -109,8 +111,8 @@
   function syncUrl() {
     var u = new URL(location.href);
     u.search = '';
-    if (state.a) u.searchParams.set('a', state.a);
-    if (state.b) u.searchParams.set('b', state.b);
+    if (state.a) u.searchParams.set('a', window.IYUN_ADDRESS.clean(state.a));
+    if (state.b) u.searchParams.set('b', window.IYUN_ADDRESS.clean(state.b));
     if (u.toString() !== location.href) history.replaceState(null, '', u.toString());
     $('closeCompare').href = state.a || 'index.html';
   }

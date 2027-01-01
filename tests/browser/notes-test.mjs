@@ -84,6 +84,7 @@ try {
   ok('a phrase note keeps its words and their credit', said(/opening words/).target.selector.exact === 'מאימתי קורין' && /Wikisource/.test(said(/opening words/).target.source['dc:source']));
   ok('a filed note keeps its folder and tags', said(/^shema$/) && said(/^shema$/).body.some((x) => x.value === 'Berakhot' && x.purpose === 'tagging'));
   ok('the map is there as an outline', /- the question\n {2}- the answer/.test(said(/the question/).body[0].value));
+  ok('the addresses in the export are the short ones', !/\.html[?#"]/.test(JSON.stringify(anno)) && /\/gemara\?/.test(JSON.stringify(anno)));
   const opened = await page.context().newPage();
   await opened.goto(said(/opening words/).target.source.id);
   ok('its address opens the daf', !!(await opened.waitForSelector('#colMain .w', { timeout: 15000 }).catch(() => null)));
