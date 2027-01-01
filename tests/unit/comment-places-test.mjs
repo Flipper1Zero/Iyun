@@ -67,13 +67,18 @@ if (fs.existsSync(file)) {
     }));
     return { words, atMark, atNumber };
   };
-  const measured = (name, r, least, size = 1500) => ok(name + ': opening words at the mark ' + r.atMark + ' of ' + r.words + ', at the same number ' + r.atNumber, r.words > size && r.atMark / r.words > least && r.atMark > r.atNumber * 3, JSON.stringify(r));
+  const measured = (name, r, least, size = 1500, times = 3) => ok(name + ': opening words at the mark ' + r.atMark + ' of ' + r.words + ', at the same number ' + r.atNumber, r.words > size && r.atMark / r.words > least && r.atMark > r.atNumber * times, JSON.stringify(r));
   for (const [t, b, least] of [["Me'irat Einayim", cm, 0.8], ['Turei Zahav', oc, 0.78], ['Pitchei Teshuva', yd, 0.85], ['Beur HaGra', cm, 0.65], ['Siftei Kohen', yd, 0.6]]) measured(t, compare(t + ' on ' + b, b), least);
   const eh = 'Shulchan Arukh, Even HaEzer';
   for (const t of ['Beit Shmuel', 'Chelkat Mechokek']) {
     ok(t + ' is offered on Even HaEzer', names.commentaries[eh].includes(t));
     measured(t, compare(t, eh), 0.7);
   }
+  // in a short gloss, one or two comments to a siman, the number and the line are often the same
+  for (const [t, size, least, times] of [['Chok Yaakov on ' + oc, 700, 0.6], ['Eshel Avraham on ' + oc, 250, 0.6, 2], ['Peleti on ' + yd, 450, 0.5], ['Torat HaShlamim on ' + yd, 200, 0.5]]) measured(t, compare(t, t.slice(t.indexOf(' on ') + 4)), least, size, times);
+  measured('Urim VeTumim, Urim', compare('Urim VeTumim, Urim', cm), 0.5);
+  ok('the Urim and the Yad Avraham are offered although their titles do not name the text', names.commentaries[cm].includes('Urim VeTumim, Urim') && names.commentaries[yd].includes('Yad Avraham on Shulchan Arukh, Yoreh Deah'));
+  ok('those without marks are shown by section', ['Eliyah Rabbah on ' + oc, 'Levushei Serad on ' + oc, 'Dagul MeRevava on ' + oc, 'Netiv Chayim on ' + oc, 'Yad Ephraim on ' + oc, 'Yad Ephraim on ' + yd, 'Nekudot HaKesef on ' + yd, 'Tiferet Yisrael on ' + yd, 'Beit Meir on ' + eh, 'Ezer MiKodesh on ' + eh, 'Yad Avraham on Shulchan Arukh, Yoreh Deah'].every((t) => book(t).at === 'section'));
   for (const [t, b, size] of [['Turei Zahav', eh, 1200], ['Turei Zahav', yd], ['Siftei Kohen', cm]]) measured(t + ' on ' + b, compare(t + ' on ' + b, b), 0.6, size); // the Taz on Even HaEzer has 1,359 comments
   ok('the last comments of Beit Shmuel 90 stand on their lines', book('Beit Shmuel').at[89].slice(40, 48).join() + ' ' + (book('Beit Shmuel').at[89][68] === 19) === '9,10,10,10,11,12,12,12 true', book('Beit Shmuel').at[89].join());
   ok('the Taz on Choshen Mishpat has no marks and is shown by section', book('Turei Zahav on ' + cm).at === 'section');
