@@ -1,0 +1,68 @@
+/* Notes workspace v1 — a calm, unified study desk. All existing IDs and JS contracts stay intact. */
+.notes-workspace-v1 { --nw-ink:#17233d; --nw-muted:#68758a; --nw-line:#e4e9f1; --nw-blue:#315bba; --nw-blue-soft:#edf3ff; --nw-paper:#fff; --nw-bg:#f5f7fb; }
+.notes-workspace-v1 .page-main { width:min(1240px,calc(100% - 48px)); max-width:1240px; margin:0 auto; padding:44px 0 88px; color:var(--nw-ink); }
+.notes-workspace-v1 .notes-hero { display:flex; justify-content:space-between; align-items:flex-end; gap:28px; padding:12px 2px 30px; }
+.notes-workspace-v1 .notes-eyebrow { margin:0 0 9px; color:var(--nw-blue); font-size:11px; font-weight:800; letter-spacing:.16em; }
+.notes-workspace-v1 .notes-hero h1 { margin:0; font-size:clamp(34px,4vw,48px); line-height:1.05; letter-spacing:-.045em; color:var(--nw-ink); }
+.notes-workspace-v1 .notes-hero-copy>.muted { max-width:620px; margin:12px 0 0; color:var(--nw-muted); font-size:15px; line-height:1.65; }
+.notes-workspace-v1 .notes-hero-actions { display:flex; flex-direction:column; align-items:flex-end; gap:12px; padding-bottom:4px; }
+.notes-workspace-v1 .notes-reader-link { display:inline-flex; gap:14px; align-items:center; padding:11px 16px; border-radius:10px; background:var(--nw-blue); color:#fff; font-weight:700; text-decoration:none; box-shadow:0 5px 16px #315bba25; }
+.notes-workspace-v1 .notes-reader-link:hover { background:#244a9f; transform:translateY(-1px); }
+.notes-workspace-v1 .notes-local-indicator { color:var(--nw-muted); font-size:12px; }
+.notes-workspace-v1 .notes-local-indicator i { display:inline-block; width:7px; height:7px; margin-right:7px; border-radius:50%; background:#36a879; }
+.notes-workspace-v1 .notes-workspace-tabs { position:sticky; top:8px; z-index:20; display:flex; flex-wrap:nowrap; gap:5px; overflow-x:auto; padding:7px; margin:0 0 26px; border:1px solid var(--nw-line); border-radius:13px; background:#ffffffed; box-shadow:0 8px 28px #17233d0b; backdrop-filter:blur(16px); scrollbar-width:thin; }
+.notes-workspace-v1 .notes-workspace-tabs a { flex:0 0 auto; padding:9px 13px; border-radius:8px; color:#56647b; font-size:13px; font-weight:650; text-decoration:none; transition:background .15s,color .15s; }
+.notes-workspace-v1 .notes-workspace-tabs a:first-child,.notes-workspace-v1 .notes-workspace-tabs a:hover,.notes-workspace-v1 .notes-workspace-tabs a:focus-visible { background:var(--nw-blue-soft); color:var(--nw-blue); }
+.notes-workspace-v1 .page-main>section,.notes-workspace-v1 .page-main>h2[id],.notes-workspace-v1 .page-main>h2:not([id]) { scroll-margin-top:90px; }
+.notes-workspace-v1 .page-main>section[aria-labelledby="notesH"],.notes-workspace-v1 #setAside,.notes-workspace-v1 #bookmarks,.notes-workspace-v1 #collections,.notes-workspace-v1 #words,.notes-workspace-v1 #sheet,.notes-workspace-v1 #publishedSheets,.notes-workspace-v1 #backup { position:relative; }
+.notes-workspace-v1 .page-main>section[aria-labelledby="notesH"] { padding:26px; border:1px solid var(--nw-line); border-radius:17px; background:var(--nw-paper); box-shadow:0 8px 30px #17233d08; }
+.notes-workspace-v1 .page-main h2 { margin:0 0 16px; color:var(--nw-ink); font-size:22px; letter-spacing:-.025em; }
+.notes-workspace-v1 #notesH { display:flex; align-items:center; gap:10px; }
+.notes-workspace-v1 #q { min-height:46px; border:1px solid #dce3ee; border-radius:10px; background:#f8faff; padding:0 15px; font-size:14px; }
+.notes-workspace-v1 #q:focus,.notes-workspace-v1 input:focus,.notes-workspace-v1 select:focus,.notes-workspace-v1 textarea:focus { outline:3px solid #315bba22; border-color:#7d9de0; }
+.notes-workspace-v1 .page-main .row { gap:9px; align-items:center; }
+.notes-workspace-v1 .page-main .btn { min-height:38px; border-radius:9px; font-weight:650; }
+.notes-workspace-v1 .page-main .btn.secondary { border:1px solid #dfe5ef; background:#fff; color:#43516a; }
+.notes-workspace-v1 .page-main .btn.secondary:hover { border-color:#aebfe2; background:#f6f8fd; }
+.notes-workspace-v1 .note-filters { margin-top:13px; }
+.notes-workspace-v1 .note-filters label { display:flex; align-items:center; gap:8px; color:var(--nw-muted); font-size:12px; font-weight:650; }
+.notes-workspace-v1 .note-filters select,.notes-workspace-v1 .page-main select,.notes-workspace-v1 .page-main input:not([type="checkbox"]):not([type="file"]):not([type="search"]) { min-height:39px; border:1px solid #dfe5ef; border-radius:9px; padding:7px 10px; background:#fff; color:var(--nw-ink); }
+.notes-workspace-v1 #count { margin:18px 0 10px; color:var(--nw-muted); font-size:12px; }
+.notes-workspace-v1 #list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.notes-workspace-v1 #list:empty { display:none; }
+.notes-workspace-v1 #list>* { min-width:0; }
+.notes-workspace-v1 #empty { margin:12px 0 2px; padding:38px 20px; border:1px dashed #d8e0ed; border-radius:12px; background:#fafcff; text-align:center; color:var(--nw-muted); }
+.notes-workspace-v1 #addSelected { margin-top:14px; }
+.notes-workspace-v1 #setAside { margin-top:18px; padding:20px; border:1px solid #f0dfbd; border-radius:14px; background:#fffaf0; }
+.notes-workspace-v1 #bookmarks,.notes-workspace-v1 #collections,.notes-workspace-v1 #words,.notes-workspace-v1 #sheet,.notes-workspace-v1 #publishedSheets,.notes-workspace-v1 #backup { margin-top:38px; padding-top:6px; }
+.notes-workspace-v1 #bookmarkList,.notes-workspace-v1 #collectionList,.notes-workspace-v1 #wordList,.notes-workspace-v1 #mySheets { padding:18px; border:1px solid var(--nw-line); border-radius:14px; background:#fff; }
+.notes-workspace-v1 #bookmarkEmpty,.notes-workspace-v1 #collectionEmpty,.notes-workspace-v1 #wordEmpty { padding:18px 20px; border:1px dashed #d8e0ed; border-radius:12px; color:var(--nw-muted); background:#fafcff; }
+.notes-workspace-v1 #wordForm,.notes-workspace-v1 #main>.card { max-width:none; padding:22px; border:1px solid var(--nw-line); border-radius:14px; background:#fff; box-shadow:0 6px 24px #17233d06; }
+.notes-workspace-v1 #wordForm { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px 14px; align-items:end; }
+.notes-workspace-v1 #wordForm label { color:#59677d; font-size:12px; font-weight:700; }
+.notes-workspace-v1 #wordForm input { width:100%; }
+.notes-workspace-v1 #wordForm p { grid-column:1/-1; margin:5px 0 0; }
+.notes-workspace-v1 #sheet+.muted,.notes-workspace-v1 #backup~.muted { max-width:850px; line-height:1.65; color:var(--nw-muted); }
+.notes-workspace-v1 #sheet+.muted { margin-bottom:18px; }
+.notes-workspace-v1 #sheet~.card { padding:24px; border:1px solid var(--nw-line); border-radius:16px; background:#fff; box-shadow:0 8px 30px #17233d08; }
+.notes-workspace-v1 #sheet~.card>label { display:block; margin:12px 0 6px; color:#59677d; font-size:12px; font-weight:700; }
+.notes-workspace-v1 #sheet~.card>label:first-child { margin-top:0; }
+.notes-workspace-v1 #sheet~.card input:not([type="checkbox"]),.notes-workspace-v1 #sheet~.card select { width:100%; max-width:640px; }
+.notes-workspace-v1 #sheet~.card .row { margin-top:16px; }
+.notes-workspace-v1 .sheet-preview { margin-top:18px; padding:14px; border:1px solid var(--nw-line); border-radius:11px; background:#f8faff; }
+.notes-workspace-v1 .sheet-preview summary { cursor:pointer; color:#43516a; font-weight:700; }
+.notes-workspace-v1 #backup~.muted { margin:8px 0; }
+.notes-workspace-v1 #backup~.row { margin-top:16px; }
+.notes-workspace-v1 #noteConflicts:not([hidden]) { margin-bottom:18px; padding:16px; border:1px solid #e8c98d; border-radius:12px; background:#fff9ed; }
+@media(max-width:760px) {
+ .notes-workspace-v1 .page-main { width:min(100% - 28px,1240px); padding-top:28px; }
+ .notes-workspace-v1 .notes-hero { align-items:flex-start; flex-direction:column; gap:18px; padding-bottom:22px; }
+ .notes-workspace-v1 .notes-hero-actions { align-items:flex-start; }
+ .notes-workspace-v1 .notes-workspace-tabs { top:4px; margin-bottom:16px; }
+ .notes-workspace-v1 .page-main>section[aria-labelledby="notesH"] { padding:17px; }
+ .notes-workspace-v1 #list { grid-template-columns:1fr; }
+ .notes-workspace-v1 #wordForm { grid-template-columns:1fr; }
+ .notes-workspace-v1 #wordForm p { grid-column:auto; }
+ .notes-workspace-v1 .page-main .row { flex-wrap:wrap; }
+}
+@media(prefers-reduced-motion:reduce) { .notes-workspace-v1 * { scroll-behavior:auto!important; transition:none!important; } }
