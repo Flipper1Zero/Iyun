@@ -49,18 +49,25 @@
     <link rel="stylesheet" href="iyun.css" />
         <link rel="stylesheet" href="common.css" />
     <link rel="stylesheet" href="pages.css" />
+    <link rel="stylesheet" href="notes-workspace.css" />
   </head>
-  <body class="iy page study-notes" data-theme="blue">
+  <body class="iy page study-notes notes-workspace-v1" data-theme="blue">
     <a class="skip-link" href="#main">Skip to content</a>
     <script src="shell.js"></script>
-    <main id="main" class="page-main">
-      <h1 data-i18n="notes.title">My notes</h1>
+    <main id="main" class="page-main notes-workspace-main">
+      <header class="notes-hero">
+        <div class="notes-hero-copy">
+          <p class="notes-eyebrow">YOUR STUDY SPACE</p>
+          <h1 data-i18n="notes.title">My notes</h1>
       <p class="muted">
         Everything you have written while studying, in one place. Notes live in this browser, work
         offline, and sync across your devices when you are signed in.
-      </p>
+          </p>
+        </div>
+        <div class="notes-hero-actions"><a class="notes-reader-link" href="gemara.html?daf=2a">Open the reader <span aria-hidden="true">↗</span></a><span class="notes-local-indicator"><i></i> Saved as you study</span></div>
+      </header>
 
-      <nav class="study-workspace-nav" aria-label="Notes workspace"><a href="#notesH">Notes</a><a href="#bookmarks">Bookmarks</a><a href="#words">My words</a><a href="#sheet">Source sheet</a><a href="#publishedSheets">Published sheets</a><a href="#backup">Study backup</a></nav>
+      <nav class="study-workspace-nav notes-workspace-tabs" aria-label="Notes workspace"><a href="#notesH">Notes</a><a href="#bookmarks">Bookmarks</a><a href="#words">My words</a><a href="#sheet">Source sheet</a><a href="#publishedSheets">Published sheets</a><a href="#backup">Study backup</a></nav>
       <section id="noteConflicts" aria-live="polite" hidden></section>
       <section aria-labelledby="notesH">
         <h2 id="notesH">Notes</h2>
