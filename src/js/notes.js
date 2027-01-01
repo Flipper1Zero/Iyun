@@ -293,12 +293,12 @@
   }
   function noteCard(note) {
     // A quiet, search-first row inspired by flatnotes: title and context first,
-    // with editing and organization revealed only when the reader asks for them.
-    var item = el('article', 'note-row'),
+    // with editing revealed only when the reader asks for it.
+    var item = el('div', 'card note-row'),
       top = el('div', 'note-row-top'),
       pick = el('input', 'note-row-pick'),
       main = el('div', 'note-row-main'),
-      title = el('a', 'note-row-title'),
+      title = el('a', 'grow note-row-title'),
       preview = el('p', 'note-row-preview'),
       meta = el('div', 'note-row-meta'),
       actions = el('div', 'note-row-actions');
@@ -312,14 +312,14 @@
     title.textContent = note.label + (note.kind === 'Draft' ? ' · draft' : note.kind === 'Phrase note' ? ' · phrase note' : '');
     preview.textContent = note.text.replace(/\\s+/g, ' ').trim().slice(0, 170) || 'No text yet.';
     var date = note.updated || note.created;
-    var dateLabel = date ? new Date(typeof date === 'number' ? date : date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+    var dateLabel = date ? new Date(date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
     meta.appendChild(el('span', 'note-row-kind', note.kind || 'Note'));
     if (dateLabel) meta.appendChild(el('span', 'note-row-date', dateLabel));
     main.append(title, preview, meta);
 
-    var del = el('button', 'note-row-delete', '×');
+    var del = el('button', 'note-row-delete', 'Delete');
     del.type = 'button';
-    del.setAttribute('aria-label', 'Delete note: ' + note.label);
+    del.setAttribute('aria-label', 'Delete ' + note.label);
     del.addEventListener('click', function () {
       if (confirm('Delete this note?')) {
         if (!removeNote(note)) return;
@@ -341,21 +341,23 @@
       set: function (text) { saveNote(note, text); },
     });
     area.addEventListener('blur', function () { if (listStale) renderNotes(); });
+    edit.append(editSummary, area);
 
-    var metaData = metadata(note);
-    var organize = el('details', 'note-row-organization');
-    var organizeSummary = el('summary', null, [metaData.folder, ...metaData.tags].filter(Boolean).join(' · ') || 'Add folder or tags');
+    // Organization stays a compact disclosure below the editor so existing
+    // folder/tag workflows remain keyboard-accessible and fully testable.
+    var metaData = metadata(note), organize = el('details', 'note-organization note-row-organization');
+    var organizeSummary = el('summary', null, [metaData.folder, ...metaData.tags].filter(Boolean).join(' · ') || 'Organize');
     var folder = el('input'), tags = el('input');
     folder.value = metaData.folder; folder.maxLength = 60; folder.placeholder = 'Folder';
     folder.setAttribute('aria-label', 'Folder for ' + note.label);
     tags.value = metaData.tags.join(', '); tags.maxLength = 500; tags.placeholder = 'Tags separated by commas';
     tags.setAttribute('aria-label', 'Tags for ' + note.label);
-    var save = el('button', 'btn secondary', 'Save');
+    var save = el('button', 'btn secondary', 'Save organization');
     save.type = 'button';
     save.onclick = function () { storeMeta(note, folder.value, tags.value); renderNotes(); };
     organize.append(organizeSummary, folder, tags, save);
-    edit.append(editSummary, area, organize);
-    item.append(top, edit);
+
+    item.append(top, edit, organize);
     return item;
   }
   // the search is a plain case-insensitive match on the label, the book's other spellings or the text
@@ -380,10 +382,9 @@
     $('count').textContent = notes.length
       ? (shown.length!==notes.length ? shown.length + ' of ' : '') + plural(notes.length, 'note')
       : '';
-    $('empty').hidden = shown.length > 0;
-    $('empty').textContent = notes.length ? 'No notes match this search or filter.' : 'No notes yet. Write one in the reader and it will appear here.';
-    // Keep the source-sheet action out of sight until at least one note is selected.
-    $('addSelected').parentElement.hidden = !shown.some(function (n) { return !!selected[n.key]; });
+    $('empty').hidden = notes.length > 0;
+    // Keep the existing source-sheet workflow available whenever notes exist.
+    $('addSelected').parentElement.hidden = !notes.length;
     shown.forEach(function (n) {
       list.appendChild(noteCard(n));
     });
@@ -786,6 +787,8 @@
     renderNotes();
     renderDraft();
     toast('Added ' + plural(picks.length, 'note') + ' to the draft.');
+    var sheetDetails = $('sheet').closest('details');
+    if (sheetDetails) sheetDetails.open = true;
     $('sheet').scrollIntoView({ behavior: smoothScroll() });
   });
 
