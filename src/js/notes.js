@@ -267,6 +267,55 @@
   var notes = [],
     selected = {};
 
+  // A compact overview sits above the existing workspace. It reads the same
+  // stores as the editors and never creates a second copy of learner data.
+  function renderWorkspaceOverview() {
+    var nav = document.querySelector('.study-workspace-nav');
+    if (!nav) return;
+    var overview = document.getElementById('notesOverview');
+    if (!overview) {
+      overview = el('section', 'notes-overview');
+      overview.id = 'notesOverview';
+      overview.setAttribute('aria-label', 'Study workspace overview');
+      var heading = el('div', 'notes-overview-heading');
+      var copy = el('div');
+      copy.append(el('h2', null, 'Your learning workspace'));
+      copy.append(el('p', 'small muted', 'Your notes, saved places and source-sheet work, together.'));
+      heading.append(copy);
+      var actions = el('div', 'notes-overview-actions');
+      [['Find a note', '#notesH'], ['Build a source sheet', '#sheet'], ['Practise words', 'wordlab.html']].forEach(function (item) {
+        var link = el('a', 'btn secondary', item[0]);
+        link.href = item[1];
+        actions.append(link);
+      });
+      heading.append(actions);
+      var metrics = el('div', 'notes-overview-metrics');
+      [['notesOverviewNotes', 'Notes'], ['notesOverviewBookmarks', 'Bookmarks'], ['notesOverviewBlocks', 'Sheet blocks']].forEach(function (item) {
+        var card = el('div', 'notes-overview-metric');
+        var value = el('strong', null, '0');
+        value.id = item[0];
+        var label = el('span', null, item[1]);
+        card.append(value, label);
+        metrics.append(card);
+      });
+      overview.append(heading, metrics);
+      nav.insertAdjacentElement('afterend', overview);
+    }
+    var noteValue = document.getElementById('notesOverviewNotes');
+    var bookmarkValue = document.getElementById('notesOverviewBookmarks');
+    var blockValue = document.getElementById('notesOverviewBlocks');
+    if (noteValue) noteValue.textContent = String(notes.length);
+    if (bookmarkValue) {
+      var dafMarks = read(BOOKMARKS.daf, []);
+      var bookMarks = read(BOOKMARKS.book, []);
+      bookmarkValue.textContent = String((Array.isArray(dafMarks) ? dafMarks.length : 0) + (Array.isArray(bookMarks) ? bookMarks.length : 0));
+    }
+    if (blockValue) {
+      var draft = window.IYUN_SHEET_DRAFT ? window.IYUN_SHEET_DRAFT.read() : [];
+      blockValue.textContent = String(Array.isArray(draft) ? draft.length : 0);
+    }
+  }
+
   var ORGANIZE_KEY='iyun.notes.organize.v1';
   function organization(){
     var v=read(ORGANIZE_KEY,{});
@@ -362,6 +411,7 @@
     shown.forEach(function (n) {
       list.appendChild(noteCard(n));
     });
+    renderWorkspaceOverview();
   }
   // bookmarks from both readers, the daf's first and the newest first in each, a removal is remembered for the other devices the way the readers do it (progress.js)
   var BOOKMARKS = { daf: 'iyun.daf.bm', book: 'iyun.book.bookmarks' };
@@ -406,6 +456,7 @@
       li.append(a, rm);
       list.append(li);
     });
+    renderWorkspaceOverview();
   }
   $('q').addEventListener('input', renderNotes);
   $('noteFolder').onchange=$('noteTag').onchange=renderNotes;
@@ -672,6 +723,7 @@
       box.appendChild(draftBlockCard(blocks, i));
       var preview=$('sheetDraftPreview');if(i===0)preview.replaceChildren();var article=el('article','sheet-preview-block');if(b.type==='passage')appendPassage(article,b);else article.append(el('p',null,b.text||''));preview.append(article);
     });
+    renderWorkspaceOverview();
   }
   $('refreshSheetPreview').onclick=renderDraft;
   $('sheetTitle').addEventListener('input', function () {
