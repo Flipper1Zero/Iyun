@@ -1,7 +1,7 @@
+/* new settings panel */
 // the small settings card: its controls press the reader's own (size sliders, checkboxes, the language buttons) so gemara.js keeps doing the work and saving the choices, the few new ones (translation off, line numbers, the margin books, keep screen on) are kept here in their own small record
 (function () {
   'use strict';
-  window.IYUN_UI = window.IYUN_UI || {};
   var $ = function (id) { return document.getElementById(id); };
   var cc = $('controlCenter');
   if (!cc) return;
@@ -18,6 +18,8 @@
     el.dispatchEvent(new Event('input', { bubbles: true }));
     el.dispatchEvent(new Event('change', { bubbles: true }));
   }
+  // every row keeps its rule, the more section and the reset row come after them (kept as a hook for rows that show and hide)
+  function tidy() {}
 
   // two sizes, the gemara and the mefarshim, each stepped through the reader's own slider so gemara.js draws and saves it
   function sizeButtons() {
@@ -107,15 +109,15 @@
   });
 
   // the margin books (ein mishpat, gilyon hashas, rabbeinu chananel or rav nissim gaon) are drawn only by the vilna page layout and only on an amud that has them, so each row shows only then; turning one off draws the page again without it
-  window.IYUN_UI.off = { ein: mine.einOff, gilyon: mine.gilyonOff, rish: mine.rishOff };
+  window.ccOff = { ein: mine.einOff, gilyon: mine.gilyonOff, rish: mine.rishOff };
   var EN = { 'רבנו חננאל': 'Rabbeinu Chananel', 'רב נסים גאון': 'Rav Nissim Gaon' };
   function margin(id, key) {
-    $(id).checked = !window.IYUN_UI.off[key];
+    $(id).checked = !window.ccOff[key];
     $(id).addEventListener('change', function (e) {
-      window.IYUN_UI.off[key] = !e.target.checked;
+      window.ccOff[key] = !e.target.checked;
       mine[key + 'Off'] = !e.target.checked;
       save();
-      if (window.IYUN_UI.redraw) window.IYUN_UI.redraw();
+      if (window.ccRedraw) window.ccRedraw();
     });
   }
   margin('ccEin', 'ein');
@@ -129,22 +131,24 @@
     var key = d.t + ' ' + d.d;
     shown = key;
     ['ccEinRow', 'ccGilyonRow', 'ccRishRow'].forEach(function (id) { $(id).hidden = true; });
+    tidy();
     if (!d.vilna) return;
+    var done = function () { tidy(); };
     if (window.IYUN_EIN_MISHPAT)
-      window.IYUN_EIN_MISHPAT.load(d.t, d.d).then(function (x) { if (shown === key) { $('ccEinRow').hidden = !x; } });
+      window.IYUN_EIN_MISHPAT.load(d.t, d.d).then(function (x) { if (shown === key) { $('ccEinRow').hidden = !x; done(); } });
     if (window.IYUN_GILYON) {
-      window.IYUN_GILYON.load(d.t, d.d).then(function (x) { if (shown === key) { $('ccGilyonRow').hidden = !(x && x.length); } });
+      window.IYUN_GILYON.load(d.t, d.d).then(function (x) { if (shown === key) { $('ccGilyonRow').hidden = !(x && x.length); done(); } });
       if (window.IYUN_GILYON.loadRishonim)
         window.IYUN_GILYON.loadRishonim(d.t, d.d).then(function (x) {
           if (shown !== key) return;
           $('ccRishRow').hidden = !(x && x.length);
           if (x && x.length) $('ccRishName').textContent = x.map(function (b) { return EN[b.he] || b.he; }).join(' and ');
-
+          done();
         });
     }
   }
-  document.addEventListener('iyun:daf-drawn', function (e) { onDaf(e.detail); if (mine.lines) { watch(); later(); } sizeButtons(); showXl(); look(); showMore(); });
-  if (window.IYUN_UI.daf) onDaf(window.IYUN_UI.daf);
+  document.addEventListener('cc:daf', function (e) { onDaf(e.detail); if (mine.lines) { watch(); later(); } sizeButtons(); showXl(); look(); showMore(); });
+  if (window.ccDaf) onDaf(window.ccDaf);
 
   // keep screen on: the browser's wake lock, asked for again when the page comes back into view (the browser lets it go when the tab is hidden); the row shows only where the browser has it
   var lock = null;
@@ -168,9 +172,48 @@
     wake();
   }
 
+  // offline: the site's own pack code, shown as one short row (the word and a save or remove button, a short note only while it works); the row stays hidden where the site has no pack for this tractate or the browser cannot keep one
+  var packs = window.IYUN_PACKS, packTitle = '', packBusy = false;
+  function packState(note, btn, pct) {
+    $('ccPackNote').textContent = note;
+    $('ccPackNote').hidden = !note; // a note only while it saves, removes or fails
+    $('ccPackBtn').textContent = btn;
+    $('ccPackRow').style.setProperty('--cc-pct', (pct || 0) + '%');
+  }
+  function packRefresh() {
+    packTitle = window.IYUN_TRACTATE || packTitle;
+    if (!packs || !packs.supported || !packTitle) { $('ccPackRow').hidden = true; tidy(); return Promise.resolve(); }
+    return Promise.all([packs.list(), packs.status(packTitle)]).then(function (both) {
+      if (!both[0].tractates[packTitle]) { $('ccPackRow').hidden = true; return; }
+      $('ccPackRow').hidden = false;
+      $('ccPackBtn').dataset.action = both[1] ? 'remove' : 'save';
+      packState('', both[1] ? 'Remove' : 'Save');
+    }).catch(function () { $('ccPackRow').hidden = true; }).then(tidy);
+  }
+  $('ccPackBtn').addEventListener('click', function () {
+    if (packBusy) return;
+    packBusy = true;
+    var b = $('ccPackBtn');
+    b.disabled = true;
+    var done = function () { packBusy = false; b.disabled = false; };
+    if (b.dataset.action === 'remove') {
+      packState('Removing', 'Remove');
+      packs.remove(packTitle).then(packRefresh, function () { packState('Could not remove it, try again', 'Remove'); }).then(done);
+      return;
+    }
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+    packs.download(packTitle, function (got, total) {
+      var pct = total ? Math.round((got / total) * 100) : 0;
+      packState('Saving, ' + pct + '%', 'Save', pct);
+    }).then(packRefresh, function () { packState('The download stopped, try again', 'Try again'); }).then(done);
+  });
+  document.addEventListener('cc:daf', function () { if (window.IYUN_TRACTATE && window.IYUN_TRACTATE !== packTitle) packRefresh(); });
+  // the page may already be drawn by the time this runs (a browser can run the reader's scripts before reaching this one), so look now as well as on the next draw
+  if (window.IYUN_TRACTATE) packRefresh();
+
   // nikud: the reader turns its box off on a text that has no vowels, then the row is no use and goes, as rashi and tosafos do
-  function nikudRow() { $('ccNikudRow').hidden = $('nikud').disabled; }
-  new MutationObserver(nikudRow).observe($('nikud'), { attributes: true, attributeFilter: ['disabled'] });
+  function nikudRow() { $('ccNikudRow').hidden = $('nikud').disabled; tidy(); }
+  if (window.MutationObserver) new MutationObserver(nikudRow).observe($('nikud'), { attributes: true, attributeFilter: ['disabled'] });
   nikudRow();
 
   // the page colour: the reader's own select, and the card takes the same look at once (day and sepia light, night the home page's blue)
@@ -200,7 +243,7 @@
   // focus: the card takes the focus when it opens from the gear, escape closes it and puts the focus back on the gear, and on a phone the tab key stays inside the sheet
   cc.tabIndex = -1;
   var wasHidden = document.body.classList.contains('control-hidden');
-  new MutationObserver(function () {
+  if (window.MutationObserver) new MutationObserver(function () {
     var hidden = document.body.classList.contains('control-hidden');
     if (hidden === wasHidden) return;
     wasHidden = hidden;
@@ -219,12 +262,12 @@
   });
 
   // reset: every setting on the card goes back to the reader's own defaults (gemara.js), a saved offline copy is left alone
-  var DEFAULTS = { theme: 'light', mainSize: 23, commSize: 20, showRashi: true, showTosafot: true, nikud: false, suggest: false, punct: true, showMargins: false, partCommas: true, partEnds: true, partQuotes: true, nikudLayer: false, abbrevHelp: false, showMarkbar: false };
+  var DEFAULTS = { theme: 'light', mainSize: 23, commSize: 20, showRashi: true, showTosafot: true, nikud: false, suggest: false };
   $('ccReset').addEventListener('click', function () {
     $('theme').value = DEFAULTS.theme;
     fire($('theme'));
     ['mainSize', 'commSize'].forEach(function (id) { if (+$(id).value !== DEFAULTS[id]) { $(id).value = DEFAULTS[id]; fire($(id)); } });
-    ['showRashi', 'showTosafot', 'nikud', 'suggest', 'punct', 'showMargins', 'partCommas', 'partEnds', 'partQuotes', 'nikudLayer', 'abbrevHelp', 'showMarkbar'].forEach(function (id) {
+    ['showRashi', 'showTosafot', 'nikud', 'suggest'].forEach(function (id) {
       var c = $(id);
       if (c && !c.disabled && c.checked !== DEFAULTS[id]) { c.checked = DEFAULTS[id]; fire(c); }
     });
@@ -255,12 +298,17 @@
   showXl();
   look();
   showMore();
+  tidy();
+  if (window.MutationObserver) new MutationObserver(tidy).observe($('suggestRow'), { attributes: true, attributeFilter: ['hidden'] });
 
-  // it closes from the dimmed page on a phone, from a click anywhere outside it on a wide screen (escape is in gemara.js)
+  // it closes from the dimmed page on a phone, from a click anywhere outside it on a wide screen, and from the escape key
   $('ccScrim').addEventListener('click', function () { $('controlClose').click(); });
   document.addEventListener('click', function (e) {
-    if (!e.isTrusted || document.body.classList.contains('control-hidden') || window.innerWidth <= 900) return; // reset presses hidden buttons outside the card itself
+    if (document.body.classList.contains('control-hidden') || window.innerWidth <= 900) return;
     if (cc.contains(e.target) || $('controlToggle').contains(e.target)) return;
-    $('controlToggle').click(); // not the close button, which takes the focus to the gear
+    $('controlClose').click();
   }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !document.body.classList.contains('control-hidden')) { $('controlClose').click(); $('controlToggle').focus(); }
+  });
 })();

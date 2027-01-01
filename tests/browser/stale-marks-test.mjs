@@ -177,32 +177,21 @@ try {
     cats: document.querySelectorAll('#mbCats .mb-cat').length,
   }));
   ok('with no map the mode buttons are hidden', empty.modes && empty.clear, JSON.stringify(empty));
-  ok('and the bar says there is no reviewed map', empty.shown && /No reviewed argument map/.test(empty.text), JSON.stringify(empty));
+  ok('and the bar says there is no map', empty.shown && /No argument map/.test(empty.text), JSON.stringify(empty));
   ok('manual marking stays available', empty.cats === 6, JSON.stringify(empty));
   for (const [w, h] of [[1440, 900], [820, 1180], [500, 900]]) {
     await page.setViewportSize({ width: w, height: h });
     await page.waitForTimeout(250);
     await page.screenshot({ path: path.join(root, '.smoke', 'markbar-nomap-' + w + '.png') });
   }
-  // cx-05: on a phone the bar has all six roles, each label whole and inside the screen
+  // in this design a phone has the three modes in the bar and no role names
   await page.setViewportSize({ width: 500, height: 900 });
   await page.waitForTimeout(250);
-  const legend = await page.evaluate(() => {
-    const bar = document.querySelector('.markbar').getBoundingClientRect();
-    return [...document.querySelectorAll('#mbCats .mb-cat')].map((c) => {
-      const r = c.getBoundingClientRect();
-      const st = getComputedStyle(c);
-      return {
-        text: c.textContent.trim(),
-        shown: st.display !== 'none' && st.visibility !== 'hidden' && r.width > 0 && r.height > 0,
-        inside: r.left >= -1 && r.right <= window.innerWidth + 1 && r.top >= bar.top - 1 && r.bottom <= bar.bottom + 1,
-        whole: c.scrollWidth <= c.clientWidth + 1,
-      };
-    });
+  const narrow = await page.evaluate(() => {
+    const bar = document.querySelector('.markbar').getBoundingClientRect(), close = document.getElementById('mbClose').getBoundingClientRect();
+    return { roles: document.getElementById('mbCats').getClientRects().length, wide: bar.left >= -1 && bar.right <= innerWidth + 1, close: close.width > 0 && close.right <= innerWidth };
   });
-  ok('on a phone the bar shows all six roles', legend.length === 6 && legend.every((c) => c.shown), JSON.stringify(legend));
-  ok('every role sits inside the screen and the bar', legend.every((c) => c.inside), JSON.stringify(legend));
-  ok('no role label is cut off', legend.every((c) => c.whole), JSON.stringify(legend));
+  ok('on a phone the bar fits the screen, with its close button and no role names', !narrow.roles && narrow.wide && narrow.close, JSON.stringify(narrow));
   const fit = await page.evaluate(() => ({
     bar: Math.round(document.querySelector('.markbar').getBoundingClientRect().height),
     strip: Math.round(document.getElementById('xlation').getBoundingClientRect().height),
@@ -261,7 +250,7 @@ try {
     await p2.evaluate(() => document.activeElement && document.activeElement.blur());
     await p2.keyboard.press('s');
     await p2.waitForTimeout(200);
-    ok('the S key turns it back on and says so', (await p2.getAttribute('#fabAnnotate', 'aria-pressed')) === 'true' && /Shakla v'tarya on/.test(await p2.textContent('#toast')), await p2.textContent('#toast'));
+    ok('the S key turns it back on and says so', (await p2.getAttribute('#fabAnnotate', 'aria-pressed')) === 'true' && /Argument map on/.test(await p2.textContent('#toast')), await p2.textContent('#toast'));
     await p2.reload();
     await ready(p2);
     ok('the choice is kept across a reload', (await p2.getAttribute('#fabAnnotate', 'aria-pressed')) === 'true' && (await filled()) > 0);

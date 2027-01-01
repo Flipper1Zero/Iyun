@@ -161,26 +161,14 @@
     if (text != null) e.textContent = text;
     return e;
   }
-  var back = null;
-  // what the focus goes back to when the note or the list closes, a row of the More menu or of the card may be out of sight by then, so its button stands in for it
-  function rememberOpener() {
-    var a = document.activeElement;
-    if (a && (!card || !card.contains(a)) && (!listCard || !listCard.contains(a))) back = a;
-  }
   function closeCards() {
-    var a = document.activeElement,
-      had = (card && card.contains(a)) || (listCard && listCard.contains(a));
     if (card) card.remove();
     if (listCard) listCard.remove();
     card = listCard = null;
-    if (!had || !back) return;
-    var to = back.closest('#tbMenu') ? document.getElementById('tbMore') : back.closest('#controlCenter') ? document.getElementById('controlToggle') : back;
-    if (to && to !== document.body && to.isConnected) to.focus({ preventScroll: true });
   }
 
   // editor for a new note (n.id missing) or an existing one
   function edit(n, quote) {
-    rememberOpener();
     closeCards();
     var opened = n.text || '';
     card = el('div', 'pn-card');
@@ -258,12 +246,11 @@
       if (e.key === 'Escape') closeCards();
     });
     document.body.appendChild(card);
-    if (window.IYUN_UI && window.IYUN_UI.placeNote) window.IYUN_UI.placeNote(card, n);
+    if (window.ccPlaceNote) window.ccPlaceNote(card, n);
     ta.focus();
   }
 
   function showList() {
-    rememberOpener();
     closeCards();
     listCard = el('div', 'pn-card pn-listcard');
     listCard.setAttribute('role', 'dialog');
@@ -379,16 +366,8 @@
     if (s)
       s.addEventListener('click', function () {
         setMode(!mode);
-        var gear = document.getElementById('controlToggle');
-        if (mode && gear && s.closest('#controlCenter') && !document.body.classList.contains('control-hidden')) gear.click(); // the words are behind the card
       });
     if (l) l.addEventListener('click', showList);
-    // the button that started it is in the closed card, so there is a way to stop right here
-    var stop = document.getElementById('pnStop');
-    if (stop) stop.addEventListener('click', function () { setMode(false); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && mode) setMode(false);
-    });
   }
   function reread() {
     all = read();

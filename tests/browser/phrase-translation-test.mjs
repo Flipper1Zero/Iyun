@@ -71,8 +71,8 @@ try {
     ok(label + 'the lit words are one unbroken stretch', (() => { const idx = after.active.map((k) => +k.slice(1)); return idx.every((n, i) => i === 0 || n === idx[i - 1] + 1); })());
     ok(label + 'the strip shows one translation, not the whole daf', after.strip.length > 5 && after.strip.length < 900, String(after.strip.length));
     ok(label + 'the phrase number goes in the address', !!after.phrase, String(after.phrase));
-    const attribution = await page.evaluate(() => /Davidson|Sefaria|translation|Translation|edition|Edition|CC/.test(document.getElementById('xlation') ? document.getElementById('xlation').innerText : ''));
-    ok(label + 'the translation names where it comes from', attribution);
+    // the strip shows the words only, the credit of a translation goes along when it is copied
+    ok(label + 'the strip has no status line', await page.evaluate(() => !document.getElementById('xlation').innerText.match(/not reviewed|draft/i)));
     // next, previous, arrow keys
     const first = after.strip;
     await page.click('#xlNext'); await page.waitForTimeout(250);

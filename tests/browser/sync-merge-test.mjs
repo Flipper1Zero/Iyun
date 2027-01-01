@@ -177,24 +177,6 @@ try {
     await pause(a);
     ok('words highlighted in two tabs are both kept', !!(await get(a, HL))['2a'][await key(1)] && !!(await get(a, HL))['2a'][await key(4)], JSON.stringify(await get(a, HL)));
     ok('and both show in the first tab', await a.evaluate(() => { const w = document.querySelectorAll('#colMain .w'); return !!w[1].dataset.hl && !!w[4].dataset.hl; }));
-    // a category neither word has from the daf's own markup, so a mark can only come from these taps
-    const seeded = (await get(a, MK) || {})['2a'] || {},
-      had = [seeded[await key(6)], seeded[await key(8)]];
-    const cat = await a.evaluate((l) => [...document.querySelectorAll('.mb-cat')].map((c) => c.dataset.cat).reverse().find((c) => !l.includes(c)) || '', had);
-    ok('a mark category these words do not have is there to test with', !!cat);
-    for (const p of [a, b]) {
-      await click(p, '#hlBar .hl-btn');
-      // the roles of the map bar only show a role, words are marked from the Markup tool
-      await click(p, '#appsToggle');
-      await click(p, '[data-workspace-tool=markup]');
-      await click(p, '[data-mark-role="' + cat + '"]');
-      await click(p, '#toolClose');
-    }
-    await word(a, 6);
-    await word(b, 8);
-    await a.waitForTimeout(400);
-    const mk = (await get(a, MK) || {})['2a'] || {};
-    ok('words marked in two tabs are both kept', mk[await key(6)] === cat && mk[await key(8)] === cat, cat + ' ' + mk[await key(6)] + ' ' + mk[await key(8)]);
     const tool = (p) => p.evaluate(() => document.querySelector('[data-workspace-tool="collections"]').click());
     const save = (p, n) => p.evaluate((x) => {
       const box = document.querySelector('#toolContent');

@@ -1,7 +1,7 @@
+/* select-words menu and note box */
 // the select-words menu and the note box: line icons with short names for the menu, four highlight colours and a clear in place of the single highlight button, and the note box placed right above the words it is about (below them only when there is no room above), a bottom sheet on a phone
 (function () {
   'use strict';
-  window.IYUN_UI = window.IYUN_UI || {};
   var S = '<svg viewBox="0 0 24 24" aria-hidden="true">';
   var ICONS = {
     'Copy selection': '<rect x="8.5" y="8.5" width="11" height="11" rx="2" /><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5" />',
@@ -14,11 +14,11 @@
     Highlight: '<path d="m14.5 4.5 5 5-8 8H6.5v-5z" /><path d="M4 20h9" />',
   };
   var SHORT = { 'Copy selection': 'Copy', 'Copy translation': 'English', 'Copy both': 'Both', Share: 'Share', 'Add to sheet': 'Sheet', 'Save word': 'Save word', 'Make a note': 'Note', Highlight: 'Highlight' };
-  window.IYUN_UI.menuIcon = function (label) { return ICONS[label] ? S + ICONS[label] + '</svg>' : ''; };
-  window.IYUN_UI.menuShort = function (label) { return SHORT[label] || label; };
+  window.ccSmIcon = function (label) { return ICONS[label] ? S + ICONS[label] + '</svg>' : ''; };
+  window.ccSmShort = function (label) { return SHORT[label] || label; };
   var NAMES = { yellow: 'Yellow', green: 'Green', blue: 'Blue', pink: 'Pink' };
   // the single highlight button becomes a small group: four colours, then clear
-  window.IYUN_UI.menuDots = function (menu, buttons, act) {
+  window.ccSmDots = function (menu, buttons, act) {
     var old = menu.querySelector('button[aria-label="Highlight"]');
     var group = document.createElement('span');
     group.className = 'sm-hl';
@@ -45,7 +45,7 @@
     } else menu.appendChild(group);
   };
   // the note box above its words
-  window.IYUN_UI.placeNote = function (card, n) {
+  window.ccPlaceNote = function (card, n) {
     if (window.innerWidth <= 600) { card.classList.add('pn-sheet'); return; }
     var rect = null, sel = window.getSelection();
     if (sel && sel.rangeCount && !sel.isCollapsed) {

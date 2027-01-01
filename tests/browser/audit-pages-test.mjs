@@ -67,7 +67,7 @@ try {
     await page.goto(BASE + url);
     return page.$$eval(sel + ' option', (l) => l.map((o) => o.textContent.trim()).join());
   };
-  ok('both readers name their themes Light, Sepia, Night', (await labels('/gemara.html?tractate=Berakhot&daf=2a', '#theme')) === 'Light,Sepia,Night' && (await labels('/book.html?name=Bereishit&category=Tanach&ref=1', '#theme')) === 'Light,Sepia,Night');
+  ok('the daf reader names its themes Day, Sepia, Night and the book reader Light, Sepia, Night', (await labels('/gemara.html?tractate=Berakhot&daf=2a', '#theme')) === 'Day,Sepia,Night' && (await labels('/book.html?name=Bereishit&category=Tanach&ref=1', '#theme')) === 'Light,Sepia,Night');
   await page.goto(BASE + '/index.html#appearance');
   await page.waitForSelector('#setTheme', { state: 'attached' });
   ok('and the site panel uses the same names', (await page.$$eval('#setTheme option', (l) => l.map((o) => o.textContent).join())) === 'Blue,Sepia,Light,Night');

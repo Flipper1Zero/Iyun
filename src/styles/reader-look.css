@@ -1,3 +1,4 @@
+/* marks, argument map bar, translation strip */
 /* the daf's marks, the argument map bar and the translation strip, in the settings card's language: one calm set of colours for every theme, each kind of mark with its own look so none depends on colour alone
    - argument roles (shakla v'tarya): a soft fill of the same six hues the reader already uses, muted so the letters stay the darkest thing on the page, and the role's own line (solid, wavy, double, dashed, over) kept
    - the phrase being read: the page accent as a bar under the words (and a faint tint where nothing else colours them), so it reads the same on a marked or an unmarked word
@@ -51,6 +52,7 @@
 .w[data-cat='answer'], .mb-cat[data-cat='answer'] { --c: var(--k-answer-c) !important; --fill: var(--k-answer-f) !important; }
 
 /* words */
+.w { transition: background-color .2s ease, box-shadow .2s ease; }
 .w:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
 @media screen {
   /* a role: its fill, the same at every size and in every theme, the letters stay full ink */
@@ -78,13 +80,7 @@
   .col-main .w[data-cue]:not([data-cat]) { text-decoration-color: var(--ink-soft); }
 }
 /* the argument map off, and the single or multiple views, still clear the roles as before (their own rules outrank these) */
-body.svt-off .w.w.xl-arg:not(.xl-active) { box-shadow: none; }
-/* and the phrase is then one plain highlight, whatever roles its words have, rounded at its two ends only */
-@media screen {
-  :root body.svt-off .w.xl-active.w:not([data-hl]) { --reading: var(--read-tint); background-color: var(--read-tint) !important; background-image: none !important; }
-  body.svt-off .w.xl-active + .w.xl-active { border-start-start-radius: 0 !important; border-end-start-radius: 0 !important; }
-  body.svt-off .w.xl-active:has(+ .w.xl-active) { border-start-end-radius: 0 !important; border-end-end-radius: 0 !important; }
-}
+body.svt-off .w.xl-arg:not(.xl-active) { box-shadow: none; }
 
 /* the argument map switch beside the page: a button like the top bar's, its name under it */
 .fab-annotate .fab-glyph { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--rule); background: var(--panel, #fff); color: var(--accent); font-size: 17px; box-shadow: 0 4px 14px -8px var(--shadow, rgba(20, 30, 60, .3)); transition: background .2s ease, color .2s ease, border-color .2s ease; }
@@ -149,18 +145,19 @@ body.svt-off .w.w.xl-arg:not(.xl-active) { box-shadow: none; }
   .w, .mb-cat, .fab-glyph, .xl-chev, .mb-close { transition: none !important; }
 }
 
-/* the strip carries the words and, under them, where they come from: the phrase name, the count and the role are on the daf and the bar already, the draft or reviewed state is not, so that line stays */
-.xl-meta > :not(.xl-prov):not(.xl-cue) { display: none !important; }
-.xl-meta { justify-content: center; margin: 3px 0 0; }
-.xl-meta:not(:has(.xl-prov, .xl-cue)) { display: none; }
+/* the translation strip carries only the words: no heading line, and the draft status is a small tag after the english with its explanation on hover */
+.xl-meta { display: none !important; }
+.xl-en .xl-prov { display: none; }
+.xl-en .xl-prov-draft { display: inline-block; margin: 0 0 0 .5em !important; padding: 0 5px !important; font-size: 0 !important; line-height: 1; vertical-align: .15em; border: 1px dotted color-mix(in srgb, var(--ink-soft) 70%, transparent) !important; border-radius: 4px; color: var(--ink-soft) !important; cursor: help; }
+.xl-en .xl-prov-draft::after { content: 'draft'; font: 500 10px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: .04em; }
 /* the highlighter and phrase-note rows are gone from the map bar: select words for Highlight or Make a note, and the daf's notes are in the More menu */
-#hlBar, #mbMore { display: none !important; }
+#hlBar, #pnBar, #mbMore { display: none !important; }
 /* the english sits in the middle of the strip, the draft tag right after its last word; a long passage keeps lines of a readable length */
-.xlation .xl-text, .xlation-expanded .xl-text { text-align: center !important; padding-inline: 0 !important; }
+.xlation .xl-text, .xlation-expanded .xl-text { text-align: center !important; }
 .xl-en, .xl-he { max-width: 72ch; margin-inline: auto !important; }
 
 /* lighter marks, more air: the gemara lines sit a little further apart, and a role or your own highlight is a band through the lower part of the letters (like a marker stroke), not a full box, so marks on two lines never touch and a long passage does not turn into a block of colour; the phrase being read and a search hit stay full height, so they still stand out */
-.daf:not(.tw-page) .col-main { line-height: 1.55; } /* the traditional page is measured by its own line, looser it no longer has the shape of a printed page */
+.col-main { line-height: 1.55; }
 @media screen {
   .w[data-cat] {
     background-color: transparent !important;
@@ -180,7 +177,7 @@ body.svt-off .w.w.xl-arg:not(.xl-active) { box-shadow: none; }
   .col-main .w.xl-active[data-hl] { background-color: var(--hl) !important; }
 }
 
-/* the phrase being read is marked in the ink colour, not blue, so it never reads as a statement; the role colours are statement blue, answer green; proof purple (authority, a source being brought), defense orange (argument maps colour a rebuttal, an answer to an objection, orange), attack red and question gold stay */
+/* the phrase being read is marked in the ink colour, not blue, so it never reads as a statement; the owner set the role colours: statement blue, answer green; proof purple (authority, a source being brought), defense orange (argument maps colour a rebuttal, an answer to an objection, orange), attack red and question gold stay */
 :root { --read-bar: color-mix(in srgb, var(--ink) 78%, transparent); --read-tint: color-mix(in srgb, var(--ink) 8%, transparent); --read-soft: color-mix(in srgb, var(--ink) 35%, transparent); }
 :root[data-theme='sepia'] { --read-tint: color-mix(in srgb, var(--ink) 8%, transparent); }
 :root[data-theme='night'] { --read-bar: color-mix(in srgb, #eef4ff 80%, transparent); --read-tint: color-mix(in srgb, #eef4ff 12%, transparent); --read-soft: color-mix(in srgb, #eef4ff 40%, transparent); }
@@ -205,6 +202,18 @@ body.svt-off .w.w.xl-arg:not(.xl-active) { box-shadow: none; }
 }
 :root[data-theme='night'] { --fl-ink: #8ac4f7; --fl-on-ink: #0b0f1a; --fl-shadow: 0 6px 18px -10px rgba(0, 0, 0, .8); }
 
+/* one button shape for all three */
+body :is(.fab-apps, .chipus-fab) {
+  width: 40px !important; height: 40px !important; border-radius: 12px !important;
+  background: var(--fl-paper) !important; color: var(--fl-ink) !important; border: 1px solid var(--fl-edge) !important;
+  box-shadow: var(--fl-shadow) !important; outline: none; display: grid !important; place-items: center; padding: 0;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+body :is(.fab-apps, .chipus-fab) svg { width: 20px; height: 20px; }
+body :is(.fab-apps, .chipus-fab):hover { border-color: var(--fl-ink) !important; }
+body .fab-apps[aria-expanded='true'], body .chipus-fab[aria-pressed='true'] { background: var(--fl-ink) !important; color: var(--fl-on-ink) !important; border-color: var(--fl-ink) !important; outline: none !important; }
+body :is(.fab-apps, .chipus-fab):focus-visible { outline: 2px solid var(--fl-ink) !important; outline-offset: 3px; }
+@media (max-width: 900px) { body :is(.fab-apps, .chipus-fab) { width: 40px !important; height: 40px !important; opacity: 1 !important; } }
 
 /* the shakla v'tarya switch: the same square, its name under it in two short lines */
 .fab-annotate { width: 56px !important; left: 4px !important; gap: 4px !important; }
@@ -215,7 +224,9 @@ body.svt-off .w.w.xl-arg:not(.xl-active) { box-shadow: none; }
 .fab-annotate .fab-label { font: 600 10.5px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif !important; text-align: center; color: var(--ink-soft) !important; padding: 2px 5px !important; }
 
 /* the approved hover: the icon lifts, grows and tilts once and stays there while the pointer rests */
-.fab-annotate .fab-glyph svg { transition: transform .45s var(--fl-spring); }
+:is(.fab-apps, .chipus-fab, .fab-annotate .fab-glyph) svg { transition: transform .45s var(--fl-spring); }
+body :is(.fab-apps, .chipus-fab):hover svg, .fab-annotate:hover .fab-glyph svg { transform: translateY(-2px) scale(1.15) rotate(-6deg); }
+body :is(.fab-apps, .chipus-fab):active svg, .fab-annotate:active .fab-glyph svg { transform: scale(.92); transition-duration: .12s; }
 
 /* the amud arrows: two rounded squares with arrows, up for the amud before and down for the next, the amud's name between them */
 .page-rail { gap: 8px !important; }
@@ -271,11 +282,16 @@ body.svt-off .w.w.xl-arg:not(.xl-active) { box-shadow: none; }
 .tool-panel #toolContent :is(input, select, textarea, button):focus-visible { outline: 2px solid var(--fl-ink); outline-offset: 1px; }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(.fab-annotate .fab-glyph, .rail-chev, .apps-drawer .app-icon) svg,
+  :is(.fab-apps, .chipus-fab, .fab-annotate .fab-glyph, .rail-chev, .apps-drawer .app-icon) svg,
   .topbar.tb .tb-daf, .topbar.tb .tb-caret, .topbar.tb #controlToggle svg { transition: none !important; transform: none !important; }
   .apps-drawer:not([hidden]), .tool-panel:not([hidden]) { animation: none !important; }
 }
 
+/* the credits that were in the page footer, at the foot of the More menu */
+.topbar.tb .tb-credits { margin: 6px 4px 2px; padding: 10px 10px 4px; border-top: 1px solid var(--tb-edge); font: 12px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--tb-soft); max-width: 250px; white-space: normal; }
+.topbar.tb .tb-credits p { margin: 0 0 6px; }
+.topbar.tb .tb-menu .tb-credits .tb-link { display: inline; padding: 0; min-height: 0; width: auto; background: none; color: var(--tb-ring) !important; text-decoration: none; border-radius: 3px; }
+.topbar.tb .tb-menu .tb-credits .tb-link:hover { text-decoration: underline; background: none; }
 
 /* less empty page: no footer, the bottom band that covered 190px of the daf is gone (the strip and the bar have their own ground), and the room kept under the daf is what the strip and bar need, no more */
 @media (min-width: 901px) {
@@ -297,12 +313,33 @@ body.svt-off .w.w.xl-arg:not(.xl-active) { box-shadow: none; }
 .markbar .mb-cat:hover .chip { transform: translateY(-1px) scale(1.15) rotate(-6deg); }
 .markbar .mb-cat.is-current { border-color: color-mix(in srgb, var(--c) 55%, var(--rc-line)) !important; }
 .markbar .mb-cat[aria-pressed='true'] { background: var(--fill) !important; border-color: var(--c) !important; font-weight: 600 !important; }
-.markbar .mb-cat:focus-visible { outline: 2px solid var(--rc-accent) !important; outline-offset: 3px; }
+.markbar .mb-cat:focus-visible, .mb-colours:focus-visible { outline: 2px solid var(--rc-accent) !important; outline-offset: 3px; }
+.mb-colours { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px 0 9px; border: 1px solid var(--rc-line); border-radius: 6px; background: transparent; color: var(--rc-ink); font: 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer; transition: background 240ms; flex: none; }
+.mb-colours svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+.mb-colours:hover { background: var(--rc-line); }
+.mb-colours:hover svg { transform: translateY(-2px) scale(1.15) rotate(-6deg); }
+.mb-colours[aria-expanded='true'] { background: var(--rc-line); }
 .markbar .mb-name { color: var(--rc-muted) !important; }
 .markbar .mb-close { color: var(--rc-muted) !important; }
 .markbar .mb-close:hover { background: var(--rc-line) !important; color: var(--rc-ink) !important; }
 
-@media (prefers-reduced-motion: reduce) { .markbar .mb-cat .chip { transition: none !important; } .markbar .mb-cat:hover .chip { transform: none !important; } }
+/* the picker: a small card above the bar */
+.rc-pop { position: fixed; z-index: 60; left: 50%; bottom: 72px; transform: translateX(-50%); width: min(430px, calc(100vw - 24px)); padding: 16px 18px 12px; background: var(--rc-paper); color: var(--rc-ink); border: 1px solid var(--rc-line); border-radius: 12px; box-shadow: 0 18px 80px #0004; font: 14px/1.55 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; animation: rc-in 240ms ease-out both; }
+@keyframes rc-in { from { opacity: 0; transform: translate(-50%, 12px) scale(.99); } to { opacity: 1; transform: translateX(-50%); } }
+.rc-head { display: flex; flex-direction: column; margin-bottom: 4px; }
+.rc-head strong { font-size: 15px; font-weight: 600; }
+.rc-head small { font-size: 12px; color: var(--rc-muted); }
+.rc-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rc-line); }
+.rc-name { font-size: 13.5px; padding: 1px 6px; border-radius: 4px; background-color: var(--fill); box-decoration-break: clone; }
+.rc-swatches { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+.rc-sw { width: 22px; height: 22px; padding: 0; border-radius: 6px; border: 0; background: var(--sw-f); box-shadow: inset 0 0 0 2px var(--sw-c); cursor: pointer; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+.rc-sw:hover { transform: translateY(-2px) scale(1.15) rotate(-6deg); }
+.rc-sw[aria-checked='true'] { box-shadow: inset 0 0 0 2px var(--sw-c), 0 0 0 2px var(--rc-paper), 0 0 0 4px var(--rc-accent); }
+.rc-sw:focus-visible { outline: 2px solid var(--rc-accent); outline-offset: 3px; }
+.rc-reset { margin-top: 10px; height: 32px; padding: 0 12px; border: 1px solid var(--rc-line); border-radius: 5px; background: transparent; color: var(--rc-ink); font: 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer; transition: background 240ms; }
+.rc-reset:hover { background: var(--rc-line); }
+@media (max-width: 900px) { .rc-pop { bottom: calc(60px + var(--mb-h, 88px) + 8px); } .rc-swatches { gap: 6px; } .rc-sw { width: 26px; height: 26px; } }
+@media (prefers-reduced-motion: reduce) { .rc-pop { animation: none; } .rc-sw, .mb-colours svg, .markbar .mb-cat .chip { transition: none !important; transform: none !important; } .rc-sw:hover, .mb-colours:hover svg, .markbar .mb-cat:hover .chip { transform: none !important; } }
 /* nothing in the bar moves when clear appears: its place is kept while it is hidden; the bar's own title is gone, the switch beside the page already names it */
 .markbar .mb-clear[hidden] { display: inline-block !important; visibility: hidden; }
 .markbar #mbName { display: none !important; }
@@ -317,6 +354,8 @@ body.svt-off .w.w.xl-arg:not(.xl-active) { box-shadow: none; }
 .search-top input, #searchInput { text-align: start !important; font: 17px/1.4 'Frank Ruhl Libre', system-ui, -apple-system, 'Segoe UI', serif !important; color: var(--rc-ink) !important; min-width: 0; }
 #searchInput::placeholder { color: var(--rc-muted); opacity: 1; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; }
 #searchInput::-webkit-search-cancel-button { display: none; }
+.search-close { flex: none; height: 26px; padding: 0 8px !important; border: 1px solid var(--rc-line) !important; border-radius: 5px !important; background: var(--rc-bg) !important; color: var(--rc-muted) !important; font: 600 11px/1 system-ui, -apple-system, 'Segoe UI', sans-serif !important; letter-spacing: .04em; cursor: pointer; transition: background 240ms; }
+.search-close:hover { background: var(--rc-line) !important; color: var(--rc-ink) !important; }
 .search-scope { gap: 10px !important; padding: 10px 16px !important; border-bottom: 1px solid var(--rc-line) !important; }
 .search-scope button { margin: 0 !important; height: 30px; padding: 0 12px !important; border: 1px solid var(--rc-line) !important; border-radius: 0 !important; background: transparent !important; color: var(--rc-muted) !important; font: 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif !important; transition: background 240ms, color 240ms; }
 #scopeHere { border-radius: 6px 0 0 6px !important; }
@@ -324,6 +363,7 @@ body.svt-off .w.w.xl-arg:not(.xl-active) { box-shadow: none; }
 .search-scope button:hover { color: var(--rc-ink) !important; background: var(--rc-bg) !important; }
 .search-scope button[aria-pressed='true'] { background: var(--rc-line) !important; color: var(--rc-ink) !important; font-weight: 600 !important; }
 .search-scope button:focus-visible, .search-close:focus-visible { outline: 2px solid var(--rc-accent) !important; outline-offset: 2px; }
+.search-keys { font: 12px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif !important; color: var(--rc-muted) !important; }
 .search-results { flex: 1; max-height: none !important; overflow-y: auto; padding: 6px; }
 .search-results:focus-visible { outline: 2px solid var(--rc-accent) !important; outline-offset: -2px; }
 .sr-count { padding: 8px 10px 6px !important; font: 12px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif !important; color: var(--rc-muted) !important; }
@@ -356,7 +396,6 @@ body.svt-off .w.w.xl-arg:not(.xl-active) { box-shadow: none; }
 
 /* the scope: one slim segmented switch, like the other switches, the chosen one raised on the card's paper; short names on a phone */
 .search-scope { padding: 8px 16px 10px !important; }
-.search-keys { display: none !important; }
 .sx-seg { display: inline-flex; padding: 2px; border: 1px solid var(--rc-line); border-radius: 8px; background: var(--rc-bg); }
 .sx-seg button, #scopeDaf, #scopeDaf + #scopeHere, #scopeAll { height: 28px !important; padding: 0 12px !important; border: 0 !important; border-radius: 6px !important; background: transparent !important; color: var(--rc-muted) !important; font: 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif !important; }
 .sx-seg button:hover { color: var(--rc-ink) !important; background: transparent !important; }
@@ -365,6 +404,8 @@ body.svt-off .w.w.xl-arg:not(.xl-active) { box-shadow: none; }
   .sx-seg button { font-size: 0 !important; padding: 0 14px !important; }
   .sx-seg button::after { content: attr(data-short); font-size: 13px; }
 }
+/* the owner took out the keys hint beside the scope switch (arrows and enter still work) */
+.search-keys { display: none !important; }
 
 /* the scope switch, nicer: full width, each choice with its icon (one page, one book, a shelf), a raised thumb that slides to the chosen one */
 .search-scope { display: block !important; padding: 12px 16px 14px !important; }
@@ -426,9 +467,9 @@ body.svt-off .w.w.xl-arg:not(.xl-active) { box-shadow: none; }
 
 /* the translation switch sits under the shakla v'tarya one, the same size and look */
 .fab-annotate.fab-xl { top: calc(44% + 88px) !important; }
-/* on a narrow screen the text runs to both edges, so there is no margin for the two buttons, and the card has both switches */
-@media (max-width: 900px) { .fab-annotate { display: none !important; } }
 .fab-xl[aria-pressed='true'] .fab-glyph { background: var(--fl-ink) !important; border-color: var(--fl-ink) !important; color: var(--fl-on-ink) !important; }
+/* the floating search button is gone: search keeps "this daf" as its first scope */
+body .chipus-fab { display: none !important; }
 #scopeDaf { border-radius: 6px 0 0 6px !important; }
 #scopeDaf + #scopeHere { border-radius: 0 !important; border-left: 0 !important; }
 
@@ -437,7 +478,8 @@ body.svt-off .w.w.xl-arg:not(.xl-active) { box-shadow: none; }
 body.mb-collapsed .reader { padding-bottom: calc(var(--bars-h, 0px) + 32px) !important; }
 html, .reader { scroll-padding-bottom: calc(var(--bars-h, 0px) + 16px) !important; }
 
-/* the close is a quiet x at the far end of the bar */
+/* the markup status tag is off the bar (see the note in the script), its close is a quiet x at the far end */
+.review-chip, .review-chip-bar, .review-chip-amud, .xl-prov, .rc-dialog { display: none !important; } /* no review status in the reader, at the owner's word; see the note in the script */
 .markbar .mb-right { margin-inline-start: auto; }
 .markbar .mb-close { width: 32px !important; height: 32px !important; }
 .markbar .mb-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
@@ -494,9 +536,19 @@ body.reading-mode .pane-tabs { display: flex !important; }
 
 @media (prefers-reduced-motion: reduce) { .pn-card.pn-listcard, .apps-drawer:not([hidden]), .lang-menu { animation: none !important; } }
 
+/* the translation switch's mark: a real aleph and a real A in the reader's own fonts, set close together, rather than a drawn glyph */
+.xl-mark { display: inline-flex; align-items: baseline; gap: 1px; line-height: 1; }
+.xl-mark-he { font: 700 17px/1 'Frank Ruhl Libre', serif; }
+.xl-mark-en { font: 600 14px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.fab-xl .fab-glyph .xl-mark { transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+.fab-xl:hover .fab-glyph .xl-mark { transform: translateY(-2px) scale(1.15) rotate(-6deg); }
+@media (prefers-reduced-motion: reduce) { .fab-xl .fab-glyph .xl-mark, .fab-xl:hover .fab-glyph .xl-mark { transition: none; transform: none; } }
 
+/* apps moved to the top bar, the floating one is hidden */
+body .fab-apps { display: none !important; }
 
-/* role focus: while one chip is pressed every passage of that role is marked, whatever the map mode, and the other roles go back to plain text */
+/* role focus: while one chip is pressed every passage of that role is marked, whatever the map mode, and the other roles go back to plain text; the marking pill never shows */
+#markingPill { display: none !important; }
 body[data-role-focus='statement'] .col-main .w[data-cat]:not([data-cat='statement']),
 body[data-role-focus='proof'] .col-main .w[data-cat]:not([data-cat='proof']),
 body[data-role-focus='attack'] .col-main .w[data-cat]:not([data-cat='attack']),
@@ -517,6 +569,7 @@ body[data-role-focus='answer'] .col-main .w[data-cat='answer'] { text-decoration
 .mb-cat[aria-pressed='true'] { background: var(--fill) !important; border-color: var(--c) !important; color: var(--rc-ink) !important; font-weight: 600; }
 .mb-cat .mb-n { color: var(--rc-muted); font-variant-numeric: tabular-nums; font-weight: 500; }
 .mb-cat:disabled { opacity: .45; cursor: default; }
+@media (prefers-reduced-motion: no-preference) { html:not([data-ui-motion='off']) .col-main .w[data-cat] { transition: background-color .25s ease; } }
 /* the daf label is a go-to box: the label keeps its place (hidden while editing) and the box sits right on top of it, so nothing moves */
 .page-rail { position: relative; }
 .rail-daf { cursor: text; border-radius: 6px; padding: 2px 4px; }
@@ -542,7 +595,7 @@ body[data-role-focus='answer'] .col-main .w[data-cat='answer'] { text-decoration
   /* the band is its own rounded shape behind the letters, so its ends are round at this size too; it takes no room, so the word stays where it is */
   .col-main .pk-opener::before { content: ''; position: absolute; z-index: -1; inset-inline: 10px; top: 14%; bottom: 18%; border-radius: 999px; background: var(--pk-band); pointer-events: none; }
   @media (prefers-reduced-motion: no-preference) { html:not([data-ui-motion='off']) .col-main .pk-opener::before { transition: background-color .25s ease; } }
-  /* the reading bar's blue underline is left off the big word: the tint alone marks it */
+  /* the reading bar's blue underline is left off the big word: the tint alone marks it, as the owner asked */
   .col-main .pk-opener.xl-active { text-decoration: none !important; box-shadow: none !important; }
   body.mode-all .col-main .pk-opener[data-cat], .col-main .pk-opener[data-cat][data-cat-active] { --pk-band: var(--fill); }
   body[data-role-focus] .col-main .pk-opener[data-cat] { --pk-band: transparent; }
@@ -551,7 +604,7 @@ body[data-role-focus='answer'] .col-main .w[data-cat='answer'] { text-decoration
   .col-main .pk-opener.xl-active[data-cat][data-cat-active] { --pk-band: color-mix(in srgb, var(--c) 26%, var(--fill)); }
 }
 
-/* motion across the reader, each plays once and holds, nothing loops or pulses, hovers lift and tilt like the daily learning icons, 150-250ms and easing out; the text of the daf itself never moves; none of it for anyone who asks for less motion (the system setting or the site's motion switch) */
+/* motion across the reader, in the owner's rules: each plays once and holds, nothing loops or pulses, hovers lift and tilt like the daily learning icons, 150-250ms and easing out; the text of the daf itself never moves; none of it for anyone who asks for less motion (the system setting or the site's motion switch) */
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-ui-motion='off']) {
     --an-out: cubic-bezier(.2, .8, .2, 1);
@@ -653,28 +706,3 @@ body[data-role-focus='answer'] .col-main .w[data-cat='answer'] { text-decoration
   html:not([data-ui-motion='off']) .apps-drawer:not([hidden]) .ap-tile { animation: an-rise 220ms cubic-bezier(.2, .8, .2, 1) both; }
 }
 @media (prefers-reduced-motion: reduce) { .apps-drawer .app-item.ap-tile { transition: none !important; } }
-
-/* where the strip and the map bar stand: the old tray's button kept 45 to 60px free under them, without it they sit just off the bottom edge, and the strip stands on the bar (--mb-now is the bar's real height, from gemara.js) */
-body .markbar { bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important; height: auto !important; min-height: 52px !important; }
-body .xlation { bottom: calc(18px + var(--mb-now, 52px) + env(safe-area-inset-bottom, 0px)) !important; }
-body.mb-collapsed .xlation { bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important; }
-@media (max-width: 900px) {
-  /* all six roles stand in one row, each name under its colour, so none is off the screen and the bar leaves the page its room */
-  body .markbar .mb-cats { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px !important; order: 4; flex: 0 0 100% !important; overflow: visible !important; padding: 0 !important; }
-  body .markbar .mb-cat { display: inline-flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 4px !important; height: 44px; padding: 0 !important; margin: 0 !important; font-size: 11px !important; line-height: 1.1 !important; }
-  body .markbar .mb-modes button { min-height: 36px !important; padding-block: 0 !important; }
-  .markbar { row-gap: 6px !important; }
-  .markbar { padding: 6px 8px !important; }
-}
-/* a finger needs more room between the colours than a mouse does, and the touch rules for buttons would stretch them into ovals */
-.sheet-menu .sm-dot { min-height: 0 !important; flex: none; }
-@media (pointer: coarse) {
-  .sheet-menu .sm-dot { width: 30px; height: 30px; }
-  .sheet-menu .sm-hl { gap: 14px; }
-}
-/* what to tap next while a phrase is picked, the button that asked for it is in the closed card */
-.pn-float { position: fixed; z-index: 60; inset-inline: 0; top: 64px; width: max-content; max-width: calc(100vw - 32px); margin: 0 auto; padding: 9px 14px; border: 1px solid var(--rc-line); border-radius: 999px; background: var(--rc-paper); color: var(--rc-ink) !important; font: 14px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif; box-shadow: var(--fl-shadow); pointer-events: none; }
-body:not(.is-phrase-noting) .pn-float { display: none; }
-.pn-float { display: flex; align-items: center; gap: 12px; }
-.pn-float .pn-hint { margin: 0; font: inherit; color: inherit; }
-.pn-float button { pointer-events: auto; min-height: 32px; padding: 0 12px; border: 1px solid var(--rc-line); border-radius: 6px; background: transparent; color: inherit; font: 600 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer; }

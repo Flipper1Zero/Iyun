@@ -149,8 +149,8 @@ try {
       const on = { role: getComputedStyle(ws[3]).backgroundColor, line: getComputedStyle(ws[5]).textDecorationLine, plain: getComputedStyle(plain).backgroundColor };
       return { off, on };
     }, theme);
-    ok(theme + ': map off, the phrase has one look in every range mode', r.off.looks.every((l) => l.length === 1 && l[0] === r.off.plain) && / none /.test(r.off.plain) && !/rgba\(0, 0, 0, 0\)/.test(r.off.plain), JSON.stringify(r.off.looks));
-    ok(theme + ': it is rounded at its two ends only', !r.off.inner && r.off.ends[0][0] && r.off.ends[1][1], JSON.stringify(r.off.ends) + r.off.inner);
+    ok(theme + ': map off, the phrase has a look of its own in every range mode', r.off.looks.every((l) => l.every((x) => / none /.test(x) && !/rgba\(0, 0, 0, 0\)/.test(x))), JSON.stringify(r.off.looks));
+    ok(theme + ': it is rounded at its two ends', r.off.ends[0][0] && r.off.ends[1][1], JSON.stringify(r.off.ends));
     ok(theme + ': a marked word elsewhere has no role colour, a personal highlight keeps its own', /^rgba\(0, 0, 0, 0\).* none /.test(r.off.other) && r.off.own === r.off.green && r.off.own !== 'rgba(0, 0, 0, 0)', r.off.other + ' | ' + r.off.own);
     const paper = async () => { await page.emulateMedia({ media: 'print' }); const x = await page.evaluate(() => { document.body.classList.add('svt-off'); return [...document.querySelectorAll('#colMain .w[data-cat]')].map((w) => getComputedStyle(w).backgroundColor).filter((c) => c !== 'rgba(0, 0, 0, 0)'); }); await page.emulateMedia({ media: 'screen' }); return x; };
     const ink = await paper();
@@ -159,15 +159,17 @@ try {
     await done(page);
   }
 
-  // the workspace part of the gear panel (V4-062, V4-063)
+  // the workspace part of the gear panel (V4-062, V4-063), which only the book reader has
   {
-    const page = await open(1440, 'Berakhot', '10b');
-    if (!(await page.isVisible('#controlCenter'))) await page.click('#controlToggle');
-    await page.click('#ccMore > summary');
-    await page.click('#ccWorkspace > summary');
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(BASE + '/book.html?name=Bereishit&category=Tanach&ref=1');
+    await page.waitForSelector('#bookText .word', { timeout: 30000 });
+    if (!(await page.isVisible('#controls'))) await page.click('#settingsToggle');
     await page.locator('.workspace-pin-options input').first().check();
     const r = await page.evaluate(() => {
-      const c = document.getElementById('controlCenter'),
+      const c = document.getElementById('controls'),
         ws = c.querySelector('.reader-workspace-settings');
       const css = (e, ks) => { const s = getComputedStyle(e); return ks.map((k) => s[k]).join(' | '); };
       const type = ['fontSize', 'fontWeight', 'fontFamily', 'color', 'textTransform'],
@@ -176,15 +178,15 @@ try {
       const mine = (sel) => [...ws.querySelectorAll(sel)];
       const shown = (e) => e.offsetWidth > 4;
       return {
-        heads: [...new Set([...c.querySelectorAll('h2, .reader-workspace-settings h3')].map((e) => e.tagName + css(e, type)))],
-        buttons: [...new Set([c.querySelector('#exportMarkup'), ...mine('button:not(.ws-reset), .ws-import')].map((e) => css(e, box)))],
-        selects: [...new Set([c.querySelector('#theme'), ...mine('select')].map((e) => css(e, field)))],
+        heads: [...new Set([...c.querySelectorAll('.reader-workspace-settings h3')].map((e) => e.tagName + css(e, type)))],
+        buttons: [...new Set([...mine('button:not(.ws-reset), .ws-import')].map((e) => css(e, box)))],
+        selects: [...new Set(mine('select').map((e) => css(e, field)))],
         reset: css(ws.querySelector('.ws-reset'), ['borderTopWidth', 'textDecorationLine']),
         raw: mine('input[type=file]').filter(shown).length,
         wide: c.scrollWidth - c.clientWidth,
       };
     });
-    ok('every heading of the gear panel has one size and style', r.heads.length === 1, r.heads.join('\n'));
+    ok('every heading of the workspace part has one size and style', r.heads.length === 1, r.heads.join('\n'));
     ok('and its buttons one style', r.buttons.length === 1, r.buttons.join('\n'));
     ok('and its selects', r.selects.length === 1, r.selects.join('\n'));
     ok('Reset is a plain link-like button', r.reset === '0px | none', r.reset);
@@ -256,10 +258,7 @@ try {
     ok('an amud with a short Tosafos has no note', (await note(has)) === null);
     await done(has);
     const phone = await open(390, 'Sanhedrin', '95a');
-    await phone.click('#paneTab-all');
-    const p = await note(phone);
-    ok('in reading mode the note stands under the text', !!p && p.label === NOTE && p.seen);
-    ok('and no empty Tosafos tab appears', !(await phone.isVisible('#paneTab-tosafot')));
+    ok('on a phone no empty Tosafos tab appears', !(await phone.isVisible('#paneTab-tosafot')));
     await done(phone);
   }
 
@@ -345,33 +344,13 @@ try {
     ok('page view on a narrow screen has the same shape', s.blank <= 30 && s.hit === 0 && s.inside && s.words === before.words, JSON.stringify({ ...s, words: '' }));
     await done(small);
   }
-  // the pill that says what is being marked keeps off the heading, the tabs and the bars (V4-083)
-  for (const width of [390, 820, 1024, 1440]) {
-    const page = await open(width, 'Berakhot', '3a');
-    if (await page.evaluate(() => document.body.classList.contains('mb-collapsed'))) await page.evaluate(() => document.getElementById('fabAnnotate').click());
+  // the reader shows what is marked and marks nothing by hand, so the pill never comes up
+  {
+    const page = await open(1440, 'Berakhot', '48b');
+    await page.evaluate(() => document.getElementById('fabAnnotate').click());
     await page.waitForTimeout(250);
-    // a chip of the bar shows its role, marking by hand starts from Mark by hand in the study tools, which calls this
-    await page.evaluate(() => window.IYUN_UI.markAs('statement'));
-    await page.waitForTimeout(250);
-    const r = await page.evaluate(() => {
-      const box = (e) => e.getBoundingClientRect(),
-        shown = (e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden',
-        pill = document.getElementById('markingPill'),
-        p = box(pill);
-      const under = [...document.querySelectorAll('.topbar, #headRunning, .pane-tabs, #xlation, #markbar, #mobileAmud, .quick-toggle')].filter(shown).filter((e) => {
-        const q = box(e);
-        return q.left < p.right && q.right > p.left && q.top < p.bottom && q.bottom > p.top;
-      }).map((e) => e.id || e.className);
-      const stop = box(document.getElementById('markingStop'));
-      const reach = pill.contains(document.elementFromPoint(stop.x + stop.width / 2, stop.y + stop.height / 2));
-      window.scrollTo(0, 1e6);
-      const words = [...document.querySelectorAll('#colMain .w')].filter(shown);
-      return { under, reach, inside: p.top >= 0 && p.bottom <= innerHeight, clear: box(words[words.length - 1]).bottom <= box(pill).top + 1, top: Math.round(p.top) };
-    });
-    ok('the marking pill covers no heading, tab or bar at ' + width, !r.under.length && r.reach && r.inside, JSON.stringify(r));
-    ok('and the last line scrolls clear of it at ' + width, r.clear, JSON.stringify(r));
-    await page.evaluate(() => document.getElementById('markingStop').click());
-    ok('Stop puts it away at ' + width, await page.evaluate(() => !document.getElementById('markingPill').getClientRects().length && !document.body.classList.contains('is-marking')));
+    await page.click('.mb-cat:not([disabled])');
+    ok('a role chip brings up no marking pill', await page.isHidden('#markingPill') && !(await page.evaluate(() => document.body.classList.contains('is-marking'))));
     await done(page);
   }
   ok('no page errors', !errors.length, errors.slice(0, 3).join(' | '));

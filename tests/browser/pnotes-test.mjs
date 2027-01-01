@@ -61,10 +61,19 @@ const browser = await chromium.launch();
 
 const URL_ = BASE + '/gemara.html?tractate=Berakhot&daf=2a';
 const KEY = 'iyun.daf.pnotes.v1';
-// the buttons are in the Notes part of the settings card
-const notes = async (p) => {
-  if (await p.evaluate(() => document.body.classList.contains('control-hidden'))) await p.click('#controlToggle');
-  for (const id of ['ccMore', 'notesBlock']) if (!(await p.$eval('#' + id, (d) => d.open))) await p.click('#' + id + ' > summary');
+// select words and choose Note in the menu that opens
+const pick = async (p, from, to, press = (s) => p.click(s)) => {
+  await p.evaluate(([a, b]) => {
+    const ws = document.querySelectorAll('#colMain .w'), r = document.createRange(), s = getSelection();
+    ws[a].scrollIntoView({ block: 'center' });
+    r.setStartBefore(ws[a]);
+    r.setEndAfter(ws[b]);
+    s.removeAllRanges();
+    s.addRange(r);
+    document.getElementById('colMain').dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+  }, [from, to]);
+  await p.waitForSelector('.sheet-menu');
+  await press('.sheet-menu button[aria-label="Make a note"]');
 };
 try {
   const ctx = await browser.newContext({ serviceWorkers: 'block' });
@@ -75,16 +84,7 @@ try {
   await page.goto(URL_);
   await page.waitForSelector('#colMain .w', { timeout: 20000 });
   console.log('Phrase notes');
-  await notes(page);
-  await page.click('#pnStart');
-  ok('the card gets out of the way of the words', await page.evaluate(() => document.body.classList.contains('control-hidden')));
-  ok(
-    'the button turns the picking mode on',
-    (await page.getAttribute('#pnStart', 'aria-pressed')) === 'true'
-  );
-  await page.click('#colMain .w >> nth=2');
-  ok('first tap asks for the last word', /last word/.test(await page.textContent('#pnHint')));
-  await page.click('#colMain .w >> nth=4');
+  await pick(page, 2, 4);
   await page.waitForSelector('.pn-card textarea');
   const quote = await page.textContent('.pn-quote');
   const expect = await page.$$eval('#colMain .w', (ws) =>
@@ -113,10 +113,7 @@ try {
     (await page.evaluate(() => localStorage.getItem('iyun.daf.notes'))) === null
   );
   // overlap: a smaller note inside shows on top
-  await notes(page);
-  await page.click('#pnStart');
-  await page.click('#colMain .w >> nth=3');
-  await page.click('#colMain .w >> nth=3');
+  await pick(page, 3, 3);
   await page.fill('.pn-text', 'inner');
   await page.click('.pn-save');
   ok(
@@ -254,19 +251,7 @@ try {
   await pp.goto(URL_);
   await pp.waitForSelector('#colMain .w', { timeout: 20000 });
   await pp.waitForTimeout(800);
-  await notes(pp);
-  await pp.waitForTimeout(400);
-  await (await pp.$('#pnStart')).scrollIntoViewIfNeeded();
-  const onScreen = await pp.evaluate(() =>
-    ['pnStart', 'pnList'].every((id) => {
-      const r = document.getElementById(id).getBoundingClientRect();
-      return r.width > 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight;
-    })
-  );
-  ok('the Phrase note and Notes buttons are on screen, not past the edge', onScreen);
-  await touch('#pnStart');
-  await touch('#colMain .w', 30);
-  await touch('#colMain .w', 33);
+  await pick(pp, 30, 33, touch);
   await pp.waitForSelector('.pn-card');
   await pp.fill('.pn-text', 'phone test note');
   await touch('.pn-save');
@@ -292,10 +277,7 @@ try {
       throw new Error('quota');
     };
   });
-  await notes(pp);
-  await touch('#pnStart');
-  await touch('#colMain .w', 60);
-  await touch('#colMain .w', 61);
+  await pick(pp, 60, 61, touch);
   await pp.waitForSelector('.pn-card');
   await pp.fill('.pn-text', 'will not be stored');
   await touch('.pn-save');

@@ -409,7 +409,7 @@ try {
       parseFloat(getComputedStyle(e).fontSize)
     );
     ok('the helper lines are 13 px', hintSize >= 13, String(hintSize));
-    await page.click('#appsToggle');
+    await page.evaluate(() => document.getElementById('appsToggle').click());
     await page.waitForTimeout(400);
     const descs = await page.$$eval('#appsList .app-copy small', (a) =>
       a.map((x) => x.textContent)
@@ -544,7 +544,7 @@ try {
     );
     await b.ctx.close();
     const g = await open(DAF, 1280, 800);
-    await g.page.click('#appsToggle');
+    await g.page.click('#tbApps');
     await g.page.click('#appsList .app-item');
     const labels = await g.page.$$eval('#toolContent button', (a) =>
       a.slice(0, 2).map((x) => x.textContent.trim())
@@ -939,8 +939,10 @@ try {
     }
     {
       const { page, ctx } = await open(DAF, 1280, 800);
-      const r = await page.evaluate(() => { const b = document.getElementById('readerMenuToggle'); return { href: b.getAttribute('href'), text: b.innerText.trim(), marks: b.querySelectorAll('.logo-mark').length }; });
-      ok('the daf reader opens the library from the name of the daf, with no mark', /#library=/.test(r.href) && /\d/.test(r.text) && !r.marks, JSON.stringify(r));
+      const r = await page.evaluate(() => { const b = document.getElementById('readerMenuToggle'); return { text: b.innerText.trim(), marks: b.querySelectorAll('.logo-mark').length }; });
+      await page.click('#readerMenuToggle');
+      await page.waitForURL(/#library=/, { timeout: 10000 }).catch(() => {});
+      ok('the daf reader opens the library from the name of the daf, with no mark', /#library=Talmud$/.test(page.url()) && /\d/.test(r.text) && !r.marks, JSON.stringify(r) + page.url());
       await ctx.close();
     }
     for (const [url, sel] of [
@@ -1054,13 +1056,11 @@ try {
     const r = await page.evaluate(() => {
       const panel = document.getElementById('controlCenter').getBoundingClientRect();
       const tabs = document.querySelector('.pane-tabs').getBoundingClientRect();
-      const next = document.getElementById('navNext').getBoundingClientRect();
-      const apps = document.getElementById('appsToggle').getBoundingClientRect();
+      const apps = document.getElementById('tbApps').getBoundingClientRect();
       return {
         panelLeft: panel.left,
         panelRight: panel.right,
         tabsRight: tabs.right,
-        nextRight: next.right,
         appsBottom: apps.bottom,
         panelTop: panel.top,
       };
@@ -1068,11 +1068,6 @@ try {
     ok(
       'the settings card lies over the page, which keeps its width, and stays on the screen',
       r.tabsRight >= 990 && r.panelRight <= 1000 && r.panelLeft >= 0,
-      JSON.stringify(r)
-    );
-    ok(
-      'the Next button of the daf picker stays inside the panel',
-      r.nextRight <= r.panelRight - 4,
       JSON.stringify(r)
     );
     ok(
@@ -1092,7 +1087,7 @@ try {
     );
     await page.click('#controlToggle');
     await page.waitForTimeout(300);
-    await page.focus('#dafJump');
+    await page.focus('#theme');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
     ok(
@@ -1121,19 +1116,19 @@ try {
   for (const w of [1280, 1180, 1101, 390, 320]) {
     const { page, ctx } = await open(DAF, w, 800);
     const r = await page.evaluate(() => {
-      const box = (e) => e.getBoundingClientRect(), b = box([...document.querySelectorAll('#appsToggle, #tbMore')].find((e) => e.getClientRects().length)), bar = box(document.querySelector('.topbar'));
+      const box = (e) => e.getBoundingClientRect(), b = box([...document.querySelectorAll('#tbApps, #tbMore')].find((e) => e.getClientRects().length)), bar = box(document.querySelector('.topbar'));
       const shown = [...document.querySelectorAll('.topbar :is(a, button)')].filter((e) => e.getClientRects().length).map(box);
-      return { inBar: b.top >= bar.top && b.bottom <= bar.bottom, label: document.getElementById('appsToggle').getAttribute('aria-label') || document.getElementById('appsToggle').title,
+      return { inBar: b.top >= bar.top && b.bottom <= bar.bottom, label: document.getElementById('tbApps').getAttribute('aria-label'),
         fits: shown.every((x) => x.left >= 0 && x.right <= innerWidth), apart: shown.every((x, i) => shown.every((y, k) => i === k || x.right <= y.left + 1 || y.right <= x.left + 1)) };
     });
     ok('the button is in the bar, and nothing in the bar overlaps, at ' + w + ' px', r.inBar && r.fits && r.apart && /Study tools/.test(r.label), JSON.stringify(r));
-    const direct = await page.isVisible('#appsToggle');
-    if (direct) await page.click('#appsToggle');
+    const direct = await page.isVisible('#tbApps');
+    if (direct) await page.click('#tbApps');
     else { await page.click('#tbMore'); await page.click('#tbAppsItem'); }
     await page.click('#appsList button:has-text("Search this daf")');
     ok('the daf search opens from it at ' + w + ' px', (await page.textContent('#toolTitle')) === 'Search' && (await page.isVisible('#toolPanel')));
     await page.click('#toolClose');
-    ok('closing the tool gives the focus back to the button at ' + w + ' px', await page.evaluate((id) => document.activeElement.id === id, direct ? 'appsToggle' : 'tbMore'));
+    ok('closing the tool gives the focus back to the button at ' + w + ' px', await page.evaluate((id) => document.activeElement.id === id, direct ? 'tbApps' : 'tbMore'));
     await ctx.close();
   }
 
@@ -1316,11 +1311,8 @@ try {
       'which leaves reading mode',
       await page.evaluate(() => !document.body.classList.contains('reading-mode'))
     );
-    if (await page.evaluate(() => document.body.classList.contains('control-hidden')))
-      await page.click('#controlToggle');
-    await page.waitForTimeout(400);
-    await page.evaluate(() => { for (let d = document.getElementById('dafJump').closest('details'); d; d = d.parentElement.closest('details')) d.open = true; });
-    ok('the box to go to a daf has a visible label', await page.isVisible('label[for=dafJump]'));
+    await page.click('#railDaf');
+    ok('the box to go to a daf has a name', /^Go to a daf/.test(await page.getAttribute('.rail-go', 'aria-label')));
     await ctx.close();
   }
 

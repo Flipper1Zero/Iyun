@@ -33,6 +33,11 @@ const touch = async (page, sel) => {
   const box = await (await page.$(sel)).boundingBox();
   await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
 };
+// this design shows no review status in the reader; what the labels and their window say is still worked out underneath, so these checks take that one rule away and read it
+const reveal = (page) => page.evaluate(() => {
+  const named = (r) => r.selectorText && /(^|, )\.review-chip, /.test(r.selectorText) && r.style.display === 'none';
+  for (const sheet of document.styleSheets) for (let i = sheet.cssRules.length - 1; i >= 0; i--) if (named(sheet.cssRules[i])) sheet.deleteRule(i);
+});
 const browser = await chromium.launch();
 // the markup toolbar starts folded away now, and these checks use what is in it: start every browser context the way someone who turned it on is
 {
@@ -64,7 +69,9 @@ try {
   await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
   await page.waitForSelector('#colMain .w', { timeout: 20000 });
   const chip = '.review-chip-amud';
-  await page.waitForSelector(chip + ':not([hidden])');
+  await page.waitForSelector(chip + ':not([hidden])', { state: 'attached' });
+  ok('no review status stands in the reader', await page.evaluate(() => [...document.querySelectorAll('.review-chip, .xl-prov, .rc-dialog')].every((e) => !e.getClientRects().length)));
+  await reveal(page);
   console.log('A draft daf');
   ok(
     'the badge says Draft and not reviewed',
@@ -182,6 +189,7 @@ try {
   console.log('A daf where a layer is missing');
   await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=46a');
   await page.waitForSelector('#colMain .w', { timeout: 20000 });
+  await reveal(page);
   await page.waitForSelector(chip + ':not([hidden])');
   await touch(page, chip);
   await page.waitForSelector('.rc-dialog:not([hidden])');
@@ -200,6 +208,7 @@ try {
   const dp = await d.newPage();
   await dp.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
   await dp.waitForSelector('#colMain .w', { timeout: 20000 });
+  await reveal(dp);
   await dp.waitForSelector('.review-chip-bar:not([hidden])');
   ok(
     'desktop shows the badge by the markup bar',
@@ -234,6 +243,7 @@ try {
   // each argument role has its own line style, so no role is told apart by color alone
   await dp.goto(BASE + '/gemara.html?tractate=Berakhot&daf=46a'); // this daf uses every role
   await dp.waitForSelector('#colMain .w', { timeout: 20000 });
+  await reveal(dp);
   await dp.click('#mbModes [data-mode=all]');
   await dp.waitForTimeout(400);
   const lines = await dp.evaluate(() => {

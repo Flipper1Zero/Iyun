@@ -748,6 +748,8 @@ jobs:
         run: npm run test:stale-marks
       - name: Settings card, role buttons and More menu of the daf reader (in a browser)
         run: npm run test:reader-controls
+      - name: The first visit after a release gets the page and its scripts of one release
+        run: npm run test:release-mix
       - name: The rest of the argument being read gets a lighter tint, and none when the map is off
         run: npm run test:arg-tint
       - name: Phrase by phrase translation, click, next and previous, arrow keys, exact range, reload, attribution

@@ -1,5 +1,5 @@
 /* service worker: makes the site installable and readable offline, the shell (pages, scripts, styles, key fonts, icons) is precached and refreshed in the background, texts are cached as you open them up to a limit so books you have read still open offline, a tractate saved with offline-packs.js lives in its own cache and is never trimmed, /api/ is never cached, page loads fall back to the cached page and then to an offline notice, bump VERSION whenever a precached file changes otherwise returning visitors keep the old copy */
-var VERSION = 'v544-reader-redesign';
+var VERSION = 'v545-reader-as-designed';
 var SHELL = 'shell-' + VERSION,
   TEXTS = 'texts-' + VERSION,
   TEXT_LIMIT = 60,
@@ -173,6 +173,7 @@ var PRECACHE = [
   'reader-select.js',
   'reader-settings.js',
   'reader-tips.js',
+  'reader-update.js',
   'reader-tools-grid.js',
   'review-chip.js',
   'embed.js',
@@ -388,6 +389,16 @@ function staleWhileRevalidate(req, cacheName, limit) {
     });
   });
 }
+// right after a release the page comes from the network while its scripts would still come from this worker's older shell, a page and scripts of two releases do not fit together (the daf box could not be typed in), so a page that is newer than the shell gets its scripts and styles from the network too
+var newer = {};
+function newerThanShell(res, pageFile) {
+  return caches.match(pageFile, { ignoreSearch: true, cacheName: SHELL }).then(function (own) {
+    if (!own) return false;
+    var a = own.headers.get('etag'), b = res.headers.get('etag');
+    if (a && b) return a.replace(/^W\//, '') !== b.replace(/^W\//, '');
+    return Promise.all([own.text(), res.clone().text()]).then(function (t) { return t[0] !== t[1]; });
+  }).catch(function () { return false; });
+}
 self.addEventListener('fetch', function (e) {
   var req = e.request,
     url = new URL(req.url);
@@ -406,13 +417,19 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(
       fetch(req)
         .then(function (res) {
-          if (res && res.ok) {
+          if (!res || !res.ok) return res;
+          return newerThanShell(res, pageFile).then(function (is) {
+            if (is) {
+              // not saved either, offline the older page still fits the older scripts until the new worker has its own set
+              if (e.resultingClientId) newer[e.resultingClientId] = true;
+              return res;
+            }
             var copy = res.clone();
             caches.open(SHELL).then(function (c) {
               c.put(req, copy);
             });
-          }
-          return res;
+            return res;
+          });
         })
         .catch(function () {
           // this release's own page first, a saved book or tractate may hold the page of an older one
@@ -461,6 +478,12 @@ self.addEventListener('fetch', function (e) {
       bigText ? TEXT_LIMIT : 0,
       true
     ));
+    return;
+  }
+  if (newer[e.clientId]) {
+    e.respondWith(fetch(req).catch(function () {
+      return caches.match(req, { ignoreSearch: true }).then(function (hit) { return hit || Response.error(); });
+    }));
     return;
   }
   e.respondWith(staleWhileRevalidate(req, SHELL, 0));

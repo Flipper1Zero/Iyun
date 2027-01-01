@@ -309,19 +309,23 @@
     status.textContent = 'Workspace reset.';
   });
   section.append(status);
-  (document.getElementById('ccWorkspace') || panel).append(section); // the daf reader keeps it under More
+  // the daf reader's settings card does not carry these, the book reader's panel does
+  var onDaf = !!document.getElementById('dafGrid');
+  if (!onDaf) panel.append(section);
 
   // pinned tool bar above the tool list
   var pinned = el('nav', 'workspace-pinned');
   pinned.setAttribute('aria-label', 'Pinned study tools');
-  apps.before(pinned);
+  // the daf reader has no pinned tools row, every tool is in the apps grid
+  if (!onDaf) apps.before(pinned);
   function launch(id) {
     var b = apps.querySelector('[data-workspace-tool="' + id + '"]');
     if (b) b.click();
   }
   function renderPins() {
     pinned.replaceChildren();
-    pinned.hidden = !prefs.pins.length;
+    pinned.hidden = onDaf || !prefs.pins.length;
+    if (onDaf) return; // the saved pins stay for the book reader
     prefs.pins.forEach(function (id) {
       var b = el('button', null, TOOLS[id] + (prefs.shortcuts[id] ? ' (Alt+' + prefs.shortcuts[id].toUpperCase() + ')' : ''));
       b.type = 'button';
@@ -333,7 +337,7 @@
   }
   // alt+<key> opens the tool, ignored while typing in a field, and never steals the browser's own alt+ combos with ctrl/meta
   document.addEventListener('keydown', function (e) {
-    if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat) return;
+    if (onDaf || !e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat) return;
     var t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     var k = String(e.key || '').toLowerCase();

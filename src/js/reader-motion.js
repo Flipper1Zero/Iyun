@@ -1,3 +1,4 @@
+/* motion */
 // the few animations that need a hand from script: a switch's icon pops when it turns on or off, a new highlight is drawn on, a new amud fades in, the translation text fades when it changes, reset gives a small nod, a page colour change eases in, and the notes panel gets a shade behind it; all of it checks the reader's motion setting first
 (function () {
   'use strict';
@@ -15,7 +16,7 @@
     list.forEach(function (m) { if (m.type === 'attributes' && m.target.dataset && m.target.dataset.hl) once(m.target, 'an-hl', 320); });
   }).observe(main, { attributes: true, attributeFilter: ['data-hl'], subtree: true });
   // a new amud
-  document.addEventListener('iyun:daf-drawn', function () { once($('daf'), 'an-turn', 240); });
+  document.addEventListener('cc:daf', function () { once($('daf'), 'an-turn', 240); });
   // the translation line changes
   var xt = $('xlText');
   if (xt) new MutationObserver(function () { once(xt, 'an-swap', 220); }).observe(xt, { childList: true });

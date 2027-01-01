@@ -518,35 +518,9 @@ try {
     (await axeProblems(page, '#controlCenter')).length === 0,
     JSON.stringify(await axeProblems(page, '#controlCenter'))
   );
-  for (const id of ['ccMore', 'offlineBlock']) if (!(await page.$eval('#' + id, (d) => d.open))) await page.click('#' + id + ' > summary');
-  await page.click('#packSlot .pack-button');
-  await page.waitForFunction(
-    () => /is saved/.test(document.querySelector('#packSlot .pack-status').textContent),
-    null,
-    { timeout: 30000 }
-  );
+  await page.click('#ccPackBtn');
+  await page.waitForFunction(() => document.getElementById('ccPackBtn').textContent === 'Remove', null, { timeout: 30000 });
   ok('saving finishes and says so', true);
-  ok(
-    'the button now offers to remove it',
-    (await page.textContent('#packSlot .pack-button')) === 'Remove offline copy'
-  );
-  ok(
-    'the progress bar is gone when it is done',
-    await page.$eval('#packSlot .pack-bar', (n) => n.hidden)
-  );
-  const packNote = await page.$eval('#packSlot .pack-note', (n) => ({
-    hidden: n.hidden,
-    text: n.textContent,
-  }));
-  ok(
-    'a saved copy says that a browser can clear stored files and what to do then',
-    !packNote.hidden &&
-      /clear saved files/.test(packNote.text) &&
-      /iPhone and iPad/.test(packNote.text) &&
-      /save it again/.test(packNote.text),
-    JSON.stringify(packNote)
-  );
-
   const copies = await page.evaluate(async () => {
     const found = [];
     for (const name of await caches.keys()) {
@@ -609,15 +583,17 @@ try {
   await page.waitForFunction(() =>
     /is saved/.test(document.querySelector('#packSlot .pack-status')?.textContent || '')
   );
+  ok(
+    'the longer control, which is in the page but not on the screen, says that a browser can clear stored files and what to do then',
+    await page.$eval('#packSlot .pack-note', (n) => !n.hidden && /clear saved files/.test(n.textContent) && /iPhone and iPad/.test(n.textContent) && /save it again/.test(n.textContent)) &&
+      (await page.$eval('#packSlot .pack-bar', (n) => n.hidden))
+  );
   await page.evaluate(() => {
     if (document.body.classList.contains('control-hidden'))
       document.getElementById('controlToggle').click();
   });
-  for (const id of ['ccMore', 'offlineBlock']) if (!(await page.$eval('#' + id, (d) => d.open))) await page.click('#' + id + ' > summary');
-  await page.click('#packSlot .pack-button');
-  await page.waitForFunction(
-    () => document.querySelector('#packSlot .pack-button').textContent === 'Save for offline'
-  );
+  await page.click('#ccPackBtn');
+  await page.waitForFunction(() => document.getElementById('ccPackBtn').textContent === 'Save');
   const left = await page.evaluate(
     async () => (await (await caches.open('iyun-packs')).keys()).length
   );
