@@ -17,6 +17,7 @@ This page is the starting point for current development. It is an index, not a c
 | Item | State |
 | --- | --- |
 | Maintenance PRs | Merged; main `8da6b54` passed [all nine CI jobs](https://github.com/Flipper1Zero/Iyun/actions/runs/49238859628). Not deployed during maintenance. |
+| Third release of 1 January | Checked live on 2027-01-01 after deploy run 53117947643 (`e0d03360`, #393, succeeded): service worker `v541-short-addresses`, the same flags, `/__upload` returns 404. Old addresses open and are shown without .html, also with the service worker on. Not done: a real phone and Safari. |
 | Second release of 1 January | Checked live on 2027-01-01 after deploy run 53100243302 (`51a2aaf1`, #391, succeeded): service worker `v540-light-theme`, the same flags, `/__upload` returns 404, 2,397 titles. The light theme, the study tool cards and the library page were checked on the live pages with no script error. Not done: a real phone and Safari. |
 | Release of 1 January | Checked live on 2027-01-01 after deploy run 53088871297 (`60cc46ea`, succeeded): service worker `v538-drawings`; `/api/status` shows classrooms on and AI, sheet questions, co-teachers and grades off; `/__upload` returns 404. The library lists 2,397 titles. Browser checks on the live pages found no script errors. Not done: a real phone, Safari, and a look by someone who knows the texts. |
 | Release of 31 December | Checked live on 2026-12-31 after deploy run 53054677471 (`0fc8facc`, succeeded): service worker v529, the same flags. |

@@ -86,5 +86,24 @@ B.saveSources(st, sm);
 ok('sources save and load back', B.loadSources(st).length === 1);
 m[B.SKEY] = '{bad';
 ok('bad sources json loads empty', B.loadSources(st).length === 0);
+// more boards, the first stays where the one board always was
+{
+  const d = { [B.KEY]: JSON.stringify([{ type: 'label', text: 'old', x: 1, y: 1 }]) };
+  const s = { getItem: (k) => (k in d ? d[k] : null), setItem: (k, v) => { d[k] = String(v); } };
+  const before = d[B.KEY];
+  ok('an old board is the first board, and reading it writes nothing', B.boards(s).length === 1 && B.loadOf(s, B.FIRST).items[0].text === 'old' && Object.keys(d).length === 1);
+  const id = B.addBoard(s, '  Second   board ');
+  B.saveOf(s, id, 'items', [{ type: 'label', text: 'two', x: 1, y: 1 }]);
+  B.saveOf(s, id, 'sources', [{ label: 'x', url: 'book.html?name=Tehillim' }, { label: 'bad', url: 'https://example.test/' }]);
+  ok('a new board has its own drawing and sources', B.boards(s)[1].name === 'Second board' && d[B.KEY] === before && B.loadOf(s, id).items[0].text === 'two' && B.loadOf(s, id).sources.length === 1);
+  ok('both can be renamed, not to nothing', B.renameBoard(s, B.FIRST, 'Gemara') && B.renameBoard(s, id, 'Mishnah') && !B.renameBoard(s, id, ' ') && B.boards(s).map((b) => b.name).join() === 'Gemara,Mishnah');
+  ok('deleting the first puts the second in its place', B.removeBoard(s, B.FIRST) === B.FIRST && B.boards(s).length === 1 && B.boards(s)[0].name === 'Mishnah' && B.load(s)[0].text === 'two' && B.loadSources(s).length === 1);
+  ok('the only board stays', B.removeBoard(s, B.FIRST) === '' && B.load(s).length === 1);
+  ok('a deleted board is not written again', B.saveOf(s, id, 'items', []) === false && B.loadOf(s, id) === null);
+  for (let i = 0; i < 30; i++) B.addBoard(s, 'n' + i);
+  ok('twenty boards at most', B.boards(s).length === B.MAX_BOARDS && B.addBoard(s, 'x') === '');
+  d[B.BKEY] = '{bad';
+  ok('a damaged list leaves the first board', B.boards(s).length === 1);
+}
 console.log(fail ? fail + ' failed' : 'all passed');
 process.exit(fail ? 1 : 0);

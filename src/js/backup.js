@@ -113,6 +113,7 @@
       { key: 'iyun.workspace.flow.v1', name: 'Flowcharts', kind: 'map', clean: function (v) { return cleanCharts(v, m.flowchart); } },
       { key: 'iyun.board.v1', name: 'Teaching board', kind: 'whole', clean: through(m.board.load) },
       { key: 'iyun.board.sources.v1', name: 'Sources beside the board', kind: 'whole', clean: through(m.board.loadSources) },
+      { key: 'iyun.boards.v1', name: 'More teaching boards', kind: 'wrap', field: 'boards', base: {}, max: m.board.MAX_BOARDS - 1, clean: function (v) { return m.board.cleanBoards(v.boards); } },
       { key: 'iyun.golem.v1', name: 'Saved conversations', kind: 'wrap', field: 'conversations', base: {}, max: 30, clean: cleanTalks, order: newest('created') },
     ];
   }

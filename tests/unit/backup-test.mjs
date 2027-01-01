@@ -41,6 +41,7 @@ const data = (id, text = 'text ' + id) => ({
   'iyun.workspace.flow.v1': J({ ['book:' + id]: [{ id: 'n1', segment: 2, role: '', label: text, parent: null, x: 1, y: 2 }] }),
   'iyun.board.v1': J([{ type: 'label', text, x: 1, y: 1, size: 36, color: '#ffffff' }]),
   'iyun.board.sources.v1': J([{ label: text, url: 'gemara.html?tractate=Berakhot&daf=2a' }]),
+  'iyun.boards.v1': J({ first: 'Shiur', boards: [{ id: 'b' + id, name: text, items: [], sources: [] }] }),
   'iyun.golem.v1': J({ conversations: [{ id, ref: 'daf:2a', label: text, created: 1, turns: [{ q: 'What?', a: 'This.', at: 1 }] }] }),
 });
 const file = (s) => B.parse(J(B.make(s, m, now).file));
@@ -55,7 +56,7 @@ check('every private key is in the backup, except the bookkeeping ones', () => {
 check('an empty browser gets every tool back, and each tool reads it', () => {
   const from = store(data('a')), to = store();
   const report = B.restore(to, m, file(from));
-  assert.equal(report.length, 14);
+  assert.equal(report.length, 15);
   assert(report.every((r) => r.added === 1 && !r.bad && !r.full && !r.kept), J(report));
   assert.equal(m.lesson.load(to)[0].title, 'text a');
   assert.equal(m.plans.load(to)[0].tractate, 'Berakhot');

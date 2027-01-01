@@ -101,6 +101,37 @@ ok(
     return (await page.locator('#bd-srcs li').count()) === 1;
   })()
 );
+// more boards
+{
+  page.removeAllListeners('dialog'); // an empty board is cleared without a question, so the answer above is still waiting
+  const answer = (v) => page.once('dialog', (d) => d.accept(v));
+  const at = async () => { const r = await page.locator('#bd-canvas').boundingBox(); await page.mouse.move(r.x + 30, r.y + 30); await page.mouse.down(); await page.mouse.move(r.x + 90, r.y + 60); await page.mouse.up(); };
+  await page.selectOption('#bd-tool', 'pen');
+  const first = (await items()).length;
+  answer('Second');
+  await page.click('#bd-new');
+  ok('a new board opens empty', (await page.locator('#bd-srcs li').count()) === 0 && (await page.$eval('#bd-board', (s) => s.selectedOptions[0].textContent)) === 'Second');
+  await at();
+  const more = () => page.evaluate(() => JSON.parse(localStorage.getItem('iyun.boards.v1')).boards);
+  ok('a stroke goes to the open board only', (await more())[0].items.length === 1 && (await items()).length === first);
+  await page.reload();
+  ok('the open board is open after a reload', (await page.$eval('#bd-board', (s) => s.selectedOptions[0].textContent)) === 'Second');
+  const gone = await ctx.newPage();
+  await gone.goto(base + '/board.html');
+  await gone.selectOption('#bd-board', { label: 'Second' });
+  gone.once('dialog', (d) => d.accept());
+  await gone.click('#bd-delete');
+  ok('a board deleted in another tab is said here', await page.waitForFunction(() => /deleted in another tab/.test(document.getElementById('bd-msg').textContent), null, { timeout: 5000 }).then(() => true, () => false));
+  await gone.close();
+  ok('the first board still has its sources, and cannot be deleted alone', (await page.locator('#bd-srcs li').count()) === 1 && (await page.isDisabled('#bd-delete')) && (await items()).length === first);
+  // the board follows the theme, and what was drawn stays readable on it
+  const look = (t) => page.evaluate(async (t) => {
+    document.body.dataset.theme = t;
+    await new Promise((r) => setTimeout(r, 50));
+    return [[...document.getElementById('bd-canvas').getContext('2d').getImageData(1270, 710, 1, 1).data].slice(0, 3).join(), document.querySelector('#bd-color option').textContent].join(' ');
+  }, t);
+  ok('the board is white in the light themes and dark in the dark ones', (await look('light')) === '255,255,255 Black' && (await look('sepia')) === '255,255,255 Black' && (await look('blue')) === '11,20,72 White' && (await look('night')) === '11,20,72 White');
+}
 // two tabs with the same board
 {
   const other = await ctx.newPage();

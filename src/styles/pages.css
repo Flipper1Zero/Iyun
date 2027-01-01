@@ -1275,6 +1275,7 @@ body.iy.page .bd-tools input { flex: 1 1 160px; min-width: 0; max-width: 280px; 
 #fc-work { scroll-margin-top: 90px; }
 /* as wide as the page, and never taller than what is left of the screen under the tools */
 body.iy.page .page-main > .bd-wrap { max-width: min(100%, calc((100vh - 190px) * 16 / 9)); min-width: min(100%, 480px); background: #0b1448; }
+body.iy.page .page-main > .bd-wrap.bd-light { background: #fff; outline: 1px solid var(--line, #d5dbe6); }
 .bd-wrap canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
 .bd-wrap:fullscreen canvas { height: 100%; object-fit: contain; }
 

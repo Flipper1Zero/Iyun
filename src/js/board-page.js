@@ -4,7 +4,8 @@
   var B = window.IYUN_BOARD,
     cv = document.getElementById('bd-canvas'),
     ctx = cv.getContext('2d'),
-    items = B.load(localStorage),
+    open = B.FIRST,
+    items = [],
     unsaved = [], // changes that did not fit in the storage, tried again with the next one
     live = null;
   function $(id) {
@@ -13,20 +14,33 @@
   function say(t) {
     $('bd-msg').textContent = t;
   }
+  // the pens are stored by their colour on the dark board, a white board needs inks that can be read on it, so an old drawing stays readable when the theme changes
+  var INK = { '#ffffff': '#14213d', '#ffd166': '#8a5a00', '#8ecae6': '#1769aa', '#ef476f': '#c2183f' },
+    NAMES = { '#ffffff': ['White', 'Black'] };
+  function light() {
+    var t = document.body.dataset.theme;
+    return t === 'light' || t === 'sepia';
+  }
+  function ground() {
+    return light() ? '#ffffff' : '#0b1448';
+  }
+  function ink(color) {
+    return (light() && INK[String(color).toLowerCase()]) || color;
+  }
   function paint() {
     ctx.clearRect(0, 0, B.W, B.H);
-    ctx.fillStyle = '#0b1448';
+    ctx.fillStyle = ground();
     ctx.fillRect(0, 0, B.W, B.H);
     items.concat(live ? [live] : []).forEach(function (it) {
       if (it.type === 'label') {
         ctx.globalCompositeOperation = 'source-over';
-        ctx.fillStyle = it.color;
+        ctx.fillStyle = ink(it.color);
         ctx.font = it.size + 'px serif';
         ctx.fillText(it.text, it.x, it.y);
         return;
       }
       ctx.globalCompositeOperation = 'source-over';
-      ctx.strokeStyle = it.erase ? '#0b1448' : it.color;
+      ctx.strokeStyle = it.erase ? ground() : ink(it.color);
       ctx.lineWidth = it.erase ? it.width * 3 : it.width;
       ctx.lineCap = ctx.lineJoin = 'round';
       ctx.beginPath();
@@ -44,16 +58,99 @@
   }
   // the board as it is stored now with the changes that are only here, b/c another tab may have drawn on it since
   function reload() {
+    var stored = board().items; // first, it empties the changes of a board that is gone
     items = unsaved.reduce(function (list, change) {
       return change(list);
-    }, B.load(localStorage));
+    }, stored);
   }
+  // the open board, or the first one when it was deleted in another tab
+  function board() {
+    var found = B.loadOf(localStorage, open);
+    if (found) return found;
+    unsaved = [];
+    show(B.FIRST);
+    say('That board was deleted in another tab.');
+    return B.loadOf(localStorage, open);
+  }
+  // each tab keeps its own open board, so two tabs can show two boards
+  function show(id) {
+    open = id;
+    try {
+      sessionStorage.setItem('iyun.board.open', id);
+    } catch (e) {}
+    live = null;
+    items = B.loadOf(localStorage, id).items;
+    srcs = B.loadOf(localStorage, id).sources;
+    drawBoards();
+    drawSources();
+    paint();
+  }
+  function drawBoards() {
+    var sel = $('bd-board'), all = B.boards(localStorage);
+    sel.replaceChildren();
+    all.forEach(function (b) {
+      sel.appendChild(new Option(b.name, b.id));
+    });
+    sel.value = open;
+    $('bd-delete').disabled = all.length < 2;
+  }
+  // a drawing that could not be stored would be lost with its board
+  function mayLeave() {
+    return !unsaved.length || window.confirm('The last changes to this board could not be saved. Leave it anyway?');
+  }
+  $('bd-board').addEventListener('change', function () {
+    var id = this.value;
+    if (!mayLeave()) return (this.value = open);
+    unsaved = [];
+    if (!B.loadOf(localStorage, id)) id = B.FIRST;
+    show(id);
+    say('');
+  });
+  $('bd-new').addEventListener('click', function () {
+    var n = B.boards(localStorage).length;
+    if (n >= B.MAX_BOARDS) return say('You can keep ' + B.MAX_BOARDS + ' boards on this device. Delete one first.');
+    if (!mayLeave()) return;
+    var name = window.prompt('Name of the new board', 'Board ' + (n + 1));
+    if (name === null) return;
+    try {
+      var id = B.addBoard(localStorage, name);
+      unsaved = [];
+      show(id);
+      say('A new board is open.');
+    } catch (e) {
+      say('There is no room on this device for another board.');
+    }
+  });
+  $('bd-rename').addEventListener('click', function () {
+    var name = window.prompt('Name of this board', $('bd-board').selectedOptions[0].textContent);
+    if (name === null) return;
+    if (!name.trim()) return say('A board needs a name.');
+    try {
+      if (!B.renameBoard(localStorage, open, name)) return board();
+      drawBoards();
+      say('The board is renamed.');
+    } catch (e) {
+      say('The name could not be saved on this device.');
+    }
+  });
+  $('bd-delete').addEventListener('click', function () {
+    var name = $('bd-board').selectedOptions[0].textContent;
+    if (!window.confirm('Delete “' + name + '” with its drawing and sources?')) return;
+    try {
+      var next = B.removeBoard(localStorage, open);
+      if (!next) return;
+      unsaved = [];
+      show(next);
+      say('The board is deleted.');
+    } catch (e) {
+      say('The board could not be deleted.');
+    }
+  });
   function commit(change) {
     unsaved.push(change);
     reload();
     try {
-      B.save(localStorage, items);
-      unsaved = [];
+      if (B.saveOf(localStorage, open, 'items', items)) unsaved = [];
     } catch (e) {
       say('The board is too large to keep on this device.');
     }
@@ -144,7 +241,7 @@
     else say('Full screen is not available here.');
   });
   // pinned sources
-  var srcs = B.loadSources(localStorage);
+  var srcs = [];
   function drawSources() {
     var ul = $('bd-srcs');
     ul.textContent = '';
@@ -159,10 +256,12 @@
       rm.textContent = 'Remove';
       rm.setAttribute('aria-label', 'Remove ' + s.label);
       rm.addEventListener('click', function () {
-        srcs = B.loadSources(localStorage).filter(function (x) {
+        var was = open, now = board().sources;
+        if (open !== was) return;
+        srcs = now.filter(function (x) {
           return x.url !== s.url;
         });
-        B.saveSources(localStorage, srcs);
+        B.saveOf(localStorage, open, 'sources', srcs);
         drawSources();
         $('bd-src-msg').textContent = 'Removed.';
       });
@@ -180,7 +279,9 @@
       typed = $('bd-src').value.trim(),
       msg = $('bd-src-msg');
     if (!typed) return (msg.textContent = 'Type a text first.');
-    srcs = B.loadSources(localStorage); // another tab may have pinned one
+    var was = open;
+    srcs = board().sources; // another tab may have pinned one
+    if (open !== was) return;
     if (srcs.length >= B.MAX_SOURCES) return (msg.textContent = 'The list is full.');
     var r = R ? R.resolve(typed) : null,
       c = r && (r.status === 'exact' || r.status === 'section') && r.candidates && r.candidates[0];
@@ -194,22 +295,33 @@
     )
       return (msg.textContent = 'That text is already pinned.');
     srcs.push({ label: typed, url: c.url });
-    B.saveSources(localStorage, srcs);
+    B.saveOf(localStorage, open, 'sources', srcs);
     $('bd-src').value = '';
     msg.textContent = 'Pinned.';
     drawSources();
   });
   // a change in another tab shows here at once, so undo takes back what is seen
   window.addEventListener('storage', function (e) {
-    if (e.key === B.KEY || e.key === null) {
-      reload();
-      paint();
-    }
-    if (e.key === B.SKEY || e.key === null) {
-      srcs = B.loadSources(localStorage);
-      drawSources();
-    }
+    if ([B.KEY, B.SKEY, B.BKEY, null].indexOf(e.key) < 0) return;
+    srcs = board().sources;
+    reload();
+    drawBoards();
+    drawSources();
+    paint();
   });
-  drawSources();
-  paint();
+  // the first pen is white chalk on the dark board and black ink on the white one
+  function theme() {
+    Array.prototype.forEach.call($('bd-color').options, function (o) {
+      if (NAMES[o.value]) o.textContent = NAMES[o.value][light() ? 1 : 0];
+    });
+    $('bd-wrap').classList.toggle('bd-light', light());
+    paint();
+  }
+  new MutationObserver(theme).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
+  var last = B.FIRST;
+  try {
+    last = sessionStorage.getItem('iyun.board.open') || B.FIRST;
+  } catch (e) {}
+  show(B.loadOf(localStorage, last) ? last : B.FIRST);
+  theme();
 })();
