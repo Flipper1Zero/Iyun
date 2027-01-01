@@ -309,7 +309,7 @@
     status.textContent = 'Workspace reset.';
   });
   section.append(status);
-  panel.append(section);
+  (document.getElementById('ccWorkspace') || panel).append(section); // the daf reader keeps it under More
 
   // pinned tool bar above the tool list
   var pinned = el('nav', 'workspace-pinned');

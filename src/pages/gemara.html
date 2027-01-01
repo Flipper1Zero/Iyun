@@ -44,207 +44,71 @@
     <script src="embed.js"></script>
     <link rel="stylesheet" href="reader-library.css" />
     <link rel="stylesheet" href="reader-iy.css" />
+    <link rel="stylesheet" href="reader-settings.css" />
+    <link rel="stylesheet" href="reader-bar.css" media="screen" />
+    <link rel="stylesheet" href="reader-look.css" media="screen" />
     <link rel="stylesheet" href="tour.css" />
   </head>
   <body class="control-hidden mb-collapsed" data-reader-loading>
     <script src="shell.js" data-chrome="none"></script>
     <a class="skip-link" href="#dafGrid">Skip to the daf</a>
-    <header class="topbar">
-      <a
-        class="logo"
-        id="readerMenuToggle"
-        href="index.html#library=Talmud"
-        title="Open the library"
-        aria-label="Open the library"
-      >
-        <svg class="logo-mark" viewBox="0 0 28 24" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-            <line x1="3" y1="4" x2="3" y2="20" />
-            <line x1="9" y1="4" x2="9" y2="20" />
-            <line x1="15" y1="4" x2="15" y2="20" />
-            <line x1="20" y1="4" x2="26" y2="20" />
-          </g>
-        </svg>
-      </a>
-      <button
-        class="top-daf"
-        id="jumpBtn"
-        type="button"
-        title="Jump to a daf (j)"
-        aria-controls="dafJump"
-      >
+    <!-- the daf on the left opens the library, so it is the library button too; search, learned, bookmark, study tools and settings on the right, the rest in the More menu; every button keeps its id, gemara.js and the tests find them by it -->
+    <header class="topbar tb">
+      <a class="top-daf tb-daf" id="readerMenuToggle" href="index.html#library=Talmud" title="Open the library to pick a book or daf (j)">
         <span class="top-daf-name" id="topDafName">Loading…</span>
         <span id="mobileAmudLabel"></span>
-        <span class="visually-hidden">, jump to a daf</span>
-        <span class="top-daf-caret" aria-hidden="true">▾</span>
-      </button>
+        <span class="visually-hidden">, open the library</span>
+        <svg class="tb-caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5l4.5 4.5 4.5-4.5" /></svg>
+      </a>
       <a class="wordmark" href="index.html">Iyun</a>
-      <div class="top-right">
-        <a
-          class="reader-account"
-          href="index.html#signin"
-          data-account-link
-          data-cloud-only
-          data-i18n="nav.signin"
-          >Sign in</a
-        ><span class="reader-divider" data-cloud-only data-signed-out-only>|</span
-        ><a
-          class="reader-account"
-          href="index.html#signup"
-          data-cloud-only
-          data-signed-out-only
-          data-i18n="nav.signup"
-          >Sign up</a
-        >
-        <button
-          class="top-ico reader-tools-btn"
-          id="appsToggle"
-          type="button"
-          title="Study tools"
-          aria-label="Study tools"
-          data-i18n-title="nav.tools"
-          aria-expanded="false"
-          aria-controls="appsDrawer"
-        >
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1.5" />
-            <rect x="14" y="3" width="7" height="7" rx="1.5" />
-            <rect x="3" y="14" width="7" height="7" rx="1.5" />
-            <rect x="14" y="14" width="7" height="7" rx="1.5" />
-          </svg>
-          <span class="reader-tools-label" data-i18n="nav.tools">Study tools</span>
+      <div class="top-right tb-right">
+        <a class="reader-account" href="index.html#signin" data-account-link data-cloud-only data-i18n="nav.signin">Sign in</a><span class="reader-divider" data-cloud-only data-signed-out-only>|</span><a class="reader-account" href="index.html#signup" data-cloud-only data-signed-out-only data-i18n="nav.signup">Sign up</a>
+        <button class="top-ico tb-btn" id="searchBtn" type="button" title="Search the tractate (Ctrl K)" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
         </button>
-        <button
-          class="top-ico"
-          id="searchBtn"
-          title="Search the tractate (⌘/Ctrl-K)"
-          aria-label="Search"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="18"
-            height="18"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <circle cx="11" cy="11" r="7" />
-            <line x1="21" y1="21" x2="16.5" y2="16.5" />
-          </svg>
+        <button class="top-ico learned-btn tb-btn tb-wide" id="learnedBtn" type="button" aria-pressed="false" title="Mark this amud learned (l)" aria-label="Learned">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M8.2 12.4l2.6 2.6 5-5.2" /></svg>
         </button>
-        <button
-          class="top-ico learned-btn"
-          id="learnedBtn"
-          type="button"
-          aria-pressed="false"
-          title="Mark this amud as learned"
-          aria-label="Learned"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="18"
-            height="18"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="9" />
-            <path d="M8 12.5l2.7 2.7L16 9.8" />
-          </svg>
+        <button class="top-ico tb-btn tb-wide" id="bookmarkBtn" type="button" title="Bookmark this daf (b)" aria-label="Bookmark">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z" /></svg>
         </button>
-        <button class="top-ico" id="bookmarkBtn" title="Bookmark this daf" aria-label="Bookmark">
-          <svg
-            viewBox="0 0 24 24"
-            width="18"
-            height="18"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-          >
-            <path d="M6 3h12v18l-6-4-6 4z" />
-          </svg>
+        <button class="top-ico reader-tools-btn tb-btn tb-wide" id="appsToggle" type="button" data-i18n-title="nav.tools" aria-expanded="false" aria-controls="appsDrawer" aria-label="Study tools" title="Study tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" /></svg></button>
+        <button class="icon-btn tb-btn" id="controlToggle" type="button" aria-expanded="false" aria-controls="controlCenter" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.49 5.46 L9.89 2.84 L14.11 2.84 L14.51 5.46 A7.0 7.0 0 0 1 16.41 6.56 L18.87 5.59 L20.99 9.25 L18.91 10.90 A7.0 7.0 0 0 1 18.91 13.10 L20.99 14.75 L18.87 18.41 L16.41 17.44 A7.0 7.0 0 0 1 14.51 18.54 L14.11 21.16 L9.89 21.16 L9.49 18.54 A7.0 7.0 0 0 1 7.59 17.44 L5.13 18.41 L3.01 14.75 L5.09 13.10 A7.0 7.0 0 0 1 5.09 10.90 L3.01 9.25 L5.13 5.59 L7.59 6.56 A7.0 7.0 0 0 1 9.49 5.46 Z" /><circle cx="12" cy="12" r="2.8" /></svg>
         </button>
-        <button
-          class="top-ico"
-          id="shareDaf"
-          title="Copy a link to this daf"
-          aria-label="Copy a link to this daf"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="18"
-            height="18"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-          >
-            <path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6" />
-          </svg>
-        </button>
-        <a
-          class="top-ico"
-          id="compareBtn"
-          href="compare.html"
-          title="Open this daf next to another text"
-          aria-label="Compare with another text"
-          ><svg
-            viewBox="0 0 24 24"
-            width="18"
-            height="18"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            aria-hidden="true"
-          >
-            <path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4" /></svg
-        ></a>
-        <button
-          class="top-ico read-mode-btn"
-          id="readModeBtn"
-          type="button"
-          aria-pressed="false"
-          title="Reading mode: the Gemara at a readable size, with Rashi and Tosafos below"
-          aria-label="Reading mode"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="18"
-            height="18"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            aria-hidden="true"
-          >
-            <path
-              d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"
-            />
-          </svg>
-        </button>
-        <button
-          class="reader-globe"
-          data-lang-toggle
-          data-lang-menu
-          data-lang-icon
-          aria-haspopup="true"
-          aria-expanded="false"
-          id="langToggle"
-          type="button"
-          title="עברית / English"
-          aria-label="Switch interface language"
-        >
-          ◎
-        </button>
-        <button
-          class="icon-btn"
-          id="controlToggle"
-          aria-expanded="false"
-          aria-controls="controlCenter"
-          aria-label="Control Center"
-          title="Control Center"
-        >
-          ⚙
-        </button>
+        <div class="tb-more">
+          <button class="tb-btn" id="tbMore" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="tbMenu" title="More" aria-label="More">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3" /><circle cx="12" cy="12" r="1.3" /><circle cx="18.5" cy="12" r="1.3" /></svg>
+          </button>
+          <div class="tb-menu" id="tbMenu" role="menu" aria-label="More" hidden>
+            <!-- on a phone learned and bookmark move in here, pressing the real buttons -->
+            <button class="tb-item tb-phone" type="button" role="menuitemcheckbox" aria-checked="false" data-proxy="learnedBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M8.2 12.4l2.6 2.6 5-5.2" /></svg><span>Learned</span>
+            </button>
+            <button class="tb-item tb-phone" type="button" role="menuitemcheckbox" aria-checked="false" data-proxy="bookmarkBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z" /></svg><span>Bookmark</span>
+            </button>
+            <button class="tb-item" id="tbNotes" type="button" role="menuitem" data-press="pnList" title="Your notes on this daf" aria-label="Your notes on this daf">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3.5 3.5v13.5H6z" /><path d="M9 11h6.5M9 14.5h6.5M9 18h4" /></svg><span>Notes on this daf</span>
+            </button>
+            <button class="tb-item" id="tbClearHl" type="button" role="menuitem" data-press="hlClear" title="Remove every highlight on this daf" aria-label="Clear highlights on this daf">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 4.5 5 5-8 8H6.5v-5z" /><path d="M4 20h9M15.5 15.5l4 4M19.5 15.5l-4 4" /></svg><span>Clear highlights</span>
+            </button>
+            <button class="tb-item tb-phone" id="tbAppsItem" type="button" role="menuitem" data-press="appsToggle" aria-label="Study tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" /></svg><span data-i18n="nav.tools">Study tools</span></button>
+            <button class="top-ico tb-item" id="shareDaf" type="button" role="menuitem" title="Copy link to this daf" aria-label="Copy link to this daf">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 8.5 12 4l4.5 4.5M5 14v5.5h14V14" /></svg><span>Copy link</span>
+            </button>
+            <a class="top-ico tb-item" id="compareBtn" href="compare.html" role="menuitem" title="Open this daf next to another text" aria-label="Compare with another text">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8h14M14.5 4l4 4-4 4M19.5 16h-14M9.5 12l-4 4 4 4" /></svg><span>Compare</span>
+            </a>
+            <button class="top-ico read-mode-btn tb-item" id="readModeBtn" type="button" role="menuitemcheckbox" aria-checked="false" title="Reading mode: the Gemara at a readable size, with Rashi and Tosafos below" aria-label="Reading mode">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h5.5a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H3.5zM20.5 5.5H15a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h6.5z" /></svg><span>Reading mode</span>
+            </button>
+            <button class="reader-globe tb-item" data-lang-toggle data-lang-menu data-lang-icon aria-haspopup="true" aria-expanded="false" id="langToggle" type="button" role="menuitem" title="עברית / English" aria-label="Switch interface language">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5s1.1-6.1 3.5-8.5z" /></svg><span>עברית / English</span>
+            </button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -272,7 +136,8 @@
           <button class="search-close" id="searchClose" aria-label="Close">Esc</button>
         </div>
         <div class="search-scope" role="group" aria-label="Search in">
-          <button type="button" id="scopeHere" aria-pressed="true">This tractate</button
+          <button type="button" id="scopeDaf" aria-pressed="false">This daf</button
+          ><button type="button" id="scopeHere" aria-pressed="true">This tractate</button
           ><button type="button" id="scopeAll" aria-pressed="false">All tractates</button>
           <span class="search-keys" aria-hidden="true">↑ ↓ to choose · Enter to open</span>
         </div>
@@ -293,13 +158,9 @@
       <main class="reader">
         <h1 class="visually-hidden">Gemara reader</h1>
         <div class="page-rail">
-          <button class="rail-chev" id="railPrev" title="Previous amud" aria-label="Previous amud">
-            ▲
-          </button>
+          <button class="rail-chev" id="railPrev" title="Previous amud" aria-label="Previous amud"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18.5v-13M6.5 11 12 5.5l5.5 5.5" /></svg></button>
           <span class="rail-daf" id="railDaf"></span>
-          <button class="rail-chev" id="railNext" title="Next amud" aria-label="Next amud">
-            ▼
-          </button>
+          <button class="rail-chev" id="railNext" title="Next amud" aria-label="Next amud"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M6.5 13l5.5 5.5 5.5-5.5" /></svg></button>
         </div>
 
         <div class="daf" id="daf">
@@ -359,20 +220,92 @@
           class="fab-annotate"
           id="fabAnnotate"
           type="button"
-          aria-label="Argument map"
+          aria-label="Shakla v'tarya"
           aria-pressed="false"
           aria-keyshortcuts="S"
-          title="Argument map and markup, on or off (S)"
+          title="Shakla v'tarya: questions, answers and proofs on the daf, on or off (S)"
         >
-          <span class="fab-glyph" aria-hidden="true">A</span><span class="fab-label">Map</span>
+          <span class="fab-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h10a1.5 1.5 0 0 1 1.5 1.5v5.5a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z" /><path d="M18.5 9h1.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 1-1.5 1.5h-1.5v3l-3.5-3h-3.5a1.5 1.5 0 0 1-1.5-1.5v-1" /></svg></span><span class="fab-label">Shakla<br />v'tarya</span>
         </button>
+        <button class="fab-annotate fab-xl" id="xlToggle" type="button" aria-label="Translation" aria-pressed="true" aria-keyshortcuts="T" title="Translation of the phrase you are reading, on or off (T)"><span class="fab-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5h9M3.5 9h6M3.5 13h4" /><path d="m11 20 4.75-11L20.5 20M12.8 16h5.9" /></svg></span><span class="fab-label">Translation</span></button>
       </main>
 
-      <!-- hidden until the gear opens it -->
-      <aside class="control" id="controlCenter" aria-label="Control Center">
-        <button class="nav-btn ctl-close" id="controlClose" type="button">Close controls</button>
-        <section class="ctl-block">
-          <h2 class="ctl-title">Daf</h2>
+      <!-- a small card of the settings a reader reaches for in the middle of a daf; the others are folded away under More -->
+      <aside class="control cc" id="controlCenter" aria-label="Settings">
+        <button class="cc-close" id="controlClose" type="button" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+
+        <label class="cc-pref" for="theme">
+          <span>Page</span>
+          <select id="theme"><option value="light">Light</option><option value="sepia">Sepia</option><option value="night">Night</option></select>
+        </label>
+
+        <!-- the gemara and the mefarshim each have their own size, pressed through the reader's own size sliders -->
+        <div class="cc-pref">
+          <span>Gemara size</span>
+          <span class="cc-step" data-size="mainSize">
+            <button type="button" id="ccMainSmaller" aria-label="Smaller Gemara text">A</button>
+            <button type="button" id="ccMainLarger" aria-label="Larger Gemara text">A</button>
+          </span>
+        </div>
+        <div class="cc-pref">
+          <span>Mefarshim size</span>
+          <span class="cc-step" data-size="commSize">
+            <button type="button" id="ccCommSmaller" aria-label="Smaller Rashi and Tosafos text">A</button>
+            <button type="button" id="ccCommLarger" aria-label="Larger Rashi and Tosafos text">A</button>
+          </span>
+        </div>
+
+        <label class="cc-pref" for="ccXl">
+          <span>Translation</span>
+          <select id="ccXl">
+            <option value="en">English</option>
+            <option value="he">Hebrew</option>
+            <option value="off">Off</option>
+          </select>
+        </label>
+
+        <!-- the punctuation this tractate has is the suggested set, so the row shows only where it exists and says what it is -->
+        <label class="cc-pref" id="suggestRow" hidden><span>Suggested punctuation<small>Machine-made, not reviewed</small></span><input type="checkbox" id="suggest" /></label>
+        <label class="cc-pref" id="ccNikudRow"><span>Nikud<small id="nikudNone" hidden>Not in this edition</small></span><input type="checkbox" id="nikud" checked /></label>
+        <label class="cc-pref" id="ccMapRow"><span>Shakla v'tarya<small>The argument map and its colors</small></span><input type="checkbox" id="showMarkbar" /></label>
+        <!-- what the markup of this daf is and who has checked it, always in sight when the card is open -->
+        <p class="hint cc-note" id="annotationHint" aria-live="polite"></p>
+        <button class="nav-btn" id="exportMarkup" type="button" hidden>
+          Download this daf’s markup draft
+        </button>
+        <label class="cc-pref"><span>Line numbers</span><input type="checkbox" id="ccLines" /></label>
+
+        <!-- each commentary row shows only on an amud that has it -->
+        <label class="cc-pref" id="ccRashiRow"><span>Rashi</span><input type="checkbox" id="showRashi" checked /></label>
+        <label class="cc-pref" id="ccTosafotRow"><span>Tosafos</span><input type="checkbox" id="showTosafot" checked /></label>
+        <label class="cc-pref" id="ccEinRow" hidden><span>Ein Mishpat</span><input type="checkbox" id="ccEin" checked /></label>
+        <label class="cc-pref" id="ccGilyonRow" hidden><span>Gilyon HaShas</span><input type="checkbox" id="ccGilyon" checked /></label>
+        <label class="cc-pref" id="ccRishRow" hidden><span id="ccRishName">Rishonim</span><input type="checkbox" id="ccRish" checked /></label>
+
+        <label class="cc-pref" id="ccAwakeRow" hidden><span>Keep screen on</span><input type="checkbox" id="ccAwake" /></label>
+
+        <div class="cc-pref" id="printBlock">
+          <span>Print</span>
+          <span class="cc-step cc-words">
+            <button type="button" id="printAmud">This amud</button>
+            <button type="button" id="printBoth">Both sides</button>
+          </span>
+        </div>
+        <details class="cc-more" id="offlineBlock">
+          <summary>Offline</summary>
+          <div id="packSlot"></div>
+        </details>
+
+                <details class="cc-more" id="ccMore">
+          <summary>More</summary>
+          <label class="cc-pref" for="ccLayout"><span>Layout</span><select id="ccLayout"><option value="daf">Daf</option><option value="full">Full page</option><option value="read">Reading</option></select></label>
+          <div class="cc-pref"><span>Translation size</span><span class="cc-step"><button type="button" id="ccXlSmaller" aria-label="Smaller translation text">A</button><button type="button" id="ccXlLarger" aria-label="Larger translation text">A</button></span></div>
+          <label class="cc-pref" for="ccStep"><span>Arrow keys step by</span><select id="ccStep"><option value="phrases">Phrase</option><option value="words">Word</option><option value="markup">Markup</option></select></label>
+          <label class="cc-pref"><span>Rashi script</span><input type="checkbox" id="ccRashiFont" /></label>
+          <details class="cc-more" id="dafBlock">
+            <summary>Go to a daf</summary>
           <select
             id="tractatePicker"
             aria-label="Choose tractate"
@@ -396,13 +329,9 @@
             <button class="nav-btn" id="navNext" title="Next">Next ›</button>
           </div>
           <p class="hint" id="dafHint">Berakhot: more dapim load from the same open source.</p>
-          <p class="hint" id="annotationHint" aria-live="polite"></p>
-          <button class="nav-btn" id="exportMarkup" type="button" hidden>
-            Download this daf’s markup draft
-          </button>
-        </section>
-        <section class="ctl-block" id="progressBlock">
-          <h2 class="ctl-title">Progress</h2>
+          </details>
+          <details class="cc-more" id="progressBlock">
+            <summary>Progress</summary>
           <div class="progress-line">
             <div
               class="progress-bar"
@@ -448,63 +377,46 @@
             Tap an amud in the checklist to mark it by hand. Your place and progress stay on this
             device, and sync to your account when you are signed in.
           </p>
-        </section>
-        <section class="ctl-block" id="liveBlock" hidden>
-          <h2 class="ctl-title">Live</h2>
-          <p class="hint">
-            Follow a partner or your rebbe through the daf, or lead and let them follow. It needs an
-            account and a group chosen on the Chavruta page.
-          </p>
-          <button type="button" id="dafLiveChip" class="btn secondary" aria-pressed="false">
-            ● Live: off
-          </button>
-          <p id="liveStatus" class="small" role="status"></p>
-        </section>
-        <section class="ctl-block" id="printBlock">
-          <h2 class="ctl-title">Print</h2>
-          <p class="hint">One amud on each page, without colours or buttons.</p>
-          <div class="row">
-            <button type="button" class="nav-btn" id="printAmud">Print this amud</button>
-            <button type="button" class="nav-btn" id="printBoth">Print both sides</button>
-          </div>
-        </section>
-        <section class="ctl-block" id="offlineBlock">
-          <h2 class="ctl-title">Offline</h2>
-          <div id="packSlot"></div>
-        </section>
-        <section class="ctl-block">
-          <h2 class="ctl-title">Mefarshim</h2>
-          <label class="row switch-row"
-            ><span>Rashi</span><input type="checkbox" id="showRashi" checked
-          /></label>
-          <label class="row switch-row"
-            ><span>Tosafos</span><input type="checkbox" id="showTosafot" checked
-          /></label>
-          <label class="row switch-row"
-            ><span>Argument map and markup toolbar</span><input type="checkbox" id="showMarkbar"
-          /></label>
+          </details>
+          <details class="cc-more" id="notesBlock">
+            <summary id="notesTitle">Notes</summary>
+          <textarea
+            aria-labelledby="notesTitle"
+            id="notes"
+            class="notes"
+            rows="4"
+            placeholder="Your private notes on this daf…"
+          ></textarea>
+          <p class="hint">For a note on certain words, select them, or press Phrase note and tap the first and the last.</p>
+      <div class="pn-bar" id="pnBar" role="group" aria-label="Phrase notes">
+        <button type="button" class="pn-btn" id="pnStart" aria-pressed="false">Phrase note</button>
+        <button
+          type="button"
+          class="pn-btn"
+          id="pnList"
+          title="Notes on this daf"
+          aria-label="Notes on this daf, 0"
+        >
+          Notes (0)
+        </button>
+      </div>
+          </details>
+          <details class="cc-more" id="bookmarksBlock">
+            <summary>Bookmarks</summary>
+          <div class="bm-list" id="bmList"></div>
+          </details>
+          <details class="cc-more" id="moreComm" hidden>
+            <summary>More mefarshim on this amud</summary>
+            <ul id="moreCommList" class="more-comm"></ul>
+            <p class="hint">Each opens in the book reader at this amud.</p>
+          </details>
+          <details class="cc-more" id="textBlock">
+            <summary>Text options</summary>
           <label class="row switch-row" id="showMarginsRow" hidden
             ><span>Ein Mishpat and Masoret</span><input type="checkbox" id="showMargins"
           /></label>
-          <p class="hint">Click a Rashi or Tosafos comment to see its translation.</p>
-          <div id="moreComm" hidden>
-            <h3 class="ctl-sub">More Mefarshim on this amud</h3>
-            <ul id="moreCommList" class="more-comm"></ul>
-            <p class="hint">Each opens in the book reader at this amud.</p>
-          </div>
-        </section>
-        <section class="ctl-block">
-          <h2 class="ctl-title">Text</h2>
-          <label class="row switch-row"
-            ><span>Nikud on main text<small id="nikudNone" class="row-note" hidden>This edition is printed without nikud.</small></span
-            ><input type="checkbox" id="nikud" checked
-          /></label>
           <label class="row switch-row"
             ><span>Punctuation on main text</span><input type="checkbox" id="punct" checked
-          /></label>
-          <label class="row switch-row" id="suggestRow" hidden
-            ><span>Suggested punctuation (machine-made, not reviewed)</span
-            ><input type="checkbox" id="suggest"
           /></label>
           <label class="row switch-row" id="punctPartsRow" hidden
             ><span>Suggested punctuation shows</span
@@ -528,46 +440,40 @@
             <ul id="abbrevList"></ul>
           </details>
           <p class="hint" id="nikudSkipped" role="status" hidden></p>
-          <label class="row"
-            ><span>Main size</span
-            ><input type="range" id="mainSize" min="18" max="34" step="1" value="24"
-          /></label>
-          <label class="row"
-            ><span>Commentary size</span
-            ><input type="range" id="commSize" min="12" max="22" step="1" value="15"
-          /></label>
-          <label class="row"
-            ><span>Theme</span>
-            <select id="theme">
-              <option value="light">Light</option>
-              <option value="sepia">Sepia</option>
-              <option value="night">Night</option>
-            </select>
-          </label>
-        </section>
-        <section class="ctl-block">
-          <h2 class="ctl-title">Bookmarks</h2>
-          <div class="bm-list" id="bmList"></div>
-        </section>
-        <section class="ctl-block">
-          <h2 class="ctl-title" id="notesTitle">Notes (this daf)</h2>
-          <textarea
-            aria-labelledby="notesTitle"
-            id="notes"
-            class="notes"
-            rows="4"
-            placeholder="Your private notes on this daf…"
-          ></textarea>
-        </section>
-        <section class="ctl-block ctl-note">
+          </details>
+          <details class="cc-more" id="liveBlock" hidden>
+          <summary>Live</summary>
+          <p class="hint">
+            Follow a partner or your rebbe through the daf, or lead and let them follow. It needs an
+            account and a group chosen on the Chavruta page.
+          </p>
+          <button type="button" id="dafLiveChip" class="btn secondary" aria-pressed="false">
+            ● Live: off
+          </button>
+          <p id="liveStatus" class="small" role="status"></p>
+        </details>
+          <details class="cc-more" id="ccWorkspace">
+            <summary>Workspace and pinned tools</summary>
+          </details>
+          <details class="cc-more" id="keysBlock">
+            <summary>Keyboard shortcuts</summary>
           <p>
-            <strong>Shortcuts:</strong> <kbd>←</kbd>/<kbd>→</kbd> step translation ·
-            <kbd>[</kbd>/<kbd>]</kbd> prev/next daf · <kbd>/</kbd> search · <kbd>j</kbd> jump to daf
-            · <kbd>b</kbd> bookmark · <kbd>s</kbd> argument map on or off · <kbd>l</kbd> mark the amud learned ·
+            <kbd>←</kbd>/<kbd>→</kbd> step translation ·
+            <kbd>[</kbd>/<kbd>]</kbd> prev/next daf · <kbd>/</kbd> search · <kbd>j</kbd> open the library
+            · <kbd>b</kbd> bookmark · <kbd>s</kbd> shakla v'tarya · <kbd>t</kbd> translation · <kbd>l</kbd> mark the amud learned ·
             <kbd>Enter</kbd> tap the lit word (Words mode, Gemara focused)
           </p>
-        </section>
+          </details>
+        </details>
+
+        <p class="cc-reset-row"><button type="button" class="cc-reset" id="ccReset">Reset to defaults</button><span id="ccResetNote" role="status"></span></p>
+        <!-- the size buttons press these, gemara.js reads and saves them -->
+        <div class="cc-wired" hidden>
+          <input type="range" id="mainSize" min="18" max="34" step="1" value="24" aria-label="Gemara size" />
+          <input type="range" id="commSize" min="12" max="22" step="1" value="15" aria-label="Mefarshim size" />
+        </div>
       </aside>
+      <button type="button" class="cc-scrim" id="ccScrim" aria-label="Close settings" tabindex="-1"></button>
     </div>
 
     <div class="mobile-amud" id="mobileAmud" role="navigation" aria-label="Previous and next amud">
@@ -594,6 +500,7 @@
     </div>
 
     <!-- shows while a chip is armed, b/c then tapping a word marks it instead of translating -->
+    <div class="pn-float"><span class="pn-hint" id="pnHint" role="status"></span><button type="button" id="pnStop">Stop</button></div>
     <div class="marking-pill" id="markingPill" role="status" hidden>
       <span class="chip" id="markingChip" aria-hidden="true"></span>
       <span>Marking: <strong id="markingName"></strong></span>
@@ -650,19 +557,6 @@
         </button>
         <span class="sp-hint" id="pnPointHint" role="status"></span>
       </div>
-      <div class="pn-bar" id="pnBar" role="group" aria-label="Phrase notes">
-        <button type="button" class="pn-btn" id="pnStart" aria-pressed="false">Phrase note</button>
-        <button
-          type="button"
-          class="pn-btn"
-          id="pnList"
-          title="Notes on this daf"
-          aria-label="Notes on this daf, 0"
-        >
-          Notes (0)
-        </button>
-        <span class="pn-hint" id="pnHint" role="status"></span>
-      </div>
       <div class="mb-right">
         <button
           type="button"
@@ -674,7 +568,7 @@
           Highlight
         </button>
         <span class="mb-name" id="mbName"></span>
-        <button class="mb-close" id="mbClose" title="Turn the argument map off" aria-label="Turn the argument map off">✕</button>
+        <button class="mb-close" id="mbClose" title="Hide shakla v'tarya (S)" aria-label="Hide shakla v'tarya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg></button>
       </div>
     </div>
 
@@ -732,11 +626,11 @@
 
     <div class="apps-shade" id="appsShade" hidden></div>
     <aside class="apps-drawer" id="appsDrawer" aria-label="Study tools" hidden>
-      <h2><span data-i18n="nav.tools">Study tools</span> <button id="appsClose" aria-label="Close study tools">✕</button></h2>
+      <h2><span data-i18n="nav.tools">Study tools</span> <button id="appsClose" aria-label="Close study tools"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg></button></h2>
       <div id="appsList"></div>
     </aside>
     <aside class="tool-panel" id="toolPanel" aria-label="Study tool" hidden>
-      <h2><span id="toolTitle"></span><button id="toolClose" aria-label="Close tool">✕</button></h2>
+      <h2><span id="toolTitle"></span><button id="toolClose" aria-label="Close tool"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg></button></h2>
       <div id="toolContent"></div>
     </aside>
 
@@ -780,6 +674,13 @@
     <script src="pwa.js"></script>
     <script src="share-daf.js"></script>
     <script src="daf-print.js"></script>
+    <script src="reader-settings.js"></script>
+    <script src="reader-more-menu.js"></script>
+    <script src="reader-select.js"></script>
+    <script src="reader-controls.js"></script>
+    <script src="reader-motion.js"></script>
+    <script src="reader-tools-grid.js"></script>
+    <script src="reader-tips.js"></script>
     <script src="tour.js"></script>
   </body>
 </html>

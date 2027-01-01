@@ -250,12 +250,14 @@ try {
     kinds.size === 5,
     JSON.stringify(lines)
   );
-  await dp.click('#jumpBtn'); // opens the control panel
+  await dp.click('#controlToggle'); // opens the settings card
   await dp.waitForTimeout(400);
   const railClear = await dp.evaluate(() => {
     const r = document.querySelector('.page-rail').getBoundingClientRect();
-    const c = document.getElementById('controlCenter').getBoundingClientRect();
-    return c.width > 0 && r.right <= c.left;
+    const c = document.getElementById('controlCenter'), b = c.getBoundingClientRect();
+    // the card floats over the page, so where the two meet the card has to be the one on top
+    const over = r.right > b.left && r.top < b.bottom;
+    return b.width > 0 && (!over || c.contains(document.elementFromPoint((Math.max(r.left, b.left) + Math.min(r.right, b.right)) / 2, (Math.max(r.top, b.top) + Math.min(r.bottom, b.bottom)) / 2)));
   });
   ok('the page rail does not sit on top of the open control panel', railClear);
   // the strip says where the english comes from: a preset (draft) line is labeled a draft translation, hebrew mode says hebrew text

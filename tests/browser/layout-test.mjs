@@ -684,6 +684,8 @@ try {
       if (document.body.classList.contains('control-hidden'))
         document.getElementById('controlToggle').click();
     });
+    await page.click('#ccMore > summary');
+    await page.click('#moreComm > summary');
     await page.click('#moreCommList a');
     await page.waitForSelector('.bk-he .word', { timeout: 15000 });
     ok(

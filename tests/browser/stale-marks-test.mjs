@@ -96,20 +96,20 @@ try {
     // the bands only paint in the all-marks mode, so show them for the check and put the page back
     const was = document.body.className;
     document.body.classList.remove('svt-off', 'mode-single', 'mode-multiple');
-    const w = [...document.querySelectorAll('#colMain .w[data-cat][data-edge]')].find((x) => getComputedStyle(x).backgroundColor !== 'rgba(0, 0, 0, 0)');
+    const w = [...document.querySelectorAll('#colMain .w[data-cat][data-edge]')].find((x) => getComputedStyle(x).backgroundImage !== 'none');
     if (!w) { document.body.className = was; return null; }
     const cs = getComputedStyle(w);
     const out = {
-      clip: cs.backgroundClip,
-      trim: parseFloat(cs.borderTopWidth) > 0 && cs.borderTopColor === 'rgba(0, 0, 0, 0)',
+      fill: cs.backgroundImage,
       round: Math.max(...['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomLeftRadius', 'borderBottomRightRadius'].map((k) => parseFloat(cs[k]))),
       font: parseFloat(cs.fontSize),
     };
     document.body.className = was;
     return out;
   });
-  ok('a marked range is rounded at its end, more than the old 7px', !!band && band.round >= Math.max(8, band.font * 0.5), JSON.stringify(band));
-  ok('and trimmed top and bottom with a see-through border', !!band && band.clip === 'padding-box' && band.trim, JSON.stringify(band));
+  ok('a marked range is rounded at its end, by the size of its letters', !!band && Math.abs(band.round - band.font * 0.4) < 1, JSON.stringify(band));
+  // like a marker drawn over the lower part of the letters, clear above and below so wrapped lines show a gap
+  ok('and its fill leaves the line clear above and below', !!band && /transparent 36%|rgba\(0, 0, 0, 0\) 36%/.test(band.fill) && /(transparent|rgba\(0, 0, 0, 0\)) 94%/.test(band.fill), JSON.stringify(band));
 
   const opener = await page.evaluate(() => {
     const o = document.querySelector('#colMain .pk-opener');
@@ -117,6 +117,8 @@ try {
     if (!o || !perek) return null;
     const cs = getComputedStyle(o);
     return {
+      band: getComputedStyle(o, '::before').backgroundColor,
+      image: cs.backgroundImage,
       bg: cs.backgroundColor,
       active: o.classList.contains('xl-active'),
       deco: cs.textDecorationLine,
@@ -134,7 +136,7 @@ try {
     ok('the gap above the ornament is about a line, not 139 px', opener.gap > 0 && opener.gap <= Math.max(opener.line, 40), opener.gap + 'px');
     if (!reviewed) ok('with no reviewed map the opener carries no role or range', !opener.title && opener.range === null, JSON.stringify(opener));
     if (opener.active)
-      ok('the reading position on the opener is an underline in the interface blue', opener.deco.includes('underline') && opener.decoColor !== 'rgb(63, 171, 255)', JSON.stringify(opener));
+      ok('the reading position on the opener is a band behind its letters', !/rgba\(0, 0, 0, 0\)|transparent|^$/.test(opener.band), JSON.stringify(opener));
   }
   // cx-07: the strip carries no edition pill (the credit is on the about page), english reads from the left, three lines until More
   const strip = await page.evaluate(() => {
@@ -160,7 +162,7 @@ try {
   if (!strip.hasEn) console.log('  - the first phrase has no english here, the credit line is not exercised');
   else {
     ok('the strip has no edition pill', strip.sources === 0 && strip.edition === 0, JSON.stringify(strip));
-    ok('the english is left aligned', strip.align === 'start' || strip.align === 'left', strip.align);
+    ok('the english stands in the middle of the strip', strip.align === 'center', strip.align);
     ok('the strip shows at most three lines', strip.lines <= 3.6, JSON.stringify(strip));
     ok('More shows exactly when there is more to read', strip.more === strip.over, JSON.stringify(strip));
   }
@@ -182,11 +184,9 @@ try {
     await page.waitForTimeout(250);
     await page.screenshot({ path: path.join(root, '.smoke', 'markbar-nomap-' + w + '.png') });
   }
-  // cx-05: on a phone the Highlight button opens the legend with all six roles, each label whole and inside the screen
+  // cx-05: on a phone the bar has all six roles, each label whole and inside the screen
   await page.setViewportSize({ width: 500, height: 900 });
   await page.waitForTimeout(250);
-  if (!(await page.$eval('body', (b) => b.classList.contains('mb-expanded')))) await page.click('#mbMore');
-  await page.waitForTimeout(300);
   const legend = await page.evaluate(() => {
     const bar = document.querySelector('.markbar').getBoundingClientRect();
     return [...document.querySelectorAll('#mbCats .mb-cat')].map((c) => {
@@ -200,17 +200,16 @@ try {
       };
     });
   });
-  ok('on a phone the opened legend shows all six roles', legend.length === 6 && legend.every((c) => c.shown), JSON.stringify(legend));
+  ok('on a phone the bar shows all six roles', legend.length === 6 && legend.every((c) => c.shown), JSON.stringify(legend));
   ok('every role sits inside the screen and the bar', legend.every((c) => c.inside), JSON.stringify(legend));
   ok('no role label is cut off', legend.every((c) => c.whole), JSON.stringify(legend));
   const fit = await page.evaluate(() => ({
     bar: Math.round(document.querySelector('.markbar').getBoundingClientRect().height),
-    room: Math.round(parseFloat(getComputedStyle(document.body).getPropertyValue('--mb-h'))),
+    strip: Math.round(document.getElementById('xlation').getBoundingClientRect().height),
+    room: Math.round(parseFloat(getComputedStyle(document.querySelector('.reader')).paddingBottom)),
   }));
-  ok('the page keeps room for the taller bar', Math.abs(fit.bar - fit.room) <= 2, JSON.stringify(fit));
+  ok('the page keeps room for the bar and the strip', fit.room >= fit.bar + fit.strip, JSON.stringify(fit));
   await page.screenshot({ path: path.join(root, '.smoke', 'markbar-phone-legend.png') });
-  await page.click('#mbMore');
-  await page.waitForTimeout(200);
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 
@@ -243,13 +242,13 @@ try {
     const filled = () =>
       // the phrase being read is a stronger shade of its role colour and is the whole coloured range in a one-phrase mode, so it counts too
       p2.$$eval('#colMain .w[data-cat]', (ws) =>
-        ws.filter((w) => (w.classList.contains('xl-active') ? !document.body.classList.contains('svt-off') && w.hasAttribute('data-cat-active') : !/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(w).backgroundColor)) || getComputedStyle(w).textDecorationLine !== 'none').length
+        ws.filter((w) => (w.classList.contains('xl-active') ? !document.body.classList.contains('svt-off') && w.hasAttribute('data-cat-active') : getComputedStyle(w).backgroundImage !== 'none') || getComputedStyle(w).textDecorationLine !== 'none').length
       );
     const toggle = await p2.evaluate(() => {
       const b = document.getElementById('fabAnnotate');
       return { name: b.getAttribute('aria-label'), pressed: b.getAttribute('aria-pressed'), label: b.querySelector('.fab-label')?.textContent, keys: b.getAttribute('aria-keyshortcuts') };
     });
-    ok('the map switch has a name, a visible label and a shortcut', toggle.name === 'Argument map' && toggle.label === 'Map' && toggle.keys === 'S', JSON.stringify(toggle));
+    ok('the map switch has a name, a visible label and a shortcut', toggle.name === "Shakla v'tarya" && /^Shakla\s*v'tarya$/.test(toggle.label) && toggle.keys === 'S', JSON.stringify(toggle));
     ok('a new reader starts with the map off', toggle.pressed === 'false', JSON.stringify(toggle));
     ok('off leaves no role colour on the daf', (await filled()) === 0, String(await filled()));
     await p2.click('#fabAnnotate');
@@ -262,7 +261,7 @@ try {
     await p2.evaluate(() => document.activeElement && document.activeElement.blur());
     await p2.keyboard.press('s');
     await p2.waitForTimeout(200);
-    ok('the S key turns it back on and says so', (await p2.getAttribute('#fabAnnotate', 'aria-pressed')) === 'true' && /Argument map on/.test(await p2.textContent('#toast')), await p2.textContent('#toast'));
+    ok('the S key turns it back on and says so', (await p2.getAttribute('#fabAnnotate', 'aria-pressed')) === 'true' && /Shakla v'tarya on/.test(await p2.textContent('#toast')), await p2.textContent('#toast'));
     await p2.reload();
     await ready(p2);
     ok('the choice is kept across a reload', (await p2.getAttribute('#fabAnnotate', 'aria-pressed')) === 'true' && (await filled()) > 0);

@@ -511,11 +511,14 @@ try {
     if (document.body.classList.contains('control-hidden'))
       document.getElementById('controlToggle').click();
   });
+  await page.waitForTimeout(400); // the card fades in, and half-faded words fail the contrast rule
+  await page.evaluate(() => document.querySelectorAll('#controlCenter details').forEach((d) => { d.open = true; })); // every folded part is looked at too
   ok(
     'axe finds no serious problems in the Control Center',
     (await axeProblems(page, '#controlCenter')).length === 0,
     JSON.stringify(await axeProblems(page, '#controlCenter'))
   );
+  for (const id of ['ccMore', 'offlineBlock']) if (!(await page.$eval('#' + id, (d) => d.open))) await page.click('#' + id + ' > summary');
   await page.click('#packSlot .pack-button');
   await page.waitForFunction(
     () => /is saved/.test(document.querySelector('#packSlot .pack-status').textContent),
@@ -610,6 +613,7 @@ try {
     if (document.body.classList.contains('control-hidden'))
       document.getElementById('controlToggle').click();
   });
+  for (const id of ['ccMore', 'offlineBlock']) if (!(await page.$eval('#' + id, (d) => d.open))) await page.click('#' + id + ' > summary');
   await page.click('#packSlot .pack-button');
   await page.waitForFunction(
     () => document.querySelector('#packSlot .pack-button').textContent === 'Save for offline'

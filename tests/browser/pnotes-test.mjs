@@ -61,6 +61,11 @@ const browser = await chromium.launch();
 
 const URL_ = BASE + '/gemara.html?tractate=Berakhot&daf=2a';
 const KEY = 'iyun.daf.pnotes.v1';
+// the buttons are in the Notes part of the settings card
+const notes = async (p) => {
+  if (await p.evaluate(() => document.body.classList.contains('control-hidden'))) await p.click('#controlToggle');
+  for (const id of ['ccMore', 'notesBlock']) if (!(await p.$eval('#' + id, (d) => d.open))) await p.click('#' + id + ' > summary');
+};
 try {
   const ctx = await browser.newContext({ serviceWorkers: 'block' });
   const page = await ctx.newPage();
@@ -69,9 +74,10 @@ try {
   page.on('dialog', (d) => d.accept());
   await page.goto(URL_);
   await page.waitForSelector('#colMain .w', { timeout: 20000 });
-  if (!(await page.isVisible('#pnStart'))) await page.click('#fabAnnotate');
   console.log('Phrase notes');
+  await notes(page);
   await page.click('#pnStart');
+  ok('the card gets out of the way of the words', await page.evaluate(() => document.body.classList.contains('control-hidden')));
   ok(
     'the button turns the picking mode on',
     (await page.getAttribute('#pnStart', 'aria-pressed')) === 'true'
@@ -107,6 +113,7 @@ try {
     (await page.evaluate(() => localStorage.getItem('iyun.daf.notes'))) === null
   );
   // overlap: a smaller note inside shows on top
+  await notes(page);
   await page.click('#pnStart');
   await page.click('#colMain .w >> nth=3');
   await page.click('#colMain .w >> nth=3');
@@ -117,7 +124,8 @@ try {
     (await page.getAttribute('#colMain .w >> nth=3', 'data-pn-note')) === 'inner' &&
       (await page.getAttribute('#colMain .w >> nth=2', 'data-pn-note')).startsWith('<b>my')
   );
-  await page.click('#pnList');
+  await page.click('#tbMore');
+  await page.click('#tbNotes');
   ok(
     'the list shows both notes as text, never markup',
     (await page.$$('.pn-item')).length === 2 && (await page.$$('.pn-listcard b')).length === 0
@@ -181,8 +189,8 @@ try {
   }, KEY);
   await page.reload();
   await page.waitForSelector('#colMain .w', { timeout: 20000 });
-  if (!(await page.isVisible('#pnList'))) await page.click('#fabAnnotate');
-  await page.click('#pnList');
+  await page.click('#tbMore');
+  await page.click('#tbNotes');
   ok(
     'an unfound note is listed as detached and still there',
     /Detached/.test(await page.textContent('.pn-listcard'))
@@ -213,8 +221,8 @@ try {
   // delete
   await page.goto(URL_);
   await page.waitForSelector('#colMain .w', { timeout: 20000 });
-  if (!(await page.isVisible('#pnList'))) await page.click('#fabAnnotate');
-  await page.click('#pnList');
+  await page.click('#tbMore');
+  await page.click('#tbNotes');
   while (await page.$('.pn-item')) {
     await page.click('.pn-item >> nth=0 >> text=Delete');
   }
@@ -246,6 +254,9 @@ try {
   await pp.goto(URL_);
   await pp.waitForSelector('#colMain .w', { timeout: 20000 });
   await pp.waitForTimeout(800);
+  await notes(pp);
+  await pp.waitForTimeout(400);
+  await (await pp.$('#pnStart')).scrollIntoViewIfNeeded();
   const onScreen = await pp.evaluate(() =>
     ['pnStart', 'pnList'].every((id) => {
       const r = document.getElementById(id).getBoundingClientRect();
@@ -253,21 +264,6 @@ try {
     })
   );
   ok('the Phrase note and Notes buttons are on screen, not past the edge', onScreen);
-  const hlShown = () => pp.$eval('#hlBar', (e) => e.getClientRects().length > 0);
-  ok('the highlighter is folded away until asked for', !(await hlShown()));
-  await touch('#mbMore');
-  ok('the Highlight button opens it', await hlShown());
-  ok(
-    'the Phrase note and Notes buttons are still on screen with it open',
-    await pp.evaluate(() =>
-      ['pnStart', 'pnList'].every((id) => {
-        const r = document.getElementById(id).getBoundingClientRect();
-        return r.right <= innerWidth && r.bottom <= innerHeight;
-      })
-    )
-  );
-  await touch('#mbMore');
-  ok('and it folds away again', !(await hlShown()));
   await touch('#pnStart');
   await touch('#colMain .w', 30);
   await touch('#colMain .w', 33);
@@ -279,7 +275,8 @@ try {
   await pp.waitForSelector('#colMain .w', { timeout: 20000 });
   await pp.waitForTimeout(800);
   ok('after a reload the same four words are underlined', (await underlined()) === 4);
-  await touch('#pnList');
+  await touch('#tbMore');
+  await touch('#tbNotes');
   await pp.waitForSelector('.pn-listcard');
   await touch('.pn-itemquote');
   await pp.waitForTimeout(400);
@@ -295,6 +292,7 @@ try {
       throw new Error('quota');
     };
   });
+  await notes(pp);
   await touch('#pnStart');
   await touch('#colMain .w', 60);
   await touch('#colMain .w', 61);

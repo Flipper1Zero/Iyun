@@ -290,7 +290,8 @@ try {
     await ctx.close();
     const d = await open('/gemara.html?tractate=Shabbat&daf=3b');
     await d.page.waitForSelector('#colMain .w', { timeout: 20000 });
-    await d.page.click('#compareBtn');
+    await d.page.click('#tbMore');
+    await d.page.click('#tbMenu [data-proxy=compareBtn], #tbMenu #compareBtn');
     await d.page.waitForURL(/\/compare\?/);
     const da = new URL(d.page.url()).searchParams.get('a');
     ok(

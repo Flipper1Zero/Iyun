@@ -15,6 +15,9 @@
   var LS_PREF = 'iyun.daf.prefs.v4';
   var LS_MARK = 'iyun.daf.marks.v4';
 
+  // what the reader's own control files (reader-settings.js, reader-controls.js, reader-select.js) and this one share, whichever runs first makes it
+  var UI = (window.IYUN_UI = window.IYUN_UI || {});
+  UI.off = UI.off || {};
   // reader preferences, merged over whatever was saved last time
   var prefs = Object.assign(
     {
@@ -380,6 +383,8 @@
       var openerCat = catById(defaults.ranges[0].cat);
       if (openerCat) opener.title = openerCat.label;
     }
+    var pkHl = allHl[D.id] && allHl[D.id].pk;
+    if (pkHl) opener.dataset.hl = pkHl;
     word.appendChild(opener);
     frame.appendChild(word);
     wrap.appendChild(frame);
@@ -787,7 +792,7 @@
   function twMarginNotes() {
     var name = D.masechetEn === 'Berachot' ? 'Berakhot' : D.masechetEn;
     var key = name + ' ' + D.dafEn;
-    if (gilyon.key === key) return gilyon.items || [];
+    if (gilyon.key === key) return UI.off.gilyon ? [] : gilyon.items || [];
     gilyon.key = key;
     gilyon.items = null;
     if (window.IYUN_GILYON)
@@ -798,12 +803,16 @@
       });
     return [];
   }
+  UI.redraw = function () { renderDaf(); };
+  UI.dafList = function () { return DAFS.map(function (d) { return d.dafEn || d.id; }); };
+  UI.goTo = function (i) { loadDaf(i); };
+  UI.current = function () { return curIdx; };
   var rish = { key: '', items: [] };
   // Rabbeinu Chananel and Rav Nissim Gaon for this amud (the printed margin beside Ein Mishpat), [] while they load (the layout is drawn again when they arrive) and when there are none
   function twRishonim() {
     var name = D.masechetEn === 'Berachot' ? 'Berakhot' : D.masechetEn;
     var key = name + ' ' + D.dafEn;
-    if (rish.key === key) return rish.items;
+    if (rish.key === key) return UI.off.rish ? [] : rish.items;
     rish.key = key;
     rish.items = [];
     if (window.IYUN_GILYON && window.IYUN_GILYON.loadRishonim)
@@ -819,7 +828,7 @@
   function twEin() {
     var name = D.masechetEn === 'Berachot' ? 'Berakhot' : D.masechetEn;
     var key = name + ' ' + D.dafEn;
-    if (ein.key === key) return ein.data;
+    if (ein.key === key) return UI.off.ein ? null : ein.data;
     ein.key = key;
     ein.data = null;
     if (window.IYUN_EIN_MISHPAT)
@@ -1374,14 +1383,14 @@
       b.dataset.cat = cat.id;
       b.style.setProperty('--c', cat.color);
       b.classList.toggle('is-current', readingCats.indexOf(cat.id) >= 0);
-      b.setAttribute('aria-pressed', prefs.activeCat === cat.id ? 'true' : 'false');
+      b.setAttribute('aria-pressed', document.body.dataset.roleFocus === cat.id ? 'true' : 'false');
       if (readingCats.indexOf(cat.id) >= 0) b.setAttribute('aria-current', 'true');
-      b.title = 'Mark words as ' + cat.label;
+      b.title = 'Show only ' + cat.label + ' on this daf';
       b.appendChild(el('span', 'chip'));
       b.appendChild(document.createTextNode(cat.label));
       b.addEventListener('click', function () {
-        // tapping the chip thats already armed turns marking off
-        setActiveCat(prefs.activeCat === cat.id ? null : cat.id);
+        // a chip shows its role across the daf, marking words by hand starts in the markup tool (UI.markAs)
+        if (UI.roleFocus) UI.roleFocus(cat.id);
       });
       R.mbCats.appendChild(b);
     });
@@ -1394,20 +1403,26 @@
     savePrefs();
     renderCats();
   }
-  // while a chip is armed word taps mark words instead of showing the translation (easy to miss) so a pill above the bottom bars says whats being marked + has a stop button
+  UI.roles = function () { return PAL.categories; };
+  UI.markAs = function (id) {
+    if (id && !prefs.markbarOpen) toggleMarkbar(true); // the colours are off until the bar is open, so the new marks would not show
+    setActiveCat(id);
+  };
+  // while a role or a highlighter is armed word taps mark words instead of showing the translation (easy to miss) so a pill above the bottom bars says whats being marked + has a stop button
   function updateMarkingPill() {
     var pill = $('markingPill'),
       cat = prefs.activeCat && catById(prefs.activeCat);
     document.body.classList.toggle('is-marking', !!cat);
     if (!pill) return;
-    pill.hidden = !cat;
-    if (!cat) return;
-    $('markingName').textContent = cat.label;
-    $('markingChip').style.background = cat.color;
+    pill.hidden = !cat && !activeHl;
+    if (pill.hidden) return;
+    $('markingName').textContent = cat ? cat.label : activeHl + ' highlight';
+    $('markingChip').style.background = cat ? cat.color : 'var(--hl-' + activeHl + ')';
     placeAmudBar();
   }
   if ($('markingStop'))
     $('markingStop').addEventListener('click', function () {
+      if (activeHl) setActiveHl(null);
       setActiveCat(null);
     });
   document.addEventListener('keydown', function (e) {
@@ -1433,6 +1448,7 @@
       if (w.dataset.cat && visible.indexOf(+w.dataset.range) >= 0) w.dataset.catActive = '1';
       else delete w.dataset.catActive;
     });
+    pkSync();
   }
   // personal highlighter (4 colors), tap a word to color it and tap again w/ the same color to clear
   function highlightWord(w) {
@@ -1455,6 +1471,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('#hlBar .hl-btn'), function (b) {
       b.setAttribute('aria-pressed', b.dataset.hl === activeHl ? 'true' : 'false');
     });
+    updateMarkingPill();
   }
   Array.prototype.forEach.call(document.querySelectorAll('#hlBar .hl-btn'), function (b) {
     b.addEventListener('click', function () {
@@ -1467,7 +1484,7 @@
       allHl = freshStored(LS_HL, allHl);
       delete allHl[D.id];
       writeStored(LS_HL, allHl);
-      Array.prototype.forEach.call(R.colMain.querySelectorAll('.w[data-hl]'), function (w) {
+      Array.prototype.forEach.call(R.colMain.querySelectorAll('.w[data-hl], .pk-opener[data-hl]'), function (w) {
         delete w.dataset.hl;
       });
     });
@@ -1727,7 +1744,7 @@
     // the keyboard shortcut leaves focus where it was, so the new state is said out loud
     var t = say && document.getElementById('toast');
     if (t) {
-      t.textContent = open ? 'Argument map on' : 'Argument map off';
+      t.textContent = open ? "Shakla v'tarya on" : "Shakla v'tarya off";
       t.classList.add('show');
       setTimeout(function () {
         t.classList.remove('show');
@@ -1878,6 +1895,19 @@
   }
   // the phrases of the same argument as the one being read get a lighter tint, only where a reviewed preset names the argument (optional arg on its ranges), so nothing is guessed
   function tintArgument() {
+    tintArgumentOnly();
+    pkSync();
+  }
+  function pkSync() {
+    var o = R.colMain.querySelector('.pk-opener'), f = R.colMain.querySelector('.w');
+    if (!o || !f) return;
+    var same = !o.dataset.range || o.dataset.range === f.dataset.range;
+    o.classList.toggle('xl-active', f.classList.contains('xl-active'));
+    o.classList.toggle('xl-arg', f.classList.contains('xl-arg'));
+    if (same && f.dataset.cat) o.dataset.cat = f.dataset.cat; else delete o.dataset.cat;
+    if (same && f.dataset.catActive) o.dataset.catActive = '1'; else delete o.dataset.catActive;
+  }
+  function tintArgumentOnly() {
     var defaults = DEFMARKS[D.id];
     var ranges = defaults && defaults.ranges;
     var cur = ranges && activeRangeId !== null ? ranges[activeRangeId] : null;
@@ -2211,6 +2241,8 @@
     var shown = window.IYUN_DISPLAY?.title(currentTractate()) || currentTractate();
     if ($('topDafName')) $('topDafName').textContent = shown;
     document.title = shown + ' ' + D.dafEn + ' · Iyun';
+    UI.daf = { t: D.masechetEn === 'Berachot' ? 'Berakhot' : D.masechetEn, d: D.dafEn, rashi: !!(D.rashi && D.rashi.length), tosafot: !!(D.tosafot && D.tosafot.length), vilna: traditionalOn() && !isReadingMode() };
+    document.dispatchEvent(new CustomEvent('iyun:daf-drawn', { detail: UI.daf }));
     if (R.dafPicker) R.dafPicker.value = D.id;
     var first = curIdx === 0,
       last = curIdx === DAFS.length - 1;
@@ -2390,7 +2422,7 @@
     var reading = isReadingMode();
     document.body.classList.toggle('reading-mode', reading);
     var readBtn = $('readModeBtn');
-    if (readBtn) readBtn.setAttribute('aria-pressed', reading ? 'true' : 'false');
+    if (readBtn) readBtn.setAttribute('aria-checked', reading ? 'true' : 'false');
     var main = reading ? Math.max(18, prefs.mainSize - 2) : prefs.mainSize;
     var comm = reading ? Math.max(16, prefs.commSize - 3) : prefs.commSize;
     R.colMain.style.fontSize = main + 'px';
@@ -2621,19 +2653,6 @@
     }
     jumpMessage(parsed.tractate + ' ' + parsed.daf + ' is missing from this edition.');
   }
-  // opens the control center if it is closed, then puts the cursor in the jump box
-  function openDafJump() {
-    if (!R.dafJump) return;
-    if (prefs.controlHidden) R.controlToggle.click();
-    R.dafJump.focus();
-    R.dafJump.select();
-  }
-  if ($('jumpBtn'))
-    $('jumpBtn').addEventListener('click', function () {
-      // phone: the gear is hidden so the same button closes the panel again
-      if (window.innerWidth <= 900 && !prefs.controlHidden) R.controlToggle.click();
-      else openDafJump();
-    });
   if (R.dafJump)
     R.dafJump.addEventListener('input', function () {
       jumpMessage('');
@@ -2730,10 +2749,7 @@
   // phone only, the panel is full screen so it needs its own way out
   function closeControls() {
     if (!prefs.controlHidden) R.controlToggle.click();
-    var back = $('jumpBtn');
-    if (back && back.offsetParent) back.focus();
-    else if (quickToggle && quickToggle.offsetParent) quickToggle.focus();
-    else R.controlToggle.focus();
+    R.controlToggle.focus();
   }
   if ($('controlClose')) $('controlClose').addEventListener('click', closeControls);
   $('qsBookmark').addEventListener('click', function () {
@@ -2863,7 +2879,7 @@
     var q = normHeb(raw);
     var hits = [],
       MAX = from + HERE_PAGE + 1; // one more than is shown tells whether there are more
-    for (var i = 0; i < DAFS.length && hits.length < MAX; i++) {
+    for (var i = UI.scopeDaf ? curIdx : 0; i < (UI.scopeDaf ? curIdx + 1 : DAFS.length) && hits.length < MAX; i++) {
       var d = DAFS[i];
       var fields = [['GEMARA', (d.mishnah ? d.mishnah + ' ' : '') + d.gemara]];
       d.rashi.forEach(function (c) {
@@ -3266,11 +3282,8 @@
       return;
     }
     if (e.key === 'Escape') {
-      // phone: the full screen panel sits on top of everything so it goes first, b/c on a wide screen the panel sits beside the text, so escape closes it only when focus is inside it
-      if (
-        !prefs.controlHidden &&
-        (window.innerWidth <= 900 || $('controlCenter').contains(document.activeElement))
-      ) {
+      // the settings card lies over the page at every width, so it goes first
+      if (!prefs.controlHidden) {
         closeControls();
         return;
       }
@@ -3284,10 +3297,8 @@
     if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.target.closest && e.target.closest('dialog[open], [aria-modal="true"]')) return;
     if (e.key === 'j' || e.key === 'J') {
-      if (R.dafJump) {
-        e.preventDefault();
-        openDafJump();
-      }
+      e.preventDefault();
+      $('readerMenuToggle').click(); // the library, as the daf button does
       return;
     }
     if (e.key === '/') {
@@ -3314,7 +3325,7 @@
       '--daf-scale',
       isReadingMode()
         ? 1
-        : Math.min(1, Math.max(0.2, Math.min(window.innerWidth * (twTablet() ? 1 : 0.882), readerWidth - gutters) / (twWanted() && twTablet() ? TW_SHEET_TABLET : TW_SHEET)))
+        : Math.min(1.25, Math.max(0.2, Math.min(window.innerWidth * (twTablet() ? 1 : 0.882), readerWidth - gutters) / (twWanted() && twTablet() ? TW_SHEET_TABLET : TW_SHEET)))
     );
   }
   applyPrefs();
@@ -3506,6 +3517,7 @@
     barWatch.observe(R.markbar);
     new ResizeObserver(function () {
       if (R.markbar.offsetHeight) document.documentElement.style.setProperty('--mb-now', R.markbar.offsetHeight + 'px');
+      placeAmudBar(); // the strip stands on the bar, so it has just moved
     }).observe(R.markbar, { box: 'border-box' });
   }
   window.addEventListener('resize', placeAmudBar);
@@ -3717,17 +3729,20 @@
     else fallback();
   }
   // the selected gemara words take the first highlighter colour; if every one of them already has it, it comes off again
-  function highlightSelection() {
-    var sel = window.getSelection();
-    if (!sel || !sel.rangeCount) return 0;
-    var range = sel.getRangeAt(0),
+  function highlightSelection(hlColor, given) {
+    var words = given && given.length ? given : null;
+    if (!words) {
+      var sel = window.getSelection();
+      if (!sel || !sel.rangeCount) return 0;
+      var range = sel.getRangeAt(0);
       words = Array.prototype.filter.call(R.colMain.querySelectorAll('.w'), function (w) {
         return range.intersectsNode(w);
       });
+    }
     if (!words.length) return 0;
     allHl = freshStored(LS_HL, allHl);
     var d = (allHl[D.id] = allHl[D.id] || {}),
-      color = HL_COLORS[0],
+      color = HL_COLORS.indexOf(hlColor) >= 0 ? hlColor : HL_COLORS[0],
       allOn = words.every(function (w) {
         return d[w.dataset.key] === color;
       });
@@ -3743,6 +3758,22 @@
     writeStored(LS_HL, allHl);
     return allOn ? -words.length : words.length;
   }
+  // the selected words lose any highlight of theirs, the clear on the select-words menu
+  function clearSelectionHl(given) {
+    var sel = window.getSelection(), n = 0;
+    var range = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+    if (!range && !(given && given.length)) return 0;
+    allHl = freshStored(LS_HL, allHl);
+    var d = (allHl[D.id] = allHl[D.id] || {});
+    Array.prototype.forEach.call(R.colMain.querySelectorAll('.w'), function (w) {
+      if (!d[w.dataset.key] || !(given && given.length ? given.indexOf(w) >= 0 : range.intersectsNode(w))) return;
+      delete d[w.dataset.key];
+      delete w.dataset.hl;
+      n++;
+    });
+    writeStored(LS_HL, allHl);
+    return -n;
+  }
   // the passage gets read when the menu opens and not when a button is pressed, b/c on some phones tapping a menu button clears the selection before the click fires; the menu is a small dark toolbar over the selection that copies it (hebrew, english or both, each with where it is from), shares it, adds it to the sheet draft or highlights it
   function openSheetMenu(rect, block, focusMenu) {
     closeSheetMenu();
@@ -3751,7 +3782,11 @@
     sheetMenu.setAttribute('aria-label', 'What to do with the selected text');
     var buttons = [];
     function tool(label, fn) {
-      var b = el('button', null, label);
+      var b = el('button', null);
+      b.innerHTML = UI.menuIcon ? UI.menuIcon(label) : '';
+      b.appendChild(el('span', 'sm-label', UI.menuShort ? UI.menuShort(label) : label));
+      b.setAttribute('aria-label', label);
+      b.title = label;
       b.type = 'button';
       b.addEventListener('click', function () {
         closeSheetMenu();
@@ -3822,6 +3857,8 @@
       noteWords = Array.prototype.filter.call(R.colMain.querySelectorAll('.w'), function (w) {
         return selRange.intersectsNode(w);
       });
+      var pkEl = R.colMain.querySelector('.pk-opener');
+      var withOpener = !!(pkEl && selRange.intersectsNode(pkEl));
     }
     if (noteWords.length && window.IYUN_PN)
       tool('Make a note', function () {
@@ -3833,6 +3870,22 @@
       showToast(
         n > 0 ? 'Highlighted' : n < 0 ? 'Highlight removed' : 'Select Gemara words to highlight'
       );
+      window.getSelection().removeAllRanges();
+    });
+    if (UI.menuDots) UI.menuDots(sheetMenu, buttons, function (c) {
+      closeSheetMenu();
+      // the page may have been drawn again since the menu opened (closing the settings card does that), so the words are found again by their keys
+      var live = noteWords.map(function (w) { return R.colMain.querySelector('.w[data-key="' + w.dataset.key + '"]'); }).filter(Boolean);
+      var n = c === 'clear' ? clearSelectionHl(live) : highlightSelection(c, live);
+      if (withOpener) {
+        var op = R.colMain.querySelector('.pk-opener');
+        allHl = freshStored(LS_HL, allHl);
+        var dd = (allHl[D.id] = allHl[D.id] || {});
+        if (c === 'clear' || n < 0) { delete dd.pk; if (op) delete op.dataset.hl; if (!n) n = -1; }
+        else { dd.pk = c; if (op) op.dataset.hl = c; if (!n) n = 1; }
+        writeStored(LS_HL, allHl);
+      }
+      showToast(n > 0 ? 'Highlighted' : n < 0 ? 'Highlight removed' : 'Select Gemara words to highlight');
       window.getSelection().removeAllRanges();
     });
     // arrow keys move along the toolbar
@@ -3853,11 +3906,14 @@
     // menu goes above the first selected line so it doesnt cover the selection, or under the last line if theres no room (header takes the top 58px)
     var menuH = sheetMenu.offsetHeight || 52,
       menuW = sheetMenu.offsetWidth || 190;
-    var top = rect.first.top - menuH - 8;
-    if (top < 58) top = rect.last.bottom + 8;
+    var top = rect.first.top - menuH - 12, side = 'above';
+    if (top < 58) { top = rect.last.bottom + 12; side = 'below'; }
     top = Math.min(top, window.innerHeight - menuH - 8);
     var left = rect.box.left + rect.box.width / 2 - menuW / 2;
-    sheetMenu.style.left = Math.max(8, Math.min(window.innerWidth - menuW - 8, left)) + 'px';
+    var placedLeft = Math.max(8, Math.min(window.innerWidth - menuW - 8, left));
+    sheetMenu.style.left = placedLeft + 'px';
+    sheetMenu.dataset.side = side;
+    sheetMenu.style.setProperty('--arrow-x', Math.max(14, Math.min(menuW - 14, rect.box.left + rect.box.width / 2 - placedLeft)) + 'px');
     sheetMenu.style.top = Math.max(58, top) + 'px';
     if (focusMenu) buttons[0].focus();
   }

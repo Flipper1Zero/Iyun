@@ -79,10 +79,13 @@ try {
   const inFirstArg = (keys) => keys.every((k) => info.keys.indexOf(k) < 24);
   ok('only words of the same argument are tinted', inFirstArg(a.arg), JSON.stringify(a.arg));
   const colors = await page.evaluate(() => {
-    const act = document.querySelector('#colMain .xl-active'), arg = document.querySelector('#colMain .xl-arg');
-    return [getComputedStyle(act).backgroundColor, getComputedStyle(arg).backgroundColor];
+    document.body.classList.remove('svt-off'); // the argument map starts off, and without it there is no line
+    // the phrase has a fill and a bar under it, the rest of its argument a thinner line only, so both parts of the mark are compared
+    const look = (w) => { const c = getComputedStyle(w); return [c.backgroundColor, c.boxShadow]; };
+    return [look(document.querySelector('#colMain .w.xl-active')), look(document.querySelector('#colMain .w.xl-arg'))];
   });
-  ok('the tint differs from the strong highlight', colors[0] !== colors[1], colors.join(' | '));
+  ok('the phrase being read has a fill and a bar', colors[0][0] !== 'rgba(0, 0, 0, 0)' && colors[0][1] !== 'none', JSON.stringify(colors[0]));
+  ok('the rest of the argument has its own lighter line', colors[1][1] !== 'none' && colors[0][1] !== colors[1][1], JSON.stringify(colors));
   // go to a phrase in the other argument
   for (let i = 0; i < 12; i++) {
     await page.keyboard.press('ArrowRight').catch(() => {});
@@ -92,8 +95,8 @@ try {
   const b = await state();
   ok('moving on keeps one strong highlight and no stale tint', b.active.length > 0 && b.active.every((k) => !b.arg.includes(k)));
   // argument map off: no tint
-  const off = await page.evaluate(() => { document.body.classList.add('svt-off'); const t = document.querySelector('#colMain .xl-arg'); return t ? getComputedStyle(t).backgroundColor : 'none'; });
-  ok('with the argument map off the tint is gone', off === 'none' || off === 'rgba(0, 0, 0, 0)', off);
+  const off = await page.evaluate(async () => { document.body.classList.add('svt-off'); await Promise.all(document.getAnimations().map((x) => x.finished.catch(() => 0))); const t = document.querySelector('#colMain .w.xl-arg'); const c = t && getComputedStyle(t); return t ? [c.backgroundColor, c.boxShadow] : ['none', 'none']; });
+  ok('with the argument map off the tint is gone', (off[0] === 'none' || off[0] === 'rgba(0, 0, 0, 0)') && off[1] === 'none', off.join(' | '));
   ok('no page errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 } finally {

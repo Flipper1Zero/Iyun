@@ -73,8 +73,8 @@ try {
       if (!col && st.arg.length) {
         await page.waitForTimeout(500); // the highlight fades in
         col = await page.evaluate(() => {
-          const a = document.querySelector('#colMain .xl-active'), t = document.querySelector('#colMain .xl-arg');
-          return [a && getComputedStyle(a).backgroundColor, t && getComputedStyle(t).backgroundColor];
+          const a = document.querySelector('#colMain .w.xl-active:not(.pk-opener)'), t = document.querySelector('#colMain .w.xl-arg:not(.pk-opener)');
+          return [a, t].map((w) => w && getComputedStyle(w).boxShadow); // the bar under the phrase, the thinner line under the rest
         });
       }
       await page.click('#xlNext');

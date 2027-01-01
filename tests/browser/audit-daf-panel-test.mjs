@@ -144,14 +144,14 @@ try {
       document.body.classList.add('svt-off');
       const modes = ['mode-all', 'mode-single', 'mode-multiple'].map((m) => { document.body.classList.remove('mode-all', 'mode-single', 'mode-multiple'); document.body.classList.add(m); return [...new Set(ws.slice(0, 10).map(look))]; });
       document.body.classList.remove('mode-single', 'mode-multiple');
-      const off = { looks: modes, plain: look(plain), inner: ws.slice(1, 9).some((w) => round(w).includes(true)), ends: [round(ws[0]), round(ws[9])], other: look(ws[10]), own: getComputedStyle(ws[11]).backgroundColor };
+      const off = { looks: modes, plain: look(plain), inner: ws.slice(1, 9).some((w) => round(w).includes(true)), ends: [round(ws[0]), round(ws[9])], other: look(ws[10]), own: getComputedStyle(ws[11]).backgroundColor, green: (() => { const p = document.createElement('i'); p.style.color = 'var(--hl-green)'; ws[11].append(p); const c = getComputedStyle(p).color; p.remove(); return c; })() };
       document.body.classList.remove('svt-off');
       const on = { role: getComputedStyle(ws[3]).backgroundColor, line: getComputedStyle(ws[5]).textDecorationLine, plain: getComputedStyle(plain).backgroundColor };
       return { off, on };
     }, theme);
     ok(theme + ': map off, the phrase has one look in every range mode', r.off.looks.every((l) => l.length === 1 && l[0] === r.off.plain) && / none /.test(r.off.plain) && !/rgba\(0, 0, 0, 0\)/.test(r.off.plain), JSON.stringify(r.off.looks));
     ok(theme + ': it is rounded at its two ends only', !r.off.inner && r.off.ends[0][0] && r.off.ends[1][1], JSON.stringify(r.off.ends) + r.off.inner);
-    ok(theme + ': a marked word elsewhere has no role colour, a personal highlight keeps its own', /^rgba\(0, 0, 0, 0\).* none /.test(r.off.other) && r.off.own === 'rgba(155, 229, 155, 0.8)', r.off.other + ' | ' + r.off.own);
+    ok(theme + ': a marked word elsewhere has no role colour, a personal highlight keeps its own', /^rgba\(0, 0, 0, 0\).* none /.test(r.off.other) && r.off.own === r.off.green && r.off.own !== 'rgba(0, 0, 0, 0)', r.off.other + ' | ' + r.off.own);
     const paper = async () => { await page.emulateMedia({ media: 'print' }); const x = await page.evaluate(() => { document.body.classList.add('svt-off'); return [...document.querySelectorAll('#colMain .w[data-cat]')].map((w) => getComputedStyle(w).backgroundColor).filter((c) => c !== 'rgba(0, 0, 0, 0)'); }); await page.emulateMedia({ media: 'screen' }); return x; };
     const ink = await paper();
     ok(theme + ': on paper there is no highlight at all', !ink.length, ink.join());
@@ -163,6 +163,8 @@ try {
   {
     const page = await open(1440, 'Berakhot', '10b');
     if (!(await page.isVisible('#controlCenter'))) await page.click('#controlToggle');
+    await page.click('#ccMore > summary');
+    await page.click('#ccWorkspace > summary');
     await page.locator('.workspace-pin-options input').first().check();
     const r = await page.evaluate(() => {
       const c = document.getElementById('controlCenter'),
@@ -272,6 +274,7 @@ try {
     const top = Math.min(...main.map((r) => r[1])),
       bottom = Math.max(...main.map((r) => r[3]));
     let blank = 0;
+    const line = parseFloat(getComputedStyle(document.querySelector('#colMain .w')).lineHeight) * (document.getElementById('daf').currentCSSZoom || 1);
     for (let y = top + 20; y < bottom - 60; y += 15) {
       const row = main.concat(left).filter((r) => r[1] <= y + 14 && r[3] >= y - 14);
       if (row.length) blank += Math.max(Math.min(...row.map((r) => r[0])) - z.left, z.right - Math.max(...row.map((r) => r[2]))) > z.width * 0.2 ? 15 : 0;
@@ -284,7 +287,7 @@ try {
     const keys = ws.map((w) => w.dataset.key),
       order = window.IYUN_READER.tokens().map((t) => t.key).filter((k) => keys.includes(k));
     return {
-      blank: Math.round(blank), hit, tall: document.getElementById('colMain').offsetHeight,
+      blank: Math.round(blank), line, hit, tall: document.getElementById('colMain').offsetHeight,
       words: ws.map((w) => w.dataset.key + '=' + w.textContent.trim()).join(' '),
       order: keys.join() === order.join() && new Set(keys).size === keys.length,
       rashi: said('rashi') === want(D.rashi), tosafot: said('tosafot') === want(D.tosafot),
@@ -302,7 +305,7 @@ try {
       const page = await open(width, t, d);
       const r = await shape(page);
       const at = t + ' ' + d + ' at ' + width;
-      ok(at + ': no column-wide blank beside the gemara', r.blank <= 30, r.blank + ' of ' + r.tall);
+      ok(at + ': no column-wide blank beside the gemara', r.blank <= Math.max(30, Math.ceil(r.line / 15) * 15), r.blank + ' of ' + r.tall + ', a line is ' + r.line);
       ok(at + ': no word lost, moved or covered', bare(r.words) === bare(base.words) && r.order && r.rashi && r.tosafot && r.inside && r.hit === 0 && r.lit > 0, JSON.stringify({ ...r, words: r.words === base.words }));
       await done(page);
     }
@@ -347,7 +350,8 @@ try {
     const page = await open(width, 'Berakhot', '3a');
     if (await page.evaluate(() => document.body.classList.contains('mb-collapsed'))) await page.evaluate(() => document.getElementById('fabAnnotate').click());
     await page.waitForTimeout(250);
-    await page.evaluate(() => document.querySelector('#mbCats button').click());
+    // a chip of the bar shows its role, marking by hand starts from Mark by hand in the study tools, which calls this
+    await page.evaluate(() => window.IYUN_UI.markAs('statement'));
     await page.waitForTimeout(250);
     const r = await page.evaluate(() => {
       const box = (e) => e.getBoundingClientRect(),

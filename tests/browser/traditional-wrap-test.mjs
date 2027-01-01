@@ -49,8 +49,9 @@ const snap = () => {
     stored: localStorage.getItem('iyun.labs.traditionalDaf'),
     tw: grid.classList.contains('tw'),
     grid: R(grid),
-    padL: parseFloat(getComputedStyle(grid).paddingLeft) || 0,
-    padR: parseFloat(getComputedStyle(grid).paddingRight) || 0,
+    // the daf is zoomed to the window, a rect has the zoom in it and a computed length has not
+    padL: (parseFloat(getComputedStyle(grid).paddingLeft) || 0) * (grid.currentCSSZoom || 1),
+    padR: (parseFloat(getComputedStyle(grid).paddingRight) || 0) * (grid.currentCSSZoom || 1),
     main,
     rCol: R(document.getElementById('colRashi')),
     tCol: R(document.getElementById('colTosafot')),

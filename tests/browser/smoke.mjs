@@ -808,8 +808,10 @@ try {
     JSON.stringify({ scrolledDown, ...afterNext })
   );
   await pm.evaluate(() => window.scrollTo(0, 1500));
-  await pm.tap('#jumpBtn');
-  await wait(200);
+  await pm.tap('#controlToggle');
+  await wait(400);
+  await pm.tap('#ccMore > summary');
+  await pm.tap('#dafBlock > summary');
   await pm.fill('#dafJump', 'Shabbat 12a');
   await pm.press('#dafJump', 'Enter');
   await wait(500);

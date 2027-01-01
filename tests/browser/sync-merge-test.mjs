@@ -184,7 +184,11 @@ try {
     ok('a mark category these words do not have is there to test with', !!cat);
     for (const p of [a, b]) {
       await click(p, '#hlBar .hl-btn');
-      await click(p, '.mb-cat[data-cat="' + cat + '"]');
+      // the roles of the map bar only show a role, words are marked from the Markup tool
+      await click(p, '#appsToggle');
+      await click(p, '[data-workspace-tool=markup]');
+      await click(p, '[data-mark-role="' + cat + '"]');
+      await click(p, '#toolClose');
     }
     await word(a, 6);
     await word(b, 8);

@@ -181,7 +181,7 @@ try {
   await page.route('**/texts/daf/**', async (r) => (await held, r.continue()));
   await page.goto(BASE + '/gemara.html?tractate=Shabbat&daf=40a', { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(400);
-  ok('while a daf loads nothing says 2a and the picker has a name', (await page.textContent('#railDaf')) === '' && /Loading|Shabbos/.test(await page.textContent('#jumpBtn')));
+  ok('while a daf loads nothing says 2a and the picker has a name', (await page.textContent('#railDaf')) === '' && /Loading|Shabbos/.test(await page.textContent('#readerMenuToggle')));
   let_through();
   await page.waitForFunction(() => document.title === 'Shabbos 40a · Iyun', null, { timeout: 15000 }).catch(() => {});
   ok('then the tab names it', (await title()) === 'Shabbos 40a · Iyun', await title());

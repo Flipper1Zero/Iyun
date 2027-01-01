@@ -425,7 +425,7 @@ try {
     });
     ok('Compare and Reading mode no longer share the same kind of picture', icons);
     const cmp = await page.$eval('#compareBtn path', (e) => e.getAttribute('d'));
-    ok('Compare is the swap arrows, not two page panels', /M4 8h14/.test(cmp), cmp);
+    ok('Compare is the swap arrows, not two page panels', /M4\.5 8h14M14\.5 4l4 4-4 4/.test(cmp), cmp);
     await ctx.close();
   }
 
@@ -448,6 +448,7 @@ try {
       browser,
       'window.__shared=null;navigator.share=function(d){window.__shared=d;return Promise.resolve()};'
     );
+    await r.p.click('#tbMore');
     await r.p.click('#shareDaf');
     await r.p.waitForTimeout(300);
     const got = await r.p.evaluate(() => window.__shared);
@@ -465,6 +466,7 @@ try {
       browser,
       "navigator.share=function(){var e=new Error('closed');e.name='AbortError';return Promise.reject(e)};window.__copied=null;Object.defineProperty(navigator,'clipboard',{value:{writeText:function(t){window.__copied=t;return Promise.resolve()}}});"
     );
+    await r.p.click('#tbMore');
     await r.p.click('#shareDaf');
     await r.p.waitForTimeout(300);
     ok(
@@ -477,6 +479,7 @@ try {
       browser,
       "navigator.share=function(){return Promise.reject(new Error('not allowed'))};window.__copied=null;Object.defineProperty(navigator,'clipboard',{value:{writeText:function(t){window.__copied=t;return Promise.resolve()}}});"
     );
+    await r.p.click('#tbMore');
     await r.p.click('#shareDaf');
     await r.p.waitForTimeout(300);
     ok(
@@ -488,6 +491,7 @@ try {
       browser,
       "Object.defineProperty(navigator,'share',{value:undefined});window.__copied=null;Object.defineProperty(navigator,'clipboard',{value:{writeText:function(t){window.__copied=t;return Promise.resolve()}}});"
     );
+    await r.p.click('#tbMore');
     await r.p.click('#shareDaf');
     await r.p.waitForTimeout(300);
     ok(

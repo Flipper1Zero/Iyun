@@ -79,7 +79,7 @@ try {
       await p.goto(BASE + u);
       await p.waitForTimeout(1800);
       await p.evaluate((t) => {
-        const readerTheme = t === 'light' ? 'day' : t;
+        const readerTheme = t === 'light' && !location.pathname.startsWith('/gemara') ? 'day' : t; // the daf reader calls its own light
         document.documentElement.setAttribute('data-theme', readerTheme);
         document.body.dataset.theme = readerTheme;
       }, theme);
