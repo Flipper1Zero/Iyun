@@ -296,6 +296,8 @@ body.svt-off .w.w.xl-arg:not(.xl-active) { box-shadow: none; }
 .markbar .mb-cat .chip { width: 12px !important; height: 12px !important; border-radius: 3px !important; background: var(--fill) !important; box-shadow: inset 0 0 0 1.5px var(--c) !important; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
 .markbar .mb-cat:hover .chip { transform: translateY(-1px) scale(1.15) rotate(-6deg); }
 .markbar .mb-cat.is-current { border-color: color-mix(in srgb, var(--c) 55%, var(--rc-line)) !important; }
+/* while a role is pressed only that button looks pressed, the outline of the role being read steps back */
+body[data-role-focus] .markbar .mb-cat.is-current:not([aria-pressed='true']) { border-color: var(--rc-line) !important; }
 .markbar .mb-cat[aria-pressed='true'] { background: var(--fill) !important; border-color: var(--c) !important; font-weight: 600 !important; }
 .markbar .mb-cat:focus-visible { outline: 2px solid var(--rc-accent) !important; outline-offset: 3px; }
 .markbar .mb-name { color: var(--rc-muted) !important; }
@@ -549,6 +551,9 @@ body[data-role-focus='answer'] .col-main .w[data-cat='answer'] { text-decoration
   body[data-role-focus='statement'] .col-main .pk-opener[data-cat='statement'], body[data-role-focus='proof'] .col-main .pk-opener[data-cat='proof'], body[data-role-focus='attack'] .col-main .pk-opener[data-cat='attack'], body[data-role-focus='defense'] .col-main .pk-opener[data-cat='defense'], body[data-role-focus='question'] .col-main .pk-opener[data-cat='question'], body[data-role-focus='answer'] .col-main .pk-opener[data-cat='answer'] { --pk-band: color-mix(in srgb, var(--c) 30%, var(--fill)); }
   .col-main .pk-opener.xl-active { --pk-band: var(--read-tint); }
   .col-main .pk-opener.xl-active[data-cat][data-cat-active] { --pk-band: color-mix(in srgb, var(--c) 26%, var(--fill)); }
+  /* while a role button is pressed the big word follows it like every other word, even when it is the phrase being read */
+  body[data-role-focus] .col-main .pk-opener.xl-active[data-cat] { --pk-band: transparent; }
+  body[data-role-focus='statement'] .col-main .pk-opener.xl-active[data-cat='statement'], body[data-role-focus='proof'] .col-main .pk-opener.xl-active[data-cat='proof'], body[data-role-focus='attack'] .col-main .pk-opener.xl-active[data-cat='attack'], body[data-role-focus='defense'] .col-main .pk-opener.xl-active[data-cat='defense'], body[data-role-focus='question'] .col-main .pk-opener.xl-active[data-cat='question'], body[data-role-focus='answer'] .col-main .pk-opener.xl-active[data-cat='answer'] { --pk-band: color-mix(in srgb, var(--c) 30%, var(--fill)); }
 }
 
 /* motion across the reader, each plays once and holds, nothing loops or pulses, hovers lift and tilt like the daily learning icons, 150-250ms and easing out; the text of the daf itself never moves; none of it for anyone who asks for less motion (the system setting or the site's motion switch) */

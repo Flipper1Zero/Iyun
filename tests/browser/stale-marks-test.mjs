@@ -177,7 +177,7 @@ try {
     cats: document.querySelectorAll('#mbCats .mb-cat').length,
   }));
   ok('with no map the mode buttons are hidden', empty.modes && empty.clear, JSON.stringify(empty));
-  ok('and the bar says there is no reviewed map', empty.shown && /No reviewed argument map/.test(empty.text), JSON.stringify(empty));
+  ok('and the bar says there is no map', empty.shown && /No argument map/.test(empty.text), JSON.stringify(empty));
   ok('manual marking stays available', empty.cats === 6, JSON.stringify(empty));
   for (const [w, h] of [[1440, 900], [820, 1180], [500, 900]]) {
     await page.setViewportSize({ width: w, height: h });

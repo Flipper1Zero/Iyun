@@ -103,5 +103,6 @@ body.cc-xl-off #xlation { display: none !important; }
 .cc .reader-workspace-settings :is(button:not(.ws-reset), .ws-import), .cc #exportMarkup { font: 550 13px/1.2 var(--cc-sans); padding: 8px 11px; border: 1px solid var(--cc-line); border-radius: 8px; background: transparent; text-decoration: none; }
 /* the status of the markup under its switch, it belongs to the row above */
 .cc .cc-note { margin: 0; padding: 10px 0 12px; border-bottom: 1px solid var(--cc-line); font-size: 12px; line-height: 1.45; color: var(--cc-muted); }
+.cc .cc-note:empty { display: none; }
 .cc #ccMapRow { border-bottom: 0; padding-bottom: 0; }
 .cc #exportMarkup:not([hidden]) { margin: 10px 0; }

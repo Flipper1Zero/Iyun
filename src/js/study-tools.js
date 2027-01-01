@@ -269,7 +269,7 @@
     var heading=node('h3',null,'Argument display');content.appendChild(heading);
     var modes=row();modes.classList.add('study-mark-choices');
     // with no argument map on this amud the reader shows a line in place of the modes, so this panel says the same
-    if($('mbModes')&&$('mbModes').hidden){paragraph($('mbEmpty')?$('mbEmpty').textContent+'.':'No reviewed argument map for this amud yet.');}
+    if($('mbModes')&&$('mbModes').hidden){paragraph($('mbEmpty')?$('mbEmpty').textContent+'.':'No argument map for this amud yet.');}
     ['All','Single','Multiple'].forEach(function(label){
       var original=$('mbModes')?.querySelector('[data-mode="'+label.toLowerCase()+'"]');
       if(!original)return;

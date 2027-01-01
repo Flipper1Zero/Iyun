@@ -108,10 +108,11 @@ try {
   if (!(await closed(page))) await page.keyboard.press('Escape');
 
   console.log('labels');
-  ok('the translation says it is a draft', (await page.textContent('.xl-prov-draft')) === 'Draft translation · not reviewed' && (await page.isVisible('.xl-prov-draft')));
+  // the owner asked for no draft or review sign anywhere in the reader (jan 1)
+  ok('the translation carries no draft label', (await page.$$('.xl-prov-draft')).length === 0 && !/not reviewed/i.test(await page.textContent('#xlation')));
   await page.keyboard.press('s');
   await page.waitForTimeout(400);
-  ok('the map bar says the markup is a draft', await page.isVisible('#markbar .review-chip') && /not reviewed/.test(await page.textContent('#markbar .review-chip')));
+  ok('the map bar carries no draft label', (await page.$$('#markbar .review-chip')).length === 0 && !/not reviewed|draft/i.test(await page.textContent('#markbar')));
 
   console.log('roles');
   const marks = () => page.evaluate(() => JSON.stringify(localStorage.getItem('iyun.daf.marks.v4')));
@@ -214,7 +215,7 @@ try {
   const bars = await m.evaluate(() => ['mobileAmud', 'xlation', 'markbar'].map((i) => { const r = document.getElementById(i).getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom)]; }));
   ok('the arrows, the strip and the map bar stand over each other', bars[0][1] <= bars[1][0] && bars[1][1] <= bars[2][0] && bars[2][1] <= 844, JSON.stringify(bars));
   ok('the roles are on a phone too', await m.isVisible('.mb-cat[data-cat=statement]'));
-  ok('the draft labels are on a phone too', (await m.isVisible('.xl-prov-draft')) && (await m.isVisible('.review-chip-amud')));
+  ok('no draft label on a phone either', (await m.$$('.xl-prov-draft, .review-chip-amud')).length === 0);
   const moving = await m.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect.getTiming().duration > 20).length);
   ok('nothing moves for someone who asked for less motion', moving === 0, String(moving));
   await ph.ctx.close();
@@ -224,7 +225,7 @@ try {
     (async () => {
       const { ctx, page } = await open({ width: 1280, height: 800 });
       await page.click('#controlToggle');
-      ok('the card says what the markup of the daf is, with nothing unfolded', (await page.isVisible('#annotationHint')) && /review/.test(await page.textContent('#annotationHint')), await page.textContent('#annotationHint'));
+      ok('the card says nothing about a draft, with nothing unfolded', !/draft|review/i.test(await page.innerText('#controlCenter')), await page.textContent('#annotationHint'));
       await page.click('#ccMapRow');
       await page.evaluate(() => document.getElementById('punct').click());
       await page.evaluate(() => document.getElementById('ccReset').click());
