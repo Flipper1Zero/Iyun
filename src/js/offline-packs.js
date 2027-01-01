@@ -262,6 +262,23 @@
         );
       });
     }
+    // the other saved titles use the same shared files, so what they are checked against with no connection follows what is stored now
+    function shareChecks(cache, title, files, write) {
+      var now = Object.create(null);
+      files.forEach(function (f) { now[f.url] = f; });
+      return readSaved().then(function (all) {
+        return Promise.all(all.map(function (other) {
+          return readInfo(cache, other.title).then(function (info) {
+            if (!info || info.title === title || !info.check) return;
+            info.check = info.check.map(function (f) { return now[f.url] || f; });
+            return write(abs(infoKey(info.title)), infoResponse(info));
+          });
+        }));
+      });
+    }
+    function infoResponse(info) {
+      return new Response(JSON.stringify(info), { headers: { 'content-type': 'application/json' } });
+    }
     // saves one tractate, onProgress(doneBytes, totalBytes) gets called as it goes, if anything fails whatever this download added is removed again and the promise rejects
     function download(title, onProgress) {
       onProgress = onProgress || function () {};
@@ -340,12 +357,10 @@
                   check: plan.own.concat(plan.shared),
                   savedAt: Date.now(),
                 };
-                return replace(
-                    abs(infoKey(title)),
-                    new Response(JSON.stringify(info), {
-                      headers: { 'content-type': 'application/json' },
-                    })
-                  )
+                return replace(abs(infoKey(title)), infoResponse(info))
+                  .then(function () {
+                    return shareChecks(cache, title, plan.shared, replace);
+                  })
                   .then(function () {
                     onProgress(total, total);
                     // Removing the journal is the commit point. Orphaned backup
@@ -418,7 +433,7 @@
               });
             })
           ).then(function () {
-            return { title: title, saved: true, ok: !missing.length && !corrupt.length, missing: missing, corrupt: corrupt, files: files };
+            return { title: title, saved: true, ok: !missing.length && !corrupt.length, missing: missing, corrupt: corrupt, files: files, own: plan ? plan.own : [] };
           });
         });
       });
@@ -460,7 +475,11 @@
               return readInfo(cache, title);
             }).then(function (info) {
               info.check = v.files;
-              return cache.put(abs(infoKey(title)), new Response(JSON.stringify(info), { headers: { 'content-type': 'application/json' } }));
+              // a release can add a file to a title, remove has to know it
+              v.own.forEach(function (f) { if (info.files.indexOf(f.url) < 0) info.files.push(f.url); });
+              return cache.put(abs(infoKey(title)), infoResponse(info));
+            }).then(function () {
+              return shareChecks(cache, title, v.files, function (url, res) { return cache.put(url, res); });
             }).then(function () {
               return { title: title, saved: true, ok: true, repaired: bad.map(function (f) { return f.url; }), missing: [], corrupt: [] };
             });

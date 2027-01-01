@@ -597,6 +597,16 @@ try {
       ok('enter opens the dictionary and goes into it', await page.waitForFunction(() => document.activeElement?.classList.contains('lex-close'), null, { timeout: 8000 }).then(() => true, () => false));
       await page.keyboard.press('Escape');
       ok('escape closes it and goes back to the word', (await page.locator('.lex-card').isHidden()) && (await at()) === '0:1', await at());
+      // closed while the grammar is still on its way
+      await page.evaluate(() => {
+        const real = window.IYUN_OSHB_CARD.fill;
+        window.IYUN_OSHB_CARD.fill = (c, w, s) => new Promise((r) => setTimeout(r, 700)).then(() => real(c, w, s)).finally(() => { window.IYUN_OSHB_CARD.fill = real; window.lateFill = true; });
+      });
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => document.activeElement?.classList.contains('lex-close'));
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => window.lateFill);
+      ok('a card closed early does not open again', (await page.locator('.lex-card').isHidden()) && (await at()) === '0:1', await at());
       await page.evaluate(() => document.getElementById('vowels').click());
       await page.evaluate(() => document.querySelector('.bk-he .word[tabindex="0"]').focus());
       await page.evaluate(() => document.getElementById('vowels').dispatchEvent(new Event('change', { bubbles: true })));

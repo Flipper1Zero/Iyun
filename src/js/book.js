@@ -377,6 +377,7 @@
         history.replaceState(null, '', at);
       }
       segments = lines;
+      cursorAt = '';
       const openEnglish = lines.some((l) => l.en);
       active = 0;
       picked = false;

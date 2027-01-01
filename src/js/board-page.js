@@ -5,7 +5,7 @@
     cv = document.getElementById('bd-canvas'),
     ctx = cv.getContext('2d'),
     items = B.load(localStorage),
-    unsaved = false,
+    unsaved = [], // changes that did not fit in the storage, tried again with the next one
     live = null;
   function $(id) {
     return document.getElementById(id);
@@ -42,14 +42,19 @@
     var r = cv.getBoundingClientRect();
     return [((ev.clientX - r.left) / r.width) * B.W, ((ev.clientY - r.top) / r.height) * B.H];
   }
-  // every change is made to the board as it is stored now, b/c another tab may have drawn on it since, a board that could not be saved is only here and is kept
+  // the board as it is stored now with the changes that are only here, b/c another tab may have drawn on it since
+  function reload() {
+    items = unsaved.reduce(function (list, change) {
+      return change(list);
+    }, B.load(localStorage));
+  }
   function commit(change) {
-    items = change(unsaved ? items : B.load(localStorage));
+    unsaved.push(change);
+    reload();
     try {
       B.save(localStorage, items);
-      unsaved = false;
+      unsaved = [];
     } catch (e) {
-      unsaved = true;
       say('The board is too large to keep on this device.');
     }
     paint();
@@ -196,8 +201,8 @@
   });
   // a change in another tab shows here at once, so undo takes back what is seen
   window.addEventListener('storage', function (e) {
-    if ((e.key === B.KEY || e.key === null) && !unsaved) {
-      items = B.load(localStorage);
+    if (e.key === B.KEY || e.key === null) {
+      reload();
       paint();
     }
     if (e.key === B.SKEY || e.key === null) {

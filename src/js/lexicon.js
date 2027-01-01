@@ -166,10 +166,10 @@
     card.hidden = true;
     document.body.appendChild(card);
     document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape' || card.hidden) return;
+      if (e.key !== 'Escape') return;
       // from inside the card escape closes only the card, not the panel behind it too
-      if (card.contains(document.activeElement)) e.stopPropagation();
-      closeCard();
+      if (!card.hidden && card.contains(document.activeElement)) e.stopPropagation();
+      closeCard(); // also with no card yet, a word that is still loading must not open after this
     }, true);
     return card;
   }
@@ -329,11 +329,16 @@
     var w = e.target && e.target.closest ? e.target.closest('.bk-he .word') : null;
     if (!w) return;
     var keyboard = e.detail === 0 && document.activeElement === w,
-      shown = show(w);
+      shown = show(w),
+      generation = lookupGeneration;
+    // the card was closed or another word opened meanwhile
+    function stale() {
+      return generation !== lookupGeneration;
+    }
     // opened with the keyboard, the focus goes into the card, and closeCard gives it back to the word
     function enter() {
       var close = card && !card.hidden && card.querySelector('.lex-close');
-      if (!keyboard || !close || document.activeElement !== w) return;
+      if (stale() || !keyboard || !close || document.activeElement !== w) return;
       opener = w;
       close.focus();
     }
@@ -342,7 +347,7 @@
     if (window.IYUN_OSHB_CARD)
       shown
         .then(function () {
-          return window.IYUN_OSHB_CARD.fill(card || ensureCard(), w);
+          return stale() || window.IYUN_OSHB_CARD.fill(card || ensureCard(), w, stale);
         })
         .then(enter);
   });

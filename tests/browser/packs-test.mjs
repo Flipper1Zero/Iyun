@@ -386,6 +386,22 @@ console.log('Integrity: checksums, verify and repair (MED-06)');
   packs = Packs.makePacks({ caches, fetch: net.fetch, base: BASE, crypto: webcrypto });
   await packs.download('Meilah');
   await packs.download('Tamid');
+  // a release changes a shared file, saving one title brings the new one in for both
+  {
+    const old = body['gemara.js'], two = { ...mk().tractates, Meilah: { files: [{ url: 'texts/daf/meilah.json', bytes: 50, sha256: sha('M'.repeat(50)) }], bytes: 50 } };
+    const site = (c) => Packs.makePacks({ caches: c, base: BASE, crypto: webcrypto, fetch: async (url) => (url.replace(BASE, '').startsWith('texts/packs.json') ? new Response(JSON.stringify(mk({ tractates: two }))) : serve({ 'texts/daf/meilah.json': 'M'.repeat(50) })(url)) });
+    const c = fakeCaches();
+    await site(c).download('Tamid');
+    body['gemara.js'] = 'N'.repeat(20);
+    await site(c).download('Meilah');
+    ok('after a release the other saved copy still checks clean with no connection', (await offline(c).verify('Tamid')).ok && (await offline(c).verify('Meilah')).ok);
+    const st = await c.open(Packs.CACHE);
+    await st.put(BASE + 'gemara.js', new Response('Z'.repeat(20)));
+    body['gemara.js'] = 'P'.repeat(20);
+    await site(c).repair('Meilah');
+    ok('and after the other one was repaired', (await offline(c).verify('Tamid')).ok);
+    body['gemara.js'] = old;
+  }
   await offline(caches).remove('Meilah');
   const rest = await caches.open(Packs.CACHE);
   ok('removing one of two keeps the files the other needs', !(await rest.match(BASE + 'texts/daf/meilah.json')) && !!(await rest.match(BASE + 'gemara.js')) && !!(await rest.match(BASE + 'texts/daf/tamid.json')));

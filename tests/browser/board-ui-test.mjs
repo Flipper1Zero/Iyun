@@ -107,6 +107,7 @@ ok(
   await other.goto(base + '/board.html');
   const draw = async (p, x) => {
     await p.bringToFront();
+    await p.evaluate(() => scrollTo(0, 0));
     const r = await p.locator('#bd-canvas').boundingBox();
     await p.mouse.move(r.x + x, r.y + 20);
     await p.mouse.down();
@@ -129,8 +130,9 @@ ok(
   await draw(page, 240);
   ok('a stroke that cannot be saved is said', /too large/.test(await page.textContent('#bd-msg')));
   await page.evaluate(() => { Storage.prototype.setItem = window.keepSet; });
+  await draw(other, 20);
   await draw(page, 260);
-  ok('and is saved with the next one that can be', (await items()).length === 4, String((await items()).length));
+  ok('and is saved with the next one that can be, next to what the other tab drew', (await items()).length === 5, String((await items()).length));
   await other.close();
 }
 await page.click('#bd-srcs button');
