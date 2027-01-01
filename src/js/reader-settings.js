@@ -271,6 +271,11 @@
       var c = $(id);
       if (c && !c.disabled && c.checked !== DEFAULTS[id]) { c.checked = DEFAULTS[id]; fire(c); }
     });
+    // settings with no control on the screen go back as well, otherwise a choice saved earlier could not be undone
+    ['punct', 'partCommas', 'partEnds', 'partQuotes', 'nikudLayer', 'showMargins', 'abbrevHelp', 'autoLearn'].forEach(function (id) {
+      var c = $(id);
+      if (c && c.checked !== c.defaultChecked) { c.checked = c.defaultChecked; fire(c); }
+    });
     if ($('qsEnglish')) $('qsEnglish').click();
     mine.xlOff = false;
     save();

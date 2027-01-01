@@ -92,13 +92,14 @@ try {
       strip: vis('#xlation'),
       footer: vis('.site-footer'),
       markbar: vis('.markbar'),
+      buttons: [...document.querySelectorAll('button')].filter((e) => e.getClientRects().length).map((e) => e.id || e.className).join(),
       colour: getComputedStyle(w).color,
       bg: getComputedStyle(w).backgroundColor,
     };
   });
   ok(
-    'only the daf is printed: no controls, strip, footer or markup bar',
-    !r.controls && !r.strip && !r.footer && !r.markbar,
+    'only the daf is printed: no controls, strip, footer, markup bar or button',
+    !r.controls && !r.strip && !r.footer && !r.markbar && !r.buttons,
     JSON.stringify(r)
   );
   ok(

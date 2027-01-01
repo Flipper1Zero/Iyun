@@ -22,6 +22,7 @@
   function typing(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
   document.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey || typing(e.target)) return;
+    if (e.target.closest && e.target.closest('dialog[open], [aria-modal="true"], [role="dialog"]:not(.pn-card)')) return; // as the reader's other keys do
     if ((e.key === 't' || e.key === 'T') && xb) { e.preventDefault(); xb.click(); }
     // delete or backspace on the open select-words menu takes the highlight off those words
     if ((e.key === 'Delete' || e.key === 'Backspace') && document.querySelector('.sheet-menu .sm-dot-clear')) { e.preventDefault(); document.querySelector('.sheet-menu .sm-dot-clear').click(); }

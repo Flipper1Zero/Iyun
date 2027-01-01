@@ -157,7 +157,7 @@ body.svt-off .w.xl-arg:not(.xl-active) { box-shadow: none; }
 .xl-en, .xl-he { max-width: 72ch; margin-inline: auto !important; }
 
 /* lighter marks, more air: the gemara lines sit a little further apart, and a role or your own highlight is a band through the lower part of the letters (like a marker stroke), not a full box, so marks on two lines never touch and a long passage does not turn into a block of colour; the phrase being read and a search hit stay full height, so they still stand out */
-.col-main { line-height: 1.55; }
+:where(.daf:not(.tw-page)) .col-main { line-height: 1.55; } /* the traditional page is measured by its own line, looser it no longer has the shape of a printed page */
 @media screen {
   .w[data-cat] {
     background-color: transparent !important;

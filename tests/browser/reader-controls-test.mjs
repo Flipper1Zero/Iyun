@@ -84,7 +84,13 @@ try {
   ok('every fifth line has its number', nums.length > 2 && nums.every((n, i) => n === 5 * (i + 1)), nums.join());
   await page.selectOption('#ccXl', 'off');
   ok('the translation can be turned off', !(await page.isVisible('#xlation')) && (await page.getAttribute('#xlToggle', 'aria-pressed')) === 'false');
+  // choices saved before their controls left the screen
+  const hidden = ['punct', 'partCommas', 'showMargins', 'abbrevHelp', 'autoLearn'];
+  const flip = () => page.evaluate((ids) => ids.map((id) => document.getElementById(id)).filter((c) => c.checked !== c.defaultChecked).map((c) => c.id).join(), hidden);
+  await page.evaluate((ids) => ids.forEach((id) => { const c = document.getElementById(id); c.checked = !c.defaultChecked; c.dispatchEvent(new Event('change', { bubbles: true })); }), hidden);
+  const flipped = await flip();
   await page.click('#ccReset');
+  ok('reset also puts back the choices that have no control on the screen', flipped === hidden.join() && !(await flip()), flipped + ' then ' + (await flip()));
   ok('reset puts all of it back', (await size()) === before && !(await page.isChecked('#ccLines')) && (await page.isVisible('#xlation')));
 
   if (await closed(page)) await page.click('#controlToggle'); // the reset presses buttons outside the card, which closes it
@@ -247,6 +253,24 @@ try {
     })(),
   ]);
   ok('no page errors', errors.length === 0, errors.join(' | '));
+  {
+    console.log('Hebrew names and the focus');
+    const { ctx, page } = await open({ width: 1440, height: 900 }, { locale: 'he-IL' });
+    await page.evaluate(() => window.IYUN_I18N && window.IYUN_I18N.set && window.IYUN_I18N.set('he'));
+    await page.evaluate(() => localStorage.setItem('iyun.ui.lang', 'he'));
+    await page.reload();
+    await page.waitForSelector('#colMain .w[data-key="g0"]');
+    const he = await page.evaluate(() => [document.getElementById('tbApps').title, document.querySelector('#tbAppsItem span').textContent, document.querySelector('#appsDrawer h2 span').textContent]);
+    ok('the study tools have their Hebrew name in the bar, the menu and the drawer', he.every((x) => x === 'כלי לימוד'), he.join());
+    await page.click('#tbMore');
+    await page.click('#tbNotes');
+    await page.waitForSelector('.pn-listcard');
+    await page.focus('.pn-listcard .pn-x');
+    await page.keyboard.press('Enter');
+    ok('closing the notes gives the focus back to the More button', (await page.evaluate(() => document.activeElement.id)) === 'tbMore', await page.evaluate(() => document.activeElement.id));
+    await ctx.close();
+  }
+
 } finally {
   await browser.close();
   srv.kill();

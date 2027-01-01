@@ -161,14 +161,26 @@
     if (text != null) e.textContent = text;
     return e;
   }
+  var back = null;
+  // what the focus goes back to when the note or the list closes, a row of the More menu or of the card may be out of sight by then, so its button stands in for it
+  function rememberOpener() {
+    var a = document.activeElement;
+    if (a && (!card || !card.contains(a)) && (!listCard || !listCard.contains(a))) back = a;
+  }
   function closeCards() {
+    var a = document.activeElement,
+      had = (card && card.contains(a)) || (listCard && listCard.contains(a));
     if (card) card.remove();
     if (listCard) listCard.remove();
     card = listCard = null;
+    if (!had || !back) return;
+    var to = back.closest('#tbMenu') ? document.getElementById('tbMore') : back.closest('#controlCenter') ? document.getElementById('controlToggle') : back;
+    if (to && to !== document.body && to.isConnected) to.focus({ preventScroll: true });
   }
 
   // editor for a new note (n.id missing) or an existing one
   function edit(n, quote) {
+    rememberOpener();
     closeCards();
     var opened = n.text || '';
     card = el('div', 'pn-card');
@@ -251,6 +263,7 @@
   }
 
   function showList() {
+    rememberOpener();
     closeCards();
     listCard = el('div', 'pn-card pn-listcard');
     listCard.setAttribute('role', 'dialog');
