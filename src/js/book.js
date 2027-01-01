@@ -35,6 +35,8 @@
     active = 0,
     picked = false, // true once the reader picks a line, so + sheet never adds line 1 by default
     words = [],
+    cursor = null, // the one word tab stops at
+    cursorAt = '',
     tool = '',
     armed = '',
     punct = '';
@@ -375,6 +377,7 @@
         history.replaceState(null, '', at);
       }
       segments = lines;
+      cursorAt = '';
       const openEnglish = lines.some((l) => l.en);
       active = 0;
       picked = false;
@@ -474,7 +477,8 @@
 
   // one span per word, with the verse number in front, marks and punctuation are stored per word under "segment:word" keys, so they are read here and applied to each word
   function render() {
-    const root = $('bookText');
+    const root = $('bookText'),
+      hadFocus = !!cursor && cursor === document.activeElement;
     root.replaceChildren();
     words = [];
     const marks = read(key('marks'), {}),
@@ -515,7 +519,42 @@
       root.append(row, document.createTextNode(' '));
     });
     root.style.fontSize = $('size').value + 'px';
+    cursor = null;
+    const at = words.find((w) => w.dataset.segment + ':' + w.dataset.word === cursorAt) || words[0];
+    if (!at) return;
+    setCursor(at);
+    // a frame later, b/c book-layout.js still moves the new lines into their rows and a moved word loses the focus
+    if (hadFocus) requestAnimationFrame(() => at.isConnected && document.activeElement === document.body && at.focus());
   }
+
+  // a section can have thousands of words, so tab stops once in the text and the arrows go on from there, only that word is called a button so a screen reader still reads the lines as text
+  function setCursor(w) {
+    if (w === cursor) return; // taking the tabindex off the focused word would drop the focus
+    if (cursor) {
+      cursor.removeAttribute('tabindex');
+      cursor.removeAttribute('role');
+    }
+    cursor = w;
+    cursorAt = w.dataset.segment + ':' + w.dataset.word;
+    w.tabIndex = 0;
+    w.setAttribute('role', 'button');
+  }
+  $('bookText').addEventListener('click', (e) => {
+    const w = e.target.closest('.word');
+    if (w && words.includes(w)) setCursor(w);
+  }, true);
+  $('bookText').addEventListener('keydown', (e) => {
+    if (e.target !== cursor || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const step = { ArrowLeft: 1, ArrowRight: -1 }[e.key];
+    if (!step && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    e.stopPropagation(); // on a word the arrows go by word, not by line
+    if (!step) return cursor.click();
+    const next = words[words.indexOf(cursor) + step];
+    if (!next) return;
+    setCursor(next);
+    next.focus();
+  });
 
   // with a tool armed, a click edits that word, otherwise the click just moves to its line
   function onWordClick(si, wi) {

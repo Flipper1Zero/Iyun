@@ -4,7 +4,8 @@
   var info = null,
     ready = null,
     shards = {},
-    card = null;
+    card = null,
+    opener = null; // the word the card was opened from with the keyboard
 
   // keep in step with keyNorm in scripts/build-lexicon.mjs
   function keyNorm(s) {
@@ -136,7 +137,10 @@
   function closeCard() {
     lookupGeneration++;
     clearTimeout(noneTimer);
+    var back = card && !card.hidden && card.contains(document.activeElement) ? opener : null;
+    opener = null;
     if (card) card.hidden = true;
+    if (back && back.isConnected) back.focus();
     document.body.classList.remove('lex-open');
   }
   // the card sits at the bottom of the window; if the word that was tapped is under it, the page is scrolled so the word is just above the card (the page gets room below for that while the card is open)
@@ -162,8 +166,11 @@
     card.hidden = true;
     document.body.appendChild(card);
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeCard();
-    });
+      if (e.key !== 'Escape') return;
+      // from inside the card escape closes only the card, not the panel behind it too
+      if (!card.hidden && card.contains(document.activeElement)) e.stopPropagation();
+      closeCard(); // also with no card yet, a word that is still loading must not open after this
+    }, true);
     return card;
   }
   var noneTimer = null;
@@ -321,12 +328,28 @@
   document.addEventListener('click', function (e) {
     var w = e.target && e.target.closest ? e.target.closest('.bk-he .word') : null;
     if (!w) return;
-    var shown = show(w);
+    var keyboard = e.detail === 0 && document.activeElement === w,
+      shown = show(w),
+      generation = lookupGeneration;
+    // the card was closed or another word opened meanwhile
+    function stale() {
+      return generation !== lookupGeneration;
+    }
+    // opened with the keyboard, the focus goes into the card, and closeCard gives it back to the word
+    function enter() {
+      var close = card && !card.hidden && card.querySelector('.lex-close');
+      if (stale() || !keyboard || !close || document.activeElement !== w) return;
+      opener = w;
+      close.focus();
+    }
+    shown.then(enter);
     // hebrew bible words also get a grammar part (oshb-card.js) once the dictionary part is in place
     if (window.IYUN_OSHB_CARD)
-      shown.then(function () {
-        return window.IYUN_OSHB_CARD.fill(card || ensureCard(), w);
-      });
+      shown
+        .then(function () {
+          return stale() || window.IYUN_OSHB_CARD.fill(card || ensureCard(), w, stale);
+        })
+        .then(enter);
   });
   window.IYUN_LEX = { lookup: lookup, show: show, keyNorm: keyNorm, close: closeCard };
 })();

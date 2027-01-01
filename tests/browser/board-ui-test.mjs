@@ -101,6 +101,40 @@ ok(
     return (await page.locator('#bd-srcs li').count()) === 1;
   })()
 );
+// two tabs with the same board
+{
+  const other = await ctx.newPage();
+  await other.goto(base + '/board.html');
+  const draw = async (p, x) => {
+    await p.bringToFront();
+    await p.evaluate(() => scrollTo(0, 0));
+    const r = await p.locator('#bd-canvas').boundingBox();
+    await p.mouse.move(r.x + x, r.y + 20);
+    await p.mouse.down();
+    await p.mouse.move(r.x + x + 40, r.y + 60);
+    await p.mouse.up();
+  };
+  await draw(page, 30);
+  await draw(other, 150);
+  ok('a stroke in a second tab does not remove the first', (await items()).length === 2, String((await items()).length));
+  await other.fill('#bd-src', 'Shabbat 2a');
+  await other.click('#bd-src-add');
+  await page.bringToFront();
+  ok('a text pinned in the other tab shows here', await page.waitForFunction(() => document.querySelectorAll('#bd-srcs li').length === 2, null, { timeout: 5000 }).then(() => true, () => false));
+  await page.click('#bd-srcs li:nth-child(2) button');
+  await page.click('#bd-undo');
+  ok('undo takes back the last stroke on the board, from either tab', (await items()).length === 1);
+  // a board that cannot be stored is kept on the page
+  await page.evaluate(() => { window.keepSet = Storage.prototype.setItem; Storage.prototype.setItem = function () { throw new DOMException('full', 'QuotaExceededError'); }; });
+  await draw(page, 200);
+  await draw(page, 240);
+  ok('a stroke that cannot be saved is said', /too large/.test(await page.textContent('#bd-msg')));
+  await page.evaluate(() => { Storage.prototype.setItem = window.keepSet; });
+  await draw(other, 20);
+  await draw(page, 260);
+  ok('and is saved with the next one that can be, next to what the other tab drew', (await items()).length === 5, String((await items()).length));
+  await other.close();
+}
 await page.click('#bd-srcs button');
 ok(
   'remove unpins it',
