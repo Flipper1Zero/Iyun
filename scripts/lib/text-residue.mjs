@@ -16,7 +16,11 @@ export function stripStuckNoteNumbers(s) {
     .replace(/(?<=[\p{Ll}\p{Script=Hebrew}]{2})(?<!(?:\bto|\bevery|Mishnah|Halakhah|Eterna))\d{1,3}(?![\d’'\p{L}]|[:–-]\d)/gu, '')
     .replace(/(?<=\p{Ll}{3}(?:\.|\]))\d{1,3}(?=”|$)|(?<=\p{Ll}{2}\])\d{1,3}(?=[ .,;])/gu, '');
 }
-export function stripFootnotes(s) {
+// the notes of the Ohr Sameach are his own glosses, printed under his text, not those of an editor, so they stay, in brackets where their star stands
+export const OWN_NOTES = /^Ohr Sameach on /;
+export const notesInLine = (s) => walkNotes(s, (note) => ' [' + note.trim() + '] ');
+export const stripFootnotes = (s) => walkNotes(s, () => '');
+function walkNotes(s, keep) {
   if (typeof s !== 'string' || s.indexOf('footnote') < 0) return s;
   const open = /<i class="footnote[^"]*">/g;
   const tag = /<(\/?)i(\s[^>]*)?>/gi;
@@ -31,6 +35,7 @@ export function stripFootnotes(s) {
       t;
     while (depth && (t = tag.exec(s))) depth += t[1] ? -1 : 1;
     pos = depth ? s.length : tag.lastIndex; // an unclosed note takes the rest of the line
+    out += keep(s.slice(m.index + m[0].length, depth ? pos : pos - 4));
     open.lastIndex = pos;
   }
   return (out + s.slice(pos)).replace(/<sup class="footnote-marker">[\s\S]*?<\/sup>/g, '');

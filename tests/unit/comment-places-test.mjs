@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { marksOf, commentPlaces, dafPlaces } from '../../scripts/lib/comment-places.mjs';
+import { marksOf, commentPlaces, dafPlaces, placesThrough } from '../../scripts/lib/comment-places.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 let n = 0;
 const ok = (name, value, detail = '') => { assert.ok(value, name + ': ' + detail); n++; console.log('  ✓ ' + name); };
@@ -26,6 +26,9 @@ is('nor do those with several marks on a line, numbered anew on each', commentPl
 is('a number that is only in the label', commentPlaces('Sma on ' + base, base, [['a', 'b', 'c']], marksOf([['<i data-commentator="Sma" data-label="1"></i><i data-commentator="Sma" data-label="2"></i>', '<i data-commentator="Sma" data-label="3"></i>']])), [[0, 0, 1]]);
 is('without marks a known one is shown by section', commentPlaces('Yachin on Mishnah Peah', 'Mishnah Peah', [['a']], undefined), 'section');
 is('and an unknown one is left alone', commentPlaces('Bartenura on Mishnah Peah', 'Mishnah Peah', [['a']], undefined), null);
+
+is('a commentary on the Taz stands where the Taz stands', placesThrough([['a', 'b', 'c'], ['d']], marksOf([['x ' + mark('Nek', 1), 'y', 'z ' + mark('Nek', 3)]]).get('Nek'), [[0, 0, 4]]), [[0, null, 4], [null]]);
+is('without places of the Taz it is left to the other rules', placesThrough([['a']], marksOf([[mark('Nek', 1)]]).get('Nek'), 'section'), null);
 
 const letters = (...x) => x.map((l) => '<i data-commentator="Mishnah Berurah" data-label="' + l + '"></i>').join(''), oc0 = 'Shulchan Arukh, Orach Chayim';
 const lettered = marksOf([[letters('(א)'), letters('ב', 'ג')], [letters('א')]]);
@@ -78,7 +81,16 @@ if (fs.existsSync(file)) {
   for (const [t, size, least, times] of [['Chok Yaakov on ' + oc, 700, 0.6], ['Eshel Avraham on ' + oc, 250, 0.6, 2], ['Peleti on ' + yd, 450, 0.5], ['Torat HaShlamim on ' + yd, 200, 0.5]]) measured(t, compare(t, t.slice(t.indexOf(' on ') + 4)), least, size, times);
   measured('Urim VeTumim, Urim', compare('Urim VeTumim, Urim', cm), 0.5);
   ok('the Urim and the Yad Avraham are offered although their titles do not name the text', names.commentaries[cm].includes('Urim VeTumim, Urim') && names.commentaries[yd].includes('Yad Avraham on Shulchan Arukh, Yoreh Deah'));
-  ok('those without marks are shown by section', ['Eliyah Rabbah on ' + oc, 'Levushei Serad on ' + oc, 'Dagul MeRevava on ' + oc, 'Netiv Chayim on ' + oc, 'Yad Ephraim on ' + oc, 'Yad Ephraim on ' + yd, 'Nekudot HaKesef on ' + yd, 'Tiferet Yisrael on ' + yd, 'Beit Meir on ' + eh, 'Ezer MiKodesh on ' + eh, 'Yad Avraham on Shulchan Arukh, Yoreh Deah'].every((t) => book(t).at === 'section'));
+  {
+    const rec = book('Nekudot HaKesef on ' + yd), all = sections(rec.he).flatMap((c, i) => c.map((x, k) => [String(x).replace(/<[^>]*>/g, '').slice(0, 40), rec.at[i][k], i, k]));
+    const taz = book('Turei Zahav on ' + yd).at;
+    // most name the comment of the Taz they are on, which checks the mark
+    const number = (x) => [...x.replace(/[^א-ת]/g, '')].reduce((sum, l) => { const k = 'אבגדהוזחטיכלמנסעפצק'.indexOf(l); return sum + (k < 9 ? k + 1 : k < 18 ? (k - 8) * 10 : 100); }, 0);
+    const named = all.map(([head, line, i]) => [/^\s*\((?:שם )?ס"ק ([א-ק"']{1,5})\)/.exec(head)?.[1], line, i]).filter(([n, line]) => n && line !== null);
+    const right = named.filter(([n, line, i]) => taz[i][number(n) - 1] === line);
+    ok('the Nekudot HaKesef stands where the Taz it names stands', all.filter((x) => x[1] !== null).length >= 530 && named.length > 100 && right.length === named.length, right.length + ' of ' + named.length);
+  }
+  ok('those without marks are shown by section', ['Eliyah Rabbah on ' + oc, 'Levushei Serad on ' + oc, 'Dagul MeRevava on ' + oc, 'Netiv Chayim on ' + oc, 'Yad Ephraim on ' + oc, 'Yad Ephraim on ' + yd, 'Tiferet Yisrael on ' + yd, 'Beit Meir on ' + eh, 'Ezer MiKodesh on ' + eh, 'Yad Avraham on Shulchan Arukh, Yoreh Deah'].every((t) => book(t).at === 'section'));
   for (const [t, b, size] of [['Turei Zahav', eh, 1200], ['Turei Zahav', yd], ['Siftei Kohen', cm]]) measured(t + ' on ' + b, compare(t + ' on ' + b, b), 0.6, size); // the Taz on Even HaEzer has 1,359 comments
   ok('the last comments of Beit Shmuel 90 stand on their lines', book('Beit Shmuel').at[89].slice(40, 48).join() + ' ' + (book('Beit Shmuel').at[89][68] === 19) === '9,10,10,10,11,12,12,12 true', book('Beit Shmuel').at[89].join());
   ok('the Taz on Choshen Mishpat has no marks and is shown by section', book('Turei Zahav on ' + cm).at === 'section');

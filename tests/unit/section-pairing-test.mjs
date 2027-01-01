@@ -43,6 +43,11 @@ assert.equal(S(['a', 'b'], ['A']), null);
 const divided = S([['a1', '', 'a3'], [], ['c1', 'c2']], [['A1', '', ''], [], ['', 'C2']]);
 assert.deepEqual(divided, [0, 2, 2, 4]);
 assert.deepEqual(['1', '1:2', '3', '3:2', '3:9'].map((x) => lib.lineOf(divided, x)), [1, 2, 3, 4, 3]);
+// each line knows its halachah and its place in it, also when one side is missing
+const L = (h, e) => JSON.parse(JSON.stringify(lib.places(h, e)));
+assert.deepEqual(L([['a1', '', 'a3'], [], ['c1', 'c2']], [['A1', '', ''], [], ['', 'C2']]), [[0, 0], [0, 2], [2, 0], [2, 1]]);
+assert.deepEqual(L([['a1', '', 'a3'], ['b1']], undefined), [[0, 0], [0, 2], [1, 0]]);
+assert.deepEqual(L(['a', '', 'c'], ['A', 'B', 'C']), [[0], [1], [2]]);
 // no such halachah, an empty one, a chapter that is not divided, and text that is no halachah
 assert.deepEqual(['4', '0', '2', '', 'x', '1:2:3'].map((x) => lib.lineOf(divided, x)), [0, 0, 0, 0, 0, 0]);
 assert.equal(lib.lineOf(null, '1'), 0);
