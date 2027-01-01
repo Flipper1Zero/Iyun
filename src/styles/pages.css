@@ -1438,3 +1438,135 @@ body.iy.study-chavruta main,
 body.iy.page .page-main.fills-later {
   min-height: 100vh;
 }
+
+
+/* Notes workspace: a quiet overview above the existing, data-backed editors. */
+body.iy.page.study-notes .study-workspace-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 7px;
+  max-width: none;
+  margin: 22px 0 18px;
+  padding: 9px 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+body.iy.page.study-notes .study-workspace-nav a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+body.iy.page.study-notes .study-workspace-nav a:hover,
+body.iy.page.study-notes .study-workspace-nav a:focus-visible {
+  color: var(--ink);
+  border-color: var(--accent);
+  outline-offset: 3px;
+}
+.notes-overview {
+  max-width: none !important;
+  margin: 0 0 28px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.notes-overview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.notes-overview-heading h2 {
+  margin: 0 0 4px !important;
+  font-size: 24px !important;
+}
+.notes-overview-heading p {
+  margin: 0;
+}
+.notes-overview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.notes-overview-actions .btn {
+  min-height: 40px;
+}
+.notes-overview-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+.notes-overview-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.notes-overview-metric strong {
+  color: var(--ink);
+  font: 600 25px/1.2 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.notes-overview-metric span {
+  color: var(--muted);
+  font-size: 12px;
+}
+body.iy.page.study-notes #list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+}
+body.iy.page.study-notes #list > .card {
+  min-width: 0;
+}
+body.iy.page.study-notes #list textarea {
+  min-height: 112px;
+}
+@media (max-width: 760px) {
+  body.iy.page.study-notes #list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .notes-overview {
+    padding: 16px;
+  }
+  .notes-overview-heading {
+    align-items: flex-start;
+  }
+  .notes-overview-actions {
+    width: 100%;
+  }
+}
+@media (max-width: 420px) {
+  .notes-overview-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .notes-overview-metric {
+    padding: 10px 8px;
+  }
+  .notes-overview-metric strong {
+    font-size: 21px;
+  }
+  .notes-overview-metric span {
+    font-size: 11px;
+  }
+}
