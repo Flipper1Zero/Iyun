@@ -1,9 +1,6 @@
 // link and label helpers shared by the home page and both readers
 (function () {
   'use strict';
-  // the daf reader's library button is a real button, in the book reader it is a link and needs nothing here
-  const toggle = document.querySelector('button#readerMenuToggle');
-  if (toggle) toggle.addEventListener('click', () => { location.href = 'index.html#library=Talmud'; });
   const lib = window.IYUN_LIB;
   if (!lib) return;
   const parashot = [
@@ -216,6 +213,11 @@
     }
     return parts;
   }
+
+  // the daf reader's library button is a real button, in the book reader it is a link and needs nothing here
+  // the unit tests run this file without a page
+  const toggle = typeof document !== 'undefined' && document.querySelector('button#readerMenuToggle');
+  if (toggle) toggle.addEventListener('click', () => { location.href = 'index.html#library=Talmud'; });
 
   window.IYUN_NAV = { href, detail, perekGroupsFromDapim, fillVolume, partsOf };
 })();
