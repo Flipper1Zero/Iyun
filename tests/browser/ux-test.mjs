@@ -717,7 +717,7 @@ try {
       'Copy both puts the Hebrew, the English and where they are from on the clipboard',
       /[\u05d0-\u05ea]/.test(clip) &&
         /[A-Za-z]{4}/.test(clip.split('— ')[0]) &&
-        /— .*2a.*gemara\.html\?tractate=Berakhot/.test(clip),
+        /— .*2a.*\/gemara\?tractate=Berakhot/.test(clip),
       clip.slice(0, 200)
     );
     await select();
@@ -1195,7 +1195,7 @@ try {
     const copied = await page.evaluate(() => window.__copied);
     ok(
       'the copied Hebrew carries its source and a link',
-      /Genesis|Bereishit/.test(copied) && /book\.html\?/.test(copied) && /1:1/.test(copied),
+      /Genesis|Bereishit/.test(copied) && /\/book\?/.test(copied) && /1:1/.test(copied),
       copied.slice(-160)
     );
     await page.evaluate(() => {
