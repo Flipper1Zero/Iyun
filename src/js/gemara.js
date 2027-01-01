@@ -1864,8 +1864,10 @@
         title = 'This wording was signed off with the rest of the markup on this daf.';
         cls = 'xl-prov xl-prov-ok';
       } else {
-        // no draft label over the english, the owner asked for none in the reader
-        return;
+        // the wording written with the markup is named as iyun's own, with no draft label, the owner asked for none in the reader
+        text = 'Iyun translation';
+        title = 'Written for Iyun to go with the argument map of this daf.';
+        cls = 'xl-prov xl-prov-iyun';
       }
     } else {
       // the edition credit lives on the about page and in the daf footer, the strip only says what the wording is
