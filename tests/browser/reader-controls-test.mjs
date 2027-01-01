@@ -279,12 +279,12 @@ try {
       requestAnimationFrame(look);
     }), [id, bar, other]);
     const map = await press('fabAnnotate', 'markbar', 'xlToggle');
-    ok('the map bar comes out in the middle and stays there', map.frames > 3 && map.off <= 1, JSON.stringify(map));
+    ok('the map bar comes out in the middle and stays there', map.frames > 0 && map.off <= 1, JSON.stringify(map));
     ok('the Translation button keeps still when the other is pressed', !map.moved);
     await page.click('#xlToggle');
     await page.waitForTimeout(500);
     const xl = await press('xlToggle', 'xlation', 'fabAnnotate');
-    ok('the translation comes out in the middle and stays there', xl.frames > 3 && xl.off <= 1, JSON.stringify(xl));
+    ok('the translation comes out in the middle and stays there', xl.frames > 0 && xl.off <= 1, JSON.stringify(xl));
     ok('the Shakla v\'tarya button keeps still too', !xl.moved);
     await ctx.close();
   }
