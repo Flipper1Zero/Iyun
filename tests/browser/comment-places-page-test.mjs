@@ -94,6 +94,16 @@ try {
   const tamid = flat(sections('Chidushei Agadot on Tamid')[53]);
   await show(tamid.length);
   ok('Tamid, which begins on 25b, too', tamid.length > 1 && (await drawn()).join() === tamid.join(), String(tamid.length));
+  // a chapter of the yerushalmi is divided by halachah, line 2 of the chapter is the first or second line of a halachah and not halachah 2
+  const pm = 'Penei Moshe on Jerusalem Talmud Berakhot', yer = book('Jerusalem Talmud Berakhot').he[0], want = book(pm).he[0];
+  await open('Jerusalem Talmud Berakhot', 'Talmud', '1', pm);
+  const spots = yer.flatMap((h, i) => h.flatMap((x, k) => (x ? [[i, k]] : [])));
+  for (const line of [0, 1, 2, 10, spots.length - 1]) {
+    const [h, k] = spots[line], mineHere = flat(want[h]?.[k] || []);
+    await page.evaluate((n) => document.querySelectorAll('#bookText .verse, .verse')[n].click(), line);
+    await show(mineHere.length);
+    ok('line ' + (line + 1) + ' of the Yerushalmi has the Penei Moshe of its own place, ' + mineHere.length, (await drawn()).join() === mineHere.join(), (await drawn()).join().slice(0, 90));
+  }
   ok('no script errors', !errors.length, errors.join(' | '));
 } finally {
   await browser?.close();

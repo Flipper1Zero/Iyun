@@ -187,7 +187,7 @@
     // he and en follow the same slots as pairs, so line N is the same line for the reader, a cite, a reference check and a preview. a side with no text at all stays empty
     const he = pairs.some((p) => p.he) ? pairs.map((p) => p.he) : [],
       en = pairs.some((p) => p.en) ? pairs.map((p) => p.en) : [];
-    return { he, en, pairs, starts: lib.starts(heNode, enNode) };
+    return { he, en, pairs, starts: lib.starts(heNode, enNode), places: lib.places(heNode, enNode) };
   };
   // lines of the two sides paired by their place in the source, a slot empty on one side is paired with the other side's line instead of shifting everything after it, slots empty on both sides are dropped
   lib.pair = function (h, e, out = []) {
@@ -205,6 +205,22 @@
       const hs = typeof h === 'string' ? h : '',
         es = typeof e === 'string' ? e : '';
       if (hs || es) out.push({ he: hs, en: es });
+    }
+    return out;
+  };
+  // where each line of lib.pair stands in its chapter, [2, 0] for the first line of the third halachah. a commentary is divided the same way, so its comments are found by this and not by the count of lines
+  lib.places = function (h, e, path = [], out = []) {
+    const leaves = (v, p, list) => {
+      if (Array.isArray(v)) v.forEach((x, i) => leaves(x, [...p, i], list));
+      else if (typeof v === 'string' && v) list.push(p);
+      return list;
+    };
+    if (Array.isArray(h) && Array.isArray(e)) {
+      for (let i = 0, n = Math.max(h.length, e.length); i < n; i++) lib.places(h[i], e[i], [...path, i], out);
+    } else {
+      const a = leaves(h, path, []),
+        b = leaves(e, path, []);
+      out.push(...(a.length >= b.length ? a : b));
     }
     return out;
   };
@@ -255,7 +271,9 @@
   lib.licenseText = function (v, fallback) {
     if (!v) return fallback;
     const l = !v.license || /^unknown$/i.test(v.license) ? 'license not stated' : v.license;
-    return v.title + ' (' + l + ')';
+    // a part from another edition under its own license is named too, a BY license asks for it
+    const others = (v.parts || []).slice(1).filter((p) => /BY/.test(p.license || '') && p.license !== v.parts[0].license);
+    return v.title + ' (' + l + ')' + (others.length ? ', with ' + others.map((p) => p.title + (/wikisource\.org/.test(p.source || '') ? ', Wikisource' : '') + ' (' + p.license + ')').join(', ') : '');
   };
   // daily calendar (built from open data): daf yomi by date, weekly parasha by saturday
   lib.calendar = async function () {

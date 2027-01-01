@@ -10,6 +10,7 @@ const BY_SECTION = [
   /^(Kaf HaChayim|Rabbi Akiva Eiger|Chokhmat Shlomo|Haggahot Imrei Barukh|Kessef HaKodashim|Mateh Yehonatan|Chatam Sofer) on Shulchan Arukh, /,
   /^Turei Zahav on Shulchan Arukh, Choshen Mishpat$/,
   /^(Eliyah Rabbah|Levushei Serad|Dagul MeRevava|Netiv Chayim|Yad Ephraim|Yad Avraham|Nekudot HaKesef|Tiferet Yisrael|Beit Meir|Ezer MiKodesh) on Shulchan Arukh, /,
+  /^Migdal Oz on Mishneh Torah, /, // in its file one comment in five stands on another halachah than the one it quotes
   /^Beur HaRadal on Pirkei DeRabbi Eliezer$/,
   /^Notes and Corrections on Midrash Lekach Tov on Esther$/,
   /^Notes by Rabbi Yehoshua Hartman on /,
@@ -102,6 +103,15 @@ export function commentPlaces(title, base, he, marks) {
     if (all && placed >= all / 2 && beyond <= all / 50) return places;
   }
   return BY_SECTION.some((x) => x.test(title)) ? 'section' : null;
+}
+
+// a commentary on another commentary stands where that one stands. the Nekudot HaKesef is marked in the Taz with the number of each of its comments
+// those on the Shach or on a gloss have no mark there and get no place
+export const THROUGH = { "Nekudot HaKesef on Shulchan Arukh, Yoreh De'ah": ["Turei Zahav on Shulchan Arukh, Yoreh De'ah", 'Nekudot HaKesef'] };
+export function placesThrough(he, found, placesOfOther) {
+  const list = sections(he);
+  if (!list || !found || !Array.isArray(placesOfOther)) return null;
+  return list.map((node, s) => (Array.isArray(node) ? node : []).map((c, k) => placesOfOther[s]?.[found[s]?.at[k]] ?? null));
 }
 
 // the outline labels every list on the Talmud by daf, also a book by chapter, whose third chapter would then stand on 2a

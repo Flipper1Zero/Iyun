@@ -328,8 +328,9 @@
     body.appendChild(el('p', 'comment-note', 'Loading…'));
     var seg = B.active,
       title = sel.value, section = B.section;
-    lib.commentaryChapter(title, item.i).then(
-      function (rec) {
+    Promise.all([lib.commentaryChapter(title, item.i), lib.section(B.rec, item)]).then(
+      function (both) {
+        var rec = both[0], place = both[1].places[seg] || [seg];
         if (title !== sel.value || seg !== B.active || section !== B.section || panel.hidden) return;
         body.replaceChildren();
         var heNode = rec.he,
@@ -345,7 +346,7 @@
         // these count their comments through the section, so entry 3 is not the one on line 3 (scripts/lib/comment-places.mjs)
         var whole = rec.at === 'section', placed = Array.isArray(rec.at);
         function pick(node, line) {
-          return whole ? node : placed ? (node || []).filter(function (_, k) { return (rec.at[k] == null ? null : rec.at[k]) === line; }) : node && node[seg];
+          return whole ? node : placed ? (node || []).filter(function (_, k) { return (rec.at[k] == null ? null : rec.at[k]) === line; }) : place.reduce(function (n, i) { return Array.isArray(n) ? n[i] : undefined; }, node);
         }
         var pairs = lib.pair(pick(heNode, seg), pick(enNode, seg));
         body.appendChild(el('h3', 'comment-ref', commentatorName(title) + ' on ' + (whole ? B.displayName + ' ' + section : citeLabel())));

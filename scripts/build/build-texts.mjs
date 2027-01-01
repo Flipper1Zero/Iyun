@@ -13,10 +13,10 @@ import { findEdition, statedLicense } from '../lib/edition-lookup.mjs';
 import { choosePinnedHebrew, validatePinnedHebrew } from './library-edition-pins.mjs';
 import { repairEntries, buildRepair } from '../lib/edition-repair.mjs';
 import { expandCollectionChildren, getUnavailableReason } from '../lib/collection-children.mjs';
-import { marksOf, commentPlaces, dafPlaces, UNNAMED_BASE } from '../lib/comment-places.mjs';
+import { marksOf, commentPlaces, dafPlaces, placesThrough, THROUGH, UNNAMED_BASE } from '../lib/comment-places.mjs';
 import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
 import { drawingsOf } from '../lib/drawings.mjs';
-import { stripHtmlResidue, stripFootnotes, stripStuckNoteNumbers } from '../lib/text-residue.mjs';
+import { stripHtmlResidue, stripFootnotes, stripStuckNoteNumbers, notesInLine, OWN_NOTES } from '../lib/text-residue.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const alignmentBaseline = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'alignment-baseline.json'), 'utf8')).books || {};
 const args = Object.fromEntries(
@@ -136,6 +136,7 @@ function clean(s) {
   );
 }
 const mapStrings = (v, f) => (Array.isArray(v) ? v.map((x) => mapStrings(x, f)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, mapStrings(x, f)])) : f(v));
+const ownNotes = (title, v) => (OWN_NOTES.test(title) ? mapStrings(v, notesInLine) : v);
 // cleans every string in a nested text structure, keeping its shape
 function cleanAll(v) {
   if (typeof v === 'string') return clean(v);
@@ -487,7 +488,7 @@ async function loadHebrew(entry, rec) {
   if (pinned) {
     const j = await fetchCached(pinned.json_url);
     rec.heV = validatePinnedHebrew(rec.title, j);
-    rec.he = cleanAll(j.text);
+    rec.he = cleanAll(ownNotes(rec.title, j.text));
     keepDrawings(rec, 'he', j.text);
     noteMarks(rec.title, j.text);
     rec.heTitle = j.heTitle || '';
@@ -498,7 +499,7 @@ async function loadHebrew(entry, rec) {
     const repair = REPAIRS[rec.title], files = [];
     for (const e of repairEntries(rec.title, repair, entry.he)) files.push(await fetchCached(e.json_url));
     const built = buildRepair(rec.title, repair, files);
-    rec.he = cleanAll(built.text);
+    rec.he = cleanAll(ownNotes(rec.title, built.text));
     keepDrawings(rec, 'he', built.text);
     noteMarks(rec.title, built.text);
     rec.heTitle = files[0].heTitle || '';
@@ -509,7 +510,7 @@ async function loadHebrew(entry, rec) {
   if (merged) {
     const j = await fetchCached(merged.json_url);
     if (j) {
-      rec.he = cleanAll(j.text);
+      rec.he = cleanAll(ownNotes(rec.title, j.text));
       keepDrawings(rec, 'he', j.text);
     noteMarks(rec.title, j.text);
       rec.heTitle = j.heTitle || '';
@@ -541,7 +542,7 @@ async function loadHebrew(entry, rec) {
   if (!v) return;
   const j = await fetchCached(v.json_url);
   if (!j) return;
-  rec.he = cleanAll(j.text);
+  rec.he = cleanAll(ownNotes(rec.title, j.text));
   keepDrawings(rec, 'he', j.text);
     noteMarks(rec.title, j.text);
   rec.heTitle = j.heTitle || '';
@@ -696,7 +697,8 @@ async function buildBook(title) {
     schema?.schema?.addressTypes?.[0] || (rec.categories.includes('Talmud') ? 'Talmud' : '');
   rec.outline = outlineOf(rec.he, rec.en, rec.addr === 'Talmud');
   let body = JSON.stringify(rec);
-  if (body.length > 18e6 && rec.he && !Array.isArray(rec.he)) {
+  // the limit is in bytes and a Hebrew letter takes two, the Beit Yosef is 16 million letters and 30 million bytes
+  if ((body.length > 18e6 || Buffer.byteLength(body) > 24e6) && rec.he && !Array.isArray(rec.he)) {
     splitIntoParts(rec, title);
     body = JSON.stringify(rec);
   }
@@ -757,6 +759,12 @@ for (const [base, list] of Object.entries(commentaries)) {
     fs.writeFileSync(file, JSON.stringify({ ...rec, at }));
     placedBooks++;
   }
+}
+for (const [t, [other, who]] of Object.entries(THROUGH)) {
+  if (!built[t] || !built[other]) continue;
+  const read = (x) => JSON.parse(fs.readFileSync(path.join(outDir, 'b', built[x] + '.json'), 'utf8'));
+  const rec = read(t), at = placesThrough(rec.he, marks.get(other)?.get(who), read(other).at);
+  if (at) fs.writeFileSync(path.join(outDir, 'b', built[t] + '.json'), JSON.stringify({ ...rec, at }));
 }
 console.log('commentaries numbered through the section', placedBooks);
 // readable aliases, 'genesis' maps to the hashed file name, so the site can link to texts/b/genesis.json
