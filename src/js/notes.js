@@ -380,9 +380,10 @@
     $('count').textContent = notes.length
       ? (shown.length!==notes.length ? shown.length + ' of ' : '') + plural(notes.length, 'note')
       : '';
-    $('empty').hidden = notes.length > 0;
-    // nothing to add to a sheet until there is a note (ml-64)
-    $('addSelected').parentElement.hidden = !notes.length;
+    $('empty').hidden = shown.length > 0;
+    $('empty').textContent = notes.length ? 'No notes match this search or filter.' : 'No notes yet. Write one in the reader and it will appear here.';
+    // Keep the source-sheet action out of sight until at least one note is selected.
+    $('addSelected').parentElement.hidden = !shown.some(function (n) { return !!selected[n.key]; });
     shown.forEach(function (n) {
       list.appendChild(noteCard(n));
     });
