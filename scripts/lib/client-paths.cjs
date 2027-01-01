@@ -15,6 +15,7 @@ const styleFiles = Object.freeze([
   'iyun.css',
   'lexicon.css',
   'pages.css',
+  'notes-workspace.css',
   'phrase-notes.css',
   'reader-iy.css',
   'reader-library.css',
