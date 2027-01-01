@@ -457,6 +457,8 @@ try {
       'the status says the hits are across the Talmud',
       /across the Talmud/.test(await page.textContent('#searchStatus'))
     );
+    // as in the home search below, axe reads half-faded colours as low contrast
+    await page.waitForTimeout(800);
     ok(
       'axe finds no serious problems in the open search',
       (await axeProblems(page, '#searchOverlay')).length === 0,
