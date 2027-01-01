@@ -903,7 +903,7 @@
   }
   $('wrShare').addEventListener('click', function () {
     encodeDoc().then(function (code) {
-      var url = location.origin + '/write.html#d=' + code;
+      var url = location.origin + '/write#d=' + code;
       if (url.length > 8000) {
         status('This sheet is too long for a link. Use Save file and send the file.');
         return;

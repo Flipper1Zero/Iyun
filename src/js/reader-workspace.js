@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   // The guided reader uses its own temporary exercises, never the ordinary saved tools.
-  if (new URLSearchParams(location.search).get('tour') === '1' && /\/gemara\.html$/.test(location.pathname)) return;
+  if (new URLSearchParams(location.search).get('tour') === '1' && /\/gemara(\.html)?$/.test(location.pathname)) return;
   var panel = document.getElementById('controlCenter') || document.getElementById('controls');
   var apps = document.getElementById('appsList');
   if (!panel || !apps) return;

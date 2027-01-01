@@ -409,7 +409,7 @@ try {
   await p.click('#readerMenuToggle');
   await p.waitForSelector('#library:not([hidden])');
   await p.waitForSelector('#libraryTabs .active');
-  ok('the book reader opens the library page on the shelf of this book', /index\.html#library=Tana/.test(p.url()) && (await p.textContent('#libraryTabs .active')) === 'Tanach', p.url());
+  ok('the book reader opens the library page on the shelf of this book', /\/#library=Tana/.test(p.url()) && (await p.textContent('#libraryTabs .active')) === 'Tanach', p.url());
   await p.screenshot({ path: path.join(shots, 'book-library.png') });
   await p.keyboard.press('Escape');
   await p.waitForSelector('#bookText');

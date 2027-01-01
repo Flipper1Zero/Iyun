@@ -845,6 +845,36 @@ try {
     await ctx.close();
   }
 
+  console.log('No address shows .html');
+  {
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 800 } });
+    const page = await ctx.newPage();
+    for (const [from, to] of [['/index.html', '/'], ['/tools.html', '/tools'], ['/limud-yomi', '/limud-yomi'], ['/book.html?name=Genesis&category=Tanakh&ref=1', '/book?name=Genesis&category=Tanakh&ref=1'], ['/gemara.html?tractate=Shabbat&daf=21b', '/gemara?tractate=Shabbat&daf=21b'], ['/notes.html#sheet', '/notes#sheet']]) {
+      await page.goto(BASE + from);
+      await page.waitForTimeout(700);
+      const at = page.url().slice(BASE.length);
+      ok(from + ' is shown as ' + to, at === to || (at.startsWith(to) && !at.includes('.html')), at);
+    }
+    const scripts = new URL('../../src/js/', import.meta.url);
+    const named = fs.readdirSync(scripts).filter((f) => /(replace|push)State\([^\n]*\.html'/.test(fs.readFileSync(new URL(f, scripts), 'utf8')));
+    ok('no script puts a page file in the address bar', !named.length, named.join(' '));
+    await page.goto(BASE + '/tools');
+    ok('the page keeps its place in the menu', (await page.locator('.nav a[aria-current=page]').textContent()) === 'Study tools');
+    await page.hover('a.tool');
+    ok('a link under the pointer shows the short address', (await page.locator('a.tool').first().getAttribute('href')).startsWith('gemara?'));
+    await page.click('main a[href*="plans"]');
+    await page.waitForURL(BASE + '/plans');
+    await page.click('.iy-head a[href*="#library"]');
+    await page.waitForSelector('#library:not([hidden])');
+    ok('the library opens at a short address', page.url() === BASE + '/#library', page.url());
+    await page.goto(BASE + '/compare.html?a=' + encodeURIComponent('gemara.html?tractate=Shabbat&daf=21b'));
+    await page.waitForFunction(() => document.getElementById('frameA').contentWindow.location.href.includes('daf=21b'));
+    await page.waitForTimeout(1000);
+    ok('an old compare link opens and is shown short', page.url().includes('/compare?a=gemara%3F') && !page.url().includes('.html'), page.url());
+    ok('saved links keep the form the data has always had', await page.evaluate(() => window.IYUN_ADDRESS.file('/gemara') === 'gemara.html' && window.IYUN_ADDRESS.clean('https://example.test/a.html') === 'https://example.test/a.html'));
+    await ctx.close();
+  }
+
   console.log('A light theme is light on every page');
   {
     const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 800 } });
@@ -1367,7 +1397,7 @@ try {
     await page.waitForTimeout(5000);
     const frame = page
       .frames()
-      .find((f) => /\/gemara\.html/.test(f.url()) && !/compare/.test(f.url()));
+      .find((f) => /\/gemara(\.html)?\?/.test(f.url()) && !/compare/.test(f.url()));
     const hit = await frame.evaluate(() => {
       const tab = document.querySelector('.pane-tab');
       if (!tab) return 'no tabs';

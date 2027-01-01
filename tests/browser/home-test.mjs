@@ -77,12 +77,12 @@ try {
   ok('desktop tour browses the actual library', await desktop.locator('#libraryTabs button.active').textContent() === 'Talmud');
   await desktop.locator('#iyunTour .tour-next').click();
   await desktop.locator('#iyunTour .tour-next').click();
-  await desktop.waitForURL(/gemara\.html/);
+  await desktop.waitForURL(/\/gemara\?/);
   await desktop.waitForFunction(() => !document.querySelector('#iyunTour .tour-next')?.disabled);
   for(let i=0;i<6;i++) await desktop.locator('#iyunTour .tour-next').click();
   ok('desktop student completes reader tour', /Ready to learn/.test(await desktop.locator('#tourTitle').textContent()));
   await desktop.locator('#iyunTour .tour-next').click();
-  await desktop.waitForURL(/index\.html$/);
+  await desktop.waitForURL(/:\d+\/$/);
   await desktop.close();
   const demo = await ctx.newPage();
   await demo.setViewportSize({width:390,height:844});
@@ -92,7 +92,7 @@ try {
   await demo.goto(BASE + '/index.html?tour=1&step=5&role=rebbe');
   const before = await snapshot();
   await demo.locator('#iyunTour .tour-next').click();
-  await demo.waitForURL(/gemara\.html/);
+  await demo.waitForURL(/\/gemara\?/);
   await demo.waitForSelector('#colMain .w');
   await demo.waitForFunction(() => !document.querySelector('#iyunTour .tour-next')?.disabled);
   ok('tour opens actual Gemara in phone view', await demo.locator('#iyunTour').isVisible());
@@ -132,7 +132,7 @@ try {
   ok('teacher tour ending', await demo.locator('#tourTitle').textContent() === 'Ready to teach');
   ok('demo leaves real study storage unchanged', JSON.stringify(before) === JSON.stringify(await snapshot()));
   await demo.locator('#iyunTour .tour-next').click();
-  await demo.waitForURL(/index\.html$/);
+  await demo.waitForURL(/:\d+\/$/);
   ok('finish returns to normal home without reopening tour', await demo.locator('#iyunTour').count() === 0);
   ok('no errors during demo', demoErrors.length === 0, demoErrors.join(' | '));
   await demo.close();
@@ -319,7 +319,7 @@ try {
   await page.click('#readerMenuToggle');
   await page.waitForSelector('#library:not([hidden])');
   await page.waitForSelector('#libraryTabs .active');
-  ok('the library page opens on the Chassidus shelf of this book', /index\.html#library=Chasidut$/.test(page.url()) && (await activeTab()) === 'Chassidus', await activeTab());
+  ok('the library page opens on the Chassidus shelf of this book', /\/#library=Chasidut$/.test(page.url()) && (await activeTab()) === 'Chassidus', await activeTab());
   await page.locator('#library .book-button').filter({hasText:/Likutei Amarim|Tanya/}).first().click();
   const section = page.locator('#libraryBody a[aria-label*="Part I;"][aria-label$=", 46"]').first();
   await section.waitFor();
@@ -329,7 +329,7 @@ try {
   await page.click('#readerMenuToggle');
   await page.waitForSelector('#library:not([hidden])');
   await page.waitForSelector('#libraryTabs .active');
-  ok('the library page opens on the Talmud shelf from the daf', page.url().includes('index.html#library=Talmud') && (await activeTab()) === 'Talmud', await activeTab());
+  ok('the library page opens on the Talmud shelf from the daf', page.url().includes('/#library=Talmud') && (await activeTab()) === 'Talmud', await activeTab());
   // ml-62: the mishneh torah folder lists its volumes under the fourteen books, by their own names with the hebrew beside them, and none spills out of its tile on a phone
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto(BASE + '/index.html#library=Halacha');
@@ -411,7 +411,7 @@ try {
     await tab.locator('a[href="index.html#library"]:visible').first().click();
     await tab.waitForSelector('#library:not([hidden]) #libraryTabs .active');
     await shot('library');
-    ok('the library of another page is the library of the home page', /index\.html#library$/.test(tab.url()) && await tab.evaluate(() => {
+    ok('the library of another page is the library of the home page', /\/#library$/.test(tab.url()) && await tab.evaluate(() => {
       const r = document.getElementById('library').getBoundingClientRect();
       return r.width >= innerWidth - 20 && r.height >= innerHeight - 1 && !document.querySelector('dialog[open]');
     }));
@@ -432,7 +432,7 @@ try {
     await tab.goto(BASE + '/index.html#library');
     await tab.waitForSelector('#library:not([hidden])');
     await tab.keyboard.press('Escape');
-    ok('a library opened at the home page closes onto the home page', await tab.isHidden('#library') && /index\.html$/.test(tab.url()), tab.url());
+    ok('a library opened at the home page closes onto the home page', await tab.isHidden('#library') && /:\d+\/$/.test(tab.url()), tab.url());
     await tab.goto(before);
     await tab.evaluate(() => window.IYUN_SHELL.openSettings());
     await tab.selectOption('#setTheme', 'light');

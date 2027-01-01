@@ -91,7 +91,7 @@ await psalm.getByRole('button', { name: 'Check edition for Psalms 33:6' }).click
 await psalm.locator('a').waitFor({ timeout: 12000 });
 const resolved = new URL(await psalm.locator('a').getAttribute('href'), base);
 ok('the link opens the supplied place and distinguishes evidence from interpretation',
-  resolved.pathname === '/book.html' && resolved.searchParams.get('ref') === '33' &&
+  /^\/book(\.html)?$/.test(resolved.pathname) && resolved.searchParams.get('ref') === '33' &&
   resolved.searchParams.get('seg') === '6' && /Hebrew edition/.test(await psalm.textContent()) &&
   /not rabbi-reviewed/.test(await psalm.textContent()));
 const links = await page.$$eval('#toolBody a', (l) =>

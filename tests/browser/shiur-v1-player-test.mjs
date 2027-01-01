@@ -26,7 +26,7 @@ let allowed = false;
 let requests = [];
 const srv = createServer((req, res) => {
   // the reader is its own page, a stand-in is enough to see where a source link leads
-  if (req.url.startsWith('/gemara.html?')) { res.writeHead(200, {'Content-Type':'text/html'}).end('<title>Reader</title>'); return; }
+  if (req.url.startsWith('/gemara?')) { res.writeHead(200, {'Content-Type':'text/html'}).end('<title>Reader</title>'); return; }
   requests.push(req.url);
   const name = req.url.startsWith(route) && req.url.slice(route.length);
   res.setHeader('Cache-Control', 'no-store');
@@ -119,8 +119,8 @@ try {
   const source = help.locator('a').last();
   check('the source link names the page and opens apart from the player', await source.textContent() === 'Open Berakhot 2a' && await source.getAttribute('target') === '_blank' && await source.getAttribute('rel') === 'noopener');
   const [reader] = await Promise.all([page.context().waitForEvent('page'), source.click()]);
-  await reader.waitForURL(/gemara\.html/);
-  check('the source link leads to that daf', new URL(reader.url()).pathname + new URL(reader.url()).search === '/gemara.html?tractate=Berakhot&daf=2a');
+  await reader.waitForURL(/\/gemara\?/);
+  check('the source link leads to that daf', new URL(reader.url()).pathname + new URL(reader.url()).search === '/gemara?tractate=Berakhot&daf=2a');
   await reader.close();
   check('completed reading translation is Gemara excerpt, not AI meaning', /From the time the priests go in to eat/.test(await help.textContent()) && !/From the time the priests go in to eat/.test((await meaning.allTextContents()).join(' ')) && /Mishaah/.test(await evidenceTranscript.textContent()));
   await seek(19.1);

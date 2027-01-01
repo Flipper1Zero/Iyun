@@ -66,7 +66,14 @@ try {
   await page.goto(base + '/gemara.html?tractate=Berakhot&daf=2a');
   const opened = await page.waitForSelector('#colMain .w', { timeout: 20000 }).then(() => true, () => false);
   ok('the reader opens offline on a first visit', opened);
+  ok('an old address goes to the short one, offline too', page.url() === base + '/gemara?tractate=Berakhot&daf=2a', page.url());
+  await page.reload();
+  ok('the short address opens offline again', await page.waitForSelector('#colMain .w', { timeout: 20000 }).then(() => true, () => false));
   const text = await page.evaluate(() => document.body.innerText);
+  const tab = await ctx.newPage();
+  await tab.goto(base + '/notes.html?x=1#sheet');
+  ok('an old link keeps its query and its place on the page', tab.url() === base + '/notes?x=1#sheet', tab.url());
+  await tab.close();
   ok('no script name in an error message', !/Could not load/.test(text), text.slice(0, 200));
   ok('no page errors', errs.length === 0, errs.join(' | '));
   await ctx.close();

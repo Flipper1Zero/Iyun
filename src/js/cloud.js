@@ -1326,7 +1326,7 @@
   }
   // resolves to the cloud object once we know whether a server and a signed-in user exist
   async function probe() {
-    if (/\/gemara\.html$/.test(location.pathname || '') && /(?:^|[?&])tour=1(?:&|$)/.test(location.search || '')) return resolveCloud();
+    if (/\/gemara(\.html)?$/.test(location.pathname || '') && /(?:^|[?&])tour=1(?:&|$)/.test(location.search || '')) return resolveCloud();
     // opened from disk there is no server to ask
     if (location.protocol === 'file:') {
       markCloudState(false);

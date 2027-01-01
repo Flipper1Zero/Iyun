@@ -205,7 +205,7 @@ const pages = {
 };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 function block(file, p) {
-  const url = SITE + (file === 'index.html' ? '/' : '/' + file),
+  const url = SITE + (file === 'index.html' ? '/' : '/' + file.replace(/\.html$/, '')),
     img = SITE + '/icons/og-image.png',
     alt = 'Torah study: an open book under a star on a night sky';
   const lines = [

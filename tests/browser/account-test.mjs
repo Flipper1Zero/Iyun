@@ -92,7 +92,7 @@ try {
   ok('the account menu opens under the button and stays on screen', !!menu && menu.inside && menu.under, JSON.stringify(menu));
   ok('it lists Account and settings, My notes, Chaburahs, Appearance, Sign out', menu && menu.links.join('|') === 'Account and settings|My notes|Chaburahs|Appearance|Sign out', JSON.stringify(menu));
   ok('it shows who is signed in', menu && menu.email);
-  await page.click('#iyAccountMenu a[href="account.html"]');
+  await page.click('#iyAccountMenu a[href^="account"]');
   await page.waitForSelector('#acctSignedIn:not([hidden])');
   ok('the account page shows the email and the chosen role', (await page.textContent('#acctEmail')) === 'tester@example.com' && (await page.isChecked('input[name=acctRole][value=rebbe]')));
   const gap = await page.evaluate(() => {
@@ -187,7 +187,7 @@ try {
     const joined = g.waitForRequest((r) => /\/api\/rooms\/join/.test(r.url()), { timeout: 15000 }).then((r) => r.postData() || '', () => '');
     await g.click('#accountSubmit');
     await g.waitForSelector('#app:not([hidden])', { timeout: 15000 });
-    ok('and comes back to it, signed in', new URL(g.url()).pathname === '/chavruta.html');
+    ok('and comes back to it, signed in', new URL(g.url()).pathname === '/chavruta');
     ok('with the invite still used', (await joined).includes('abc-123'), await joined);
     await guest.close();
     const other = await browser.newContext({ serviceWorkers: 'block' }), o = await other.newPage();

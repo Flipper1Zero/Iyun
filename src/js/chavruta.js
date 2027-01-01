@@ -41,8 +41,8 @@
   }
   // the one sign-in form is on the home page, every link to it from here carries the way back with the invite. it is in the address and not in storage, b/c a stored one would still be there for a sign-in much later
   function carryInvite() {
-    document.querySelectorAll('a[href="index.html#signin"], a[href="index.html#signup"]').forEach(function (a) {
-      a.href = 'index.html?next=' + encodeURIComponent('chavruta.html' + location.search) + a.hash;
+    document.querySelectorAll('a[href="index.html#signin"], a[href="index.html#signup"], a[href="./#signin"], a[href="./#signup"]').forEach(function (a) {
+      a.href = 'index.html?next=' + encodeURIComponent('chavruta' + location.search) + a.hash;
     });
   }
 
@@ -439,7 +439,7 @@
 
   // room actions
   $('inviteBtn').addEventListener('click', function () {
-    var link = location.origin + '/chavruta.html?join=' + encodeURIComponent(current.code);
+    var link = location.origin + '/chavruta?join=' + encodeURIComponent(current.code);
     // clipboard access is not always allowed (it needs a secure page and permission), so when the copy fails the link itself is shown instead
     (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(
       function () {
@@ -646,7 +646,7 @@
           return join(invite);
         })
         .then(function () {
-          history.replaceState(null, '', 'chavruta.html');
+          history.replaceState(null, '', 'chavruta');
         })
         .catch(function (e) {
           $('sideMsg').textContent = e.message;

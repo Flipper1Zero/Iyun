@@ -674,10 +674,10 @@ try {
     const chosen = await page.$eval('#searchResults [aria-selected="true"]', (n) =>
       n.getAttribute('href')
     );
-    await Promise.all([page.waitForURL(/gemara\.html/), page.keyboard.press('Enter')]);
+    await Promise.all([page.waitForURL(/\/gemara\?/), page.keyboard.press('Enter')]);
     ok(
       'arrow down and Enter open the selected hit',
-      page.url().endsWith(chosen),
+      page.url().endsWith(chosen.replace('.html', '')),
       page.url() + ' vs ' + chosen
     );
     await context.close();

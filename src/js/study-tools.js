@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   // The guided reader uses its own temporary exercises, never the ordinary saved tools.
-  if (new URLSearchParams(location.search).get('tour') === '1' && /\/gemara\.html$/.test(location.pathname)) return;
+  if (new URLSearchParams(location.search).get('tour') === '1' && /\/gemara(\.html)?$/.test(location.pathname)) return;
   var reader = window.IYUN_READER;
   var cloud = window.IYUN_CLOUD;
   var $ = function (id) {

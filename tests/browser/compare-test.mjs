@@ -130,7 +130,7 @@ try {
     await page.click('#swap');
     await wait(1500);
     const afterSwap = new URL(page.url()).searchParams;
-    ok('swap puts the daf on the left', /^gemara\.html/.test(afterSwap.get('a') || ''), page.url());
+    ok('swap puts the daf on the left', /^gemara\?/.test(afterSwap.get('a') || ''), page.url());
     ok(
       'swap puts the first text on the right',
       afterSwap.get('b') === leftNow,
@@ -171,7 +171,7 @@ try {
         await page.click('#pick button');
         const f2 = await pane(page, 'frameB');
         await f2.waitForSelector('#colMain .w', { timeout: 25000 });
-        return /gemara\.html/.test(f2.url());
+        return /\/gemara(\.html)?\?/.test(f2.url());
       })()
     );
     await ctx.close();
@@ -280,22 +280,22 @@ try {
     );
     await page.waitForSelector('.bk-row');
     await page.click('#compareBtn');
-    await page.waitForURL(/compare\.html/);
+    await page.waitForURL(/\/compare\?/);
     const a = new URL(page.url()).searchParams.get('a');
     ok(
       'the book page opens compare with itself on the left',
-      /^book\.html\?.*ref=2/.test(a || ''),
+      /^book\?.*ref=2/.test(a || ''),
       a
     );
     await ctx.close();
     const d = await open('/gemara.html?tractate=Shabbat&daf=3b');
     await d.page.waitForSelector('#colMain .w', { timeout: 20000 });
     await d.page.click('#compareBtn');
-    await d.page.waitForURL(/compare\.html/);
+    await d.page.waitForURL(/\/compare\?/);
     const da = new URL(d.page.url()).searchParams.get('a');
     ok(
       'the daf page opens compare with the daf on the left',
-      /^gemara\.html\?.*Shabbat.*daf=3b/.test(da || ''),
+      /^gemara\?.*Shabbat.*daf=3b/.test(da || ''),
       da
     );
     await d.ctx.close();

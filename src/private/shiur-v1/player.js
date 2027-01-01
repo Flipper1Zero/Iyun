@@ -175,7 +175,7 @@
       // in a new tab, so the shiur keeps its place, and only for a plain page number from the file
       if (/^[1-9]\d{0,2}[ab]$/.test(loc.page)) {
         const a = add(add(p, 'p'), 'a', 'Open ' + Z.text.book + ' ' + loc.page);
-        a.href = '/gemara.html?tractate=' + encodeURIComponent(Z.text.book) + '&daf=' + loc.page;
+        a.href = '/gemara?tractate=' + encodeURIComponent(Z.text.book) + '&daf=' + loc.page;
         a.target = '_blank';
         a.rel = 'noopener';
       }

@@ -16,7 +16,7 @@
     };
     function item(key, motivation, bodies, target) {
       return {
-        id: at('notes.html') + '#' + encodeURIComponent(key),
+        id: at('notes') + '#' + encodeURIComponent(key),
         type: 'Annotation',
         motivation: motivation,
         body: bodies,
@@ -60,7 +60,7 @@
     });
     return {
       '@context': 'http://www.w3.org/ns/anno.jsonld',
-      id: at('notes.html') + '#export-' + now,
+      id: at('notes') + '#export-' + now,
       type: 'AnnotationPage',
       items: items,
     };

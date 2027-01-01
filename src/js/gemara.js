@@ -3689,7 +3689,7 @@
     var parts = [];
     if (which !== 'en') parts.push(block.he);
     if (which !== 'he' && block.en) parts.push(block.en);
-    var tail = '— ' + block.ref + ' (' + new URL(block.url, location.href).href + ')';
+    var tail = '— ' + block.ref + ' (' + window.IYUN_ADDRESS.clean(new URL(block.url, location.href).href) + ')';
     if (which !== 'he' && block.en && block.license) tail += '\nEnglish: ' + block.license;
     return parts.join('\n') + '\n' + tail;
   }
@@ -3780,7 +3780,7 @@
       var data = {
         title: block.ref,
         text: (block.en ? block.he + '\n' + block.en : block.he) + '\n— ' + block.ref + (block.en && block.license ? '\nEnglish: ' + block.license : ''),
-        url: new URL(block.url, location.href).href,
+        url: window.IYUN_ADDRESS.clean(new URL(block.url, location.href).href),
       };
       if (navigator.share)
         navigator.share(data).catch(function (err) {

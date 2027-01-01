@@ -444,11 +444,11 @@
     var F = window.IYUN_FLOWCHART,
       saved = read(F.KEY, {}),
       maps = F.list(localStorage).map(function (m) {
-        return { ref: m.ref, title: m.title, href: F.openUrl(m.ref) || 'flowchart.html?ref=' + encodeURIComponent(m.ref), outline: F.outlineText(saved[m.ref]) };
+        return { ref: m.ref, title: m.title, href: window.IYUN_ADDRESS.clean(F.openUrl(m.ref) || 'flowchart.html?ref=' + encodeURIComponent(m.ref)), outline: F.outlineText(saved[m.ref]) };
       }),
       notes = collectNotes().map(function (n) {
         var filed = metadata(n);
-        return Object.assign({}, n, { folder: filed.folder, tags: filed.tags });
+        return Object.assign({}, n, { href: window.IYUN_ADDRESS.clean(n.href), folder: filed.folder, tags: filed.tags });
       });
     if (!notes.length && !maps.length) return toast('There are no notes or argument maps to export yet.');
     download('iyun-annotations.jsonld', 'application/ld+json', JSON.stringify(window.IYUN_OPEN_EXPORT.page(notes, maps, location.href, Date.now()), null, 2));
@@ -810,7 +810,7 @@
       });
   }
   function showPublishedLink(msg, url) {
-    var link = location.origin + url;
+    var link = window.IYUN_ADDRESS.clean(location.origin + url);
     msg.replaceChildren(document.createTextNode('Published: '));
     var a = el('a', null, link);
     a.href = url;
