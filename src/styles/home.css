@@ -828,21 +828,6 @@ body.iy .recent-clear:hover, body.iy .recent-clear:focus-visible {
   color: #fff;
 }
 
-/* light and warm-paper themes: the hero is light too (it used to stay navy under a light bar) */
-body.iy:is([data-theme=light], [data-theme=sepia]) {
-  --hero: #f8f6f1;
-  --hero-text: #14283f;
-  --hero-soft: #4a5566;
-  --hero-line: #d9d4c8;
-}
-
-body.iy[data-theme=sepia] {
-  --hero: #efe5cf;
-  --hero-text: #2b2417;
-  --hero-soft: #5d5340;
-  --hero-line: #cdbd98;
-}
-
 body.iy:is([data-theme=light], [data-theme=sepia]) .hero {
   background-image: none;
 }
@@ -888,7 +873,39 @@ body.iy:is([data-theme=light], [data-theme=sepia]) .progress-mini > span {
 }
 
 body.iy:is([data-theme=light], [data-theme=sepia]) .book-stack .stack-card[data-depth="0"] {
-  box-shadow: 0 10px 28px #14283f30;
+  box-shadow: 0 6px 20px #14283f1a;
+}
+
+/* on a light page the sefer is white paper on two paler sheets, the deep blue ones stay for the blue and night themes */
+body.iy:is([data-theme=light], [data-theme=sepia]) .book-stack .stack-card {
+  --sheet: #fff;
+  --sheet-2: #f1f3f6;
+  --sheet-3: #e6eaef;
+  border-color: #d5dbe3;
+  box-shadow: 0 2px 8px #14283f12;
+}
+
+body.iy[data-theme=sepia] .book-stack .stack-card {
+  --sheet: #fdf8ec;
+  --sheet-2: #f4ead4;
+  --sheet-3: #e9dcc0;
+  border-color: var(--hero-line);
+}
+
+body.iy:is([data-theme=light], [data-theme=sepia]) .book-stack :is(.stack-card[data-depth="0"], .stack-card.departing) {
+  background: var(--sheet);
+}
+
+body.iy:is([data-theme=light], [data-theme=sepia]) .book-stack .stack-card[data-depth="1"]:not(.departing) {
+  background: var(--sheet-2);
+}
+
+body.iy:is([data-theme=light], [data-theme=sepia]) .book-stack .stack-card[data-depth="2"]:not(.departing) {
+  background: var(--sheet-3);
+}
+
+body.iy:is([data-theme=light], [data-theme=sepia]) .hero-visual:hover .book-stack .stack-card[data-depth="0"] {
+  box-shadow: 0 10px 26px #14283f26;
 }
 
 /* hidden means hidden, also for the elements the design styles as grids and flex rows */

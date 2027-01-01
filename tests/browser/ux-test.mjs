@@ -845,12 +845,42 @@ try {
     await ctx.close();
   }
 
+  console.log('A light theme is light on every page');
+  {
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 800 } });
+    await ctx.addInitScript(() => {
+      localStorage.setItem('iyun.workspace.appearance.v1', JSON.stringify({ theme: 'light' }));
+      // the colours the page passes through while it opens
+      window.__seen = [];
+      const look = () => {
+        if (document.body?.dataset.theme === 'light') window.__seen.push(getComputedStyle(document.body).backgroundColor);
+        if (performance.now() < 1200) requestAnimationFrame(look);
+      };
+      look();
+    });
+    const dark = () => {
+      const sum = (c) => { const m = c.match(/[\d.]+/g).map(Number); return m.length > 3 && m[3] < 0.5 ? 765 : c.startsWith('color(') ? 765 : m[0] + m[1] + m[2]; };
+      return [...document.querySelectorAll('body, body *')].filter((e) => {
+        const r = e.getBoundingClientRect();
+        return r.width >= 300 && r.height >= 40 && sum(getComputedStyle(e).backgroundColor) < 330;
+      }).map((e) => e.tagName + '.' + e.className).concat(window.__seen.filter((c) => sum(c) < 600).slice(0, 1));
+    };
+    await Promise.all(['/', '/tools.html', '/limud-yomi.html', '/notes.html', '/about.html', '/markup.html', '/compare.html', '/book.html?name=Genesis&category=Tanakh&ref=1', DAF].map(async (url) => {
+      const page = await ctx.newPage();
+      await page.goto(BASE + url);
+      await page.waitForTimeout(1500);
+      const found = await page.evaluate(dark);
+      ok(url.split('?')[0] + ': no dark band, and it does not open dark', found.length === 0, found.join(' ; '));
+    }));
+    await ctx.close();
+  }
+
   console.log('The library button');
   {
     {
-      // the home page's library link is a word now; the books mark is the logo beside the name
+      // the name stands alone in the header, the library link is a word beside it
       const { page, ctx } = await open('/', 1280, 800);
-      ok('/: the header shows the books mark beside the name', (await page.locator('.iy-head .brand svg use[href="#icon-shelf"]').count()) === 1);
+      ok('/: the name stands in the header without a mark', (await page.locator('.iy-head .brand').count()) === 1 && (await page.locator('.iy-head .brand svg').count()) === 0);
       await ctx.close();
     }
     for (const [url, sel] of [

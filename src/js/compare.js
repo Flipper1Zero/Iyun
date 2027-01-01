@@ -4,6 +4,16 @@
   var $ = function (id) {
     return document.getElementById(id);
   };
+  // this page has no shared header, the bar over the two readers still follows the theme they open in
+  function theme() {
+    try {
+      document.body.dataset.theme = JSON.parse(localStorage.getItem('iyun.workspace.appearance.v1') || '{}').theme || 'light';
+    } catch (e) {
+      document.body.dataset.theme = 'light';
+    }
+  }
+  theme();
+  window.addEventListener('storage', theme);
   var dialog = $('readings'), results = $('readingList'), status = $('readingStatus');
   function clearComparison() {
     results.replaceChildren();

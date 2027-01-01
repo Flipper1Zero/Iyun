@@ -316,14 +316,12 @@ try {
   await page.evaluate(() => window.IYUN_I18N.set('en'));
   await page.goto(BASE + '/book.html?name=Baal%20Shem%20Tov%20Al%20Hatorah&category=Chasidut');
   await page.waitForSelector('#readerMenuToggle');
-  const beforePicker = page.url();
   await page.click('#readerMenuToggle');
   await page.waitForSelector('#library:not([hidden])');
   await page.waitForSelector('#libraryTabs .active');
-  ok('the Chassidus shelf opens over this book', page.url() === beforePicker && (await activeTab()) === 'Chassidus', await activeTab());
-  await page.fill('.library-picker input', 'Likutei Amarim');
-  await page.locator('.picker-body button').filter({hasText:/Likutei Amarim|Tanya/}).first().click();
-  const section = page.locator('.picker-body a[aria-label*="Part I;"][aria-label$=", 46"]').first();
+  ok('the library page opens on the Chassidus shelf of this book', /index\.html#library=Chasidut$/.test(page.url()) && (await activeTab()) === 'Chassidus', await activeTab());
+  await page.locator('#library .book-button').filter({hasText:/Likutei Amarim|Tanya/}).first().click();
+  const section = page.locator('#libraryBody a[aria-label*="Part I;"][aria-label$=", 46"]').first();
   await section.waitFor();
   ok('only the section number repeats and its full reference still opens', await section.innerText() === '46' && new URL(await section.getAttribute('href'), BASE).searchParams.get('ref').endsWith(', 46'));
   await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
@@ -331,7 +329,7 @@ try {
   await page.click('#readerMenuToggle');
   await page.waitForSelector('#library:not([hidden])');
   await page.waitForSelector('#libraryTabs .active');
-  ok('the Talmud shelf opens over the daf', page.url().includes('gemara.html') && (await activeTab()) === 'Talmud', await activeTab());
+  ok('the library page opens on the Talmud shelf from the daf', page.url().includes('index.html#library=Talmud') && (await activeTab()) === 'Talmud', await activeTab());
   // ml-62: the mishneh torah folder lists its volumes under the fourteen books, by their own names with the hebrew beside them, and none spills out of its tile on a phone
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto(BASE + '/index.html#library=Halacha');
@@ -411,36 +409,24 @@ try {
     await shot('tools');
     const before = tab.url();
     await tab.locator('a[href="index.html#library"]:visible').first().click();
-    await tab.waitForSelector('.library-picker #libraryTabs .active');
+    await tab.waitForSelector('#library:not([hidden]) #libraryTabs .active');
     await shot('library');
-    ok('shelf headings stand clear of the titles', await tab.$eval('.library-picker h3', h =>
-      h.nextElementSibling.getBoundingClientRect().top - h.getBoundingClientRect().bottom >= 8));
-    const shelves = tab.locator('.library-picker #libraryTabs');
-    if (width === 1440) ok('desktop shelves fit without scrolling sideways',
-      await shelves.evaluate(n => n.scrollWidth <= n.clientWidth + 1));
-    const firstShelf = shelves.locator('button').first();
-    await firstShelf.press('End');
-    ok('End reaches the last shelf without selecting it',
-      await shelves.evaluate(n => n.lastElementChild === document.activeElement && n.firstElementChild.getAttribute('aria-pressed') === 'true'));
-    await tab.keyboard.press('Home');
-    await tab.keyboard.press(lang === 'he' ? 'ArrowLeft' : 'ArrowRight');
-    ok('arrow keys follow the direction of the shelf list',
-      await shelves.evaluate(n => n.children[1] === document.activeElement));
-    await tab.click('#libraryTabs [data-key=Chasidut]');
-    await tab.fill('.library-picker input', 'Tanya');
-    await tab.locator('.picker-body button').filter({ hasText: 'Likutei Amarim' }).click();
-    const partOne = tab.locator('.picker-body a[aria-label*="Part I;"][aria-label$=", 46"]').first();
-    await partOne.scrollIntoViewIfNeeded();
-    ok('section links hide the shelf filter', await tab.locator('.library-picker input').isHidden());
-    await shot('sections');
-    await tab.locator('.picker-body button').first().click();
-    const filter = tab.locator('.library-picker input');
-    ok('back restores the filtered shelf and title focus',
-      await filter.isVisible() && await filter.inputValue() === 'Tanya' &&
-      await tab.evaluate(() => document.activeElement.matches('.picker-body button') && document.activeElement.textContent.includes('Likutei Amarim')));
+    ok('the library of another page is the library of the home page', /index\.html#library$/.test(tab.url()) && await tab.evaluate(() => {
+      const r = document.getElementById('library').getBoundingClientRect();
+      return r.width >= innerWidth - 20 && r.height >= innerHeight - 1 && !document.querySelector('dialog[open]');
+    }));
     await tab.locator('#menuClose').click();
-    await tab.waitForSelector('#library', { state: 'detached' });
-    ok('closing the catalog preserves the tools page', tab.url() === before);
+    await tab.waitForURL(before);
+    ok('closing the library goes back to the tools page', tab.url() === before);
+    await tab.locator('a[href="index.html#library"]:visible').first().click();
+    await tab.waitForSelector('#library:not([hidden])');
+    await tab.keyboard.press('Escape');
+    await tab.waitForURL(before);
+    await tab.goto(BASE + '/index.html#library');
+    await tab.waitForSelector('#library:not([hidden])');
+    await tab.keyboard.press('Escape');
+    ok('a library opened at the home page closes onto the home page', await tab.isHidden('#library') && /index\.html$/.test(tab.url()), tab.url());
+    await tab.goto(before);
     await tab.evaluate(() => window.IYUN_SHELL.openSettings());
     await tab.selectOption('#setTheme', 'light');
     ok('preference selects have one small arrow', await tab.$$eval('#setTheme,#setDensity', list =>

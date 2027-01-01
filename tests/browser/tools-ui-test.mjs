@@ -65,12 +65,12 @@ await page.goto(base + '/tools.html');
 // the tools page moves like the home page, and only when motion is allowed (system setting and the site's own switch)
 {
   const anim = (sel) => page.$eval(sel, (e) => getComputedStyle(e).animationName);
-  ok('with reduced motion nothing on the tools page animates', (await anim('.tools-hero h1')) === 'none' && (await anim('.tool')) === 'none');
+  ok('with reduced motion nothing on the tools page animates', (await anim('.tools-hero h1')) === 'none' && (await anim('.tool-grid > *')) === 'none');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.evaluate(() => (document.documentElement.dataset.uiMotion = 'on'));
   ok(
     'with motion allowed the title, the groups and the tools rise in',
-    (await anim('.tools-hero h1')) === 'iy-rise' && (await anim('.section')) === 'iy-rise' && (await anim('.tool')) === 'iy-rise'
+    (await anim('.tools-hero h1')) === 'iy-rise' && (await anim('.section')) === 'iy-rise' && (await anim('.tool-grid > *')) === 'iy-rise'
   );
   const first = page.locator('a.tool').first();
   await first.hover();
@@ -79,7 +79,7 @@ await page.goto(base + '/tools.html');
   ok('a tool fills in from the side under the pointer', /^100%/.test(fill), fill);
   await page.mouse.move(0, 0);
   await page.evaluate(() => (document.documentElement.dataset.uiMotion = 'off'));
-  ok('with motion effects switched off in the settings nothing animates', (await anim('.tools-hero h1')) === 'none' && (await anim('.tool')) === 'none');
+  ok('with motion effects switched off in the settings nothing animates', (await anim('.tools-hero h1')) === 'none' && (await anim('.tool-grid > *')) === 'none');
   await page.emulateMedia({ reducedMotion: 'reduce' });
 }
 // IF-040: the tools page has a skip link, and it is the first thing a keyboard reaches and it is hidden until then

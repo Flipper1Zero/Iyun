@@ -564,7 +564,7 @@ html[data-ui-motion=off] .ws-btn, html[data-ui-motion=off] .pflow-node rect {
 }
 
 body:not([data-theme=sepia]) .topbar #topRefName {
-  color: #eef4ff;
+  color: inherit;
 }
 
 body[data-theme=sepia] .topbar #topRefName {
@@ -663,5 +663,5 @@ body.has-shiur:has(#bookText) :is(#sectionsPane, #controls) { max-height: calc(1
   display: none;
 }
 
-html[lang=he] :is(.book-display,.book-actions,.library-picker,#controlCenter .daf-nav) { direction:rtl; }
+html[lang=he] :is(.book-display,.book-actions,#controlCenter .daf-nav) { direction:rtl; }
 .book-display select, #controlCenter .daf-nav select { direction:ltr; }

@@ -131,13 +131,6 @@ body.iy .brand {
   letter-spacing: -1.5px;
 }
 
-body.iy .brand svg {
-  width: 28px;
-  height: 28px;
-  stroke: var(--accent);
-  stroke-width: 2.3;
-}
-
 body.iy .brand small {
   font: 14px var(--serif);
   color: var(--muted);
@@ -810,10 +803,7 @@ body.iy .section[data-enter] {
     font-size: 26px;
     gap: 8px;
   }
-  body.iy .brand svg {
-    width: 23px;
-  }
-  body.iy .nav, body.iy .signin {
+    body.iy .nav, body.iy .signin {
     display: none;
   }
   body.iy .actions {
@@ -1967,6 +1957,21 @@ body.iy .actions .signin {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* light and warm-paper themes: the band at the top of a page is light too, on every page that has one */
+body.iy:is([data-theme=light], [data-theme=sepia]) {
+  --hero: #f8f6f1;
+  --hero-text: #14283f;
+  --hero-soft: #4a5566;
+  --hero-line: #d9d4c8;
+}
+
+body.iy[data-theme=sepia] {
+  --hero: #efe5cf;
+  --hero-text: #2b2417;
+  --hero-soft: #5d5340;
+  --hero-line: #cdbd98;
 }
 
 /* light theme: warm near white surfaces and a quiet blue accent, no blue wash */
