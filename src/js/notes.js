@@ -292,47 +292,71 @@
     options(tag,notes.flatMap(n=>metadata(n).tags),'All tags',tv);
   }
   function noteCard(note) {
-    var card = el('div', 'card'),
-      head = el('div', 'row');
-    var pick = el('input');
+    // A quiet, search-first row inspired by flatnotes: title and context first,
+    // with editing and organization revealed only when the reader asks for them.
+    var item = el('article', 'note-row'),
+      top = el('div', 'note-row-top'),
+      pick = el('input', 'note-row-pick'),
+      main = el('div', 'note-row-main'),
+      title = el('a', 'note-row-title'),
+      preview = el('p', 'note-row-preview'),
+      meta = el('div', 'note-row-meta'),
+      actions = el('div', 'note-row-actions');
+
     pick.type = 'checkbox';
     pick.checked = !!selected[note.key];
     pick.setAttribute('aria-label', 'Select ' + note.label);
-    pick.addEventListener('change', function () {
-      selected[note.key] = pick.checked;
-    });
-    var title = el('a', 'grow');
+    pick.addEventListener('change', function () { selected[note.key] = pick.checked; });
+
     title.href = note.href;
-    title.textContent = note.label + (note.kind === 'Draft' ? ' (draft)' : note.kind === 'Phrase note' ? ' (phrase note)' : '');
-    title.style.fontWeight = '600';
-    var del = el('button', 'btn secondary', 'Delete');
+    title.textContent = note.label + (note.kind === 'Draft' ? ' · draft' : note.kind === 'Phrase note' ? ' · phrase note' : '');
+    preview.textContent = note.text.replace(/\\s+/g, ' ').trim().slice(0, 170) || 'No text yet.';
+    var date = note.updated || note.created;
+    var dateLabel = date ? new Date(typeof date === 'number' ? date : date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+    meta.appendChild(el('span', 'note-row-kind', note.kind || 'Note'));
+    if (dateLabel) meta.appendChild(el('span', 'note-row-date', dateLabel));
+    main.append(title, preview, meta);
+
+    var del = el('button', 'note-row-delete', '×');
     del.type = 'button';
+    del.setAttribute('aria-label', 'Delete note: ' + note.label);
     del.addEventListener('click', function () {
       if (confirm('Delete this note?')) {
         if (!removeNote(note)) return;
-        var data=organization();delete data[note.key];write(ORGANIZE_KEY,data);
-        delete selected[note.key];renderNotes();
+        var data = organization(); delete data[note.key]; write(ORGANIZE_KEY, data);
+        delete selected[note.key]; renderNotes();
       }
     });
-    head.append(pick, title, del);
-    var area = el('textarea');
-    area.rows = Math.min(10, Math.max(3, note.text.split('\n').length + 1));
+    actions.appendChild(del);
+    top.append(pick, main, actions);
+
+    var edit = el('details', 'note-row-edit');
+    var editSummary = el('summary', null, 'Edit note');
+    var area = el('textarea', 'note-row-text');
+    area.rows = Math.min(9, Math.max(4, note.text.split('\\n').length + 1));
     area.setAttribute('aria-label', 'Note for ' + note.label);
-    area.style.marginTop = '8px';
-    // saves on every keystroke, so closing the tab never loses text
     window.IYUN_ITEMS.field(area, {
       key: function () { return storageKey(note); },
       get: function () { return storedText(note); },
       set: function (text) { saveNote(note, text); },
     });
-    area.addEventListener('blur', function () {
-      if (listStale) renderNotes();
-    });
-    var meta=metadata(note), details=el('details','note-organization'), summary=el('summary',null,[meta.folder,...meta.tags].filter(Boolean).join(' · ')||'Organize note');
-    var folder=el('input'),tags=el('input');folder.value=meta.folder;folder.maxLength=60;folder.placeholder='Folder';folder.setAttribute('aria-label','Folder for '+note.label);tags.value=meta.tags.join(', ');tags.maxLength=500;tags.placeholder='Tags separated by commas';tags.setAttribute('aria-label','Tags for '+note.label);
-    var save=el('button','btn secondary','Save organization');save.type='button';save.onclick=function(){storeMeta(note,folder.value,tags.value);renderNotes();};details.append(summary,folder,tags,save);
-    card.append(head, area, details);
-    return card;
+    area.addEventListener('blur', function () { if (listStale) renderNotes(); });
+
+    var metaData = metadata(note);
+    var organize = el('details', 'note-row-organization');
+    var organizeSummary = el('summary', null, [metaData.folder, ...metaData.tags].filter(Boolean).join(' · ') || 'Add folder or tags');
+    var folder = el('input'), tags = el('input');
+    folder.value = metaData.folder; folder.maxLength = 60; folder.placeholder = 'Folder';
+    folder.setAttribute('aria-label', 'Folder for ' + note.label);
+    tags.value = metaData.tags.join(', '); tags.maxLength = 500; tags.placeholder = 'Tags separated by commas';
+    tags.setAttribute('aria-label', 'Tags for ' + note.label);
+    var save = el('button', 'btn secondary', 'Save');
+    save.type = 'button';
+    save.onclick = function () { storeMeta(note, folder.value, tags.value); renderNotes(); };
+    organize.append(organizeSummary, folder, tags, save);
+    edit.append(editSummary, area, organize);
+    item.append(top, edit);
+    return item;
   }
   // the search is a plain case-insensitive match on the label, the book's other spellings or the text
   function matchesQuery(note, query) {
