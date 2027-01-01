@@ -220,6 +220,7 @@ function applyRights() {
       const rec = JSON.parse(fs.readFileSync(f, 'utf8'));
       delete rec.en;
       delete rec.enV;
+      if (rec.drawings) delete rec.drawings.en;
       if (rec.parts) rec.hasEn = false;
       rec.enWithheld = true;
       writeDist(f, JSON.stringify(rec));

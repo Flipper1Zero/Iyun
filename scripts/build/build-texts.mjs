@@ -15,6 +15,7 @@ import { repairEntries, buildRepair } from '../lib/edition-repair.mjs';
 import { expandCollectionChildren, getUnavailableReason } from '../lib/collection-children.mjs';
 import { marksOf, commentPlaces, dafPlaces, UNNAMED_BASE } from '../lib/comment-places.mjs';
 import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
+import { drawingsOf } from '../lib/drawings.mjs';
 import { stripHtmlResidue, stripFootnotes, stripStuckNoteNumbers } from '../lib/text-residue.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const alignmentBaseline = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'alignment-baseline.json'), 'utf8')).books || {};
@@ -477,12 +478,17 @@ function noteMarks(title, text) {
   if (found.size) marks.set(title, found);
 }
 // hebrew side of a book, the sefaria merged version when there is one, else the first usable version
+function keepDrawings(rec, lang, raw, fix = (s) => s) {
+  const found = drawingsOf(raw, (s) => fix(clean(s)));
+  if (found.length) (rec.drawings ??= {})[lang] = found;
+}
 async function loadHebrew(entry, rec) {
   const pinned = choosePinnedHebrew(rec.title, entry.he);
   if (pinned) {
     const j = await fetchCached(pinned.json_url);
     rec.heV = validatePinnedHebrew(rec.title, j);
     rec.he = cleanAll(j.text);
+    keepDrawings(rec, 'he', j.text);
     noteMarks(rec.title, j.text);
     rec.heTitle = j.heTitle || '';
     if (!countSegments(rec.he)) throw new Error('Pinned Hebrew edition empty: ' + rec.title);
@@ -493,6 +499,7 @@ async function loadHebrew(entry, rec) {
     for (const e of repairEntries(rec.title, repair, entry.he)) files.push(await fetchCached(e.json_url));
     const built = buildRepair(rec.title, repair, files);
     rec.he = cleanAll(built.text);
+    keepDrawings(rec, 'he', built.text);
     noteMarks(rec.title, built.text);
     rec.heTitle = files[0].heTitle || '';
     rec.heV = built.heV;
@@ -503,6 +510,7 @@ async function loadHebrew(entry, rec) {
     const j = await fetchCached(merged.json_url);
     if (j) {
       rec.he = cleanAll(j.text);
+      keepDrawings(rec, 'he', j.text);
     noteMarks(rec.title, j.text);
       rec.heTitle = j.heTitle || '';
       const pairs = [];
@@ -534,6 +542,7 @@ async function loadHebrew(entry, rec) {
   const j = await fetchCached(v.json_url);
   if (!j) return;
   rec.he = cleanAll(j.text);
+  keepDrawings(rec, 'he', j.text);
     noteMarks(rec.title, j.text);
   rec.heTitle = j.heTitle || '';
   const m = await fetchVersionMeta(v);
@@ -613,6 +622,7 @@ async function pickEnglish(entry, hebrew, title) {
         nc,
       },
       heTitle: j.heTitle || '',
+      raw: j.text,
     };
     if (!best || score(cand) > score(best)) best = cand;
     if (best.open && best.mismatches === 0 && hebrewCount && best.n / hebrewCount >= 0.9) break;
@@ -673,7 +683,9 @@ async function buildBook(title) {
   rec.he = placeNotes(title, rec.he);
   const english = await pickEnglish(entry, rec.he, title);
   if (english) {
-    rec.en = /Guggenheimer/.test(english.v?.title || '') ? mapStrings(english.text, stripStuckNoteNumbers) : english.text;
+    const guggenheimer = /Guggenheimer/.test(english.v?.title || '');
+    rec.en = guggenheimer ? mapStrings(english.text, stripStuckNoteNumbers) : english.text;
+    keepDrawings(rec, 'en', english.raw, guggenheimer ? stripStuckNoteNumbers : undefined);
     // the community English of two tractates starts each halacha with its own number, "1:1 ", which the page already shows
     if (/^Tosefta .+ \(Lieberman\)$/.test(title)) rec.en = mapStrings(rec.en, (s) => s.replace(/^\d+:\d+\s+/, ''));
     rec.enV = english.v;

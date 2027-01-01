@@ -276,16 +276,20 @@
     }
   }
   // paired by lib.pair, so a comment without english does not take the english of the next one
-  function appendCommentItems(body, pairs) {
+  function appendCommentItems(body, pairs, rec) {
     pairs.forEach(function (p) {
-      var box = el('div', 'comment-item');
+      var box = el('div', 'comment-item'),
+        drawnHe = lib.drawing(rec, 'he', p.he),
+        drawnEn = lib.drawing(rec, 'en', p.en);
       if (p.he) {
         var hh = el('div', 'comment-he', p.he);
         hh.lang = 'he';
         hh.dir = 'rtl';
         box.appendChild(hh);
       }
+      if (drawnHe) box.appendChild(drawnHe);
       if (p.en) box.appendChild(el('div', 'comment-en', p.en));
+      if (drawnEn) box.appendChild(drawnEn);
       body.appendChild(box);
     });
   }
@@ -350,13 +354,13 @@
             el('p', 'comment-note', whole ? 'No comments here.' : 'No comment on this verse. Use the arrows to move to another.')
           );
         } else if (whole) body.appendChild(el('p', 'comment-note', 'All the comments on this section. They are not matched to single lines.'));
-        appendCommentItems(body, pairs);
+        appendCommentItems(body, pairs, rec);
         // a few have no mark in the text, they are kept and not put on a line by guess
         var loose = placed ? lib.pair(pick(heNode, null), pick(enNode, null)) : [];
         if (loose.length) {
           var more = el('details', 'comment-loose');
           more.appendChild(el('summary', null, loose.length === 1 ? '1 comment here is not matched to a line' : loose.length + ' comments here are not matched to a line'));
-          appendCommentItems(more, loose);
+          appendCommentItems(more, loose, rec);
           body.appendChild(more);
         }
         body.appendChild(el('p', 'comment-credit', creditText(rec)));

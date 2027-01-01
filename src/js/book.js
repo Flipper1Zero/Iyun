@@ -1309,6 +1309,7 @@
     },
     goSegment,
     linesOf,
+    drawing: (lang, text) => lib.drawing(rec, lang, text),
     openSection,
     sectionName,
     sectionRef,

@@ -53,6 +53,10 @@ Faults marked below as live were on `7f6988d3` and this release fixes them. New 
 | Copies set aside at sign-in | #377 at `66118b0b`, on top of #369, in #366 | A second agent found that a set open in another tab could save over the copy, fixed. 105 account and 15 browser checks pass locally, 9 of 9 hosted | Owner review |
 | Learned chapters | #378 at `973e8db5`, on top of #376, in #366 | A second agent found no fault in it. 7 unit and 13 browser checks pass locally, 9 of 9 hosted. **The live site can set the pages of Brachot to 9** when Mishnah Brachot loads late, fixed here | Owner review |
 | Search in Tanach and Mishnah | #379 at `6d380937`, in #366 | A second agent found two faults, both fixed: an invisible character hid ירושלם and לא תרצח, and a lost connection lost matches. 22 unit, 20 browser and 91 Talmud search checks pass locally, 9 of 9 hosted | Owner review. English translations not done |
+| Strokes of two tabs, saved copies offline, words by keyboard | #386, merged as `cba01e8a` | A second agent found four faults, all fixed. 9 of 9 hosted | Not deployed |
+| Shach, Taz, Beit Shmuel and Chelkat Mechokek | #387, merged as `0e9e7736` | 15,077 of 15,080 comments of five books stand at their marks. 9 of 9 hosted | Not deployed. No human text review |
+| 17 more commentaries on the Shulchan Aruch | #388, draft | A second agent compared the Hebrew with the source editions word for word | Owner review. Some could still be placed by line, Q-40 |
+| Drawings inside the editions | #389, draft, on #388 | A second agent matched 601 of 601 picture tags and found four faults, all fixed | Owner review. 104 drawings are not in the files |
 
 The conflicts between these drafts are resolved in #366. #364 and #363 both change the margin importer.
 

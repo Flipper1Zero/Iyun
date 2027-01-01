@@ -8,7 +8,7 @@ const titles=bases.flatMap(title=>['Rashi on '+title,'Onkelos '+title]);
 const chapters=node=>Array.isArray(node)?node:node&&Array.isArray(node[''])?node['']:null;
 export function chapterData(rec,index) {
   return {he:chapters(rec.he)?.[index]??null,en:chapters(rec.en)?.[index]??null,
-    ...(rec.heV?{heV:rec.heV}:{}),...(rec.enV?{enV:rec.enV}:{})};
+    ...(rec.heV?{heV:rec.heV}:{}),...(rec.enV?{enV:rec.enV}:{}),...(rec.drawings?{drawings:rec.drawings}:{})};
 }
 export function buildCommentaryChapters(dist) {
   const dir=path.join(dist,'texts'), names=JSON.parse(fs.readFileSync(path.join(dir,'names.json'),'utf8')),

@@ -1809,7 +1809,24 @@
   // the strip shows three lines, More opens the rest, so a long passage never covers the daf
   function fitStrip() {
     if (R.xlation.classList.contains('xlation-expanded')) return;
-    R.xlExpand.hidden = R.xlText.scrollHeight <= R.xlText.clientHeight + 2;
+    R.xlExpand.textContent = moreLabel();
+    R.xlExpand.hidden = !R.xlText.querySelector('.text-drawings') && R.xlText.scrollHeight <= R.xlText.clientHeight + 2;
+  }
+  // a drawing can be taller than the daf, so it waits behind the button
+  function moreLabel() {
+    return R.xlText.querySelector('.text-drawings') ? 'Drawing' : 'More';
+  }
+  // a phrase can begin in one line and go on in the next, so it has the drawings of every line it touches
+  function drawingsOfStrip(i) {
+    return D.translations.reduce(function (all, t, s) {
+      var mine = t.pics && (s === i || (activeRangeId !== null && t._range && tokens.slice(t._range[0], t._range[1] + 1).some(function (tk) { return rangeByKey[tk.key] === activeRangeId; })));
+      return mine ? all.concat(t.pics) : all;
+    }, []);
+  }
+  function addDrawings(pics) {
+    if (!pics || !pics.length || !window.IYUN_LIB) return;
+    R.xlText.appendChild(window.IYUN_LIB.pictures(pics));
+    fitStrip();
   }
   window.addEventListener('resize', fitStrip);
   // says where the english under the strip comes from, so a draft line is never mistaken for a reviewed one: the preset markup's own wording follows that daf's review status, the open translation names its edition
@@ -2054,6 +2071,7 @@
       R.xlText.querySelector('.xl-meta').appendChild(cueBadge);
     }
     appendHebrewCue();
+    addDrawings(drawingsOfStrip(i));
     highlightSegment(i, scroll);
     if (scroll) syncPhraseUrl(i + 1);
     window.dispatchEvent(
@@ -2118,6 +2136,7 @@
       prefs.translationLang === 'en' ? c.enCredit : null,
       'commentary'
     );
+    addDrawings(c.pics);
     if (prefs.barOpen) R.xlation.style.display = '';
     if (first && scroll !== false)
       first.scrollIntoView({ block: 'center', behavior: smoothScroll() });
@@ -2182,7 +2201,7 @@
   R.xlExpand.addEventListener('click', function () {
     var expanded = R.xlation.classList.toggle('xlation-expanded');
     R.xlExpand.setAttribute('aria-expanded', String(expanded));
-    R.xlExpand.textContent = expanded ? 'Less' : 'More';
+    R.xlExpand.textContent = expanded ? 'Less' : moreLabel();
   });
 
   function updateNav() {

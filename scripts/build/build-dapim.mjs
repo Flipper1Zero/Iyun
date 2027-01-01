@@ -1,4 +1,5 @@
 // builds texts/daf/<slug>.json: data for the vilna-style daf reader (gemara, rashi, tosafot and matching english) for every bavli tractate, and records the files in texts/names.json, run `npm run build:texts` first, since this reuses its rashi, tosafot and english book files, gemara hebrew: "Wikisource Talmud Bavli" (vilna text, cc-by-sa) from the open sefaria-export dataset, Rashi/Tosafot: "Vilna Edition" (public domain), english: the version build-texts picked, usage: node scripts/build/build-dapim.mjs [--only=Shabbat,Eruvin]
+import { picturesIn } from '../lib/drawings.mjs';
 import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import fs from 'node:fs';
@@ -205,7 +206,7 @@ function splitMishnahAndGemara(segs) {
   return { opening, mish, gm };
 }
 // rashi and tosafot are [daf][gemara line][comment], flattens one daf in order, and attaches the english at the same position when there is some
-function dafComments(hebrew, english, dafIndex, englishVersion) {
+function dafComments(hebrew, english, dafIndex, englishVersion, drawings) {
   const lines = hebrew?.[dafIndex] || [],
     englishLines = english?.[dafIndex] || [],
     result = [],
@@ -225,13 +226,16 @@ function dafComments(hebrew, english, dafIndex, englishVersion) {
         c.en = clean(t);
         if (creditLine) c.enCredit = creditLine;
       }
+      const pics = drawings?.he?.find(([text]) => text === str)?.[1];
+      if (pics) c.pics = pics;
       result.push(c);
     });
   });
   return result;
 }
 // english strip under the page: each line of the english gemara, with its hebrew so the reader can find the matching words on the page
-function dafTranslations(hebrew, english, dafIndex, englishVersion) {
+// printed is the text on the page, divided into the same lines, and a few of its lines have a drawing
+function dafTranslations(hebrew, english, dafIndex, englishVersion, printed) {
   const heLines = hebrew?.[dafIndex],
     enLines = english?.[dafIndex],
     translations = [];
@@ -242,6 +246,8 @@ function dafTranslations(hebrew, english, dafIndex, englishVersion) {
     if (!en) continue;
     const t = { label: 'GEMARA', en, he: clean(heLines[k] || '') };
     if (creditLine) t.credit = creditLine;
+    const pics = picturesIn(printed?.[k]);
+    if (pics.length) t.pics = pics;
     translations.push(t);
   }
   return translations;
@@ -298,11 +304,11 @@ for (const [title, menuName] of tractates) {
       perek++;
       running = (firstWord || perekOpening) + ' פרק ' + perekName(perek) + ' ' + heName;
     }
-    const translations = dafTranslations(main?.he, main?.en, i, main?.enV);
-    let rashiList = dafComments(rashiBook?.he, rashiBook?.en, i, rashiBook?.enV),
+    const translations = dafTranslations(main?.he, main?.en, i, main?.enV, gemaraText[i]);
+    let rashiList = dafComments(rashiBook?.he, rashiBook?.en, i, rashiBook?.enV, rashiBook?.drawings),
       rashiName = '';
     if (!rashiList.length && rashbamBook) {
-      const rashbam = dafComments(rashbamBook.he, rashbamBook.en, i, rashbamBook.enV);
+      const rashbam = dafComments(rashbamBook.he, rashbamBook.en, i, rashbamBook.enV, rashbamBook.drawings);
       if (rashbam.length) {
         rashiList = rashbam;
         rashiName = 'RASHBAM';
@@ -322,7 +328,7 @@ for (const [title, menuName] of tractates) {
       gemara: gm.join(' '),
       rashi: rashiList,
       ...(rashiName ? { rashiName } : {}),
-      tosafot: dafComments(tosBook?.he, tosBook?.en, i, tosBook?.enV),
+      tosafot: dafComments(tosBook?.he, tosBook?.en, i, tosBook?.enV, tosBook?.drawings),
       translations,
     });
   }

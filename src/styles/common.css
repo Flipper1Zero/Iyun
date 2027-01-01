@@ -634,3 +634,22 @@ dialog.library-picker::backdrop { background:rgb(10 22 39 / 54%); }
 .library-picker :is(small,.volume-he) { display:block; font-size:.9em; }
 /* the dialog element and the body part outrank the page's own zero margin on h3 */
 dialog.library-picker .picker-body h3 { margin:1rem 0 .6rem; font-size:1.05rem; }
+/* the small drawings some editions have in their lines, black on white in every theme */
+.text-drawings {
+  margin: 0.5em 0;
+}
+.text-drawings img {
+  display: block;
+  max-width: min(100%, 420px);
+  height: auto;
+  margin: 0.4em 0;
+  padding: 6px;
+  background: #fff;
+  border-radius: 4px;
+}
+.text-drawings p {
+  margin: 0.4em 0;
+  font-size: 0.85em;
+  font-style: italic;
+  user-select: none; /* not part of the text when a line is copied */
+}
